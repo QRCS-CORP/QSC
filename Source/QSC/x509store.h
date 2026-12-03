@@ -96,7 +96,8 @@ QSC_EXPORT_API void qsc_x509_store_initialize(qsc_x509_store* store, qsc_x509_tr
  * Converts the supplied certificate into a trust-anchor representation and adds
  * it to the store, subject to the specified anchor storage capacity. The
  * caller indicates whether the certificate should be treated as self-signed for
- * anchor construction purposes.
+ * anchor construction purposes. The store borrows DER and signature backing from the source.
+ * The caller keeps these bytes alive and immutable until the anchor is removed.
  *
  * \param store: [struct] The destination trust store.
  * \param certificate: [const][struct] The certificate to add as a trust anchor.
@@ -188,7 +189,8 @@ QSC_EXPORT_API const qsc_x509_certificate* qsc_x509_store_find_issuer(const qsc_
  * certificate, proceeding through the provided intermediate certificates, and
  * terminating at a trusted anchor in the store. The resulting ordered path is
  * written to the caller-supplied output certificate array and summarized in the
- * destination chain object.
+ * destination chain object. Output slots must be empty and separate from the inputs.
+ * Their signature and DER views borrow the inputs for the lifetime of the path.
  *
  * \param leaf: [const][struct] The leaf certificate from which path construction begins.
  * \param intermediates: [const][struct] The intermediate certificate array available for path building.

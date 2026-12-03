@@ -95,7 +95,7 @@ QSC_CPLUSPLUS_ENABLED_START
  * \def QSC_X509_CSR_WRITE_MAX
  * \brief The maximum number of octets used by CSR writer scratch buffers.
  */
-#define QSC_X509_CSR_WRITE_MAX 16384U
+#define QSC_X509_CSR_WRITE_MAX 65536U
 
 /*!
  * \brief A decoded or mutable PKCS#10 CSR attribute.
@@ -125,8 +125,8 @@ QSC_EXPORT_API typedef struct qsc_x509_csr_t
     qsc_x509_extensions extensions;                                 /*!< The optional normalized extensionRequest payload extensions. */
     qsc_x509_csr_attribute attributes[QSC_X509_CSR_ATTRIBUTES_MAX]; /*!< The generic non-extension CSR attributes. */
     size_t attributecount;                                          /*!< The number of valid generic CSR attributes. */
-    uint8_t signature[QSC_X509_SIGNATURE_MAX];                      /*!< The CSR signature BIT STRING payload octets. */
-    size_t signaturelen;                                            /*!< The number of valid octets in the signature array. */
+	const uint8_t* signature; /*!< Read-only signature bytes in retained DER, or caller-supplied bytes for a manual object. */
+	size_t signaturelen;                                            /*!< The number of valid bytes referenced by signature. */
     uint8_t signatureunusedbits;                                    /*!< The number of unused bits in the final signature octet. */
     const uint8_t* infodata;                                        /*!< Pointer to the preserved CertificationRequestInfo DER bytes. */
     size_t infodatalen;                                             /*!< The number of octets in the preserved CertificationRequestInfo DER encoding. */
@@ -309,6 +309,9 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_csr_sign(const qsc_x509_csr* csr, qsc_x5
  * \param inputlen: The length of the input buffer in bytes.
  *
  * \return [enum] Returns a qsc_asn1_status code.
+ * \note Zero-initialize the destination before first use. Successful decode retains its own DER.
+ * The signed region and signature borrow that allocation until clear or replacement.
+ * The current complete owned DER is a valid input for re-decoding. Other input must be disjoint.
  */
 QSC_EXPORT_API qsc_asn1_status qsc_x509_csr_decode_der(qsc_x509_csr* csr, const uint8_t* input, size_t inputlen);
 

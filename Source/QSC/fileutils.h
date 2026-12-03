@@ -230,12 +230,11 @@ QSC_EXPORT_API bool qsc_fileutils_create(const char* fpath);
  */
 QSC_EXPORT_API bool qsc_fileutils_delete(const char* fpath);
 
-/**
- * \brief Erase a file's contents.
- *
- * \param fpath: [const char*] The full fpath to the file.
- * 
- * \return [bool] Returns true for success.
+/*!
+ * \brief Overwrite and truncate an existing nonempty file using one open handle.
+ * \param fpath Borrowed null-terminated path. The caller must exclude concurrent writers.
+ * \return True only when all four overwrites, synchronization, truncation and close succeed. A failure may leave a partially overwritten file.
+ * \note Successful file operations do not guarantee physical removal from filesystem snapshots or storage remapping.
  */
 QSC_EXPORT_API bool qsc_fileutils_erase(const char* fpath);
 

@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "secrand.h"
 #include "memutils.h"
 
@@ -501,6 +552,14 @@ void qsc_secrand_dispose(void)
 	secrand_transition_unlock();
 }
 
+/*!
+ * \brief Initialize the process-wide generator and fill its cache.
+ * \param seed Borrowed seed bytes.
+ * \param seedlen 32 or 64 bytes.
+ * \param custom Borrowed personalization bytes, or NULL for zero length.
+ * \param custlen Personalization length, at most QSC_CSG_MAX_ADDITIONAL_SIZE bytes.
+ * \note Initialization is serialized. A failed initialization leaves the generator unavailable.
+ */
 void qsc_secrand_initialize(const uint8_t* seed, size_t seedlen, const uint8_t* custom, size_t custlen)
 {
 	QSC_ASSERT(seed != NULL);
@@ -529,84 +588,84 @@ void qsc_secrand_initialize(const uint8_t* seed, size_t seedlen, const uint8_t* 
 			qsc_csg_initialize(&m_secrand_state.hstate, seed, seedlen, custom, custlen, false);
 
 			/* pre-fill the cache */
-			qsc_csg_generate(&m_secrand_state.hstate, m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
-
+			m_secrand_state.init = qsc_csg_generate(&m_secrand_state.hstate, m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
 			m_secrand_state.cpos = 0U;
-			m_secrand_state.init = true;
+
+			if (m_secrand_state.init == false)
+			{
+				qsc_csg_dispose(&m_secrand_state.hstate);
+				qsc_memutils_secure_erase(m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
+			}
 
 			qsc_async_mutex_unlock(m_secrand_state.opmtx);
 		}
 
 		secrand_transition_unlock();
 	}
+	else
+	{
+		qsc_secrand_dispose();
+	}
 }
 
+/*!
+ * \brief Generate bytes using the synchronized process-wide cache.
+ * \param output Caller-owned writable buffer of at least length bytes.
+ * \param length Positive number of requested bytes.
+ * \return True only when the entire request succeeds. Failure erases a supplied writable output span. A failed refill requires reinitialization.
+ */
 bool qsc_secrand_generate(uint8_t* output, size_t length)
 {
-	size_t buflen;
-	size_t poft;
+	QSC_ASSERT(output != NULL);
+	QSC_ASSERT(length != 0U);
+
+	size_t offset;
 	bool res;
 
-	QSC_ASSERT(output != NULL);
-	QSC_ASSERT(length != 0);
-
+	offset = 0U;
 	res = false;
 	secrand_state_enter();
 
 	if (m_secrand_state.opmtx != NULL)
 	{
 		qsc_async_mutex_lock(m_secrand_state.opmtx);
+		res = output != NULL && length != 0U && m_secrand_state.init;
 
-		if (output != NULL && length != 0 && m_secrand_state.init == true)
+		while (res == true && offset < length)
 		{
-			buflen = QSC_SECRAND_CACHE_SIZE - m_secrand_state.cpos;
-
-			if (length > buflen)
+			if (m_secrand_state.cpos == QSC_SECRAND_CACHE_SIZE)
 			{
-				poft = 0U;
+				res = qsc_csg_generate(&m_secrand_state.hstate, m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
+				m_secrand_state.cpos = 0U;
+			}
 
-				if (buflen > 0U)
-				{
-					qsc_memutils_copy(output, m_secrand_state.cache + m_secrand_state.cpos, buflen);
-					length -= buflen;
-					poft += buflen;
-					m_secrand_state.cpos = QSC_SECRAND_CACHE_SIZE;
-				}
+			if (res == true)
+			{
+				const size_t available = QSC_SECRAND_CACHE_SIZE - m_secrand_state.cpos;
+				const size_t count = (length - offset < available) ? length - offset : available;
 
-				while (length >= QSC_SECRAND_CACHE_SIZE)
-				{
-					qsc_csg_generate(&m_secrand_state.hstate, m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
-					qsc_memutils_copy(output + poft, m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
-					qsc_memutils_secure_erase(m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
-					length -= QSC_SECRAND_CACHE_SIZE;
-					poft += QSC_SECRAND_CACHE_SIZE;
-				}
-
-				if (length != 0U)
-				{
-					qsc_csg_generate(&m_secrand_state.hstate, m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
-					qsc_memutils_copy(output + poft, m_secrand_state.cache, length);
-					m_secrand_state.cpos = length;
-				}
+				qsc_memutils_copy(output + offset, m_secrand_state.cache + m_secrand_state.cpos, count);
+				qsc_memutils_secure_erase(m_secrand_state.cache + m_secrand_state.cpos, count);
+				m_secrand_state.cpos += count;
+				offset += count;
 			}
 			else
 			{
-				qsc_memutils_copy(output, m_secrand_state.cache + m_secrand_state.cpos, length);
-				m_secrand_state.cpos += length;
+				qsc_csg_dispose(&m_secrand_state.hstate);
+				qsc_memutils_secure_erase(m_secrand_state.cache, QSC_SECRAND_CACHE_SIZE);
+				m_secrand_state.init = false;
 			}
-
-			res = true;
-		}
-
-		if (m_secrand_state.cpos != 0U)
-		{
-			qsc_memutils_secure_erase(m_secrand_state.cache, m_secrand_state.cpos);
 		}
 
 		qsc_async_mutex_unlock(m_secrand_state.opmtx);
 	}
 
 	secrand_state_leave();
+
+	if (res == false && output != NULL && length != 0U)
+	{
+		qsc_memutils_secure_erase(output, length);
+	}
 
 	return res;
 }

@@ -1,7 +1,59 @@
-#include "x509ocsp.h"
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
+#include "x509ocspinternal.h"
 #include "asn1.h"
 #include "encoding.h"
 #include "memutils.h"
+#include "x509cert.h"
 #include "oid.h"
 #include "sha2.h"
 #include "time.h"
@@ -614,11 +666,19 @@ static bool x509_ocsp_build_sha256_algorithm_identifier(uint8_t* output, size_t*
     return (status == QSC_ASN1_STATUS_SUCCESS);
 }
 
+/*! \brief Encode a single-certificate OCSP request using SHA-256.
+ * \param certificate Borrowed certificate to query.
+ * \param issuer Borrowed certificate of its issuer.
+ * \param output Caller-owned writable request buffer, disjoint from the certificate objects.
+ * \param outputlen Input capacity in bytes and output length on success.
+ * \return True when the complete request is encoded. Discard output on failure.
+ */
 static bool x509_ocsp_build_request(const qsc_x509_certificate* certificate, const qsc_x509_certificate* issuer, uint8_t* output, size_t* outputlen)
 {
     qsc_asn1_oid hashoid = { 0 };
     uint8_t algid[32U] = { 0U };
     uint8_t certid[256U] = { 0U };
+	uint8_t certidcontent[sizeof(certid)] = { 0U };
     uint8_t requestseq[320U] = { 0U };
     uint8_t requestlist[384U] = { 0U };
     uint8_t tbsrequest[448U] = { 0U };
@@ -658,25 +718,25 @@ static bool x509_ocsp_build_request(const qsc_x509_certificate* certificate, con
             issuerkeyhashlen = QSC_SHA2_256_HASH_SIZE;
             pos = 0U;
 
-            if ((sizeof(certid) - pos) >= algidlen)
+            if ((sizeof(certidcontent) - pos) >= algidlen)
             {
-                qsc_memutils_copy(certid + pos, algid, algidlen);
+                qsc_memutils_copy(certidcontent + pos, algid, algidlen);
                 pos += algidlen;
-                len = sizeof(certid) - pos;
-                if (qsc_x509_write_octet_string(issuernamehash, issuernamehashlen, certid + pos, &len) == QSC_ASN1_STATUS_SUCCESS)
+                len = sizeof(certidcontent) - pos;
+                if (qsc_x509_write_octet_string(issuernamehash, issuernamehashlen, certidcontent + pos, &len) == QSC_ASN1_STATUS_SUCCESS)
                 {
                     pos += len;
-                    len = sizeof(certid) - pos;
-                    if (qsc_x509_write_octet_string(issuerkeyhash, issuerkeyhashlen, certid + pos, &len) == QSC_ASN1_STATUS_SUCCESS)
+                    len = sizeof(certidcontent) - pos;
+                    if (qsc_x509_write_octet_string(issuerkeyhash, issuerkeyhashlen, certidcontent + pos, &len) == QSC_ASN1_STATUS_SUCCESS)
                     {
                         pos += len;
-                        if ((sizeof(certid) - pos) >= serialderlen)
+                        if ((sizeof(certidcontent) - pos) >= serialderlen)
                         {
-                            qsc_memutils_copy(certid + pos, serialder, serialderlen);
+                            qsc_memutils_copy(certidcontent + pos, serialder, serialderlen);
                             pos += serialderlen;
                             certidlen = sizeof(certid);
 
-                            if (qsc_x509_write_sequence(certid, pos, certid, &certidlen) == QSC_ASN1_STATUS_SUCCESS)
+                            if (qsc_x509_write_sequence(certidcontent, pos, certid, &certidlen) == QSC_ASN1_STATUS_SUCCESS)
                             {
                                 requestseqlen = sizeof(requestseq);
 
@@ -896,215 +956,210 @@ static bool x509_ocsp_parse_single_response(const qsc_encoding_ber_element* sing
     return res;
 }
 
+/*!
+ * \brief Extract the signed ResponseData and signature from a BasicOCSPResponse.
+ * \param basicder: Borrowed DER bytes. Keep them live while using returned views.
+ * \param basiclen: Available DER length in bytes.
+ * \param tbsdata: Receives a view of the encoded ResponseData.
+ * \param tbsdatalen: Receives the signed DER length in bytes.
+ * \param sigalg: Receives the parsed signature algorithm.
+ * \param sigdata: Receives a view of the signature payload.
+ * \param siglen: Receives the signature length in bytes.
+ * \param sigunused: Receives the BIT STRING unused-bit count.
+ * \param responder: Optional initialized certificate destination for an embedded responder.
+ * \return True if the signed region and signature were extracted. Use outputs only on success.
+ */
 static bool x509_ocsp_extract_tbs_and_signature(const uint8_t* basicder, size_t basiclen, const uint8_t** tbsdata, size_t* tbsdatalen, qsc_x509_algorithm_identifier* sigalg, const uint8_t** sigdata, size_t* siglen, uint8_t* sigunused, qsc_x509_certificate* responder)
 {
-    qsc_encoding_ber_element* root;
-    const qsc_encoding_ber_element* certsctx;
-    const qsc_encoding_ber_element* certseq;
-    qsc_asn1_bit_string sig = { 0 };
-    const uint8_t* certregion;
-    const uint8_t* certsregion;
-    const uint8_t* certseqregion;
-    const uint8_t* sigregion;
-    const uint8_t* tbsslice;
-    size_t certregionlen;
-    size_t certsregionlen;
-    size_t certseqregionlen;
-    size_t consumed;
-    size_t sigheaderlen;
-    size_t sigregionlen;
-    size_t tbsslicelen;
-    qsc_asn1_status status;
-    bool res;
+	qsc_encoding_ber_element* root;
+	const qsc_encoding_ber_element* certsctx;
+	const qsc_encoding_ber_element* certseq;
+	qsc_asn1_bit_string sig = { 0 };
+	const uint8_t* certregion;
+	const uint8_t* certsregion;
+	const uint8_t* certseqregion;
+	const uint8_t* sigregion;
+	const uint8_t* tbsslice;
+	size_t certregionlen;
+	size_t certsregionlen;
+	size_t certseqregionlen;
+	size_t consumed;
+	size_t sigheaderlen;
+	size_t sigregionlen;
+	size_t tbsslicelen;
+	qsc_asn1_status status;
+	bool res;
 
-    res = false;
+	res = false;
 
-    if (tbsdata == (const uint8_t**)NULL || tbsdatalen == (size_t*)NULL || sigalg == (qsc_x509_algorithm_identifier*)NULL ||
-        sigdata == (const uint8_t**)NULL || siglen == (size_t*)NULL || sigunused == (uint8_t*)NULL)
-    {
-        res = false;
-    }
-    else
-    {
-        *tbsdata = (const uint8_t*)NULL;
-        *tbsdatalen = 0U;
-        *sigdata = (const uint8_t*)NULL;
-        *siglen = 0U;
-        *sigunused = 0U;
-        certregion = (const uint8_t*)NULL;
-        certsregion = (const uint8_t*)NULL;
-        certseqregion = (const uint8_t*)NULL;
-        sigregion = (const uint8_t*)NULL;
-        tbsslice = (const uint8_t*)NULL;
-        certregionlen = 0U;
-        certsregionlen = 0U;
-        certseqregionlen = 0U;
-        consumed = 0U;
-        sigheaderlen = 0U;
-        sigregionlen = 0U;
-        tbsslicelen = 0U;
-        root = qsc_encoding_der_decode_element(basicder, basiclen, &consumed);
+	if (tbsdata == (const uint8_t**)NULL || tbsdatalen == (size_t*)NULL || sigalg == (qsc_x509_algorithm_identifier*)NULL ||
+		sigdata == (const uint8_t**)NULL || siglen == (size_t*)NULL || sigunused == (uint8_t*)NULL)
+	{
+		res = false;
+	}
+	else
+	{
+		*tbsdata = (const uint8_t*)NULL;
+		*tbsdatalen = 0U;
+		*sigdata = (const uint8_t*)NULL;
+		*siglen = 0U;
+		*sigunused = 0U;
+		certregion = (const uint8_t*)NULL;
+		certsregion = (const uint8_t*)NULL;
+		certseqregion = (const uint8_t*)NULL;
+		sigregion = (const uint8_t*)NULL;
+		tbsslice = (const uint8_t*)NULL;
+		certregionlen = 0U;
+		certsregionlen = 0U;
+		certseqregionlen = 0U;
+		consumed = 0U;
+		sigheaderlen = 0U;
+		sigregionlen = 0U;
+		tbsslicelen = 0U;
+		root = qsc_encoding_der_decode_element(basicder, basiclen, &consumed);
 
-        if (root == (qsc_encoding_ber_element*)NULL || consumed != basiclen)
-        {
-            status = QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
-        else
-        {
-            status = qsc_asn1_require_sequence(root, 3U, 4U);
-        }
+		if (root == (qsc_encoding_ber_element*)NULL || consumed != basiclen)
+		{
+			status = QSC_ASN1_STATUS_INVALID_ENCODING;
+		}
+		else
+		{
+			status = qsc_asn1_require_sequence(root, 3U, 4U);
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_der_get_child_region(basicder, basiclen, 0U, &tbsslice, &tbsslicelen);
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_der_get_child_region(basicder, basiclen, 0U, &tbsslice, &tbsslicelen);
 
-            if (status != QSC_ASN1_STATUS_SUCCESS || tbsslice == (const uint8_t*)NULL || tbsslicelen == 0U)
-            {
-                status = QSC_ASN1_STATUS_INVALID_ENCODING;
-            }
-            else
-            {
-                *tbsdata = tbsslice;
-                *tbsdatalen = tbsslicelen;
-            }
-        }
+			if (status != QSC_ASN1_STATUS_SUCCESS || tbsslice == (const uint8_t*)NULL || tbsslicelen == 0U)
+			{
+				status = QSC_ASN1_STATUS_INVALID_ENCODING;
+			}
+			else
+			{
+				*tbsdata = tbsslice;
+				*tbsdatalen = tbsslicelen;
+			}
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_x509_signature_algorithm_decode(qsc_asn1_get_child(root, 1U), sigalg);
-        }
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_signature_algorithm_decode(qsc_asn1_get_child(root, 1U), sigalg);
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_decode_bit_string(qsc_asn1_get_child(root, 2U), &sig);
-        }
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_decode_bit_string(qsc_asn1_get_child(root, 2U), &sig);
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_der_get_child_region(basicder, basiclen, 2U, &sigregion, &sigregionlen);
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_der_get_child_region(basicder, basiclen, 2U, &sigregion, &sigregionlen);
 
-            if (status == QSC_ASN1_STATUS_SUCCESS)
-            {
-                if (sigregion == (const uint8_t*)NULL || sigregionlen < (sig.length + 1U))
-                {
-                    status = QSC_ASN1_STATUS_INVALID_ENCODING;
-                }
-                else
-                {
-                    sigheaderlen = sigregionlen - (sig.length + 1U);
+			if (status == QSC_ASN1_STATUS_SUCCESS)
+			{
+				if (sigregion == (const uint8_t*)NULL || sigregionlen < (sig.length + 1U))
+				{
+					status = QSC_ASN1_STATUS_INVALID_ENCODING;
+				}
+				else
+				{
+					sigheaderlen = sigregionlen - (sig.length + 1U);
 
-                    if (sigheaderlen >= sigregionlen || sigregion[sigheaderlen] != sig.unused)
-                    {
-                        status = QSC_ASN1_STATUS_INVALID_ENCODING;
-                    }
-                    else
-                    {
-                        *sigdata = sigregion + sigheaderlen + 1U;
-                        *siglen = sig.length;
-                        *sigunused = sig.unused;
-                    }
-                }
-            }
-        }
+					if (sigheaderlen >= sigregionlen || sigregion[sigheaderlen] != sig.unused)
+					{
+						status = QSC_ASN1_STATUS_INVALID_ENCODING;
+					}
+					else
+					{
+						*sigdata = sigregion + sigheaderlen + 1U;
+						*siglen = sig.length;
+						*sigunused = sig.unused;
+					}
+				}
+			}
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS && responder != (qsc_x509_certificate*)NULL)
-        {
-            qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
-            certsctx = qsc_asn1_find_context_child(root, 0U);
+		if (status == QSC_ASN1_STATUS_SUCCESS && responder != (qsc_x509_certificate*)NULL)
+		{
+			qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
+			certsctx = qsc_asn1_find_context_child(root, 0U);
 
-            if (certsctx != (const qsc_encoding_ber_element*)NULL)
-            {
-                status = qsc_asn1_get_explicit_child(certsctx, &certseq);
+			if (certsctx != (const qsc_encoding_ber_element*)NULL)
+			{
+				status = qsc_asn1_get_explicit_child(certsctx, &certseq);
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    status = qsc_asn1_require_sequence(certseq, 1U, SIZE_MAX);
-                }
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					status = qsc_asn1_require_sequence(certseq, 1U, SIZE_MAX);
+				}
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    status = qsc_asn1_der_get_child_region(basicder, basiclen, 3U, &certsregion, &certsregionlen);
-                }
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					status = qsc_asn1_der_get_child_region(basicder, basiclen, 3U, &certsregion, &certsregionlen);
+				}
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    status = qsc_asn1_der_get_child_region(certsregion, certsregionlen, 0U, &certseqregion, &certseqregionlen);
-                }
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					status = qsc_asn1_der_get_child_region(certsregion, certsregionlen, 0U, &certseqregion, &certseqregionlen);
+				}
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    const qsc_encoding_ber_element* responsedata;
-                    qsc_x509_certificate* candidate;
-                    size_t i;
-                    bool found;
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					const qsc_encoding_ber_element* responsedata;
+					qsc_x509_certificate* candidate;
+					size_t i;
+					bool found;
 
-                    candidate = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
-                    found = false;
+					candidate = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
+					found = false;
 
-                    if (candidate != NULL)
-                    {
-                        qsc_memutils_clear(candidate, sizeof(qsc_x509_certificate));
-                        responsedata = qsc_asn1_get_child(root, 0U);
+					if (candidate != NULL)
+					{
+						qsc_memutils_clear(candidate, sizeof(qsc_x509_certificate));
+						responsedata = qsc_asn1_get_child(root, 0U);
 
-                        for (i = 0U; i < certseq->ccount && found == false; ++i)
-                        {
-                            certregion = (const uint8_t*)NULL;
-                            certregionlen = 0U;
-                            status = qsc_asn1_der_get_child_region(certseqregion, certseqregionlen, i, &certregion, &certregionlen);
+						for (i = 0U; i < certseq->ccount && found == false; ++i)
+						{
+							certregion = (const uint8_t*)NULL;
+							certregionlen = 0U;
+							status = qsc_asn1_der_get_child_region(certseqregion, certseqregionlen, i, &certregion, &certregionlen);
 
-                            if (status == QSC_ASN1_STATUS_SUCCESS)
-                            {
-                                qsc_memutils_clear((uint8_t*)candidate, sizeof(qsc_x509_certificate));
-                                status = qsc_x509_certificate_decode_der(certregion, certregionlen, candidate);
+							if (status == QSC_ASN1_STATUS_SUCCESS)
+							{
+								qsc_memutils_clear((uint8_t*)candidate, sizeof(qsc_x509_certificate));
+								status = qsc_x509_certificate_decode_der(certregion, certregionlen, candidate);
 
-                                if (status == QSC_ASN1_STATUS_SUCCESS && x509_ocsp_match_responder_id(responsedata, candidate) == true)
-                                {
-                                    qsc_memutils_copy(responder, candidate, sizeof(qsc_x509_certificate));
-                                    found = true;
-                                }
-                            }
-                        }
+								if (status == QSC_ASN1_STATUS_SUCCESS && x509_ocsp_match_responder_id(responsedata, candidate) == true)
+								{
+									qsc_x509_certificate_copy_borrowed(responder, candidate);
+									found = true;
+								}
+							}
+						}
 
-                        qsc_memutils_secure_erase(candidate, sizeof(qsc_x509_certificate));
-                        qsc_memutils_alloc_free(candidate);
-                    }
+						qsc_memutils_secure_erase(candidate, sizeof(qsc_x509_certificate));
+						qsc_memutils_alloc_free(candidate);
+					}
 
-                    if (status == QSC_ASN1_STATUS_SUCCESS && found == false)
-                    {
-                        /* embedded certificates are optional helpers, but when present none
-                         * may be selected unless its identity matches ResponderID. */
-                        qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
-                    }
-                }
-            }
-        }
+					if (status == QSC_ASN1_STATUS_SUCCESS && found == false)
+					{
+						/* embedded certificates are optional helpers, but when present none
+						 * may be selected unless its identity matches ResponderID. */
+						qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
+					}
+				}
+			}
+		}
 
-        qsc_encoding_ber_free_element(root);
-        res = (status == QSC_ASN1_STATUS_SUCCESS && *tbsdata != (const uint8_t*)NULL && *sigdata != (const uint8_t*)NULL);
-    }
+		qsc_encoding_ber_free_element(root);
+		res = (status == QSC_ASN1_STATUS_SUCCESS && *tbsdata != (const uint8_t*)NULL && *sigdata != (const uint8_t*)NULL);
+	}
 
-    return res;
+	return res;
 }
 
-static bool x509_ocsp_certificate_same_identity(const qsc_x509_certificate* left, const qsc_x509_certificate* right)
-{
-    if (left == (const qsc_x509_certificate*)NULL || right == (const qsc_x509_certificate*)NULL)
-    {
-        return false;
-    }
 
-    if (left->serialnumberlen != right->serialnumberlen)
-    {
-        return false;
-    }
-
-    if (qsc_memutils_are_equal(left->serialnumber, right->serialnumber, left->serialnumberlen) == false)
-    {
-        return false;
-    }
-
-    return (qsc_x509_name_equals(&left->issuer, &right->issuer) == true && qsc_x509_name_equals(&left->subject, &right->subject) == true);
-}
 
 static bool x509_ocsp_extract_name_der(const qsc_x509_name* name, uint8_t* output, size_t otplen, size_t* outlen)
 {
@@ -1586,144 +1641,198 @@ bool qsc_x509_ocsp_parse_response(const uint8_t* der, size_t derlen, qsc_x509_oc
     return res;
 }
 
+/*!
+ * \brief Validate a certificate using OCSP.
+ * \param certificate: [const][struct] The certificate whose revocation status is being queried.
+ * \param issuer: [const][struct] The issuer certificate for the queried certificate.
+ * \param url: [const] The OCSP responder URL.
+ * \param fetch: The caller-supplied OCSP transport callback.
+ * \param context: Caller-defined opaque transport context.
+ * \param now: [const][struct] The caller-supplied validation time used for responder and response freshness checks.
+ * \param response: [struct] The destination parsed OCSP response object.
+ * \return Returns true if OCSP validation completed successfully; otherwise returns false.
+ */
 bool qsc_x509_ocsp_validate(const qsc_x509_certificate* certificate, const qsc_x509_certificate* issuer,
-    const char* url, qsc_x509_ocsp_fetch_callback fetch, void* context, const qsc_asn1_time* now, qsc_x509_ocsp_response* response)
+	const char* url, qsc_x509_ocsp_fetch_callback fetch, void* context, const qsc_asn1_time* now, qsc_x509_ocsp_response* response)
 {
-    qsc_x509_algorithm_identifier sigalg = { 0 };
-    qsc_x509_certificate* responder;
-    qsc_x509_verify_state verifystate = { 0 };
-    qsc_asn1_time currenttime = { 0 };
-    uint8_t verifybuffer[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
-    uint8_t ocspresponse[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
-    uint8_t request[X509_OCSP_REQUEST_MAX] = { 0U };
-    const qsc_encoding_ber_element* responsedata;
-    const qsc_x509_subject_public_key_info* verifierspki;
-    const uint8_t* basicoctets;
-    const uint8_t* sigdata;
-    const uint8_t* tbsdata;
-    qsc_encoding_ber_element* root;
-    size_t basicoctetslen;
-    size_t requestlen;
-    size_t responselen;
-    size_t siglen;
-    size_t tbsdatalen;
-    uint8_t sigunused;
-    bool res;
+	qsc_x509_algorithm_identifier sigalg = { 0 };
+	qsc_x509_certificate* responder;
+	qsc_x509_verify_state verifystate = { 0 };
+	qsc_asn1_time currenttime = { 0 };
+	uint8_t* ocspresponse;
+	uint8_t request[X509_OCSP_REQUEST_MAX] = { 0U };
+	const qsc_encoding_ber_element* responsedata;
+	const qsc_x509_certificate* signercertificate;
+	const qsc_x509_subject_public_key_info* verifierspki;
+	const uint8_t* basicoctets;
+	const uint8_t* sigdata;
+	const uint8_t* tbsdata;
+	qsc_encoding_ber_element* root;
+	size_t basicoctetslen;
+	size_t requestlen;
+	size_t responselen;
+	size_t siglen;
+	size_t tbsdatalen;
+	uint8_t sigunused;
+	bool res;
 
-    QSC_ASSERT(certificate != NULL);
-    QSC_ASSERT(issuer != NULL);
-    QSC_ASSERT(url != NULL);
-    QSC_ASSERT(fetch != NULL);
-    QSC_ASSERT(response != NULL);
+	QSC_ASSERT(certificate != NULL);
+	QSC_ASSERT(issuer != NULL);
+	QSC_ASSERT(url != NULL);
+	QSC_ASSERT(fetch != NULL);
+	QSC_ASSERT(response != NULL);
 
-    res = false;
+	res = false;
 
-    responder = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
+	if (certificate == NULL || issuer == NULL || url == NULL || fetch == NULL || response == NULL)
+	{
+		return false;
+	}
 
-    if (responder != NULL)
-    {
-        qsc_memutils_clear(responder, sizeof(qsc_x509_certificate));
-        root = (qsc_encoding_ber_element*)NULL;
-        responsedata = (const qsc_encoding_ber_element*)NULL;
-        basicoctets = (const uint8_t*)NULL;
-        basicoctetslen = 0U;
-        sigdata = (const uint8_t*)NULL;
-        siglen = 0U;
-        sigunused = 0U;
-        tbsdata = (const uint8_t*)NULL;
-        tbsdatalen = 0U;
-        verifierspki = (const qsc_x509_subject_public_key_info*)NULL;
+	ocspresponse = (uint8_t*)qsc_memutils_malloc(QSC_X509_OCSP_RESPONSE_MAX);
 
-        if (certificate != (const qsc_x509_certificate*)NULL && issuer != (const qsc_x509_certificate*)NULL && url != (const char*)NULL &&
-            fetch != (qsc_x509_ocsp_fetch_callback)NULL && response != (qsc_x509_ocsp_response*)NULL)
-        {
-            x509_ocsp_response_initialize(response);
+	if (ocspresponse == NULL)
+	{
+		return false;
+	}
 
-            if (now == (const qsc_asn1_time*)NULL)
-            {
-                if (x509_ocsp_current_utc_time(&currenttime) == false)
-                {
-                    qsc_memutils_secure_erase(responder, sizeof(qsc_x509_certificate));
-                    qsc_memutils_alloc_free(responder);
-                    return false;
-                }
+	responder = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
 
-                now = &currenttime;
-            }
+	if (responder != NULL)
+	{
+		qsc_memutils_clear(responder, sizeof(qsc_x509_certificate));
+		root = (qsc_encoding_ber_element*)NULL;
+		responsedata = (const qsc_encoding_ber_element*)NULL;
+		basicoctets = (const uint8_t*)NULL;
+		basicoctetslen = 0U;
+		sigdata = (const uint8_t*)NULL;
+		siglen = 0U;
+		sigunused = 0U;
+		tbsdata = (const uint8_t*)NULL;
+		tbsdatalen = 0U;
+		verifierspki = (const qsc_x509_subject_public_key_info*)NULL;
 
-            requestlen = sizeof(request);
-            responselen = sizeof(ocspresponse);
+		if (certificate != (const qsc_x509_certificate*)NULL && issuer != (const qsc_x509_certificate*)NULL && url != (const char*)NULL &&
+			fetch != (qsc_x509_ocsp_fetch_callback)NULL && response != (qsc_x509_ocsp_response*)NULL)
+		{
+			x509_ocsp_response_initialize(response);
 
-            if (x509_ocsp_build_request(certificate, issuer, request, &requestlen) == true &&
-                fetch(url, request, requestlen, ocspresponse, &responselen, context) == true &&
-                x509_ocsp_get_basic_response_octets(ocspresponse, responselen, &basicoctets, &basicoctetslen) == true &&
-                x509_ocsp_extract_tbs_and_signature(basicoctets, basicoctetslen, &tbsdata, &tbsdatalen, &sigalg, &sigdata,
-                    &siglen, &sigunused, responder) == true)
-            {
-                if (responder->der != (const uint8_t*)NULL && responder->derlen != 0U)
-                {
-                    if (qsc_x509_ocsp_verify_responder(responder, issuer, (const qsc_x509_store*)NULL, now) == true)
-                    {
-                        verifierspki = &responder->subjectpublickeyinfo;
-                    }
-                }
-                else
-                {
-                    verifierspki = &issuer->subjectpublickeyinfo;
-                }
+			if (now == (const qsc_asn1_time*)NULL)
+			{
+				if (x509_ocsp_current_utc_time(&currenttime) == false)
+				{
+					qsc_memutils_secure_erase(responder, sizeof(qsc_x509_certificate));
+					qsc_memutils_alloc_free(responder);
+					qsc_memutils_alloc_free(ocspresponse);
+					return false;
+				}
 
-                if (verifierspki != (const qsc_x509_subject_public_key_info*)NULL)
-                {
-                    qsc_x509_qsc_verify_state_initialize(&verifystate, verifybuffer, sizeof(verifybuffer));
+				now = &currenttime;
+			}
 
-                    if (qsc_x509_qsc_verify_signed_data(tbsdata, tbsdatalen, sigdata, siglen, sigunused, sigalg.signature, verifierspki, &verifystate) == true)
-                    {
-                        size_t consumed;
+			requestlen = sizeof(request);
+			responselen = QSC_X509_OCSP_RESPONSE_MAX;
 
-                        consumed = 0U;
-                        root = qsc_encoding_der_decode_element(basicoctets, basicoctetslen, &consumed);
+			if (x509_ocsp_build_request(certificate, issuer, request, &requestlen) == true &&
+				fetch(url, request, requestlen, ocspresponse, &responselen, context) == true && responselen <= QSC_X509_OCSP_RESPONSE_MAX &&
+				x509_ocsp_get_basic_response_octets(ocspresponse, responselen, &basicoctets, &basicoctetslen) == true &&
+				x509_ocsp_extract_tbs_and_signature(basicoctets, basicoctetslen, &tbsdata, &tbsdatalen, &sigalg, &sigdata,
+				&siglen, &sigunused, responder) == true)
+			{
+				signercertificate = issuer;
 
-                        if (root != (qsc_encoding_ber_element*)NULL && consumed == basicoctetslen && qsc_asn1_require_sequence(root, 3U, 4U) == QSC_ASN1_STATUS_SUCCESS)
-                        {
-                            responsedata = qsc_asn1_get_child(root, 0U);
+				if (responder->der != NULL && responder->derlen != 0U)
+				{
+					if (x509_ocsp_certificate_same_identity(responder, issuer) == false)
+					{
+						signercertificate = responder;
+					}
 
-                            if (qsc_asn1_require_sequence(responsedata, 3U, 5U) == QSC_ASN1_STATUS_SUCCESS)
-                            {
-                                const qsc_x509_certificate* signercertificate;
+					if (qsc_x509_ocsp_verify_responder(signercertificate, issuer, NULL, now) == true)
+					{
+						verifierspki = &signercertificate->subjectpublickeyinfo;
+					}
+				}
+				else
+				{
+					verifierspki = &issuer->subjectpublickeyinfo;
+				}
 
-                                signercertificate = (responder->der != (const uint8_t*)NULL && responder->derlen != 0U) ? responder : issuer;
+				if (verifierspki != (const qsc_x509_subject_public_key_info*)NULL)
+				{
+					if (qsc_x509_qsc_verify_signed_data(tbsdata, tbsdatalen, sigdata, siglen, sigunused, sigalg.signature, verifierspki, &verifystate) == true)
+					{
+						size_t consumed;
 
-                                if (x509_ocsp_match_responder_id(responsedata, signercertificate) == true &&
-                                    x509_ocsp_find_response_for_certificate(responsedata, certificate, issuer, now, response) == true)
-                                {
-                                    res = true;
-                                }
-                            }
+						consumed = 0U;
+						root = qsc_encoding_der_decode_element(basicoctets, basicoctetslen, &consumed);
 
-                            qsc_encoding_ber_free_element(root);
-                        }
-                    }
-                }
-            }
+						if (root != (qsc_encoding_ber_element*)NULL && consumed == basicoctetslen && qsc_asn1_require_sequence(root, 3U, 4U) == QSC_ASN1_STATUS_SUCCESS)
+						{
+							responsedata = qsc_asn1_get_child(root, 0U);
 
-            if (responder->der != (const uint8_t*)NULL)
-            {
-                qsc_x509_certificate_clear(responder);
-            }
-        }
+							if (qsc_asn1_require_sequence(responsedata, 3U, 5U) == QSC_ASN1_STATUS_SUCCESS)
+							{
 
-        qsc_memutils_secure_erase(responder, sizeof(qsc_x509_certificate));
-        qsc_memutils_alloc_free(responder);
-    }
+								if (x509_ocsp_match_responder_id(responsedata, signercertificate) == true &&
+									x509_ocsp_find_response_for_certificate(responsedata, certificate, issuer, now, response) == true)
+								{
+									res = true;
+								}
+							}
 
-    return res;
+							qsc_encoding_ber_free_element(root);
+						}
+					}
+				}
+			}
+
+			if (responder->der != (const uint8_t*)NULL)
+			{
+				qsc_x509_certificate_clear(responder);
+			}
+		}
+
+		qsc_memutils_secure_erase(responder, sizeof(qsc_x509_certificate));
+		qsc_memutils_alloc_free(responder);
+	}
+
+	qsc_memutils_alloc_free(ocspresponse);
+	return res;
 }
 
+/*!
+ * \brief Verify an OCSP responder certificate.
+ *
+ * \details
+ * Validates that the supplied responder certificate is acceptable for signing
+ * OCSP BasicOCSPResponse objects for the supplied issuer. The function checks
+ * the responder validity interval, enforces the OCSP signing extended key
+ * usage for delegated responders, optionally accepts an explicitly trusted
+ * responder present in the supplied trust store, and otherwise verifies the
+ * responder certificate against the issuer certificate using the library's
+ * signature verification path.
+ *
+ * When the responder certificate is the issuer certificate itself, the OCSP
+ * signing extended key usage is not required. An explicitly trusted responder
+ * present in the supplied trust store is accepted under the caller's local
+ * trust policy. Otherwise, a delegated responder must include the explicit
+ * id-kp-OCSPSigning extended key usage. If the KeyUsage extension is present,
+ * the digitalSignature bit must be set.
+ *
+ * Direct issuer recognition requires the same certificate object or identical complete DER.
+ *
+ * \param responder: [const][struct] The responder certificate extracted from the OCSP response.
+ * \param issuer: [const][struct] The issuer certificate for the certificate whose status is being checked.
+ * \param store: [const][struct] Optional trust store containing explicitly trusted responder certificates.
+ * \param now: [const][struct] The caller-supplied validation time.
+ *
+ * \return Returns true if the responder certificate is acceptable for OCSP response signing; otherwise returns false.
+ */
 bool qsc_x509_ocsp_verify_responder(const qsc_x509_certificate* responder, const qsc_x509_certificate* issuer, const qsc_x509_store* store, const qsc_asn1_time* now)
 {
     qsc_x509_verify_state verifystate = { 0 };
     qsc_x509_verify_status status = { 0 };
-    uint8_t verifybuffer[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
     uint32_t ekubits;
     uint32_t kubits;
     bool directissuer;
@@ -1774,19 +1883,11 @@ bool qsc_x509_ocsp_verify_responder(const qsc_x509_certificate* responder, const
                 }
             }
 
-            if (res == true)
-            {
-                if (trustedresponder == true)
-                {
-                    res = true;
-                }
-                else
-                {
-                    qsc_x509_qsc_verify_state_initialize(&verifystate, verifybuffer, sizeof(verifybuffer));
-                    status = qsc_x509_certificate_verify(responder, issuer, now, qsc_x509_qsc_signature_verify, &verifystate);
-                    res = (status == QSC_X509_VERIFY_STATUS_SUCCESS);
-                }
-            }
+			if (res == true && directissuer == false && trustedresponder == false)
+			{
+				status = qsc_x509_certificate_verify(responder, issuer, now, qsc_x509_qsc_signature_verify, &verifystate);
+				res = (status == QSC_X509_VERIFY_STATUS_SUCCESS);
+			}
         }
     }
 

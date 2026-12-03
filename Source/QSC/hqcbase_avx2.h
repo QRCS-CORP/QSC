@@ -455,17 +455,13 @@ typedef union
 } rm_codeword_t;
 
 /**
- * \brief Decapsulates an HQC ciphertext using the AVX2 implementation.
- *
- * \param[out] secret A pointer to the output shared secret buffer.
- * The buffer must be at least QSC_HQC_SHAREDSECRET_SIZE bytes long.
- * \param[in] ciphertext A pointer to the encoded ciphertext.
- * The buffer must contain exactly CIPHERTEXT_BYTES bytes.
- * \param[in] privatekey A pointer to the encoded private key.
- * The buffer must contain exactly SECRET_KEY_BYTES bytes.
- *
- * \return Returns true if decapsulation succeeds and the shared secret is produced.
- * Returns false if the ciphertext fails verification or the operation otherwise rejects.
+ * \brief Decapsulate an HQC ciphertext using the AVX2 implementation.
+ * \param[out] secret Caller-owned shared secret buffer of SHARED_SECRET_BYTES bytes.
+ * \param[in] ciphertext Borrowed encoded input of CIPHERTEXT_BYTES bytes.
+ * \param[in] privatekey Borrowed compressed private key of SEED_BYTES bytes.
+ * \return True after deriving a shared secret for valid buffers. An invalid ciphertext selects
+ * the implicit-rejection secret. Null arguments return false and leave output untouched.
+ * \note Use disjoint buffers. The operation uses no shared mutable state.
  */
 bool qsc_hqc_avx2_decapsulate(uint8_t* secret, const uint8_t* ciphertext, const uint8_t* privatekey);
 

@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509cert.h"
 #include "x509name.h"
 #include "x509time.h"
@@ -16,6 +67,10 @@
 #define QSC_ASN1_TAG_BIT_STRING 3U
 #define QSC_ASN1_TAG_SEQUENCE 16U
 
+/*!
+ * \brief Release owned DER and any separately owned signature and invalidate their views.
+ * \param certificate: Initialized certificate under exclusive access. Borrowed backing remains the responsibility of its owner.
+ */
 static void x509_certificate_release_preserved_der(qsc_x509_certificate* certificate)
 {
 	if (certificate != (qsc_x509_certificate*)NULL)
@@ -26,6 +81,14 @@ static void x509_certificate_release_preserved_der(qsc_x509_certificate* certifi
 			qsc_memutils_alloc_free((void*)certificate->der);
 		}
 
+		if (certificate->signaturestorage == QSC_X509_STORAGE_CLASS_OWNED && certificate->signature != NULL)
+		{
+			qsc_memutils_alloc_free((void*)certificate->signature);
+		}
+
+		certificate->signature = NULL;
+		certificate->signaturelen = 0U;
+		certificate->signaturestorage = QSC_X509_STORAGE_CLASS_NONE;
 		certificate->tbsdata = (const uint8_t*)NULL;
 		certificate->tbsdatalen = 0U;
 		certificate->der = (const uint8_t*)NULL;
@@ -1341,7 +1404,13 @@ void qsc_x509_certificate_free(qsc_x509_certificate* certificate)
 	qsc_x509_certificate_clear(certificate);
 }
 
-qsc_asn1_status qsc_x509_certificate_decode_der(const uint8_t* der, size_t derlen, qsc_x509_certificate* certificate)
+/*! \brief Decode a disjoint or temporarily detached DER input.
+ * \param der: Borrowed DER bytes, kept live by the public entry point.
+ * \param derlen: Available bytes.
+ * \param certificate: Initialized destination, exclusively accessed.
+ * \return ASN.1 decoding status.
+ */
+static qsc_asn1_status x509_certificate_decode_der_input(const uint8_t* der, size_t derlen, qsc_x509_certificate* certificate)
 {
 	QSC_ASSERT(der != NULL);
 	QSC_ASSERT(certificate != NULL);
@@ -1437,13 +1506,15 @@ qsc_asn1_status qsc_x509_certificate_decode_der(const uint8_t* der, size_t derle
 					{
 						status = QSC_ASN1_STATUS_INVALID_ENCODING;
 					}
-					else if (bitstr.length > sizeof(certificate->signature))
+					else if (bitstr.length > QSC_X509_SIGNATURE_MAX || bitstr.length >= derlen)
 					{
 						status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
 					}
 					else
 					{
-						qsc_memutils_copy(certificate->signature, bitstr.data, bitstr.length);
+						/* Strict DER and the three-child sequence place the signature at the end. */
+						certificate->signature = der + (derlen - bitstr.length);
+						certificate->signaturestorage = QSC_X509_STORAGE_CLASS_BORROWED;
 						certificate->signaturelen = bitstr.length;
 						certificate->signatureunusedbits = bitstr.unused;
 					}
@@ -1451,10 +1522,60 @@ qsc_asn1_status qsc_x509_certificate_decode_der(const uint8_t* der, size_t derle
 			}
 		}
 
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_x509_certificate_clear(certificate);
+		}
+
 		if (root != (qsc_encoding_ber_element*)NULL)
 		{
 			qsc_encoding_ber_free_element(root);
 		}
+	}
+
+	return status;
+}
+
+/*!
+ * \brief Decodes a DER encoded X.509 certificate.
+ * \param der: [const uint8_t*] The DER encoded certificate.
+ * \param derlen: [size_t] The length of the DER certificate in octets.
+ * \param certificate: [qsc_x509_certificate*] Receives the decoded certificate.
+ * \return [qsc_asn1_status] Returns QSC_ASN1_STATUS_SUCCESS on success.
+ */
+qsc_asn1_status qsc_x509_certificate_decode_der(const uint8_t* der, size_t derlen, qsc_x509_certificate* certificate)
+{
+	const uint8_t* previous = NULL;
+	qsc_asn1_status status;
+
+	if (certificate == NULL || der == NULL || derlen == 0U)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	if (certificate->der == der && certificate->derowned)
+	{
+		if (derlen != certificate->derlen)
+		{
+			return QSC_ASN1_STATUS_INVALID_LENGTH;
+		}
+
+		/* Keep the input alive while the decoder replaces the destination. */
+		previous = certificate->der;
+		certificate->der = NULL;
+	}
+
+	status = x509_certificate_decode_der_input(der, derlen, certificate);
+
+	if (previous != NULL && status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		certificate->derowned = true;
+		previous = NULL;
+	}
+
+	if (previous != NULL)
+	{
+		qsc_memutils_alloc_free((void*)previous);
 	}
 
 	return status;
@@ -1481,6 +1602,31 @@ const qsc_x509_extension* qsc_x509_certificate_find_extension(const qsc_x509_cer
 	}
 
 	return extension;
+}
+
+/*!
+ * \brief Copy a certificate as a non-owning view and rebase its inline extension views.
+ * \param destination: Empty destination slot, disjoint from source. Self-assignment is a no-op.
+ * \param source: Live certificate. Keep its backing signature and DER immutable until all borrowers finish.
+ */
+void qsc_x509_certificate_copy_borrowed(qsc_x509_certificate* destination, const qsc_x509_certificate* source)
+{
+	if (destination != NULL && source != NULL && destination != source)
+	{
+		*destination = *source;
+		destination->derowned = false;
+		destination->signaturestorage = QSC_X509_STORAGE_CLASS_BORROWED;
+
+		for (size_t i = 0U; i < destination->extensions.count && i < QSC_X509_EXTENSIONS_MAX; ++i)
+		{
+			qsc_x509_extension* ext = &destination->extensions.entries[i];
+
+			if (ext->rawextnvalue.data == source->extensions.entries[i].value)
+			{
+				ext->rawextnvalue.data = ext->value;
+			}
+		}
+	}
 }
 
 /* \endcond DOXYGEN_NO_DOCUMENT */

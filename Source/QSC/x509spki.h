@@ -335,6 +335,23 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_spki_initialize_ml_dsa(qsc_x509_subject_
  */
 QSC_EXPORT_API qsc_asn1_status qsc_x509_spki_initialize_ml_kem(qsc_x509_subject_public_key_info* spki, qsc_x509_pqc_parameter_set parameterset, const uint8_t* publickey, size_t publickeylen);
 
+/*! \brief Initialize a pure SHAKE SLH-DSA AlgorithmIdentifier with absent parameters.
+ * \param algorithm: Writable algorithm descriptor.
+ * \param parameterset: One of the six SHAKE SLH-DSA parameter sets.
+ * \return Success or an input/unsupported-parameter error.
+ */
+QSC_EXPORT_API qsc_asn1_status qsc_x509_algorithm_identifier_initialize_slhdsa(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset);
+
+/*! \brief Initialize an SLH-DSA subject public key with its raw key bytes.
+ * \param spki: Writable SPKI descriptor.
+ * \param parameterset: Pure SHAKE SLH-DSA parameter set.
+ * \param publickey: Borrowed raw public key, copied into spki.
+ * \param publickeylen: Exact parameter-set public key length.
+ * \return Success or an input/length/parameter validation error.
+ */
+QSC_EXPORT_API qsc_asn1_status qsc_x509_spki_initialize_slh_dsa(qsc_x509_subject_public_key_info* spki, qsc_x509_pqc_parameter_set parameterset,
+	const uint8_t* publickey, size_t publickeylen);
+
 QSC_CPLUSPLUS_ENABLED_END
 
 #endif

@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509crl.h"
 #include "encoding.h"
 #include "memutils.h"
@@ -488,212 +539,228 @@ static void x509_crl_copy_to_builder(const qsc_x509_crl* crl, qsc_x509_crl_build
     }
 }
 
+/*!
+ * \brief Encode a decoded CRL object as DER.
+ * \param crl: [const][struct] The source CRL object.
+ * \param output: The destination buffer receiving the DER encoded CRL.
+ * \param outputlen: The input capacity of \p output and, on success, the number of bytes written.
+ * \return [enum] Returns a qsc_asn1_status code indicating encode success or failure.
+ */
 qsc_asn1_status qsc_x509_crl_encode_der(const qsc_x509_crl* crl, uint8_t* output, size_t* outputlen)
 {
-    QSC_ASSERT(crl != NULL);
-    QSC_ASSERT(outputlen != NULL);
+	uint8_t tbs[QSC_X509_CRL_TBS_MAX];
+	size_t tbslen = sizeof(tbs);
+	qsc_x509_crl_builder* builder;
+	qsc_asn1_status status;
 
-    uint8_t tbs[QSC_X509_CRL_WRITE_MAX] = { 0U };
-    uint8_t content[QSC_X509_CRL_WRITE_MAX] = { 0U };
-    qsc_x509_crl_builder* builder;
-    qsc_asn1_status status;
-    size_t tbslen;
-    size_t pos;
-    size_t len;
+	if (crl == NULL || outputlen == NULL || crl->signature == NULL || crl->signaturelen == 0U ||
+		crl->revokedcount > QSC_X509_CRL_REVOKED_MAX || crl->extensions.count > QSC_X509_EXTENSIONS_MAX)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    builder = (qsc_x509_crl_builder*)NULL;
+	builder = (qsc_x509_crl_builder*)qsc_memutils_malloc(sizeof(*builder));
 
-    if (crl == (const qsc_x509_crl*)NULL || outputlen == (size_t*)NULL)
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else if (crl->signaturelen == 0U)
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        builder = (qsc_x509_crl_builder*)qsc_memutils_malloc(sizeof(qsc_x509_crl_builder));
+	if (builder == NULL)
+	{
+		return QSC_ASN1_STATUS_FAILURE;
+	}
 
-        if (builder == (qsc_x509_crl_builder*)NULL)
-        {
-            status = QSC_ASN1_STATUS_FAILURE;
-        }
-        else
-        {
-            x509_crl_copy_to_builder(crl, builder);
-            tbslen = sizeof(tbs);
-            status = qsc_x509_crl_builder_encode_tbs_der(builder, tbs, &tbslen);
+	x509_crl_copy_to_builder(crl, builder);
+	status = qsc_x509_crl_builder_encode_tbs_der(builder, tbs, &tbslen);
+	qsc_x509_crl_builder_clear(builder);
+	qsc_memutils_alloc_free(builder);
 
-            if (status == QSC_ASN1_STATUS_SUCCESS)
-            {
-                pos = 0U;
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_write_signed_value(&crl->signaturealgorithm, tbs, tbslen, crl->signature,
+			crl->signaturelen, crl->signatureunusedbits, output, outputlen);
+	}
 
-                if ((sizeof(content) - pos) < tbslen)
-                {
-                    status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-                }
-                else
-                {
-                    qsc_memutils_copy(content + pos, tbs, tbslen);
-                    pos += tbslen;
-                    len = sizeof(content) - pos;
-                    status = qsc_x509_write_algorithm_identifier(&crl->signaturealgorithm, content + pos, &len);
-
-                    if (status == QSC_ASN1_STATUS_SUCCESS)
-                    {
-                        pos += len;
-                        len = sizeof(content) - pos;
-                        status = qsc_x509_write_bit_string(crl->signature, crl->signaturelen, crl->signatureunusedbits, content + pos, &len);
-
-                        if (status == QSC_ASN1_STATUS_SUCCESS)
-                        {
-                            pos += len;
-                            status = qsc_x509_write_sequence(content, pos, output, outputlen);
-                        }
-                    }
-                }
-            }
-
-            qsc_x509_crl_builder_clear(builder);
-            qsc_memutils_alloc_free(builder);
-        }
-    }
-
-    return status;
+	return status;
 }
 
+/*! \brief Decode a disjoint or temporarily detached DER input.
+ * \param der: Borrowed DER bytes, kept live by the public entry point.
+ * \param derlen: Available bytes.
+ * \param crl: Initialized destination, exclusively accessed.
+ * \return ASN.1 decoding status.
+ */
+static qsc_asn1_status x509_crl_decode_der_input(const uint8_t* der, size_t derlen, qsc_x509_crl* crl)
+{
+	QSC_ASSERT(der != NULL);
+	QSC_ASSERT(crl != NULL);
+
+	qsc_asn1_bit_string bs = { 0 };
+	qsc_encoding_ber_element* root;
+	const qsc_encoding_ber_element* child;
+	uint8_t* dercopy;
+	const uint8_t* tbsraw;
+	size_t tbsrawlen;
+	ptrdiff_t tbsoffset;
+	qsc_asn1_status status;
+
+	status = QSC_ASN1_STATUS_FAILURE;
+	root = (qsc_encoding_ber_element*)NULL;
+	child = (const qsc_encoding_ber_element*)NULL;
+	tbsraw = (const uint8_t*)NULL;
+	tbsoffset = 0;
+	dercopy = (uint8_t*)NULL;
+	tbsrawlen = 0U;
+
+	if (der == (const uint8_t*)NULL || crl == (qsc_x509_crl*)NULL)
+	{
+		status = QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		qsc_x509_crl_clear(crl);
+		status = qsc_asn1_der_decode_exact(der, derlen, &root);
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_der_get_child_region(der, derlen, 0U, &tbsraw, &tbsrawlen);
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			tbsoffset = (ptrdiff_t)(tbsraw - der);
+
+			if (tbsoffset < 0 || (size_t)tbsoffset >= derlen || tbsrawlen > (derlen - (size_t)tbsoffset))
+			{
+				status = QSC_ASN1_STATUS_INVALID_ENCODING;
+			}
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			dercopy = (uint8_t*)qsc_memutils_malloc(derlen);
+
+			if (dercopy == (uint8_t*)NULL)
+			{
+				status = QSC_ASN1_STATUS_FAILURE;
+			}
+			else
+			{
+				qsc_memutils_copy(dercopy, der, derlen);
+			}
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_require_sequence(root, 3U, 3U);
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			child = qsc_asn1_get_child(root, 0U);
+
+			if (child == (const qsc_encoding_ber_element*)NULL)
+			{
+				status = QSC_ASN1_STATUS_NOT_FOUND;
+			}
+			else
+			{
+				crl->tbsdata = dercopy + (size_t)tbsoffset;
+				crl->tbsdatalen = tbsrawlen;
+				status = x509_crl_decode_tbs(child, crl);
+			}
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			child = qsc_asn1_get_child(root, 1U);
+			status = qsc_x509_signature_algorithm_decode(child, &crl->signaturealgorithm);
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			child = qsc_asn1_get_child(root, 2U);
+			status = qsc_asn1_decode_bit_string(child, &bs);
+
+			if (status == QSC_ASN1_STATUS_SUCCESS)
+			{
+				if (bs.length == 0U)
+				{
+					status = QSC_ASN1_STATUS_INVALID_LENGTH;
+				}
+				else if (bs.length > QSC_X509_SIGNATURE_MAX || bs.length >= derlen)
+				{
+					status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+				}
+				else
+				{
+					/* Strict DER and the three-child sequence place the signature at the end. */
+					crl->signature = dercopy + (derlen - bs.length);
+					crl->signaturelen = bs.length;
+					crl->signatureunusedbits = bs.unused;
+				}
+			}
+		}
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			crl->der = dercopy;
+			crl->derlen = derlen;
+			dercopy = (uint8_t*)NULL;
+		}
+
+		if (root != (qsc_encoding_ber_element*)NULL)
+		{
+			qsc_encoding_ber_free_element(root);
+		}
+
+		if (status != QSC_ASN1_STATUS_SUCCESS && dercopy != (uint8_t*)NULL)
+		{
+			qsc_memutils_secure_erase(dercopy, derlen);
+			qsc_memutils_alloc_free(dercopy);
+			qsc_memutils_clear(crl, sizeof(*crl));
+		}
+	}
+
+	return status;
+}
+
+/*!
+ * \brief Decode a DER encoded X.509 CRL.
+ * \param der: [const] The input DER encoded CRL buffer.
+ * \param derlen: The length of the input DER buffer in bytes.
+ * \param crl: [struct] The destination decoded CRL object.
+ * \return [enum] Returns a qsc_asn1_status code indicating decode success or failure.
+ * \note Zero-initialize the destination before first use. Successful decode retains its own DER.
+ * The signed region and signature borrow that allocation until clear or replacement.
+ * The current complete owned DER is a valid input for re-decoding. Other input must be disjoint.
+ */
 qsc_asn1_status qsc_x509_crl_decode_der(const uint8_t* der, size_t derlen, qsc_x509_crl* crl)
 {
-    QSC_ASSERT(der != NULL);
-    QSC_ASSERT(crl != NULL);
+	const uint8_t* previous = NULL;
+	qsc_asn1_status status;
 
-    qsc_asn1_bit_string bs = { 0 };
-    qsc_encoding_ber_element* root;
-    const qsc_encoding_ber_element* child;
-    uint8_t* dercopy;
-    const uint8_t* tbsraw;
-    size_t tbsrawlen;
-    ptrdiff_t tbsoffset;
-    qsc_asn1_status status;
+	if (crl == NULL || der == NULL || derlen == 0U)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    status = QSC_ASN1_STATUS_FAILURE;
-    root = (qsc_encoding_ber_element*)NULL;
-    child = (const qsc_encoding_ber_element*)NULL;
-    tbsraw = (const uint8_t*)NULL;
-    tbsoffset = 0;
-    dercopy = (uint8_t*)NULL;
-    tbsrawlen = 0U;
+	if (crl->der == der)
+	{
+		if (derlen != crl->derlen)
+		{
+			return QSC_ASN1_STATUS_INVALID_LENGTH;
+		}
 
-    if (der == (const uint8_t*)NULL || crl == (qsc_x509_crl*)NULL)
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        qsc_x509_crl_clear(crl);
-        status = qsc_asn1_der_decode_exact(der, derlen, &root);
+		/* Keep the input alive while the decoder replaces the destination. */
+		previous = crl->der;
+		crl->der = NULL;
+	}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_der_get_child_region(der, derlen, 0U, &tbsraw, &tbsrawlen);
-        }
+	status = x509_crl_decode_der_input(der, derlen, crl);
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            tbsoffset = (ptrdiff_t)(tbsraw - der);
+	if (previous != NULL)
+	{
+		qsc_memutils_alloc_free((void*)previous);
+	}
 
-            if (tbsoffset < 0 || (size_t)tbsoffset >= derlen || tbsrawlen > (derlen - (size_t)tbsoffset))
-            {
-                status = QSC_ASN1_STATUS_INVALID_ENCODING;
-            }
-        }
-
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            dercopy = (uint8_t*)qsc_memutils_malloc(derlen);
-
-            if (dercopy == (uint8_t*)NULL)
-            {
-                status = QSC_ASN1_STATUS_FAILURE;
-            }
-            else
-            {
-                qsc_memutils_copy(dercopy, der, derlen);
-            }
-        }
-
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_require_sequence(root, 3U, 3U);
-        }
-
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            child = qsc_asn1_get_child(root, 0U);
-
-            if (child == (const qsc_encoding_ber_element*)NULL)
-            {
-                status = QSC_ASN1_STATUS_NOT_FOUND;
-            }
-            else
-            {
-                crl->tbsdata = dercopy + (size_t)tbsoffset;
-                crl->tbsdatalen = tbsrawlen;
-                status = x509_crl_decode_tbs(child, crl);
-            }
-        }
-
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            child = qsc_asn1_get_child(root, 1U);
-            status = qsc_x509_signature_algorithm_decode(child, &crl->signaturealgorithm);
-        }
-
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            child = qsc_asn1_get_child(root, 2U);
-            status = qsc_asn1_decode_bit_string(child, &bs);
-
-            if (status == QSC_ASN1_STATUS_SUCCESS)
-            {
-                if (bs.length == 0U)
-                {
-                    status = QSC_ASN1_STATUS_INVALID_LENGTH;
-                }
-                else if (bs.length > sizeof(crl->signature))
-                {
-                    status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-                }
-                else
-                {
-                    qsc_memutils_copy(crl->signature, bs.data, bs.length);
-                    crl->signaturelen = bs.length;
-                    crl->signatureunusedbits = bs.unused;
-                }
-            }
-        }
-
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            crl->der = dercopy;
-            crl->derlen = derlen;
-            dercopy = (uint8_t*)NULL;
-        }
-
-        if (root != (qsc_encoding_ber_element*)NULL)
-        {
-            qsc_encoding_ber_free_element(root);
-        }
-
-        if (status != QSC_ASN1_STATUS_SUCCESS && dercopy != (uint8_t*)NULL)
-        {
-            qsc_memutils_secure_erase(dercopy, derlen);
-            qsc_memutils_alloc_free(dercopy);
-        }
-    }
-
-    return status;
+	return status;
 }
 
 bool qsc_x509_crl_is_current(const qsc_x509_crl* crl, const qsc_asn1_time* now)
@@ -799,70 +866,84 @@ bool qsc_x509_certificate_is_revoked_by_crl(const qsc_x509_certificate* certific
     return res;
 }
 
+/*!
+ * \brief Verify a decoded CRL against an issuer certificate.
+ * \param crl: [const][struct] The decoded CRL to verify.
+ * \param issuer: [const][struct] The issuer certificate expected to have signed the CRL.
+ * \param now: [const][struct] The evaluation time used for thisUpdate and nextUpdate checks.
+ * \param callback: The caller supplied CRL signature verification callback.
+ * \param state: Caller-defined opaque state passed through to \p callback.
+ * \return [enum] Returns a \ref qsc_x509_crl_verify_status_t result code.
+ */
 qsc_x509_crl_verify_status qsc_x509_crl_verify(const qsc_x509_crl* crl, const qsc_x509_certificate* issuer, const qsc_asn1_time* now, qsc_x509_crl_signature_verify_callback callback, void* state)
 {
-    QSC_ASSERT(crl != NULL);
-    QSC_ASSERT(issuer != NULL);
-    QSC_ASSERT(now != NULL);
+	QSC_ASSERT(crl != NULL);
+	QSC_ASSERT(issuer != NULL);
+	QSC_ASSERT(now != NULL);
 
-    qsc_x509_crl_verify_status status;
+	qsc_x509_crl_verify_status status;
 
-    status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
+	status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
 
-    if (crl == (const qsc_x509_crl*)NULL || issuer == (const qsc_x509_certificate*)NULL || now == (const qsc_asn1_time*)NULL || callback == (qsc_x509_crl_signature_verify_callback)NULL)
-    {
-        status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        status = qsc_x509_crl_check_algorithms(crl);
+	if (crl == (const qsc_x509_crl*)NULL || issuer == (const qsc_x509_certificate*)NULL || now == (const qsc_asn1_time*)NULL || callback == (qsc_x509_crl_signature_verify_callback)NULL)
+	{
+		status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		if (crl->signature == NULL || crl->signaturelen == 0U)
+		{
+			return QSC_X509_CRL_VERIFY_STATUS_SIGNATURE_REJECTED;
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            status = x509_crl_check_critical_extension_support(crl);
-        }
+		status = qsc_x509_crl_check_algorithms(crl);
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            if (qsc_x509_name_equals(&crl->issuer, &issuer->subject) == false)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_ISSUER_MISMATCH;
-            }
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			status = x509_crl_check_critical_extension_support(crl);
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            if (qsc_x509_time_compare(now, &crl->thisupdate) < 0)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_NOT_YET_VALID;
-            }
-            else if (crl->nextupdate_present == true && qsc_x509_time_compare(now, &crl->nextupdate) > 0)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_EXPIRED;
-            }
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			if (qsc_x509_name_equals(&crl->issuer, &issuer->subject) == false)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_ISSUER_MISMATCH;
+			}
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            if (issuer->extensions.keyusage.present == true)
-            {
-                if ((issuer->extensions.keyusage.bits & QSC_X509_KEY_USAGE_CRL_SIGN) == 0U)
-                {
-                    status = QSC_X509_CRL_VERIFY_STATUS_KEY_USAGE_REJECTED;
-                }
-            }
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			if (qsc_x509_time_compare(now, &crl->thisupdate) < 0)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_NOT_YET_VALID;
+			}
+			else if (crl->nextupdate_present == true && qsc_x509_time_compare(now, &crl->nextupdate) > 0)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_EXPIRED;
+			}
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            if (callback(crl, issuer, state) == false)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_SIGNATURE_REJECTED;
-            }
-        }
-    }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			if (issuer->extensions.keyusage.present == true)
+			{
+				if ((issuer->extensions.keyusage.bits & QSC_X509_KEY_USAGE_CRL_SIGN) == 0U)
+				{
+					status = QSC_X509_CRL_VERIFY_STATUS_KEY_USAGE_REJECTED;
+				}
+			}
+		}
 
-    return status;
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			if (callback(crl, issuer, state) == false)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_SIGNATURE_REJECTED;
+			}
+		}
+	}
+
+	return status;
 }
 
 bool qsc_x509_crl_is_revoked(const qsc_x509_crl* crl, const qsc_x509_certificate* certificate)

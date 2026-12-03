@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509wrap.h"
 #include "fileutils.h"
 #include "memutils.h"
@@ -14,7 +65,6 @@
 
 /* \cond DOXYGEN_NO_DOCUMENT */
 
-#define X509W_VERIFY_BUFFER_MAX (QSC_X509_SIGNATURE_MAX + (2U * QSC_X509_CERTIFICATE_WRITE_MAX))
 
 /* qsc_x509w is intentionally offline-only. Network retrieval helpers are excluded
  * from this translation unit so certificate processing, validation, and TLS bridge
@@ -117,55 +167,86 @@ static bool x509w_profile_requires_future_network_revocation(const qsc_x509w_pro
     return result;
 }
 
-static qsc_x509w_status x509w_read_file(const char* path, uint8_t* data, size_t datacapacity, size_t* datalen)
-{
-    size_t length;
-    qsc_x509w_status status;
-
-    length = 0U;
-    status = QSC_X509W_STATUS_SUCCESS;
-
-    if (path == NULL || data == NULL || datalen == NULL || datacapacity == 0U)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else if (qsc_fileutils_exists(path) == false)
-    {
-        status = QSC_X509W_STATUS_NOT_FOUND;
-    }
-    else
-    {
-        length = qsc_fileutils_get_size(path);
-
-        if (length == 0U)
-        {
-            status = QSC_X509W_STATUS_IO_ERROR;
-        }
-        else if (length > datacapacity)
-        {
-            status = QSC_X509W_STATUS_BUFFER_TOO_SMALL;
-        }
-        else
-        {
-            length = qsc_fileutils_copy_file_to_object(path, data, length);
-            if (length == 0U)
-            {
-                status = QSC_X509W_STATUS_IO_ERROR;
-            }
-            else
-            {
-                *datalen = length;
-            }
-        }
-    }
-
-    return status;
-}
-
 static bool x509w_is_pem(const uint8_t* data, size_t datalen)
 {
     return (data != NULL && datalen >= 10U && memcmp(data, "-----BEGIN", 10U) == 0);
 }
+
+/*!
+ * \brief Read one DER object or a count-bounded PEM bundle from one binary file handle.
+ * \param path: Path to the input file.
+ * \param count: Maximum permitted number of PEM blocks.
+ * \param data: Receives owned bytes on success, otherwise NULL. Erase secret input before releasing.
+ * \param datalen: Receives the exact size, otherwise zero.
+ * \return A wrapper status. Short reads, growth, empty input and over-limit files fail.
+ */
+static qsc_x509w_status x509w_read_file(const char* path, size_t count, uint8_t** data, size_t* datalen)
+{
+	FILE* file;
+	long end;
+	size_t length;
+	uint8_t* buffer;
+	qsc_x509w_status status;
+
+	*data = NULL;
+	*datalen = 0U;
+
+	if (path == NULL || count == 0U || count > SIZE_MAX / QSC_X509_PEM_TEXT_MAX)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
+
+	file = qsc_fileutils_open(path, qsc_fileutils_mode_read, true);
+
+	if (file == NULL)
+	{
+		return qsc_fileutils_exists(path) ? QSC_X509W_STATUS_IO_ERROR : QSC_X509W_STATUS_NOT_FOUND;
+	}
+
+	status = QSC_X509W_STATUS_IO_ERROR;
+
+	if (fseek(file, 0L, SEEK_END) == 0 && (end = ftell(file)) > 0L && fseek(file, 0L, SEEK_SET) == 0)
+	{
+		length = (size_t)end;
+
+		if (length > count * QSC_X509_PEM_TEXT_MAX)
+		{
+			status = QSC_X509W_STATUS_BUFFER_TOO_SMALL;
+		}
+		else
+		{
+			buffer = (uint8_t*)qsc_memutils_malloc(length);
+
+			if (buffer != NULL)
+			{
+				if (fread(buffer, 1U, length, file) == length && fgetc(file) == EOF && ferror(file) == 0)
+				{
+					if (length <= QSC_X509_PEM_DER_MAX || x509w_is_pem(buffer, length))
+					{
+						*data = buffer;
+						*datalen = length;
+						status = QSC_X509W_STATUS_SUCCESS;
+					}
+					else
+					{
+						status = QSC_X509W_STATUS_BUFFER_TOO_SMALL;
+					}
+				}
+
+				if (status != QSC_X509W_STATUS_SUCCESS)
+				{
+					qsc_memutils_secure_erase(buffer, length);
+					qsc_memutils_alloc_free(buffer);
+				}
+			}
+		}
+	}
+
+	qsc_fileutils_close(file);
+	return status;
+}
+
+
 
 static qsc_x509w_status x509w_map_asn1_status(qsc_asn1_status status)
 {
@@ -185,91 +266,86 @@ static qsc_x509w_status x509w_map_asn1_status(qsc_asn1_status status)
     return res;
 }
 
+/*!
+ * \brief Clone the certificate DER or copy the separately supplied signature of a manual certificate.
+ * \param source: Live source certificate, disjoint from the destination.
+ * \param destination: Initialized destination. Release owned storage with qsc_x509_certificate_clear().
+ * \return ASN.1 status. Allocation or decoding can fail.
+ */
 static qsc_asn1_status x509w_certificate_clone_owned(const qsc_x509_certificate* source, qsc_x509_certificate* destination)
 {
-    uint8_t* dercopy;
-    size_t derlen;
-    size_t i;
-    qsc_asn1_status status;
+	uint8_t* dercopy;
+	size_t derlen;
+	uint8_t* signature;
+	qsc_asn1_status status;
 
-    dercopy = (uint8_t*)NULL;
-    derlen = 0U;
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
+	dercopy = (uint8_t*)NULL;
+	derlen = 0U;
+	status = QSC_ASN1_STATUS_INVALID_INPUT;
 
-    if (source != (const qsc_x509_certificate*)NULL && destination != (qsc_x509_certificate*)NULL)
-    {
-        if (source->der != (const uint8_t*)NULL && source->derlen != 0U)
-        {
-            derlen = source->derlen;
-            dercopy = (uint8_t*)qsc_memutils_malloc(derlen);
+	if (source != (const qsc_x509_certificate*)NULL && destination != (qsc_x509_certificate*)NULL)
+	{
+		if (source->der != (const uint8_t*)NULL && source->derlen != 0U)
+		{
+			derlen = source->derlen;
+			dercopy = (uint8_t*)qsc_memutils_malloc(derlen);
 
-            if (dercopy == (uint8_t*)NULL)
-            {
-                status = QSC_ASN1_STATUS_FAILURE;
-            }
-            else
-            {
-                qsc_memutils_copy(dercopy, source->der, derlen);
-                status = qsc_x509_certificate_decode_der(dercopy, derlen, destination);
+			if (dercopy == (uint8_t*)NULL)
+			{
+				status = QSC_ASN1_STATUS_FAILURE;
+			}
+			else
+			{
+				qsc_memutils_copy(dercopy, source->der, derlen);
+				status = qsc_x509_certificate_decode_der(dercopy, derlen, destination);
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    destination->derowned = true;
-                }
-                else
-                {
-                    qsc_x509_certificate_clear(destination);
-                    qsc_memutils_secure_erase(dercopy, derlen);
-                    qsc_memutils_alloc_free(dercopy);
-                }
-            }
-        }
-        else
-        {
-            qsc_memutils_copy(destination, source, sizeof(qsc_x509_certificate));
-            destination->tbsdata = (const uint8_t*)NULL;
-            destination->tbsdatalen = 0U;
-            destination->der = (const uint8_t*)NULL;
-            destination->derlen = 0U;
-            destination->derowned = false;
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					destination->derowned = true;
+				}
+				else
+				{
+					qsc_x509_certificate_clear(destination);
+					qsc_memutils_secure_erase(dercopy, derlen);
+					qsc_memutils_alloc_free(dercopy);
+				}
+			}
+		}
+		else
+		{
+			signature = NULL;
 
-            for (i = 0U; i < destination->extensions.count; ++i)
-            {
-                if (destination->extensions.entries[i].rawextnvalue.data != (const uint8_t*)NULL)
-                {
-                    destination->extensions.entries[i].rawextnvalue.data = destination->extensions.entries[i].value;
-                    destination->extensions.entries[i].rawextnvalue.length = destination->extensions.entries[i].valuelen;
-                    destination->extensions.entries[i].rawextnvalue.storage = QSC_X509_STORAGE_CLASS_BORROWED;
-                }
-            }
+			if (source->signaturelen != 0U)
+			{
+				if (source->signature == NULL || source->signaturelen > QSC_X509_SIGNATURE_MAX)
+				{
+					return QSC_ASN1_STATUS_INVALID_INPUT;
+				}
 
-            status = QSC_ASN1_STATUS_SUCCESS;
-        }
-    }
+				signature = (uint8_t*)qsc_memutils_malloc(source->signaturelen);
 
-    return status;
+				if (signature == NULL)
+				{
+					return QSC_ASN1_STATUS_FAILURE;
+				}
+
+				qsc_memutils_copy(signature, source->signature, source->signaturelen);
+			}
+
+			qsc_x509_certificate_clear(destination);
+			qsc_x509_certificate_copy_borrowed(destination, source);
+			destination->tbsdata = NULL;
+			destination->tbsdatalen = 0U;
+			destination->signature = signature;
+			destination->signaturestorage = QSC_X509_STORAGE_CLASS_OWNED;
+			status = QSC_ASN1_STATUS_SUCCESS;
+		}
+	}
+
+	return status;
 }
 
-static qsc_asn1_status x509w_certificate_ensure_owned(qsc_x509_certificate* certificate)
-{
-    qsc_asn1_status status;
 
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
-
-    if (certificate != (qsc_x509_certificate*)NULL)
-    {
-        if (certificate->derowned == true)
-        {
-            status = QSC_ASN1_STATUS_SUCCESS;
-        }
-        else
-        {
-            status = x509w_certificate_clone_owned(certificate, certificate);
-        }
-    }
-
-    return status;
-}
 
 static qsc_asn1_status x509w_crl_clone_owned(const qsc_x509_crl* source, qsc_x509_crl* destination)
 {
@@ -443,255 +519,265 @@ static qsc_asn1_status x509w_resolve_crl(const qsc_x509_certificate* certificate
     return status;
 }
 
+/*!
+ * \brief Build and verify a path against a trust store using the supplied validation profile.
+ * \param certificates: Borrowed leaf-first certificate array, live through verification.
+ * \param certificatecount: Number of available certificates.
+ * \param store: Borrowed trust anchors and local revocation data.
+ * \param profile: Verification configuration for the operation.
+ * \param result: Optional caller-owned result receiving the status and diagnostics.
+ * \return Wrapper status identifying the outcome of chain construction and verification.
+ */
 static qsc_x509w_status x509w_verify_chain_internal(const qsc_x509_certificate* certificates, size_t certificatecount, const qsc_x509w_trust_store* store, const qsc_x509w_profile* profile, qsc_x509w_result* result)
 {
-    qsc_x509_certificate* built;
-    qsc_x509_chain chain = { 0 };
-    qsc_x509_verify_options options = { 0 };
-    qsc_x509_revocation_options revocation = { 0 };
-    qsc_x509_verify_state verifystate = { 0 };
-    qsc_x509_verify_status vstatus;
-    qsc_x509w_status status;
-    qsc_x509_time currenttime = { 0 };
-    const qsc_x509_time* validationtime;
-    uint8_t* verifybuffer;
-    bool verifyperformed;
+	qsc_x509_certificate* built;
+	qsc_x509_chain chain = { 0 };
+	qsc_x509_verify_options options = { 0 };
+	qsc_x509_revocation_options revocation = { 0 };
+	qsc_x509_verify_state verifystate = { 0 };
+	qsc_x509_verify_status vstatus;
+	qsc_x509w_status status;
+	qsc_x509_time currenttime = { 0 };
+	const qsc_x509_time* validationtime;
+	uint8_t* verifybuffer;
+	size_t workspace = 0U;
+	bool verifyperformed;
 
-    built = (qsc_x509_certificate*)NULL;
-    verifybuffer = (uint8_t*)NULL;
-    verifyperformed = false;
+	built = (qsc_x509_certificate*)NULL;
+	verifybuffer = (uint8_t*)NULL;
+	verifyperformed = false;
 
-    status = QSC_X509W_STATUS_SUCCESS;
-    validationtime = NULL;
-    vstatus = QSC_X509_VERIFY_STATUS_INVALID_INPUT;
+	status = QSC_X509W_STATUS_SUCCESS;
+	validationtime = NULL;
+	vstatus = QSC_X509_VERIFY_STATUS_INVALID_INPUT;
 
-    if (result != NULL)
-    {
-        qsc_x509w_result_initialize(result);
-    }
+	if (result != NULL)
+	{
+		qsc_x509w_result_initialize(result);
+	}
 
-    if (certificates == NULL || certificatecount == 0U || certificatecount > QSC_X509W_CHAIN_MAX || store == NULL || profile == NULL)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        if (profile->validationtime != NULL)
-        {
-            validationtime = profile->validationtime;
-        }
-        else
-        {
-            status = x509w_current_utc_time_internal(&currenttime);
-            validationtime = &currenttime;
-        }
-    }
+	if (certificates == NULL || certificatecount == 0U || certificatecount > QSC_X509W_CHAIN_MAX || store == NULL || profile == NULL)
+	{
+		status = QSC_X509W_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		if (profile->validationtime != NULL)
+		{
+			validationtime = profile->validationtime;
+		}
+		else
+		{
+			status = x509w_current_utc_time_internal(&currenttime);
+			validationtime = &currenttime;
+		}
+	}
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        verifybuffer = (uint8_t*)qsc_memutils_malloc(X509W_VERIFY_BUFFER_MAX);
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		built = (qsc_x509_certificate*)qsc_memutils_malloc(sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
 
-        if (verifybuffer == (uint8_t*)NULL)
-        {
-            status = QSC_X509W_STATUS_INVALID_INPUT;
-        }
-        else
-        {
-            qsc_memutils_clear(verifybuffer, X509W_VERIFY_BUFFER_MAX);
-        }
-    }
+		if (built == (qsc_x509_certificate*)NULL)
+		{
+			status = QSC_X509W_STATUS_INVALID_INPUT;
+		}
+		else
+		{
+			qsc_memutils_clear(built, sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        built = (qsc_x509_certificate*)qsc_memutils_malloc(sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
+			vstatus = qsc_x509_chain_build(&certificates[0U],
+				(certificatecount > 1U) ? &certificates[1U] : NULL,
+				(certificatecount > 1U) ? (certificatecount - 1U) : 0U,
+				&store->store,
+				built,
+				QSC_X509W_CHAIN_MAX,
+				&chain);
+		}
 
-        if (built == (qsc_x509_certificate*)NULL)
-        {
-            status = QSC_X509W_STATUS_INVALID_INPUT;
-        }
-        else
-        {
-            qsc_memutils_clear(built, sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
+		if (status == QSC_X509W_STATUS_SUCCESS && vstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
+		{
+			status = QSC_X509W_STATUS_CHAIN_BUILD_ERROR;
+			if (result != NULL)
+			{
+				result->failuredepth = 0U;
+				x509w_result_apply_verify_status(result, vstatus);
+				x509w_result_set_status(result, status, QSC_X509W_STAGE_CHAIN_BUILD, "certificate chain build failed");
+			}
+		}
+		else if (result != NULL)
+		{
+			result->chainbuilt = true;
+		}
+	}
 
-            vstatus = qsc_x509_chain_build(&certificates[0U],
-                (certificatecount > 1U) ? &certificates[1U] : NULL,
-                (certificatecount > 1U) ? (certificatecount - 1U) : 0U,
-                &store->store,
-                built,
-                QSC_X509W_CHAIN_MAX,
-                &chain);
-        }
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		qsc_x509_verify_options_initialize(&options);
+		options.purpose = profile->purpose;
+		options.rejectunsupportedcriticalextensions = profile->rejectunsupportedcriticalextensions;
 
-        if (status == QSC_X509W_STATUS_SUCCESS && vstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
-        {
-            status = QSC_X509W_STATUS_CHAIN_BUILD_ERROR;
-            if (result != NULL)
-            {
-                result->failuredepth = 0U;
-                x509w_result_apply_verify_status(result, vstatus);
-                x509w_result_set_status(result, status, QSC_X509W_STAGE_CHAIN_BUILD, "certificate chain build failed");
-            }
-        }
-        else if (result != NULL)
-        {
-            result->chainbuilt = true;
-        }
-    }
+		if (result != NULL)
+		{
+			result->aiaavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
+			result->ocspavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
+			result->aiahintpresent = (profile->aiaissuerpolicy != QSC_X509W_LOCATOR_POLICY_DISABLED);
+			result->ocsphintpresent = (profile->ocsppolicy != QSC_X509W_LOCATOR_POLICY_DISABLED ||
+				profile->revocationmode == QSC_X509W_REVOCATION_MODE_OCSP_IF_PRESENT ||
+				profile->revocationmode == QSC_X509W_REVOCATION_MODE_OCSP_REQUIRED ||
+				profile->revocationmode == QSC_X509W_REVOCATION_MODE_CRL_OR_OCSP_REQUIRED ||
+				profile->revocationmode == QSC_X509W_REVOCATION_MODE_CRL_AND_OCSP_REQUIRED);
+		}
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        qsc_x509_verify_options_initialize(&options);
-        options.purpose = profile->purpose;
-        options.rejectunsupportedcriticalextensions = profile->rejectunsupportedcriticalextensions;
+		if (x509w_profile_revocation_uses_local_crl(profile) == true && store->crlcount != 0U)
+		{
+			qsc_x509_revocation_options_initialize(&revocation);
+			revocation.mode = (profile->revocationmode == QSC_X509W_REVOCATION_MODE_CRL_IF_PRESENT) ?
+				QSC_X509_REVOCATION_MODE_BEST_EFFORT : QSC_X509_REVOCATION_MODE_REQUIRE_VALID_CRL;
+			revocation.resolver = x509w_resolve_crl;
+			revocation.verifycallback = qsc_x509_qsc_crl_signature_verify;
+			revocation.resolvercontext = (void*)store;
+			revocation.verifycontext = &verifystate;
+			options.revocation = &revocation;
 
-        if (result != NULL)
-        {
-            result->aiaavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
-            result->ocspavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
-            result->aiahintpresent = (profile->aiaissuerpolicy != QSC_X509W_LOCATOR_POLICY_DISABLED);
-            result->ocsphintpresent = (profile->ocsppolicy != QSC_X509W_LOCATOR_POLICY_DISABLED ||
-                profile->revocationmode == QSC_X509W_REVOCATION_MODE_OCSP_IF_PRESENT ||
-                profile->revocationmode == QSC_X509W_REVOCATION_MODE_OCSP_REQUIRED ||
-                profile->revocationmode == QSC_X509W_REVOCATION_MODE_CRL_OR_OCSP_REQUIRED ||
-                profile->revocationmode == QSC_X509W_REVOCATION_MODE_CRL_AND_OCSP_REQUIRED);
-        }
+			if (result != NULL)
+			{
+				result->revocationsource = QSC_X509W_REVOCATION_SOURCE_CRL;
+				result->revocationstatus = QSC_X509_REVOCATION_STATUS_UNCHECKED;
+				result->aiaavailability = (profile->aiaissuerpolicy == QSC_X509W_LOCATOR_POLICY_DISABLED) ? QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
+				result->ocspavailability = (profile->ocsppolicy == QSC_X509W_LOCATOR_POLICY_DISABLED) ? QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
+			}
+		}
+		else if (x509w_profile_requires_supported_revocation(profile) == true)
+		{
+			status = QSC_X509W_STATUS_VERIFY_ERROR;
 
-        if (x509w_profile_revocation_uses_local_crl(profile) == true && store->crlcount != 0U)
-        {
-            qsc_x509_revocation_options_initialize(&revocation);
-            revocation.mode = (profile->revocationmode == QSC_X509W_REVOCATION_MODE_CRL_IF_PRESENT) ?
-                QSC_X509_REVOCATION_MODE_BEST_EFFORT : QSC_X509_REVOCATION_MODE_REQUIRE_VALID_CRL;
-            revocation.resolver = x509w_resolve_crl;
-            revocation.verifycallback = qsc_x509_qsc_crl_signature_verify;
-            revocation.resolvercontext = (void*)store;
-            revocation.verifycontext = &verifystate;
-            options.revocation = &revocation;
+			if (result != NULL)
+			{
+				result->revocationstatus = QSC_X509_REVOCATION_STATUS_UNCHECKED;
+				result->revocationsource = QSC_X509W_REVOCATION_SOURCE_NONE;
+				x509w_result_set_status(result, status, QSC_X509W_STAGE_REVOCATION, "required CRL revocation data is unavailable");
+			}
+		}
+		else if (x509w_profile_requires_future_network_revocation(profile) == true && result != NULL)
+		{
+			result->aiaavailability = (profile->aiaissuerpolicy == QSC_X509W_LOCATOR_POLICY_DISABLED) ? QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
+			result->ocspavailability = (profile->ocsppolicy == QSC_X509W_LOCATOR_POLICY_DISABLED &&
+				profile->revocationmode != QSC_X509W_REVOCATION_MODE_OCSP_IF_PRESENT &&
+				profile->revocationmode != QSC_X509W_REVOCATION_MODE_OCSP_REQUIRED &&
+				profile->revocationmode != QSC_X509W_REVOCATION_MODE_CRL_OR_OCSP_REQUIRED &&
+				profile->revocationmode != QSC_X509W_REVOCATION_MODE_CRL_AND_OCSP_REQUIRED) ?
+				QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
+		}
 
-            if (result != NULL)
-            {
-                result->revocationsource = QSC_X509W_REVOCATION_SOURCE_CRL;
-                result->revocationstatus = QSC_X509_REVOCATION_STATUS_UNCHECKED;
-                result->aiaavailability = (profile->aiaissuerpolicy == QSC_X509W_LOCATOR_POLICY_DISABLED) ? QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
-                result->ocspavailability = (profile->ocsppolicy == QSC_X509W_LOCATOR_POLICY_DISABLED) ? QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
-            }
-        }
-        else if (x509w_profile_requires_supported_revocation(profile) == true)
-        {
-            status = QSC_X509W_STATUS_VERIFY_ERROR;
+		if (status == QSC_X509W_STATUS_SUCCESS)
+		{
+			workspace = qsc_x509_chain_verification_workspace_size(&chain, store->crls, options.revocation == NULL ? 0U : store->crlcount);
 
-            if (result != NULL)
-            {
-                result->revocationstatus = QSC_X509_REVOCATION_STATUS_UNCHECKED;
-                result->revocationsource = QSC_X509W_REVOCATION_SOURCE_NONE;
-                x509w_result_set_status(result, status, QSC_X509W_STAGE_REVOCATION, "required CRL revocation data is unavailable");
-            }
-        }
-        else if (x509w_profile_requires_future_network_revocation(profile) == true && result != NULL)
-        {
-            result->aiaavailability = (profile->aiaissuerpolicy == QSC_X509W_LOCATOR_POLICY_DISABLED) ? QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
-            result->ocspavailability = (profile->ocsppolicy == QSC_X509W_LOCATOR_POLICY_DISABLED &&
-                profile->revocationmode != QSC_X509W_REVOCATION_MODE_OCSP_IF_PRESENT &&
-                profile->revocationmode != QSC_X509W_REVOCATION_MODE_OCSP_REQUIRED &&
-                profile->revocationmode != QSC_X509W_REVOCATION_MODE_CRL_OR_OCSP_REQUIRED &&
-                profile->revocationmode != QSC_X509W_REVOCATION_MODE_CRL_AND_OCSP_REQUIRED) ?
-                QSC_X509W_AVAILABILITY_UNCHECKED : QSC_X509W_AVAILABILITY_UNAVAILABLE;
-        }
+			if (workspace != 0U && workspace != SIZE_MAX)
+			{
+				verifybuffer = (uint8_t*)qsc_memutils_malloc(workspace);
+			}
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            qsc_x509_qsc_verify_state_initialize(&verifystate, verifybuffer, X509W_VERIFY_BUFFER_MAX);
-            vstatus = qsc_x509_chain_verify_ex(&chain, &store->store, validationtime, qsc_x509_qsc_signature_verify, &verifystate, &options);
-            status = x509w_map_verify_status(vstatus);
-            verifyperformed = true;
-        }
+			if (workspace == SIZE_MAX || (workspace != 0U && verifybuffer == NULL))
+			{
+				status = QSC_X509W_STATUS_VERIFY_ERROR;
+			}
+			else
+			{
+				qsc_x509_qsc_verify_state_initialize(&verifystate, verifybuffer, workspace);
+				vstatus = qsc_x509_chain_verify_ex(&chain, &store->store, validationtime, qsc_x509_qsc_signature_verify, &verifystate, &options);
+				status = x509w_map_verify_status(vstatus);
+				verifyperformed = true;
+			}
+		}
 
-        if (result != NULL && verifyperformed == true)
-        {
-            result->chainlength = chain.count;
-            result->revocationstatus = (vstatus == QSC_X509_VERIFY_STATUS_REVOKED) ? QSC_X509_REVOCATION_STATUS_REVOKED : ((vstatus == QSC_X509_VERIFY_STATUS_REVOCATION_UNKNOWN) ? QSC_X509_REVOCATION_STATUS_ERROR : QSC_X509_REVOCATION_STATUS_GOOD);
-            
-            if (options.revocation != NULL)
-            {
-                result->revocationsource = QSC_X509W_REVOCATION_SOURCE_CRL;
-                result->aiaavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
-                result->ocspavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
-            }
+		if (result != NULL && verifyperformed == true)
+		{
+			result->chainlength = chain.count;
+			result->revocationstatus = (vstatus == QSC_X509_VERIFY_STATUS_REVOKED) ? QSC_X509_REVOCATION_STATUS_REVOKED : ((vstatus == QSC_X509_VERIFY_STATUS_REVOCATION_UNKNOWN) ? QSC_X509_REVOCATION_STATUS_ERROR : QSC_X509_REVOCATION_STATUS_GOOD);
 
-            x509w_result_apply_verify_status(result, vstatus);
+			if (options.revocation != NULL)
+			{
+				result->revocationsource = QSC_X509W_REVOCATION_SOURCE_CRL;
+				result->aiaavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
+				result->ocspavailability = QSC_X509W_AVAILABILITY_UNCHECKED;
+			}
 
-            if (status != QSC_X509W_STATUS_SUCCESS)
-            {
-                if (vstatus == QSC_X509_VERIFY_STATUS_EXPIRED || vstatus == QSC_X509_VERIFY_STATUS_NOT_YET_VALID)
-                {
-                    x509w_result_set_status(result, status, QSC_X509W_STAGE_TIME, "certificate validity interval rejected");
-                }
-                else if (vstatus == QSC_X509_VERIFY_STATUS_PURPOSE_REJECTED || vstatus == QSC_X509_VERIFY_STATUS_KEY_USAGE_REJECTED)
-                {
-                    x509w_result_set_status(result, status, QSC_X509W_STAGE_PURPOSE, "certificate purpose rejected");
-                }
-                else if (vstatus == QSC_X509_VERIFY_STATUS_REVOKED || vstatus == QSC_X509_VERIFY_STATUS_REVOCATION_UNKNOWN)
-                {
-                    x509w_result_set_status(result, status, QSC_X509W_STAGE_REVOCATION, "certificate revocation check failed");
-                }
-                else if (vstatus == QSC_X509_VERIFY_STATUS_TRUST_NOT_FOUND)
-                {
-                    x509w_result_set_status(result, status, QSC_X509W_STAGE_TRUST, "no trust anchor found");
-                }
-                else
-                {
-                    x509w_result_set_status(result, status, QSC_X509W_STAGE_CHAIN_BUILD, "certificate chain verification failed");
-                }
-            }
-        }
-    }
+			x509w_result_apply_verify_status(result, vstatus);
 
-    if (status == QSC_X509W_STATUS_SUCCESS && profile->hostname != NULL)
-    {
-        qsc_x509_verify_status hstatus;
+			if (status != QSC_X509W_STATUS_SUCCESS)
+			{
+				if (vstatus == QSC_X509_VERIFY_STATUS_EXPIRED || vstatus == QSC_X509_VERIFY_STATUS_NOT_YET_VALID)
+				{
+					x509w_result_set_status(result, status, QSC_X509W_STAGE_TIME, "certificate validity interval rejected");
+				}
+				else if (vstatus == QSC_X509_VERIFY_STATUS_PURPOSE_REJECTED || vstatus == QSC_X509_VERIFY_STATUS_KEY_USAGE_REJECTED)
+				{
+					x509w_result_set_status(result, status, QSC_X509W_STAGE_PURPOSE, "certificate purpose rejected");
+				}
+				else if (vstatus == QSC_X509_VERIFY_STATUS_REVOKED || vstatus == QSC_X509_VERIFY_STATUS_REVOCATION_UNKNOWN)
+				{
+					x509w_result_set_status(result, status, QSC_X509W_STAGE_REVOCATION, "certificate revocation check failed");
+				}
+				else if (vstatus == QSC_X509_VERIFY_STATUS_TRUST_NOT_FOUND)
+				{
+					x509w_result_set_status(result, status, QSC_X509W_STAGE_TRUST, "no trust anchor found");
+				}
+				else
+				{
+					x509w_result_set_status(result, status, QSC_X509W_STAGE_CHAIN_BUILD, "certificate chain verification failed");
+				}
+			}
+		}
+	}
 
-        hstatus = qsc_x509_certificate_check_hostname(&chain.certificates[0], profile->hostname);
+	if (status == QSC_X509W_STATUS_SUCCESS && profile->hostname != NULL)
+	{
+		qsc_x509_verify_status hstatus;
 
-        if (result != NULL)
-        {
-            result->hostnamechecked = true;
-            result->hostnamevalid = (hstatus == QSC_X509_VERIFY_STATUS_SUCCESS);
-        }
+		hstatus = qsc_x509_certificate_check_hostname(&chain.certificates[0], profile->hostname);
 
-        if (hstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
-        {
-            status = x509w_map_verify_status(hstatus);
-            vstatus = hstatus;
-        }
-    }
-    else if (result != NULL)
-    {
-        result->hostnamechecked = false;
-        result->hostnamevalid = false;
-    }
+		if (result != NULL)
+		{
+			result->hostnamechecked = true;
+			result->hostnamevalid = (hstatus == QSC_X509_VERIFY_STATUS_SUCCESS);
+		}
 
-    if (result != NULL)
-    {
-        result->status = status;
-        result->verifystatus = vstatus;
-        result->chainlength = chain.count;
-        if (result->revocationsource == QSC_X509W_REVOCATION_SOURCE_NONE)
-        {
-            result->revocationstatus = (status == QSC_X509W_STATUS_SUCCESS) ? QSC_X509_REVOCATION_STATUS_GOOD : QSC_X509_REVOCATION_STATUS_UNCHECKED;
-        }
-    }
+		if (hstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
+		{
+			status = x509w_map_verify_status(hstatus);
+			vstatus = hstatus;
+		}
+	}
+	else if (result != NULL)
+	{
+		result->hostnamechecked = false;
+		result->hostnamevalid = false;
+	}
 
-    if (verifybuffer != (uint8_t*)NULL)
-    {
-        qsc_memutils_secure_erase(verifybuffer, X509W_VERIFY_BUFFER_MAX);
-        qsc_memutils_alloc_free(verifybuffer);
-    }
+	if (result != NULL)
+	{
+		result->status = status;
+		result->verifystatus = vstatus;
+		result->chainlength = chain.count;
+		if (result->revocationsource == QSC_X509W_REVOCATION_SOURCE_NONE)
+		{
+			result->revocationstatus = (status == QSC_X509W_STATUS_SUCCESS) ? QSC_X509_REVOCATION_STATUS_GOOD : QSC_X509_REVOCATION_STATUS_UNCHECKED;
+		}
+	}
 
-    if (built != (qsc_x509_certificate*)NULL)
-    {
-        qsc_memutils_alloc_free(built);
-    }
+	if (verifybuffer != (uint8_t*)NULL)
+	{
+		qsc_memutils_secure_erase(verifybuffer, workspace);
+		qsc_memutils_alloc_free(verifybuffer);
+	}
 
-    return status;
+	if (built != (qsc_x509_certificate*)NULL)
+	{
+		qsc_memutils_alloc_free(built);
+	}
+
+	return status;
 }
 
 static void x509w_profile_apply_tls_server_defaults(qsc_x509w_profile* profile)
@@ -962,23 +1048,25 @@ void qsc_x509w_server_identity_initialize(qsc_x509w_server_identity* identity)
     }
 }
 
+/*!
+ * \brief Clear a server identity and release its stored material.
+ * \param identity: The server identity to clear.
+ */
 void qsc_x509w_server_identity_clear(qsc_x509w_server_identity* identity)
 {
-    size_t i;
+	size_t i;
 
-    QSC_ASSERT(identity != NULL);
+	QSC_ASSERT(identity != NULL);
 
-    if (identity != NULL)
-    {
-        qsc_x509_certificate_free(&identity->leaf);
+	if (identity != NULL)
+	{
+		for (i = 0U; i < QSC_X509W_CHAIN_MAX && i <= identity->intermediatecount; ++i)
+		{
+			qsc_x509_certificate_free(&identity->certificates[i]);
+		}
 
-        for (i = 0U; i < identity->intermediatecount; ++i)
-        {
-            qsc_x509_certificate_free(&identity->intermediates[i]);
-        }
-
-        qsc_memutils_secure_erase(identity, sizeof(qsc_x509w_server_identity));
-    }
+		qsc_memutils_secure_erase(identity, sizeof(qsc_x509w_server_identity));
+	}
 }
 
 void qsc_x509w_deployment_config_initialize(qsc_x509w_deployment_config* config)
@@ -1008,199 +1096,213 @@ qsc_x509w_status qsc_x509w_current_utc_time(qsc_x509_time* currenttime)
     return x509w_current_utc_time_internal(currenttime);
 }
 
+/*!
+ * \brief Load a certificate from a memory buffer.
+ * \param data: The input buffer.
+ * \param datalen: The length of the input buffer in bytes.
+ * \param certificate: The destination certificate object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_certificate_load_memory(const uint8_t* data, size_t datalen, qsc_x509_certificate* certificate)
 {
-    qsc_asn1_status xstatus;
+	qsc_asn1_status xstatus;
 
-    xstatus = QSC_ASN1_STATUS_SUCCESS;
+	xstatus = QSC_ASN1_STATUS_SUCCESS;
 
-    if (data == NULL || datalen == 0U || certificate == NULL)
-    {
-        return QSC_X509W_STATUS_INVALID_INPUT;
-    }
+	if (data == NULL || datalen == 0U || certificate == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    qsc_x509_certificate_clear(certificate);
+	if (x509w_is_pem(data, datalen) == true)
+	{
+		qsc_x509_certificate_clear(certificate);
+		xstatus = qsc_x509_certificate_decode_pem((const char*)data, datalen, certificate);
+	}
+	else
+	{
+		xstatus = qsc_x509_certificate_decode_der(data, datalen, certificate);
+	}
 
-    if (x509w_is_pem(data, datalen) == true)
-    {
-        xstatus = qsc_x509_certificate_decode_pem((const char*)data, datalen, certificate);
-    }
-    else
-    {
-        xstatus = qsc_x509_certificate_decode_der(data, datalen, certificate);
-    }
-
-    return x509w_map_asn1_status(xstatus);
+	return x509w_map_asn1_status(xstatus);
 }
 
+/*!
+ * \brief Load a certificate from a file.
+ * \param path: The input file path.
+ * \param certificate: The destination certificate object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_certificate_load_file(const char* path, qsc_x509_certificate* certificate)
 {
-    uint8_t data[QSC_X509_PEM_DER_MAX] = { 0U };
-    size_t datalen;
-    qsc_asn1_status xstatus;
-    qsc_x509w_status status;
+	uint8_t* data;
+	size_t datalen;
+	qsc_x509w_status status;
 
-    datalen = 0U;
-    xstatus = QSC_ASN1_STATUS_SUCCESS;
-    status = x509w_read_file(path, data, sizeof(data), &datalen);
+	status = x509w_read_file(path, 1U, &data, &datalen);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        status = qsc_x509w_certificate_load_memory(data, datalen, certificate);
-    }
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		status = qsc_x509w_certificate_load_memory(data, datalen, certificate);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        xstatus = x509w_certificate_ensure_owned(certificate);
-        status = x509w_map_asn1_status(xstatus);
-    }
+		if (status == QSC_X509W_STATUS_SUCCESS && certificate->der == data)
+		{
+			certificate->derowned = true;
+			data = NULL;
+		}
+	}
 
-    return status;
+	if (data != NULL)
+	{
+		qsc_memutils_alloc_free(data);
+	}
+
+	return status;
 }
 
+/*!
+ * \brief Load a certificate chain from a memory buffer into caller-supplied
+ * certificate storage and a chain descriptor.
+ * \param data: The input buffer.
+ * \param datalen: The length of the input buffer in bytes.
+ * \param certificates: The caller-supplied certificate storage array.
+ * \param certificatecount: The capacity of the certificate storage array.
+ * \param chain: The destination chain descriptor.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_certificate_chain_load_memory(const uint8_t* data, size_t datalen, qsc_x509_certificate* certificates, size_t certificatecount, qsc_x509_chain* chain)
 {
-    qsc_asn1_status xstatus;
-    qsc_x509w_status status;
+	qsc_asn1_status xstatus;
+	qsc_x509w_status status;
 
-    xstatus = QSC_ASN1_STATUS_SUCCESS;
-    status = QSC_X509W_STATUS_SUCCESS;
+	xstatus = QSC_ASN1_STATUS_SUCCESS;
+	status = QSC_X509W_STATUS_SUCCESS;
 
-    if (data == NULL || datalen == 0U || certificates == NULL || certificatecount == 0U || chain == NULL)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else if (x509w_is_pem(data, datalen) == true)
-    {
-        xstatus = qsc_x509_chain_decode_pem_bundle((const char*)data, datalen, certificates, certificatecount, chain);
-        status = x509w_map_asn1_status(xstatus);
-    }
-    else
-    {
-        status = qsc_x509w_certificate_load_memory(data, datalen, &certificates[0]);
+	if (chain != NULL)
+	{
+		chain->count = 0U;
+		chain->certificates = certificates;
+	}
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            chain->certificates = certificates;
-            chain->count = 1U;
-        }
-    }
+	if (data == NULL || datalen == 0U || certificates == NULL || certificatecount == 0U || chain == NULL)
+	{
+		status = QSC_X509W_STATUS_INVALID_INPUT;
+	}
+	else if (x509w_is_pem(data, datalen) == true)
+	{
+		xstatus = qsc_x509_chain_decode_pem_bundle((const char*)data, datalen, certificates, certificatecount, chain);
+		status = x509w_map_asn1_status(xstatus);
+	}
+	else
+	{
+		status = qsc_x509w_certificate_load_memory(data, datalen, &certificates[0]);
 
-    return status;
+		if (status == QSC_X509W_STATUS_SUCCESS)
+		{
+			chain->certificates = certificates;
+			chain->count = 1U;
+		}
+	}
+
+	return status;
 }
 
+/*!
+ * \brief Load a certificate chain from a file into caller-supplied certificate
+ * storage and a chain descriptor.
+ * \param path: The input file path.
+ * \param certificates: The caller-supplied certificate storage array.
+ * \param certificatecount: The capacity of the certificate storage array.
+ * \param chain: The destination chain descriptor.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_certificate_chain_load_file(const char* path, qsc_x509_certificate* certificates, size_t certificatecount, qsc_x509_chain* chain)
 {
-    uint8_t* data;
-    size_t datalen;
-    size_t i;
-    qsc_asn1_status xstatus;
-    qsc_x509w_status status;
+	uint8_t* data;
+	size_t datalen;
+	qsc_x509w_status status;
 
-    data = (uint8_t*)NULL;
-    datalen = 0U;
-    xstatus = QSC_ASN1_STATUS_SUCCESS;
-    status = QSC_X509W_STATUS_SUCCESS;
+	if (certificates == NULL || chain == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    if (path == NULL || certificates == NULL || certificatecount == 0U || chain == NULL)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else if (qsc_fileutils_exists(path) == false)
-    {
-        status = QSC_X509W_STATUS_NOT_FOUND;
-    }
-    else
-    {
-        datalen = qsc_fileutils_get_size(path);
+	chain->count = 0U;
+	chain->certificates = certificates;
+	status = x509w_read_file(path, certificatecount, &data, &datalen);
 
-        if (datalen == 0U)
-        {
-            status = QSC_X509W_STATUS_IO_ERROR;
-        }
-        else if (datalen > (QSC_X509_PEM_DER_MAX * certificatecount))
-        {
-            status = QSC_X509W_STATUS_BUFFER_TOO_SMALL;
-        }
-        else
-        {
-            data = (uint8_t*)qsc_memutils_malloc(datalen);
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		status = qsc_x509w_certificate_chain_load_memory(data, datalen, certificates, certificatecount, chain);
 
-            if (data == (uint8_t*)NULL)
-            {
-                status = QSC_X509W_STATUS_IO_ERROR;
-            }
-            else if (qsc_fileutils_copy_file_to_object(path, data, datalen) != datalen)
-            {
-                status = QSC_X509W_STATUS_IO_ERROR;
-            }
-            else
-            {
-                status = qsc_x509w_certificate_chain_load_memory(data, datalen, certificates, certificatecount, chain);
-            }
-        }
-    }
+		if (status == QSC_X509W_STATUS_SUCCESS && certificates->der == data)
+		{
+			certificates->derowned = true;
+			data = NULL;
+		}
+	}
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        for (i = 0U; i < chain->count && status == QSC_X509W_STATUS_SUCCESS; ++i)
-        {
-            xstatus = x509w_certificate_ensure_owned(&certificates[i]);
-            status = x509w_map_asn1_status(xstatus);
-        }
+	if (data != NULL)
+	{
+		qsc_memutils_alloc_free(data);
+	}
 
-        if (status != QSC_X509W_STATUS_SUCCESS)
-        {
-            for (i = 0U; i < chain->count && i < certificatecount; ++i)
-            {
-                qsc_x509_certificate_clear(&certificates[i]);
-            }
-
-            chain->certificates = (qsc_x509_certificate*)NULL;
-            chain->count = 0U;
-        }
-    }
-
-    if (data != (uint8_t*)NULL)
-    {
-        qsc_memutils_alloc_free(data);
-    }
-
-    return status;
+	return status;
 }
 
+/*!
+ * \brief Load a private key from a file.
+ * \param path: The input file path.
+ * \param privatekey: The destination private-key object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_private_key_load_file(const char* path, qsc_x509_private_key* privatekey)
 {
-    uint8_t data[QSC_X509_PEM_DER_MAX] = { 0U };
-    size_t datalen;
-    qsc_x509w_status status;
+	uint8_t* data;
+	size_t datalen;
+	qsc_x509w_status status;
 
-    datalen = 0U;
-    status = x509w_read_file(path, data, sizeof(data), &datalen);
+	status = x509w_read_file(path, 1U, &data, &datalen);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        status = qsc_x509w_private_key_load_memory(data, datalen, privatekey);
-    }
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		status = qsc_x509w_private_key_load_memory(data, datalen, privatekey);
+	}
 
-    return status;
+	if (data != NULL)
+	{
+		qsc_memutils_secure_erase(data, datalen);
+		qsc_memutils_alloc_free(data);
+	}
+
+	return status;
 }
 
+/*!
+ * \brief Load a CRL from a file.
+ * \param path: The input file path.
+ * \param crl: The destination CRL object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_crl_load_file(const char* path, qsc_x509_crl* crl)
 {
-    uint8_t data[QSC_X509_PEM_DER_MAX] = { 0U };
-    size_t datalen;
-    qsc_x509w_status status;
+	uint8_t* data;
+	size_t datalen;
+	qsc_x509w_status status;
 
-    datalen = 0U;
-    status = x509w_read_file(path, data, sizeof(data), &datalen);
+	status = x509w_read_file(path, 1U, &data, &datalen);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        status = qsc_x509w_crl_load_memory(data, datalen, crl);
-    }
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		status = qsc_x509w_crl_load_memory(data, datalen, crl);
+	}
 
-    return status;
+	if (data != NULL)
+	{
+		qsc_memutils_alloc_free(data);
+	}
+
+	return status;
 }
 
 qsc_x509w_status qsc_x509w_private_key_load_memory(const uint8_t* data, size_t datalen, qsc_x509_private_key* privatekey)
@@ -1233,71 +1335,93 @@ qsc_x509w_status qsc_x509w_private_key_load_memory(const uint8_t* data, size_t d
     return x509w_map_asn1_status(xstatus);
 }
 
+/*!
+ * \brief Load a CRL from a memory buffer.
+ * \param data: The input buffer.
+ * \param datalen: The length of the input buffer in bytes.
+ * \param crl: The destination CRL object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_crl_load_memory(const uint8_t* data, size_t datalen, qsc_x509_crl* crl)
 {
-    qsc_asn1_status xstatus;
+	qsc_asn1_status xstatus;
 
-    xstatus = QSC_ASN1_STATUS_SUCCESS;
+	xstatus = QSC_ASN1_STATUS_SUCCESS;
 
-    if (data == NULL || datalen == 0U || crl == NULL)
-    {
-        return QSC_X509W_STATUS_INVALID_INPUT;
-    }
+	if (data == NULL || datalen == 0U || crl == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    qsc_x509_crl_clear(crl);
+	if (x509w_is_pem(data, datalen) == true)
+	{
+		qsc_x509_crl_clear(crl);
+		xstatus = qsc_x509_crl_decode_pem((const char*)data, datalen, crl);
+	}
+	else
+	{
+		xstatus = qsc_x509_crl_decode_der(data, datalen, crl);
+	}
 
-    if (x509w_is_pem(data, datalen) == true)
-    {
-        xstatus = qsc_x509_crl_decode_pem((const char*)data, datalen, crl);
-    }
-    else
-    {
-        xstatus = qsc_x509_crl_decode_der(data, datalen, crl);
-    }
-
-    return x509w_map_asn1_status(xstatus);
+	return x509w_map_asn1_status(xstatus);
 }
 
+/*!
+ * \brief Load a CSR from a memory buffer.
+ * \param data: The input buffer.
+ * \param datalen: The length of the input buffer in bytes.
+ * \param csr: The destination CSR object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_csr_load_memory(const uint8_t* data, size_t datalen, qsc_x509_csr* csr)
 {
-    qsc_asn1_status xstatus;
+	qsc_asn1_status xstatus;
 
-    xstatus = QSC_ASN1_STATUS_SUCCESS;
+	xstatus = QSC_ASN1_STATUS_SUCCESS;
 
-    if (data == NULL || datalen == 0U || csr == NULL)
-    {
-        return QSC_X509W_STATUS_INVALID_INPUT;
-    }
+	if (data == NULL || datalen == 0U || csr == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    qsc_x509_csr_clear(csr);
+	if (x509w_is_pem(data, datalen) == true)
+	{
+		qsc_x509_csr_clear(csr);
+		xstatus = qsc_x509_csr_decode_pem(csr, (const char*)data, datalen);
+	}
+	else
+	{
+		xstatus = qsc_x509_csr_decode_der(csr, data, datalen);
+	}
 
-    if (x509w_is_pem(data, datalen) == true)
-    {
-        xstatus = qsc_x509_csr_decode_pem(csr, (const char*)data, datalen);
-    }
-    else
-    {
-        xstatus = qsc_x509_csr_decode_der(csr, data, datalen);
-    }
-
-    return x509w_map_asn1_status(xstatus);
+	return x509w_map_asn1_status(xstatus);
 }
 
+/*!
+ * \brief Load a CSR from a file.
+ * \param path: The input file path.
+ * \param csr: The destination CSR object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_csr_load_file(const char* path, qsc_x509_csr* csr)
 {
-    uint8_t data[QSC_X509_PEM_DER_MAX] = { 0U };
-    size_t datalen;
-    qsc_x509w_status status;
+	uint8_t* data;
+	size_t datalen;
+	qsc_x509w_status status;
 
-    datalen = 0U;
-    status = x509w_read_file(path, data, sizeof(data), &datalen);
+	status = x509w_read_file(path, 1U, &data, &datalen);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        status = qsc_x509w_csr_load_memory(data, datalen, csr);
-    }
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		status = qsc_x509w_csr_load_memory(data, datalen, csr);
+	}
 
-    return status;
+	if (data != NULL)
+	{
+		qsc_memutils_alloc_free(data);
+	}
+
+	return status;
 }
 
 qsc_x509w_status qsc_x509w_trust_store_add_anchor(qsc_x509w_trust_store* store, const qsc_x509_certificate* certificate, bool selfsigned)
@@ -1337,58 +1461,92 @@ qsc_x509w_status qsc_x509w_trust_store_add_anchor(qsc_x509w_trust_store* store, 
     return x509w_map_asn1_status(xstatus);
 }
 
+/*!
+ * \brief Decode and add one or more trust anchors from a memory buffer.
+ * \param store: The destination trust store.
+ * \param data: The input buffer.
+ * \param datalen: The length of the input buffer in bytes.
+ * \param selfsigned: Set true when the loaded anchors are expected to be self-signed.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_trust_store_add_anchor_bundle_memory(qsc_x509w_trust_store* store, const uint8_t* data, size_t datalen, bool selfsigned)
 {
-    qsc_x509_certificate* certificates;
-    qsc_x509_chain chain = { 0U };
-    qsc_x509w_status status;
-    size_t i;
+	qsc_x509_certificate* certificates;
+	qsc_x509_chain chain = { 0U };
+	qsc_x509w_status status;
+	size_t i;
 
-    certificates = (qsc_x509_certificate*)qsc_memutils_malloc(sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
+	size_t originalcount;
 
-    if (certificates == (qsc_x509_certificate*)NULL)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        qsc_memutils_clear(certificates, sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
-        status = qsc_x509w_certificate_chain_load_memory(data, datalen, certificates, QSC_X509W_CHAIN_MAX, &chain);
+	if (store == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            for (i = 0U; i < chain.count && status == QSC_X509W_STATUS_SUCCESS; ++i)
-            {
-                status = qsc_x509w_trust_store_add_anchor(store, &certificates[i], selfsigned);
-            }
-        }
+	originalcount = store->store.count;
+	certificates = (qsc_x509_certificate*)qsc_memutils_malloc(sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
 
-        for (i = 0U; i < chain.count && i < QSC_X509W_CHAIN_MAX; ++i)
-        {
-            qsc_x509_certificate_clear(&certificates[i]);
-        }
+	if (certificates == (qsc_x509_certificate*)NULL)
+	{
+		status = QSC_X509W_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		qsc_memutils_clear(certificates, sizeof(qsc_x509_certificate) * QSC_X509W_CHAIN_MAX);
+		status = qsc_x509w_certificate_chain_load_memory(data, datalen, certificates, QSC_X509W_CHAIN_MAX, &chain);
 
-        qsc_memutils_alloc_free(certificates);
-    }
+		if (status == QSC_X509W_STATUS_SUCCESS)
+		{
+			for (i = 0U; i < chain.count && status == QSC_X509W_STATUS_SUCCESS; ++i)
+			{
+				status = qsc_x509w_trust_store_add_anchor(store, &certificates[i], selfsigned);
+			}
+		}
 
-    return status;
+		for (i = 0U; i < chain.count && i < QSC_X509W_CHAIN_MAX; ++i)
+		{
+			qsc_x509_certificate_clear(&certificates[i]);
+		}
+
+		qsc_memutils_alloc_free(certificates);
+	}
+
+	while (status != QSC_X509W_STATUS_SUCCESS && store->store.count > originalcount)
+	{
+		--store->store.count;
+		qsc_x509_certificate_clear(&store->anchors[store->store.count].certificate);
+		store->anchors[store->store.count].selfsigned = false;
+	}
+
+	return status;
 }
 
+/*!
+ * \brief Decode and add one or more trust anchors from a file.
+ * \param store: The destination trust store.
+ * \param path: The input file path.
+ * \param selfsigned: Set true when the loaded anchors are expected to be self-signed.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_trust_store_add_anchor_bundle_file(qsc_x509w_trust_store* store, const char* path, bool selfsigned)
 {
-    uint8_t data[QSC_X509_PEM_DER_MAX] = { 0U };
-    size_t datalen;
-    qsc_x509w_status status;
+	uint8_t* data;
+	size_t datalen;
+	qsc_x509w_status status;
 
-    datalen = 0U;
-    status = x509w_read_file(path, data, sizeof(data), &datalen);
+	status = x509w_read_file(path, QSC_X509W_CHAIN_MAX, &data, &datalen);
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        status = qsc_x509w_trust_store_add_anchor_bundle_memory(store, data, datalen, selfsigned);
-    }
+	if (status == QSC_X509W_STATUS_SUCCESS)
+	{
+		status = qsc_x509w_trust_store_add_anchor_bundle_memory(store, data, datalen, selfsigned);
+	}
 
-    return status;
+	if (data != NULL)
+	{
+		qsc_memutils_alloc_free(data);
+	}
+
+	return status;
 }
 
 qsc_x509w_status qsc_x509w_trust_store_add_anchor_memory(qsc_x509w_trust_store* store, const uint8_t* data, size_t datalen, bool selfsigned)
@@ -1520,42 +1678,54 @@ qsc_x509w_status qsc_x509w_trust_store_add_crl_file(qsc_x509w_trust_store* store
     return status;
 }
 
+/*!
+ * \brief Load a server identity from certificate-chain and private-key files.
+ * \param identity: The destination server identity.
+ * \param certificatechainpath: The path to the certificate chain file.
+ * \param privatekeypath: The path to the private-key file.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_server_identity_load_files(qsc_x509w_server_identity* identity, const char* certificatechainpath, const char* privatekeypath)
 {
-    qsc_x509_chain chain = { 0U };
-    qsc_x509w_status status;
+	qsc_x509_chain chain = { 0U };
+	qsc_x509w_status status;
 
-    status = QSC_X509W_STATUS_SUCCESS;
+	status = QSC_X509W_STATUS_SUCCESS;
 
-    if (identity == NULL || certificatechainpath == NULL || privatekeypath == NULL)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        qsc_x509w_server_identity_clear(identity);
-        qsc_x509w_server_identity_initialize(identity);
-        status = qsc_x509w_certificate_chain_load_file(certificatechainpath, &identity->leaf, QSC_X509W_CHAIN_MAX, &chain);
+	if (identity == NULL || certificatechainpath == NULL || privatekeypath == NULL)
+	{
+		status = QSC_X509W_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		qsc_x509w_server_identity_clear(identity);
+		qsc_x509w_server_identity_initialize(identity);
+		status = qsc_x509w_certificate_chain_load_file(certificatechainpath, &identity->certificates[0U], QSC_X509W_CHAIN_MAX, &chain);
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            if (chain.count == 0U)
-            {
-                status = QSC_X509W_STATUS_DECODE_ERROR;
-            }
-            else
-            {
-                identity->intermediatecount = (chain.count > 1U) ? (chain.count - 1U) : 0U;
-            }
-        }
+		if (status == QSC_X509W_STATUS_SUCCESS)
+		{
+			if (chain.count == 0U)
+			{
+				status = QSC_X509W_STATUS_DECODE_ERROR;
+			}
+			else
+			{
+				identity->intermediatecount = (chain.count > 1U) ? (chain.count - 1U) : 0U;
+			}
+		}
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            status = qsc_x509w_private_key_load_file(privatekeypath, &identity->privatekey);
-        }
-    }
+		if (status == QSC_X509W_STATUS_SUCCESS)
+		{
+			status = qsc_x509w_private_key_load_file(privatekeypath, &identity->privatekey);
 
-    return status;
+			if (status != QSC_X509W_STATUS_SUCCESS)
+			{
+				qsc_x509w_server_identity_clear(identity);
+			}
+		}
+	}
+
+	return status;
 }
 
 qsc_x509w_status qsc_x509w_server_identity_load_configuration(qsc_x509w_server_identity* identity, const qsc_x509w_deployment_config* config, qsc_x509w_result* result)
@@ -1641,86 +1811,93 @@ qsc_x509w_status qsc_x509w_trust_store_load_configuration(qsc_x509w_trust_store*
     return status;
 }
 
+/*!
+ * \brief Validate a loaded server identity against a wrapper profile.
+ * \param identity: The server identity to validate.
+ * \param profile: The validation profile.
+ * \param result: The destination diagnostic result object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_server_identity_validate(const qsc_x509w_server_identity* identity, const qsc_x509w_profile* profile, qsc_x509w_result* result)
 {
-    qsc_x509_verify_status vstatus;
-    qsc_x509w_status status;
-    bool keymatch;
+	qsc_x509_verify_status vstatus;
+	qsc_x509w_status status;
+	bool keymatch;
 
-    if (result != NULL)
-    {
-        qsc_x509w_result_initialize(result);
-    }
+	if (result != NULL)
+	{
+		qsc_x509w_result_initialize(result);
+	}
 
-    if (identity == NULL || profile == NULL)
-    {
-        if (result != NULL)
-        {
-            x509w_result_set_status(result, QSC_X509W_STATUS_INVALID_INPUT, QSC_X509W_STAGE_CONFIGURATION, "server identity validation input is invalid");
-        }
+	if (identity == NULL || identity->intermediatecount >= QSC_X509W_CHAIN_MAX || profile == NULL)
+	{
+		if (result != NULL)
+		{
+			x509w_result_set_status(result, QSC_X509W_STATUS_INVALID_INPUT, QSC_X509W_STAGE_CONFIGURATION, "server identity validation input is invalid");
+		}
 
-        return QSC_X509W_STATUS_INVALID_INPUT;
-    }
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    status = QSC_X509W_STATUS_SUCCESS;
-    vstatus = qsc_x509_certificate_check_purpose(&identity->leaf, profile->purpose);
-    keymatch = qsc_x509_certificate_key_match(&identity->leaf, &identity->privatekey);
+	status = QSC_X509W_STATUS_SUCCESS;
+	vstatus = qsc_x509_certificate_check_purpose(&identity->certificates[0U], profile->purpose);
+	keymatch = qsc_x509_certificate_key_match(&identity->certificates[0U], &identity->privatekey);
 
-    if (result != NULL)
-    {
-        result->keymatch = keymatch;
-        result->purposevalid = (vstatus == QSC_X509_VERIFY_STATUS_SUCCESS);
-        result->chainlength = 1U + identity->intermediatecount;
-        x509w_result_apply_verify_status(result, vstatus);
-    }
+	if (result != NULL)
+	{
+		result->keymatch = keymatch;
+		result->purposevalid = (vstatus == QSC_X509_VERIFY_STATUS_SUCCESS);
+		result->chainlength = 1U + identity->intermediatecount;
+		x509w_result_apply_verify_status(result, vstatus);
+	}
 
-    if (keymatch == false)
-    {
-        status = QSC_X509W_STATUS_KEY_MISMATCH;
+	if (keymatch == false)
+	{
+		status = QSC_X509W_STATUS_KEY_MISMATCH;
 
-        if (result != NULL)
-        {
-            x509w_result_set_status(result, status, QSC_X509W_STAGE_KEY_MATCH, "private key does not match certificate");
-        }
-    }
-    else if (vstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
-    {
-        status = x509w_map_verify_status(vstatus);
+		if (result != NULL)
+		{
+			x509w_result_set_status(result, status, QSC_X509W_STAGE_KEY_MATCH, "private key does not match certificate");
+		}
+	}
+	else if (vstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
+	{
+		status = x509w_map_verify_status(vstatus);
 
-        if (result != NULL)
-        {
-            x509w_result_set_status(result, status, QSC_X509W_STAGE_PURPOSE, "certificate purpose rejected");
-        }
-    }
-    else if (profile->hostname != NULL)
-    {
-        vstatus = qsc_x509_certificate_check_hostname(&identity->leaf, profile->hostname);
-        if (vstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
-        {
-            status = x509w_map_verify_status(vstatus);
+		if (result != NULL)
+		{
+			x509w_result_set_status(result, status, QSC_X509W_STAGE_PURPOSE, "certificate purpose rejected");
+		}
+	}
+	else if (profile->hostname != NULL)
+	{
+		vstatus = qsc_x509_certificate_check_hostname(&identity->certificates[0U], profile->hostname);
+		if (vstatus != QSC_X509_VERIFY_STATUS_SUCCESS)
+		{
+			status = x509w_map_verify_status(vstatus);
 
-            if (result != NULL)
-            {
-                result->hostnamechecked = true;
-                result->hostnamevalid = false;
-                x509w_result_apply_verify_status(result, vstatus);
-                x509w_result_set_status(result, status, QSC_X509W_STAGE_HOSTNAME, "certificate hostname mismatch");
-            }
-        }
-        else if (result != NULL)
-        {
-            result->hostnamechecked = true;
-            result->hostnamevalid = true;
-        }
-    }
+			if (result != NULL)
+			{
+				result->hostnamechecked = true;
+				result->hostnamevalid = false;
+				x509w_result_apply_verify_status(result, vstatus);
+				x509w_result_set_status(result, status, QSC_X509W_STAGE_HOSTNAME, "certificate hostname mismatch");
+			}
+		}
+		else if (result != NULL)
+		{
+			result->hostnamechecked = true;
+			result->hostnamevalid = true;
+		}
+	}
 
-    if (result != NULL && status == QSC_X509W_STATUS_SUCCESS)
-    {
-        result->verifystatus = vstatus;
-        x509w_result_set_status(result, status, QSC_X509W_STAGE_NONE, "success");
-    }
+	if (result != NULL && status == QSC_X509W_STATUS_SUCCESS)
+	{
+		result->verifystatus = vstatus;
+		x509w_result_set_status(result, status, QSC_X509W_STAGE_NONE, "success");
+	}
 
-    return status;
+	return status;
 }
 
 qsc_x509w_status qsc_x509w_verify_peer_certificates(const qsc_x509_certificate* certificates, size_t certificatecount,
@@ -2093,27 +2270,41 @@ qsc_x509w_status qsc_x509w_certificate_check_role(const qsc_x509_certificate* ce
     return status;
 }
 
+/*!
+ * \brief Build a chain descriptor from a loaded server identity.
+ * \param identity: The source server identity.
+ * \param chain: The destination chain descriptor.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_server_identity_get_chain(const qsc_x509w_server_identity* identity, qsc_x509_chain* chain)
 {
-    if (identity == NULL || chain == NULL)
-    {
-        return QSC_X509W_STATUS_INVALID_INPUT;
-    }
+	if (identity == NULL || identity->intermediatecount >= QSC_X509W_CHAIN_MAX || chain == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    chain->certificates = (qsc_x509_certificate*)&identity->leaf;
-    chain->count = 1U + identity->intermediatecount;
+	chain->certificates = (qsc_x509_certificate*)&identity->certificates[0U];
+	chain->count = 1U + identity->intermediatecount;
 
-    return QSC_X509W_STATUS_SUCCESS;
+	return QSC_X509W_STATUS_SUCCESS;
 }
 
+/*!
+ * \brief Verify a loaded server identity against a trust store and profile.
+ * \param identity: The server identity to verify.
+ * \param store: The trust store supplying anchors and CRLs.
+ * \param profile: The validation profile.
+ * \param result: The destination diagnostic result object.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_server_identity_verify(const qsc_x509w_server_identity* identity, const qsc_x509w_trust_store* store, const qsc_x509w_profile* profile, qsc_x509w_result* result)
 {
-    if (identity == NULL)
-    {
-        return QSC_X509W_STATUS_INVALID_INPUT;
-    }
+	if (identity == NULL || identity->intermediatecount >= QSC_X509W_CHAIN_MAX)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    return qsc_x509w_verify_peer_certificates(&identity->leaf, 1U + identity->intermediatecount, store, profile, result);
+	return qsc_x509w_verify_peer_certificates(&identity->certificates[0U], 1U + identity->intermediatecount, store, profile, result);
 }
 
 qsc_x509w_status qsc_x509w_certificate_export_der(const qsc_x509_certificate* certificate, uint8_t* output, size_t outputlen, size_t* written)
@@ -2279,21 +2470,49 @@ qsc_x509w_status qsc_x509w_csr_sign_der(const qsc_x509_csr* csr, qsc_x509_certif
     return x509w_map_encode_status(qsc_x509_csr_sign(csr, signcallback, context, output, outputlen));
 }
 
+/*!
+ * \brief Sign a CSR and export the result as PEM.
+ * \param csr: The CSR to sign.
+ * \param signcallback: The caller-supplied signing callback.
+ * \param context: The opaque callback context.
+ * \param output: The destination PEM buffer.
+ * \param outputlen: On input, the output-buffer capacity; on output, the number of bytes written excluding the terminator.
+ * \return Returns the wrapper status code.
+ */
 qsc_x509w_status qsc_x509w_csr_sign_pem(const qsc_x509_csr* csr, qsc_x509_certificate_sign_callback signcallback, void* context, char* output, size_t* outputlen)
 {
-    qsc_x509w_status status;
-    uint8_t der[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    size_t derlen;
+	uint8_t* der;
+	size_t derlen = 0U;
+	qsc_asn1_status status;
 
-    derlen = sizeof(der);
-    status = qsc_x509w_csr_sign_der(csr, signcallback, context, der, &derlen);
+	if (csr == NULL || signcallback == NULL || outputlen == NULL)
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    if (status == QSC_X509W_STATUS_SUCCESS)
-    {
-        status = x509w_map_encode_status(qsc_x509_csr_encode_pem(der, derlen, output, outputlen));
-    }
+	status = qsc_x509_csr_encode_der(csr, signcallback, context, NULL, &derlen);
 
-    return status;
+	if (status != QSC_ASN1_STATUS_BUFFER_TOO_SMALL || derlen == 0U)
+	{
+		return x509w_map_encode_status(status);
+	}
+
+	der = (uint8_t*)qsc_memutils_malloc(derlen);
+
+	if (der == NULL)
+	{
+		return QSC_X509W_STATUS_ENCODING_ERROR;
+	}
+
+	status = qsc_x509_csr_encode_der(csr, signcallback, context, der, &derlen);
+
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_csr_encode_pem(der, derlen, output, outputlen);
+	}
+
+	qsc_memutils_alloc_free(der);
+	return x509w_map_encode_status(status);
 }
 
 qsc_x509w_status qsc_x509w_csr_verify(const qsc_x509_csr* csr)
@@ -2506,62 +2725,100 @@ qsc_x509w_status qsc_x509w_tls_bridge_configure(qsc_x509w_tls_bridge* bridge, co
     return status;
 }
 
+/*!
+ * \brief Export a server identity into TLS local-certificate form.
+ * \param identity: The source server identity (must contain a valid private key).
+ * \param verifyscheme: The TLS CertificateVerify signature scheme identifier.
+ * \param localcert: Initialized destination. On success the new export replaces the previous one.
+ * On failure a previously configured export remains usable. Copies of chain views borrow
+ * their DER until replacement or disposal. End all uses, including TLS handshakes, before
+ * replacement or disposal. Synchronization and the lifetime of exported views are caller-managed.
+ * \return Returns the wrapper status code.
+ * \note C6 fix: the previous API accepted a pre-computed signature; this function
+ * now extracts the private key directly from identity->privatekey so the
+ * signature can be produced at CertificateVerify build time.
+ */
 qsc_x509w_status qsc_x509w_tls_local_certificate_from_identity(const qsc_x509w_server_identity* identity, qsc_tls_signature_scheme verifyscheme, qsc_x509w_tls_local_certificate* localcert)
 {
-    /* Extracts the private key directly from identity->privatekey so the
-     * CertificateVerify signature can be produced at build time over the live transcript. */
+	const qsc_x509_certificate* cert;
+	uint8_t* der;
+	size_t count;
+	size_t offset = 0U;
+	size_t total = 0U;
 
-    qsc_x509w_status status;
-    size_t i;
-    size_t written;
+	if (identity == NULL || localcert == NULL ||
+		identity->intermediatecount >= QSC_X509W_CHAIN_MAX || identity->intermediatecount >= QSC_TLS_CERTIFICATE_LIST_MAX_ENTRIES ||
+		identity->privatekey.privatekeylen == 0U || identity->privatekey.privatekeylen > sizeof(localcert->privatekeydata))
+	{
+		return QSC_X509W_STATUS_INVALID_INPUT;
+	}
 
-    status = QSC_X509W_STATUS_SUCCESS;
-    i = 0U;
-    written = 0U;
+	count = identity->intermediatecount + 1U;
 
-    if (identity == NULL || localcert == NULL ||
-        identity->intermediatecount >= QSC_TLS_CERTIFICATE_LIST_MAX_ENTRIES ||
-        identity->privatekey.privatekeylen == 0U ||
-        identity->privatekey.privatekeylen > QSC_TLS_MAX_SIGNING_PRIVATE_KEY_SIZE)
-    {
-        status = QSC_X509W_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        qsc_x509w_tls_local_certificate_initialize(localcert);
-        status = qsc_x509w_certificate_export_der(&identity->leaf, localcert->chainder[0], sizeof(localcert->chainder[0]), &written);
+	for (size_t i = 0U; i < count; ++i)
+	{
+		cert = &identity->certificates[i];
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            localcert->chain[0].data = localcert->chainder[0];
-            localcert->chain[0].datalen = written;
-            localcert->chainlength = 1U;
-        }
+		if (cert->der == NULL || cert->derlen == 0U)
+		{
+			return QSC_X509W_STATUS_UNSUPPORTED;
+		}
 
-        while (status == QSC_X509W_STATUS_SUCCESS && i < identity->intermediatecount)
-        {
-            written = 0U;
-            status = qsc_x509w_certificate_export_der(&identity->intermediates[i], localcert->chainder[i + 1U], sizeof(localcert->chainder[i + 1U]), &written);
+		if (cert->derlen > QSC_X509_CERTIFICATE_WRITE_MAX || cert->derlen > SIZE_MAX - total)
+		{
+			return QSC_X509W_STATUS_BUFFER_TOO_SMALL;
+		}
 
-            if (status == QSC_X509W_STATUS_SUCCESS)
-            {
-                localcert->chain[i + 1U].data = localcert->chainder[i + 1U];
-                localcert->chain[i + 1U].datalen = written;
-                localcert->chainlength = i + 2U;
-            }
+		total += cert->derlen;
+	}
 
-            ++i;
-        }
+	der = (uint8_t*)qsc_memutils_malloc(total);
 
-        if (status == QSC_X509W_STATUS_SUCCESS)
-        {
-            localcert->verifyscheme  = verifyscheme;
-            localcert->privatekeylen = identity->privatekey.privatekeylen;
-            qsc_memutils_copy(localcert->privatekeydata, identity->privatekey.privatekey, identity->privatekey.privatekeylen);
-        }
-    }
+	if (der == NULL)
+	{
+		return QSC_X509W_STATUS_ENCODING_ERROR;
+	}
 
-    return status;
+	for (size_t i = 0U; i < count; ++i)
+	{
+		cert = &identity->certificates[i];
+		qsc_memutils_copy(der + offset, cert->der, cert->derlen);
+		offset += cert->derlen;
+	}
+
+	qsc_x509w_tls_local_certificate_dispose(localcert);
+	localcert->chainder = der;
+	localcert->chainlength = count;
+	offset = 0U;
+
+	for (size_t i = 0U; i < count; ++i)
+	{
+		localcert->chain[i].data = der + offset;
+		localcert->chain[i].datalen = identity->certificates[i].derlen;
+		offset += localcert->chain[i].datalen;
+	}
+
+	localcert->verifyscheme = verifyscheme;
+	localcert->privatekeylen = identity->privatekey.privatekeylen;
+	qsc_memutils_copy(localcert->privatekeydata, identity->privatekey.privatekey, localcert->privatekeylen);
+	return QSC_X509W_STATUS_SUCCESS;
+}
+
+/*!
+ * \brief Release the owned chain and securely erase the private key. Repeated disposal is safe.
+ * \param localcert: Initialized export with exclusive access. All users of borrowed chain views must have finished.
+ */
+void qsc_x509w_tls_local_certificate_dispose(qsc_x509w_tls_local_certificate* localcert)
+{
+	if (localcert != NULL)
+	{
+		if (localcert->chainder != NULL)
+		{
+			qsc_memutils_alloc_free(localcert->chainder);
+		}
+
+		qsc_memutils_secure_erase(localcert, sizeof(*localcert));
+	}
 }
 
 /* \endcond DOXYGEN_NO_DOCUMENT */

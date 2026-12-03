@@ -95,6 +95,8 @@ typedef struct qsc_x509_verify_state_t
  * \brief Initialize a QSC X.509 verification state object.
  *
  * \details
+ * A NULL buffer with zero capacity selects bounded per-call allocation when needed.
+ * Detached SLH-DSA requires no external scratch. An undersized nonempty buffer fails.
  * Associates the verification state with a caller-managed scratch buffer and
  * records the available buffer capacity. This function shall be called before
  * using the state object with the QSC-backed verification helpers.
@@ -183,6 +185,24 @@ QSC_EXPORT_API bool qsc_x509_qsc_csr_signature_verify(const qsc_x509_csr* csr, v
  */
 QSC_EXPORT_API bool qsc_x509_qsc_verify_signed_data(const uint8_t* data, size_t datalen, const uint8_t* signature, size_t signaturelen, 
     uint8_t unusedbits, qsc_x509_signature_algorithm signaturealgorithm, const qsc_x509_subject_public_key_info* spki, void* state);
+
+/*!
+ * \brief Determine scratch capacity for the existing QSC verification adapter.
+ * \param algorithm: Selected signature algorithm.
+ * \param curve: Issuer's named curve for ECDSA, or NONE for a bound covering every supported curve.
+ * \param datalen: Signed message length in bytes.
+ * \return Required bytes, zero for detached SLH-DSA, or SIZE_MAX for unsupported inputs or overflow.
+ */
+QSC_EXPORT_API size_t qsc_x509_verification_workspace_size(qsc_x509_signature_algorithm algorithm, qsc_x509_named_curve curve, size_t datalen);
+
+/*!
+ * \brief Size a reusable verification buffer for a built chain and its candidate CRLs.
+ * \param chain: Nonempty, issuer-ordered borrowed certificate chain.
+ * \param crls: Optional borrowed local revocation lists.
+ * \param crlcount: Number of available lists. Zero ignores crls.
+ * \return Largest individual requirement, zero for detached-only input, or SIZE_MAX on invalid input.
+ */
+QSC_EXPORT_API size_t qsc_x509_chain_verification_workspace_size(const qsc_x509_chain* chain, const qsc_x509_crl* crls, size_t crlcount);
 
 QSC_CPLUSPLUS_ENABLED_END
 

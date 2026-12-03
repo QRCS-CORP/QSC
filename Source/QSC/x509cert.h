@@ -89,6 +89,9 @@ QSC_EXPORT_API void qsc_x509_certificate_free(qsc_x509_certificate* certificate)
 
 /*!
  * \brief Decodes a DER encoded X.509 certificate.
+ * \details Zero-initialize the destination before its first use. The input must remain
+ * alive and immutable through the last use of every borrowed view. Clear a live object
+ * before reinitializing it. The same complete owned DER can be decoded in place. Other input must be disjoint.
  *
  * \param der: [const uint8_t*] The DER encoded certificate.
  * \param derlen: [size_t] The length of the DER certificate in octets.
@@ -108,6 +111,14 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_certificate_decode_der(const uint8_t* de
  * extension, or NULL if the requested extension is not present.
  */
 QSC_EXPORT_API const qsc_x509_extension* qsc_x509_certificate_find_extension(const qsc_x509_certificate* certificate, qsc_x509_extension_type type);
+
+/*!
+ * \brief Copy a certificate as a non-owning view and rebase its inline extension views.
+ * \param destination: Empty destination slot, disjoint from source. Self-assignment is a no-op.
+ * \param source: Live certificate. Keep its backing signature and DER immutable until all borrowers finish.
+ * \details No allocation. The caller synchronizes access to both objects and releases any previous destination first.
+ */
+QSC_EXPORT_API void qsc_x509_certificate_copy_borrowed(qsc_x509_certificate* destination, const qsc_x509_certificate* source);
 
 QSC_CPLUSPLUS_ENABLED_END
 

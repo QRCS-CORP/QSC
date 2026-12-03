@@ -181,39 +181,36 @@ QSC_EXPORT_API bool qsc_stringutils_compare_strings(const char* str1, const char
 */
 QSC_EXPORT_API size_t qsc_stringutils_concat_strings(char* dest, size_t dstlen, const char* source);
 
-/**
-* \brief Concatenate two strings and copy them to a third string
-*
-* \param dest: [char*] The destination string to copy to
-* \param dstlen: [size_t] The size of the destination dest
-* \param str1: [const char*] The first string to copy from
-* \param str2: [const char*] The second string to copy from
-* 
-* \return [size_t] Returns the size of the string
-*/
+/*!
+ * \brief Concatenate two strings into a separate caller-owned destination.
+ * \param dest Writable buffer disjoint from both input strings.
+ * \param dstlen Capacity in bytes, including the terminator.
+ * \param str1 First null-terminated string.
+ * \param str2 Second null-terminated string.
+ * \return Number of characters copied, excluding the terminator. Empty input or insufficient capacity returns zero.
+ * \note With valid pointers and positive capacity, a size failure leaves an empty destination. Access to shared buffers requires caller synchronization.
+ */
 QSC_EXPORT_API size_t qsc_stringutils_concat_and_copy(char* dest, size_t dstlen, const char* str1, const char* str2);
 
-/**
-* \brief Copy a length of one string to another
-*
-* \param dest: [char*] The destination string to copy to
-* \param dstlen: [size_t] The size of the destination dest
-* \param source: [const char*] The string to copy from
-* \param srclen: [size_t] The substring length
-* 
-* \return [size_t] Returns the size of the string
-*/
+/*!
+ * \brief Copy up to a bounded number of source characters and terminate the result.
+ * \param dest Writable destination, which may overlap the source.
+ * \param dstlen Capacity in bytes, including the terminator.
+ * \param source Readable source up to srclen bytes or the first null.
+ * \param srclen Maximum number of source bytes to consider.
+ * \return Number of characters copied, excluding the terminator. Empty input or insufficient capacity returns zero.
+ * \note With valid pointers and positive capacity, a size failure leaves an empty destination. Access to shared buffers requires caller synchronization.
+ */
 QSC_EXPORT_API size_t qsc_stringutils_copy_substring(char* dest, size_t dstlen, const char* source, size_t srclen);
 
-/**
-* \brief Copy a source string to a destination string
-*
-* \param dest: [char*] The destination string to copy to
-* \param dstlen: [size_t] The size of the destination dest
-* \param source: [const char*] The string to copy from
-* 
-* \return [size_t] Returns the size of the string
-*/
+/*!
+ * \brief Copy a null-terminated string, including its terminator.
+ * \param dest Writable destination, which may overlap the source.
+ * \param dstlen Capacity in bytes, including the terminator.
+ * \param source Readable null-terminated string.
+ * \return Number of characters copied, excluding the terminator. Empty input or insufficient capacity returns zero.
+ * \note With valid pointers and positive capacity, a size failure leaves an empty destination. Access to shared buffers requires caller synchronization.
+ */
 QSC_EXPORT_API size_t qsc_stringutils_copy_string(char* dest, size_t dstlen, const char* source);
 
 /**

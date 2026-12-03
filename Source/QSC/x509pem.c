@@ -1,8 +1,60 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509pem.h"
 #include "encoding.h"
 #include "memutils.h"
 #include "x509keywrite.h"
 #include "x509verify.h"
+#include "x509store.h"
 #include "x509sigver.h"
 #include "stringutils.h"
 
@@ -85,42 +137,7 @@ static const char* x509_find_end_label(const char* pem, size_t pemlen, const cha
     return x509_mem_find(pem, pemlen, label);
 }
 
-static qsc_asn1_status x509_decode_pem_region_der(const char* begin, size_t length, uint8_t* der, size_t dercapacity, size_t* derlen)
-{
-    char* region;
-    qsc_asn1_status status;
 
-    if (begin == NULL || der == NULL || derlen == NULL || length == 0U)
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-
-    if ((length == SIZE_MAX) || (dercapacity == 0U))
-    {
-        return QSC_ASN1_STATUS_OUT_OF_RANGE;
-    }
-
-    if (x509_pem_region_has_nested_begin(begin, length) == true)
-    {
-        return QSC_ASN1_STATUS_INVALID_ENCODING;
-    }
-
-    region = (char*)qsc_memutils_malloc(length + 1U);
-
-    if (region == NULL)
-    {
-        return QSC_ASN1_STATUS_FAILURE;
-    }
-
-    qsc_memutils_copy(region, begin, length);
-    region[length] = '\0';
-    *derlen = 0U;
-    status = qsc_encoding_pem_decode(region, length + 1U, der, dercapacity, derlen) ? QSC_ASN1_STATUS_SUCCESS : QSC_ASN1_STATUS_INVALID_ENCODING;
-    qsc_memutils_secure_erase((uint8_t*)region, length + 1U);
-    qsc_memutils_alloc_free(region);
-
-    return status;
-}
 
 static qsc_asn1_status x509_find_pem_region(const char* pem, size_t pemlen, const char* beginlabel, const char* endlabel, const char** begin, size_t* regionlen)
 {
@@ -196,101 +213,84 @@ static qsc_asn1_status x509_find_private_key_region(const char* pem, size_t peml
     return status;
 }
 
+/*!
+ * \brief Decode one certificate block and transfer the DER allocation to the certificate.
+ * \param begin: Borrowed text starting at the certificate boundary.
+ * \param length: PEM block length in bytes.
+ * \param certificate: Initialized destination under exclusive access. Release with qsc_x509_certificate_clear().
+ * \return ASN.1 status from PEM or DER decoding. Temporary storage is released on error.
+ */
 static qsc_asn1_status x509_decode_pem_region(const char* begin, size_t length, qsc_x509_certificate* certificate)
 {
-    qsc_asn1_status status;
-    uint8_t* der;
-    size_t derlen;
+	uint8_t* der;
+	size_t derlen;
+	qsc_asn1_status status;
 
-    if ((begin == NULL) || (certificate == NULL))
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if (x509_pem_region_has_nested_begin(begin, length))
+	{
+		return QSC_ASN1_STATUS_INVALID_ENCODING;
+	}
 
-    der = (uint8_t*)qsc_memutils_malloc(QSC_X509_PEM_DER_MAX);
+	status = qsc_x509_pem_decode_der_alloc(begin, length, &der, &derlen);
 
-    if (der == NULL)
-    {
-        return QSC_ASN1_STATUS_FAILURE;
-    }
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_certificate_decode_der(der, derlen, certificate);
 
-    qsc_memutils_clear(der, QSC_X509_PEM_DER_MAX);
-    derlen = 0U;
-    status = x509_decode_pem_region_der(begin, length, der, QSC_X509_PEM_DER_MAX, &derlen);
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			certificate->derowned = true;
+		}
+		else
+		{
+			qsc_memutils_alloc_free(der);
+		}
+	}
 
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        qsc_memutils_secure_erase(der, QSC_X509_PEM_DER_MAX);
-        qsc_memutils_alloc_free(der);
-        return status;
-    }
-
-    if ((derlen == 0U) || (derlen > QSC_X509_PEM_DER_MAX))
-    {
-        qsc_memutils_secure_erase(der, QSC_X509_PEM_DER_MAX);
-        qsc_memutils_alloc_free(der);
-        return QSC_ASN1_STATUS_INVALID_ENCODING;
-    }
-
-    status = qsc_x509_certificate_decode_der(der, derlen, certificate);
-
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        qsc_memutils_secure_erase(der, QSC_X509_PEM_DER_MAX);
-        qsc_memutils_alloc_free(der);
-    }
-    else
-    {
-        certificate->derowned = true;
-    }
-
-    return status;
+	return status;
 }
 
+/*!
+ * \brief Encode a bounded DER object with the supplied PEM label and 64-column payload lines.
+ * \param label: NUL-terminated internal label, used in both boundary lines.
+ * \param der: Borrowed binary object.
+ * \param derlen: DER length in bytes.
+ * \param pem: Destination text buffer, or NULL for a sizing query.
+ * \param pemlen: Capacity on entry and required or written size including the terminator on return from sizing or encoding.
+ * \return Success, invalid input, size limit, short buffer or encoding failure.
+ */
 static qsc_asn1_status x509_encode_pem_label(const char* label, const uint8_t* der, size_t derlen, char* pem, size_t* pemlen)
 {
-    size_t required = 0U;
+	size_t b64len;
+	size_t required;
 
-    if (((der == NULL) && (derlen != 0U)) || (label == NULL) || (pemlen == NULL))
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if (der == NULL || derlen == 0U || label == NULL || pemlen == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if ((pem == NULL) || (*pemlen == 0U))
-    {
-        if (qsc_encoding_pem_encode(label, NULL, 0U, der, derlen) == false)
-        {
-            return QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
+	if (derlen > QSC_X509_PEM_BINARY_MAX)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
 
-        /* the encoding module does not expose a pure sizing API.
-         * use a conservative upper bound: PEM header/footer plus base64 expansion and line breaks. */
-        {
-            const size_t b64len = (((derlen + 2U) / 3U) * 4U);
-            const size_t linebreaks = (b64len + 63U) / 64U;
-            required = (qsc_stringutils_string_size(label) * 2U) + b64len + linebreaks + 68U;
-        }
+	b64len = ((derlen + 2U) / 3U) * 4U;
+	required = b64len + ((b64len + 63U) / 64U) + 2U * qsc_stringutils_string_size(label) +
+		sizeof("-----BEGIN -----\n") - 1U + sizeof("-----END -----\n");
 
-        *pemlen = required;
+	if (pem == NULL || *pemlen < required)
+	{
+		*pemlen = required;
+		return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+	}
 
-        return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
+	if (qsc_encoding_pem_encode(label, pem, *pemlen, der, derlen) == false)
+	{
+		return QSC_ASN1_STATUS_FAILURE;
+	}
 
-    if (qsc_encoding_pem_encode(label, pem, *pemlen, der, derlen) == false)
-    {
-        {
-            const size_t b64len = (((derlen + 2U) / 3U) * 4U);
-            const size_t linebreaks = (b64len + 63U) / 64U;
-            required = (qsc_stringutils_string_size(label) * 2U) + b64len + linebreaks + 68U;
-        }
-
-        *pemlen = required;
-        return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
-
-    *pemlen = qsc_stringutils_string_size(pem) + 1U;
-
-    return QSC_ASN1_STATUS_SUCCESS;
+	*pemlen = required;
+	return QSC_ASN1_STATUS_SUCCESS;
 }
 
 qsc_asn1_status qsc_x509_certificate_decode_pem(const char* pem, size_t pemlen, qsc_x509_certificate* certificate)
@@ -325,169 +325,197 @@ qsc_asn1_status qsc_x509_certificate_decode_pem(const char* pem, size_t pemlen, 
     return x509_decode_pem_region(begin, regionlen, certificate);
 }
 
+/*!
+ * \brief Decode certificate blocks directly into initialized certificate or anchor slots.
+ * \param pem: Borrowed PEM text.
+ * \param pemlen: Available bytes.
+ * \param certificates: Empty certificate slots when anchors is NULL.
+ * \param anchors: Empty trust-anchor slots when certificates is NULL.
+ * \param certcount: Maximum slot count.
+ * \param decoded: Receives zero on failure. All newly decoded entries are then released.
+ * \return DER decoding status or a count-limit error.
+ */
+static qsc_asn1_status x509_decode_bundle(const char* pem, size_t pemlen, qsc_x509_certificate* certificates,
+	qsc_x509_trust_anchor* anchors, size_t certcount, size_t* decoded)
+{
+	const char* cur = NULL;
+	size_t count = 0U;
+	qsc_asn1_status status = QSC_ASN1_STATUS_NOT_FOUND;
+
+	if (decoded == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	*decoded = 0U;
+
+	if (pem == NULL || (certificates == NULL) == (anchors == NULL))
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	cur = pem;
+
+	while (cur < (pem + pemlen))
+	{
+		const char* begin = NULL;
+		const char* end = NULL;
+		size_t regionlen = 0U;
+
+		begin = x509_find_begin_label(cur, (size_t)((pem + pemlen) - cur), QSC_X509_PEM_CERT_BEGIN);
+
+		if (begin == NULL)
+		{
+			break;
+		}
+
+		end = x509_find_end_label(begin, (size_t)((pem + pemlen) - begin), QSC_X509_PEM_CERT_END);
+
+		if (end == NULL)
+		{
+			status = QSC_ASN1_STATUS_INVALID_ENCODING;
+			break;
+		}
+
+		if (count >= certcount)
+		{
+			status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+			break;
+		}
+
+		regionlen = (size_t)((end - begin) + qsc_stringutils_string_size(QSC_X509_PEM_CERT_END));
+
+		if (regionlen > (size_t)((pem + pemlen) - begin))
+		{
+			status = QSC_ASN1_STATUS_INVALID_ENCODING;
+			break;
+		}
+
+		status = x509_decode_pem_region(begin, regionlen, anchors == NULL ? &certificates[count] : &anchors[count].certificate);
+
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			break;
+		}
+
+		count += 1U;
+		cur = end + qsc_stringutils_string_size(QSC_X509_PEM_CERT_END);
+	}
+
+	if (status != QSC_ASN1_STATUS_SUCCESS)
+	{
+		size_t i;
+
+		for (i = 0U; i < count; ++i)
+		{
+			qsc_x509_certificate_free(anchors == NULL ? &certificates[i] : &anchors[i].certificate);
+		}
+
+		*decoded = 0U;
+		return status;
+	}
+
+	*decoded = count;
+
+	return (count == 0U) ? QSC_ASN1_STATUS_NOT_FOUND : QSC_ASN1_STATUS_SUCCESS;
+}
+
+/*!
+ * \brief Decode a PEM certificate bundle into a chain object.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param certificates: [struct] The caller-supplied certificate storage array.
+ * \param certcount: The number of certificate elements available in \p certificates.
+ * \param chain: [struct] The destination certificate chain object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_chain_decode_pem_bundle(const char* pem, size_t pemlen, qsc_x509_certificate* certificates, size_t certcount, qsc_x509_chain* chain)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(certificates != NULL);
-    QSC_ASSERT(chain != NULL);
+	if (chain == NULL || certificates == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    const char* cur = NULL;
-    size_t count = 0U;
-    qsc_asn1_status status = QSC_ASN1_STATUS_NOT_FOUND;
-
-    if ((pem == NULL) || (certificates == NULL) || (chain == NULL))
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-
-    chain->certificates = certificates;
-    chain->count = 0U;
-    cur = pem;
-
-    while (cur < (pem + pemlen))
-    {
-        const char* begin = NULL;
-        const char* end = NULL;
-        size_t regionlen = 0U;
-
-        begin = x509_find_begin_label(cur, (size_t)((pem + pemlen) - cur), QSC_X509_PEM_CERT_BEGIN);
-
-        if (begin == NULL)
-        {
-            break;
-        }
-
-        end = x509_find_end_label(begin, (size_t)((pem + pemlen) - begin), QSC_X509_PEM_CERT_END);
-
-        if (end == NULL)
-        {
-            status = QSC_ASN1_STATUS_INVALID_ENCODING;
-            break;
-        }
-
-        if (count >= certcount)
-        {
-            status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-            break;
-        }
-
-        regionlen = (size_t)((end - begin) + qsc_stringutils_string_size(QSC_X509_PEM_CERT_END));
-
-        if (regionlen > (size_t)((pem + pemlen) - begin))
-        {
-            status = QSC_ASN1_STATUS_INVALID_ENCODING;
-            break;
-        }
-
-        status = x509_decode_pem_region(begin, regionlen, &certificates[count]);
-
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            break;
-        }
-
-        count += 1U;
-        cur = end + qsc_stringutils_string_size(QSC_X509_PEM_CERT_END);
-    }
-
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        size_t i;
-
-        for (i = 0U; i < count; ++i)
-        {
-            qsc_x509_certificate_free(&certificates[i]);
-        }
-
-        chain->count = 0U;
-        return status;
-    }
-
-    chain->count = count;
-
-    return (count == 0U) ? QSC_ASN1_STATUS_NOT_FOUND : QSC_ASN1_STATUS_SUCCESS;
+	chain->certificates = certificates;
+	return x509_decode_bundle(pem, pemlen, certificates, NULL, certcount, &chain->count);
 }
 
+/*!
+ * \brief Load a PEM trust-anchor bundle into a certificate store.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param anchors: [struct] The caller-supplied trust-anchor storage array.
+ * \param anchorcount: The number of trust-anchor elements available in \p anchors.
+ * \param store: [struct] The destination certificate store object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_store_load_pem_bundle(const char* pem, size_t pemlen, qsc_x509_trust_anchor* anchors, size_t anchorcount, qsc_x509_store* store)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(anchors != NULL);
-    QSC_ASSERT(store != NULL);
+	QSC_ASSERT(pem != NULL);
+	QSC_ASSERT(anchors != NULL);
+	QSC_ASSERT(store != NULL);
 
-    qsc_x509_chain chain;
-    size_t i = 0U;
-    qsc_asn1_status status = QSC_ASN1_STATUS_SUCCESS;
+	size_t count = 0U;
+	size_t i = 0U;
+	qsc_asn1_status status = QSC_ASN1_STATUS_SUCCESS;
 
-    if ((pem == NULL) || (anchors == NULL) || (store == NULL))
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if ((pem == NULL) || (anchors == NULL) || (store == NULL))
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    chain.certificates = (qsc_x509_certificate*)anchors;
-    chain.count = 0U;
-    status = qsc_x509_chain_decode_pem_bundle(pem, pemlen, (qsc_x509_certificate*)anchors, anchorcount, &chain);
+	qsc_x509_store_initialize(store, anchors, anchorcount);
+	status = x509_decode_bundle(pem, pemlen, NULL, anchors, anchorcount, &count);
 
-    if (status == QSC_ASN1_STATUS_SUCCESS)
-    {
-        for (i = 0U; i < chain.count; ++i)
-        {
-            qsc_x509_verify_state verifystate;
-            uint8_t verifybuffer[QSC_X509_CERTIFICATE_WRITE_MAX];
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		for (i = 0U; i < count; ++i)
+		{
+			qsc_x509_verify_state verifystate = { 0 };
+			anchors[i].selfsigned = qsc_x509_certificate_is_self_signed(&anchors[i].certificate, qsc_x509_qsc_signature_verify, &verifystate);
+		}
 
-            qsc_x509_qsc_verify_state_initialize(&verifystate, verifybuffer, sizeof(verifybuffer));
-            anchors[i].selfsigned = qsc_x509_certificate_is_self_signed(&anchors[i].certificate, qsc_x509_qsc_signature_verify, &verifystate);
-        }
+		store->anchors = anchors;
+		store->count = count;
+	}
 
-        store->anchors = anchors;
-        store->count = chain.count;
-    }
-
-    return status;
+	return status;
 }
 
+/*!
+ * \brief Decode a CRL from a PEM bundle.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param crl: [struct] The destination CRL object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_crl_decode_pem(const char* pem, size_t pemlen, qsc_x509_crl* crl)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(crl != NULL);
+	const char* begin;
+	size_t length;
+	uint8_t* der;
+	size_t derlen;
+	qsc_asn1_status status;
 
-    const char* begin;
-    size_t regionlen;
-    uint8_t* der;
-    size_t derlen;
-    qsc_asn1_status status;
+	if (crl == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if (pem == NULL || crl == NULL)
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	status = x509_find_pem_region(pem, pemlen, QSC_X509_PEM_CRL_BEGIN, QSC_X509_PEM_CRL_END, &begin, &length);
 
-    status = x509_find_pem_region(pem, pemlen, QSC_X509_PEM_CRL_BEGIN, QSC_X509_PEM_CRL_END, &begin, &regionlen);
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_pem_decode_der_alloc(begin, length, &der, &derlen);
 
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return status;
-    }
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_crl_decode_der(der, derlen, crl);
+			qsc_memutils_alloc_free(der);
+		}
+	}
 
-    der = (uint8_t*)qsc_memutils_malloc(QSC_X509_PEM_DER_MAX);
-
-    if (der == NULL)
-    {
-        return QSC_ASN1_STATUS_FAILURE;
-    }
-
-    qsc_memutils_clear(der, QSC_X509_PEM_DER_MAX);
-    derlen = 0U;
-    status = x509_decode_pem_region_der(begin, regionlen, der, QSC_X509_PEM_DER_MAX, &derlen);
-
-    if (status == QSC_ASN1_STATUS_SUCCESS)
-    {
-        status = qsc_x509_crl_decode_der(der, derlen, crl);
-    }
-
-    qsc_memutils_secure_erase(der, QSC_X509_PEM_DER_MAX);
-    qsc_memutils_alloc_free(der);
-
-    return status;
+	return status;
 }
 
 void qsc_x509_chain_free(qsc_x509_chain* chain)
@@ -535,9 +563,45 @@ qsc_asn1_status qsc_x509_pem_encode_crl(const uint8_t* der, size_t derlen, char*
     return x509_encode_pem_label("X509 CRL", der, derlen, pem, pemlen);
 }
 
+/*!
+ * \brief Decode a CSR from a PEM bundle.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param csr: [struct] The destination CSR object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_csr_decode_pem_from_bundle(const char* pem, size_t pemlen, qsc_x509_csr* csr)
 {
-    return qsc_x509_csr_decode_pem(csr, pem, pemlen);
+	const char* begin;
+	size_t length;
+	uint8_t* der;
+	size_t derlen;
+	qsc_asn1_status status;
+
+	if (csr == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	status = x509_find_pem_region(pem, pemlen, QSC_X509_PEM_CSR_BEGIN, QSC_X509_PEM_CSR_END, &begin, &length);
+
+	if (status == QSC_ASN1_STATUS_NOT_FOUND)
+	{
+		status = x509_find_pem_region(pem, pemlen, "-----BEGIN NEW CERTIFICATE REQUEST-----", "-----END NEW CERTIFICATE REQUEST-----", &begin, &length);
+	}
+
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_pem_decode_der_alloc(begin, length, &der, &derlen);
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_csr_decode_der(csr, der, derlen);
+			qsc_memutils_alloc_free(der);
+		}
+	}
+
+	return status;
 }
 
 qsc_asn1_status qsc_x509_pem_encode_csr(const uint8_t* der, size_t derlen, char* pem, size_t* pemlen)
@@ -545,77 +609,60 @@ qsc_asn1_status qsc_x509_pem_encode_csr(const uint8_t* der, size_t derlen, char*
     return qsc_x509_csr_encode_pem(der, derlen, pem, pemlen);
 }
 
+/*!
+ * \brief Decode a SEC 1 private key from a PEM bundle.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param key: [struct] The destination private-key object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_private_key_decode_sec1_pem_from_bundle(const char* pem, size_t pemlen, qsc_x509_private_key* key)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(key != NULL);
+	QSC_ASSERT(pem != NULL);
+	QSC_ASSERT(key != NULL);
 
-    char region[(QSC_X509_PEM_DER_MAX * 3U) + 256U] = { 0 };
-    const char* begin;
-    size_t regionlen;
+	const char* begin;
+	size_t regionlen;
 
-    if (pem == NULL || key == NULL)
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if (pem == NULL || key == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if (x509_find_pem_region(pem, pemlen, QSC_X509_PEM_SEC1_BEGIN, QSC_X509_PEM_SEC1_END, &begin, &regionlen) != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return QSC_ASN1_STATUS_NOT_FOUND;
-    }
+	if (x509_find_pem_region(pem, pemlen, QSC_X509_PEM_SEC1_BEGIN, QSC_X509_PEM_SEC1_END, &begin, &regionlen) != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return QSC_ASN1_STATUS_NOT_FOUND;
+	}
 
-    if (regionlen >= sizeof(region))
-    {
-        return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
-
-    qsc_memutils_clear(region, sizeof(region));
-    qsc_memutils_copy(region, begin, regionlen);
-
-    {
-        qsc_asn1_status status;
-
-        status = qsc_x509_private_key_decode_sec1_pem(region, regionlen + 1U, key);
-        qsc_memutils_secure_erase((uint8_t*)region, sizeof(region));
-        return status;
-    }
+	return qsc_x509_private_key_decode_sec1_pem(begin, regionlen, key);
 }
 
+/*!
+ * \brief Decode a PKCS #8 private key from a PEM bundle.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param key: [struct] The destination private-key object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_private_key_decode_pkcs8_pem_from_bundle(const char* pem, size_t pemlen, qsc_x509_private_key* key)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(key != NULL);
+	QSC_ASSERT(pem != NULL);
+	QSC_ASSERT(key != NULL);
 
-    char region[(QSC_X509_PEM_DER_MAX * 3U) + 256U] = { 0 };
-    const char* begin;
-    size_t regionlen;
+	const char* begin;
+	size_t regionlen;
 
-    if (pem == NULL || key == NULL)
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if (pem == NULL || key == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if (x509_find_private_key_region(pem, pemlen, &begin, &regionlen) != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return QSC_ASN1_STATUS_NOT_FOUND;
-    }
+	if (x509_find_private_key_region(pem, pemlen, &begin, &regionlen) != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return QSC_ASN1_STATUS_NOT_FOUND;
+	}
 
-    if (regionlen >= sizeof(region))
-    {
-        return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
-
-    qsc_memutils_clear(region, sizeof(region));
-    qsc_memutils_copy(region, begin, regionlen);
-
-    {
-        qsc_asn1_status status;
-
-        status = qsc_x509_private_key_decode_pkcs8_pem(region, regionlen + 1U, key);
-        qsc_memutils_secure_erase((uint8_t*)region, sizeof(region));
-
-        return status;
-    }
+	return qsc_x509_private_key_decode_pkcs8_pem(begin, regionlen, key);
 }
 
 qsc_asn1_status qsc_x509_private_key_decode_pem_from_bundle(const char* pem, size_t pemlen, qsc_x509_private_key* key)
@@ -635,44 +682,42 @@ qsc_asn1_status qsc_x509_private_key_decode_pem_from_bundle(const char* pem, siz
     return status;
 }
 
-qsc_asn1_status qsc_x509_private_key_decode_pkcs8_pem_ex_from_bundle(const char* pem, size_t pemlen, qsc_x509_algorithm_identifier* algorithm, uint8_t* privatekey, 
-    size_t privatekeycapacity, size_t* privatekeylen, uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent)
+/*!
+ * \brief Decode a PKCS #8 private key from a PEM bundle into caller-supplied buffers.
+ * \param pem: [const] The PEM bundle text.
+ * \param pemlen: The length of the PEM bundle in bytes.
+ * \param algorithm: [struct] The destination algorithm identifier.
+ * \param privatekey: The destination private key buffer.
+ * \param privatekeycapacity: The capacity of the private key buffer in bytes.
+ * \param privatekeylen: The number of bytes written to the private key buffer.
+ * \param publickey: The destination public key buffer.
+ * \param publickeycapacity: The capacity of the public key buffer in bytes.
+ * \param publickeylen: The number of bytes written to the public key buffer.
+ * \param publickeypresent: Indicates whether a public key was present in the decoded object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
+qsc_asn1_status qsc_x509_private_key_decode_pkcs8_pem_ex_from_bundle(const char* pem, size_t pemlen, qsc_x509_algorithm_identifier* algorithm, uint8_t* privatekey,
+	size_t privatekeycapacity, size_t* privatekeylen, uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(algorithm != NULL);
-    QSC_ASSERT(privatekey != NULL);
-    QSC_ASSERT(privatekeylen != NULL);
+	QSC_ASSERT(pem != NULL);
+	QSC_ASSERT(algorithm != NULL);
+	QSC_ASSERT(privatekey != NULL);
+	QSC_ASSERT(privatekeylen != NULL);
 
-    char region[(QSC_X509_PEM_DER_MAX * 3U) + 256U] = { 0 };
-    const char* begin;
-    size_t regionlen;
+	const char* begin;
+	size_t regionlen;
 
-    if (pem == NULL || algorithm == NULL || privatekey == NULL || privatekeylen == NULL)
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if (pem == NULL || algorithm == NULL || privatekey == NULL || privatekeylen == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if (x509_find_private_key_region(pem, pemlen, &begin, &regionlen) != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return QSC_ASN1_STATUS_NOT_FOUND;
-    }
+	if (x509_find_private_key_region(pem, pemlen, &begin, &regionlen) != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return QSC_ASN1_STATUS_NOT_FOUND;
+	}
 
-    if (regionlen >= sizeof(region))
-    {
-        return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
-
-    qsc_memutils_clear(region, sizeof(region));
-    qsc_memutils_copy(region, begin, regionlen);
-
-    {
-        qsc_asn1_status status;
-
-        status = qsc_x509_private_key_decode_pkcs8_pem_ex(region, regionlen + 1U, algorithm, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
-        qsc_memutils_secure_erase((uint8_t*)region, sizeof(region));
-
-        return status;
-    }
+	return qsc_x509_private_key_decode_pkcs8_pem_ex(begin, regionlen, algorithm, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
 }
 
 qsc_asn1_status qsc_x509_pem_encode_private_key_pkcs8(const uint8_t* der, size_t derlen, char* pem, size_t* pemlen)
@@ -693,6 +738,100 @@ qsc_asn1_status qsc_x509_pem_encode_private_key_pkcs8_from_key(const qsc_x509_pr
 qsc_asn1_status qsc_x509_pem_encode_private_key_sec1_from_key(const qsc_x509_private_key* key, bool includeparameters, bool includepublickey, char* pem, size_t* pemlen)
 {
     return qsc_x509_private_key_encode_sec1_pem(key, includeparameters, includepublickey, pem, pemlen);
+}
+
+/*!
+ * \brief Decode one bounded PEM region into exact-length owned DER storage.
+ * \param pem: Borrowed PEM bytes, optionally NUL-terminated.
+ * \param pemlen: Available input bytes including any optional terminator.
+ * \param der: Receives an independent QSC allocation, or NULL on error. Erase secret DER before release.
+ * \param derlen: Receives the allocated byte length, or zero on error.
+ * \return Success, invalid encoding, size limit or allocation failure. Calls share no mutable state.
+ */
+qsc_asn1_status qsc_x509_pem_decode_der_alloc(const char* pem, size_t pemlen, uint8_t** der, size_t* derlen)
+{
+	size_t chars = 0U;
+	size_t padding = 0U;
+	size_t capacity;
+	size_t decoded = 0U;
+	uint8_t* buffer;
+	bool label = false;
+	bool start = true;
+
+	if (der == NULL || derlen == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	*der = NULL;
+	*derlen = 0U;
+
+	if (pem == NULL || pemlen == 0U || pemlen > QSC_X509_PEM_TEXT_MAX)
+	{
+		return QSC_ASN1_STATUS_INVALID_LENGTH;
+	}
+
+	if (pem[pemlen - 1U] == '\0')
+	{
+		--pemlen;
+	}
+
+	for (size_t i = 0U; i < pemlen; ++i)
+	{
+		char ch = pem[i];
+
+		if (ch == '\0')
+		{
+			return QSC_ASN1_STATUS_INVALID_ENCODING;
+		}
+
+		if (start)
+		{
+			label = (ch == '-');
+		}
+
+		start = (ch == '\n');
+
+		if (label == false && start == false && ch != '\r' && ch != '\t' && ch != ' ')
+		{
+			++chars;
+
+			if (ch == '=')
+			{
+				++padding;
+			}
+		}
+	}
+
+	if (chars < 4U || chars % 4U != 0U || padding > 2U)
+	{
+		return QSC_ASN1_STATUS_INVALID_ENCODING;
+	}
+
+	capacity = (chars / 4U) * 3U - padding;
+
+	if (capacity > QSC_X509_PEM_DER_MAX)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
+
+	buffer = (uint8_t*)qsc_memutils_malloc(capacity);
+
+	if (buffer == NULL)
+	{
+		return QSC_ASN1_STATUS_FAILURE;
+	}
+
+	if (qsc_encoding_pem_decode(pem, pemlen, buffer, capacity, &decoded) == false || decoded != capacity)
+	{
+		qsc_memutils_secure_erase(buffer, capacity);
+		qsc_memutils_alloc_free(buffer);
+		return QSC_ASN1_STATUS_INVALID_ENCODING;
+	}
+
+	*der = buffer;
+	*derlen = decoded;
+	return QSC_ASN1_STATUS_SUCCESS;
 }
 
 /* \endcond DOXYGEN_NO_DOCUMENT */

@@ -173,9 +173,9 @@ QSC_CPLUSPLUS_ENABLED_START
 
 /*!
  * \def QSC_X509_SIGNATURE_MAX
- * \brief The maximum number of octets stored for a certificate signature value.
+ * \brief Maximum accepted X.509 signature payload in bytes. Decoded objects reference the signature in the preserved DER.
  */
-#define QSC_X509_SIGNATURE_MAX 4627U
+#define QSC_X509_SIGNATURE_MAX 49856U
 
 /*!
  * \def QSC_X509_SPKI_MAX
@@ -194,7 +194,8 @@ typedef enum qsc_x509_public_key_algorithm_t
     QSC_X509_PUBLIC_KEY_ALGORITHM_ED25519,                      /*!< The subject public key algorithm is edwards elliptic curve public key. */
     QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA,                       /*!< The subject public key algorithm is ML-DSA. */
     QSC_X509_PUBLIC_KEY_ALGORITHM_ML_KEM,                       /*!< The subject public key algorithm is ML-KEM. */
-    QSC_X509_PUBLIC_KEY_ALGORITHM_ED448                         /*!< The subject public key algorithm is Ed448. */
+    QSC_X509_PUBLIC_KEY_ALGORITHM_ED448,                        /*!< The subject public key algorithm is Ed448. */
+	QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA	/*!< The subject key algorithm is pure SLH-DSA (SHAKE). */
 } qsc_x509_public_key_algorithm;
 
 
@@ -233,11 +234,17 @@ typedef enum qsc_x509_signature_algorithm_t
     QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44,                     /*!< The signature algorithm is pure ML-DSA-44. */
     QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_65,                     /*!< The signature algorithm is pure ML-DSA-65. */
     QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_87,                     /*!< The signature algorithm is pure ML-DSA-87. */
-    QSC_X509_SIGNATURE_ALGORITHM_ED448                         /*!< The signature algorithm is Ed448. */
+    QSC_X509_SIGNATURE_ALGORITHM_ED448, /*!< The signature algorithm is Ed448. */
+	QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128S,	/*!< Pure SLH-DSA-SHAKE-128s signature. */
+	QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128F,	/*!< Pure SLH-DSA-SHAKE-128f signature. */
+	QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192S,	/*!< Pure SLH-DSA-SHAKE-192s signature. */
+	QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192F,	/*!< Pure SLH-DSA-SHAKE-192f signature. */
+	QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256S,	/*!< Pure SLH-DSA-SHAKE-256s signature. */
+	QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256F	/*!< Pure SLH-DSA-SHAKE-256f signature. */
 } qsc_x509_signature_algorithm;
 
 /*!
- * \brief Post-quantum parameter set identifiers used by ML-DSA and ML-KEM.
+ * \brief Post-quantum parameter set identifiers used by ML-DSA, SLH-DSA and ML-KEM.
  */
 typedef enum qsc_x509_pqc_parameter_set_t
 {
@@ -247,7 +254,13 @@ typedef enum qsc_x509_pqc_parameter_set_t
     QSC_X509_PQC_PARAMETER_SET_ML_DSA_87,                       /*!< The parameter set is ML-DSA-87. */
     QSC_X509_PQC_PARAMETER_SET_ML_KEM_512,                      /*!< The parameter set is ML-KEM-512. */
     QSC_X509_PQC_PARAMETER_SET_ML_KEM_768,                      /*!< The parameter set is ML-KEM-768. */
-    QSC_X509_PQC_PARAMETER_SET_ML_KEM_1024,                     /*!< The parameter set is ML-KEM-1024. */
+    QSC_X509_PQC_PARAMETER_SET_ML_KEM_1024, /*!< The parameter set is ML-KEM-1024. */
+	QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_128S,	/*!< SLH-DSA-SHAKE-128s parameter set. */
+	QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_128F,	/*!< SLH-DSA-SHAKE-128f parameter set. */
+	QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_192S,	/*!< SLH-DSA-SHAKE-192s parameter set. */
+	QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_192F,	/*!< SLH-DSA-SHAKE-192f parameter set. */
+	QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_256S,	/*!< SLH-DSA-SHAKE-256s parameter set. */
+	QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_256F	/*!< SLH-DSA-SHAKE-256f parameter set. */
 } qsc_x509_pqc_parameter_set;
 
 /*!
@@ -620,13 +633,14 @@ QSC_EXPORT_API typedef struct qsc_x509_certificate_t
     bool subjectuniqueid_present;                               /*!< true if subjectUniqueID is present. */
     qsc_x509_extensions extensions;                             /*!< The decoded certificate extensions. */
     qsc_x509_algorithm_identifier signaturealgorithm;           /*!< The outer certificate signature algorithm identifier. */
-    uint8_t signature[QSC_X509_SIGNATURE_MAX];                  /*!< The certificate signature BIT STRING payload octets. */
-    size_t signaturelen;                                        /*!< The number of valid octets in the signature array. */
+	const uint8_t* signature; /*!< Read-only signature bytes in retained DER, or caller-supplied bytes for a manual object. */
+	size_t signaturelen;                                        /*!< The number of valid bytes referenced by signature. */
     uint8_t signatureunusedbits;                                /*!< The number of unused bits in the final signature octet. */
     const uint8_t* tbsdata;                                     /*!< Pointer to the original TBSCertificate DER bytes within the source buffer. */
     size_t tbsdatalen;                                          /*!< The number of octets in the TBSCertificate DER encoding. */
     const uint8_t* der;                                         /*!< Pointer to the original certificate DER buffer. */
     size_t derlen;                                              /*!< The number of octets in the original certificate DER buffer. */
+	qsc_x509_storage_class signaturestorage; /*!< OWNED only for an independent signature cloned from a DER-less certificate. */
     bool derowned;                                              /*!< true if the certificate object owns and must release the DER buffer. */
 } qsc_x509_certificate;
 
@@ -660,9 +674,9 @@ QSC_EXPORT_API typedef struct qsc_x509_store_t
 
 /*!
  * \def QSC_X509_CERTIFICATE_WRITE_MAX
- * \brief The maximum number of octets used by the certificate writer scratch buffers.
+ * \brief Maximum complete signed certificate DER size in bytes. The signature and unsigned body have separate bounds.
  */
-#define QSC_X509_CERTIFICATE_WRITE_MAX 8192U
+#define QSC_X509_CERTIFICATE_WRITE_MAX 65536U
 
 /*!
  * \brief Certificate signing callback used by the X.509 writer layer.

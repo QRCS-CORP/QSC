@@ -402,6 +402,7 @@
     <ClCompile Include="X509\x509_stage4a_encoding_tests.c" />
     <ClCompile Include="X509\x509_stage4b_pqc_tests.c" />
     <ClCompile Include="X509\x509_stage5_ecdsa_digest_tests.c" />
+    <ClCompile Include="X509\x509_stage6_slhdsa_tests.c" />
     <ClCompile Include="X509\x509_test_helper.c" />
     <ClCompile Include="x509_test.c" />
   </ItemGroup>
@@ -501,6 +502,7 @@
     <ClInclude Include="X509\x509_stage4a_encoding_tests.h" />
     <ClInclude Include="X509\x509_stage4b_pqc_tests.h" />
     <ClInclude Include="X509\x509_stage5_ecdsa_digest_tests.h" />
+    <ClInclude Include="X509\x509_stage6_slhdsa_tests.h" />
     <ClInclude Include="X509\x509_test_helper.h" />
     <ClInclude Include="x509_test.h" />
   </ItemGroup>

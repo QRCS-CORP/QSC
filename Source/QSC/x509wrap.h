@@ -104,11 +104,6 @@ QSC_CPLUSPLUS_ENABLED_START
 #define QSC_X509W_CRL_MAX 8U
 
 /**
- * \brief Size in bytes of the internal TLS verification work buffer.
- */
-#define QSC_X509W_VERIFY_BUFFER_SIZE QSC_X509_CERTIFICATE_WRITE_MAX
-
-/**
  * \brief Maximum length of the fixed diagnostic message buffer in
  * qsc_x509w_result.
  */
@@ -298,8 +293,7 @@ typedef struct qsc_x509w_trust_store_t
  */
 typedef struct qsc_x509w_server_identity_t
 {
-    qsc_x509_certificate leaf;                                /*!< Leaf certificate used by the server endpoint. */
-    qsc_x509_certificate intermediates[QSC_X509W_CHAIN_MAX - 1U]; /*!< Intermediate certificates following the leaf in presented-chain order. */
+	qsc_x509_certificate certificates[QSC_X509W_CHAIN_MAX]; /*!< Owned certificate array in presentation order. Index zero is the leaf. */
     size_t intermediatecount;                                 /*!< Number of intermediates currently loaded. */
     qsc_x509_private_key privatekey;                          /*!< Private key associated with the leaf certificate. */
 } qsc_x509w_server_identity; /*!< Public typedef alias for the preceding documented structure or enumeration. */
@@ -341,7 +335,6 @@ typedef struct qsc_x509w_tls_bridge_t
     qsc_tls_qsc_x509_context context;                 /*!< Read-only TLS certificate-validation template cloned into each TLS connection. */
     qsc_tls_certificate_interface iface;              /*!< Prepared TLS certificate interface bound to the read-only template. */
     qsc_x509_time currenttime;                        /*!< Embedded current-time storage for TLS verification use. */
-    uint8_t verifybuffer[QSC_X509W_VERIFY_BUFFER_SIZE]; /*!< Reserved compatibility storage; connection verification does not share this buffer. */
     bool initialized;                                 /*!< True when the bridge has been configured and is ready for attachment. */
 } qsc_x509w_tls_bridge; /*!< Public typedef alias for the preceding documented structure or enumeration. */
 
@@ -358,8 +351,8 @@ typedef struct qsc_x509w_tls_bridge_t
  */
 typedef struct qsc_x509w_tls_local_certificate_t
 {
-    qsc_tls_certificate_view chain[QSC_TLS_CERTIFICATE_LIST_MAX_ENTRIES]; /*!< TLS certificate views referencing the embedded DER buffers. */
-    uint8_t chainder[QSC_TLS_CERTIFICATE_LIST_MAX_ENTRIES][QSC_X509_CERTIFICATE_WRITE_MAX]; /*!< Embedded DER storage for the exported certificate chain. */
+	qsc_tls_certificate_view chain[QSC_TLS_CERTIFICATE_LIST_MAX_ENTRIES]; /*!< TLS certificate views borrowing the owned contiguous DER allocation. */
+	uint8_t* chainder; /*!< Sole owner of concatenated DER, referenced by the chain views. */
     size_t chainlength;                                                   /*!< Number of certificate views currently populated. */
     qsc_tls_signature_scheme verifyscheme;                                /*!< TLS CertificateVerify signature scheme. */
     uint8_t privatekeydata[QSC_TLS_MAX_SIGNING_PRIVATE_KEY_SIZE];        /*!< Raw private key bytes for the signing scheme. */
@@ -466,7 +459,7 @@ QSC_EXPORT_API void qsc_x509w_deployment_config_initialize(qsc_x509w_deployment_
 QSC_EXPORT_API void qsc_x509w_tls_bridge_initialize(qsc_x509w_tls_bridge* bridge);
 
 /**
- * \brief Initialize a TLS local-certificate export object.
+ * \brief Initialize fresh TLS local-certificate storage before use. Dispose a live export before initializing it again.
  *
  * \param localcert: The local certificate container to initialize.
  */
@@ -491,6 +484,7 @@ QSC_EXPORT_API qsc_x509w_status qsc_x509w_current_utc_time(qsc_x509_time* curren
  * \param path: The input file path.
  * \param certificate: The destination certificate object.
  * \return Returns the wrapper status code.
+ * \note Initialize the destination before first use. On success the certificate owns its DER for either file format. Release it with qsc_x509_certificate_clear().
  */
 QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_load_file(const char* path, qsc_x509_certificate* certificate);
 
@@ -508,6 +502,7 @@ QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_load_file(const char* path
  * \param datalen: The length of the input buffer in bytes.
  * \param certificate: The destination certificate object.
  * \return Returns the wrapper status code.
+ * \note Zero-initialize the destination before first use. A DER result borrows the complete input until clear or replacement. A PEM result owns its DER.
  */
 QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_load_memory(const uint8_t* data, size_t datalen, qsc_x509_certificate* certificate);
 
@@ -520,6 +515,7 @@ QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_load_memory(const uint8_t*
  * \param certificatecount: The capacity of the certificate storage array.
  * \param chain: The destination chain descriptor.
  * \return Returns the wrapper status code.
+ * \note Supply initialized empty slots. Every returned entry owns its DER. Release entries with qsc_x509_chain_free() before reusing the array.
  */
 QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_chain_load_file(const char* path, qsc_x509_certificate* certificates, size_t certificatecount, qsc_x509_chain* chain);
 
@@ -533,6 +529,7 @@ QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_chain_load_file(const char
  * \param certificatecount: The capacity of the certificate storage array.
  * \param chain: The destination chain descriptor.
  * \return Returns the wrapper status code.
+ * \note Supply initialized empty slots. A single DER certificate borrows the input. PEM entries own their encodings. Release the chain before reusing the slots.
  */
 QSC_EXPORT_API qsc_x509w_status qsc_x509w_certificate_chain_load_memory(const uint8_t* data, size_t datalen, qsc_x509_certificate* certificates, size_t certificatecount, qsc_x509_chain* chain);
 
@@ -1112,7 +1109,10 @@ QSC_EXPORT_API bool qsc_x509w_tls_local_certificate_is_ready(const qsc_x509w_tls
  *
  * \param identity: The source server identity (must contain a valid private key).
  * \param verifyscheme: The TLS CertificateVerify signature scheme identifier.
- * \param localcert: The destination TLS local-certificate export object.
+ * \param localcert: Initialized destination. On success the new export replaces the previous one.
+ * On failure a previously configured export remains usable. Copies of chain views borrow
+ * their DER until replacement or disposal. End all uses, including TLS handshakes, before
+ * replacement or disposal. Synchronization and the lifetime of exported views are caller-managed.
  * \return Returns the wrapper status code.
  *
  * \note C6 fix: the previous API accepted a pre-computed signature; this function
@@ -1121,6 +1121,13 @@ QSC_EXPORT_API bool qsc_x509w_tls_local_certificate_is_ready(const qsc_x509w_tls
  */
 QSC_EXPORT_API qsc_x509w_status qsc_x509w_tls_local_certificate_from_identity(const qsc_x509w_server_identity* identity, qsc_tls_signature_scheme verifyscheme, qsc_x509w_tls_local_certificate* localcert);
 
+
+/*!
+ * \brief Release the owned chain and securely erase the private key. Repeated disposal is safe.
+ * \param localcert: Initialized export with exclusive access. All users of borrowed chain views must have finished.
+ * \note The caller must finish all operations that borrow the exported chain. An initialized export may be reused after disposal.
+ */
+QSC_EXPORT_API void qsc_x509w_tls_local_certificate_dispose(qsc_x509w_tls_local_certificate* localcert);
 
 QSC_CPLUSPLUS_ENABLED_END
 

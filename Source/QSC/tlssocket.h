@@ -718,6 +718,8 @@ QSC_EXPORT_API qsc_tls_socket_status qsc_tls_socket_context_load_server_identity
  * \param verifyscheme: [enum] The TLS signature scheme used by the client CertificateVerify operation.
  *
  * \return [qsc_tls_socket_status] Returns qsc_tls_socket_status_success on success.
+ * \note Finish use of the previous identity by every borrowing connection before reconfiguration
+ * or disposal. The same lifetime rule applies to server and SNI identities.
  */
 QSC_EXPORT_API qsc_tls_socket_status qsc_tls_socket_context_load_client_identity_files(qsc_tls_socket_context* context, const char* certificatechainpath, const char* privatekeypath, qsc_tls_signature_scheme verifyscheme);
 

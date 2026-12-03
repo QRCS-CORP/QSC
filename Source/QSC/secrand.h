@@ -281,23 +281,21 @@ QSC_EXPORT_API uint64_t qsc_secrand_next_uint64_maxmin(uint64_t maximum, uint64_
  */
 QSC_EXPORT_API void qsc_secrand_dispose(void);
 
-/**
- * \brief Initialize the random generator with a seed and optional customization array.
- *
- * \param seed: [const uint8_t*] The primary seed; must be 32 or 64 bytes in length.
- * \param seedlen: [size_t]           The byte length of the seed.
- * \param custom: [const uint8_t*]   The optional customization parameter (can be NULL).
- * \param custlen: [size_t]           The length of the customization array.
+/*!
+ * \brief Initialize the process-wide generator and fill its cache.
+ * \param seed Borrowed seed bytes.
+ * \param seedlen 32 or 64 bytes.
+ * \param custom Borrowed personalization bytes, or NULL for zero length.
+ * \param custlen Personalization length, at most QSC_CSG_MAX_ADDITIONAL_SIZE bytes.
+ * \note Initialization is serialized. A failed initialization leaves the generator unavailable.
  */
 QSC_EXPORT_API void qsc_secrand_initialize(const uint8_t* seed, size_t seedlen, const uint8_t* custom, size_t custlen);
 
-/**
- * \brief Generate an array of pseudo-random bytes.
- *
- * \param output: [uint8_t*] The destination array.
- * \param length: [size_t]   The number of bytes to generate.
- * 
- * \return [bool] Returns true if the operation succeeded.
+/*!
+ * \brief Generate bytes using the synchronized process-wide cache.
+ * \param output Caller-owned writable buffer of at least length bytes.
+ * \param length Positive number of requested bytes.
+ * \return True only when the entire request succeeds. Failure erases a supplied writable output span. A failed refill requires reinitialization.
  */
 QSC_EXPORT_API bool qsc_secrand_generate(uint8_t* output, size_t length);
 

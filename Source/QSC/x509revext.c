@@ -1,13 +1,65 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509revext.h"
 #include "asn1.h"
 #include "encoding.h"
 #include "intutils.h"
 #include "memutils.h"
+#include "x509cert.h"
 #include "oid.h"
 #include "sha2.h"
 #include "x509ext.h"
 #include "x509name.h"
-#include "x509ocsp.h"
+#include "x509ocspinternal.h"
 #include "x509sig.h"
 #include "x509sigver.h"
 #include "x509spki.h"
@@ -708,48 +760,7 @@ static qsc_x509_crl_verify_status x509_revext_merge_delta_entries(qsc_x509_crl* 
     return status;
 }
 
-static qsc_x509_crl_verify_status x509_revext_copy_crl_backing(qsc_x509_crl* destination, const qsc_x509_crl* source)
-{
-    uint8_t* dercopy;
-    ptrdiff_t tbsoffset;
-    qsc_x509_crl_verify_status status;
 
-    status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-    dercopy = (uint8_t*)NULL;
-    tbsoffset = 0;
-
-    if (destination == (qsc_x509_crl*)NULL || source == (const qsc_x509_crl*)NULL ||
-        source->der == (const uint8_t*)NULL || source->derlen == 0U ||
-        source->tbsdata == (const uint8_t*)NULL || source->tbsdatalen == 0U)
-    {
-        status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        tbsoffset = (ptrdiff_t)(source->tbsdata - source->der);
-
-        if (tbsoffset < 0 || (size_t)tbsoffset >= source->derlen || source->tbsdatalen > (source->derlen - (size_t)tbsoffset))
-        {
-            status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-        }
-        else
-        {
-            dercopy = (uint8_t*)qsc_memutils_malloc(source->derlen);
-
-            if (dercopy != (uint8_t*)NULL)
-            {
-                qsc_memutils_copy(dercopy, source->der, source->derlen);
-                destination->der = dercopy;
-                destination->derlen = source->derlen;
-                destination->tbsdata = dercopy + (size_t)tbsoffset;
-                destination->tbsdatalen = source->tbsdatalen;
-                status = QSC_X509_CRL_VERIFY_STATUS_SUCCESS;
-            }
-        }
-    }
-
-    return status;
-}
 
 static bool x509_revext_current_utc_time(qsc_asn1_time* now)
 {
@@ -1380,172 +1391,185 @@ static bool x509_revext_ocsp_match_responder_id(const qsc_encoding_ber_element* 
     return res;
 }
 
+/*!
+ * \brief Extract the signed ResponseData and signature from a BasicOCSPResponse.
+ * \param basicder: Borrowed DER bytes. Keep them live while using returned views.
+ * \param basiclen: Available DER length in bytes.
+ * \param tbsdata: Receives a view of the encoded ResponseData.
+ * \param tbsdatalen: Receives the signed DER length in bytes.
+ * \param sigalg: Receives the parsed signature algorithm.
+ * \param sigdata: Receives a view of the signature payload.
+ * \param siglen: Receives the signature length in bytes.
+ * \param sigunused: Receives the BIT STRING unused-bit count.
+ * \param responder: Optional initialized certificate destination for an embedded responder.
+ * \return True if the signed region and signature were extracted. Use outputs only on success.
+ */
 static bool x509_revext_ocsp_extract_basic_signature(const uint8_t* basicder, size_t basiclen, const uint8_t** tbsdata, size_t* tbsdatalen,
-    qsc_x509_algorithm_identifier* sigalg, const uint8_t** sigdata, size_t* siglen, uint8_t* sigunused, qsc_x509_certificate* responder)
+	qsc_x509_algorithm_identifier* sigalg, const uint8_t** sigdata, size_t* siglen, uint8_t* sigunused, qsc_x509_certificate* responder)
 {
-    qsc_asn1_bit_string sig = { 0 };
-    qsc_encoding_ber_element* root;
-    const qsc_encoding_ber_element* certsctx;
-    const qsc_encoding_ber_element* certseq;
-    const uint8_t* certregion;
-    const uint8_t* certseqregion;
-    const uint8_t* certsregion;
-    const uint8_t* sigregion;
-    const uint8_t* tbsslice;
-    size_t certregionlen;
-    size_t certseqregionlen;
-    size_t certsregionlen;
-    size_t consumed;
-    size_t sigheaderlen;
-    size_t sigregionlen;
-    size_t tbsslicelen;
-    qsc_asn1_status status;
-    bool res;
+	qsc_asn1_bit_string sig = { 0 };
+	qsc_encoding_ber_element* root;
+	const qsc_encoding_ber_element* certsctx;
+	const qsc_encoding_ber_element* certseq;
+	const uint8_t* certregion;
+	const uint8_t* certseqregion;
+	const uint8_t* certsregion;
+	const uint8_t* sigregion;
+	const uint8_t* tbsslice;
+	size_t certregionlen;
+	size_t certseqregionlen;
+	size_t certsregionlen;
+	size_t consumed;
+	size_t sigheaderlen;
+	size_t sigregionlen;
+	size_t tbsslicelen;
+	qsc_asn1_status status;
+	bool res;
 
-    root = (qsc_encoding_ber_element*)NULL;
-    certsctx = (const qsc_encoding_ber_element*)NULL;
-    certseq = (const qsc_encoding_ber_element*)NULL;
-    certregion = (const uint8_t*)NULL;
-    certseqregion = (const uint8_t*)NULL;
-    certsregion = (const uint8_t*)NULL;
-    sigregion = (const uint8_t*)NULL;
-    tbsslice = (const uint8_t*)NULL;
-    certregionlen = 0U;
-    certseqregionlen = 0U;
-    certsregionlen = 0U;
-    consumed = 0U;
-    sigheaderlen = 0U;
-    sigregionlen = 0U;
-    tbsslicelen = 0U;
-    status = QSC_ASN1_STATUS_INVALID_ENCODING;
-    res = false;
-    *tbsdata = (const uint8_t*)NULL;
-    *tbsdatalen = 0U;
-    *sigdata = (const uint8_t*)NULL;
-    *siglen = 0U;
-    *sigunused = 0U;
-    qsc_memutils_clear((uint8_t*)sigalg, sizeof(qsc_x509_algorithm_identifier));
-    qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
+	root = (qsc_encoding_ber_element*)NULL;
+	certsctx = (const qsc_encoding_ber_element*)NULL;
+	certseq = (const qsc_encoding_ber_element*)NULL;
+	certregion = (const uint8_t*)NULL;
+	certseqregion = (const uint8_t*)NULL;
+	certsregion = (const uint8_t*)NULL;
+	sigregion = (const uint8_t*)NULL;
+	tbsslice = (const uint8_t*)NULL;
+	certregionlen = 0U;
+	certseqregionlen = 0U;
+	certsregionlen = 0U;
+	consumed = 0U;
+	sigheaderlen = 0U;
+	sigregionlen = 0U;
+	tbsslicelen = 0U;
+	status = QSC_ASN1_STATUS_INVALID_ENCODING;
+	res = false;
+	*tbsdata = (const uint8_t*)NULL;
+	*tbsdatalen = 0U;
+	*sigdata = (const uint8_t*)NULL;
+	*siglen = 0U;
+	*sigunused = 0U;
+	qsc_memutils_clear((uint8_t*)sigalg, sizeof(qsc_x509_algorithm_identifier));
+	qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
 
-    root = qsc_encoding_der_decode_element(basicder, basiclen, &consumed);
+	root = qsc_encoding_der_decode_element(basicder, basiclen, &consumed);
 
-    if (root != (qsc_encoding_ber_element*)NULL && consumed == basiclen && qsc_asn1_require_sequence(root, 3U, 4U) == QSC_ASN1_STATUS_SUCCESS)
-    {
-        status = qsc_asn1_der_get_child_region(basicder, basiclen, 0U, &tbsslice, &tbsslicelen);
+	if (root != (qsc_encoding_ber_element*)NULL && consumed == basiclen && qsc_asn1_require_sequence(root, 3U, 4U) == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_asn1_der_get_child_region(basicder, basiclen, 0U, &tbsslice, &tbsslicelen);
 
-        if (status == QSC_ASN1_STATUS_SUCCESS && tbsslice != (const uint8_t*)NULL && tbsslicelen != 0U && tbsslicelen <= basiclen)
-        {
-            *tbsdata = tbsslice;
-            *tbsdatalen = tbsslicelen;
-        }
-        else
-        {
-            status = QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
+		if (status == QSC_ASN1_STATUS_SUCCESS && tbsslice != (const uint8_t*)NULL && tbsslicelen != 0U && tbsslicelen <= basiclen)
+		{
+			*tbsdata = tbsslice;
+			*tbsdatalen = tbsslicelen;
+		}
+		else
+		{
+			status = QSC_ASN1_STATUS_INVALID_ENCODING;
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_x509_signature_algorithm_decode(qsc_asn1_get_child(root, 1U), sigalg);
-        }
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_signature_algorithm_decode(qsc_asn1_get_child(root, 1U), sigalg);
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_decode_bit_string(qsc_asn1_get_child(root, 2U), &sig);
-        }
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_decode_bit_string(qsc_asn1_get_child(root, 2U), &sig);
+		}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = qsc_asn1_der_get_child_region(basicder, basiclen, 2U, &sigregion, &sigregionlen);
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_asn1_der_get_child_region(basicder, basiclen, 2U, &sigregion, &sigregionlen);
 
-            if (status == QSC_ASN1_STATUS_SUCCESS && sigregion != (const uint8_t*)NULL && sig.length < sigregionlen)
-            {
-                sigheaderlen = sigregionlen - sig.length - 1U;
+			if (status == QSC_ASN1_STATUS_SUCCESS && sigregion != (const uint8_t*)NULL && sig.length < sigregionlen)
+			{
+				sigheaderlen = sigregionlen - sig.length - 1U;
 
-                if (sigheaderlen < sigregionlen && sigregion[sigheaderlen] == sig.unused)
-                {
-                    *sigdata = sigregion + sigheaderlen + 1U;
-                    *siglen = sig.length;
-                    *sigunused = sig.unused;
-                    res = true;
-                }
-                else
-                {
-                    status = QSC_ASN1_STATUS_INVALID_ENCODING;
-                }
-            }
-        }
+				if (sigheaderlen < sigregionlen && sigregion[sigheaderlen] == sig.unused)
+				{
+					*sigdata = sigregion + sigheaderlen + 1U;
+					*siglen = sig.length;
+					*sigunused = sig.unused;
+					res = true;
+				}
+				else
+				{
+					status = QSC_ASN1_STATUS_INVALID_ENCODING;
+				}
+			}
+		}
 
-        if (res == true)
-        {
-            certsctx = qsc_asn1_find_context_child(root, 0U);
+		if (res == true)
+		{
+			certsctx = qsc_asn1_find_context_child(root, 0U);
 
-            if (certsctx != (const qsc_encoding_ber_element*)NULL && qsc_asn1_get_explicit_child(certsctx, &certseq) == QSC_ASN1_STATUS_SUCCESS &&
-                qsc_asn1_require_sequence(certseq, 1U, SIZE_MAX) == QSC_ASN1_STATUS_SUCCESS)
-            {
-                status = qsc_asn1_der_get_child_region(basicder, basiclen, 3U, &certsregion, &certsregionlen);
+			if (certsctx != (const qsc_encoding_ber_element*)NULL && qsc_asn1_get_explicit_child(certsctx, &certseq) == QSC_ASN1_STATUS_SUCCESS &&
+				qsc_asn1_require_sequence(certseq, 1U, SIZE_MAX) == QSC_ASN1_STATUS_SUCCESS)
+			{
+				status = qsc_asn1_der_get_child_region(basicder, basiclen, 3U, &certsregion, &certsregionlen);
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    status = qsc_asn1_der_get_child_region(certsregion, certsregionlen, 0U, &certseqregion, &certseqregionlen);
-                }
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					status = qsc_asn1_der_get_child_region(certsregion, certsregionlen, 0U, &certseqregion, &certseqregionlen);
+				}
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    const qsc_encoding_ber_element* responsedata;
-                    qsc_x509_certificate* candidate;
-                    size_t i;
-                    bool found;
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					const qsc_encoding_ber_element* responsedata;
+					qsc_x509_certificate* candidate;
+					size_t i;
+					bool found;
 
-                    found = false;
-                    candidate = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
+					found = false;
+					candidate = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
 
-                    if (candidate != NULL)
-                    {
-                        qsc_memutils_clear(candidate, sizeof(qsc_x509_certificate));
-                        responsedata = qsc_asn1_get_child(root, 0U);
+					if (candidate != NULL)
+					{
+						qsc_memutils_clear(candidate, sizeof(qsc_x509_certificate));
+						responsedata = qsc_asn1_get_child(root, 0U);
 
-                        for (i = 0U; i < certseq->ccount && found == false; ++i)
-                        {
-                            certregion = (const uint8_t*)NULL;
-                            certregionlen = 0U;
-                            status = qsc_asn1_der_get_child_region(certseqregion, certseqregionlen, i, &certregion, &certregionlen);
+						for (i = 0U; i < certseq->ccount && found == false; ++i)
+						{
+							certregion = (const uint8_t*)NULL;
+							certregionlen = 0U;
+							status = qsc_asn1_der_get_child_region(certseqregion, certseqregionlen, i, &certregion, &certregionlen);
 
-                            if (status == QSC_ASN1_STATUS_SUCCESS)
-                            {
-                                qsc_memutils_clear((uint8_t*)candidate, sizeof(qsc_x509_certificate));
-                                status = qsc_x509_certificate_decode_der(certregion, certregionlen, candidate);
+							if (status == QSC_ASN1_STATUS_SUCCESS)
+							{
+								qsc_memutils_clear((uint8_t*)candidate, sizeof(qsc_x509_certificate));
+								status = qsc_x509_certificate_decode_der(certregion, certregionlen, candidate);
 
-                                if (status == QSC_ASN1_STATUS_SUCCESS && x509_revext_ocsp_match_responder_id(responsedata, candidate) == true)
-                                {
-                                    qsc_memutils_copy(responder, candidate, sizeof(qsc_x509_certificate));
-                                    found = true;
-                                }
-                            }
-                        }
+								if (status == QSC_ASN1_STATUS_SUCCESS && x509_revext_ocsp_match_responder_id(responsedata, candidate) == true)
+								{
+									qsc_x509_certificate_copy_borrowed(responder, candidate);
+									found = true;
+								}
+							}
+						}
 
-                        qsc_memutils_secure_erase(candidate, sizeof(qsc_x509_certificate));
-                        qsc_memutils_alloc_free(candidate);
-                    }
-                    else
-                    {
-                        status = QSC_ASN1_STATUS_FAILURE;
-                    }
+						qsc_memutils_secure_erase(candidate, sizeof(qsc_x509_certificate));
+						qsc_memutils_alloc_free(candidate);
+					}
+					else
+					{
+						status = QSC_ASN1_STATUS_FAILURE;
+					}
 
-                    if (status == QSC_ASN1_STATUS_SUCCESS && found == false)
-                    {
-                        qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
-                    }
-                }
-            }
-        }
-    }
+					if (status == QSC_ASN1_STATUS_SUCCESS && found == false)
+					{
+						qsc_memutils_clear((uint8_t*)responder, sizeof(qsc_x509_certificate));
+					}
+				}
+			}
+		}
+	}
 
-    if (root != (qsc_encoding_ber_element*)NULL)
-    {
-        qsc_encoding_ber_free_element(root);
-    }
+	if (root != (qsc_encoding_ber_element*)NULL)
+	{
+		qsc_encoding_ber_free_element(root);
+	}
 
-    return res;
+	return res;
 }
 
 static bool x509_revext_ocsp_parse_single_response_for_cert(const qsc_encoding_ber_element* single, const qsc_x509_certificate* certificate,
@@ -2089,253 +2113,259 @@ qsc_x509_crl_verify_status qsc_x509_crl_check_certificate_scope(const qsc_x509_c
     return status;
 }
 
+/*!
+ * \brief Apply a delta CRL to a base CRL and produce a merged CRL view.
+ * \param mergedcrl: [struct] The destination CRL object receiving the merged result.
+ * \param basecrl: [const][struct] The base CRL to update.
+ * \param deltacrl: [const][struct] The delta CRL containing incremental revocation changes.
+ * \param issuer: [const][struct] The issuer certificate expected to have signed the CRLs.
+ * \param now: [const][struct] The evaluation time used for CRL validity checks.
+ * \param callback: The caller-supplied CRL signature verification callback.
+ * \param state: Caller-defined opaque context passed to the verification callback.
+ * \return [enum] Returns a qsc_x509_crl_verify_status code indicating success or the reason the merge failed.
+ */
 qsc_x509_crl_verify_status qsc_x509_apply_delta_crl(qsc_x509_crl* mergedcrl, const qsc_x509_crl* basecrl, const qsc_x509_crl* deltacrl, const qsc_x509_certificate* issuer,
-    const qsc_asn1_time* now, qsc_x509_crl_signature_verify_callback callback, void* state)
+	const qsc_asn1_time* now, qsc_x509_crl_signature_verify_callback callback, void* state)
 {
-    uint8_t baseidpbuf[QSC_X509_SPKI_MAX];
-    uint8_t deltaidpbuf[QSC_X509_SPKI_MAX];
-    uint64_t basecrlnumber;
-    uint64_t deltacrlnumber;
-    uint64_t referencedbase;
-    size_t baseidplen;
-    size_t deltaidplen;
-    size_t i;
-    qsc_asn1_status astatus;
-    qsc_x509_crl_verify_status status;
-    bool hasentryext;
-    bool isbase;
-    bool isdelta;
+	uint8_t baseidpbuf[QSC_X509_SPKI_MAX];
+	uint8_t deltaidpbuf[QSC_X509_SPKI_MAX];
+	uint64_t basecrlnumber;
+	uint64_t deltacrlnumber;
+	uint64_t referencedbase;
+	size_t baseidplen;
+	size_t deltaidplen;
+	size_t i;
+	qsc_asn1_status astatus;
+	qsc_x509_crl_verify_status status;
+	bool hasentryext;
+	bool isbase;
+	bool isdelta;
 
-    status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
-    astatus = QSC_ASN1_STATUS_FAILURE;
-    isbase = false;
-    isdelta = false;
-    hasentryext = false;
-    basecrlnumber = 0U;
-    deltacrlnumber = 0U;
-    referencedbase = 0U;
-    qsc_memutils_clear(baseidpbuf, sizeof(baseidpbuf));
-    qsc_memutils_clear(deltaidpbuf, sizeof(deltaidpbuf));
-    baseidplen = 0U;
-    deltaidplen = 0U;
+	status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
+	astatus = QSC_ASN1_STATUS_FAILURE;
+	isbase = false;
+	isdelta = false;
+	hasentryext = false;
+	basecrlnumber = 0U;
+	deltacrlnumber = 0U;
+	referencedbase = 0U;
+	qsc_memutils_clear(baseidpbuf, sizeof(baseidpbuf));
+	qsc_memutils_clear(deltaidpbuf, sizeof(deltaidpbuf));
+	baseidplen = 0U;
+	deltaidplen = 0U;
 
-    if (mergedcrl == (qsc_x509_crl*)NULL || basecrl == (const qsc_x509_crl*)NULL || deltacrl == (const qsc_x509_crl*)NULL ||
-        issuer == (const qsc_x509_certificate*)NULL || now == (const qsc_asn1_time*)NULL || callback == (qsc_x509_crl_signature_verify_callback)NULL)
-    {
-        status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        qsc_x509_crl_clear(mergedcrl);
-        status = qsc_x509_crl_verify(basecrl, issuer, now, callback, state);
+	if (mergedcrl == basecrl || mergedcrl == deltacrl || mergedcrl == (qsc_x509_crl*)NULL || basecrl == (const qsc_x509_crl*)NULL || deltacrl == (const qsc_x509_crl*)NULL ||
+		issuer == (const qsc_x509_certificate*)NULL || now == (const qsc_asn1_time*)NULL || callback == (qsc_x509_crl_signature_verify_callback)NULL)
+	{
+		status = QSC_X509_CRL_VERIFY_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		qsc_x509_crl_clear(mergedcrl);
+		status = qsc_x509_crl_verify(basecrl, issuer, now, callback, state);
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            status = qsc_x509_crl_verify(deltacrl, issuer, now, callback, state);
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			status = qsc_x509_crl_verify(deltacrl, issuer, now, callback, state);
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            if (qsc_x509_name_equals(&basecrl->issuer, &deltacrl->issuer) == false)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_ISSUER_MISMATCH;
-            }
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			if (qsc_x509_name_equals(&basecrl->issuer, &deltacrl->issuer) == false)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_ISSUER_MISMATCH;
+			}
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            astatus = x509_revext_parse_crl_metadata(basecrl, &isbase, &isdelta, &basecrlnumber, &referencedbase, baseidpbuf, sizeof(baseidpbuf), &baseidplen, &hasentryext);
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			astatus = x509_revext_parse_crl_metadata(basecrl, &isbase, &isdelta, &basecrlnumber, &referencedbase, baseidpbuf, sizeof(baseidpbuf), &baseidplen, &hasentryext);
 
-            if (astatus != QSC_ASN1_STATUS_SUCCESS || isbase == false || isdelta == true)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-            }
-        }
+			if (astatus != QSC_ASN1_STATUS_SUCCESS || isbase == false || isdelta == true)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
+			}
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            hasentryext = false;
-            astatus = x509_revext_parse_crl_metadata(deltacrl, &isbase, &isdelta, &deltacrlnumber, &referencedbase, deltaidpbuf, sizeof(deltaidpbuf), &deltaidplen, &hasentryext);
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			hasentryext = false;
+			astatus = x509_revext_parse_crl_metadata(deltacrl, &isbase, &isdelta, &deltacrlnumber, &referencedbase, deltaidpbuf, sizeof(deltaidpbuf), &deltaidplen, &hasentryext);
 
-            if (astatus != QSC_ASN1_STATUS_SUCCESS || isbase == false || isdelta == false)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-            }
+			if (astatus != QSC_ASN1_STATUS_SUCCESS || isbase == false || isdelta == false)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
+			}
+		}
 
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			if (basecrlnumber < referencedbase || basecrlnumber >= deltacrlnumber)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
+			}
+			else if (baseidplen != deltaidplen)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
+			}
+			else if (baseidplen != 0U && qsc_intutils_are_equal8(baseidpbuf, deltaidpbuf, baseidplen) == false)
+			{
+				status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
+			}
+		}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            if (basecrlnumber < referencedbase || basecrlnumber >= deltacrlnumber)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-            }
-            else if (baseidplen != deltaidplen)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-            }
-            else if (baseidplen != 0U && qsc_intutils_are_equal8(baseidpbuf, deltaidpbuf, baseidplen) == false)
-            {
-                status = QSC_X509_CRL_VERIFY_STATUS_INVALID_CRL;
-            }
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			*mergedcrl = *basecrl;
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            *mergedcrl = *basecrl;
+			for (i = 0U; i < mergedcrl->extensions.count; ++i)
+			{
+				if (mergedcrl->extensions.entries[i].rawextnvalue.data != (const uint8_t*)NULL)
+				{
+					mergedcrl->extensions.entries[i].rawextnvalue.data = mergedcrl->extensions.entries[i].value;
+					mergedcrl->extensions.entries[i].rawextnvalue.length = mergedcrl->extensions.entries[i].valuelen;
+					mergedcrl->extensions.entries[i].rawextnvalue.storage = QSC_X509_STORAGE_CLASS_BORROWED;
+				}
+			}
 
-            for (i = 0U; i < mergedcrl->extensions.count; ++i)
-            {
-                if (mergedcrl->extensions.entries[i].rawextnvalue.data != (const uint8_t*)NULL)
-                {
-                    mergedcrl->extensions.entries[i].rawextnvalue.data = mergedcrl->extensions.entries[i].value;
-                    mergedcrl->extensions.entries[i].rawextnvalue.length = mergedcrl->extensions.entries[i].valuelen;
-                    mergedcrl->extensions.entries[i].rawextnvalue.storage = QSC_X509_STORAGE_CLASS_BORROWED;
-                }
-            }
+			mergedcrl->tbsdata = (const uint8_t*)NULL;
+			mergedcrl->tbsdatalen = 0U;
+			mergedcrl->der = (const uint8_t*)NULL;
+			mergedcrl->derlen = 0U;
+			mergedcrl->signature = NULL;
+			mergedcrl->signaturelen = 0U;
+			mergedcrl->signatureunusedbits = 0U;
+			status = x509_revext_merge_delta_entries(mergedcrl, deltacrl);
+		}
 
-            mergedcrl->tbsdata = (const uint8_t*)NULL;
-            mergedcrl->tbsdatalen = 0U;
-            mergedcrl->der = (const uint8_t*)NULL;
-            mergedcrl->derlen = 0U;
-            status = x509_revext_merge_delta_entries(mergedcrl, deltacrl);
-        }
+		if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
+		{
+			mergedcrl->thisupdate = deltacrl->thisupdate;
+			mergedcrl->nextupdate_present = deltacrl->nextupdate_present;
+			mergedcrl->nextupdate = deltacrl->nextupdate;
+			mergedcrl->tbsignature = deltacrl->tbsignature;
+			mergedcrl->signaturealgorithm = deltacrl->signaturealgorithm;
+			mergedcrl->version = deltacrl->version;
+		}
+	}
 
-        if (status == QSC_X509_CRL_VERIFY_STATUS_SUCCESS)
-        {
-            mergedcrl->thisupdate = deltacrl->thisupdate;
-            mergedcrl->nextupdate_present = deltacrl->nextupdate_present;
-            mergedcrl->nextupdate = deltacrl->nextupdate;
-            mergedcrl->tbsignature = deltacrl->tbsignature;
-            mergedcrl->signaturealgorithm = deltacrl->signaturealgorithm;
-            qsc_memutils_copy(mergedcrl->signature, deltacrl->signature, sizeof(mergedcrl->signature));
-            mergedcrl->signaturelen = deltacrl->signaturelen;
-            mergedcrl->signatureunusedbits = deltacrl->signatureunusedbits;
-            mergedcrl->version = deltacrl->version;
-            status = x509_revext_copy_crl_backing(mergedcrl, deltacrl);
-        }
-    }
-
-    return status;
+	return status;
 }
 
+/*!
+ * \brief Verify a stapled OCSP response for a certificate.
+ * \param stapled: [const] The stapled OCSP response bytes.
+ * \param stapledlen: The length of the stapled OCSP response in bytes.
+ * \param certificate: [const][struct] The certificate whose status is being verified.
+ * \param issuer: [const][struct] The issuer certificate for the target certificate.
+ * \return Returns true if the stapled OCSP response is accepted for the certificate; otherwise returns false.
+ */
 bool qsc_x509_ocsp_stapled_verify(const uint8_t* stapled, size_t stapledlen, const qsc_x509_certificate* certificate, const qsc_x509_certificate* issuer)
 {
-    qsc_x509_algorithm_identifier sigalg = { 0 };
-    qsc_encoding_ber_element* root;
-    qsc_x509_certificate* responder;
-    qsc_x509_verify_state verifystate = { 0 };
-    uint8_t* verifybuffer;
-    const qsc_encoding_ber_element* responsedata;
-    const qsc_x509_certificate* signercertificate;
-    const qsc_x509_subject_public_key_info* verifierspki;
-    const uint8_t* basicoctets;
-    const uint8_t* sigdata;
-    const uint8_t* tbsdata;
-    size_t basicoctetslen;
-    size_t consumed;
-    size_t siglen;
-    uint8_t sigunused;
-    size_t tbsdatalen;
-    qsc_asn1_time now;
-    bool statusgood;
+	qsc_x509_algorithm_identifier sigalg = { 0 };
+	qsc_encoding_ber_element* root;
+	qsc_x509_certificate* responder;
+	qsc_x509_verify_state verifystate = { 0 };
+	const qsc_encoding_ber_element* responsedata;
+	const qsc_x509_certificate* signercertificate;
+	const qsc_x509_subject_public_key_info* verifierspki;
+	const uint8_t* basicoctets;
+	const uint8_t* sigdata;
+	const uint8_t* tbsdata;
+	size_t basicoctetslen;
+	size_t consumed;
+	size_t siglen;
+	uint8_t sigunused;
+	size_t tbsdatalen;
+	qsc_asn1_time now;
+	bool statusgood;
 
-    root = (qsc_encoding_ber_element*)NULL;
-    responder = (qsc_x509_certificate*)NULL;
-    verifybuffer = (uint8_t*)NULL;
-    responsedata = (const qsc_encoding_ber_element*)NULL;
-    signercertificate = (const qsc_x509_certificate*)NULL;
-    verifierspki = (const qsc_x509_subject_public_key_info*)NULL;
-    basicoctets = (const uint8_t*)NULL;
-    basicoctetslen = 0U;
-    consumed = 0U;
-    sigdata = (const uint8_t*)NULL;
-    siglen = 0U;
-    sigunused = 0U;
-    tbsdata = (const uint8_t*)NULL;
-    tbsdatalen = 0U;
-    statusgood = false;
+	root = (qsc_encoding_ber_element*)NULL;
+	responder = (qsc_x509_certificate*)NULL;
+	responsedata = (const qsc_encoding_ber_element*)NULL;
+	signercertificate = (const qsc_x509_certificate*)NULL;
+	verifierspki = (const qsc_x509_subject_public_key_info*)NULL;
+	basicoctets = (const uint8_t*)NULL;
+	basicoctetslen = 0U;
+	consumed = 0U;
+	sigdata = (const uint8_t*)NULL;
+	siglen = 0U;
+	sigunused = 0U;
+	tbsdata = (const uint8_t*)NULL;
+	tbsdatalen = 0U;
+	statusgood = false;
 
-    if (stapled != (const uint8_t*)NULL && stapledlen != 0U && certificate != (const qsc_x509_certificate*)NULL && issuer != (const qsc_x509_certificate*)NULL)
-    {
-        responder = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
-        verifybuffer = qsc_memutils_malloc(QSC_X509_SIGNATURE_MAX + (2U * QSC_X509_CERTIFICATE_WRITE_MAX));
+	if (stapled != (const uint8_t*)NULL && stapledlen != 0U && certificate != (const qsc_x509_certificate*)NULL && issuer != (const qsc_x509_certificate*)NULL)
+	{
+		responder = qsc_memutils_malloc(sizeof(qsc_x509_certificate));
 
-        if (responder != (qsc_x509_certificate*)NULL)
-        {
-            qsc_memutils_clear(responder, sizeof(qsc_x509_certificate));
-        }
+		if (responder != (qsc_x509_certificate*)NULL)
+		{
+			qsc_memutils_clear(responder, sizeof(qsc_x509_certificate));
+		}
 
-        if (verifybuffer != (uint8_t*)NULL)
-        {
-            qsc_memutils_clear(verifybuffer, QSC_X509_SIGNATURE_MAX + (2U * QSC_X509_CERTIFICATE_WRITE_MAX));
-        }
+		if (responder != (qsc_x509_certificate*)NULL)
+		{
+			qsc_memutils_clear((uint8_t*)&sigalg, sizeof(sigalg));
 
-        if (responder != (qsc_x509_certificate*)NULL && verifybuffer != (uint8_t*)NULL)
-        {
-            qsc_memutils_clear((uint8_t*)&sigalg, sizeof(sigalg));
+			if (x509_revext_current_utc_time(&now) == true &&
+				qsc_x509_certificate_check_validity(certificate, &now) == QSC_X509_VERIFY_STATUS_SUCCESS &&
+				qsc_x509_certificate_check_validity(issuer, &now) == QSC_X509_VERIFY_STATUS_SUCCESS &&
+				x509_revext_ocsp_get_basic_response_octets(stapled, stapledlen, &basicoctets, &basicoctetslen) == true &&
+				x509_revext_ocsp_extract_basic_signature(basicoctets, basicoctetslen, &tbsdata, &tbsdatalen, &sigalg, &sigdata, &siglen, &sigunused, responder) == true)
+			{
+				signercertificate = issuer;
 
-            if (x509_revext_current_utc_time(&now) == true &&
-                qsc_x509_certificate_check_validity(certificate, &now) == QSC_X509_VERIFY_STATUS_SUCCESS &&
-                qsc_x509_certificate_check_validity(issuer, &now) == QSC_X509_VERIFY_STATUS_SUCCESS &&
-                x509_revext_ocsp_get_basic_response_octets(stapled, stapledlen, &basicoctets, &basicoctetslen) == true &&
-                x509_revext_ocsp_extract_basic_signature(basicoctets, basicoctetslen, &tbsdata, &tbsdatalen, &sigalg, &sigdata, &siglen, &sigunused, responder) == true)
-            {
-                if (responder->der != (const uint8_t*)NULL && responder->derlen != 0U)
-                {
-                    if (qsc_x509_ocsp_verify_responder(responder, issuer, (const qsc_x509_store*)NULL, &now) == true &&
-                        qsc_x509_certificate_check_validity(responder, &now) == QSC_X509_VERIFY_STATUS_SUCCESS)
-                    {
-                        verifierspki = &responder->subjectpublickeyinfo;
-                    }
-                }
-                else
-                {
-                    verifierspki = &issuer->subjectpublickeyinfo;
-                }
+				if (responder->der != NULL && responder->derlen != 0U)
+				{
+					if (x509_ocsp_certificate_same_identity(responder, issuer) == false)
+					{
+						signercertificate = responder;
+					}
 
-                if (verifierspki != (const qsc_x509_subject_public_key_info*)NULL)
-                {
-                    qsc_x509_qsc_verify_state_initialize(&verifystate, verifybuffer, QSC_X509_SIGNATURE_MAX + (2U * QSC_X509_CERTIFICATE_WRITE_MAX));
+					if (qsc_x509_ocsp_verify_responder(signercertificate, issuer, NULL, &now) == true)
+					{
+						verifierspki = &signercertificate->subjectpublickeyinfo;
+					}
+				}
+				else
+				{
+					verifierspki = &issuer->subjectpublickeyinfo;
+				}
 
-                    if (qsc_x509_qsc_verify_signed_data(tbsdata, tbsdatalen, sigdata, siglen, sigunused, sigalg.signature, verifierspki, &verifystate) == true)
-                    {
-                        signercertificate = (responder->der != (const uint8_t*)NULL && responder->derlen != 0U) ? responder : issuer;
-                        root = qsc_encoding_der_decode_element(basicoctets, basicoctetslen, &consumed);
+				if (verifierspki != (const qsc_x509_subject_public_key_info*)NULL)
+				{
+					if (qsc_x509_qsc_verify_signed_data(tbsdata, tbsdatalen, sigdata, siglen, sigunused, sigalg.signature, verifierspki, &verifystate) == true)
+					{
+						root = qsc_encoding_der_decode_element(basicoctets, basicoctetslen, &consumed);
 
-                        if (root != (qsc_encoding_ber_element*)NULL && consumed == basicoctetslen && qsc_asn1_require_sequence(root, 3U, 4U) == QSC_ASN1_STATUS_SUCCESS)
-                        {
-                            responsedata = qsc_asn1_get_child(root, 0U);
+						if (root != (qsc_encoding_ber_element*)NULL && consumed == basicoctetslen && qsc_asn1_require_sequence(root, 3U, 4U) == QSC_ASN1_STATUS_SUCCESS)
+						{
+							responsedata = qsc_asn1_get_child(root, 0U);
 
-                            if (responsedata != (const qsc_encoding_ber_element*)NULL && x509_revext_ocsp_match_responder_id(responsedata, signercertificate) == true)
-                            {
-                                (void)x509_revext_ocsp_response_matches_certificate(basicoctets, basicoctetslen, certificate, issuer, &now, &statusgood);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+							if (responsedata != (const qsc_encoding_ber_element*)NULL && x509_revext_ocsp_match_responder_id(responsedata, signercertificate) == true)
+							{
+								(void)x509_revext_ocsp_response_matches_certificate(basicoctets, basicoctetslen, certificate, issuer, &now, &statusgood);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 
-    if (root != (qsc_encoding_ber_element*)NULL)
-    {
-        qsc_encoding_ber_free_element(root);
-    }
+	if (root != (qsc_encoding_ber_element*)NULL)
+	{
+		qsc_encoding_ber_free_element(root);
+	}
 
-    if (responder != (qsc_x509_certificate*)NULL)
-    {
-        qsc_x509_certificate_clear(responder);
-        qsc_memutils_alloc_free(responder);
-    }
+	if (responder != (qsc_x509_certificate*)NULL)
+	{
+		qsc_x509_certificate_clear(responder);
+		qsc_memutils_alloc_free(responder);
+	}
 
-    if (verifybuffer != (uint8_t*)NULL)
-    {
-        qsc_memutils_secure_erase(verifybuffer, QSC_X509_SIGNATURE_MAX + (2U * QSC_X509_CERTIFICATE_WRITE_MAX));
-        qsc_memutils_alloc_free(verifybuffer);
-    }
-
-    return statusgood;
+	return statusgood;
 }
 
 /* \endcond DOXYGEN_NO_DOCUMENT */

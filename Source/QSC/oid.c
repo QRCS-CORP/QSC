@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "oid.h"
 #include "memutils.h"
 
@@ -13,6 +64,19 @@ static const uint8_t OID_SHA512_WITH_RSA_ENCRYPTION[] = { 0x2AU, 0x86U, 0x48U, 0
 static const uint8_t OID_ML_DSA_44[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x11U };
 static const uint8_t OID_ML_DSA_65[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x12U };
 static const uint8_t OID_ML_DSA_87[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x13U };
+
+/*! \brief DER value of id-slh-dsa-shake-128s. */
+static const uint8_t OID_SLH_DSA_SHAKE_128S[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x1AU };
+/*! \brief DER value of id-slh-dsa-shake-128f. */
+static const uint8_t OID_SLH_DSA_SHAKE_128F[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x1BU };
+/*! \brief DER value of id-slh-dsa-shake-192s. */
+static const uint8_t OID_SLH_DSA_SHAKE_192S[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x1CU };
+/*! \brief DER value of id-slh-dsa-shake-192f. */
+static const uint8_t OID_SLH_DSA_SHAKE_192F[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x1DU };
+/*! \brief DER value of id-slh-dsa-shake-256s. */
+static const uint8_t OID_SLH_DSA_SHAKE_256S[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x1EU };
+/*! \brief DER value of id-slh-dsa-shake-256f. */
+static const uint8_t OID_SLH_DSA_SHAKE_256F[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x03U, 0x1FU };
 
 static const uint8_t OID_ML_KEM_512[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x04U, 0x01U };
 static const uint8_t OID_ML_KEM_768[] = { 0x60U, 0x86U, 0x48U, 0x01U, 0x65U, 0x03U, 0x04U, 0x04U, 0x02U };
@@ -91,7 +155,6 @@ static const qsc_oid_entry OID_REGISTRY[] =
     { QSC_OID_ID_ML_DSA_44, OID_ML_DSA_44, sizeof(OID_ML_DSA_44), "2.16.840.1.101.3.4.3.17", "id-ml-dsa-44" },
     { QSC_OID_ID_ML_DSA_65, OID_ML_DSA_65, sizeof(OID_ML_DSA_65), "2.16.840.1.101.3.4.3.18", "id-ml-dsa-65" },
     { QSC_OID_ID_ML_DSA_87, OID_ML_DSA_87, sizeof(OID_ML_DSA_87), "2.16.840.1.101.3.4.3.19", "id-ml-dsa-87" },
-
     { QSC_OID_ID_ML_KEM_512, OID_ML_KEM_512, sizeof(OID_ML_KEM_512), "2.16.840.1.101.3.4.4.1", "id-alg-ml-kem-512" },
     { QSC_OID_ID_ML_KEM_768, OID_ML_KEM_768, sizeof(OID_ML_KEM_768), "2.16.840.1.101.3.4.4.2", "id-alg-ml-kem-768" },
     { QSC_OID_ID_ML_KEM_1024, OID_ML_KEM_1024, sizeof(OID_ML_KEM_1024), "2.16.840.1.101.3.4.4.3", "id-alg-ml-kem-1024" },
@@ -156,7 +219,14 @@ static const qsc_oid_entry OID_REGISTRY[] =
     { QSC_OID_ID_OCSP_SIGNING, OID_OCSP_SIGNING, sizeof(OID_OCSP_SIGNING), "1.3.6.1.5.5.7.3.9", "id-kp-OCSPSigning" },
 
     { QSC_OID_ID_OCSP, OID_OCSP, sizeof(OID_OCSP), "1.3.6.1.5.5.7.48.1", "id-ad-ocsp" },
-    { QSC_OID_ID_CA_ISSUERS, OID_CA_ISSUERS, sizeof(OID_CA_ISSUERS), "1.3.6.1.5.5.7.48.2", "id-ad-caIssuers" }
+    { QSC_OID_ID_CA_ISSUERS, OID_CA_ISSUERS, sizeof(OID_CA_ISSUERS), "1.3.6.1.5.5.7.48.2", "id-ad-caIssuers" },
+
+	{ QSC_OID_ID_SLH_DSA_SHAKE_128S, OID_SLH_DSA_SHAKE_128S, sizeof(OID_SLH_DSA_SHAKE_128S), "2.16.840.1.101.3.4.3.26", "id-slh-dsa-shake-128s" },
+	{ QSC_OID_ID_SLH_DSA_SHAKE_128F, OID_SLH_DSA_SHAKE_128F, sizeof(OID_SLH_DSA_SHAKE_128F), "2.16.840.1.101.3.4.3.27", "id-slh-dsa-shake-128f" },
+	{ QSC_OID_ID_SLH_DSA_SHAKE_192S, OID_SLH_DSA_SHAKE_192S, sizeof(OID_SLH_DSA_SHAKE_192S), "2.16.840.1.101.3.4.3.28", "id-slh-dsa-shake-192s" },
+	{ QSC_OID_ID_SLH_DSA_SHAKE_192F, OID_SLH_DSA_SHAKE_192F, sizeof(OID_SLH_DSA_SHAKE_192F), "2.16.840.1.101.3.4.3.29", "id-slh-dsa-shake-192f" },
+	{ QSC_OID_ID_SLH_DSA_SHAKE_256S, OID_SLH_DSA_SHAKE_256S, sizeof(OID_SLH_DSA_SHAKE_256S), "2.16.840.1.101.3.4.3.30", "id-slh-dsa-shake-256s" },
+	{ QSC_OID_ID_SLH_DSA_SHAKE_256F, OID_SLH_DSA_SHAKE_256F, sizeof(OID_SLH_DSA_SHAKE_256F), "2.16.840.1.101.3.4.3.31", "id-slh-dsa-shake-256f" }
 };
 
 /** \brief Index registry entries by enum ID without changing public registry ordering. */
@@ -170,7 +240,8 @@ static const uint8_t OID_ID_INDEX[] =
 	45U, 46U, 47U, 48U, 49U, 50U, 51U, 52U,
 	53U, 54U, 55U, 56U, 57U, 58U, 59U, 60U,
 	61U, 62U, 63U, 64U, 65U, 66U, 6U, 7U,
-	8U, 9U, 10U, 11U,
+	8U, 9U, 10U, 11U, 67U, 68U, 69U, 70U,
+	71U, 72U
 };
 
 static bool oid_decode_base128(const uint8_t* data, size_t length, qsc_asn1_oid* oid)

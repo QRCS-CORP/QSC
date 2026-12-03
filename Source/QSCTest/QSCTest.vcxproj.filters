@@ -198,6 +198,9 @@
     <ClCompile Include="X509\x509_stage5_ecdsa_digest_tests.c">
       <Filter>Source Files\Tests\X509</Filter>
     </ClCompile>
+    <ClCompile Include="X509\x509_stage6_slhdsa_tests.c">
+      <Filter>Source Files\Tests\X509</Filter>
+    </ClCompile>
     <ClCompile Include="X509\x509_stage4a_encoding_tests.c">
       <Filter>Source Files\Tests\X509</Filter>
     </ClCompile>
@@ -489,6 +492,9 @@
       <Filter>Header Files\Tests\X509</Filter>
     </ClInclude>
     <ClInclude Include="X509\x509_stage5_ecdsa_digest_tests.h">
+      <Filter>Header Files\Tests\X509</Filter>
+    </ClInclude>
+    <ClInclude Include="X509\x509_stage6_slhdsa_tests.h">
       <Filter>Header Files\Tests\X509</Filter>
     </ClInclude>
     <ClInclude Include="X509\x509_stage4a_encoding_tests.h">

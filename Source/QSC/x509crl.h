@@ -135,7 +135,7 @@ typedef struct qsc_x509_crl_t
     size_t revokedcount;                                    /*!< The number of valid entries in the revoked array. */
     qsc_x509_extensions extensions;                         /*!< The X.509 extensions structure */
     qsc_x509_algorithm_identifier signaturealgorithm;       /*!< The outer CertificateList signature algorithm identifier. */
-    uint8_t signature[QSC_X509_SIGNATURE_MAX];              /*!< The raw signature bit-string content. */
+	const uint8_t* signature; /*!< Read-only signature bytes in retained DER, or caller-supplied bytes for a manual object. */
     size_t signaturelen;                                    /*!< The signature length in bytes. */
     uint8_t signatureunusedbits;                            /*!< The number of unused bits in the signature BIT STRING. */
     const uint8_t* tbsdata;                                 /*!< Pointer to the raw TBSCertList DER payload inside the source buffer. */
@@ -212,6 +212,9 @@ QSC_EXPORT_API void qsc_x509_crl_clear(qsc_x509_crl* crl);
  * \param crl: [struct] The destination decoded CRL object.
  *
  * \return [enum] Returns a qsc_asn1_status code indicating decode success or failure.
+ * \note Zero-initialize the destination before first use. Successful decode retains its own DER.
+ * The signed region and signature borrow that allocation until clear or replacement.
+ * The current complete owned DER is a valid input for re-decoding. Other input must be disjoint.
  */
 QSC_EXPORT_API qsc_asn1_status qsc_x509_crl_decode_der(const uint8_t* der, size_t derlen, qsc_x509_crl* crl);
 

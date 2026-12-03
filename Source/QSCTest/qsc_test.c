@@ -113,7 +113,7 @@ static void print_title(void)
     qsctest_print_line(" CRYPTOGRAPHIC QUALIFICATION AND PERFORMANCE SUITE");
     qsctest_print_line("--------------------------------------------------------------------------------------------------------------");
     qsctest_print_line(" Release : v1.4.0.0  |  License : QRCS-PL");
-    qsctest_print_line(" Date    : November 6, 2026");
+    qsctest_print_line(" Date    : December 2, 2026");
     qsctest_print_line(" Contact : contact@qrcscorp.ca");
     qsctest_print_line("==============================================================================================================");
     qsctest_print_line("");
@@ -227,7 +227,11 @@ int32_t main(void)
 		if (cfeat.aesni == true)
 		{
 			qsctest_print_line("AES-NI is available on this system.");
-			qsctest_print_line("The QSC_SYSTEM_AESNI_ENABLED flag has been detected, AES-NI intrinsics are enabled.");
+#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+			qsctest_print_line("The QSC_SYSTEM_RCS_AESNI_ENABLED macro has been detected, AES-NI intrinsics are enabled.");
+#else
+			qsctest_print_line("The QSC_SYSTEM_RCS_AESNI_ENABLED macro was not detected, AES-NI intrinsics are not enabled.");
+#endif
 		}
 		else
 		{
@@ -237,14 +241,29 @@ int32_t main(void)
 		if (cfeat.avx512f == true)
 		{
 			qsctest_print_line("AVX-512 intrinsics functions have been detected on this system.");
+#if defined(QSC_SYSTEM_HAS_AVX512)
+			qsctest_print_line("The QSC_SYSTEM_HAS_AVX512 macro has been detected, AVX512 intrinsics are enabled.");
+#else
+			qsctest_print_line("The QSC_SYSTEM_HAS_AVX512 macro was not detected, AVX512 intrinsics are not enabled.");
+#endif
 		}
 		else if (cfeat.avx2 == true)
 		{
 			qsctest_print_line("AVX2 intrinsics functions have been detected on this system.");
+#if defined(QSC_SYSTEM_HAS_AVX2)
+			qsctest_print_line("The QSC_SYSTEM_HAS_AVX2 macro has been detected, AVX2 intrinsics are enabled.");
+#else
+			qsctest_print_line("The QSC_SYSTEM_HAS_AVX2 macro was not detected, AVX2 intrinsics are not enabled.");
+#endif
 		}
 		else if (cfeat.avx == true)
 		{
 			qsctest_print_line("AVX intrinsics functions have been detected on this system.");
+#if defined(QSC_SYSTEM_HAS_AVX)
+			qsctest_print_line("The QSC_SYSTEM_HAS_AVX macro has been detected, AVX intrinsics are enabled.");
+#else
+			qsctest_print_line("The QSC_SYSTEM_HAS_AVX macro was not detected, AVX intrinsics are not enabled.");
+#endif
 		}
 		else
 		{

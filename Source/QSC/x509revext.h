@@ -102,7 +102,8 @@ QSC_EXPORT_API qsc_x509_crl_verify_status qsc_x509_crl_check_certificate_scope(c
  * Validates the supplied base CRL and delta CRL against the issuer certificate
  * and evaluation time, then applies the delta revocation updates to the base
  * CRL and writes the resulting merged revocation state to the destination CRL
- * object.
+ * object. The merged result contains evaluated entries and has no signed DER or signature.
+ * Use qsc_x509_crl_is_revoked() on a successful result. The output must be separate from both inputs.
  *
  * The caller supplies the CRL signature verification callback so that
  * cryptographic signature checking remains aligned with the surrounding X.509

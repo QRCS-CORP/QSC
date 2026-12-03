@@ -156,7 +156,13 @@ typedef enum qsc_oid_id_t
 
     QSC_OID_ID_ML_KEM_512,                          /*!< id-alg-ml-kem-512. */
     QSC_OID_ID_ML_KEM_768,                          /*!< id-alg-ml-kem-768. */
-    QSC_OID_ID_ML_KEM_1024                          /*!< id-alg-ml-kem-1024. */
+    QSC_OID_ID_ML_KEM_1024, /*!< id-alg-ml-kem-1024. */
+	QSC_OID_ID_SLH_DSA_SHAKE_128S,	/*!< id-slh-dsa-shake-128s. */
+	QSC_OID_ID_SLH_DSA_SHAKE_128F,	/*!< id-slh-dsa-shake-128f. */
+	QSC_OID_ID_SLH_DSA_SHAKE_192S,	/*!< id-slh-dsa-shake-192s. */
+	QSC_OID_ID_SLH_DSA_SHAKE_192F,	/*!< id-slh-dsa-shake-192f. */
+	QSC_OID_ID_SLH_DSA_SHAKE_256S,	/*!< id-slh-dsa-shake-256s. */
+	QSC_OID_ID_SLH_DSA_SHAKE_256F	/*!< id-slh-dsa-shake-256f. */
 } qsc_oid_id;
 
 /*!

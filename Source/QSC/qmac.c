@@ -1,3 +1,43 @@
+/*
+ * 2025 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE: This software and all accompanying materials are the exclusive 
+ * property of Quantum Resistant Cryptographic Solutions Corporation (QRCS).
+ * The intellectual and technical concepts contained within this implementation 
+ * are proprietary to QRCS and its authorized licensors and are protected under 
+ * applicable U.S. and international copyright, patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC STANDARDS:
+ * - This software includes implementations of cryptographic algorithms such as 
+ *   SHA3, AES, and others. These algorithms are public domain or standardized 
+ *   by organizations such as NIST and are NOT the property of QRCS.
+ * - However, all source code, optimizations, and implementations in this library 
+ *   are original works of QRCS and are protected under this license.
+ *
+ * RESTRICTIONS:
+ * - Redistribution, modification, or unauthorized distribution of this software, 
+ *   in whole or in part, is strictly prohibited.
+ * - This software is provided for non-commercial, educational, and research 
+ *   purposes only. Commercial use in any form is expressly forbidden.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ * - Any use of this software implies acceptance of these restrictions.
+ *
+ * DISCLAIMER:
+ * This software is provided "as is," without warranty of any kind, express or 
+ * implied, including but not limited to warranties of merchantability or fitness 
+ * for a particular purpose. QRCS disclaims all liability for any direct, indirect, 
+ * incidental, or consequential damages resulting from the use or misuse of this software.
+ *
+ * FULL LICENSE:
+ * This software is subject to the **Quantum Resistant Cryptographic Solutions 
+ * Proprietary License (QRCS-PL)**. The complete license terms are included 
+ * in the LICENSE.txt file distributed with this software.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "qmac.h"
 #include "intutils.h"
 #include "memutils.h"
@@ -209,7 +249,10 @@ static void qmac_gfmul256_poly(uint64_t r[4], const uint64_t a[4], const uint64_
  */
 static void qmac_block_update(qsc_qmac_state* ctx, const uint8_t* x)
 {
-	qsc_memutils_xor((uint8_t*)ctx->Y, x, QSC_QMAC_BLOCK_SIZE);
+	for (size_t i = 0U; i < QSC_QMAC_STATE_SIZE; ++i)
+	{
+		ctx->Y[i] ^= qsc_intutils_le8to64(x + i * sizeof(uint64_t));
+	}
 	qmac_gfmul256_poly(ctx->Y, ctx->H, ctx->Y);
 }
 
@@ -224,30 +267,33 @@ static void qmac_process_bytes(qsc_qmac_state* ctx, const uint8_t* message)
 	qmac_block_update(ctx, message);
 }
 
+/*! \brief Pad the buffered input and emit the QMAC tag in canonical little-endian order.
+ * \param tag Caller-owned writable QSC_QMAC_MAC_SIZE-byte output, disjoint from ctx.
+ * \param ctx Initialized mutable state, exclusively owned for this operation.
+ */
 static void qmac_compute_final(uint8_t* tag, qsc_qmac_state* ctx)
 {
-    uint8_t lbuf[QSC_QMAC_BLOCK_SIZE] = { 0U };
+	uint8_t lbuf[QSC_QMAC_BLOCK_SIZE] = { 0U };
 
-    ctx->buffer[ctx->position] = 0x80U;
+	ctx->buffer[ctx->position] = 0x80U;
 
-    if (ctx->position + 1U < QSC_QMAC_BLOCK_SIZE)
-    {
-        qsc_memutils_clear(ctx->buffer + ctx->position + 1U, QSC_QMAC_BLOCK_SIZE - ctx->position - 1U);
-    }
+	if (ctx->position + 1U < QSC_QMAC_BLOCK_SIZE)
+	{
+		qsc_memutils_clear(ctx->buffer + ctx->position + 1U, QSC_QMAC_BLOCK_SIZE - ctx->position - 1U);
+	}
 
-    qmac_process_bytes(ctx, ctx->buffer);
-    qsc_memutils_clear(ctx->buffer, QSC_QMAC_BLOCK_SIZE);
+	qmac_process_bytes(ctx, ctx->buffer);
+	qsc_memutils_clear(ctx->buffer, QSC_QMAC_BLOCK_SIZE);
 
-    qsc_intutils_le64to8(lbuf, ctx->msglen);
-    lbuf[QSC_QMAC_BLOCK_SIZE - 1U] = 0x01U;
-    qmac_process_bytes(ctx, lbuf);
-    qsc_memutils_secure_erase(lbuf, sizeof(lbuf));
+	qsc_intutils_le64to8(lbuf, ctx->msglen);
+	lbuf[QSC_QMAC_BLOCK_SIZE - 1U] = 0x01U;
+	qmac_process_bytes(ctx, lbuf);
+	qsc_memutils_secure_erase(lbuf, sizeof(lbuf));
 
-    /* apply the finalization key: y = y ^ f */
-    qsc_memutils_xor((uint8_t*)ctx->Y, (const uint8_t*)ctx->F, QSC_QMAC_BLOCK_SIZE);
-
-    /* copy the tag: t = y */
-	qsc_memutils_copy(tag, (const uint8_t*)ctx->Y, QSC_QMAC_BLOCK_SIZE);
+	for (size_t i = 0U; i < QSC_QMAC_STATE_SIZE; ++i)
+	{
+		qsc_intutils_le64to8(tag + i * sizeof(uint64_t), ctx->Y[i] ^ ctx->F[i]);
+	}
 }
 
 void qsc_qmac_compute(uint8_t* output, qsc_qmac_keyparams* keyparams, const uint8_t* message, size_t msglen)
@@ -297,6 +343,25 @@ void qsc_qmac_finalize(qsc_qmac_state* ctx, uint8_t* output)
     }
 }
 
+/**
+ * \brief Initialize the state with the secret key.
+ *
+ * \details Initializes the QMAC state by deriving per-nonce hash and
+ * finalization subkeys from the supplied key and cSHAKE parameters.
+ * One initialized state may process a message in any number of updates, but
+ * must be finalized before authenticating a different message.
+ *
+ * \warning Every initialization used to generate a NEW message tag MUST
+ * use a nonce unique to the master key. Reinitializing with the same key and
+ * nonce to generate another tag is insecure. This function does not enforce
+ * nonce presence, length, or uniqueness; these are caller responsibilities.
+ * Invalid key pointers, inconsistent nonce/info pointer-length pairs, or
+ * nonrepresentable cSHAKE length encodings leave ctx->initialized false and
+ * clear its secret-bearing state. Callers may inspect this flag before update.
+ *
+ * \param ctx: [qsc_qmac_state*] Pointer to the QMAC state structure.
+ * \param keyparams: [qsc_qmac_keyparams*] Pointer to the QMAC key parameters structure.
+ */
 void qsc_qmac_initialize(qsc_qmac_state* ctx, qsc_qmac_keyparams* keyparams)
 {
 	QSC_ASSERT(ctx != NULL);
@@ -324,8 +389,11 @@ void qsc_qmac_initialize(qsc_qmac_state* ctx, qsc_qmac_keyparams* keyparams)
 			/* Nonce uniqueness remains a caller-enforced protocol invariant. */
 			qsc_cshake_initialize(&kstate, qsc_keccak_rate_256, keyparams->key, keyparams->keylen, keyparams->nonce, keyparams->noncelen, keyparams->info, keyparams->infolen);
 			qsc_cshake_squeezeblocks(&kstate, qsc_keccak_rate_256, sbuf, 1U);
-			qsc_memutils_copy((uint8_t*)ctx->H, sbuf, QSC_QMAC_BLOCK_SIZE);
-			qsc_memutils_copy((uint8_t*)ctx->F, sbuf + QSC_QMAC_BLOCK_SIZE, QSC_QMAC_BLOCK_SIZE);
+			for (size_t i = 0U; i < QSC_QMAC_STATE_SIZE; ++i)
+			{
+				ctx->H[i] = qsc_intutils_le8to64(sbuf + i * sizeof(uint64_t));
+				ctx->F[i] = qsc_intutils_le8to64(sbuf + QSC_QMAC_BLOCK_SIZE + i * sizeof(uint64_t));
+			}
 			qsc_memutils_secure_erase(sbuf, sizeof(sbuf));
 			qsc_keccak_dispose(&kstate);
 

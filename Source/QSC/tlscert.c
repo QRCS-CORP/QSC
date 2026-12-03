@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "tlscert.h"
 #include "memutils.h"
 #include "stringutils.h"
@@ -17,11 +68,6 @@
 
 #define QSC_TLS_X509_CHAIN_MAX 8U
 
-typedef struct qsc_tls_qsc_x509_local_state
-{
-	qsc_x509_verify_state verifystate;
-	uint8_t localbuffer[QSC_X509_CERTIFICATE_WRITE_MAX];
-} qsc_tls_qsc_x509_local_state;
 
 static qsc_asn1_status tls_x509_resolve_crl(const qsc_x509_certificate* certificate, const qsc_x509_certificate* issuer, qsc_x509_crl* crl, void* context)
 {
@@ -232,56 +278,9 @@ static bool tls_x509_certificate_verify_inputs_are_valid(qsc_tls_signature_schem
 	return res;
 }
 
-static bool tls_x509_signature_verify_buffer_size(size_t datalen, size_t signaturelen, size_t* required)
-{
-	bool res;
 
-	res = false;
 
-	if (required != NULL)
-	{
-		*required = 0U;
 
-		if (datalen != 0U && signaturelen != 0U && datalen <= ((SIZE_MAX - signaturelen) / 2U))
-		{
-			*required = signaturelen + (2U * datalen);
-			res = true;
-		}
-	}
-
-	return res;
-}
-
-static bool tls_x509_chain_verify_buffer_size(const qsc_x509_chain* chain, size_t* required)
-{
-	size_t current;
-	size_t i;
-	bool res;
-
-	current = 0U;
-	i = 0U;
-	res = false;
-
-	if (chain != NULL && chain->certificates != NULL && chain->count != 0U && required != NULL)
-	{
-		*required = 0U;
-		res = true;
-
-		while (i < chain->count && res == true)
-		{
-			res = tls_x509_signature_verify_buffer_size(chain->certificates[i].tbsdatalen, chain->certificates[i].signaturelen, &current);
-
-			if (res == true && current > *required)
-			{
-				*required = current;
-			}
-
-			++i;
-		}
-	}
-
-	return res;
-}
 
 qsc_tls_status qsc_tls_certificate_encode_message(const uint8_t* requestcontext, size_t requestcontextlen, const qsc_tls_certificate_view* chain,
 	size_t chainlength, uint8_t* output, size_t outlen, size_t* offset)
@@ -764,6 +763,17 @@ qsc_x509_signature_algorithm qsc_tls_x509_signature_algorithm_from_tls(qsc_tls_s
 	return qsc_tls_signature_scheme_x509_algorithm(scheme);
 }
 
+/*!
+ * \brief Verify a TLS CertificateVerify signature using the QSC X.509 bridge.
+ * \param scheme: [enum] The TLS signature scheme.
+ * \param input: [const uint8_t*] The transcript bytes covered by the signature.
+ * \param inputlen: [size_t] The length of the transcript in bytes.
+ * \param signature: [const uint8_t*] The encoded signature bytes.
+ * \param signaturelen: [size_t] The length of the signature in bytes.
+ * \param signer: [struct*] The signer certificate view.
+ * \param state: [void*] The caller-supplied bridge context.
+ * \return [bool] Returns true if the signature is valid.
+ */
 bool qsc_tls_x509_verify_certificate_verify(qsc_tls_signature_scheme scheme, const uint8_t* input, size_t inputlen, const uint8_t* signature,
 	size_t signaturelen, const qsc_tls_certificate_view* signer, void* state)
 {
@@ -805,7 +815,9 @@ bool qsc_tls_x509_verify_certificate_verify(qsc_tls_signature_scheme scheme, con
 			if (xstatus == QSC_ASN1_STATUS_SUCCESS &&
 				tls_x509_certificate_verify_inputs_are_valid(scheme, signaturelen, certificate, sigalg) == true)
 			{
-				if (tls_x509_signature_verify_buffer_size(inputlen, signaturelen, &required) == true)
+				required = qsc_x509_verification_workspace_size(sigalg, certificate->subjectpublickeyinfo.algorithm.curve, inputlen);
+
+				if (required != SIZE_MAX)
 				{
 					if (xctx->verifybuffer != NULL && xctx->verifybufferlen >= required)
 					{
@@ -852,6 +864,14 @@ bool qsc_tls_x509_verify_certificate_verify(qsc_tls_signature_scheme scheme, con
 	return res;
 }
 
+/*!
+ * \brief Validate a peer certificate chain using the QSC X.509 bridge.
+ * \param chain: [struct*] The certificate chain entries in leaf-first order.
+ * \param chainlength: [size_t] The number of certificate entries.
+ * \param context: [struct*] The certificate validation context.
+ * \param state: [void*] The caller-supplied bridge context.
+ * \return [bool] Returns true if the chain is accepted.
+ */
 bool qsc_tls_x509_validate_chain(const qsc_tls_certificate_view* chain, size_t chainlength, const qsc_tls_certificate_validation_context* context, void* state)
 {
 	QSC_ASSERT(chain != NULL);
@@ -919,8 +939,8 @@ bool qsc_tls_x509_validate_chain(const qsc_tls_certificate_view* chain, size_t c
 
 	if (status == qsc_tls_status_success)
 	{
-		qsc_x509_chain_build(&decoded[0], (chainlength > 1U) ? &decoded[1] : xctx->intermediates, (chainlength > 1U) ? 
-			(chainlength - 1U) : 
+		vstatus = qsc_x509_chain_build(&decoded[0], (chainlength > 1U) ? &decoded[1] : xctx->intermediates, (chainlength > 1U) ?
+			(chainlength - 1U) :
 			xctx->intermediatecount, xctx->truststore, built, QSC_TLS_X509_CHAIN_MAX, &builtchain);
 
 		options.purpose = tls_x509_purpose_from_context(context);
@@ -937,7 +957,10 @@ bool qsc_tls_x509_validate_chain(const qsc_tls_certificate_view* chain, size_t c
 			options.revocation = &revocation;
 		}
 
-		if (tls_x509_chain_verify_buffer_size(&builtchain, &required) == false)
+		required = qsc_x509_chain_verification_workspace_size(&builtchain, xctx->crls,
+			xctx->revocationmode == QSC_X509_REVOCATION_MODE_NONE ? 0U : xctx->crlcount);
+
+		if (vstatus != QSC_X509_VERIFY_STATUS_SUCCESS || required == SIZE_MAX)
 		{
 			status = qsc_tls_status_failure;
 		}
@@ -946,7 +969,7 @@ bool qsc_tls_x509_validate_chain(const qsc_tls_certificate_view* chain, size_t c
 			verifybuffer = xctx->verifybuffer;
 			verifybufferlen = xctx->verifybufferlen;
 		}
-		else
+		else if (required != 0U)
 		{
 			verifybufferlen = required;
 			verifybuffer = (uint8_t*)qsc_memutils_malloc(verifybufferlen);

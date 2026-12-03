@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "hqcbase_avx2.h"
 
 #if defined(QSC_SYSTEM_HAS_AVX2) && defined(QSC_SYSTEM_HAS_PCLMUL)
@@ -2144,44 +2195,6 @@ static uint32_t barrett_reduce(uint32_t x)
     return r;
 }
 
-static void vect_generate_random_support1(qsc_keccak_state* ctx, uint32_t* support, uint16_t weight) 
-{
-    uint8_t rand_bytes[3U] = { 0U };
-    uint32_t candidate;
-    int32_t is_position_available;
-
-    candidate = 0U;
-
-    for (size_t i = 0U; i < weight;) 
-    {
-        xof_get_bytes(ctx, rand_bytes, 3);
-        candidate = rand_bytes[0U] | (rand_bytes[1U] << 8) | (rand_bytes[2U] << 16);
-
-        if (candidate >= UTILS_REJECTION_THRESHOLD)
-        {
-            continue;
-        }
-
-        candidate = barrett_reduce(candidate);
-
-        is_position_available = 1;
-
-        for (size_t j = 0U; j < i; ++j) 
-        {
-            if (candidate == support[j]) 
-            {
-                is_position_available = 0;
-                break;
-            }
-        }
-
-        if (is_position_available == 1)
-        {
-            support[i] = candidate;
-            ++i;
-        }
-    }
-}
 
 static void vect_generate_random_support2(qsc_keccak_state* ctx, uint32_t* support, uint16_t weight)
 {
@@ -2211,6 +2224,12 @@ static void vect_generate_random_support2(qsc_keccak_state* ctx, uint32_t* suppo
     }
 }
 
+/*! \brief Merge a fixed-weight support into a dense binary vector.
+ * \param v Caller-owned vector of VEC_N_SIZE_64 words, initially clear for a new vector.
+ * \param support Borrowed indices in [0, PARAM_N), disjoint from v.
+ * \param weight Public number of distinct indices, at most PARAM_OMEGA_R.
+ * \details The vector and its workspace are local to the invocation. Temporary support-derived arrays are erased.
+ */
 static void vect_write_support_to_vector(uint64_t* v, uint32_t* support, uint16_t weight)
 {
     const uint32_t full_blocks = (uint32_t)(VEC_N_SIZE_64 / 4U);
@@ -2271,15 +2290,12 @@ static void vect_write_support_to_vector(uint64_t* v, uint32_t* support, uint16_
             v[4U * full_blocks + i] = lanes[i];
         }
     }
+
+	qsc_memutils_secure_erase(bloc256, sizeof(bloc256));
+	qsc_memutils_secure_erase(bit256, sizeof(bit256));
 }
 
-static void vect_sample_fixed_weight1(qsc_keccak_state* ctx, uint64_t* v, uint16_t weight)
-{
-    uint32_t support[PARAM_OMEGA_R] = { 0U };
-
-    vect_generate_random_support1(ctx, support, weight);
-    vect_write_support_to_vector(v, support, weight);
-}
+#include "hqcprivatesample.inc"
 
 static void vect_sample_fixed_weight2(qsc_keccak_state* ctx, uint64_t* v, uint16_t weight)
 {
@@ -2385,15 +2401,6 @@ static void code_decode(uint64_t* m, const uint64_t* em)
     qsc_memutils_secure_erase(tmp, sizeof tmp);
 }
 
-static void hqc_dk_pke_from_string(uint64_t* y, const uint8_t* dk_pke)
-{
-    qsc_keccak_state dk_xof_ctx = { 0U };
-
-    xof_init(&dk_xof_ctx, dk_pke, SEED_BYTES);
-    vect_sample_fixed_weight1(&dk_xof_ctx, y, PARAM_OMEGA);
-
-    qsc_memutils_secure_erase(&dk_xof_ctx, sizeof dk_xof_ctx);
-}
 
 static void hqc_ek_pke_from_string(uint64_t* h, uint64_t* s, const uint8_t* ek_pke)
 {
@@ -2419,44 +2426,45 @@ static void hqc_c_kem_from_string(qsc_hqc_ciphertext_pke* c_pke, uint8_t* salt, 
     qsc_memutils_copy(salt, ct + VEC_N_SIZE_BYTES + VEC_N1N2_SIZE_BYTES, SALT_BYTES);
 }
 
-static void hqc_pke_keygen(uint8_t* ek_pke, uint8_t* dk_pke, uint8_t* seed)
+/*!
+ * \brief Derive the encoded public key and expand the private decryption vector.
+ * \param ek_pke Caller-owned public key output of PUBLIC_KEY_BYTES bytes.
+ * \param y Caller-owned zeroed VEC_N_SIZE_64-word private vector. Erase after use.
+ * \param seed Borrowed PKE seed of SEED_BYTES bytes.
+ * \note The three buffers are disjoint. The operation uses no shared mutable state.
+ */
+static void hqc_pke_keygen(uint8_t* ek_pke, uint64_t* y, const uint8_t* seed)
 {
-    qsc_keccak_state dk_xof_ctx = { 0U };
-    qsc_keccak_state ek_xof_ctx = { 0U };
-    uint8_t keypair_seed[2U * SEED_BYTES] = { 0U };
-    uint64_t h[VEC_N_SIZE_64] = { 0U };
-    uint64_t s[VEC_N_SIZE_64] = { 0U };
-    uint64_t x[VEC_N_SIZE_64] = { 0U };
-    uint64_t y[VEC_N_SIZE_64] = { 0U };
-    uint8_t *seed_dk = keypair_seed;
-    uint8_t *seed_ek = keypair_seed + SEED_BYTES;
+	qsc_keccak_state dk_xof_ctx = { 0U };
+	qsc_keccak_state ek_xof_ctx = { 0U };
+	uint8_t keypair_seed[2U * SEED_BYTES] = { 0U };
+	uint64_t h[VEC_N_SIZE_64] = { 0U };
+	uint64_t s[VEC_N_SIZE_64] = { 0U };
+	uint64_t x[VEC_N_SIZE_64] = { 0U };
+	uint8_t *seed_dk = keypair_seed;
+	uint8_t *seed_ek = keypair_seed + SEED_BYTES;
 
-    /* derive keypair seeds */
-    hash_i(keypair_seed, seed);
+	/* derive keypair seeds */
+	hash_i(keypair_seed, seed);
 
-    /* compute decryption key */
-    xof_init(&dk_xof_ctx, seed_dk, SEED_BYTES);
-    vect_sample_fixed_weight1(&dk_xof_ctx, y, PARAM_OMEGA);
-    vect_sample_fixed_weight1(&dk_xof_ctx, x, PARAM_OMEGA);
+	/* compute decryption key */
+	xof_init(&dk_xof_ctx, seed_dk, SEED_BYTES);
+	hqc_expand_private_vectors(&dk_xof_ctx, y, x);
 
-    /* compute encryption key */
-    xof_init(&ek_xof_ctx, seed_ek, SEED_BYTES);
-    vect_set_random(&ek_xof_ctx, h);
-    vect_mul(s, y, h);
-    vect_add(s, x, s, VEC_N_SIZE_64);
+	/* compute encryption key */
+	xof_init(&ek_xof_ctx, seed_ek, SEED_BYTES);
+	vect_set_random(&ek_xof_ctx, h);
+	vect_mul(s, y, h);
+	vect_add(s, x, s, VEC_N_SIZE_64);
 
-    /* parse encryption key to string */
-    qsc_memutils_copy(ek_pke, seed_ek, SEED_BYTES);
-    qsc_memutils_copy(ek_pke + SEED_BYTES, s, VEC_N_SIZE_BYTES);
+	/* parse encryption key to string */
+	qsc_memutils_copy(ek_pke, seed_ek, SEED_BYTES);
+	qsc_memutils_copy(ek_pke + SEED_BYTES, s, VEC_N_SIZE_BYTES);
 
-    /* parse decryption key to string */
-    qsc_memutils_copy(dk_pke, seed_dk, SEED_BYTES);
-
-    /* zeroize sensitive data */
-    qsc_memutils_secure_erase(keypair_seed, sizeof keypair_seed);
-    qsc_memutils_secure_erase(x, sizeof x);
-    qsc_memutils_secure_erase(y, sizeof y);
-    qsc_memutils_secure_erase(&dk_xof_ctx, sizeof dk_xof_ctx);
+	/* zeroize sensitive data */
+	qsc_memutils_secure_erase(keypair_seed, sizeof keypair_seed);
+	qsc_memutils_secure_erase(x, sizeof x);
+	qsc_memutils_secure_erase(&dk_xof_ctx, sizeof dk_xof_ctx);
 }
 
 static void hqc_pke_encrypt(qsc_hqc_ciphertext_pke* c_pke, const uint8_t* ek_pke, const uint64_t* m, const uint8_t* theta)
@@ -2501,31 +2509,33 @@ static void hqc_pke_encrypt(qsc_hqc_ciphertext_pke* c_pke, const uint8_t* ek_pke
     qsc_memutils_secure_erase(&theta_xof_ctx, sizeof theta_xof_ctx);
 }
 
-static uint8_t hqc_pke_decrypt(uint64_t* m, const uint8_t* dk_pke, const qsc_hqc_ciphertext_pke* c_pke)
+/*!
+ * \brief Decode a ciphertext using an expanded private vector.
+ * \param m Caller-owned plaintext workspace of PARAM_SECURITY_BYTES bytes.
+ * \param y Borrowed expanded private vector of VEC_N_SIZE_64 words.
+ * \param c_pke Borrowed ciphertext components.
+ * \return Decoder status used by KEM implicit rejection.
+ */
+static uint8_t hqc_pke_decrypt(uint64_t* m, uint64_t* y, const qsc_hqc_ciphertext_pke* c_pke)
 {
-    uint64_t y[VEC_N_SIZE_64] = { 0U };
-    uint64_t tmp1[VEC_N_SIZE_64] = { 0U };
-    uint64_t tmp2[VEC_N_SIZE_64] = { 0U };
+	uint64_t tmp1[VEC_N_SIZE_64] = { 0U };
+	uint64_t tmp2[VEC_N_SIZE_64] = { 0U };
 
-    /* parse decryption key dk_pke */
-    hqc_dk_pke_from_string(y, dk_pke);
+	/* compute u.y */
+	vect_mul(tmp1, y, c_pke->u);
+	/* truncate(u.y) */
+	vect_truncate(tmp1);
+	/* compute v - Truncate(u.y) */
+	vect_add(tmp2, c_pke->v, tmp1, VEC_N1N2_SIZE_64);
 
-    /* compute u.y */
-    vect_mul(tmp1, y, c_pke->u);
-    /* truncate(u.y) */
-    vect_truncate(tmp1);
-    /* compute v - Truncate(u.y) */
-    vect_add(tmp2, c_pke->v, tmp1, VEC_N1N2_SIZE_64);
+	/* compute plaintext m */
+	code_decode(m, tmp2);
 
-    /* compute plaintext m */
-    code_decode(m, tmp2);
+	/* zeroize sensitive data */
+	qsc_memutils_secure_erase(tmp1, sizeof tmp1);
+	qsc_memutils_secure_erase(tmp2, sizeof tmp2);
 
-    /* zeroize sensitive data */
-    qsc_memutils_secure_erase(y, sizeof y);
-    qsc_memutils_secure_erase(tmp1, sizeof tmp1);
-    qsc_memutils_secure_erase(tmp2, sizeof tmp2);
-
-    return 0;
+	return 0;
 }
 
 /**
@@ -2575,7 +2585,7 @@ static void qsc_hqc_avx2_encapsulate_from_material(uint8_t* secret, uint8_t* cip
 bool qsc_hqc_avx2_generate_keypair(uint8_t* publickey, uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t))
 {
 	uint8_t seed_pke[SEED_BYTES] = { 0U };
-	uint8_t dk_pke[SEED_BYTES] = { 0U };
+	uint64_t y[VEC_N_SIZE_64] = { 0U };
 	uint8_t sigma[PARAM_SECURITY_BYTES] = { 0U };
 	bool res = false;
 
@@ -2586,12 +2596,12 @@ bool qsc_hqc_avx2_generate_keypair(uint8_t* publickey, uint8_t* privatekey, bool
 		if (res == true)
 		{
 			qsc_hqc_avx2_derive_keygen_seed_material(seed_pke, sigma, privatekey);
-			hqc_pke_keygen(publickey, dk_pke, seed_pke);
+			hqc_pke_keygen(publickey, y, seed_pke);
 		}
 	}
 
 	qsc_memutils_secure_erase(seed_pke, sizeof(seed_pke));
-	qsc_memutils_secure_erase(dk_pke, sizeof(dk_pke));
+	qsc_memutils_secure_erase(y, sizeof(y));
 	qsc_memutils_secure_erase(sigma, sizeof(sigma));
 
 	return res;
@@ -2608,18 +2618,18 @@ bool qsc_hqc_avx2_generate_keypair(uint8_t* publickey, uint8_t* privatekey, bool
 void qsc_hqc_avx2_generate_seeded_keypair(uint8_t* publickey, uint8_t* privatekey, uint8_t* seed)
 {
 	uint8_t seed_pke[SEED_BYTES] = { 0U };
-	uint8_t dk_pke[SEED_BYTES] = { 0U };
+	uint64_t y[VEC_N_SIZE_64] = { 0U };
 	uint8_t sigma[PARAM_SECURITY_BYTES] = { 0U };
 
 	if (publickey != NULL && privatekey != NULL && seed != NULL)
 	{
 		qsc_hqc_avx2_derive_keygen_seed_material(seed_pke, sigma, seed);
-		hqc_pke_keygen(publickey, dk_pke, seed_pke);
+		hqc_pke_keygen(publickey, y, seed_pke);
 		qsc_memutils_copy(privatekey, seed, SEED_BYTES);
 	}
 
 	qsc_memutils_secure_erase(seed_pke, sizeof(seed_pke));
-	qsc_memutils_secure_erase(dk_pke, sizeof(dk_pke));
+	qsc_memutils_secure_erase(y, sizeof(y));
 	qsc_memutils_secure_erase(sigma, sizeof(sigma));
 }
 
@@ -2662,10 +2672,19 @@ void qsc_hqc_avx2_seeded_encapsulate(uint8_t* secret, uint8_t* ciphertext, const
     qsc_memutils_secure_erase(material, sizeof(material));
 }
 
+/**
+ * \brief Decapsulate an HQC ciphertext using the AVX2 implementation.
+ * \param[out] secret Caller-owned shared secret buffer of SHARED_SECRET_BYTES bytes.
+ * \param[in] ciphertext Borrowed encoded input of CIPHERTEXT_BYTES bytes.
+ * \param[in] privatekey Borrowed compressed private key of SEED_BYTES bytes.
+ * \return True after deriving a shared secret for valid buffers. An invalid ciphertext selects
+ * the implicit-rejection secret. Null arguments return false and leave output untouched.
+ * \note Use disjoint buffers. The operation uses no shared mutable state.
+ */
 bool qsc_hqc_avx2_decapsulate(uint8_t* secret, const uint8_t* ciphertext, const uint8_t* privatekey)
 {
     uint8_t ek_pke[PUBLIC_KEY_BYTES] = { 0U };
-    uint8_t dk_pke[SEED_BYTES] = { 0U };
+    uint64_t y[VEC_N_SIZE_64] = { 0U };
     uint8_t seed_pke[SEED_BYTES] = { 0U };
     uint8_t sigma[PARAM_SECURITY_BYTES] = { 0U };
     uint8_t m_prime[PARAM_SECURITY_BYTES] = { 0U };
@@ -2684,9 +2703,9 @@ bool qsc_hqc_avx2_decapsulate(uint8_t* secret, const uint8_t* ciphertext, const 
     if (secret != NULL && ciphertext != NULL && privatekey != NULL)
     {
         qsc_hqc_avx2_derive_keygen_seed_material(seed_pke, sigma, privatekey);
-        hqc_pke_keygen(ek_pke, dk_pke, seed_pke);
+        hqc_pke_keygen(ek_pke, y, seed_pke);
         hqc_c_kem_from_string(&c_kem_t.c_pke, c_kem_t.salt, ciphertext);
-        result = hqc_pke_decrypt((uint64_t*)m_prime, dk_pke, &c_kem_t.c_pke);
+        result = hqc_pke_decrypt((uint64_t*)m_prime, y, &c_kem_t.c_pke);
         hash_h(hash_ek_kem, ek_pke);
         hash_g(ktheta_prime, hash_ek_kem, m_prime, c_kem_t.salt);
         qsc_memutils_copy(secret, ktheta_prime, SHARED_SECRET_BYTES);
@@ -2708,7 +2727,7 @@ bool qsc_hqc_avx2_decapsulate(uint8_t* secret, const uint8_t* ciphertext, const 
     }
 
     qsc_memutils_secure_erase(ek_pke, sizeof(ek_pke)); 
-    qsc_memutils_secure_erase(dk_pke, sizeof(dk_pke));
+    qsc_memutils_secure_erase(y, sizeof(y));
     qsc_memutils_secure_erase(seed_pke, sizeof(seed_pke)); 
     qsc_memutils_secure_erase(sigma, sizeof(sigma)); 
     qsc_memutils_secure_erase(m_prime, sizeof(m_prime)); 

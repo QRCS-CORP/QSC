@@ -61,6 +61,7 @@
 #include "X509/x509_stage4a_encoding_tests.h"
 #include "X509/x509_stage4b_pqc_tests.h"
 #include "X509/x509_stage5_ecdsa_digest_tests.h"
+#include "X509/x509_stage6_slhdsa_tests.h"
 
 bool qsctest_x509_stage1_run(void)
 {
@@ -106,6 +107,14 @@ bool qsctest_x509_stage4b_run(void)
 bool qsctest_x509_stage5_run(void)
 {
 	return qsctest_x509_stage5_ecdsa_digest_tests();
+}
+
+/*! \brief Run the SLH-DSA X.509 interoperability and negative tests.
+ * \return True only if all six parameter sets pass.
+ */
+bool qsctest_x509_stage6_run(void)
+{
+	return qsctest_x509_stage6_slhdsa_tests();
 }
 
 void qsctest_x509_run(void)
@@ -201,6 +210,16 @@ void qsctest_x509_run(void)
 	else
 	{
 		qsctest_print_line("Failure! Failed one or more X509 ECDSA certificate digest tests.");
+	}
+
+	qsctest_print_section("05.10", "SLH-DSA CERTIFICATE INTEROPERABILITY");
+	if (qsctest_x509_stage6_run() == true)
+	{
+		qsctest_print_line("Success! Passed all six SLH-DSA SHAKE X.509 profile tests.");
+	}
+	else
+	{
+		qsctest_print_line("Failure! Failed one or more SLH-DSA SHAKE X.509 profile tests.");
 	}
 
 }

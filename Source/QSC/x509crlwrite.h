@@ -75,13 +75,12 @@ QSC_CPLUSPLUS_ENABLED_START
 
 /*!
  * \def QSC_X509_CRL_WRITE_MAX
- * \brief The maximum number of octets used by the CRL writer scratch buffers.
- *
- * \details
- * This constant defines the fixed upper bound used by internal CRL writing
- * routines when assembling temporary DER encodings during CRL generation.
+ * \brief Maximum complete signed CRL DER size in bytes. The unsigned TBSCertList has a separate bound.
  */
-#define QSC_X509_CRL_WRITE_MAX 8192U
+#define QSC_X509_CRL_WRITE_MAX 65536U
+
+/*! \brief Existing unsigned TBSCertList construction limit in bytes. */
+#define QSC_X509_CRL_TBS_MAX 8192U
 
 /*!
  * \struct qsc_x509_crl_builder_t
@@ -262,7 +261,7 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_crl_builder_sign(const qsc_x509_crl_buil
  * \param der: [const] The DER encoded CRL input.
  * \param derlen: The length of the DER input in bytes.
  * \param output: The destination character buffer receiving the PEM text.
- * \param outputlen: The input capacity of \p output and, on success, the number of characters written.
+ * \param outputlen: Capacity on entry. Receives the required or written byte count including the NUL terminator.
  *
  * \return [enum] Returns a qsc_asn1_status code indicating success or failure.
  */
@@ -278,7 +277,7 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_crl_der_encode_pem(const uint8_t* der, s
  *
  * \param crl: [const][struct] The decoded CRL object.
  * \param output: The destination character buffer receiving the PEM text.
- * \param outputlen: The input capacity of \p output and, on success, the number of characters written.
+ * \param outputlen: Capacity on entry. Receives the required or written byte count including the NUL terminator.
  *
  * \return [enum] Returns a qsc_asn1_status code indicating success or failure.
  */

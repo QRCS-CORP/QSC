@@ -613,6 +613,35 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_crl_builder_set_crl_number(qsc_x509_crl_
  */
 QSC_EXPORT_API qsc_asn1_status qsc_x509_compute_authority_key_identifier_from_issuer(const qsc_x509_certificate* issuer, qsc_x509_authority_key_identifier* authoritykeyidentifier);
 
+/*!
+ * \brief Wrap preserved signed bytes, their algorithm identifier and one provider signature in a DER sequence.
+ * \param algorithm: Selected signature algorithm. ECDSA providers may return a variable-length DER signature.
+ * \param tbs: Borrowed complete unsigned DER element, disjoint from output.
+ * \param tbslen: Length of the unsigned DER element in bytes.
+ * \param signcallback: Provider invoked at most once, with its signature capacity in bytes.
+ * \param context: Caller-owned provider state. Its synchronization is the caller's responsibility.
+ * \param output: Destination, or NULL for a capacity query.
+ * \param outputlen: On entry, destination capacity. Receives the actual size on success or required capacity on short output.
+ * \return Success, a provider error, or a sizing, allocation or encoding error. ECDSA queries return an upper bound.
+ */
+QSC_EXPORT_API qsc_asn1_status qsc_x509_write_signed_object(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* tbs, size_t tbslen,
+	qsc_x509_certificate_sign_callback signcallback, void* context, uint8_t* output, size_t* outputlen);
+
+/*!
+ * \brief Encode one signed DER sequence from its original unsigned element and BIT STRING.
+ * \param algorithm: Borrowed signature identifier.
+ * \param tbs: Complete encoded unsigned element, disjoint from output.
+ * \param tbslen: Unsigned element length in bytes.
+ * \param signature: Borrowed signature payload, optional only for a sizing query.
+ * \param siglen: Signature payload length in bytes.
+ * \param unusedbits: Number of unused low bits in the signature's last octet.
+ * \param output: Destination or NULL to query the required size.
+ * \param outputlen: Destination capacity on entry and actual or required size on return.
+ * \return Success, invalid input, invalid size or insufficient capacity. No allocations or shared state.
+ */
+QSC_EXPORT_API qsc_asn1_status qsc_x509_write_signed_value(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* tbs, size_t tbslen,
+	const uint8_t* signature, size_t siglen, uint8_t unusedbits, uint8_t* output, size_t* outputlen);
+
 QSC_CPLUSPLUS_ENABLED_END
 
 #endif

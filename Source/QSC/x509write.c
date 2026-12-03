@@ -1,5 +1,57 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509write.h"
 #include "x509spki.h"
+#include "x509sig.h"
 #include "memutils.h"
 #include "stringutils.h"
 
@@ -423,6 +475,36 @@ static qsc_asn1_status qsc_x509_write_algorithm_identifier_from_signature(qsc_x5
         case QSC_X509_SIGNATURE_ALGORITHM_ED448:
             id = QSC_OID_ID_ED448;
             break;
+		case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128S:
+		{
+			id = QSC_OID_ID_SLH_DSA_SHAKE_128S;
+			break;
+		}
+		case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128F:
+		{
+			id = QSC_OID_ID_SLH_DSA_SHAKE_128F;
+			break;
+		}
+		case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192S:
+		{
+			id = QSC_OID_ID_SLH_DSA_SHAKE_192S;
+			break;
+		}
+		case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192F:
+		{
+			id = QSC_OID_ID_SLH_DSA_SHAKE_192F;
+			break;
+		}
+		case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256S:
+		{
+			id = QSC_OID_ID_SLH_DSA_SHAKE_256S;
+			break;
+		}
+		case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256F:
+		{
+			id = QSC_OID_ID_SLH_DSA_SHAKE_256F;
+			break;
+		}
         case QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44:
             id = QSC_OID_ID_ML_DSA_44;
             break;
@@ -491,6 +573,47 @@ static qsc_asn1_status qsc_x509_write_algorithm_identifier_from_public_key(qsc_x
         case QSC_X509_PUBLIC_KEY_ALGORITHM_ED448:
             id = QSC_OID_ID_ED448;
             break;
+		case QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA:
+		{
+			switch (pqcparameter)
+			{
+				case QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_128S:
+				{
+					id = QSC_OID_ID_SLH_DSA_SHAKE_128S;
+					break;
+				}
+				case QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_128F:
+				{
+					id = QSC_OID_ID_SLH_DSA_SHAKE_128F;
+					break;
+				}
+				case QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_192S:
+				{
+					id = QSC_OID_ID_SLH_DSA_SHAKE_192S;
+					break;
+				}
+				case QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_192F:
+				{
+					id = QSC_OID_ID_SLH_DSA_SHAKE_192F;
+					break;
+				}
+				case QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_256S:
+				{
+					id = QSC_OID_ID_SLH_DSA_SHAKE_256S;
+					break;
+				}
+				case QSC_X509_PQC_PARAMETER_SET_SLH_DSA_SHAKE_256F:
+				{
+					id = QSC_OID_ID_SLH_DSA_SHAKE_256F;
+					break;
+				}
+				default:
+				{
+					return QSC_ASN1_STATUS_UNSUPPORTED;
+				}
+			}
+			break;
+		}
         case QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA:
             switch (pqcparameter)
             {
@@ -883,66 +1006,80 @@ qsc_asn1_status qsc_x509_write_octet_string(const uint8_t* value, size_t valuele
     return qsc_x509_write_raw(QSC_ENCODING_BER_CLASS_UNIVERSAL, false, BER_ASN1_OCTET_STRING, value, valuelen, output, outputlen);
 }
 
+/*!
+ * \brief Write an ASN.1 DER BIT STRING object.
+ * \param value: [const] The bit-string contents.
+ * \param valuelen: The length of the bit-string contents in bytes.
+ * \param unusedbits: The number of unused bits in the final content octet.
+ * \param output: The destination buffer receiving the DER BIT STRING object.
+ * \param outputlen: The input capacity of the output buffer and, on success, the number of bytes written.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_write_bit_string(const uint8_t* value, size_t valuelen, uint8_t unusedbits, uint8_t* output, size_t* outputlen)
 {
-    QSC_ASSERT(outputlen != NULL);
+	QSC_ASSERT(outputlen != NULL);
 
-    size_t taglen;
-    size_t len;
-    size_t required;
-    qsc_asn1_status status;
+	size_t taglen;
+	size_t len;
+	size_t required;
+	qsc_asn1_status status;
 
-    taglen = qsc_x509_write_identifier_size(BER_ASN1_BIT_STRING);
-    len = qsc_x509_write_length_size(valuelen + 1U);
-    required = taglen + len + valuelen + 1U;
-    status = QSC_ASN1_STATUS_SUCCESS;
+	if (valuelen > SIZE_MAX - sizeof(size_t) - 3U)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
 
-    if (((value == NULL) && (valuelen != 0U)) || (outputlen == NULL))
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	taglen = qsc_x509_write_identifier_size(BER_ASN1_BIT_STRING);
+	len = qsc_x509_write_length_size(valuelen + 1U);
+	required = taglen + len + valuelen + 1U;
+	status = QSC_ASN1_STATUS_SUCCESS;
 
-    if (unusedbits > QSC_ASN1_BIT_STRING_MAX_UNUSED_BITS)
-    {
-        return QSC_ASN1_STATUS_OUT_OF_RANGE;
-    }
+	if (((value == NULL) && (valuelen != 0U)) || (outputlen == NULL))
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if ((valuelen == 0U) && (unusedbits != 0U))
-    {
-        return QSC_ASN1_STATUS_INVALID_ENCODING;
-    }
+	if (unusedbits > QSC_ASN1_BIT_STRING_MAX_UNUSED_BITS)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
 
-    status = qsc_x509_write_check_output(output, outputlen, required);
+	if ((valuelen == 0U) && (unusedbits != 0U))
+	{
+		return QSC_ASN1_STATUS_INVALID_ENCODING;
+	}
 
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return status;
-    }
+	status = qsc_x509_write_check_output(output, outputlen, required);
 
-    status = qsc_x509_write_tag(QSC_ENCODING_BER_CLASS_UNIVERSAL, false, BER_ASN1_BIT_STRING, output, &taglen);
+	if (status != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return status;
+	}
 
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return status;
-    }
+	status = qsc_x509_write_tag(QSC_ENCODING_BER_CLASS_UNIVERSAL, false, BER_ASN1_BIT_STRING, output, &taglen);
 
-    status = qsc_x509_write_length(valuelen + 1U, output + taglen, &len);
+	if (status != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return status;
+	}
 
-    if (status != QSC_ASN1_STATUS_SUCCESS)
-    {
-        return status;
-    }
+	status = qsc_x509_write_length(valuelen + 1U, output + taglen, &len);
 
-    output[taglen + len] = unusedbits;
+	if (status != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return status;
+	}
 
-    if (valuelen != 0U)
-    {
-        qsc_memutils_copy(output + taglen + len + 1U, value, valuelen);
-    }
+	output[taglen + len] = unusedbits;
 
-    *outputlen = required;
+	if (valuelen != 0U)
+	{
+		qsc_memutils_copy(output + taglen + len + 1U, value, valuelen);
+	}
 
-    return QSC_ASN1_STATUS_SUCCESS;
+	*outputlen = required;
+
+	return QSC_ASN1_STATUS_SUCCESS;
 }
 
 qsc_asn1_status qsc_x509_write_utf8_string(const char* value, size_t valuelen, uint8_t* output, size_t* outputlen)
@@ -1903,6 +2040,164 @@ qsc_asn1_status qsc_x509_write_issuer_alt_name(const qsc_x509_issuer_alt_name* i
     }
 
     return qsc_x509_write_sequence_of_general_names(issueraltname->entries, issueraltname->count, output, outputlen);
+}
+
+/*!
+ * \brief Wrap preserved signed bytes, their algorithm identifier and one provider signature in a DER sequence.
+ * \param algorithm: Selected signature algorithm. ECDSA providers may return a variable-length DER signature.
+ * \param tbs: Borrowed complete unsigned DER element, disjoint from output.
+ * \param tbslen: Length of the unsigned DER element in bytes.
+ * \param signcallback: Provider invoked at most once, with its signature capacity in bytes.
+ * \param context: Caller-owned provider state. Its synchronization is the caller's responsibility.
+ * \param output: Destination, or NULL for a capacity query.
+ * \param outputlen: On entry, destination capacity. Receives the actual size on success or required capacity on short output.
+ * \return Success, a provider error, or a sizing, allocation or encoding error. ECDSA queries return an upper bound.
+ */
+qsc_asn1_status qsc_x509_write_signed_object(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* tbs, size_t tbslen,
+	qsc_x509_certificate_sign_callback signcallback, void* context, uint8_t* output, size_t* outputlen)
+{
+	uint8_t* signature;
+	size_t capacity;
+	size_t siglen;
+	size_t required = 0U;
+	bool variable;
+	qsc_asn1_status status;
+
+	if (algorithm == NULL || tbs == NULL || tbslen == 0U || signcallback == NULL || outputlen == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	variable = qsc_x509_signature_algorithm_is_ecdsa(algorithm->signature);
+	/* The issuer curve is unavailable here. P-521 needs at most two 66-byte
+	 * INTEGER values, two 2-byte INTEGER headers and a 3-byte SEQUENCE header. */
+	capacity = variable ? 139U : qsc_x509_signature_expected_size(algorithm->signature, QSC_X509_NAMED_CURVE_NONE);
+
+	if (capacity == 0U)
+	{
+		/* External CSR providers can supply signatures outside the built-in size table. */
+		capacity = QSC_X509_SIGNATURE_MAX;
+		variable = true;
+	}
+
+	status = qsc_x509_write_signed_value(algorithm, tbs, tbslen, NULL, capacity, 0U, NULL, &required);
+
+	if (variable && status == QSC_ASN1_STATUS_OUT_OF_RANGE)
+	{
+		/* Only call a provider if some nonempty signature can fit this object. */
+		status = qsc_x509_write_signed_value(algorithm, tbs, tbslen, NULL, 1U, 0U, NULL, &required);
+
+		if (status != QSC_ASN1_STATUS_BUFFER_TOO_SMALL)
+		{
+			return status;
+		}
+
+		required = QSC_X509_CERTIFICATE_WRITE_MAX;
+	}
+	else if (status != QSC_ASN1_STATUS_BUFFER_TOO_SMALL)
+	{
+		return status;
+	}
+
+	if (output == NULL || (variable == false && *outputlen < required))
+	{
+		*outputlen = required;
+		return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+	}
+
+	signature = (uint8_t*)qsc_memutils_malloc(capacity);
+
+	if (signature == NULL)
+	{
+		return QSC_ASN1_STATUS_FAILURE;
+	}
+
+	siglen = capacity;
+	status = signcallback(algorithm->signature, tbs, tbslen, signature, &siglen, context);
+
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		if (siglen == 0U || siglen > capacity || (variable == false && siglen != capacity))
+		{
+			status = QSC_ASN1_STATUS_OUT_OF_RANGE;
+		}
+		else
+		{
+			status = qsc_x509_write_signed_value(algorithm, tbs, tbslen, signature, siglen, 0U, output, outputlen);
+		}
+	}
+
+	qsc_memutils_alloc_free(signature);
+	return status;
+}
+
+/*!
+ * \brief Encode one signed DER sequence from its original unsigned element and BIT STRING.
+ * \param algorithm: Borrowed signature identifier.
+ * \param tbs: Complete encoded unsigned element, disjoint from output.
+ * \param tbslen: Unsigned element length in bytes.
+ * \param signature: Borrowed signature payload, optional only for a sizing query.
+ * \param siglen: Signature payload length in bytes.
+ * \param unusedbits: Number of unused low bits in the signature's last octet.
+ * \param output: Destination or NULL to query the required size.
+ * \param outputlen: Destination capacity on entry and actual or required size on return.
+ * \return Success, invalid input, invalid size or insufficient capacity. No allocations or shared state.
+ */
+qsc_asn1_status qsc_x509_write_signed_value(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* tbs, size_t tbslen,
+	const uint8_t* signature, size_t siglen, uint8_t unusedbits, uint8_t* output, size_t* outputlen)
+{
+	uint8_t algder[2U * QSC_ASN1_OID_MAX_SIZE + 8U];
+	size_t alglen = sizeof(algder);
+	size_t bitlen;
+	size_t contentlen;
+	size_t headerlen;
+	size_t total;
+	qsc_asn1_status status;
+
+	if (algorithm == NULL || tbs == NULL || tbslen == 0U || outputlen == NULL || (output != NULL && signature == NULL))
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	if (tbslen > QSC_X509_CERTIFICATE_WRITE_MAX || siglen == 0U || siglen > QSC_X509_SIGNATURE_MAX || unusedbits > 7U)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
+
+	status = qsc_x509_write_algorithm_identifier(algorithm, algder, &alglen);
+
+	if (status != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return status;
+	}
+
+	bitlen = 2U + qsc_x509_write_length_size(siglen + 1U) + siglen;
+	contentlen = tbslen + alglen + bitlen;
+	headerlen = qsc_x509_write_length_size(contentlen);
+	total = 1U + headerlen + contentlen;
+
+	if (total > QSC_X509_CERTIFICATE_WRITE_MAX)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
+
+	status = qsc_x509_write_check_output(output, outputlen, total);
+
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		output[0U] = 0x30U;
+		status = qsc_x509_write_length(contentlen, output + 1U, &headerlen);
+
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			output += 1U + headerlen;
+			qsc_memutils_copy(output, tbs, tbslen);
+			qsc_memutils_copy(output + tbslen, algder, alglen);
+			status = qsc_x509_write_bit_string(signature, siglen, unusedbits, output + tbslen + alglen, &bitlen);
+		}
+	}
+
+	return status;
 }
 
 /* \endcond DOXYGEN_NO_DOCUMENT */

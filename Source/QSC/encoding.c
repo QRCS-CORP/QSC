@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "encoding.h"
 #include "intutils.h"
 #include "memutils.h"
@@ -1112,40 +1163,45 @@ size_t qsc_encoding_ber_decode_length(const uint8_t* buffer, size_t buflen, size
     return res;
 }
 
+/*!
+ * \brief Recursively free a decoded BER element tree.
+ * \param element: [qsc_encoding_ber_element*] Root of the element tree to free.
+ */
 void qsc_encoding_ber_free_element(qsc_encoding_ber_element* element)
 {
-    QSC_ASSERT(element != NULL);
+	QSC_ASSERT(element != NULL);
 
-    if (element != NULL)
-    {
-        if (element->constructed == true)
-        {
-            if (element->children != NULL)
-            {
-                for (size_t i = 0U; i < element->ccount; ++i)
-                {
-                    if (element->children[i] != NULL)
-                    {
-                        qsc_encoding_ber_free_element(element->children[i]);
-                        element->children[i] = NULL;
-                    }
-                }
+	if (element != NULL)
+	{
+		if (element->constructed == true)
+		{
+			if (element->children != NULL)
+			{
+				for (size_t i = 0U; i < element->ccount; ++i)
+				{
+					if (element->children[i] != NULL)
+					{
+						qsc_encoding_ber_free_element(element->children[i]);
+						element->children[i] = NULL;
+					}
+				}
 
-                qsc_memutils_alloc_free(element->children);
-                element->children = NULL;
-            }
-        }
-        else
-        {
-            if (element->value != NULL)
-            {
-                qsc_memutils_alloc_free(element->value);
-                element->value = NULL;
-            }
-        }
+				qsc_memutils_alloc_free(element->children);
+				element->children = NULL;
+			}
+		}
+		else
+		{
+			if (element->value != NULL)
+			{
+				qsc_memutils_secure_erase(element->value, element->length);
+				qsc_memutils_alloc_free(element->value);
+				element->value = NULL;
+			}
+		}
 
-        qsc_memutils_alloc_free(element);
-    }
+		qsc_memutils_alloc_free(element);
+	}
 }
 
 static qsc_encoding_ber_element* encoding_ber_decode_element_depth(const uint8_t* buffer, size_t buflen, size_t* consumed, uint32_t depth)
@@ -1397,119 +1453,152 @@ static qsc_encoding_ber_element* encoding_ber_decode_element_depth(const uint8_t
     return relem;
 }
 
+/*!
+ * \brief Write one BER node and its descendants within the caller's byte capacity.
+ * \param element Borrowed element, with either raw content or constructed children.
+ * \param buffer Writable output span, disjoint from all source storage.
+ * \param buflen Capacity of the output span in bytes.
+ * \param depth Current nesting depth, zero for the root.
+ * \return Bytes written on success, or zero on invalid input or insufficient capacity.
+ */
+static size_t encoding_ber_write_node(const qsc_encoding_ber_element* element, uint8_t* buffer, size_t buflen, uint32_t depth)
+{
+	uint8_t lengthfield[1U + sizeof(size_t)] = { 0U };
+	size_t taglen;
+	size_t lengthlen;
+	size_t total;
+
+	if (element == NULL || buflen == 0U || depth > QSC_ENCODING_BER_MAX_DECODE_DEPTH ||
+		(element->indefinite == true && element->constructed == false))
+	{
+		return 0U;
+	}
+
+	taglen = qsc_encoding_ber_encode_tag(element->tagclass, element->constructed, element->tagnumber, buffer, buflen);
+
+	if (taglen == 0U || taglen >= buflen)
+	{
+		return 0U;
+	}
+
+	if (element->constructed == true && (element->children != NULL || element->indefinite == true || element->ccount != 0U))
+	{
+		if (element->ccount != 0U && element->children == NULL)
+		{
+			return 0U;
+		}
+
+		total = taglen + 1U;
+
+		for (size_t i = 0U; i < element->ccount; ++i)
+		{
+			const size_t childlen = encoding_ber_write_node(element->children[i], buffer + total, buflen - total, depth + 1U);
+
+			if (childlen == 0U)
+			{
+				return 0U;
+			}
+
+			total += childlen;
+		}
+
+		if (element->indefinite == true)
+		{
+			if (buflen - total < 2U)
+			{
+				return 0U;
+			}
+
+			buffer[taglen] = 0x80U;
+			buffer[total] = 0U;
+			buffer[total + 1U] = 0U;
+			total += 2U;
+		}
+		else
+		{
+			const size_t contentlen = total - taglen - 1U;
+			lengthlen = qsc_encoding_ber_encode_length(contentlen, lengthfield, sizeof(lengthfield));
+
+			if (lengthlen == 0U || lengthlen - 1U > buflen - total)
+			{
+				return 0U;
+			}
+
+			if (lengthlen > 1U)
+			{
+				qsc_memutils_move(buffer + taglen + lengthlen, buffer + taglen + 1U, contentlen);
+				total += lengthlen - 1U;
+			}
+
+			qsc_memutils_copy(buffer + taglen, lengthfield, lengthlen);
+		}
+	}
+	else
+	{
+		if ((element->value == NULL && element->length != 0U) || element->length > buflen - taglen)
+		{
+			return 0U;
+		}
+
+		lengthlen = qsc_encoding_ber_encode_length(element->length, buffer + taglen, buflen - taglen);
+
+		if (lengthlen == 0U || element->length > buflen - taglen - lengthlen)
+		{
+			return 0U;
+		}
+
+		total = taglen + lengthlen;
+
+		if (element->length != 0U)
+		{
+			qsc_memutils_copy(buffer + total, element->value, element->length);
+			total += element->length;
+		}
+	}
+
+	return total;
+}
+
+/*!
+ * \brief Encode a complete BER element (tag + length + value) to an octet buffer.
+ *
+ * Implements X.690 8.  Behaviour depends on the element type:
+ *
+ * \par Primitive
+ * Writes the tag, a definite-length field, and the raw value bytes from
+ * \c element->value.
+ *
+ * \par Constructed (definite-length)
+ * Encodes a child tree and writes its actual encoded content length, or copies
+ * the pre-encoded raw content when the element has no children.
+ *
+ * \par Constructed (indefinite-length)
+ * Writes the tag, the single-byte indefinite-length indicator (0x80),
+ * recursively encodes each child in \c element->children, then appends
+ * the EOC pair (0x00 0x00).
+ *
+ * \param element [qsc_encoding_ber_element*] Element to encode.
+ * \param buffer [uint8_t*] Output buffer.
+ * \param buflen [size_t] Capacity of \p buffer in bytes.
+ *
+ * \return [size_t] Total bytes written to \p buffer, or 0 on error (e.g. buffer too small, NULL pointer, or a child encoding failure).
+ */
 size_t qsc_encoding_ber_encode_element(qsc_encoding_ber_element* element, uint8_t* buffer, size_t buflen)
 {
-    QSC_ASSERT(element != NULL);
-    QSC_ASSERT(buffer != NULL);
-    QSC_ASSERT(buflen != 0U);
+	QSC_ASSERT(element != NULL);
+	QSC_ASSERT(buffer != NULL);
+	QSC_ASSERT(buflen != 0U);
 
-    uint8_t alen[10U] = { 0U };
-    uint8_t tagbuf[10U] = { 0U };
-    size_t llen;
-    size_t ret;
-    size_t taglen;
-    size_t total;
+	size_t written;
 
-    ret = 0U;
-    total = 0U;
+	written = 0U;
 
-    if (element != NULL && buffer != NULL && buflen != 0U)
-    {
-        taglen = qsc_encoding_ber_encode_tag(element->tagclass, element->constructed, element->tagnumber, tagbuf, sizeof(tagbuf));
+	if (buffer != NULL)
+	{
+		written = encoding_ber_write_node(element, buffer, buflen, 0U);
+	}
 
-        if (taglen > 0U && taglen <= buflen)
-        {
-            qsc_memutils_copy(buffer, tagbuf, taglen);
-            total += taglen;
-
-            /* encode the length field. */
-            if (element->constructed == true && element->indefinite == true)
-            {
-                if ((buflen - total) >= 1U)
-                {
-                    alen[0U] = 0x80U;
-                    llen = 1U;
-                }
-                else
-                {
-                    llen = 0U;
-                }
-            }
-            else
-            {
-                llen = qsc_encoding_ber_encode_length(element->length, alen, sizeof(alen));
-            }
-
-            if (llen > 0U && (total + llen) <= buflen)
-            {
-                qsc_memutils_copy(buffer + total, alen, llen);
-                total += llen;
-
-                if (element->constructed == true)
-                {
-                    if (element->indefinite == true)
-                    {
-                        /* encode children followed by the EOC marker. */
-                        bool child_ok;
-                        size_t k;
-
-                        child_ok = true;
-                        k = 0U;
-
-                        while ((k < element->ccount) && (child_ok == true))
-                        {
-                            size_t clen;
-
-                            clen = qsc_encoding_ber_encode_element(element->children[k], buffer + total, buflen - total);
-
-                            if (clen == 0U)
-                            {
-                                child_ok = false;
-                                total = 0U;
-                            }
-                            else
-                            {
-                                total += clen;
-                            }
-
-                            ++k;
-                        }
-
-                        if (child_ok == true && (buflen - total) >= 2U)
-                        {
-                            buffer[total] = 0x00U;
-                            ++total;
-                            buffer[total] = 0x00U;
-                            ++total;
-                            ret = total;
-                        }
-                    }
-                    else
-                    {
-                        /* definite constructed: copy the pre-encoded content block. */
-                        if ((total + element->length) <= buflen)
-                        {
-                            qsc_memutils_copy(buffer + total, element->value, element->length);
-                            total += element->length;
-                            ret = total;
-                        }
-                    }
-                }
-                else
-                {
-                    /* primitive: copy the raw value bytes. */
-                    if ((total + element->length) <= buflen)
-                    {
-                        qsc_memutils_copy(buffer + total, element->value, element->length);
-                        total += element->length;
-                        ret = total;
-                    }
-                }
-            }
-        }
-    }
-
-    return ret;
+	return written;
 }
 
 qsc_encoding_ber_element* qsc_encoding_ber_decode_element(const uint8_t* buffer, size_t buflen, size_t* consumed)
@@ -2077,240 +2166,261 @@ bool qsc_encoding_hex_encode(const uint8_t* input, size_t inplen, char* output, 
     return res;
 }
 
+/*!
+ * \brief Decode a PEM-formatted string to binary data.
+ * \param input: [const char*] Null-terminated PEM string (header + payload + footer).
+ * \param inplen: [size_t] Size of \p input in bytes.
+ * \param output: [uint8_t*] Buffer that receives the decoded binary data.
+ * \param otplen: [size_t] Capacity of \p output in bytes.
+ * \param declen: [size_t*] Receives the number of decoded bytes on success, or 0 on failure.
+ * \return [bool] true on success; false on any validation or capacity error.
+ */
 bool qsc_encoding_pem_decode(const char* input, size_t inplen, uint8_t* output, size_t otplen, size_t* declen)
 {
-    QSC_ASSERT(input != NULL);
-    QSC_ASSERT(output != NULL);
-    QSC_ASSERT(otplen != 0U);
-    QSC_ASSERT(declen != NULL);
+	QSC_ASSERT(input != NULL);
+	QSC_ASSERT(output != NULL);
+	QSC_ASSERT(otplen != 0U);
+	QSC_ASSERT(declen != NULL);
 
-    const char* lstart;
-    const char* ppos;
-    char* b64data;
-    char* pemdata;
-    size_t b64idx;
-    size_t linelen;
-    size_t pinplen;
-    char ch;
-    bool res;
+	const char* lstart;
+	const char* ppos;
+	char* b64data;
+	char* pemdata;
+	size_t b64idx;
+	size_t linelen;
+	size_t pinplen;
+	char ch;
+	bool res;
 
-    res = false;
-    b64data = NULL;
-    pemdata = NULL;
+	res = false;
+	b64data = NULL;
+	pemdata = NULL;
 
-    if (input != NULL && output != NULL && declen != NULL && otplen != 0U)
-    {
-        *declen = 0U;
-        pinplen = 0U;
+	if (input != NULL && output != NULL && declen != NULL && otplen != 0U)
+	{
+		*declen = 0U;
+		pinplen = 0U;
 
-        while (pinplen < inplen && input[pinplen] != '\0')
-        {
-            ++pinplen;
-        }
+		while (pinplen < inplen && input[pinplen] != '\0')
+		{
+			++pinplen;
+		}
 
-        if (pinplen != 0U && pinplen < QSC_SIZE_MAX)
-        {
-            pemdata = encoding_alloc_chars(pinplen + 1U);
-        }
+		if (pinplen != 0U && pinplen < QSC_SIZE_MAX)
+		{
+			pemdata = encoding_alloc_chars(pinplen + 1U);
+		}
 
-        if (pemdata != NULL)
-        {
-            qsc_memutils_copy(pemdata, input, pinplen);
-            pemdata[pinplen] = '\0';
-        }
+		if (pemdata != NULL)
+		{
+			qsc_memutils_copy(pemdata, input, pinplen);
+			pemdata[pinplen] = '\0';
+		}
 
-        /* Verify that the header and footer carry matching type labels,
-         * and that the Base64 payload length is a multiple of four. Parsing
-         * is bounded to the caller-supplied input length by pemdata. */
-        if (pemdata != NULL &&
-            encoding_header_labels_check(pemdata, "-----BEGIN ", "-----END ", "-----") == true &&
-            encoding_base64_length_valid(pemdata, "-----") == true)
-        {
-            b64data = encoding_alloc_chars(pinplen + 1U);
+		/* Verify that the header and footer carry matching type labels,
+		 * and that the Base64 payload length is a multiple of four. Parsing
+		 * is bounded to the caller-supplied input length by pemdata. */
+		if (pemdata != NULL &&
+			encoding_header_labels_check(pemdata, "-----BEGIN ", "-----END ", "-----") == true &&
+			encoding_base64_length_valid(pemdata, "-----") == true)
+		{
+			b64data = encoding_alloc_chars(pinplen + 1U);
 
-            if (b64data != NULL)
-            {
-                b64idx = 0U;
-                lstart = pemdata;
-                ppos = pemdata;
+			if (b64data != NULL)
+			{
+				b64idx = 0U;
+				lstart = pemdata;
+				ppos = pemdata;
 
-                /* walk the PEM text line by line and accumulate the
-                 * Base64 payload, discarding header/footer lines and
-                 * stripping intra-line whitespace (' ', '\r', '\t').  */
-                while (*ppos != '\0')
-                {
-                    if (*ppos == '\n')
-                    {
-                        linelen = (size_t)(ppos - lstart);
+				/* walk the PEM text line by line and accumulate the
+				 * Base64 payload, discarding header/footer lines and
+				 * stripping intra-line whitespace (' ', '\r', '\t').  */
+				while (*ppos != '\0')
+				{
+					if (*ppos == '\n')
+					{
+						linelen = (size_t)(ppos - lstart);
 
-                        if (linelen > 0U && lstart[0U] != '-')
-                        {
-                            for (size_t i = 0U; i < linelen; ++i)
-                            {
-                                ch = lstart[i];
+						if (linelen > 0U && lstart[0U] != '-')
+						{
+							for (size_t i = 0U; i < linelen; ++i)
+							{
+								ch = lstart[i];
 
-                                if (ch != ' ' && ch != '\r' && ch != '\t')
-                                {
-                                    b64data[b64idx] = ch;
-                                    ++b64idx;
-                                }
-                            }
-                        }
+								if (ch != ' ' && ch != '\r' && ch != '\t')
+								{
+									b64data[b64idx] = ch;
+									++b64idx;
+								}
+							}
+						}
 
-                        lstart = ppos + 1U;
-                    }
+						lstart = ppos + 1U;
+					}
 
-                    ++ppos;
-                }
+					++ppos;
+				}
 
-                /* handle a final line that has no trailing newline. */
-                if (lstart < ppos)
-                {
-                    linelen = (size_t)(ppos - lstart);
+				/* handle a final line that has no trailing newline. */
+				if (lstart < ppos)
+				{
+					linelen = (size_t)(ppos - lstart);
 
-                    if (linelen > 0U && lstart[0U] != '-')
-                    {
-                        for (size_t i = 0U; i < linelen; ++i)
-                        {
-                            ch = lstart[i];
+					if (linelen > 0U && lstart[0U] != '-')
+					{
+						for (size_t i = 0U; i < linelen; ++i)
+						{
+							ch = lstart[i];
 
-                            if (ch != ' ' && ch != '\r' && ch != '\t')
-                            {
-                                b64data[b64idx] = ch;
-                                ++b64idx;
-                            }
-                        }
-                    }
-                }
+							if (ch != ' ' && ch != '\r' && ch != '\t')
+							{
+								b64data[b64idx] = ch;
+								++b64idx;
+							}
+						}
+					}
+				}
 
-                b64data[b64idx] = '\0';
+				b64data[b64idx] = '\0';
 
-                /* decode the accumulated Base64 block.
-                 * the length-mod-4 check performed above guarantees that
-                 * b64idx is already a multiple of four; no padding is added. */
-                if (b64idx > 0U && b64idx % 4U == 0U)
-                {
-                    size_t dexp;
+				/* decode the accumulated Base64 block.
+				 * the length-mod-4 check performed above guarantees that
+				 * b64idx is already a multiple of four; no padding is added. */
+				if (b64idx > 0U && b64idx % 4U == 0U)
+				{
+					size_t dexp;
 
-                    dexp = qsc_encoding_base64_decoded_size(b64data, b64idx);
+					dexp = qsc_encoding_base64_decoded_size(b64data, b64idx);
 
-                    if (dexp <= otplen)
-                    {
-                        if (qsc_encoding_base64_decode(output, otplen, b64data, b64idx) == true)
-                        {
-                            *declen = dexp;
-                            res = true;
-                        }
-                    }
-                }
+					if (dexp <= otplen)
+					{
+						if (qsc_encoding_base64_decode(output, otplen, b64data, b64idx) == true)
+						{
+							*declen = dexp;
+							res = true;
+						}
+					}
+				}
 
-                qsc_memutils_alloc_free(b64data);
-                b64data = NULL;
-            }
-        }
+				qsc_memutils_secure_erase(b64data, pinplen + 1U);
+				qsc_memutils_alloc_free(b64data);
+				b64data = NULL;
+			}
+		}
 
-        if (pemdata != NULL)
-        {
-            qsc_memutils_alloc_free(pemdata);
-            pemdata = NULL;
-        }
-    }
+		if (pemdata != NULL)
+		{
+			qsc_memutils_secure_erase(pemdata, pinplen + 1U);
+			qsc_memutils_alloc_free(pemdata);
+			pemdata = NULL;
+		}
+	}
 
-    return res;
+	return res;
 }
 
+/*!
+ * \brief Encode binary data in PEM format.
+ * \param label: [const char*] Type label string, e.g. "CERTIFICATE".
+ * \param output: [char*] Buffer that receives the PEM text.
+ * \param otplen: [size_t] Capacity of \p output in bytes.
+ * \param data: [const uint8_t*] Binary data to encode.
+ * \param datalen: [size_t] Number of bytes in \p data.
+ * \return [bool] true on success; false if the buffer is too small or if any pointer argument is NULL.
+ */
 bool qsc_encoding_pem_encode(const char* label, char* output, size_t otplen, const uint8_t* data, size_t datalen)
 {
-    QSC_ASSERT(label != NULL);
-    QSC_ASSERT(output != NULL);
-    QSC_ASSERT(otplen != 0U);
-    QSC_ASSERT(data != NULL);
-    QSC_ASSERT(datalen != 0U);
+	QSC_ASSERT(label != NULL);
+	QSC_ASSERT(output != NULL);
+	QSC_ASSERT(otplen != 0U);
+	QSC_ASSERT(data != NULL);
+	QSC_ASSERT(datalen != 0U);
 
-    /* RFC 7468 specifies 64 Base64 characters per line. */
-    const size_t LINE_LENGTH = 64U;
+	/* RFC 7468 specifies 64 Base64 characters per line. */
+	const size_t LINE_LENGTH = 64U;
 
-    char header[128U] = { 0U };
-    char footer[128U] = { 0U };
-    char* b64data;
-    size_t b64len;
-    size_t cnklen;
-    size_t pidx;
-    int32_t hdrlen;
-    int32_t ftrlen;
-    bool res;
+	char header[128U] = { 0U };
+	char footer[128U] = { 0U };
+	char* b64data;
+	size_t b64len;
+	size_t cnklen;
+	size_t pidx;
+	int32_t hdrlen;
+	int32_t ftrlen;
+	bool res;
 
-    res = false;
-    b64data = NULL;
+	res = false;
+	b64data = NULL;
 
-    if (label != NULL && output != NULL && otplen != 0U &&
-        data != NULL && datalen != 0U)
-    {
-        hdrlen = snprintf(header, sizeof(header), "-----BEGIN %s-----\n", label);
-        ftrlen = snprintf(footer, sizeof(footer), "-----END %s-----\n", label);
+	if (label != NULL && output != NULL && otplen != 0U &&
+		data != NULL && datalen != 0U)
+	{
+		hdrlen = snprintf(header, sizeof(header), "-----BEGIN %s-----\n", label);
+		ftrlen = snprintf(footer, sizeof(footer), "-----END %s-----\n", label);
 
-        /* snprintf returns the number of characters written (excluding the
-         * null terminator) on success; a negative value or a value equal to
-         * or greater than the buffer size indicates an error or truncation. */
-        if (hdrlen > 0 && hdrlen < (int32_t)sizeof(header) && ftrlen > 0 && ftrlen < (int32_t)sizeof(footer))
-        {
-            b64len = qsc_encoding_base64_encoded_size(datalen);
-            b64data = encoding_alloc_chars(b64len + 1U);
+		/* snprintf returns the number of characters written (excluding the
+		 * null terminator) on success; a negative value or a value equal to
+		 * or greater than the buffer size indicates an error or truncation. */
+		if (hdrlen > 0 && hdrlen < (int32_t)sizeof(header) && ftrlen > 0 && ftrlen < (int32_t)sizeof(footer))
+		{
+			b64len = qsc_encoding_base64_encoded_size(datalen);
+			b64data = encoding_alloc_chars(b64len + 1U);
 
-            if (b64data != NULL)
-            {
-                if (qsc_encoding_base64_encode(b64data, b64len + 1U, data, datalen) == true)
-                {
-                    pidx = 0U;
+			if (b64data != NULL)
+			{
+				if (qsc_encoding_base64_encode(b64data, b64len + 1U, data, datalen) == true)
+				{
+					pidx = 0U;
 
-                    if ((pidx + (size_t)hdrlen) < otplen)
-                    {
-                        qsc_memutils_copy(output + pidx, header, (size_t)hdrlen);
-                        pidx += (size_t)hdrlen;
+					if ((pidx + (size_t)hdrlen) < otplen)
+					{
+						qsc_memutils_copy(output + pidx, header, (size_t)hdrlen);
+						pidx += (size_t)hdrlen;
 
-                        /* Write Base64 data with a newline every LINE_LENGTH characters. */
-                        bool write_ok;
-                        size_t i;
+						/* Write Base64 data with a newline every LINE_LENGTH characters. */
+						bool write_ok;
+						size_t i;
 
-                        write_ok = true;
-                        i = 0U;
+						write_ok = true;
+						i = 0U;
 
-                        while ((i < b64len) && (write_ok == true))
-                        {
-                            cnklen = ((b64len - i) >= LINE_LENGTH) ? LINE_LENGTH : (b64len - i);
+						while ((i < b64len) && (write_ok == true))
+						{
+							cnklen = ((b64len - i) >= LINE_LENGTH) ? LINE_LENGTH : (b64len - i);
 
-                            if ((pidx + cnklen + 1U) < otplen)
-                            {
-                                qsc_memutils_copy(output + pidx, b64data + i, cnklen);
-                                pidx += cnklen;
-                                output[pidx] = '\n';
-                                ++pidx;
-                            }
-                            else
-                            {
-                                write_ok = false;
-                            }
+							if ((pidx + cnklen + 1U) < otplen)
+							{
+								qsc_memutils_copy(output + pidx, b64data + i, cnklen);
+								pidx += cnklen;
+								output[pidx] = '\n';
+								++pidx;
+							}
+							else
+							{
+								write_ok = false;
+							}
 
-                            i += cnklen;
-                        }
+							i += cnklen;
+						}
 
-                        if (write_ok == true && (pidx + (size_t)ftrlen) < otplen)
-                        {
-                            qsc_memutils_copy(output + pidx, footer, (size_t)ftrlen);
-                            pidx += (size_t)ftrlen;
-                            output[pidx] = '\0';
-                            res = true;
-                        }
-                    }
-                }
+						if (write_ok == true && (pidx + (size_t)ftrlen) < otplen)
+						{
+							qsc_memutils_copy(output + pidx, footer, (size_t)ftrlen);
+							pidx += (size_t)ftrlen;
+							output[pidx] = '\0';
+							res = true;
+						}
+					}
+				}
 
-                qsc_memutils_alloc_free(b64data);
-                b64data = NULL;
-            }
-        }
-    }
+				qsc_memutils_secure_erase(b64data, b64len + 1U);
+				qsc_memutils_alloc_free(b64data);
+				b64data = NULL;
+			}
+		}
+	}
 
-    return res;
+	return res;
 }
 
 #if defined(QSC_DEBUG_MODE)

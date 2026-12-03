@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509csr.h"
 #include "asn1.h"
 #include "encoding.h"
@@ -9,8 +60,12 @@
 #include "x509spki.h"
 #include "x509write.h"
 #include "x509sigver.h"
+#include "x509pem.h"
 
 /* \cond DOXYGEN_NO_DOCUMENT */
+
+/*! \brief Original unsigned CSR construction capacity; independent of signature length. */
+#define X509_CSR_INFO_MAX 16384U
 
 #define QSC_X509_CSR_PEM_LINE 64U
 #define QSC_X509_CSR_PEM_BEGIN "-----BEGIN CERTIFICATE REQUEST-----\n"
@@ -27,21 +82,27 @@
 
 static const char qsc_x509_csr_b64_table[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
+/*!
+ * \brief Release the retained request encoding and invalidate the signed-data and signature views.
+ * \param csr: Initialized request under exclusive access. Only owned backing is released.
+ */
 static void x509_csr_release_preserved_der(qsc_x509_csr* csr)
 {
-    if (csr != NULL)
-    {
-        if (csr->derowned == true && csr->der != NULL)
-        {
-            qsc_memutils_alloc_free((void*)csr->der);
-        }
+	if (csr != NULL)
+	{
+		if (csr->derowned == true && csr->der != NULL)
+		{
+			qsc_memutils_alloc_free((void*)csr->der);
+		}
 
-        csr->infodata = (const uint8_t*)NULL;
-        csr->infodatalen = 0U;
-        csr->der = (const uint8_t*)NULL;
-        csr->derlen = 0U;
-        csr->derowned = false;
-    }
+		csr->signature = NULL;
+		csr->signaturelen = 0U;
+		csr->infodata = (const uint8_t*)NULL;
+		csr->infodatalen = 0U;
+		csr->der = (const uint8_t*)NULL;
+		csr->derlen = 0U;
+		csr->derowned = false;
+	}
 }
 
 static qsc_asn1_status x509_csr_upsert_extension(qsc_x509_extensions* extensions, qsc_x509_extension_type type, qsc_oid_id oidid, bool critical, const uint8_t* value, size_t valuelen)
@@ -394,161 +455,185 @@ static qsc_asn1_status x509_csr_prepare_extensions(const qsc_x509_extensions* so
     return QSC_ASN1_STATUS_SUCCESS;
 }
 
+/*!
+ * \brief Encode the request attributes, including any requested extensions.
+ * \param csr: Borrowed request with initialized attributes and extensions.
+ * \param output: Destination for the encoded context-specific field, or NULL to size it.
+ * \param outputlen: Destination capacity on entry and encoded or required size when available.
+ * \return ASN.1 status reporting encoding, capacity or allocation errors.
+ */
 static qsc_asn1_status x509_csr_encode_attributes(const qsc_x509_csr* csr, uint8_t* output, size_t* outputlen)
 {
-    uint8_t attrs[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t attrcontent[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t valueset[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t attrder[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    qsc_asn1_oid extoid;
-    qsc_x509_extensions prepared;
-    size_t attrcontentlen;
-    size_t attrderlen;
-    size_t attrslen;
-    size_t extlen;
-    size_t len;
-    bool hasextensions;
-    size_t i;
+	uint8_t attrs[X509_CSR_INFO_MAX] = { 0U };
+	uint8_t attrcontent[X509_CSR_INFO_MAX] = { 0U };
+	uint8_t valueset[X509_CSR_INFO_MAX] = { 0U };
+	uint8_t attrder[X509_CSR_INFO_MAX] = { 0U };
+	qsc_asn1_oid extoid;
+	qsc_x509_extensions* prepared;
+	qsc_asn1_status status;
+	size_t attrcontentlen;
+	size_t attrderlen;
+	size_t attrslen;
+	size_t extlen;
+	size_t len;
+	bool hasextensions;
+	size_t i;
 
-    hasextensions = false;
-    attrslen = 0U;
-    extlen = 0U;
-    len = 0U;
-    i = 0U;
+	hasextensions = false;
+	attrslen = 0U;
+	extlen = 0U;
+	len = 0U;
+	i = 0U;
 
-    if ((csr == NULL) || (outputlen == NULL))
-    {
-        return QSC_ASN1_STATUS_INVALID_INPUT;
-    }
+	if ((csr == NULL) || (outputlen == NULL))
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    if ((csr->extensions.basicconstraints.present == true) ||
-        (csr->extensions.keyusage.present == true) ||
-        (csr->extensions.extendedkeyusage.present == true) ||
-        (csr->extensions.subjectkeyidentifier.present == true) ||
-        (csr->extensions.authoritykeyidentifier.present == true) ||
-        (csr->extensions.subjectaltname.present == true) ||
-        (csr->extensions.issueraltname.present == true))
-    {
-        hasextensions = true;
-    }
+	if (csr->extensions.count > QSC_X509_EXTENSIONS_MAX || csr->attributecount > QSC_X509_CSR_ATTRIBUTES_MAX)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
 
-    for (i = 0U; i < csr->extensions.count; ++i)
-    {
-        if (csr->extensions.entries[i].valuelen != 0U)
-        {
-            hasextensions = true;
-            break;
-        }
-    }
+	if ((csr->extensions.basicconstraints.present == true) ||
+		(csr->extensions.keyusage.present == true) ||
+		(csr->extensions.extendedkeyusage.present == true) ||
+		(csr->extensions.subjectkeyidentifier.present == true) ||
+		(csr->extensions.authoritykeyidentifier.present == true) ||
+		(csr->extensions.subjectaltname.present == true) ||
+		(csr->extensions.issueraltname.present == true))
+	{
+		hasextensions = true;
+	}
 
-    if (hasextensions == true)
-    {
-        attrcontentlen = 0U;
-        attrderlen = 0U;
-        len = sizeof(attrder);
+	for (i = 0U; i < csr->extensions.count; ++i)
+	{
+		if (csr->extensions.entries[i].valuelen != 0U)
+		{
+			hasextensions = true;
+			break;
+		}
+	}
 
-        if (x509_csr_prepare_extensions(&csr->extensions, &prepared) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+	if (hasextensions == true)
+	{
+		attrcontentlen = 0U;
+		attrderlen = 0U;
+		len = sizeof(attrder);
 
-        if (qsc_x509_write_extensions(&prepared, attrder, &len) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		prepared = (qsc_x509_extensions*)qsc_memutils_malloc(sizeof(*prepared));
 
-        extlen = len;
-        len = sizeof(valueset);
+		if (prepared == NULL)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-        if (qsc_x509_write_set(attrder, extlen, valueset, &len) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		status = x509_csr_prepare_extensions(&csr->extensions, prepared);
 
-        x509_csr_build_extension_request_oid(&extoid);
-        attrcontentlen = sizeof(attrcontent);
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_write_extensions(prepared, attrder, &len);
+		}
 
-        if (qsc_x509_write_oid(&extoid, attrcontent, &attrcontentlen) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		qsc_memutils_alloc_free(prepared);
 
-        if ((attrcontentlen + len) > sizeof(attrcontent))
-        {
-            return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-        qsc_memutils_copy(attrcontent + attrcontentlen, valueset, len);
-        attrcontentlen += len;
-        attrderlen = sizeof(attrder);
+		extlen = len;
+		len = sizeof(valueset);
 
-        if (qsc_x509_write_sequence(attrcontent, attrcontentlen, attrder, &attrderlen) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		if (qsc_x509_write_set(attrder, extlen, valueset, &len) != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-        if ((attrslen + attrderlen) > sizeof(attrs))
-        {
-            return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-        }
+		x509_csr_build_extension_request_oid(&extoid);
+		attrcontentlen = sizeof(attrcontent);
 
-        qsc_memutils_copy(attrs + attrslen, attrder, attrderlen);
-        attrslen += attrderlen;
-    }
+		if (qsc_x509_write_oid(&extoid, attrcontent, &attrcontentlen) != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-    for (i = 0U; i < csr->attributecount; ++i)
-    {
-        attrcontentlen = 0U;
-        attrderlen = 0U;
+		if ((attrcontentlen + len) > sizeof(attrcontent))
+		{
+			return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
 
-        if (x509_csr_oid_is_extension_request(&csr->attributes[i].oid) == true)
-        {
-            continue;
-        }
+		qsc_memutils_copy(attrcontent + attrcontentlen, valueset, len);
+		attrcontentlen += len;
+		attrderlen = sizeof(attrder);
 
-        if ((csr->attributes[i].oid.length == 0U) || (csr->attributes[i].valuelen == 0U))
-        {
-            return QSC_ASN1_STATUS_INVALID_INPUT;
-        }
+		if (qsc_x509_write_sequence(attrcontent, attrcontentlen, attrder, &attrderlen) != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-        attrcontentlen = sizeof(attrcontent);
+		if ((attrslen + attrderlen) > sizeof(attrs))
+		{
+			return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
 
-        if (qsc_x509_write_oid(&csr->attributes[i].oid, attrcontent, &attrcontentlen) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		qsc_memutils_copy(attrs + attrslen, attrder, attrderlen);
+		attrslen += attrderlen;
+	}
 
-        len = sizeof(valueset);
+	for (i = 0U; i < csr->attributecount; ++i)
+	{
+		attrcontentlen = 0U;
+		attrderlen = 0U;
 
-        if (qsc_x509_write_set(csr->attributes[i].value, csr->attributes[i].valuelen, valueset, &len) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		if (x509_csr_oid_is_extension_request(&csr->attributes[i].oid) == true)
+		{
+			continue;
+		}
 
-        if ((attrcontentlen + len) > sizeof(attrcontent))
-        {
-            return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-        }
+		if ((csr->attributes[i].oid.length == 0U) || (csr->attributes[i].valuelen == 0U) || csr->attributes[i].valuelen > sizeof(csr->attributes[i].value))
+		{
+			return QSC_ASN1_STATUS_INVALID_INPUT;
+		}
 
-        qsc_memutils_copy(attrcontent + attrcontentlen, valueset, len);
-        attrcontentlen += len;
-        attrderlen = sizeof(attrder);
+		attrcontentlen = sizeof(attrcontent);
 
-        if (qsc_x509_write_sequence(attrcontent, attrcontentlen, attrder, &attrderlen) != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		if (qsc_x509_write_oid(&csr->attributes[i].oid, attrcontent, &attrcontentlen) != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-        if ((attrslen + attrderlen) > sizeof(attrs))
-        {
-            return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-        }
+		len = sizeof(valueset);
 
-        qsc_memutils_copy(attrs + attrslen, attrder, attrderlen);
-        attrslen += attrderlen;
-    }
+		if (qsc_x509_write_set(csr->attributes[i].value, csr->attributes[i].valuelen, valueset, &len) != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-    return qsc_x509_write_raw(QSC_ASN1_CLASS_CONTEXT, true, 0U, attrs, attrslen, output, outputlen);
+		if ((attrcontentlen + len) > sizeof(attrcontent))
+		{
+			return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
+
+		qsc_memutils_copy(attrcontent + attrcontentlen, valueset, len);
+		attrcontentlen += len;
+		attrderlen = sizeof(attrder);
+
+		if (qsc_x509_write_sequence(attrcontent, attrcontentlen, attrder, &attrderlen) != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return QSC_ASN1_STATUS_FAILURE;
+		}
+
+		if ((attrslen + attrderlen) > sizeof(attrs))
+		{
+			return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
+
+		qsc_memutils_copy(attrs + attrslen, attrder, attrderlen);
+		attrslen += attrderlen;
+	}
+
+	return qsc_x509_write_raw(QSC_ASN1_CLASS_CONTEXT, true, 0U, attrs, attrslen, output, outputlen);
 }
 
 void qsc_x509_csr_initialize(qsc_x509_csr* csr)
@@ -982,148 +1067,114 @@ qsc_asn1_status qsc_x509_csr_set_ml_kem_spki(qsc_x509_csr* csr, uint32_t level, 
     return status;
 }
 
+/*!
+ * \brief Encode the CertificationRequestInfo structure as DER.
+ * \param csr: [const][struct] The CSR object to encode.
+ * \param output: The destination buffer receiving the DER output.
+ * \param outputlen: The input capacity of the output buffer and, on success, the number of bytes written.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_csr_encode_info_der(const qsc_x509_csr* csr, uint8_t* output, size_t* outputlen)
 {
-    QSC_ASSERT(csr != NULL);
-    QSC_ASSERT(output != NULL);
-    QSC_ASSERT(outputlen != NULL);
+	QSC_ASSERT(csr != NULL);
+	QSC_ASSERT(output != NULL);
+	QSC_ASSERT(outputlen != NULL);
 
-    uint8_t content[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t attrs[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t ver[8U] = { 0U };
-    size_t pos;
-    size_t len;
-    qsc_asn1_status status;
+	uint8_t content[X509_CSR_INFO_MAX] = { 0U };
+	uint8_t ver[8U] = { 0U };
+	size_t pos;
+	size_t len;
+	qsc_asn1_status status;
 
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
+	status = QSC_ASN1_STATUS_INVALID_INPUT;
 
-    if (csr != NULL && outputlen != NULL)
-    {
-        pos = 0U;
-        len = 0U;
-        uint8_t versionbytes[5U] = { 0U };
-        size_t versionlen = 0U;
-        uint32_t versionvalue;
+	if (csr != NULL && outputlen != NULL)
+	{
+		pos = 0U;
+		len = 0U;
+		uint8_t versionbytes[5U] = { 0U };
+		size_t versionlen = 0U;
+		uint32_t versionvalue;
 
-        versionvalue = csr->version;
+		versionvalue = csr->version;
 
-        if (versionvalue > 0xFFFFFFU)
-        {
-            versionbytes[versionlen++] = (uint8_t)((versionvalue >> 24U) & 0xFFU);
-        }
-        if ((versionlen != 0U) || (versionvalue > 0xFFFFU))
-        {
-            versionbytes[versionlen++] = (uint8_t)((versionvalue >> 16U) & 0xFFU);
-        }
-        if ((versionlen != 0U) || (versionvalue > 0xFFU))
-        {
-            versionbytes[versionlen++] = (uint8_t)((versionvalue >> 8U) & 0xFFU);
-        }
-        versionbytes[versionlen++] = (uint8_t)(versionvalue & 0xFFU);
+		if (versionvalue > 0xFFFFFFU)
+		{
+			versionbytes[versionlen++] = (uint8_t)((versionvalue >> 24U) & 0xFFU);
+		}
+		if ((versionlen != 0U) || (versionvalue > 0xFFFFU))
+		{
+			versionbytes[versionlen++] = (uint8_t)((versionvalue >> 16U) & 0xFFU);
+		}
+		if ((versionlen != 0U) || (versionvalue > 0xFFU))
+		{
+			versionbytes[versionlen++] = (uint8_t)((versionvalue >> 8U) & 0xFFU);
+		}
+		versionbytes[versionlen++] = (uint8_t)(versionvalue & 0xFFU);
 
-        len = sizeof(ver);
-        status = qsc_x509_write_integer(versionbytes, versionlen, ver, &len);
+		len = sizeof(ver);
+		status = qsc_x509_write_integer(versionbytes, versionlen, ver, &len);
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_memutils_copy(content + pos, ver, len);
-            pos += len;
-            len = sizeof(content) - pos;
-            status = qsc_x509_write_name(&csr->subject, content + pos, &len);
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_memutils_copy(content + pos, ver, len);
+			pos += len;
+			len = sizeof(content) - pos;
+			status = qsc_x509_write_name(&csr->subject, content + pos, &len);
 
-            if (status == QSC_ASN1_STATUS_SUCCESS)
-            {
-                pos += len;
-                len = sizeof(content) - pos;
-                status = qsc_x509_write_spki(&csr->spki, content + pos, &len);
+			if (status == QSC_ASN1_STATUS_SUCCESS)
+			{
+				pos += len;
+				len = sizeof(content) - pos;
+				status = qsc_x509_write_spki(&csr->spki, content + pos, &len);
 
-                if (status == QSC_ASN1_STATUS_SUCCESS)
-                {
-                    pos += len;
-                    len = sizeof(attrs);
-                    status = x509_csr_encode_attributes(csr, attrs, &len);
+				if (status == QSC_ASN1_STATUS_SUCCESS)
+				{
+					pos += len;
+					len = sizeof(content) - pos;
+					status = x509_csr_encode_attributes(csr, content + pos, &len);
 
-                    if (status == QSC_ASN1_STATUS_SUCCESS)
-                    {
-                        if ((sizeof(content) - pos) < len)
-                        {
-                            status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-                        }
-                        else
-                        {
-                            qsc_memutils_copy(content + pos, attrs, len);
-                            pos += len;
+					if (status == QSC_ASN1_STATUS_SUCCESS)
+					{
+						pos += len;
+						status = qsc_x509_write_sequence(content, pos, output, outputlen);
+					}
+				}
+			}
+		}
+	}
 
-                            status = qsc_x509_write_sequence(content, pos, output, outputlen);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    return status;
+	return status;
 }
 
+/*!
+ * \brief Encode and sign a complete CSR as DER.
+ * \param csr: [const][struct] The CSR object to encode.
+ * \param signcallback: The CSR signing callback.
+ * \param context: Caller-defined opaque signing context.
+ * \param output: The destination buffer receiving the DER CSR.
+ * \param outputlen: The input capacity of the output buffer and, on success, the number of bytes written.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_csr_encode_der(const qsc_x509_csr* csr, qsc_x509_certificate_sign_callback signcallback, void* context, uint8_t* output, size_t* outputlen)
 {
-    QSC_ASSERT(csr != NULL);
-    QSC_ASSERT(output != NULL);
-    QSC_ASSERT(outputlen != NULL);
+	uint8_t tbs[X509_CSR_INFO_MAX];
+	size_t tbslen = sizeof(tbs);
+	qsc_asn1_status status;
 
-    uint8_t info[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t content[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    uint8_t signature[QSC_X509_SIGNATURE_MAX] = { 0U };
-    size_t infolen = sizeof(info);
-    size_t pos;
-    size_t len;
-    size_t siglen;
-    qsc_asn1_status status;
+	if (csr == NULL || signcallback == NULL || outputlen == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
+	status = qsc_x509_csr_encode_info_der(csr, tbs, &tbslen);
 
-    if (csr != NULL && signcallback != NULL && outputlen != NULL)
-    {
-        pos = 0U;
-        len = 0U;
-        siglen = sizeof(signature);
-        status = qsc_x509_csr_encode_info_der(csr, info, &infolen);
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_write_signed_object(&csr->signaturealgorithm, tbs, tbslen, signcallback, context, output, outputlen);
+	}
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = signcallback(csr->signaturealgorithm.signature, info, infolen, signature, &siglen, context);
-
-            if (status == QSC_ASN1_STATUS_SUCCESS)
-            {
-                if (siglen > QSC_X509_SIGNATURE_MAX)
-                {
-                    status = QSC_ASN1_STATUS_OUT_OF_RANGE;
-                }
-                else
-                {
-                    qsc_memutils_copy(content + pos, info, infolen);
-                    pos += infolen;
-                    len = sizeof(content) - pos;
-                    status = qsc_x509_write_algorithm_identifier(&csr->signaturealgorithm, content + pos, &len);
-
-                    if (status == QSC_ASN1_STATUS_SUCCESS)
-                    {
-                        pos += len;
-                        len = sizeof(content) - pos;
-                        status = qsc_x509_write_bit_string(signature, siglen, 0U, content + pos, &len);
-
-                        if (status == QSC_ASN1_STATUS_SUCCESS)
-                        {
-                            pos += len;
-                            status = qsc_x509_write_sequence(content, pos, output, outputlen);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    return status;
+	return status;
 }
 
 qsc_asn1_status qsc_x509_csr_sign(const qsc_x509_csr* csr, qsc_x509_certificate_sign_callback signcallback, void* context, uint8_t* output, size_t* outputlen)
@@ -1139,245 +1190,250 @@ qsc_asn1_status qsc_x509_csr_sign(const qsc_x509_csr* csr, qsc_x509_certificate_
     return status;
 }
 
-qsc_asn1_status qsc_x509_csr_decode_der(qsc_x509_csr* csr, const uint8_t* input, size_t inputlen)
+/*! \brief Decode a disjoint or temporarily detached DER input.
+ * \param input: Borrowed DER bytes, kept live by the public entry point.
+ * \param inputlen: Available bytes.
+ * \param csr: Initialized destination, exclusively accessed.
+ * \return ASN.1 decoding status.
+ */
+static qsc_asn1_status x509_csr_decode_der_input(qsc_x509_csr* csr, const uint8_t* input, size_t inputlen)
 {
-    QSC_ASSERT(csr != NULL);
-    QSC_ASSERT(input != NULL);
+	QSC_ASSERT(csr != NULL);
+	QSC_ASSERT(input != NULL);
 
-    qsc_encoding_ber_element* root;
-    const qsc_encoding_ber_element* info;
-    const qsc_encoding_ber_element* sigalg;
-    const qsc_encoding_ber_element* sigval;
-    const qsc_encoding_ber_element* ver;
-    const qsc_encoding_ber_element* subj;
-    const qsc_encoding_ber_element* spki;
-    const qsc_encoding_ber_element* attrs;
-    const uint8_t* inforaw;
-    ptrdiff_t infooffset;
-    qsc_asn1_bit_string bits;
-    size_t infoenc;
-    uint64_t version;
-    qsc_asn1_status status;
+	qsc_encoding_ber_element* root;
+	const qsc_encoding_ber_element* info;
+	const qsc_encoding_ber_element* sigalg;
+	const qsc_encoding_ber_element* sigval;
+	const qsc_encoding_ber_element* ver;
+	const qsc_encoding_ber_element* subj;
+	const qsc_encoding_ber_element* spki;
+	const qsc_encoding_ber_element* attrs;
+	const uint8_t* inforaw;
+	ptrdiff_t infooffset;
+	qsc_asn1_bit_string bits;
+	size_t infoenc;
+	uint64_t version;
+	qsc_asn1_status status;
 
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
+	status = QSC_ASN1_STATUS_INVALID_INPUT;
 
-    if (csr != NULL && input != NULL && inputlen != 0U)
-    {
-        info = NULL;
-        sigalg = NULL;
-        sigval = NULL;
-        ver = NULL;
-        subj = NULL;
-        spki = NULL;
-        attrs = NULL;
-        inforaw = NULL;
-        infoenc = 0U;
-        version = 0U;
-        infooffset = 0;
+	if (csr != NULL && input != NULL && inputlen != 0U)
+	{
+		info = NULL;
+		sigalg = NULL;
+		sigval = NULL;
+		ver = NULL;
+		subj = NULL;
+		spki = NULL;
+		attrs = NULL;
+		inforaw = NULL;
+		infoenc = 0U;
+		version = 0U;
+		infooffset = 0;
 
-        qsc_x509_csr_clear(csr);
-        root = NULL;
-        status = qsc_asn1_der_decode_exact(input, inputlen, &root);
+		qsc_x509_csr_clear(csr);
+		root = NULL;
+		status = qsc_asn1_der_decode_exact(input, inputlen, &root);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			return status;
+		}
 
-        status = qsc_asn1_der_get_child_region(input, inputlen, 0U, &inforaw, &infoenc);
+		status = qsc_asn1_der_get_child_region(input, inputlen, 0U, &inforaw, &infoenc);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        infooffset = (ptrdiff_t)(inforaw - input);
+		infooffset = (ptrdiff_t)(inforaw - input);
 
-        if ((infooffset < 0) || ((size_t)infooffset >= inputlen) || (infoenc > (inputlen - (size_t)infooffset)))
-        {
-            qsc_encoding_ber_free_element(root);
-            return QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
+		if ((infooffset < 0) || ((size_t)infooffset >= inputlen) || (infoenc > (inputlen - (size_t)infooffset)))
+		{
+			qsc_encoding_ber_free_element(root);
+			return QSC_ASN1_STATUS_INVALID_ENCODING;
+		}
 
-        status = qsc_asn1_require_sequence(root, 3U, 3U);
+		status = qsc_asn1_require_sequence(root, 3U, 3U);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        info = qsc_asn1_child_at(root, 0U);
-        sigalg = qsc_asn1_child_at(root, 1U);
-        sigval = qsc_asn1_child_at(root, 2U);
+		info = qsc_asn1_child_at(root, 0U);
+		sigalg = qsc_asn1_child_at(root, 1U);
+		sigval = qsc_asn1_child_at(root, 2U);
 
-        if ((info == NULL) || (sigalg == NULL) || (sigval == NULL))
-        {
-            qsc_encoding_ber_free_element(root);
-            return QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
+		if ((info == NULL) || (sigalg == NULL) || (sigval == NULL))
+		{
+			qsc_encoding_ber_free_element(root);
+			return QSC_ASN1_STATUS_INVALID_ENCODING;
+		}
 
-        status = qsc_asn1_require_sequence(info, 3U, 4U);
+		status = qsc_asn1_require_sequence(info, 3U, 4U);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        ver = qsc_asn1_child_at(info, 0U);
-        subj = qsc_asn1_child_at(info, 1U);
-        spki = qsc_asn1_child_at(info, 2U);
-        attrs = (qsc_asn1_child_count(info) > 3U) ? qsc_asn1_child_at(info, 3U) : NULL;
-        status = qsc_asn1_decode_uint64(ver, &version);
+		ver = qsc_asn1_child_at(info, 0U);
+		subj = qsc_asn1_child_at(info, 1U);
+		spki = qsc_asn1_child_at(info, 2U);
+		attrs = (qsc_asn1_child_count(info) > 3U) ? qsc_asn1_child_at(info, 3U) : NULL;
+		status = qsc_asn1_decode_uint64(ver, &version);
 
-        if ((status != QSC_ASN1_STATUS_SUCCESS) || (version != 0U))
-        {
-            qsc_encoding_ber_free_element(root);
-            return (status == QSC_ASN1_STATUS_SUCCESS) ? QSC_ASN1_STATUS_INVALID_ENCODING : status;
-        }
+		if ((status != QSC_ASN1_STATUS_SUCCESS) || (version != 0U))
+		{
+			qsc_encoding_ber_free_element(root);
+			return (status == QSC_ASN1_STATUS_SUCCESS) ? QSC_ASN1_STATUS_INVALID_ENCODING : status;
+		}
 
-        csr->version = (uint32_t)version;
-        status = qsc_x509_name_parse(subj, &csr->subject);
+		csr->version = (uint32_t)version;
+		status = qsc_x509_name_parse(subj, &csr->subject);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        status = qsc_x509_subject_public_key_info_decode(spki, &csr->spki);
+		status = qsc_x509_subject_public_key_info_decode(spki, &csr->spki);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        status = qsc_x509_spki_validate(&csr->spki);
+		status = qsc_x509_spki_validate(&csr->spki);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        if (attrs != NULL)
-        {
-            status = x509_csr_decode_attributes(attrs, csr, &csr->extensions);
+		if (attrs != NULL)
+		{
+			status = x509_csr_decode_attributes(attrs, csr, &csr->extensions);
 
-            if (status != QSC_ASN1_STATUS_SUCCESS)
-            {
-                qsc_encoding_ber_free_element(root);
-                return status;
-            }
-        }
+			if (status != QSC_ASN1_STATUS_SUCCESS)
+			{
+				qsc_encoding_ber_free_element(root);
+				return status;
+			}
+		}
 
-        status = qsc_x509_signature_algorithm_decode(sigalg, &csr->signaturealgorithm);
+		status = qsc_x509_signature_algorithm_decode(sigalg, &csr->signaturealgorithm);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        status = qsc_asn1_decode_bit_string(sigval, &bits);
+		status = qsc_asn1_decode_bit_string(sigval, &bits);
 
-        if (status != QSC_ASN1_STATUS_SUCCESS)
-        {
-            qsc_encoding_ber_free_element(root);
-            return status;
-        }
+		if (status != QSC_ASN1_STATUS_SUCCESS)
+		{
+			qsc_encoding_ber_free_element(root);
+			return status;
+		}
 
-        if (bits.unused != 0U)
-        {
-            qsc_encoding_ber_free_element(root);
-            return QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
-        else if (bits.length > sizeof(csr->signature))
-        {
-            qsc_encoding_ber_free_element(root);
-            return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-        }
+		if (bits.unused != 0U)
+		{
+			qsc_encoding_ber_free_element(root);
+			return QSC_ASN1_STATUS_INVALID_ENCODING;
+		}
+		else if (bits.length > QSC_X509_SIGNATURE_MAX || bits.length >= inputlen)
+		{
+			qsc_encoding_ber_free_element(root);
+			return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
 
-        qsc_memutils_copy(csr->signature, bits.data, bits.length);
-        csr->signaturelen = bits.length;
-        csr->signatureunusedbits = bits.unused;
+		csr->der = (const uint8_t*)qsc_memutils_malloc(inputlen);
 
-        csr->der = (const uint8_t*)qsc_memutils_malloc(inputlen);
+		if (csr->der == NULL)
+		{
+			qsc_encoding_ber_free_element(root);
+			return QSC_ASN1_STATUS_FAILURE;
+		}
 
-        if (csr->der == NULL)
-        {
-            qsc_encoding_ber_free_element(root);
-            return QSC_ASN1_STATUS_FAILURE;
-        }
+		qsc_memutils_copy((void*)csr->der, input, inputlen);
+		csr->derlen = inputlen;
+		/* Strict DER and the three-child sequence place the signature at the end. */
+		csr->signature = csr->der + (inputlen - bits.length);
+		csr->signaturelen = bits.length;
+		csr->signatureunusedbits = bits.unused;
+		csr->derowned = true;
+		csr->infodata = csr->der + (size_t)infooffset;
+		csr->infodatalen = infoenc;
 
-        qsc_memutils_copy((void*)csr->der, input, inputlen);
-        csr->derlen = inputlen;
-        csr->derowned = true;
-        csr->infodata = csr->der + (size_t)infooffset;
-        csr->infodatalen = infoenc;
+		qsc_encoding_ber_free_element(root);
+	}
 
-        qsc_encoding_ber_free_element(root);
-    }
-
-    return status;
+	return status;
 }
 
+/*!
+ * \brief Decode a DER encoded CSR.
+ * \param csr: [struct] The destination CSR object.
+ * \param input: [const] The DER encoded CSR input buffer.
+ * \param inputlen: The length of the input buffer in bytes.
+ * \return [enum] Returns a qsc_asn1_status code.
+ * \note Zero-initialize the destination before first use. Successful decode retains its own DER.
+ * The signed region and signature borrow that allocation until clear or replacement.
+ * The current complete owned DER is a valid input for re-decoding. Other input must be disjoint.
+ */
+qsc_asn1_status qsc_x509_csr_decode_der(qsc_x509_csr* csr, const uint8_t* input, size_t inputlen)
+{
+	const uint8_t* previous = NULL;
+	qsc_asn1_status status;
+
+	if (csr == NULL || input == NULL || inputlen == 0U)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+
+	if (csr->der == input && csr->derowned)
+	{
+		if (inputlen != csr->derlen)
+		{
+			return QSC_ASN1_STATUS_INVALID_LENGTH;
+		}
+
+		/* Keep the input alive while the decoder replaces the destination. */
+		previous = csr->der;
+		csr->der = NULL;
+	}
+
+	status = x509_csr_decode_der_input(csr, input, inputlen);
+
+	if (previous != NULL)
+	{
+		qsc_memutils_alloc_free((void*)previous);
+	}
+
+	return status;
+}
+
+/*!
+ * \brief Decode a PEM encoded CSR.
+ * \param csr: [struct] The destination CSR object.
+ * \param input: [const] The PEM encoded CSR input buffer.
+ * \param inputlen: The length of the input buffer in bytes.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_csr_decode_pem(qsc_x509_csr* csr, const char* input, size_t inputlen)
 {
-    QSC_ASSERT(csr != NULL);
-    QSC_ASSERT(input != NULL);
-
-    uint8_t der[QSC_X509_CSR_WRITE_MAX] = { 0U };
-    const char* begin;
-    const char* end;
-    size_t derlen;
-    size_t regionlen;
-    qsc_asn1_status status;
-
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
-
-    if (csr != NULL && input != NULL && inputlen != 0U)
-    {
-        derlen = 0U;
-        regionlen = 0U;
-
-        begin = qsc_stringutils_sub_string(input, "-----BEGIN CERTIFICATE REQUEST-----");
-        end = qsc_stringutils_sub_string(input, "-----END CERTIFICATE REQUEST-----");
-
-        if (begin == NULL || end == NULL || end <= begin)
-        {
-            begin = qsc_stringutils_sub_string(input, "-----BEGIN NEW CERTIFICATE REQUEST-----");
-            end = qsc_stringutils_sub_string(input, "-----END NEW CERTIFICATE REQUEST-----");
-        }
-
-        if (begin == NULL || end == NULL || end <= begin)
-        {
-            status = QSC_ASN1_STATUS_NOT_FOUND;
-        }
-        else
-        {
-            regionlen = (size_t)(end - begin);
-
-            if (regionlen > inputlen)
-            {
-                regionlen = inputlen;
-            }
-
-            if (qsc_encoding_pem_decode(begin, inputlen, der, sizeof(der), &derlen) == false)
-            {
-                status = QSC_ASN1_STATUS_INVALID_ENCODING;
-            }
-            else
-            {
-                status = qsc_x509_csr_decode_der(csr, der, derlen);
-            }
-        }
-    }
-
-    return status;
+	return qsc_x509_csr_decode_pem_from_bundle(input, inputlen, csr);
 }
 
 const qsc_x509_extension* qsc_x509_csr_find_extension(const qsc_x509_csr* csr, qsc_x509_extension_type type)
@@ -1419,209 +1475,175 @@ bool qsc_x509_csr_verify_ex(const qsc_x509_csr* csr, qsc_x509_csr_signature_veri
     return res;
 }
 
+/*!
+ * \brief Verify a CSR using its contained subject public key information.
+ * \param csr: [const][struct] The CSR to verify.
+ * \return Returns true if the CSR signature is valid; otherwise returns false.
+ */
 bool qsc_x509_csr_verify(const qsc_x509_csr* csr)
 {
-    QSC_ASSERT(csr != NULL);
+	qsc_x509_verify_state state = { 0 };
 
-    qsc_x509_verify_state vstate = { 0 };
-    uint8_t* buffer;
-    size_t bufferlen;
-    bool res;
-
-    buffer = NULL;
-    bufferlen = (2U * QSC_X509_CSR_WRITE_MAX) + QSC_X509_SIGNATURE_MAX;
-    res = false;
-
-    if (csr != NULL)
-    {
-        buffer = (uint8_t*)qsc_memutils_malloc(bufferlen);
-
-        if (buffer != NULL)
-        {
-            qsc_memutils_clear(buffer, bufferlen);
-            qsc_x509_qsc_verify_state_initialize(&vstate, buffer, bufferlen);
-            res = qsc_x509_csr_verify_ex(csr, qsc_x509_qsc_csr_signature_verify, &vstate);
-            qsc_memutils_secure_erase(buffer, bufferlen);
-            qsc_memutils_alloc_free(buffer);
-        }
-    }
-
-    return res;
+	return csr != NULL && qsc_x509_csr_verify_ex(csr, qsc_x509_qsc_csr_signature_verify, &state);
 }
 
+/*!
+ * \brief Verify a CSR signature against a caller-supplied signer SPKI.
+ * \param csr: [const][struct] The CSR to verify.
+ * \param signerspki: [const][struct] The signer subject public key information used for verification.
+ * \return Returns true if the CSR signature is valid; otherwise returns false.
+ */
 bool qsc_x509_csr_verify_with_spki(const qsc_x509_csr* csr, const qsc_x509_subject_public_key_info* signerspki)
 {
-    QSC_ASSERT(csr != NULL);
-    QSC_ASSERT(signerspki != NULL);
+	qsc_x509_verify_state state = { 0 };
+	uint8_t* info = NULL;
+	const uint8_t* data;
+	size_t length;
+	bool result = false;
 
-    qsc_x509_verify_state vstate = { 0 };
-    uint8_t* buffer;
-    uint8_t* info;
-    const uint8_t* infodata = NULL;
-    size_t bufferlen;
-    size_t infodatalen = 0U;
-    bool res;
+	if (csr == NULL || signerspki == NULL || x509_csr_validate_signer_spki(csr, signerspki) != QSC_ASN1_STATUS_SUCCESS)
+	{
+		return false;
+	}
 
-    buffer = NULL;
-    info = NULL;
-    bufferlen = (2U * QSC_X509_CSR_WRITE_MAX) + QSC_X509_SIGNATURE_MAX;
-    res = false;
+	data = csr->infodata;
+	length = csr->infodatalen;
 
-    if (csr != NULL && signerspki != NULL)
-    {
-        buffer = (uint8_t*)qsc_memutils_malloc(bufferlen);
-        info = (uint8_t*)qsc_memutils_malloc(QSC_X509_CSR_WRITE_MAX);
+	if (data == NULL || length == 0U)
+	{
+		length = X509_CSR_INFO_MAX;
+		info = (uint8_t*)qsc_memutils_malloc(length);
 
-        if (buffer != NULL && info != NULL)
-        {
-            qsc_memutils_clear(buffer, bufferlen);
-            qsc_memutils_clear(info, QSC_X509_CSR_WRITE_MAX);
-            qsc_x509_qsc_verify_state_initialize(&vstate, buffer, bufferlen);
+		if (info != NULL && qsc_x509_csr_encode_info_der(csr, info, &length) == QSC_ASN1_STATUS_SUCCESS)
+		{
+			data = info;
+		}
+		else
+		{
+			data = NULL;
+		}
+	}
 
-            if (x509_csr_validate_signer_spki(csr, signerspki) == QSC_ASN1_STATUS_SUCCESS)
-            {
-                infodata = csr->infodata;
-                infodatalen = csr->infodatalen;
+	if (data != NULL)
+	{
+		result = qsc_x509_qsc_verify_signed_data(data, length, csr->signature, csr->signaturelen, csr->signatureunusedbits,
+			csr->signaturealgorithm.signature, signerspki, &state);
+	}
 
-                if (infodata == NULL || infodatalen == 0U)
-                {
-                    infodatalen = QSC_X509_CSR_WRITE_MAX;
+	if (info != NULL)
+	{
+		qsc_memutils_alloc_free(info);
+	}
 
-                    if (qsc_x509_csr_encode_info_der(csr, info, &infodatalen) == QSC_ASN1_STATUS_SUCCESS)
-                    {
-                        infodata = info;
-                    }
-                    else
-                    {
-                        infodata = NULL;
-                        infodatalen = 0U;
-                    }
-                }
-
-                if ((infodata != NULL) && (infodatalen != 0U))
-                {
-                    res = qsc_x509_qsc_verify_signed_data(infodata, infodatalen,
-                        csr->signature, csr->signaturelen, csr->signatureunusedbits,
-                        csr->signaturealgorithm.signature, signerspki, &vstate);
-                }
-            }
-        }
-
-        if (info != NULL)
-        {
-            qsc_memutils_secure_erase(info, QSC_X509_CSR_WRITE_MAX);
-            qsc_memutils_alloc_free(info);
-        }
-
-        if (buffer != NULL)
-        {
-            qsc_memutils_secure_erase(buffer, bufferlen);
-            qsc_memutils_alloc_free(buffer);
-        }
-    }
-
-    return res;
+	return result;
 }
 
+/*!
+ * \brief Encode a DER CSR as PEM.
+ * \param der: [const] The DER encoded CSR input.
+ * \param derlen: The length of the DER input in bytes.
+ * \param output: The destination character buffer receiving the PEM text.
+ * \param outputlen: The input capacity of the output buffer and, on success, the number of characters written.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_csr_encode_pem(const uint8_t* der, size_t derlen, char* output, size_t* outputlen)
 {
-    QSC_ASSERT(der != NULL);
-    QSC_ASSERT(output != NULL);
-    QSC_ASSERT(outputlen != NULL);
+	QSC_ASSERT(der != NULL);
+	QSC_ASSERT(outputlen != NULL);
 
-    const char* begin;
-    const char* end;
-    size_t beginlen;
-    size_t endlen;
-    size_t b64len;
-    size_t lines;
-    size_t required;
-    size_t i;
-    size_t j;
-    size_t linecount;
-    size_t rem;
-    uint32_t v;
-    qsc_asn1_status status;
+	const char* begin;
+	const char* end;
+	size_t beginlen;
+	size_t endlen;
+	size_t b64len;
+	size_t lines;
+	size_t required;
+	size_t i;
+	size_t j;
+	size_t linecount;
+	size_t rem;
+	uint32_t v;
+	qsc_asn1_status status;
 
-    if ((der == NULL && derlen != 0U) || outputlen == NULL)
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else if (output == NULL || *outputlen == 0U)
-    {
-        *outputlen = 0U;
-        status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
-    else
-    {
-        begin = QSC_X509_CSR_PEM_BEGIN;
-        end = QSC_X509_CSR_PEM_END;
-        beginlen = qsc_stringutils_string_size(begin);
-        endlen = qsc_stringutils_string_size(end);
-        b64len = ((derlen + 2U) / 3U) * 4U;
-        lines = (b64len + (QSC_X509_CSR_PEM_LINE - 1U)) / QSC_X509_CSR_PEM_LINE;
-        required = beginlen + b64len + lines + endlen + 1U;
+	if (derlen > QSC_X509_PEM_BINARY_MAX)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
 
-        if (*outputlen < required)
-        {
-            *outputlen = required;
-            return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-        }
+	if ((der == NULL && derlen != 0U) || outputlen == NULL)
+	{
+		status = QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		begin = QSC_X509_CSR_PEM_BEGIN;
+		end = QSC_X509_CSR_PEM_END;
+		beginlen = qsc_stringutils_string_size(begin);
+		endlen = qsc_stringutils_string_size(end);
+		b64len = ((derlen + 2U) / 3U) * 4U;
+		lines = (b64len + (QSC_X509_CSR_PEM_LINE - 1U)) / QSC_X509_CSR_PEM_LINE;
+		required = beginlen + b64len + lines + endlen + 1U;
 
-        i = 0U;
-        j = 0U;
-        linecount = 0U;
+		if (output == NULL || *outputlen < required)
+		{
+			*outputlen = required;
+			return QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
 
-        qsc_memutils_copy(output + j, begin, beginlen);
-        j += beginlen;
+		i = 0U;
+		j = 0U;
+		linecount = 0U;
 
-        for (i = 0U; i < derlen; i += 3U)
-        {
-            v = ((uint32_t)der[i]) << 16U;
-            rem = derlen - i;
+		qsc_memutils_copy(output + j, begin, beginlen);
+		j += beginlen;
 
-            if (rem > 1U)
-            {
-                v |= ((uint32_t)der[i + 1U]) << 8U;
-            }
-            if (rem > 2U)
-            {
-                v |= der[i + 2U];
-            }
+		for (i = 0U; i < derlen; i += 3U)
+		{
+			v = ((uint32_t)der[i]) << 16U;
+			rem = derlen - i;
 
-            output[j] = qsc_x509_csr_b64_table[(v >> 18U) & 0x3FU];
-            ++j;
-            output[j] = qsc_x509_csr_b64_table[(v >> 12U) & 0x3FU];
-            ++j;
-            output[j] = (rem > 1U) ? qsc_x509_csr_b64_table[(v >> 6U) & 0x3FU] : '=';
-            ++j;
-            output[j] = (rem > 2U) ? qsc_x509_csr_b64_table[v & 0x3FU] : '=';
-            ++j;
+			if (rem > 1U)
+			{
+				v |= ((uint32_t)der[i + 1U]) << 8U;
+			}
+			if (rem > 2U)
+			{
+				v |= der[i + 2U];
+			}
 
-            linecount += 4U;
-            if (linecount == QSC_X509_CSR_PEM_LINE)
-            {
-                output[j] = '\n';
-                ++j;
-                linecount = 0U;
-            }
-        }
+			output[j] = qsc_x509_csr_b64_table[(v >> 18U) & 0x3FU];
+			++j;
+			output[j] = qsc_x509_csr_b64_table[(v >> 12U) & 0x3FU];
+			++j;
+			output[j] = (rem > 1U) ? qsc_x509_csr_b64_table[(v >> 6U) & 0x3FU] : '=';
+			++j;
+			output[j] = (rem > 2U) ? qsc_x509_csr_b64_table[v & 0x3FU] : '=';
+			++j;
 
-        if (linecount != 0U)
-        {
-            output[j] = '\n';
-            ++j;
-        }
+			linecount += 4U;
+			if (linecount == QSC_X509_CSR_PEM_LINE)
+			{
+				output[j] = '\n';
+				++j;
+				linecount = 0U;
+			}
+		}
 
-        qsc_memutils_copy(output + j, end, endlen);
-        j += endlen;
-        output[j] = '\0';
-        *outputlen = j + 1U;
+		if (linecount != 0U)
+		{
+			output[j] = '\n';
+			++j;
+		}
 
-        status = QSC_ASN1_STATUS_SUCCESS;
-    }
+		qsc_memutils_copy(output + j, end, endlen);
+		j += endlen;
+		output[j] = '\0';
+		*outputlen = j + 1U;
 
-    return status;
+		status = QSC_ASN1_STATUS_SUCCESS;
+	}
+
+	return status;
 }
 
 /* \endcond DOXYGEN_NO_DOCUMENT */

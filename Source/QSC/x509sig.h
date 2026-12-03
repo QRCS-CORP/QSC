@@ -204,6 +204,12 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_signature_value_decode_ecdsa(const qsc_e
  */
 QSC_EXPORT_API size_t qsc_x509_signature_component_size(qsc_x509_named_curve curve);
 
+/*! \brief Check whether the signature algorithm is pure SHAKE SLH-DSA.
+ * \param algorithm: Normalized signature identifier.
+ * \return True only for one of the six supported SLH-DSA algorithms.
+ */
+QSC_EXPORT_API bool qsc_x509_signature_algorithm_is_slh_dsa(qsc_x509_signature_algorithm algorithm);
+
 QSC_CPLUSPLUS_ENABLED_END
 
 #endif

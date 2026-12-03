@@ -109,7 +109,7 @@ static bool qualification_encoding(void)
 
 /**
  * \brief Execute each established X.509 group directly, without test dispatch tables.
- * \return True only if all nine X.509 groups pass.
+ * \return True only if all ten X.509 groups pass.
  * \note Fixtures remain owned by each test and the runner creates no outputs.
  */
 static bool qualification_x509(void)
@@ -144,6 +144,9 @@ static bool qualification_x509(void)
 	passed = res && passed;
 	res = qsctest_x509_stage5_run();
 	printf("QUAL_X509_5=%s\n", res ? "PASS" : "FAIL");
+	passed = res && passed;
+	res = qsctest_x509_stage6_run();
+	printf("QUAL_X509_6=%s\n", res ? "PASS" : "FAIL");
 	passed = res && passed;
 	return passed;
 }

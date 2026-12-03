@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509certwrite.h"
 #include "asn1.h"
 #include "memutils.h"
@@ -9,6 +60,9 @@
 #include "x509write.h"
 
 /* \cond DOXYGEN_NO_DOCUMENT */
+
+/*! \brief Original unsigned certificate construction capacity; independent of signature length. */
+#define X509_CERT_TBS_MAX 8192U
 
 #define QSC_X509_CERTWRITE_PEM_LINE 64U
 #define QSC_X509_CERTWRITE_PEM_BEGIN "-----BEGIN CERTIFICATE-----\n"
@@ -476,6 +530,7 @@ static bool qsc_x509_certwrite_signature_algorithm_is_supported(const qsc_x509_a
 
     return (qsc_x509_signature_algorithm_is_ecdsa(signaturealgorithm->signature) == true) ||
         (qsc_x509_signature_algorithm_is_ml_dsa(signaturealgorithm->signature) == true) ||
+		qsc_x509_signature_algorithm_is_slh_dsa(signaturealgorithm->signature) ||
         (signaturealgorithm->signature == QSC_X509_SIGNATURE_ALGORITHM_ED25519) ||
         (signaturealgorithm->signature == QSC_X509_SIGNATURE_ALGORITHM_ED448);
 }
@@ -486,6 +541,7 @@ static bool qsc_x509_certwrite_spki_is_signature_capable(const qsc_x509_subject_
         ((spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_RSA) ||
          (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_EC) ||
          (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA) ||
+		(spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA) ||
          (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ED25519) ||
          (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ED448));
 }
@@ -494,7 +550,8 @@ static uint16_t qsc_x509_certwrite_default_tls_key_usage(const qsc_x509_subject_
 {
     if (spki != NULL)
     {
-        if (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA)
+        if (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA ||
+			spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA)
         {
             return QSC_X509_KEY_USAGE_DIGITAL_SIGNATURE;
         }
@@ -1013,8 +1070,8 @@ qsc_asn1_status qsc_x509_certificate_builder_encode_tbs_der(const qsc_x509_certi
     QSC_ASSERT(builder != NULL);
     QSC_ASSERT(outputlen != NULL);
 
-    uint8_t content[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
-    uint8_t extensionsseq[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
+    uint8_t content[X509_CERT_TBS_MAX] = { 0U };
+    uint8_t extensionsseq[X509_CERT_TBS_MAX] = { 0U };
     size_t pos = 0U;
     size_t len = 0U;
     bool hasextensions = false;
@@ -1147,77 +1204,40 @@ qsc_asn1_status qsc_x509_certificate_builder_encode_tbs_der(const qsc_x509_certi
     return status;
 }
 
+/*!
+ * \brief Sign and encode a complete certificate.
+ * \param builder: [const][struct] The source certificate builder.
+ * \param signcallback: The signing callback used to produce the certificate signature.
+ * \param context: The opaque caller-defined signing context passed to the callback.
+ * \param output: The destination buffer receiving the DER certificate.
+ * \param outputlen: The input capacity of \p output and, on success, the
+ * number of bytes written.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_certificate_builder_sign(const qsc_x509_certificate_builder* builder, qsc_x509_certificate_sign_callback signcallback, void* context, uint8_t* output, size_t* outputlen)
 {
-    QSC_ASSERT(builder != NULL);
-    QSC_ASSERT(signcallback != NULL);
-    QSC_ASSERT(outputlen != NULL);
+	uint8_t tbs[X509_CERT_TBS_MAX];
+	size_t tbslen = sizeof(tbs);
+	qsc_asn1_status status;
 
-    uint8_t tbs[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
-    uint8_t content[QSC_X509_CERTIFICATE_WRITE_MAX] = { 0U };
-    uint8_t signature[QSC_X509_SIGNATURE_MAX] = { 0U };
-    size_t tbslen;
-    size_t pos;
-    size_t len;
-    size_t siglen;
-    qsc_asn1_status status;
+	if (builder == NULL || signcallback == NULL || outputlen == NULL)
+	{
+		return QSC_ASN1_STATUS_INVALID_INPUT;
+	}
 
-    tbslen = sizeof(tbs);
-    pos = 0U;
-    len = 0U;
-    siglen = sizeof(signature);
+	if (qsc_x509_certwrite_signature_algorithm_is_supported(&builder->signaturealgorithm) == false)
+	{
+		return QSC_ASN1_STATUS_UNSUPPORTED;
+	}
 
-    if ((builder == NULL) || (signcallback == NULL) || (outputlen == NULL))
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else if (qsc_x509_certwrite_signature_algorithm_is_supported(&builder->signaturealgorithm) == false)
-    {
-        status = QSC_ASN1_STATUS_UNSUPPORTED;
-    }
-    else
-    {
-        status = qsc_x509_certificate_builder_encode_tbs_der(builder, tbs, &tbslen);
+	status = qsc_x509_certificate_builder_encode_tbs_der(builder, tbs, &tbslen);
 
-        if (status == QSC_ASN1_STATUS_SUCCESS)
-        {
-            status = signcallback(builder->signaturealgorithm.signature, tbs, tbslen, signature, &siglen, context);
+	if (status == QSC_ASN1_STATUS_SUCCESS)
+	{
+		status = qsc_x509_write_signed_object(&builder->signaturealgorithm, tbs, tbslen, signcallback, context, output, outputlen);
+	}
 
-            if (status == QSC_ASN1_STATUS_SUCCESS)
-            {
-                if (siglen > QSC_X509_SIGNATURE_MAX)
-                {
-                    status = QSC_ASN1_STATUS_OUT_OF_RANGE;
-                }
-                else if ((sizeof(content) - pos) < tbslen)
-                {
-                    status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-                }
-                else
-                {
-                    qsc_memutils_copy(content + pos, tbs, tbslen);
-                    pos += tbslen;
-                    len = sizeof(content) - pos;
-                    status = qsc_x509_write_algorithm_identifier(&builder->signaturealgorithm, content + pos, &len);
-
-                    if (status == QSC_ASN1_STATUS_SUCCESS)
-                    {
-                        pos += len;
-                        len = sizeof(content) - pos;
-                        status = qsc_x509_write_bit_string(signature, siglen, 0U, content + pos, &len);
-
-                        if (status == QSC_ASN1_STATUS_SUCCESS)
-                        {
-                            pos += len;
-                            status = qsc_x509_write_sequence(content, pos, output, outputlen);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    return status;
+	return status;
 }
 
 qsc_asn1_status qsc_x509_certificate_builder_set_issuer_from_certificate(qsc_x509_certificate_builder* builder, const qsc_x509_certificate* issuer)
@@ -1564,95 +1584,109 @@ qsc_asn1_status qsc_x509_certificate_builder_validate_profile(const qsc_x509_cer
     return status;
 }
 
+/*!
+ * \brief Encode a DER certificate into PEM.
+ * \param der: [const] The DER-encoded certificate input.
+ * \param derlen: The length of the DER input in bytes.
+ * \param output: The destination character buffer receiving the PEM text.
+ * \param outputlen: The input capacity of \p output and, on success, the
+ * number of characters written.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
 qsc_asn1_status qsc_x509_certificate_encode_pem(const uint8_t* der, size_t derlen, char* output, size_t* outputlen)
 {
-    QSC_ASSERT(outputlen != NULL);
+	QSC_ASSERT(outputlen != NULL);
 
-    const char* begin;
-    const char* end;
-    size_t beginlen;
-    size_t endlen;
-    size_t required;
-    size_t i;
-    size_t o;
-    size_t linecount;
-    qsc_asn1_status status;
+	const char* begin;
+	const char* end;
+	size_t beginlen;
+	size_t endlen;
+	size_t required;
+	size_t i;
+	size_t o;
+	size_t linecount;
+	qsc_asn1_status status;
 
-    begin = QSC_X509_CERTWRITE_PEM_BEGIN;
-    end = QSC_X509_CERTWRITE_PEM_END;
-    beginlen = qsc_stringutils_string_size(begin);
-    endlen = qsc_stringutils_string_size(end);
-    required = qsc_x509_certwrite_get_pem_length(derlen);
-    i = 0U;
-    o = 0U;
-    linecount = 0U;
-    status = QSC_ASN1_STATUS_INVALID_INPUT;
+	begin = QSC_X509_CERTWRITE_PEM_BEGIN;
+	end = QSC_X509_CERTWRITE_PEM_END;
+	beginlen = qsc_stringutils_string_size(begin);
+	endlen = qsc_stringutils_string_size(end);
+	if (derlen > QSC_X509_CERTIFICATE_WRITE_MAX)
+	{
+		return QSC_ASN1_STATUS_OUT_OF_RANGE;
+	}
 
-    if (((der == NULL) && (derlen != 0U)) || (outputlen == NULL))
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else if ((output == NULL) || (*outputlen < required))
-    {
-        *outputlen = required;
-        status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
-    }
-    else
-    {
-        qsc_memutils_copy(output + o, begin, beginlen);
-        o += beginlen;
+	required = qsc_x509_certwrite_get_pem_length(derlen);
+	i = 0U;
+	o = 0U;
+	linecount = 0U;
+	status = QSC_ASN1_STATUS_INVALID_INPUT;
 
-        for (i = 0U; i < derlen; i += 3U)
-        {
-            uint32_t v;
-            size_t rem;
+	if (((der == NULL) && (derlen != 0U)) || (outputlen == NULL))
+	{
+		status = QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+	else if ((output == NULL) || (*outputlen < required))
+	{
+		*outputlen = required;
+		status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+	}
+	else
+	{
+		qsc_memutils_copy(output + o, begin, beginlen);
+		o += beginlen;
 
-            v = ((uint32_t)der[i]) << 16U;
-            rem = derlen - i;
+		for (i = 0U; i < derlen; i += 3U)
+		{
+			uint32_t v;
+			size_t rem;
 
-            if (rem > 1U)
-            {
-                v |= ((uint32_t)der[i + 1U]) << 8U;
-            }
+			v = ((uint32_t)der[i]) << 16U;
+			rem = derlen - i;
 
-            if (rem > 2U)
-            {
-                v |= der[i + 2U];
-            }
+			if (rem > 1U)
+			{
+				v |= ((uint32_t)der[i + 1U]) << 8U;
+			}
 
-            output[o] = qsc_x509_certwrite_b64_table[(v >> 18U) & 0x3FU];
-            ++o;
-            output[o] = qsc_x509_certwrite_b64_table[(v >> 12U) & 0x3FU];
-            ++o;
-            output[o] = (rem > 1U) ? qsc_x509_certwrite_b64_table[(v >> 6U) & 0x3FU] : '=';
-            ++o;
-            output[o] = (rem > 2U) ? qsc_x509_certwrite_b64_table[v & 0x3FU] : '=';
-            ++o;
+			if (rem > 2U)
+			{
+				v |= der[i + 2U];
+			}
 
-            linecount += 4U;
+			output[o] = qsc_x509_certwrite_b64_table[(v >> 18U) & 0x3FU];
+			++o;
+			output[o] = qsc_x509_certwrite_b64_table[(v >> 12U) & 0x3FU];
+			++o;
+			output[o] = (rem > 1U) ? qsc_x509_certwrite_b64_table[(v >> 6U) & 0x3FU] : '=';
+			++o;
+			output[o] = (rem > 2U) ? qsc_x509_certwrite_b64_table[v & 0x3FU] : '=';
+			++o;
 
-            if ((linecount == QSC_X509_CERTWRITE_PEM_LINE) && (o < required))
-            {
-                output[o] = '\n';
-                ++o;
-                linecount = 0U;
-            }
-        }
+			linecount += 4U;
 
-        if (linecount != 0U)
-        {
-            output[o] = '\n';
-            ++o;
-        }
+			if ((linecount == QSC_X509_CERTWRITE_PEM_LINE) && (o < required))
+			{
+				output[o] = '\n';
+				++o;
+				linecount = 0U;
+			}
+		}
 
-        qsc_memutils_copy(output + o, end, endlen);
-        o += endlen;
-        output[o] = '\0';
-        *outputlen = o + 1U;
-        status = QSC_ASN1_STATUS_SUCCESS;
-    }
+		if (linecount != 0U)
+		{
+			output[o] = '\n';
+			++o;
+		}
 
-    return status;
+		qsc_memutils_copy(output + o, end, endlen);
+		o += endlen;
+		output[o] = '\0';
+		*outputlen = o + 1U;
+		status = QSC_ASN1_STATUS_SUCCESS;
+	}
+
+	return status;
 }
 
 qsc_asn1_status qsc_x509_cert_issuance_validate_csr(const qsc_x509_csr* csr)
@@ -1696,6 +1730,12 @@ qsc_asn1_status qsc_x509_cert_issuance_validate_csr(const qsc_x509_csr* csr)
                 case QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44:
                 case QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_65:
                 case QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_87:
+				case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128S:
+				case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128F:
+				case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192S:
+				case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192F:
+				case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256S:
+				case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256F:
                 {
                     if ((csr->signaturelen == 0U) || ((csr->infodata == NULL) && (csr->infodatalen != 0U)))
                     {

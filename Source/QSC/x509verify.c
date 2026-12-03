@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509verify.h"
 #include "memutils.h"
 #include "x509cert.h"
@@ -70,38 +121,43 @@ static bool x509_time_is_zero(const qsc_asn1_time* time)
     return res;
 }
 
+/*!
+ * \brief Check the version, serial number, signed region, signature and public key for path validation.
+ * \param certificate: Borrowed decoded certificate. Its DER and signature backing must remain live.
+ * \return Verification status identifying invalid input or an incomplete certificate.
+ */
 static qsc_x509_verify_status x509_check_certificate_minimal(const qsc_x509_certificate* certificate)
 {
-    qsc_x509_verify_status status;
+	qsc_x509_verify_status status;
 
-    status = QSC_X509_VERIFY_STATUS_SUCCESS;
+	status = QSC_X509_VERIFY_STATUS_SUCCESS;
 
-    if (certificate == (const qsc_x509_certificate*)NULL)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_INPUT;
-    }
-    else if (certificate->version < 1U || certificate->version > 3U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
-    else if (certificate->serialnumberlen == 0U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
-    else if (certificate->tbsdata == (const uint8_t*)NULL || certificate->tbsdatalen == 0U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
-    else if (certificate->signaturelen == 0U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
-    else if (certificate->subjectpublickeyinfo.publickeylen == 0U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
+	if (certificate == (const qsc_x509_certificate*)NULL)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_INPUT;
+	}
+	else if (certificate->version < 1U || certificate->version > 3U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
+	else if (certificate->serialnumberlen == 0U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
+	else if (certificate->tbsdata == (const uint8_t*)NULL || certificate->tbsdatalen == 0U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
+	else if (certificate->signature == NULL || certificate->signaturelen == 0U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
+	else if (certificate->subjectpublickeyinfo.publickeylen == 0U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
 
-    return status;
+	return status;
 }
 
 static bool x509_name_present(const qsc_x509_name* name)
@@ -143,6 +199,7 @@ static bool x509_spki_is_signature_capable(const qsc_x509_subject_public_key_inf
         res = (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_RSA ||
             spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_EC ||
             spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA ||
+			spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA ||
             spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ED25519);
     }
 
@@ -197,68 +254,74 @@ static bool x509_signature_can_be_verified_by_issuer(const qsc_x509_certificate*
     return res;
 }
 
+/*!
+ * \brief Check the signature BIT STRING and applicable algorithm-specific length constraints.
+ * \param certificate: Borrowed certificate with live signature backing.
+ * \return Verification status for the encoding checks.
+ */
 static qsc_x509_verify_status x509_check_signature_encoding_constraints(const qsc_x509_certificate* certificate)
 {
-    qsc_x509_verify_status status;
-    size_t explen;
+	qsc_x509_verify_status status;
+	size_t explen;
 
-    status = QSC_X509_VERIFY_STATUS_SUCCESS;
-    explen = 0U;
+	status = QSC_X509_VERIFY_STATUS_SUCCESS;
+	explen = 0U;
 
-    if (certificate == (const qsc_x509_certificate*)NULL)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_INPUT;
-    }
-    else if (certificate->signaturelen == 0U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
-    else if (certificate->signatureunusedbits != 0U)
-    {
-        status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-    }
-    else if ((certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44) ||
-             (certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_65) ||
-             (certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_87))
-    {
-        explen = qsc_x509_signature_expected_size(certificate->signaturealgorithm.signature, QSC_X509_NAMED_CURVE_NONE);
+	if (certificate == (const qsc_x509_certificate*)NULL)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_INPUT;
+	}
+	else if (certificate->signature == NULL || certificate->signaturelen == 0U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
+	else if (certificate->signatureunusedbits != 0U)
+	{
+		status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+	}
+	else if ((certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44) ||
+		(certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_65) ||
+		(certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_87) ||
+		qsc_x509_signature_algorithm_is_slh_dsa(certificate->signaturealgorithm.signature))
+	{
+		explen = qsc_x509_signature_expected_size(certificate->signaturealgorithm.signature, QSC_X509_NAMED_CURVE_NONE);
 
-        if ((explen == 0U) || (certificate->signaturelen != explen))
-        {
-            status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-        }
-    }
-    else if ((certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ECDSA_SHA256) ||
-             (certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ECDSA_SHA384) ||
-             (certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ECDSA_SHA512))
-    {
-        if (certificate->signaturelen < 8U || certificate->signaturelen > 139U)
-        {
-            status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-        }
-        else if (certificate->signature[0U] != 0x30U)
-        {
-            status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-        }
-        else
-        {
-            /* Length within bounds and tag correct */
-        }
-    }
-    else if (certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ED25519)
-    {
-        if (certificate->signaturelen != 64U)
-        {
-            status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
-        }
-    }
-    else
-    {
-        /* Other algorithm types pass length pre-screening here;
-         * algorithm acceptance/rejection is handled by check_algorithms. */
-    }
+		if ((explen == 0U) || (certificate->signaturelen != explen))
+		{
+			status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+		}
+	}
+	else if ((certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ECDSA_SHA256) ||
+		(certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ECDSA_SHA384) ||
+		(certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ECDSA_SHA512))
+	{
+		if (certificate->signaturelen < 8U || certificate->signaturelen > 139U)
+		{
+			status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+		}
+		else if (certificate->signature[0U] != 0x30U)
+		{
+			status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+		}
+		else
+		{
+			/* Length within bounds and tag correct */
+		}
+	}
+	else if (certificate->signaturealgorithm.signature == QSC_X509_SIGNATURE_ALGORITHM_ED25519)
+	{
+		if (certificate->signaturelen != 64U)
+		{
+			status = QSC_X509_VERIFY_STATUS_INVALID_CERTIFICATE;
+		}
+	}
+	else
+	{
+		/* Other algorithm types pass length pre-screening here;
+		 * algorithm acceptance/rejection is handled by check_algorithms. */
+	}
 
-    return status;
+	return status;
 }
 
 static qsc_x509_verify_status x509_check_subject_public_key_usage(const qsc_x509_certificate* certificate)
@@ -290,7 +353,8 @@ static qsc_x509_verify_status x509_check_subject_public_key_usage(const qsc_x509
             return QSC_X509_VERIFY_STATUS_KEY_USAGE_REJECTED;
         }
     }
-    else if (certificate->subjectpublickeyinfo.algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA)
+    else if (certificate->subjectpublickeyinfo.algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA ||
+		certificate->subjectpublickeyinfo.algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA)
     {
         if ((bits & (QSC_X509_KEY_USAGE_DIGITAL_SIGNATURE | QSC_X509_KEY_USAGE_NON_REPUDIATION |
                      QSC_X509_KEY_USAGE_KEY_CERT_SIGN | QSC_X509_KEY_USAGE_CRL_SIGN)) == 0U ||

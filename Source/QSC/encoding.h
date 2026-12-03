@@ -564,8 +564,8 @@ QSC_EXPORT_API size_t qsc_encoding_ber_decode_tag(const uint8_t* buffer, size_t 
  * \c element->value.
  *
  * \par Constructed (definite-length)
- * Writes the tag, a definite-length field, then copies the pre-encoded
- * content block from \c element->value.
+ * Encodes a child tree and writes its actual encoded content length, or copies
+ * the pre-encoded raw content when the element has no children.
  *
  * \par Constructed (indefinite-length)
  * Writes the tag, the single-byte indefinite-length indicator (0x80),

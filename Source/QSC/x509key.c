@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "x509key.h"
 #include "asn1.h"
 #include "mldsa.h"
@@ -999,6 +1050,69 @@ static qsc_asn1_status x509_decode_pkcs8_eddsa_seed_octets(const uint8_t* octets
     return status;
 }
 
+/*! \brief Decode RFC 9909 raw SLH-DSA private-key octets and validate any optional public key.
+ * \param root: Decoded OneAsymmetricKey sequence.
+ * \param algorithm: Validated SLH-DSA algorithm.
+ * \param octets: Raw SK.seed || SK.prf || PK.seed || PK.root.
+ * \param octetlen: Exact length of the private-key octets.
+ * \param privatekey: Caller-owned private key output.
+ * \param privatekeycapacity: Private-key output capacity.
+ * \param privatekeylen: Receives private-key length.
+ * \param publickey: Optional caller-owned public key output.
+ * \param publickeycapacity: Public-key output capacity.
+ * \param publickeylen: Optional public-key length output.
+ * \param publickeypresent: Optional public-key availability output.
+ * \param encodedpublicpresent: Receives whether an optional public-key field was encoded.
+ * \return Success or a key-length, encoding or output-capacity error.
+ */
+static qsc_asn1_status x509_decode_pkcs8_slhdsa_private(const qsc_encoding_ber_element* root, const qsc_x509_algorithm_identifier* algorithm,
+	const uint8_t* octets, size_t octetlen, uint8_t* privatekey, size_t privatekeycapacity, size_t* privatekeylen,
+	uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent, bool* encodedpublicpresent)
+{
+	uint8_t embedded[64U] = { 0U };
+	size_t publen;
+	size_t privlen;
+	bool present;
+	qsc_asn1_status status;
+
+	publen = qsc_x509_pqc_public_key_size(algorithm->pqcparameter);
+	privlen = 2U * publen;
+	present = true;
+	status = QSC_ASN1_STATUS_INVALID_LENGTH;
+
+	if (publen != 0U && publen <= sizeof(embedded) && octetlen == privlen)
+	{
+		if (privatekeycapacity < privlen || (publickey != NULL && publickeylen != NULL && publickeycapacity < publen))
+		{
+			status = QSC_ASN1_STATUS_BUFFER_TOO_SMALL;
+		}
+		else
+		{
+			qsc_memutils_copy(embedded, octets + publen, publen);
+			status = x509_decode_pkcs8_optional_public_key(root, algorithm, embedded, sizeof(embedded), &publen, &present, encodedpublicpresent);
+
+			if (status == QSC_ASN1_STATUS_SUCCESS)
+			{
+				qsc_memutils_copy(privatekey, octets, privlen);
+				*privatekeylen = privlen;
+
+				if (publickey != NULL && publickeylen != NULL)
+				{
+					qsc_memutils_copy(publickey, embedded, publen);
+					*publickeylen = publen;
+
+					if (publickeypresent != NULL)
+					{
+						*publickeypresent = true;
+					}
+				}
+			}
+		}
+	}
+
+	return status;
+}
+
 static qsc_asn1_status x509_private_key_decode_pkcs8_root_ex(const qsc_encoding_ber_element* root, qsc_x509_algorithm_identifier* algorithm, uint8_t* privatekey,
     size_t privatekeycapacity, size_t* privatekeylen, uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent)
 {
@@ -1128,6 +1242,11 @@ static qsc_asn1_status x509_private_key_decode_pkcs8_root_ex(const qsc_encoding_
             seedsize = (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ED25519) ? QSC_X509_EDDSA_SEED_SIZE : QSC_X509_ED448_SEED_SIZE;
             status = x509_decode_pkcs8_eddsa_seed_octets(octets, octetlen, privatekey, privatekeycapacity, privatekeylen, seedsize);
         }
+		else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA)
+		{
+			status = x509_decode_pkcs8_slhdsa_private(root, algorithm, octets, octetlen, privatekey, privatekeycapacity, privatekeylen,
+				publickey, publickeycapacity, publickeylen, publickeypresent, &encodedpublicpresent);
+		}
         else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA)
         {
             status = x509_decode_pkcs8_mldsa_private(algorithm, octets, octetlen, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
@@ -1150,7 +1269,8 @@ static qsc_asn1_status x509_private_key_decode_pkcs8_root_ex(const qsc_encoding_
             }
         }
 
-        if ((status == QSC_ASN1_STATUS_SUCCESS) && (algorithm->publickey != QSC_X509_PUBLIC_KEY_ALGORITHM_EC))
+        if ((status == QSC_ASN1_STATUS_SUCCESS) && (algorithm->publickey != QSC_X509_PUBLIC_KEY_ALGORITHM_EC) &&
+			(algorithm->publickey != QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA))
         {
             status = x509_decode_pkcs8_optional_public_key(root, algorithm, publickey, publickeycapacity, publickeylen, publickeypresent, &encodedpublicpresent);
         }
@@ -1216,49 +1336,49 @@ static qsc_asn1_status x509_private_key_decode_pkcs8_root(const qsc_encoding_ber
     return status;
 }
 
+/*!
+ * \brief Decode a single private key and erase the temporary DER before release.
+ * \param pem: Borrowed input containing the PEM key.
+ * \param pemlen: Available PEM bytes.
+ * \param key: Caller-owned destination for the private key.
+ * \param pkcs8: True selects PKCS #8. False selects SEC 1.
+ * \return ASN.1 status reporting a format, limit, allocation or key-decoding error.
+ */
 static qsc_asn1_status x509_private_key_decode_pem_generic(const char* pem, size_t pemlen, qsc_x509_private_key* key, bool pkcs8)
 {
-    qsc_asn1_status status;
-    uint8_t* der;
-    size_t derlen;
+	qsc_asn1_status status;
+	uint8_t* der;
+	size_t derlen;
 
-    status = QSC_ASN1_STATUS_FAILURE;
-    der = (uint8_t*)NULL;
-    derlen = 0U;
+	status = QSC_ASN1_STATUS_FAILURE;
+	der = (uint8_t*)NULL;
+	derlen = 0U;
 
-    if (pem == (const char*)NULL || key == (qsc_x509_private_key*)NULL)
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        der = (uint8_t*)qsc_memutils_malloc(QSC_X509_PEM_DER_MAX);
+	if (pem == (const char*)NULL || key == (qsc_x509_private_key*)NULL)
+	{
+		status = QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		status = qsc_x509_pem_decode_der_alloc(pem, pemlen, &der, &derlen);
 
-        if (der == (uint8_t*)NULL)
-        {
-            status = QSC_ASN1_STATUS_FAILURE;
-        }
-        else if (qsc_encoding_pem_decode(pem, pemlen, der, QSC_X509_PEM_DER_MAX, &derlen) == false)
-        {
-            status = QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
-        else if (pkcs8 == true)
-        {
-            status = qsc_x509_private_key_decode_pkcs8_der(der, derlen, key);
-        }
-        else
-        {
-            status = qsc_x509_private_key_decode_sec1_der(der, derlen, key);
-        }
-    }
+		if (status == QSC_ASN1_STATUS_SUCCESS && pkcs8 == true)
+		{
+			status = qsc_x509_private_key_decode_pkcs8_der(der, derlen, key);
+		}
+		else if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_private_key_decode_sec1_der(der, derlen, key);
+		}
+	}
 
-    if (der != (uint8_t*)NULL)
-    {
-        qsc_memutils_secure_erase(der, QSC_X509_PEM_DER_MAX);
-        qsc_memutils_alloc_free(der);
-    }
+	if (der != (uint8_t*)NULL)
+	{
+		qsc_memutils_secure_erase(der, derlen);
+		qsc_memutils_alloc_free(der);
+	}
 
-    return status;
+	return status;
 }
 
 static bool x509_private_key_derive_public(uint8_t* publickey, qsc_x509_named_curve curve, const uint8_t* privatekey)
@@ -1321,6 +1441,12 @@ qsc_asn1_status qsc_x509_private_key_validate(const qsc_x509_private_key* key)
         }
     }
 
+	if (status == QSC_ASN1_STATUS_SUCCESS && key->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA &&
+		key->publickey_present && !qsc_memutils_are_equal(key->privatekey + key->publickeylen, key->publickey, key->publickeylen))
+	{
+		status = QSC_ASN1_STATUS_INVALID_ENCODING;
+	}
+
     return status;
 }
 
@@ -1348,6 +1474,10 @@ size_t qsc_x509_private_key_expected_private_size(const qsc_x509_algorithm_ident
     {
         klen = QSC_X509_ED448_SEED_SIZE;
     }
+	else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA)
+	{
+		klen = 2U * qsc_x509_pqc_public_key_size(algorithm->pqcparameter);
+	}
     else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA)
     {
         switch (algorithm->pqcparameter)
@@ -1410,6 +1540,10 @@ size_t qsc_x509_private_key_expected_public_size(const qsc_x509_algorithm_identi
     {
         klen = QSC_X509_ED448_PUBLIC_KEY_SIZE;
     }
+	else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA)
+	{
+		klen = qsc_x509_pqc_public_key_size(algorithm->pqcparameter);
+	}
     else
     {
         if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA)
@@ -1507,51 +1641,57 @@ qsc_asn1_status qsc_x509_private_key_decode_pkcs8_der_ex(const uint8_t* data, si
     return status;
 }
 
-qsc_asn1_status qsc_x509_private_key_decode_pkcs8_pem_ex(const char* pem, size_t pemlen, qsc_x509_algorithm_identifier* algorithm, uint8_t* privatekey, 
-    size_t privatekeycapacity, size_t* privatekeylen, uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent)
+/*!
+ * \brief Decode a PKCS #8 PEM private key into caller-supplied buffers.
+ * \param pem: [const] The NULL-terminated PEM text.
+ * \param pemlen: The length of the PEM text.
+ * \param algorithm: [struct] The destination algorithm identifier.
+ * \param privatekey: The destination private key buffer.
+ * \param privatekeycapacity: The capacity of the private key buffer in bytes.
+ * \param privatekeylen: The number of bytes written to the private key buffer.
+ * \param publickey: The destination public key buffer.
+ * \param publickeycapacity: The capacity of the public key buffer in bytes.
+ * \param publickeylen: The number of bytes written to the public key buffer.
+ * \param publickeypresent: Indicates whether a public key was present in the decoded object.
+ * \return [enum] Returns a qsc_asn1_status code.
+ */
+qsc_asn1_status qsc_x509_private_key_decode_pkcs8_pem_ex(const char* pem, size_t pemlen, qsc_x509_algorithm_identifier* algorithm, uint8_t* privatekey,
+	size_t privatekeycapacity, size_t* privatekeylen, uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent)
 {
-    QSC_ASSERT(pem != NULL);
-    QSC_ASSERT(algorithm != NULL);
-    QSC_ASSERT(privatekey != NULL);
-    QSC_ASSERT(privatekeylen != NULL);
+	QSC_ASSERT(pem != NULL);
+	QSC_ASSERT(algorithm != NULL);
+	QSC_ASSERT(privatekey != NULL);
+	QSC_ASSERT(privatekeylen != NULL);
 
-    uint8_t* der;
-    size_t derlen;
-    qsc_asn1_status status;
+	uint8_t* der;
+	size_t derlen;
+	qsc_asn1_status status;
 
-    status = QSC_ASN1_STATUS_FAILURE;
-    der = (uint8_t*)NULL;
-    derlen = 0U;
+	status = QSC_ASN1_STATUS_FAILURE;
+	der = (uint8_t*)NULL;
+	derlen = 0U;
 
-    if (pem == (const char*)NULL || algorithm == (qsc_x509_algorithm_identifier*)NULL || privatekey == (uint8_t*)NULL || privatekeylen == (size_t*)NULL)
-    {
-        status = QSC_ASN1_STATUS_INVALID_INPUT;
-    }
-    else
-    {
-        der = (uint8_t*)qsc_memutils_malloc(QSC_X509_PEM_DER_MAX);
+	if (pem == (const char*)NULL || algorithm == (qsc_x509_algorithm_identifier*)NULL || privatekey == (uint8_t*)NULL || privatekeylen == (size_t*)NULL)
+	{
+		status = QSC_ASN1_STATUS_INVALID_INPUT;
+	}
+	else
+	{
+		status = qsc_x509_pem_decode_der_alloc(pem, pemlen, &der, &derlen);
 
-        if (der == (uint8_t*)NULL)
-        {
-            status = QSC_ASN1_STATUS_FAILURE;
-        }
-        else if (qsc_encoding_pem_decode(pem, pemlen, der, QSC_X509_PEM_DER_MAX, &derlen) == false)
-        {
-            status = QSC_ASN1_STATUS_INVALID_ENCODING;
-        }
-        else
-        {
-            status = qsc_x509_private_key_decode_pkcs8_der_ex(der, derlen, algorithm, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
-        }
-    }
+		if (status == QSC_ASN1_STATUS_SUCCESS)
+		{
+			status = qsc_x509_private_key_decode_pkcs8_der_ex(der, derlen, algorithm, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
+		}
+	}
 
-    if (der != (uint8_t*)NULL)
-    {
-        qsc_memutils_secure_erase(der, QSC_X509_PEM_DER_MAX);
-        qsc_memutils_alloc_free(der);
-    }
+	if (der != (uint8_t*)NULL)
+	{
+		qsc_memutils_secure_erase(der, derlen);
+		qsc_memutils_alloc_free(der);
+	}
 
-    return status;
+	return status;
 }
 
 void qsc_x509_private_key_initialize(qsc_x509_private_key* key)
@@ -1777,6 +1917,16 @@ bool qsc_x509_certificate_key_match(const qsc_x509_certificate* certificate, con
                 }
             }
         }
+		else if (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA &&
+			key->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA &&
+			spki->algorithm.pqcparameter == key->algorithm.pqcparameter &&
+			qsc_x509_spki_validate(spki) == QSC_ASN1_STATUS_SUCCESS &&
+			qsc_x509_private_key_validate(key) == QSC_ASN1_STATUS_SUCCESS)
+		{
+			expectedpub = qsc_x509_private_key_expected_public_size(&key->algorithm);
+			res = expectedpub != 0U && spki->publickeylen == expectedpub &&
+				qsc_memutils_are_equal(key->privatekey + expectedpub, spki->publickey, expectedpub);
+		}
         else if ((spki->algorithm.publickey == key->algorithm.publickey) &&
             ((spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA) || (spki->algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_KEM)) &&
             (spki->algorithm.pqcparameter == key->algorithm.pqcparameter) &&

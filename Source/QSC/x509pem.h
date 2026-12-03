@@ -88,17 +88,14 @@ QSC_CPLUSPLUS_ENABLED_START
  * \def QSC_X509_PEM_DER_MAX
  * \brief The maximum DER object size supported by the PEM conversion helpers.
  */
-#define QSC_X509_PEM_DER_MAX 16384U
+#define QSC_X509_PEM_DER_MAX 65536U
 
  /**
   * \def QSC_X509_PEM_BINARY_MAX
   * \brief Maximum binary input size for PEM encoding operations.
   *
   * This macro defines the upper bound, in bytes, of DER-encoded (binary) data
-  * that may be supplied to PEM encoding routines. It is derived from
-  * QSC_X509_KEY_WRITE_MAX and therefore reflects the maximum size of supported
-  * X.509 key material in binary form, including structures such as PKCS#8
-  * private keys and SubjectPublicKeyInfo.
+  * that may be supplied to PEM encoding routines. It accommodates signed certificates, CSRs and CRLs as well as encoded keys.
   *
   * This value is used as the input capacity for base64 encoding when generating
   * PEM output. It does not represent the size of the resulting PEM text.
@@ -107,7 +104,7 @@ QSC_CPLUSPLUS_ENABLED_START
   *       QSC_X509_PEM_TEXT_MAX, which accounts for base64 expansion and
   *       formatting overhead.
   */
-#define QSC_X509_PEM_BINARY_MAX 8192U
+#define QSC_X509_PEM_BINARY_MAX 65536U
 
   /**
    * \def QSC_X509_PEM_TEXT_MAX
@@ -124,8 +121,8 @@ QSC_CPLUSPLUS_ENABLED_START
    *   ceil(n / 3) * 4
    * where n is the binary input size (QSC_X509_PEM_BINARY_MAX).
    *
-   * An additional fixed overhead of 512 bytes is included to ensure sufficient
-   * space for PEM headers, footers, line wrapping, and null termination.
+   * Line wrapping is bounded by two bytes per 64 base64 characters. A further
+   * 512 bytes accommodates header/footer delimiters and termination.
    *
    * This macro should be used to size buffers passed to PEM encoding functions
    * such as qsc_x509_certificate_encode_pem(), qsc_x509_csr_encode_pem(), and
@@ -135,7 +132,7 @@ QSC_CPLUSPLUS_ENABLED_START
    *       cryptographic algorithm. Larger key types (e.g. ML-DSA-87) increase
    *       the required size through QSC_X509_PEM_BINARY_MAX.
    */
-#define QSC_X509_PEM_TEXT_MAX ((((QSC_X509_PEM_BINARY_MAX + 2U) / 3U) * 4U) + 512U)
+#define QSC_X509_PEM_TEXT_MAX ((((QSC_X509_PEM_BINARY_MAX + 2U) / 3U) * 4U) + (((QSC_X509_PEM_BINARY_MAX + 47U) / 48U) * 2U) + 512U)
 
 /*!
  * \brief Decode a PEM encoded certificate.
@@ -182,7 +179,7 @@ QSC_EXPORT_API void qsc_x509_store_free(qsc_x509_store* store);
  * \details
  * Parses a concatenated PEM bundle containing one or more certificates and
  * loads the decoded certificates into the caller-supplied chain object using
- * the provided certificate storage array.
+ * the provided initialized, empty certificate storage array. Failure releases every decoded block and sets count to zero.
  *
  * \param pem: [const] The PEM bundle text.
  * \param pemlen: The length of the PEM bundle in bytes.
@@ -200,7 +197,7 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_chain_decode_pem_bundle(const char* pem,
  * \details
  * Parses a concatenated PEM bundle containing one or more trust-anchor
  * certificates and populates the destination store using the provided anchor
- * storage array.
+ * initialized, empty storage array. Free an existing bundle before reuse. Failure releases all newly decoded entries.
  *
  * \param pem: [const] The PEM bundle text.
  * \param pemlen: The length of the PEM bundle in bytes.
@@ -403,6 +400,16 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_pem_encode_crl(const uint8_t* der, size_
  * \return [enum] Returns a qsc_asn1_status code.
  */
 QSC_EXPORT_API qsc_asn1_status qsc_x509_pem_encode_csr(const uint8_t* der, size_t derlen, char* pem, size_t* pemlen);
+
+/*!
+ * \brief Decode one bounded PEM region into exact-length owned DER storage.
+ * \param pem: Borrowed PEM bytes, optionally NUL-terminated.
+ * \param pemlen: Available input bytes including any optional terminator.
+ * \param der: Receives an independent QSC allocation, or NULL on error. Erase secret DER before release.
+ * \param derlen: Receives the allocated byte length, or zero on error.
+ * \return Success, invalid encoding, size limit or allocation failure. Calls share no mutable state.
+ */
+QSC_EXPORT_API qsc_asn1_status qsc_x509_pem_decode_der_alloc(const char* pem, size_t pemlen, uint8_t** der, size_t* derlen);
 
 QSC_CPLUSPLUS_ENABLED_END
 

@@ -82,6 +82,9 @@ QSC_CPLUSPLUS_ENABLED_START
  */
 #define QSC_X509_OCSP_NONCE_MAX 32U
 
+/*! \brief Maximum OCSP response bytes supplied to a one-shot fetch callback. */
+#define QSC_X509_OCSP_RESPONSE_MAX 65536U
+
 /*!
  * \enum qsc_x509_ocsp_cert_status_t
  * \brief OCSP certificate status codes.
@@ -188,6 +191,8 @@ QSC_EXPORT_API bool qsc_x509_ocsp_validate(const qsc_x509_certificate* certifica
  * trust policy. Otherwise, a delegated responder must include the explicit
  * id-kp-OCSPSigning extended key usage. If the KeyUsage extension is present,
  * the digitalSignature bit must be set.
+ *
+ * Direct issuer recognition requires the same certificate object or identical complete DER.
  *
  * \param responder: [const][struct] The responder certificate extracted from the OCSP response.
  * \param issuer: [const][struct] The issuer certificate for the certificate whose status is being checked.

@@ -231,6 +231,12 @@ bool qsctest_x509_stage4b_run(void);
  */
 bool qsctest_x509_stage5_run(void);
 
+/*!
+ * \brief Execute Stage 6 SLH-DSA X.509 interoperability and rejection tests.
+ * \return True only if the six SHAKE profiles and OID registry regression pass.
+ */
+bool qsctest_x509_stage6_run(void);
+
 /**
  * \brief Run the complete X.509 test harness.
  *

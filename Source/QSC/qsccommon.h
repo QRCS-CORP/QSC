@@ -1223,26 +1223,6 @@ QSC_CPLUSPLUS_ENABLED_START
 //#define QSC_KECCAK_UNROLLED_PERMUTATION
 
 /*!
- * \par Configuration macro: \c QSC_TLS_SECURITY_CLASS_1
- * \brief Selects the QSC TLS post-quantum Security Class 1 profile.
- *
- * \details
- * This selector controls the post-quantum parameter sets used by TLS and X.509:
- * - QSC_KYBER_S1K2P512
- * - QSC_DILITHIUM_S1P44
- *
- * Classical key-exchange and signature parameter sets are selected independently
- * by the QSC_ECDH_*, QSC_EDDH_*, QSC_ECDSA_*, and QSC_EDDSA_* macros. This keeps
- * the widely interoperable classical TLS algorithms independent from the selected
- * post-quantum security class.
- *
- * Only one QSC_TLS_SECURITY_CLASS_X macro may be defined in a build.
- */
-#if !defined(QSC_TLS_NO_DEFAULT_SECURITY_CLASS) && !defined(QSC_TLS_SECURITY_CLASS_1) && !defined(QSC_TLS_SECURITY_CLASS_3) && !defined(QSC_TLS_SECURITY_CLASS_5)
-#   define QSC_TLS_SECURITY_CLASS_3
-#endif
-
-/*!
  * \def QSC_TLS_SECURITY_CLASS_3
  * \brief Selects the QSC TLS post-quantum Security Class 3 profile.
  *
@@ -1273,6 +1253,26 @@ QSC_CPLUSPLUS_ENABLED_START
  * Only one QSC_TLS_SECURITY_CLASS_X macro may be defined in a build.
  */
 //#define QSC_TLS_SECURITY_CLASS_5
+
+/*!
+ * \par Configuration macro: \c QSC_TLS_SECURITY_CLASS_1
+ * \brief Selects the QSC TLS post-quantum Security Class 1 profile.
+ *
+ * \details
+ * This selector controls the post-quantum parameter sets used by TLS and X.509:
+ * - QSC_KYBER_S1K2P512
+ * - QSC_DILITHIUM_S1P44
+ *
+ * Classical key-exchange and signature parameter sets are selected independently
+ * by the QSC_ECDH_*, QSC_EDDH_*, QSC_ECDSA_*, and QSC_EDDSA_* macros. This keeps
+ * the widely interoperable classical TLS algorithms independent from the selected
+ * post-quantum security class.
+ *
+ * Only one QSC_TLS_SECURITY_CLASS_X macro may be defined in a build.
+ */
+#if !defined(QSC_TLS_NO_DEFAULT_SECURITY_CLASS) && !defined(QSC_TLS_SECURITY_CLASS_1) && !defined(QSC_TLS_SECURITY_CLASS_3) && !defined(QSC_TLS_SECURITY_CLASS_5)
+#   define QSC_TLS_SECURITY_CLASS_5
+#endif
 
 #if (defined(QSC_TLS_SECURITY_CLASS_1) + defined(QSC_TLS_SECURITY_CLASS_3) + defined(QSC_TLS_SECURITY_CLASS_5)) > 1
 #   error "Only one QSC TLS security class may be enabled"
