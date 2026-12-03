@@ -563,7 +563,6 @@ bool qsc_x509_qsc_verify_signed_data(const uint8_t* data, size_t datalen, const 
 			uint8_t* signedmsg;
 			uint8_t* recovered;
 			size_t msglen;
-			size_t required;
 
 			msglen = 0U;
 			required = 0U;
