@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1",
+  "subject": "QSC Keccak and SHA-3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "publication_status": "development_review",
+  "claims": [
+    {
+      "id": "QSC-SHA3-CLAIM-001",
+      "property": "Reference equivalence",
+      "result": "executed_pass",
+      "scope": "GCC scalar; 24-round compact and unrolled permutations, SHA3-256, SHA3-512, QSC SHA3-128 extension; one-shot and incremental",
+      "test_ids": [
+        "QSC-SHA3-FUNC-001",
+        "QSC-SHA3-FUNC-002",
+        "QSC-SHA3-FUNC-003",
+        "QSC-SHA3-FUNC-004",
+        "QSC-SHA3-FUNC-005",
+        "QSC-SHA3-FUNC-006",
+        "QSC-SHA3-FUNC-007",
+        "QSC-SHA3-FUNC-008",
+        "QSC-SHA3-FUNC-009"
+      ],
+      "run_id": 48143058050,
+      "artifact_id": 16207651304
+    },
+    {
+      "id": "QSC-SHA3-CLAIM-002",
+      "property": "Instrumented memory and arithmetic qualification",
+      "result": "executed_pass",
+      "scope": "Same functional groups under ASan/UBSan with enabled leak detection",
+      "run_id": 48143058050,
+      "artifact_id": 16207651304
+    },
+    {
+      "id": "QSC-SHA3-CLAIM-003",
+      "property": "Static diagnostics",
+      "result": "zero_diagnostics",
+      "scope": "sha3.c; GCC 14.2.0 -fanalyzer; both controls qualified",
+      "test_ids": [
+        "QSC-SHA3-STATIC-001"
+      ],
+      "run_id": 48152572844,
+      "artifact_id": 16211017859
+    },
+    {
+      "id": "QSC-SHA3-CLAIM-004",
+      "property": "Timing screening",
+      "result": "no_timing_difference_detected",
+      "scope": "GitHub-hosted x86-64 scalar GCC; fixed-zero versus pseudorandom inputs at fixed public lengths; threshold 10; 999780 accepted uncropped measurements per target; qualified controls",
+      "test_ids": [
+        "QSC-SHA3-TIMING-001",
+        "QSC-SHA3-TIMING-002",
+        "QSC-SHA3-TIMING-003",
+        "QSC-SHA3-TIMING-004"
+      ],
+      "run_id": 48154865281,
+      "artifact_id": 16210709607
+    },
+    {
+      "id": "QSC-SHA3-CLAIM-005",
+      "property": "State lifecycle",
+      "result": "verified",
+      "scope": "CBMC 6.8.0; arbitrary state objects; valid allocated context; documented lanes, buffer and position; unwinding assertions enabled; bound 202",
+      "test_ids": [
+        "QSC-SHA3-CBMC-001",
+        "QSC-SHA3-CBMC-002"
+      ],
+      "run_id": 48184643077,
+      "artifact_id": 16228044732
+    },
+    {
+      "id": "QSC-SHA3-CLAIM-006",
+      "property": "Permutation memory and arithmetic safety",
+      "result": "verified",
+      "scope": "CBMC 6.8.0; arbitrary 1600-bit state; valid allocated buffer; 24 rounds; enabled bounds, pointer, signed arithmetic, shift and unwinding checks; bound 202",
+      "test_ids": [
+        "QSC-SHA3-CBMC-003",
+        "QSC-SHA3-CBMC-004"
+      ],
+      "run_id": 48184643077,
+      "artifact_id": 16228044732
+    }
+  ],
+  "open_claims": [
+    {
+      "id": "QSC-SHA3-CLAIM-007",
+      "property": "Relational binary secret-independence",
+      "result": "pending",
+      "run_id": 48189395819
+    },
+    {
+      "id": "QSC-SHA3-CLAIM-008",
+      "property": "Extended direct full-block coverage",
+      "result": "execution_passed_evidence_reconciliation_pending",
+      "run_id": 48189843907
+    }
+  ]
+}
