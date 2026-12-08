@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "compiler": "gcc-14",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "sources": [
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
+  "reference": "Assurance/Components/SHA3/References/generate.py",
+  "tests": [
+    "QSC-SHA3-FUNC-001",
+    "QSC-SHA3-FUNC-002",
+    "QSC-SHA3-FUNC-003",
+    "QSC-SHA3-FUNC-004",
+    "QSC-SHA3-FUNC-005",
+    "QSC-SHA3-FUNC-006",
+    "QSC-SHA3-FUNC-007",
+    "QSC-SHA3-FUNC-008",
+    "QSC-SHA3-FUNC-009",
+    "QSC-SHA3-FUNC-010",
+    "QSC-SHA3-FUNC-011",
+    "QSC-SHA3-FUNC-012"
+  ],
+  "pending": [
+    "STATIC",
+    "COV",
+    "BINARY",
+    "CT",
+    "TIMING",
+    "CBMC"
+  ],
+  "excluded": [
+    "Falcon",
+    "HQC"
+  ]
+}
