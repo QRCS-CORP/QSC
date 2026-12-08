@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "source": "Source/QSC/sha3.c",
+  "coverage_run": 48152572844,
+  "coverage_scope": "SHA-3 digest profiles and 24-round Keccak-f[1600], valid API arguments",
+  "groups": [
+    {
+      "id": "COV-GAP-01",
+      "lines": [
+        1131,
+        1132,
+        1268,
+        1530,
+        1551,
+        1552,
+        1894,
+        4104,
+        4105,
+        4129,
+        4141,
+        4142,
+        4224,
+        4225,
+        4252,
+        4253,
+        4280,
+        4281,
+        4308,
+        4309
+      ],
+      "classification": "debug_assertion_failure",
+      "disposition": "outside_valid_argument_campaign",
+      "rationale": "These assertion branches validate documented non-null input and state pointers or even round counts. Assert-enabled builds are not exercised with intentionally invalid pointers in the valid-input functional campaign."
+    },
+    {
+      "id": "COV-GAP-02",
+      "lines": [
+        1134,
+        1270,
+        1532,
+        1640,
+        1957,
+        4107,
+        4131,
+        4144,
+        4227,
+        4255,
+        4283,
+        4313,
+        4314
+      ],
+      "classification": "public_parameter_guards",
+      "disposition": "reviewed_scope_boundary",
+      "rationale": "The selected campaign uses non-null allocated objects, valid rates, 24 rounds and position below rate. Alternative public parameters, malformed states and invalid arguments have separate qualification applicability. The update zero-length guard is included in the harness."
+    },
+    {
+      "id": "COV-GAP-03",
+      "lines": [
+        1161,
+        1163,
+        1164,
+        1165
+      ],
+      "classification": "alternative_domain",
+      "disposition": "not_applicable_to_sha3_domain",
+      "rationale": "The two-block suffix case requires domain bit 0x80 and a final rate-minus-one byte message. SHA-3 uses domain 0x06. Generic Keccak domain coverage is tracked separately."
+    },
+    {
+      "id": "COV-GAP-04",
+      "lines": [
+        4150
+      ],
+      "classification": "redundant_guard",
+      "disposition": "source_inspected_unreachable_false_branch",
+      "rationale": "The enclosing guard enforces 0 < position < rate, so rate - position is strictly positive."
+    },
+    {
+      "id": "COV-GAP-05",
+      "lines": [
+        4163,
+        4165,
+        4166,
+        4167,
+        4168
+      ],
+      "classification": "direct_full_block_update",
+      "disposition": "extended_execution_pending",
+      "run_id": 48189843907,
+      "tests": [
+        "QSC-SHA3-FUNC-010",
+        "QSC-SHA3-FUNC-011",
+        "QSC-SHA3-FUNC-012"
+      ]
+    }
+  ],
+  "note": "Raw gcov denominators are preserved. Disposition is not a recalculated coverage percentage; other public parameter and debug configurations are distinct scopes."
+}
