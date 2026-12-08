@@ -69,7 +69,7 @@ def main():
         try:
             data = json.loads(log.read_text())
             properties = [p for block in data if isinstance(block,dict) for p in block.get("result",[])]
-            final = [b["cProverStatus"] for b in data if isinstance(b,dict) and "cProverStatus" in b]
+            final = [str(b["cProverStatus"]).upper() for b in data if isinstance(b,dict) and "cProverStatus" in b]
             failed = [p for p in properties if p.get("status")=="FAILURE"]
             unknown = [p for p in properties if p.get("status") not in ("SUCCESS","FAILURE")]
             desc = {p.get("description") for p in properties}
@@ -95,9 +95,9 @@ def main():
     def binsec_test(test,binary):
         tid,entry,expected = test
         script = out/(tid+".ini")
-        script.write_text("load sections .text, .rodata from file\nstarting from <"+entry+">\nwith concrete stack pointer\nsecret global "+config["secret_global"]+"\nhalt at <"+config["halt_symbol"]+">\nexplore all\n")
+        script.write_text("starting from <"+entry+">\nwith concrete stack pointer\nsecret global "+config["secret_global"]+"\nhalt at <"+config["halt_symbol"]+">\nexplore all\n")
         stats = out/(tid+".toml")
-        args = ["binsec","-sse","-checkct","-sse-depth",str(config["depth"]),
+        args = ["binsec","-sse","-checkct","-smt-solver","z3","-sse-depth",str(config["depth"]),
                 "-sse-timeout",str(config["timeout"]),"-sse-script",str(script),
                 "-checkct-stats-file",str(stats),str(binary)]
         command,log,err = execute(args,tid,timeout=config["timeout"]+60)
@@ -110,10 +110,13 @@ def main():
         if command["exit_code"]==0 and len(states)==1:
             if expected=="insecure" and actual=="insecure" and re.search(r"control flow leak",contents,re.I):
                 result["status"]="control_qualified"
-            elif expected=="secure" and actual=="secure" and re.search(r"Empty path worklist",contents,re.I):
+            elif expected=="secure" and actual=="secure" and stats.is_file() and not re.search(r"Exploration is incomplete",contents,re.I) and re.search(r"[1-9]\d* visited path",contents,re.I) and re.search(r"\d+ / [1-9]\d* memory access checks pass",contents,re.I):
                 result["status"]="control_qualified" if entry.endswith("negative") else "verified"
             elif actual=="insecure":
                 result["status"]="review_required"
+        if command["exit_code"]!=0 or actual=="unknown":
+            # Retain a bounded tool diagnostic in the workflow log to support runner repair.
+            result["tool_diagnostic"] = (err.read_text(errors="replace") or log.read_text(errors="replace"))[-2000:]
         return result
 
     try:
