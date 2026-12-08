@@ -63,7 +63,7 @@ jobs:
           sudo apt-get install -y gcc-14 opam z3 libgmp-dev pkg-config
           opam init --bare --disable-sandboxing --yes
           opam switch create qsa ocaml-base-compiler.4.14.2 --yes
-          opam install --switch=qsa --yes binsec.0.11.3
+          opam install --switch=qsa --yes unisim_archisec binsec.0.11.3
           opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
           opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
       - name: Execute relational binary verification
