@@ -87,7 +87,7 @@ def main():
         for item in record['runs']:
             lines += ['## '+item['mode'],'','Status: '+item['status'],'']
             lines += [f"- {c['id']}: {c['result']} — {c['name']}" for c in item['cases']]
-        lines += ['','Pending: '+', '.join(record['pending']),'','This is not a formal proof or certification.']
+        lines += ['','Pending: '+', '.join(record['pending'])]
         (out/'README.md').write_text('\n'.join(lines)+'\n')
         (out/'SHA256SUMS').write_text(''.join(f'{sha(p)}  {p.name}\n' for p in sorted(out.iterdir()) if p.is_file() and p.name!='SHA256SUMS'))
     return 0 if record['status']=='pass' else 1
