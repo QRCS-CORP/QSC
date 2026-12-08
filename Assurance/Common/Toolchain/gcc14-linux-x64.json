@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "configuration": "gcc14-linux-x86_64-scalar",
+  "runner_image_label": "ubuntu-24.04",
+  "gcc_full_version": "14.2.0",
+  "gcc_debian_package_version": "14.2.0-4ubuntu2~24.04.1",
+  "gcov_full_version": "14.2.0",
+  "binutils_version": "2.42",
+  "checkout_action_sha": "11bd71901bbe5b1630ceea73d27597364c9af683",
+  "upload_artifact_action_sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "cbmc_version": "6.8.0",
+  "cbmc_package_sha256": "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0",
+  "binsec_version": "0.11.3",
+  "ocaml_version": "4.14.2",
+  "locking_status": "selected_tool_versions_pinned",
+  "remaining": ["immutable hosted runner image", "transitive OCaml and system package versions and hashes"]
+}
