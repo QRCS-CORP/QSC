@@ -91,14 +91,46 @@
       "discipline": "formal_retry",
       "run_id": 48184643077,
       "assurance_commit": "507125c7f39ea652263a5b053127d881088a30a6",
+      "status": "cbmc_verified_binsec_decoder_unavailable",
+      "cbmc": {
+        "artifact_id": 16228044732,
+        "artifact_sha256": "9d90ed3882f45e4604048fc8130951373326b8bba1b0d33f05d0b408a8996b70",
+        "controls_qualified": true,
+        "targets_verified": [
+          "QSC-SHA3-CBMC-001",
+          "QSC-SHA3-CBMC-002",
+          "QSC-SHA3-CBMC-003",
+          "QSC-SHA3-CBMC-004"
+        ],
+        "unwind": 202,
+        "property_count_reported_per_target": 4770,
+        "failed_properties": 0
+      },
+      "binsec": {
+        "artifact_id": 16229152198,
+        "artifact_sha256": "549dcbd757e0c86ce0f55597103486d2b93267a1662ba65c5ff562e7d0b7c915",
+        "status": "blocked",
+        "diagnostic": "x86-64 decoder unavailable"
+      }
+    },
+    {
+      "discipline": "formal_decoder_retry",
+      "run_id": 48189395819,
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "status": "in_progress_at_record_creation"
+    },
+    {
+      "discipline": "extended_coverage_and_evidence_reconciliation",
+      "run_id": 48189843907,
+      "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
       "status": "in_progress_at_record_creation"
     }
   ],
   "open_obligations": [
-    "formal_runner_qualification",
+    "binsec_acceptance",
     "binary_dataflow_review",
-    "coverage_gap_disposition",
-    "immutable_toolchain_lock",
+    "extended_coverage_result_and_remaining_gap_disposition",
+    "immutable_runner_and_transitive_dependency_lock",
     "durable_artifact_publication",
     "management_approval"
   ]
