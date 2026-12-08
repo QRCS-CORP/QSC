@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "subject": "QSC Keccak and SHA-3",
+  "status": "interim_evidence_review",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "configuration": {
+    "compiler": "GCC 14.2.0",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "backend": "scalar",
+    "build_scope": "isolated component"
+  },
+  "campaigns": [
+    {
+      "discipline": "functional_sanitizer",
+      "run_id": 48143058050,
+      "artifact_id": 16207651304,
+      "artifact_sha256": "b6fbff977870a544f7f9cdb0143f9c7a6f36642a7963c53199df29460086dafa",
+      "status": "completed",
+      "evidence_basis": "workflow success and runner acceptance contract",
+      "groups_passed": 18,
+      "planned_cases_per_build": 201,
+      "builds": 2
+    },
+    {
+      "discipline": "static_coverage_binary",
+      "run_id": 48152572844,
+      "artifact_id": 16211017859,
+      "artifact_sha256": "a8931dce50a0d3204530e214cb4e2af2876ca79687baf49992626482dc27d96a",
+      "status": "completed",
+      "static_diagnostics": 0,
+      "selected_functions_executed": 14,
+      "selected_functions_total": 14,
+      "lines_hit": 2473,
+      "lines_total": 2480,
+      "branches_hit": 75,
+      "branches_total": 130,
+      "symbols_disassembled": 10,
+      "retained_binary_sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012"
+    },
+    {
+      "discipline": "timing",
+      "run_id": 48154865281,
+      "artifact_id": 16210709607,
+      "artifact_sha256": "9b7114b1e3cf3d9450670cdc35194901f986cb1d0e69488ecd243467568e0ecf",
+      "status": "screening_completed",
+      "hosted_runner": true,
+      "controls_qualified": true,
+      "threshold": 10,
+      "targets": [
+        {
+          "id": "QSC-SHA3-TIMING-001",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 1.296026329199137
+        },
+        {
+          "id": "QSC-SHA3-TIMING-002",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 1.8890586822797168
+        },
+        {
+          "id": "QSC-SHA3-TIMING-003",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 2.363352421862739
+        },
+        {
+          "id": "QSC-SHA3-TIMING-004",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 3.3720749229653433
+        }
+      ]
+    },
+    {
+      "discipline": "formal_initial",
+      "run_id": 48181702231,
+      "status": "runner_qualification_incomplete",
+      "cbmc": {
+        "artifact_id": 16225649433,
+        "raw_target_success_count": 4,
+        "expected_positive_control_counterexample_observed": true,
+        "adapter_status": "lowercase_result_status_not_recognized"
+      },
+      "binsec": {
+        "artifact_id": 16227482902,
+        "exit_code": 2,
+        "completed_target_verifications": 0,
+        "adapter_status": "invocation_diagnostic_pending"
+      }
+    },
+    {
+      "discipline": "formal_retry",
+      "run_id": 48184643077,
+      "assurance_commit": "507125c7f39ea652263a5b053127d881088a30a6",
+      "status": "in_progress_at_record_creation"
+    }
+  ],
+  "open_obligations": [
+    "formal_runner_qualification",
+    "binary_dataflow_review",
+    "coverage_gap_disposition",
+    "immutable_toolchain_lock",
+    "durable_artifact_publication",
+    "management_approval"
+  ]
+}
