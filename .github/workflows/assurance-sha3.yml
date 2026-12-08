@@ -2,7 +2,12 @@ name: QSA-01A GCC scalar qualification
 on:
   push:
     branches: ['assurance/qsa-01a-sha3']
-    paths: ['Assurance/**', '.github/workflows/assurance-sha3.yml']
+    paths:
+      - 'Assurance/Common/Runners/gcc_functional.py'
+      - 'Assurance/Components/SHA3/Harness/sha3_qualification.c'
+      - 'Assurance/Components/SHA3/References/generate.py'
+      - 'Assurance/Components/SHA3/profile.json'
+      - '.github/workflows/assurance-sha3.yml'
   workflow_dispatch:
 permissions:
   contents: read
