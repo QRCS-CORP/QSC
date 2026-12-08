@@ -15,8 +15,16 @@ The retained optimized executable includes the expected public pointer and round
 - [Timing screening and binary instruction inventory](https://github.com/QRCS-CORP/QSC/actions/runs/48154865281)
 - [Machine-readable interim manifest](interim-manifest.json)
 
+## Formal verification
+
+CBMC 6.8.0 completed the four registered verification contracts: initialization and disposal of the complete documented Keccak state, and memory and arithmetic safety of the compact and unrolled 24-round permutations. Both control fixtures qualified. The C-model analysis uses arbitrary initialized state objects and valid buffers, with an unwind bound of 202 and enabled unwinding assertions.
+
+- [Qualified CBMC evidence](https://github.com/QRCS-CORP/QSC/actions/runs/48184643077/artifacts/16228044732)
+
 ## Qualification closeout
 
-The initial CBMC execution returned successful target property results and the intended control counterexample. The formal result adapter requires qualification: its expected status capitalization did not match the tool output. BINSEC exited during invocation. The corrected runner is executing in [formal retry 48184643077](https://github.com/QRCS-CORP/QSC/actions/runs/48184643077).
+The BINSEC x86-64 decoder dependency has been added following upstream installation guidance. The [formal decoder campaign](https://github.com/QRCS-CORP/QSC/actions/runs/48189395819) establishes tool qualification and the two permutation relational checks.
 
-Remaining closeout items are the formal runner qualification, annotated binary data-flow review, disposition of applicable coverage gaps, immutable toolchain locking and durable artifact publication. This is a development-branch evidence record for QRCS review.
+The [extended coverage and evidence reconciliation campaign](https://github.com/QRCS-CORP/QSC/actions/runs/48189843907) adds three direct full-block incremental test groups, checks selected toolchain version locks and validates the primary evidence file hashes. The source baseline remains unchanged.
+
+Open review items are recorded in the machine-readable manifest. This development-branch record is retained for QRCS publication approval.
