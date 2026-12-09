@@ -1,13 +1,5 @@
 name: QSA-01C formal verification
 on:
-  push:
-    branches: ['assurance/qsa-01c-cshake']
-    paths:
-      - 'Assurance/Common/Runners/formal.py'
-      - 'Assurance/Components/CSHAKE/formal.json'
-      - 'Assurance/Components/CSHAKE/Harness/cshake_formal.c'
-      - 'Assurance/Components/CSHAKE/Harness/cshake_ct.c'
-      - '.github/workflows/assurance-cshake-formal.yml'
   workflow_dispatch:
     inputs:
       target_ids:

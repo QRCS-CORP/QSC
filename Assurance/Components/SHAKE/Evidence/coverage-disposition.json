@@ -3,83 +3,16 @@
   "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
   "run_id": 48213855678,
   "artifact_id": 16240094863,
-  "scope": "GCC 14.2.0 scalar; 14 selected SHAKE and incremental functions; valid argument contracts",
+  "scope": "Selected SHAKE scalar functions; valid argument contracts",
   "functions_hit": 14,
   "functions_total": 14,
   "lines_hit": 285,
   "lines_total": 286,
   "branches_hit": 246,
   "branches_total": 428,
-  "dispositions": [
-    {
-      "classification": "alternate_domain",
-      "source": "Source/QSC/sha3.c",
-      "lines": [
-        1438,
-        1440
-      ],
-      "rationale": "The extra permutation applies when the domain high bit is set at the last rate byte. SHAKE uses domain 0x1f; line 1440 is outside the SHAKE-domain path."
-    },
-    {
-      "classification": "assertions_and_public_argument_guards",
-      "source": "Source/QSC/sha3.c",
-      "lines": [
-        4351,
-        4352,
-        4354,
-        4387,
-        4388,
-        4390,
-        4423,
-        4424,
-        4426,
-        4459,
-        4460,
-        4462,
-        4471,
-        4472,
-        1348,
-        1349,
-        1354,
-        1428,
-        1433,
-        1450,
-        1451,
-        1456
-      ],
-      "rationale": "Selected executions cover valid allocated buffers, valid rates and state positions. Remaining branches at these guards relate to debug assertions and invalid public arguments."
-    },
-    {
-      "classification": "parallel_scalar_fallback_argument_guards",
-      "source": "Source/QSC/sha3.c",
-      "ranges": [
-        [
-          5358,
-          5367
-        ],
-        [
-          5431,
-          5440
-        ],
-        [
-          5503,
-          5512
-        ],
-        [
-          5579,
-          5597
-        ],
-        [
-          5674,
-          5692
-        ],
-        [
-          5769,
-          5787
-        ]
-      ],
-      "rationale": "The scalar fallbacks are exercised with distinct non-null input and output pointers. Alternate assertion and null-pointer guard paths are outside the selected valid-input campaign."
-    }
+  "unexecuted_lines": [
+    1440
   ],
+  "disposition": "The extra permutation in qsc_keccak_incremental_finalize requires a domain with its high bit set and a final-rate-byte position. SHAKE domain 0x1f excludes this alternative suffix path. Raw branch denominators are retained; per-function branch locations are retained in the primary artifact.",
   "raw_denominators_preserved": true
 }
