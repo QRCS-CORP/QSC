@@ -84,6 +84,7 @@ def main():
                     required = {"state lane cleared","buffer byte cleared","position cleared"}
                 elif entry.endswith("negative"):
                     required = {"negative control identity"}
+                required.update(config.get("required_properties", {}).get(entry, []))
                 if required<=desc:
                     result["status"]="control_qualified" if entry.endswith("negative") else "verified"
             elif failed:
@@ -129,7 +130,7 @@ def main():
             if config["version"] not in version.read_text():
                 raise RuntimeError("Unexpected CBMC version")
             require(["gcc","--version"],"preprocessor-version")
-            record["verification_scope"]="C model: arbitrary 1600-bit states, valid allocated buffers, fixed 24 rounds; initialize/dispose all documented fields; standard and explicit bounds, pointer, signed arithmetic and shift checks"
+            record["verification_scope"]=config.get("verification_scope","C model: arbitrary 1600-bit states, valid allocated buffers, fixed 24 rounds; initialize/dispose all documented fields; standard and explicit bounds, pointer, signed arithmetic and shift checks")
             for test in config["tests"]:
                 record["tests"].append(cbmc_test(test))
         elif mode=="binsec":
@@ -143,7 +144,7 @@ def main():
             require([profile["compiler"],*flags,str(harness),*[str(source/s) for s in profile["sources"]],"-pthread","-o",str(binary)],"binary-build")
             record["binary_sha256"]=sha(binary)
             require(["objdump","-d","-w",str(binary)],"binary-disassembly")
-            record["verification_scope"]="Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point"
+            record["verification_scope"]=config.get("verification_scope","Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point")
             for test in config["tests"]:
                 record["tests"].append(binsec_test(test,binary))
         else:

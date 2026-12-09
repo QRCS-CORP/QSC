@@ -68,7 +68,7 @@ def main():
             if Path(name).name != name or sha(prior/name) != value:
                 raise RuntimeError("Prior artifact digest mismatch: "+name)
         binary = prior/"release"
-        expected = previous["stages"]["QSC-SHA3-BINARY-001"]["binary_sha256"]
+        expected = previous["stages"]["QSC-"+spec["component"].upper()+"-BINARY-001"]["binary_sha256"]
         if sha(binary)!=expected:
             raise RuntimeError("Prior binary identity mismatch")
         full = run(["objdump","-d","-w","-M","intel","--no-show-raw-insn",str(binary)],"retained-binary-disassembly")
@@ -83,9 +83,11 @@ def main():
                 symbols[current].append(line.strip())
         prefixes = ("qsc_keccak_permute_p1600c","qsc_keccak_permute_p1600u",
                     "qsc_keccak_permute","qsc_keccak_dispose","qsc_memutils_secure_erase")
+        prefixes = tuple(spec.get("binary_symbols", prefixes))
+        optional = tuple(spec.get("optional_binary_prefixes", []))
         inventory = []
         for name, insns in symbols.items():
-            if not any(name==p or name.startswith(p+".") for p in prefixes):
+            if not any(name==p or name.startswith(p+".") for p in prefixes+optional):
                 continue
             transfers = []
             addresses = {}
@@ -152,7 +154,7 @@ def main():
         for t in record["tests"]:
             lines.append(f"| {t['id']} | {t.get('status','incomplete')} | {sum(t.get('selected_test_class_counts',[]))} | {t.get('maximum_test_absolute_t','')} |")
         lines += ["","## Compiled-code evidence","","Retained-binary instruction inventory: "+record.get("binary_inventory",{}).get("status","not_run"),
-                  "","## Subsequent qualification","","Annotated data-flow review; formal binary verification; controlled-hardware timing repetitions; CBMC."]
+                  "","## Qualification scope","","Fixed-public-length, hosted-runner timing measurements and retained executable instruction inventory."]
         (out/"README.md").write_text("\n".join(lines)+"\n")
         (out/"SHA256SUMS").write_text("".join(sha(p)+"  "+p.name+"\n" for p in sorted(out.iterdir()) if p.is_file() and p.name!="SHA256SUMS"))
         print(json.dumps({k:record[k] for k in ("status","source_commit","tests","binary_inventory","controls_qualified","error") if k in record},indent=2))
