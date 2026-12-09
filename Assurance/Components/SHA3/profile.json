@@ -10,7 +10,7 @@
     "intutils.c",
     "memutils.c"
   ],
-  "harness": "Assurance/Components/SHA3/Harness/sha3_qualification.c",
+  "harness": "Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
   "reference": "Assurance/Components/SHA3/References/generate.py",
   "tests": [
     "QSC-SHA3-FUNC-001",
@@ -21,16 +21,12 @@
     "QSC-SHA3-FUNC-006",
     "QSC-SHA3-FUNC-007",
     "QSC-SHA3-FUNC-008",
-    "QSC-SHA3-FUNC-009"
+    "QSC-SHA3-FUNC-009",
+    "QSC-SHA3-FUNC-010",
+    "QSC-SHA3-FUNC-011",
+    "QSC-SHA3-FUNC-012"
   ],
-  "pending": [
-    "STATIC",
-    "COV",
-    "BINARY",
-    "CT",
-    "TIMING",
-    "CBMC"
-  ],
+  "pending": [],
   "excluded": [
     "Falcon",
     "HQC"

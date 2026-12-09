@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "subject": "QSC Keccak and SHA-3",
+  "qualification": "QSA-01A",
+  "status": "qualification_campaigns_passed",
+  "publication_status": "approval_pending",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "configuration": {
+    "compiler": "GCC 14.2.0",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "backend": "scalar",
+    "build_scope": "isolated component"
+  },
+  "campaigns": [
+    {
+      "discipline": "functional_sanitizer_coverage_static",
+      "run_id": 48189843907,
+      "artifact_id": 16232081253,
+      "artifact_sha256": "bdff30d61edade424bb5c0ac4e4931383fb423ed16343c18d351eda899b42ac2",
+      "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+      "status": "completed",
+      "test_groups_per_build": 12,
+      "cases_per_build": 267,
+      "builds": 2,
+      "selected_functions": 14,
+      "lines_hit": 2477,
+      "lines_total": 2480,
+      "branches_hit": 76,
+      "branches_total": 130,
+      "integrity": "verified"
+    },
+    {
+      "discipline": "retained_binary_and_static",
+      "run_id": 48152572844,
+      "artifact_id": 16211017859,
+      "artifact_sha256": "a8931dce50a0d3204530e214cb4e2af2876ca79687baf49992626482dc27d96a",
+      "status": "completed",
+      "static_diagnostics": 0,
+      "selected_functions_executed": 14,
+      "selected_functions_total": 14,
+      "lines_hit": 2473,
+      "lines_total": 2480,
+      "branches_hit": 75,
+      "branches_total": 130,
+      "symbols_disassembled": 10,
+      "retained_binary_sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012",
+      "assurance_commit": "4bf0f919422567b00723f112a40f6997ddc10e67"
+    },
+    {
+      "discipline": "timing",
+      "run_id": 48154865281,
+      "artifact_id": 16210709607,
+      "artifact_sha256": "9b7114b1e3cf3d9450670cdc35194901f986cb1d0e69488ecd243467568e0ecf",
+      "status": "screening_completed",
+      "hosted_runner": true,
+      "controls_qualified": true,
+      "threshold": 10,
+      "targets": [
+        {
+          "id": "QSC-SHA3-TIMING-001",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 1.296026329199137
+        },
+        {
+          "id": "QSC-SHA3-TIMING-002",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 1.8890586822797168
+        },
+        {
+          "id": "QSC-SHA3-TIMING-003",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 2.363352421862739
+        },
+        {
+          "id": "QSC-SHA3-TIMING-004",
+          "accepted_uncropped": 999780,
+          "max_abs_t": 3.3720749229653433
+        }
+      ],
+      "assurance_commit": "ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee"
+    },
+    {
+      "discipline": "formal_c",
+      "run_id": 48189395819,
+      "artifact_id": 16230492043,
+      "artifact_sha256": "c5f1c8678a247d528d6dab486fc1620f881249f0848fa0cbffcdaaa2eb7574e8",
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "status": "verified",
+      "controls_qualified": true,
+      "targets_verified": 4,
+      "unwind": 202
+    },
+    {
+      "discipline": "formal_binary",
+      "run_id": 48189395819,
+      "artifact_id": 16231803361,
+      "artifact_sha256": "7369ce778cb7c6514affdacf0615e41133d124affc6bb05011df94035974315f",
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "status": "verified",
+      "controls_qualified": true,
+      "targets_verified": 2
+    }
+  ],
+  "coverage": {
+    "functions_hit": 14,
+    "functions_total": 14,
+    "lines_hit": 2477,
+    "lines_total": 2480,
+    "branches_hit": 76,
+    "branches_total": 130,
+    "disposition": "coverage-disposition.json"
+  },
+  "evidence_index": {
+    "claims": "claims.json",
+    "human_summary": "README.md",
+    "binary_report": "BINARY.md",
+    "toolchain": "../../../Common/Toolchain/gcc14-linux-x64.json"
+  },
+  "archive": {
+    "status": "draft_release_preparation",
+    "tag": "assurance-qsa-01a-gcc14-scalar-9f152147",
+    "asset": "qsa01a-evidence.tar.gz"
+  },
+  "scope_extensions": [
+    "additional compiler/ISA profiles",
+    "controlled-hardware timing repetitions",
+    "full transitive dependency and immutable hosted-image locking"
+  ]
+}

@@ -14,5 +14,9 @@
   "binsec_version": "0.11.3",
   "ocaml_version": "4.14.2",
   "locking_status": "selected_tool_versions_pinned",
-  "remaining": ["immutable hosted runner image", "transitive OCaml and system package versions and hashes"]
+  "remaining": [
+    "immutable hosted runner image",
+    "transitive OCaml and system package versions and hashes"
+  ],
+  "unisim_archisec_version": "0.0.14"
 }

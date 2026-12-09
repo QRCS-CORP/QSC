@@ -5,6 +5,8 @@ on:
     paths:
       - 'Assurance/Common/Runners/gcc_analysis.py'
       - 'Assurance/Components/SHA3/analysis.json'
+      - 'Assurance/Components/SHA3/profile.json'
+      - 'Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c'
       - '.github/workflows/assurance-sha3-analysis.yml'
   workflow_dispatch:
 permissions:

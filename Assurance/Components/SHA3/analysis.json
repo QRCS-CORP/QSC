@@ -36,12 +36,5 @@
     "qsc_keccak_dispose",
     "qsc_memutils_secure_erase"
   ],
-  "pending": [
-    "CT",
-    "TIMING",
-    "CBMC",
-    "human_binary_dataflow_review",
-    "coverage_gap_disposition",
-    "publication"
-  ]
+  "pending": []
 }

@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
   "source": "Source/QSC/sha3.c",
-  "coverage_run": 48152572844,
+  "coverage_run": 48189843907,
   "coverage_scope": "SHA-3 digest profiles and 24-round Keccak-f[1600], valid API arguments",
   "groups": [
     {
@@ -85,14 +85,24 @@
         4168
       ],
       "classification": "direct_full_block_update",
-      "disposition": "extended_execution_pending",
+      "disposition": "executed_pass",
       "run_id": 48189843907,
       "tests": [
         "QSC-SHA3-FUNC-010",
         "QSC-SHA3-FUNC-011",
         "QSC-SHA3-FUNC-012"
-      ]
+      ],
+      "rationale": "Direct full-block updates exercised all four previously unexecuted loop-body lines. All remaining uncovered lines belong to the alternative-domain group."
     }
   ],
-  "note": "Raw gcov denominators are preserved. Disposition is not a recalculated coverage percentage; other public parameter and debug configurations are distinct scopes."
+  "note": "Raw gcov denominators are preserved. Disposition is not a recalculated coverage percentage; other public parameter and debug configurations are distinct scopes.",
+  "measurements": {
+    "functions_hit": 14,
+    "functions_total": 14,
+    "lines_hit": 2477,
+    "lines_total": 2480,
+    "branches_hit": 76,
+    "branches_total": 130,
+    "disposition": "coverage-disposition.json"
+  }
 }

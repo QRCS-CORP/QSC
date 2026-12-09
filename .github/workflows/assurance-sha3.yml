@@ -4,7 +4,7 @@ on:
     branches: ['assurance/qsa-01a-sha3']
     paths:
       - 'Assurance/Common/Runners/gcc_functional.py'
-      - 'Assurance/Components/SHA3/Harness/sha3_qualification.c'
+      - 'Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c'
       - 'Assurance/Components/SHA3/References/generate.py'
       - 'Assurance/Components/SHA3/profile.json'
       - '.github/workflows/assurance-sha3.yml'

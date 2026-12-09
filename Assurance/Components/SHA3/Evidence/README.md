@@ -1,30 +1,50 @@
-# QSC Keccak and SHA-3: Interim assurance summary
+# QSC Keccak and SHA-3 implementation assurance
 
-Source revision: `9f152147ba5cec62b443753dad9df3e1886da880`.
+**QSA-01A | GCC 14.2.0 | Linux x86-64 scalar | Source revision `9f152147ba5cec62b443753dad9df3e1886da880`**
 
-The GCC 14.2.0 Linux x86-64 scalar qualification establishes reference-vector agreement for both 24-round Keccak permutation implementations and the selected SHA-3 one-shot and incremental profiles. Both functional and sanitizer builds completed all nine registered test groups. GCC static analysis completed with zero diagnostics. All 14 selected functions executed, with 2,473 of 2,480 measured lines and 75 of 130 measured branches covered.
+QRCS completed the scalar Keccak and SHA-3 qualification campaign with independent reference agreement, instrumented execution, static analysis, formal C-model verification, relational binary verification and statistical timing evaluation. All registered executable qualification campaigns passed. The evidence applies to the specified source revision and the isolated component build of SHA-3, integer and memory utilities.
 
-Dudect completed fixed-versus-random timing screening on the two permutations and SHA3-256 short- and long-message paths. Each target accumulated 999,780 accepted uncropped measurements; the maximum absolute t statistics were 1.296, 1.889, 2.363 and 3.372 respectively, below the selected detection threshold of 10. Both measurement controls qualified.
+## Qualification results
 
-The retained optimized executable includes the expected public pointer and round-count validation branches. Context disposal retains two 200-byte secure-erasure calls and the position reset.
+| Verification discipline | Result |
+|---|---|
+| Functional and sanitizer execution | 12 groups and 267 cases per build; 534 case executions across the two builds |
+| GCC static analysis | Zero diagnostics; controls qualified |
+| Selected functions | 14 / 14 |
+| Selected source lines | 2,477 / 2,480 (99.88%) |
+| Permutation source lines | 2,346 / 2,346 (100%) |
+| Raw branch coverage | 76 / 130 (58.46%) |
+| CBMC | Four verification contracts; both controls qualified |
+| BINSEC | Compact and unrolled permutation relational checks verified; both controls qualified |
+| Timing screening | Four targets completed; both controls qualified |
+| Evidence integrity | Primary records and file hashes reconciled |
 
-## Evidence index
-
-- [Functional and sanitizer campaign](https://github.com/QRCS-CORP/QSC/actions/runs/48143058050)
-- [Static analysis, coverage and disassembly](https://github.com/QRCS-CORP/QSC/actions/runs/48152572844)
-- [Timing screening and binary instruction inventory](https://github.com/QRCS-CORP/QSC/actions/runs/48154865281)
-- [Machine-readable interim manifest](interim-manifest.json)
+The three unexecuted source lines are specific to the alternate Keccak suffix with its high bit set. SHA-3 uses domain 0x06. Raw branch counts and their source-anchored dispositions are retained in the coverage register.
 
 ## Formal verification
 
-CBMC 6.8.0 completed the four registered verification contracts: initialization and disposal of the complete documented Keccak state, and memory and arithmetic safety of the compact and unrolled 24-round permutations. Both control fixtures qualified. The C-model analysis uses arbitrary initialized state objects and valid buffers, with an unwind bound of 202 and enabled unwinding assertions.
+CBMC 6.8.0 verified initialization and disposal of the documented state fields, and the enabled memory and arithmetic properties of both 24-round permutation entry points, over arbitrary input state and valid allocated buffers. The unwind bound is 202 with unwinding assertions enabled.
 
-- [Qualified CBMC evidence](https://github.com/QRCS-CORP/QSC/actions/runs/48184643077/artifacts/16228044732)
+BINSEC 0.11.3 verified secret-independent control flow and memory addressing for both 24-round permutation entries in the dedicated GCC scalar analysis executable. The model classifies the 1,600-bit state as secret, with public round count, fixed object addresses and concrete stack pointer. The positive and negative controls qualified.
 
-## Qualification closeout
+## Timing evaluation
 
-The BINSEC x86-64 decoder dependency has been added following upstream installation guidance. The [formal decoder campaign](https://github.com/QRCS-CORP/QSC/actions/runs/48189395819) establishes tool qualification and the two permutation relational checks.
+Dudect fixed-versus-pseudorandom screening on GitHub-hosted x86-64 accumulated 999,780 accepted uncropped observations per target. The detection threshold was 10.
 
-The [extended coverage and evidence reconciliation campaign](https://github.com/QRCS-CORP/QSC/actions/runs/48189843907) adds three direct full-block incremental test groups, checks selected toolchain version locks and validates the primary evidence file hashes. The source baseline remains unchanged.
+| Target | Maximum absolute t | Outcome |
+|---|---:|---|
+| Compact permutation | 1.296 | No timing difference detected |
+| Unrolled permutation | 1.889 | No timing difference detected |
+| SHA3-256, 32 bytes | 2.363 | No timing difference detected |
+| SHA3-256, 257 bytes | 3.372 | No timing difference detected |
 
-Open review items are recorded in the machine-readable manifest. This development-branch record is retained for QRCS publication approval.
+## Evidence and reproduction
+
+- [Machine-readable claims](claims.json)
+- [Evidence manifest](manifest.json)
+- [Coverage disposition](coverage-disposition.json)
+- [Compiled-code review](BINARY.md)
+- [Test methodology and reproduction](../README.md)
+- [Toolchain register](../../../Common/Toolchain/gcc14-linux-x64.json)
+
+The manifest links each successful primary evidence artifact to its execution and SHA-256 identity. The archive is prepared for QRCS publication approval. Expanded architecture and compiler profiles follow the same verification methodology.

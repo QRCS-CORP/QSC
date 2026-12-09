@@ -1,14 +1,14 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "1.0",
   "subject": "QSC Keccak and SHA-3",
   "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-  "publication_status": "development_review",
+  "publication_status": "approval_pending",
   "claims": [
     {
       "id": "QSC-SHA3-CLAIM-001",
       "property": "Reference equivalence",
       "result": "executed_pass",
-      "scope": "GCC scalar; 24-round compact and unrolled permutations, SHA3-256, SHA3-512, QSC SHA3-128 extension; one-shot and incremental",
+      "scope": "GCC scalar; 24-round compact and unrolled permutations, SHA3-256, SHA3-512, QSC SHA3-128 extension; one-shot and incremental; includes direct full-block updates",
       "test_ids": [
         "QSC-SHA3-FUNC-001",
         "QSC-SHA3-FUNC-002",
@@ -18,18 +18,21 @@
         "QSC-SHA3-FUNC-006",
         "QSC-SHA3-FUNC-007",
         "QSC-SHA3-FUNC-008",
-        "QSC-SHA3-FUNC-009"
+        "QSC-SHA3-FUNC-009",
+        "QSC-SHA3-FUNC-010",
+        "QSC-SHA3-FUNC-011",
+        "QSC-SHA3-FUNC-012"
       ],
-      "run_id": 48143058050,
-      "artifact_id": 16207651304
+      "run_id": 48189843907,
+      "artifact_id": 16232081253
     },
     {
       "id": "QSC-SHA3-CLAIM-002",
       "property": "Instrumented memory and arithmetic qualification",
       "result": "executed_pass",
-      "scope": "Same functional groups under ASan/UBSan with enabled leak detection",
-      "run_id": 48143058050,
-      "artifact_id": 16207651304
+      "scope": "Same functional groups under ASan/UBSan with enabled leak detection; includes direct full-block updates",
+      "run_id": 48189843907,
+      "artifact_id": 16232081253
     },
     {
       "id": "QSC-SHA3-CLAIM-003",
@@ -65,8 +68,8 @@
         "QSC-SHA3-CBMC-001",
         "QSC-SHA3-CBMC-002"
       ],
-      "run_id": 48184643077,
-      "artifact_id": 16228044732
+      "run_id": 48189395819,
+      "artifact_id": 16230492043
     },
     {
       "id": "QSC-SHA3-CLAIM-006",
@@ -77,22 +80,33 @@
         "QSC-SHA3-CBMC-003",
         "QSC-SHA3-CBMC-004"
       ],
-      "run_id": 48184643077,
-      "artifact_id": 16228044732
-    }
-  ],
-  "open_claims": [
+      "run_id": 48189395819,
+      "artifact_id": 16230492043
+    },
     {
       "id": "QSC-SHA3-CLAIM-007",
-      "property": "Relational binary secret-independence",
-      "result": "pending",
-      "run_id": 48189395819
+      "property": "Relational binary secret-independent control flow and memory addresses",
+      "result": "verified",
+      "scope": "BINSEC 0.11.3 with UNISIM decoder; dedicated statically linked GCC x86-64 scalar executable; all 1600 state bits secret; public fixed 24 rounds, concrete stack and fixed object addresses; entry-to-halt model",
+      "test_ids": [
+        "QSC-SHA3-CT-001",
+        "QSC-SHA3-CT-002"
+      ],
+      "run_id": 48189395819,
+      "artifact_id": 16231803361
     },
     {
       "id": "QSC-SHA3-CLAIM-008",
-      "property": "Extended direct full-block coverage",
-      "result": "execution_passed_evidence_reconciliation_pending",
-      "run_id": 48189843907
+      "property": "Direct full-block incremental correctness and measured coverage",
+      "result": "executed_pass",
+      "scope": "267 cases per build; 14 of 14 selected functions, 2477 of 2480 lines and 76 of 130 raw branches; valid SHA-3 domain",
+      "test_ids": [
+        "QSC-SHA3-FUNC-010",
+        "QSC-SHA3-FUNC-011",
+        "QSC-SHA3-FUNC-012"
+      ],
+      "run_id": 48189843907,
+      "artifact_id": 16232081253
     }
   ]
 }
