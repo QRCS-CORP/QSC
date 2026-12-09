@@ -70,8 +70,8 @@
     "secret_global": "qsa_input",
     "halt_symbol": "qsa_ct_done",
     "depth": 300000,
-    "timeout": 300,
-    "verification_scope": "Dedicated GCC scalar executable; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational control flow and memory addressing from named entry to halt",
+    "timeout": 600,
+    "verification_scope": "Dedicated GCC scalar executable with actual initialized static glibc dispatch slots and public x86 runtime scalars captured at main; restricted CPU feature profile; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational execution from named entry to halt",
     "tests": [
       [
         "QSC-SHAKE-CT-CONTROL-001",
@@ -118,6 +118,9 @@
         "qsa_ct_incremental",
         "secure"
       ]
-    ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM"
   }
 }

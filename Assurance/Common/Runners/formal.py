@@ -93,12 +93,55 @@ def main():
             result["parse_error"]=str(exc)
         return result
 
-    def binsec_test(test,binary):
+
+    def runtime_dispatch(binary):
+        """Capture initialized public static-libc IFUNC slots and x86 dispatch scalars."""
+        reloc,_ = require(["readelf","-rW",str(binary)],"runtime-relocations")
+        symtab,_ = require(["nm","-S","--defined-only",str(binary)],"runtime-symbols")
+        require(["gdb","--version"],"gdb-version")
+        slots = {}
+        for line in reloc.read_text().splitlines():
+            fields = line.split()
+            if len(fields) >= 4 and fields[2] == "R_X86_64_IRELATIVE":
+                slots[int(fields[0],16)] = {"size":8,"name":"R_X86_64_IRELATIVE","kind":"dispatch"}
+        if not slots:
+            raise RuntimeError("Static ELF IFUNC relocation register is empty")
+        for line in symtab.read_text().splitlines():
+            fields = line.split()
+            if len(fields)==4 and fields[2] in ("b","B","d","D","r","R") and fields[3].startswith("__x86_"):
+                address,size = int(fields[0],16),int(fields[1],16)
+                if size in (1,2,4,8):
+                    slots.setdefault(address,{"size":size,"name":fields[3],"kind":"public_runtime_scalar"})
+        snapshot = out/"runtime-dispatch.json"
+        script = out/"runtime-capture.py"
+        script.write_text(
+            "import gdb, json\n"
+            "slots = "+repr(slots)+"\n"
+            "result = []\n"
+            "for address, item in slots.items():\n"
+            "    value = int.from_bytes(bytes(gdb.selected_inferior().read_memory(address,item['size'])),'little')\n"
+            "    target = gdb.execute('info symbol '+hex(value),to_string=True).strip() if item['kind']=='dispatch' else None\n"
+            "    result.append(dict(item,address=address,value=value,target=target))\n"
+            "with open("+repr(str(snapshot))+",'w') as stream:\n"
+            "    json.dump(result,stream,indent=2)\n")
+        tunables = config["glibc_tunables"]
+        require(["gdb","--batch","--nx","--quiet","-ex","set disable-randomization off",
+                 "-ex","set environment GLIBC_TUNABLES "+tunables,
+                 "-ex","start","-ex","source "+str(script),str(binary)],"runtime-capture")
+        values = json.loads(snapshot.read_text())
+        if len(values)!=len(slots) or any(v["kind"]=="dispatch" and (v["value"]==0 or not v["target"] or "No symbol matches" in v["target"]) for v in values):
+            raise RuntimeError("Unresolved initialized runtime slot")
+        record["runtime_dispatch"]={"configuration":tunables,"capture":snapshot.name,
+                                    "captured_dispatch_slots":sum(v["kind"]=="dispatch" for v in values),
+                                    "captured_public_scalars":sum(v["kind"]=="public_runtime_scalar" for v in values)}
+        return "".join(f"@[{v['address']:#x}, {v['size']}] := {v['value']:#x}\n" for v in values)
+
+    def binsec_test(test,binary,runtime_init=''):
         tid,entry,expected = test
         script = out/(tid+".ini")
-        script.write_text("starting from <"+entry+">\nwith concrete stack pointer\nsecret global "+config["secret_global"]+"\nhalt at <"+config["halt_symbol"]+">\nexplore all\n")
+        script.write_text("starting from <"+entry+">\nwith concrete stack pointer\n"+runtime_init+"secret global "+config["secret_global"]+"\nhalt at <"+config["halt_symbol"]+">\nexplore all\n")
         stats = out/(tid+".toml")
-        args = ["binsec","-sse","-checkct","-smt-solver","z3","-sse-depth",str(config["depth"]),
+        args = ["binsec","-sse","-checkct","-smt-solver",config.get("solver","z3"),"-sse-depth",str(config["depth"]),
                 "-sse-timeout",str(config["timeout"]),"-sse-script",str(script),
                 "-checkct-stats-file",str(stats),str(binary)]
         command,log,err = execute(args,tid,timeout=config["timeout"]+60)
@@ -145,8 +188,9 @@ def main():
             record["binary_sha256"]=sha(binary)
             require(["objdump","-d","-w",str(binary)],"binary-disassembly")
             record["verification_scope"]=config.get("verification_scope","Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point")
+            runtime_init = runtime_dispatch(binary) if config.get("capture_runtime_dispatch") else ""
             for test in config["tests"]:
-                record["tests"].append(binsec_test(test,binary))
+                record["tests"].append(binsec_test(test,binary,runtime_init))
         else:
             raise RuntimeError("Unknown mode")
         controls = record["tests"][:2]
