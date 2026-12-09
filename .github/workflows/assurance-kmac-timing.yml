@@ -43,3 +43,4 @@ jobs:
           name: qsa01d-gcc-timing-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qsa01d-timing/
           if-no-files-found: error
+

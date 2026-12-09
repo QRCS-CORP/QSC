@@ -44,3 +44,4 @@ jobs:
               print(read("QSC-CSHAKE-CT-001.log").decode(errors="replace")[-6000:])
               print(read("QSC-CSHAKE-CT-001.stderr").decode(errors="replace")[-3000:])
           PY
+
