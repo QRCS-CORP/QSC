@@ -163,6 +163,13 @@ def main():
         record["runtime_dispatch"]={"configuration":tunables,"capture":snapshot.name,
                                     "captured_dispatch_slots":sum(v["kind"]=="dispatch" for v in values),
                                     "captured_public_scalars":sum(v["kind"]=="public_runtime_scalar" for v in values)}
+        forbidden = config.get("forbidden_dispatch_substrings", [])
+        rejected = [v for v in values if v["kind"]=="dispatch" and any(s.lower() in v["target"].lower() for s in forbidden)]
+        for v in values:
+            if v["kind"]=="dispatch":
+                print(f"[DISPATCH] {v['address']:#x}: {v['target']}",flush=True)
+        if rejected:
+            raise RuntimeError("Unsupported runtime dispatch: "+", ".join(v["target"] for v in rejected))
         return "".join(f"@[{v['address']:#x}, {v['size']}] := {v['value']:#x}\n" for v in values)
 
     def binsec_test(test,binary,runtime_init=''):
