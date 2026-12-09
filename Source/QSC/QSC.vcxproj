@@ -713,6 +713,11 @@
     <ClInclude Include="falcon1024.h" />
     <ClInclude Include="falconbase.h" />
     <ClInclude Include="falconbase_avx2.h" />
+    <ClInclude Include="frodo.h" />
+    <ClInclude Include="frodobase_avx2.h" />
+    <ClInclude Include="frodobase_avx512.h" />
+    <ClInclude Include="frodobase_neon.h" />
+    <ClInclude Include="frodo_multi.h" />
     <ClInclude Include="hqc.h" />
     <ClInclude Include="hqc_multi.h" />
     <ClInclude Include="hqcbase.h" />
@@ -897,6 +902,10 @@
     <ClCompile Include="fileutils.c" />
     <ClCompile Include="folderutils.c" />
     <ClCompile Include="hcg.c" />
+    <ClCompile Include="frodo.c" />
+    <ClCompile Include="frodobase_avx2.c" />
+    <ClCompile Include="frodobase_avx512.c" />
+    <ClCompile Include="frodobase_neon.c" />
     <ClCompile Include="hqc.c" />
     <ClCompile Include="hqc1.c" />
     <ClCompile Include="hqc3.c" />

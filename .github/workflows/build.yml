@@ -37,7 +37,10 @@ jobs:
 
       # ---------- Configure & Build ----------
       - name: Configure
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_ENABLE_TESTS=ON -DQSC_ENABLE_QSCTEST=ON
 
       - name: Build
         run: cmake --build build
+
+      - name: Native smoke test
+        run: ctest --test-dir build --output-on-failure --no-tests=error

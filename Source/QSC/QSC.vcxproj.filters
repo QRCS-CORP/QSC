@@ -229,6 +229,12 @@
     <Filter Include="Header Files\Hardware">
       <UniqueIdentifier>{b02bbc4b-7406-4066-9e34-8c00f5e7705e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Asymmetric\Cipher\Frodo">
+      <UniqueIdentifier>{0da22867-9744-49e1-a3aa-7f996e122b23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Asymmetric\Cipher\Frodo">
+      <UniqueIdentifier>{7e0e0525-1729-4be8-a1bd-f082060fbc7a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="qsccommon.h">
@@ -503,6 +509,21 @@
     </ClInclude>
     <ClInclude Include="ecdsap256.h">
       <Filter>Header Files\Asymmetric\Signature\ECDSA\Support</Filter>
+    </ClInclude>
+    <ClInclude Include="frodobase_avx2.h">
+      <Filter>Header Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClInclude>
+    <ClInclude Include="frodobase_avx512.h">
+      <Filter>Header Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClInclude>
+    <ClInclude Include="frodobase_neon.h">
+      <Filter>Header Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClInclude>
+    <ClInclude Include="frodo.h">
+      <Filter>Header Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClInclude>
+    <ClInclude Include="frodo_multi.h">
+      <Filter>Header Files\Asymmetric\Cipher\Frodo</Filter>
     </ClInclude>
     <ClInclude Include="hqc.h">
       <Filter>Header Files\Asymmetric\Cipher\HQC</Filter>
@@ -1036,6 +1057,18 @@
     </ClCompile>
     <ClCompile Include="ecdsap256.c">
       <Filter>Source Files\Asymmetric\Signature\ECDSA\Support</Filter>
+    </ClCompile>
+    <ClCompile Include="frodobase_avx2.c">
+      <Filter>Source Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClCompile>
+    <ClCompile Include="frodobase_avx512.c">
+      <Filter>Source Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClCompile>
+    <ClCompile Include="frodobase_neon.c">
+      <Filter>Source Files\Asymmetric\Cipher\Frodo</Filter>
+    </ClCompile>
+    <ClCompile Include="frodo.c">
+      <Filter>Source Files\Asymmetric\Cipher\Frodo</Filter>
     </ClCompile>
     <ClCompile Include="hqc.c">
       <Filter>Source Files\Asymmetric\Cipher\HQC</Filter>

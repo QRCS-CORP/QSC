@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['leaf_5finfo_5fx1_0',['leaf_info_x1',['../structleaf__info__x1.html',1,'']]]
+  ['falcon_5fsampler_5fcontext_0',['falcon_sampler_context',['../structfalcon__sampler__context.html',1,'']]],
+  ['fors_5fgen_5fleaf_5finfo_1',['fors_gen_leaf_info',['../structfors__gen__leaf__info.html',1,'']]]
 ];

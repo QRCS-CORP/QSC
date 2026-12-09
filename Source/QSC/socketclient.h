@@ -117,6 +117,11 @@ QSC_EXPORT_API qsc_socket_protocols qsc_socket_client_socket_protocol(const qsc_
 /**
 * \brief Connect to a remote host using the network host name and service name
 *
+* \details The socket must be initialized and disconnected. An explicitly selected
+* address family is respected. The unspecified family tries the first resolved IPv6
+* address, then the first resolved IPv4 address if TCP connection establishment fails.
+* Failed sockets are closed before retry. No application or TLS handshake is retried.
+*
 * \param sock: [qsc_socket*] A pointer to the initialized socket
 * \param host: [const char*] The remote host name
 * \param service: [const char*] The service name

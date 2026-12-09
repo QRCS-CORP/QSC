@@ -58,6 +58,7 @@ All stages are attempted; missing implementations and failures are recorded.
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -67,6 +68,18 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = Path(__file__).resolve().parent
+REQUIRED_STAGES = (
+    "python-regression", "sha-hmac", "aes", "cshake-kmac", "pbkdf-hkdf-kda",
+    "ecc-interoperability", "ecc-acvp", "pq-smoke", "mlkem-acvp",
+    "mldsa-slhdsa-acvp", "legacy-cavp",
+)
+FAILURE_LINE = re.compile(
+    r"^\s*(?:FAIL(?:ED|URE)?|ERROR|FATAL|AssertionError|Traceback)\s*(?:[:!(]|$)",
+    re.IGNORECASE | re.MULTILINE)
+SKIPPED_TEST = re.compile(
+    r"\bskipped\s*=\s*[1-9][0-9]*\b|"
+    r"^\s*(?:SKIP(?:PED)?|PENDING(?:[ _-]+SOURCE[ _-]+UPDATE)?|NOT[ _-]+RUN)\s*(?:[:!]|$)",
+    re.IGNORECASE | re.MULTILINE)
 
 
 class Qualification:
@@ -103,12 +116,13 @@ class Qualification:
 
     def run_stage(self, name: str, command: list[str], timeout: int = 300,
                   available: bool = True) -> None:
-        """Run one named stage and preserve its exact exit status and diagnostics."""
+        """Run a named stage; fail on skips, bad output, and false-zero exits."""
         log_path = self.output / (name + ".log")
         if not available:
             log_path.write_text("Required complete implementation is not available.\n", encoding="utf-8")
             self.stages.append({"name": name, "status": "PENDING_SOURCE_UPDATE",
-                                "returncode": None, "log": log_path.name})
+                                "returncode": None, "log": log_path.name,
+                                "log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest()})
             return
         status = "FAIL"
         code = None
@@ -124,20 +138,35 @@ class Qualification:
                 stream.write("\nFAIL: qualification stage exceeded its timeout.\n")
             except OSError as error:
                 stream.write("\nFAIL: process execution unavailable: " + type(error).__name__ + "\n")
-        if name == "python-regression" and status == "PASS":
+
+        if status == "PASS":
             output = log_path.read_text(encoding="utf-8", errors="replace")
-            if re.search(r"OK \(skipped=[1-9][0-9]*\)", output):
+            if not output.strip() or FAILURE_LINE.search(output):
+                status = "FAIL"
+            elif name != "legacy-cavp" and SKIPPED_TEST.search(output):
                 status = "FAIL" if self.ready else "PENDING_SOURCE_UPDATE"
+            elif name == "python-regression" and (
+                    not re.search(r"(?m)^Ran [1-9][0-9]* tests? in ", output)
+                    or not re.search(r"(?m)^OK(?: \([^\r\n]*\))?\s*$", output)):
+                status = "FAIL"
         if name == "ecc-acvp" and status == "PASS" and not self.ready:
             status = "PENDING_SOURCE_UPDATE"
         self.stages.append({"name": name, "status": status,
-                            "returncode": code, "log": log_path.name})
+                            "returncode": code, "log": log_path.name,
+                            "log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest()})
         print(f"{name}: {status}", flush=True)
 
     def save(self) -> bool:
-        """Persist exactly the executed stages without claiming NIST validation."""
-        success = len(self.stages) == 11 and all(
-            item["status"] == "PASS" for item in self.stages)
+        """Persist the exact expected suite, refusing duplicates or blank logs."""
+        success = (self.ready and len(self.stages) == len(REQUIRED_STAGES)
+                   and [item["name"] for item in self.stages] == list(REQUIRED_STAGES)
+                   and all(item["status"] == "PASS" and type(item.get("returncode")) is int
+                           and item["returncode"] == 0
+                           and item.get("log") == item["name"] + ".log"
+                           and (self.output / item["log"]).is_file()
+                           and (self.output / item["log"]).stat().st_size > 0
+                           and hashlib.sha256((self.output / item["log"]).read_bytes()).hexdigest()
+                           == item.get("log_sha256") for item in self.stages))
         record = {"type": "OFFLINE_STAGE_EXECUTION_NOT_ACVTS",
                   "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
                   "security_class": self.security_class,

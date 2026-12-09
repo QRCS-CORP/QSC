@@ -4,7 +4,7 @@
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/QRCS-CORP/QSC/codeql-analysis.yml?label=CodeQL&branch=master)](https://github.com/QRCS-CORP/QSC/actions/workflows/codeql-analysis.yml)
 [![CodeFactor](https://www.codefactor.io/repository/github/qrcs-corp/qsc/badge)](https://www.codefactor.io/repository/github/qrcs-corp/qsc)
 [![Security Policy](https://img.shields.io/badge/security-policy-blue.svg)](https://github.com/QRCS-CORP/QSC/security/policy)
-[![Language](https://img.shields.io/static/v1?label=Language&message=C%20%28C11%20build%29&color=blue)](https://github.com/QRCS-CORP/QSC/blob/master/CMakeLists.txt)
+[![Language](https://img.shields.io/static/v1?label=Language&message=C%20%28C17%20build%29&color=blue)](https://github.com/QRCS-CORP/QSC/blob/master/CMakeLists.txt)
 [![docs](https://img.shields.io/badge/docs-online-brightgreen)](https://qrcs-corp.github.io/QSC/)
 [![GitHub release](https://img.shields.io/github/v/release/QRCS-CORP/QSC)](https://github.com/QRCS-CORP/QSC/releases/tag/2026-11-12)
 [![GitHub Last Commit](https://img.shields.io/github/last-commit/QRCS-CORP/QSC.svg)](https://github.com/QRCS-CORP/QSC/commits/master)
@@ -23,8 +23,8 @@ QSC combines inspectable implementations and detailed technical specifications w
 
 | Release information | Details |
 |---|---|
-| Version | **1.4.0.0 · November 2026** |
-| Language | Portable C; C11 CMake build baseline |
+| Version | **1.4.0.0 · December 2026 source update** |
+| Language | Portable C; C17 CMake build baseline |
 | Platforms | Windows, Linux and macOS; platform and compiler coverage is documented in the qualification reports |
 | Public distribution | Research and evaluation under QRCS-PREL |
 | Commercial integration | QSC licensing, SDK and language wrappers under the applicable QRCS commercial agreement |
@@ -69,20 +69,20 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 
 | Feature | Details |
 |---|---|
-| **Post-Quantum Algorithms** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), six SHAKE SLH-DSA profiles (FIPS 205), Falcon, Classic McEliece and HQC; experimental Kyber-1280 is identified separately |
+| **Post-Quantum Algorithms** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), six SHAKE SLH-DSA profiles (FIPS 205), Falcon, Classic McEliece, HQC and FrodoKEM-SHAKE (640, 976 and 1344); experimental Kyber-1280 is identified separately |
 | **Classical Algorithms** | AES, SHA-2/3, HMAC, ChaCha20-Poly1305, ECDH (P-256/P-384/P-521, X25519/X448), ECDSA (P-256/P-384/P-521), EdDSA (Ed25519/Ed448) |
 | **Proprietary Constructions** | RCS, CSX, QMAC, SCB - each with formal security analysis |
-| **X.509 / PKI Infrastructure** | Certificate lifecycle: DER/PEM parsing and generation, chain verification, CRL and OCSP revocation, PKCS#10 CSR, PKCS#12 bundles, trust store management; ECDSA and ML-DSA certificate profiles; RFC 5280, RFC 6125, and X.690-oriented validation |
+| **X.509 / PKI Infrastructure** | Certificate lifecycle: DER/PEM parsing and generation, chain verification, CRL and OCSP revocation, PKCS#10 CSR, PKCS#12 bundles, trust store management; ECDSA, ML-DSA and SLH-DSA certificate profiles; RFC 5280, RFC 6125, and X.690-oriented validation |
 | **TLS 1.3** | Integrated TLS 1.3 stack based on RFC 8446: 1-RTT, mTLS, PSK resumption, HelloRetryRequest, KeyUpdate, NewSessionTicket, ALPN, SNI/multi-certificate selection, peer-info inspection, verification-result reporting, socket timeout policy, framed-message helpers, and concurrent shutdown cleanup; no external TLS dependencies |
 | **Hybrid Post-Quantum Key Exchange** | ECDH + ML-KEM combined in a single TLS handshake flight; implemented IETF-aligned hybrid groups are X25519MLKEM768, SecP256r1MLKEM768, and SecP384r1MLKEM1024 |
 | **SIMD Acceleration** | Portable scalar plus supported AVX, AVX2, AVX-512, AES-NI and ARM implementations, selected at build time |
-| **Optimised CMake** | Repository-root CMake build plus separately supplied modular integration for compact source selection, application profiles, generated feature metadata and installed `QSC::QSC` consumers |
+| **Optimised CMake** | Repository-root CMake build with included modular integration for compact source selection, application profiles, generated feature metadata and installed `QSC::QSC` consumers |
 | **Hardware-Key Integration** | Optional PKCS#11/HSM, NCrypt/TPM, TPM2-TSS, Arm PSA/TF-M, ATECC608, SE050 and Apple/Android keystore providers; protected signing bridges for TLS/X.509 |
 | **External Entropy** | Opt-in ETR true-random callback interface with SHAKE-512 conditioning |
 | **Coding Discipline** | MISRA-adjacent QRCS secure C coding discipline, documented interfaces and explicit resource handling |
 | **Testing** | Known-answer, vector, regression, stress and interoperability tests; 15/15 native offline qualification configurations and 25/25 NIST ACVTS Demo targets covering 86 vector sets; see [Engineering Verification](#engineering-verification) |
 | **Platforms** | Windows (MSVC), Linux (GCC), macOS (Clang) |
-| **Language Interop** | Public native C interface; commercially licensed C SDK, C ABI, C++, C#, Rust, Python, and selected OpenSSL-compatible integration wrappers (see [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)) |
+| **Language Interop** | Public native C interface; commercially licensed C SDK, C ABI, C++, C#, Rust, Python, Go, Java, and OpenSSL integration wrappers (see [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)) |
 | **Self-Contained** | Software cryptographic core requires no external cryptographic runtime; optional selected hardware adapters may need vendor/platform middleware |
 
 ---
@@ -92,8 +92,9 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 | Resource | Description |
 |---|---|
 | [QSC Help Documentation](https://qrcs-corp.github.io/QSC/) | Full API reference and usage guide |
-| [QSC Technical Specification](https://qrcs-corp.github.io/QSC/pdf/qsc_specification.pdf) | Detailed algorithmic and design specification |
-| [QSC Summary Document](https://qrcs-corp.github.io/QSC/pdf/qsc_summary.pdf) | High-level overview of the library |
+| [QSC Technical Specification](https://www.qrcscorp.ca/documents/qsc_specification.pdf) | Detailed algorithmic and design specification |
+| [QSC Summary Document](https://www.qrcscorp.ca/documents/qsc_summary.pdf) | High-level overview of the library |
+| [QSC Integration Guide](https://www.qrcscorp.ca/documents/qsc_integration.pdf) | Native integration and deployment guidance |
 | [QSC Technical Qualification Report](docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) | November 6, 2026 engineering qualification dossier; 15 native configurations, evidence matrices and assessment findings |
 | [QSC ACVTS Qualification Report](docs/pdf/qsc_acvts_qualification_report.pdf) | November 2026 NIST ACVTS Demo sample results; 25/25 qualification targets and 86 vector sets, with source-pinned evidence and qualification boundaries |
 | [Commercial SDK and Wrapper Specifications](#commercial-sdk-and-language-wrappers) | Public technical specifications for the commercially licensed integration SDK and language bindings |
@@ -104,14 +105,22 @@ The [security policy](https://github.com/QRCS-CORP/QSC/security/policy) provides
 
 ## Release 1.4.0.0
 
+<!-- qsc-repository-consolidation-20261209 -->
+### December 2026 library and distribution update
+
+The native library includes FrodoKEM-SHAKE at the 640, 976 and 1344 parameter sets, with explicit parameter interfaces and portable and selected SIMD implementations. The library retains all six SHAKE SLH-DSA profiles defined by FIPS 205; the established `qsc_sphincsplus_*` compatibility interface names are retained. The X.509 layer includes SLH-DSA certificate profile coverage. Native QSCTest includes FrodoKEM and SLH-DSA qualification alongside the existing regression suites.
+
+The public repository contains the native library, QSCTest, ACVP, CAVP, supporting platform adapters and public reference material. Commercial C examples, ABI, C++, C#, Python, Rust, Go, Java and OpenSSL integration projects are maintained together in the separately licensed QSCSDK repository. The November ACVTS Demo evidence remains tied to its tested source; this update does not assert new NIST sessions or certification. The December source update uses the existing version coordinate pending formal release approval.
+
+
 Version **1.4.0.0** extends QSC with optional protected-key interfaces, cryptographic optimisation, side-channel hardening, expanded elliptic-curve support, TLS 1.3/X.509 integration and broader regression coverage. The accompanying modular CMake integration supports compact source selections for applications that do not require the full TLS and certificate stack.
 
 ### Profile-Based Optimised CMake Builds
 
-The modular CMake integration under `Source/QSC/` provides explicit source manifests, profile-specific compilation, generated feature metadata and an exported `QSC::QSC` target. Core profiles cover classical, post-quantum and hybrid selections; expanded packages add gateway, industrial, robotics, model-trust and vehicle use cases. `FULL` retains the cryptographic, TLS and X.509 stack, while compact profiles select the dependencies required by their intended applications.
+The modular CMake integration under `Source/` provides explicit source manifests, profile-specific compilation, generated feature metadata and an exported `QSC::QSC` target. Core profiles cover classical, post-quantum and hybrid selections; expanded packages add gateway, industrial, robotics, model-trust and vehicle use cases. `FULL` retains the cryptographic, TLS and X.509 stack, while compact profiles select the dependencies required by their intended applications.
 
-- **Core profiles:** `FULL`, `CLASSICAL`, `PQC3`, `PQC5`, `HYBRID`, `DEVICE_IDENTITY`, `BOOT_VERIFY`.
-- **Expanded application profiles:** `EDGE_GATEWAY`, `CLOUD_HSM`, `INDUSTRIAL_OT`, `ROBOT_EDGE`, `AI_MODEL_TRUST`, `VEHICLE_ECU` in the expanded integration package. The installed `QSCProfiles.cmake` and `CMakePresets.json` define the available profiles and presets.
+- **Core profiles:** `FULL`, `CRYPTO_CLASSICAL`, `CRYPTO_PQC3`, `CRYPTO_PQC5`, `CRYPTO_HYBRID`, `DEVICE_IDENTITY`, `BOOT_VERIFY`.
+- **Expanded application profiles:** `EDGE_GATEWAY`, `CLOUD_HSM`, `INDUSTRIAL_OT`, `ROBOT_EDGE`, `AI_MODEL_TRUST`, `VEHICLE_ECU` in the expanded integration package. The included `Source/cmake/QSCProfiles.cmake` defines the available profiles; optional preset files may be supplied separately.
 - **Build forms:** Static libraries are the default. Expanded packages provide optional shared-library builds and selective TLS/X.509 source inclusion.
 - **Generated build metadata:** `QSCFeatures.h` and a machine-readable capability manifest describe the configured feature set; consumers receive the required compile definitions through the build interface.
 - **Optional hardware integration:** Backend selection is explicit and a software-only build has no mandatory HSM, TPM or vendor SDK dependency.
@@ -216,7 +225,9 @@ The ACVTS results establish successful algorithm testing in NIST's Demo sample e
 
 ## Projects
 
-The QSC distribution includes two companion projects: **QSCTest** for implementation and regression testing, and **QSCCAVP** for local algorithm-conformance testing. The [QSC-ACVP repository](https://github.com/QRCS-CORP/QSC-ACVP) contains the separate NIST Demo campaign tooling and public evidence records.
+The public checkout contains four source projects under `Source/`: `QSC`, `QSCTest`, `ACVP` and `CAVP`. ACVP supports offline replay and separately authorized NIST Demo workflow sessions. Commercial SDK implementations are not included in this checkout.
+
+The QSC distribution includes **QSCTest** for implementation and regression testing, **QSCCAVP** for local algorithm-conformance testing, and **ACVP** for offline vector replay and credential-controlled Demo qualification. The [QSC-ACVP repository](https://github.com/QRCS-CORP/QSC-ACVP) retains the separate campaign history and public evidence records.
 
 ### QSCTest
 
@@ -230,7 +241,7 @@ The primary validation suite for the QSC library. QSCTest exercises cryptographi
 - **Stress Testing** - extended load testing to surface resource leaks, state corruption, and threading issues.
 - **Function Correctness** - round-trip and cross-function consistency checks (e.g., encrypt→decrypt, sign→verify).
 
-The suite covers key establishment (ML-KEM, McEliece, HQC, ECDH P-256/P-384/P-521, EdDH X25519/X448), signature schemes (ML-DSA, SLH-DSA, Falcon, ECDSA P-256/P-384/P-521, EdDSA Ed25519/Ed448), symmetric ciphers (AES, RCS, CSX, ChaCha20-Poly1305), hash and XOF functions (SHA2, SHA3, SHAKE, cSHAKE), MAC functions (KMAC, QMAC, HMAC, Poly1305), DRBGs (CSG, HCG), entropy providers (ACP, CSP, RDP, ETR), the X.509 certificate layer, the complete TLS 1.3 protocol stack, and utility modules.
+The suite covers key establishment (ML-KEM, McEliece, HQC, FrodoKEM-SHAKE, ECDH P-256/P-384/P-521, EdDH X25519/X448), signature schemes (ML-DSA, SLH-DSA, Falcon, ECDSA P-256/P-384/P-521, EdDSA Ed25519/Ed448), symmetric ciphers (AES, RCS, CSX, ChaCha20-Poly1305), hash and XOF functions (SHA2, SHA3, SHAKE, cSHAKE), MAC functions (KMAC, QMAC, HMAC, Poly1305), DRBGs (CSG, HCG), entropy providers (ACP, CSP, RDP, ETR), the X.509 certificate layer, the complete TLS 1.3 protocol stack, and utility modules.
 
 The TLS regression suite is organized into staged feature tests. Current TLS/X.509 stages include ALPN negotiation, SNI and multi-certificate policy, mTLS authorization callbacks, peer-info and verification-result inspection, session-ticket policy controls, framed-message helper policy, record fragmentation and coalescing, socket option and timeout policy, concurrent shutdown and worker cleanup, and negative X.509 certificate-purpose validation. Additional QSCTest coverage includes embedded OpenSSL-verified Base64, hexadecimal, PEM, and DER reference cases, with no external test-library dependency. Hardware-provider qualification also includes portable contract, policy and negative-path tests that can run without physical hardware; native-device tests are reported separately and require the corresponding provider and device.
 
@@ -249,13 +260,15 @@ QSCCAVP exercises applicable QSC primitives against published or obtained CAVP/A
 | MAC functions | HMAC-SHA2-256, HMAC-SHA2-512; GMAC | FIPS 198-1 for HMAC; NIST SP 800-38D for GMAC |
 | Symmetric Cipher (AES) | CBC, CTR, ECB, GCM modes | FIPS 197, SP 800-38A/D |
 | Key Encapsulation | ML-KEM (Kyber) | FIPS 203 (ACVP vectors) |
-| Digital Signatures | ML-DSA (Dilithium), SLH-DSA (SPHINCS+) | FIPS 204, FIPS 205 (ACVP vectors) |
+| Digital Signatures | ML-DSA (Dilithium), SLH-DSA | FIPS 204, FIPS 205 (ACVP vectors) |
 
 The local suites and the NIST Demo campaign have distinct test records. See [Engineering Verification](#engineering-verification) for the published results and their scope.
 
 ---
 
 ## Commercial SDK and Language Wrappers
+
+The private commercial repository is [QSCSDK](https://github.com/QRCS-CORP/QSCSDK), available only to authorized users. It contains the C integration examples and workbench, QSCABI, QSCCPP, QSCCS, QSCPY, QSCSRS, QSCGO, QSCJAVA and QSCOSSL projects, with version-matched native source, test resources and PDF documentation. The private repository's release gates include wrapper/ABI contract consistency, platform tests and commercial distribution approval. Existing public wrapper specifications remain reference literature; they do not provide source access.
 
 QSC is supported by a commercial integration SDK and language bindings for customers incorporating QSC into their own applications and products. The QSC SDK and wrapper source and binary packages are supplied to commercially licensed customers under the applicable QRCS commercial licensing agreement (QRCS-CASL), separately from the public research and evaluation distribution.
 
@@ -267,9 +280,11 @@ The corresponding technical specifications are publicly available for architectu
 | **QSCABI** | Native C application binary interface for language bindings and external integrations. | [Specification (PDF)](docs/pdf/wrappers/qscabi_specification.pdf) |
 | **QSCCPP** | C++17 library interface with typed cryptographic APIs and resource ownership. | [Specification (PDF)](docs/pdf/wrappers/qsccpp_specification.pdf) |
 | **QSCCS** | C#/.NET wrapper with managed types, native interop, and resource management. | [Specification (PDF)](docs/pdf/wrappers/qsccs_specification.pdf) |
-| **QSCRS** | Rust wrapper with a safe API over the native QSCABI boundary. | [Specification (PDF)](docs/pdf/wrappers/qscrs_specification.pdf) |
+| **QSCSRS** | Rust wrapper with a safe API over the native QSCABI boundary. | [Specification (PDF)](docs/pdf/wrappers/qscrs_specification.pdf) |
 | **QSCPY** | Python wrapper using the native QSCABI interface. | [Specification (PDF)](docs/pdf/wrappers/qscpy_specification.pdf) |
 | **QSCOSSL** | QSC-backed implementations of the OpenSSL-compatible API subset defined in the specification. | [Specification (PDF)](docs/pdf/wrappers/qscossl_specification.pdf) |
+| **QSCGO** | Go/cgo integration with native QSCABI. | Commercial SDK documentation |
+| **QSCJAVA** | Java/JNI integration with native QSCABI. | Commercial SDK documentation |
 
 The published specifications describe interfaces and implementation requirements; access to these documents does not grant a license to the associated SDK or wrapper implementations. Commercial distributions and supported integration packages are provided under the applicable agreement with QRCS. For commercial licensing or access inquiries, contact **[licensing@qrcscorp.ca](mailto:licensing@qrcscorp.ca)**.
 
@@ -288,13 +303,14 @@ The published specifications describe interfaces and implementation requirements
 | **HQC** | Quasi-cyclic code-based KEM | HQC submission specification; [selected by NIST for standardization](https://csrc.nist.gov/News/2025/hqc-announced-as-a-4th-round-selection) |
 | **ECDH** (P-256 / P-384 / P-521) | Prime-curve key agreement with public-key validation and constant-time-oriented scalar multiplication | NIST SP 800-56A |
 | **EdDH** (X25519 / X448) | Montgomery-curve key agreement over Curve25519 (`QSC_EDDH_S1EC25519`) and Curve448 (`QSC_EDDH_S3EC448`) | [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html) |
+| **FrodoKEM-SHAKE** | Unstructured-lattice KEM; 640, 976 and 1344 SHAKE profiles | Additional post-quantum KEM family |
 
 #### Digital Signature Schemes
 
 | Algorithm | Type | Standard / Reference |
 |---|---|---|
 | **ML-DSA** (Dilithium) | Module-lattice based signatures | NIST FIPS 204 |
-| **SLH-DSA** (SPHINCS+) | Stateless hash-based signatures; SHAKE-128s/128f, SHAKE-192s/192f, SHAKE-256s/256f | NIST FIPS 205 |
+| **SLH-DSA** | Stateless hash-based signatures; SHAKE-128s/128f, SHAKE-192s/192f, SHAKE-256s/256f | NIST FIPS 205 |
 | **Falcon** | NTRU lattice-based compact signatures | Falcon submission specification |
 | **ECDSA** (P-256 / P-384 / P-521) | Elliptic curve signatures over NIST P-256, P-384, and P-521; RFC 6979 deterministic nonce; supported TLS 1.3 and certificate profiles | FIPS 186-5, RFC 6979, RFC 8446 |
 | **EdDSA** (Ed25519 / Ed448) | Edwards-curve digital signatures; Ed25519 and Ed448-Goldilocks parameter sets selectable at compile time (`QSC_EDDSA_S1EC25519` / `QSC_EDDSA_S3EC448`) | RFC 8032 |
@@ -636,12 +652,12 @@ The original QRCS constructions are documented through published technical speci
 
 QSC uses a dual implementation strategy for performance-critical algorithms, alongside profile-driven CMake source selection:
 
-- **Reference path** - clean, portable C code with a C11 CMake baseline that provides a readable, auditable reference implementation.
+- **Reference path** - clean, portable C code with a C17 CMake baseline that provides a readable, auditable reference implementation.
 - **SIMD-optimised path** - AVX, AVX2, and AVX-512 intrinsic implementations that activate automatically when the appropriate instruction set is enabled at compile time, providing substantial throughput improvements on modern x86-64 hardware.
 
 The paths share public interfaces and are required to produce equivalent outputs. The selected implementation depends on compile-time feature macros, supported CPU instructions, and OS register-state support. AVX-512 is advantageous for some workloads, but the fastest configuration should be established by benchmarking on the intended hardware.
 
-SIMD acceleration is applied selectively across AES (AES-NI), RCS, CSX, SHA-2, SHA-3/SHAKE/Keccak, ML-KEM (Kyber), ML-DSA (Dilithium), SLH-DSA (SPHINCS+), and memory utility operations. The modular CMake profiles independently control which families are compiled and linked; they do not imply that an instruction such as VAES or VPCLMULQDQ is present merely because AVX2 and AES-NI are enabled. Available scalar, AVX2, AVX-512, and ARM-specific paths are qualified separately where toolchains and hardware are available.
+SIMD acceleration is applied selectively across AES (AES-NI), RCS, CSX, SHA-2, SHA-3/SHAKE/Keccak, ML-KEM (Kyber), ML-DSA (Dilithium), SLH-DSA, and memory utility operations. The modular CMake profiles independently control which families are compiled and linked; they do not imply that an instruction such as VAES or VPCLMULQDQ is present merely because AVX2 and AES-NI are enabled. Available scalar, AVX2, AVX-512, and ARM-specific paths are qualified separately where toolchains and hardware are available.
 
 The NIST P-curve ECDSA and ECDH implementations use dedicated field and point arithmetic. Recent P-256 work includes optimised multiplication/reduction pipelines, signing-specific and key-agreement-specific execution paths, and blinding and secure-clear handling for ECDH. RFC 6979 deterministic nonce generation is used for ECDSA signing. P-384 and P-521 remain supported through their existing dedicated implementations; EdDH provides Montgomery-curve key agreement, while EdDSA provides Edwards-curve signatures using the corresponding field arithmetic.
 
@@ -667,6 +683,17 @@ The persistent-worker pool and socket event loop also substantially reduce per-t
 
 ## Compilation
 
+### Public offline qualification
+
+```sh
+cmake -S Source/ACVP -B build/acvp -DCMAKE_BUILD_TYPE=Release
+cmake --build build/acvp --parallel 4
+python -m unittest discover -s Source/ACVP/tests -v
+```
+
+The ACVP build defaults to the workflow-pinned dependency checkout when present; otherwise it uses this repository's `Source/` tree. Use `-DQSC_ROOT` to select an explicit source root. The existing ACVP workflows and credentials are retained; do not trigger new network sessions automatically.
+
+
 ### Repository Build
 
 From the repository root, configure and build the library and QSCTest with:
@@ -676,21 +703,21 @@ cmake -S . -B build/qsc -DCMAKE_BUILD_TYPE=Release -DQSC_ENABLE_QSCTEST=ON
 cmake --build build/qsc --config Release
 ```
 
-Run the resulting QSCTest executable from the build output directory. Visual Studio and other multi-configuration generators place configuration-specific executables in the corresponding output subdirectory.
+Run the resulting QSCTest executable with `Source/QSCTest/` as the working directory so its vector paths resolve. For unattended smoke testing add `-DQSC_ENABLE_TESTS=ON` and run `ctest --test-dir build/qsc --output-on-failure`. The interactive QSCTest console is not registered as an unattended test. Visual Studio and other multi-configuration generators place configuration-specific executables in the corresponding output subdirectory.
 
 ### Optimised CMake Builds
 
-QSC supports a repository-root build and a separately supplied modular integration:
+QSC supports a repository-root build and the included modular integration:
 
-- **Repository root (`CMakeLists.txt`):** The currently published, whole-library C11 build. It exposes `BUILD_SHARED_LIBS`, `QSC_ENABLE_TESTS`, `QSC_ENABLE_QSCTEST`, and `QSC_STRICT_WARNINGS`, but **not** `QSC_PROFILE`. Its library target is `qsc` (alias `qsc::qsc`).
-- **Modular integration (`Source/QSC/CMakeLists.txt`):** The separately delivered profile-based integration with `Source/QSC/cmake/` source manifests, profile/hardware selection and `Source/QSC/CMakePresets.json`. It supports compact builds, generated capability metadata and the installed `QSC::QSC` target. Expanded packages also support optional shared builds and selective TLS/X.509 inclusion.
+- **Repository root (`CMakeLists.txt`):** The repository entry point delegates to `Source/CMakeLists.txt`, preserving the full native source manifest and profile controls. `QSC_ENABLE_TESTS` enables CTest smoke testing; `QSC_ENABLE_QSCTEST` builds the complete interactive console. Targets `QSC::QSC` and `qsc::qsc` are available in the build tree.
+- **Modular integration (`Source/CMakeLists.txt`):** The included profile-based integration with `Source/cmake/` source manifests and profile/hardware selection. It supports compact builds, generated capability metadata and the installed `QSC::QSC` target. Expanded packages also support optional shared builds and selective TLS/X.509 inclusion.
 
-**Modular build prerequisite:** The following profile commands require the separately supplied `Source/QSC/CMakeLists.txt`, `cmake/` modules and `CMakePresets.json`. Use the repository-root commands above for a checkout without that integration. `QSC_PROFILE` is a modular-build option and has no profile-selection effect in the root build.
+**Modular build prerequisite:** `Source/CMakeLists.txt` and `Source/cmake/` are included in this repository. The root entry point delegates to this integration; `QSC_PROFILE` selects the native source profile.
 
-**Example: full static-library build** (from the repository root, after the modular CMake integration has been installed):
+**Example: full static-library build** (from the repository root, using the included modular integration):
 
 ```sh
-cmake -S Source/QSC -B build/qsc-full -DQSC_PROFILE=FULL -DCMAKE_BUILD_TYPE=Release
+cmake -S Source -B build/qsc-full -DQSC_PROFILE=FULL -DCMAKE_BUILD_TYPE=Release
 cmake --build build/qsc-full --config Release
 cmake --install build/qsc-full --prefix /path/to/qsc-install
 ```
@@ -698,19 +725,19 @@ cmake --install build/qsc-full --prefix /path/to/qsc-install
 **Example: compact PQC level-5 build:**
 
 ```sh
-cmake -S Source/QSC -B build/qsc-pqc5 -DQSC_PROFILE=PQC5 -DCMAKE_BUILD_TYPE=Release
+cmake -S Source -B build/qsc-pqc5 -DQSC_PROFILE=CRYPTO_PQC5 -DCMAKE_BUILD_TYPE=Release
 cmake --build build/qsc-pqc5 --config Release
 ```
 
-On Visual Studio, supply the desired CMake generator or use the included CMake presets; `--config Release` selects the Release configuration for multi-configuration generators. The `CMAKE_BUILD_TYPE` cache setting applies to single-configuration generators only.
+On Visual Studio, supply the desired CMake generator or use matching CMake presets when supplied separately; `--config Release` selects the Release configuration for multi-configuration generators. The `CMAKE_BUILD_TYPE` cache setting applies to single-configuration generators only.
 
 | Profile | Intended use |
 |---|---|
 | `FULL` | Entire QSC library, including TLS 1.3 and X.509 |
-| `CLASSICAL` | Classical cryptographic primitives and required utility modules |
-| `PQC3` | Compact post-quantum security-class-3 cryptographic selection |
-| `PQC5` | Compact post-quantum security-class-5 cryptographic selection |
-| `HYBRID` | Combined classical and post-quantum cryptographic selection |
+| `CRYPTO_CLASSICAL` | Classical cryptographic primitives and required utility modules |
+| `CRYPTO_PQC3` | Compact post-quantum security-class-3 cryptographic selection |
+| `CRYPTO_PQC5` | Compact post-quantum security-class-5 cryptographic selection |
+| `CRYPTO_HYBRID` | Combined classical and post-quantum cryptographic selection |
 | `DEVICE_IDENTITY` | Smaller device-identity and protected-key integration use cases |
 | `BOOT_VERIFY` | Compact signature-verification and boot-verification use cases |
 | `EDGE_GATEWAY` | Field gateway cryptography, networking and selected protocol integration |
@@ -719,8 +746,10 @@ On Visual Studio, supply the desired CMake generator or use the included CMake p
 | `ROBOT_EDGE` | Robotics, autonomous machinery and edge-device security |
 | `AI_MODEL_TRUST` | AI model artifact signatures and trust/verification workflows |
 | `VEHICLE_ECU` | Vehicle embedded-control-unit cryptography and secure updates |
+| `TLS_CLIENT` / `TLS_SERVER` | TLS/X.509 compatible source selection |
+| `CUSTOM` | Explicit supported algorithm selection via `QSC_CUSTOM_ALGORITHMS` |
 
-Core and expanded application profiles are supplied in versioned integration packages. Select a profile listed in the installed `cmake/QSCProfiles.cmake` and `CMakePresets.json`; those files define the supported identifiers, dependencies and presets for that package.
+Core and expanded application profiles are supplied by the included source inventory. Select a profile listed in `Source/cmake/QSCProfiles.cmake`; this file defines the supported identifiers and source dependencies. Optional presets are not required for the commands above.
 
 Compact profiles select their intended source sets instead of merely hiding APIs behind preprocessor switches. Profile selection is performed at configuration/build time and should be validated against the application's required symbols and parameter sets. The generated `QSCFeatures.h` and capability manifest describe the selected feature set; consumers use the exported `QSC::QSC` target and should not override generated feature definitions inconsistently.
 
@@ -735,18 +764,18 @@ target_link_libraries(my_application PRIVATE QSC::QSC)
 
 | Option or command | Scope | Meaning |
 |---|---|---|
-| `-DQSC_PROFILE=<profile>` | Modular integration | Select the named source/feature profile; `FULL` is the baseline example. Not supported by the legacy root build. |
+| `-DQSC_PROFILE=<profile>` | Root and Source builds | Select the named source/feature profile; `FULL` is the baseline example. |
 | `-DBUILD_SHARED_LIBS=ON` or `OFF` | Root build; supporting modular packages | Select shared or static output where implemented. Static is the normal compact-distribution choice. |
 | `-DCMAKE_BUILD_TYPE=Release` | Single-configuration generators | Choose optimisation configuration for Makefiles/Ninja. |
 | `cmake --build <build-dir> --config Release` | Multi-configuration generators | Select the Release configuration in Visual Studio and comparable generators. |
-| `-DQSC_STRICT_WARNINGS=ON` or `OFF` | Root build | Enable or disable the root build's strict-warning option. |
-| `-DQSC_ENABLE_TESTS=ON` or `OFF` | Root build | Include the optional `tests/` CMake project if it exists. |
+| `-DQSC_CPU_TARGET=BASELINE`, `AVX`, `AVX2` or `AVX512` | Root and Source builds | Select a matching compiler ISA for the library and consumers. |
+| `-DQSC_ENABLE_TESTS=ON` or `OFF` | Root build | Enable native CTest smoke testing. |
 | `-DQSC_ENABLE_QSCTEST=ON` or `OFF` | Root build | Build the QSCTest executable when its sources are present. |
 | `-DCMAKE_C_FLAGS=...` | Both, when supported | Select target/compiler instruction options for a specific build. Do not enable instructions unsupported by the deployment CPU or OS. |
-| `cmake --list-presets` | Modular integration | List the precise presets packaged with the selected revision. Run from `Source/QSC/` or provide `-S` as supported by the installed CMake version. |
+| `cmake --list-presets` | Modular integration | List presets if an optional matching `CMakePresets.json` has been supplied. The current source archive does not contain that file. |
 | `cmake -LAH -N <build-dir>` | Configured build tree | Inspect the **actual** supported cache entries, including hardware/provider and compiler selections. |
 
-For modular hardware selection, consult `cmake/QSCHardware.cmake`; source-level guards such as `QSC_HARDWARE_PKCS11_ENABLED` are **not** automatically CMake cache-option names. A backend's middleware and headers are required only when that backend is enabled. The portable software-only library has no mandatory vendor SDK dependency.
+For modular hardware selection, consult `Source/cmake/QSCHardware.cmake`; source-level guards such as `QSC_HARDWARE_PKCS11_ENABLED` are **not** automatically CMake cache-option names. A backend's middleware and headers are required only when that backend is enabled. The portable software-only library has no mandatory vendor SDK dependency.
 
 Record the selected source revision, build profile, compiler, instruction set and provider configuration alongside deployment test results. [Engineering Verification](#engineering-verification) identifies the published native cryptographic and modular-build evidence.
 
@@ -754,7 +783,7 @@ Record the selected source revision, build profile, compiler, instruction set an
 
 | Tool | Requirement |
 |---|---|
-| **CMake** | 3.15 or newer |
+| **CMake** | 3.21 or newer |
 | **Windows** | Visual Studio 2022 or newer (MSVC v143+) |
 | **macOS** | Apple Clang via Xcode 14+, or LLVM/Clang via Homebrew |
 | **Linux** | GCC 11+ or Clang 14+ |
@@ -767,7 +796,7 @@ Record the selected source revision, build profile, compiler, instruction set an
 2. Open the QSCTest project in Visual Studio.
 3. Verify the include path is correct:  
    **Project Properties → C/C++ → General → Additional Include Directories**  
-   The default path is `$(SolutionDir)..\QSC\QSC`. Update this if your layout differs.
+   The default path is `$(SolutionDir)QSC`. Update this if your layout differs.
 4. Verify that **QSCTest → References** includes a reference to the QSC library project.
 5. Set the SIMD instruction level consistently across **both** the QSC library and the QSCTest project in:  
    **Configuration Properties → C/C++ → All Options → Enable Enhanced Instruction Set**  
@@ -781,7 +810,7 @@ Record the selected source revision, build profile, compiler, instruction set an
 
 ### macOS / Linux (Eclipse)
 
-Eclipse project files for both platforms are included in the distribution under `Eclipse/Ubuntu/` and `Eclipse/MacOS/`.
+Where separately supplied, Eclipse project files for the two platforms may be found under `Eclipse/Ubuntu/` and `Eclipse/MacOS/`. The current repository source overlay does not include these IDE files; use CMake or import the sources into your own Eclipse project.
 
 1. Copy the `.project`, `.cproject`, and `.settings` files from the appropriate platform subfolder into the folder containing the corresponding source files (e.g. `Eclipse/Ubuntu/QSC/` → the QSC source folder).
 2. Repeat for the QSCTest project.
@@ -840,7 +869,7 @@ The default project configuration uses minimal flags with no enhanced instructio
 | `-mbmi2` | BMI2 |
 | `-maes` | AES-NI (128-bit rounds; complement to VAES) |
 
-**CPU and compiler gating:** AVX2 with AES-NI does **not** imply VAES or VPCLMULQDQ. An optional accelerated build may add `-mvaes -mvpclmulqdq` only on suitable hardware and toolchains; Intel/AMD and MSVC compile-time feature detection differ. Keep portable fallback paths available and validate each deployed instruction set. These are compiler flags, not `QSC_PROFILE` values.
+**CPU and compiler gating:** AVX2 with AES-NI does **not** imply VAES or VPCLMULQDQ. An optional accelerated build may add `-mvaes -mvpclmulqdq` only on suitable hardware and toolchains; Intel/AMD and MSVC compile-time feature detection differ. Keep portable fallback paths available and validate each deployed instruction set. These are compiler flags, not `QSC_PROFILE` values. The built-in AVX2 and AVX512 CMake profiles require BMI2 on GCC/Clang, and the AVX512 profile additionally enables AVX512DQ and AVX512VL. Prefer `QSC_CPU_TARGET` for consistent native and consumer compiler flags.
 
 ---
 

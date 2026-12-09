@@ -19,7 +19,7 @@ var ipinfo_8h =
       [ "qsc_ipinfo_address_type_ipv6", "ipinfo_8h.html#a1a3c11efaff8a09158096490f042ef62a9c551dc31f2a5ec3ec7a2a2cfd249c23", null ],
       [ "qsc_ipinfo_address_type_unknown", "ipinfo_8h.html#a1a3c11efaff8a09158096490f042ef62a507ed61c68d3b2207ee040f6afc959af", null ]
     ] ],
-    [ "qsc_ipinfo_get_address_type", "ipinfo_8h.html#aa008fc3641ce6a07cbf1bace62b15b09", null ],
+    [ "qsc_ipinfo_get_address_type", "ipinfo_8h.html#ae1d3713be4f1cb5e476c4fab26b0bf6f", null ],
     [ "qsc_ipinfo_ipv4_address_any", "ipinfo_8h.html#a50d7d337a5c1dcd7bd60952351327a00", null ],
     [ "qsc_ipinfo_ipv4_address_clear", "ipinfo_8h.html#a9824201f5554887844150cf11a09ea6b", null ],
     [ "qsc_ipinfo_ipv4_address_from_array", "ipinfo_8h.html#aae25f585eb5dd62a22a274d885cdcace", null ],
@@ -38,6 +38,7 @@ var ipinfo_8h =
     [ "qsc_ipinfo_ipv4_array_to_string", "ipinfo_8h.html#ac2ebaa5b78625e7c25dd0b27813388a3", null ],
     [ "qsc_ipinfo_ipv4_cidr_to_mask", "ipinfo_8h.html#a1c7c7ac2fd4a86ba48548daa6e416335", null ],
     [ "qsc_ipinfo_ipv4_mask_to_cidr", "ipinfo_8h.html#a7f679eae8fa1a574cec343c8befc00fc", null ],
+    [ "qsc_ipinfo_ipv4_prefix_contains", "ipinfo_8h.html#a176caabeae1ea626c68950cd6b475cb1", null ],
     [ "qsc_ipinfo_ipv6_address_any", "ipinfo_8h.html#ad12355ec75f255ba3c22f60626c9a796", null ],
     [ "qsc_ipinfo_ipv6_address_clear", "ipinfo_8h.html#ad54ce926ea7feef2955b2eb7f7889cb0", null ],
     [ "qsc_ipinfo_ipv6_address_from_array", "ipinfo_8h.html#a642487356078de59d83fc641f65354c6", null ],
@@ -53,5 +54,6 @@ var ipinfo_8h =
     [ "qsc_ipinfo_ipv6_address_to_array", "ipinfo_8h.html#a56d6071cca8283900f725c4d70c094d3", null ],
     [ "qsc_ipinfo_ipv6_address_to_string", "ipinfo_8h.html#a1fa95997be0567fc79cc310f03d59a89", null ],
     [ "qsc_ipinfo_ipv6_address_type", "ipinfo_8h.html#a5ee1f11c5c497c98d7e17fb9e77d09d8", null ],
-    [ "qsc_ipinfo_ipv6_array_to_string", "ipinfo_8h.html#aa5ec690d7d1722a68f32759277416e73", null ]
+    [ "qsc_ipinfo_ipv6_array_to_string", "ipinfo_8h.html#aa5ec690d7d1722a68f32759277416e73", null ],
+    [ "qsc_ipinfo_ipv6_prefix_contains", "ipinfo_8h.html#af263f63d5a5619aa07f841909b4b0c00", null ]
 ];

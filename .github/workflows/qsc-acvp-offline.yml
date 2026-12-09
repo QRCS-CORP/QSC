@@ -13,12 +13,22 @@ on:
   push:
     paths:
       - 'Source/ACVP/**'
+      - 'Source/QSC/**'
+      - 'Source/CAVP/**'
+      - 'Source/cmake/**'
+      - 'Source/CMakeLists.txt'
+      - 'CMakeLists.txt'
       - 'README.md'
       - 'docs/**'
       - '.github/workflows/qsc-acvp-offline.yml'
   pull_request:
     paths:
       - 'Source/ACVP/**'
+      - 'Source/QSC/**'
+      - 'Source/CAVP/**'
+      - 'Source/cmake/**'
+      - 'Source/CMakeLists.txt'
+      - 'CMakeLists.txt'
       - 'README.md'
       - 'docs/**'
       - '.github/workflows/qsc-acvp-offline.yml'

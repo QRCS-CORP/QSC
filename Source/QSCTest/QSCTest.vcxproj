@@ -326,6 +326,7 @@
     <ClCompile Include="async_test.c" />
     <ClCompile Include="chacha_test.c" />
     <ClCompile Include="benchmark.c" />
+    <ClCompile Include="benchmark_asymmetric.c" />
     <ClCompile Include="csx_test.c" />
     <ClCompile Include="dilithium_test.c" />
     <ClCompile Include="ecdh_test.c" />
@@ -335,6 +336,7 @@
     <ClCompile Include="encoding_test.c" />
     <ClCompile Include="encoding_reference_test.c" />
     <ClCompile Include="falcon_test.c" />
+    <ClCompile Include="frodo_test.c" />
     <ClCompile Include="hqc_test.c" />
     <ClCompile Include="katparser.c" />
     <ClCompile Include="kyber_test.c" />
@@ -426,9 +428,11 @@
     <ClInclude Include="async_test.h" />
     <ClInclude Include="chacha_test.h" />
     <ClInclude Include="benchmark.h" />
+    <ClInclude Include="benchmark_extended.h" />
     <ClInclude Include="ecdh_test.h" />
     <ClInclude Include="ecdsa_test.h" />
     <ClInclude Include="falcon_test.h" />
+    <ClInclude Include="frodo_test.h" />
     <ClInclude Include="hqc_test.h" />
     <ClInclude Include="qmac_test.h" />
     <ClInclude Include="hcg_test.h" />

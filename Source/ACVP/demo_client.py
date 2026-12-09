@@ -82,6 +82,8 @@ from mldsa_client import QscMlDsa, registration as mldsa_registration
 from slhdsa_client import QscSlhDsa, registration as slhdsa_registration
 from aes_client import (QscAes, ALGORITHM as AES_GCM, ECB_ALGORITHM as AES_ECB,
                         CBC_ALGORITHM as AES_CBC, CTR_ALGORITHM as AES_CTR)
+from capability_coverage import (ECC_ALGORITHMS, required_capabilities,
+                                 exercised_capabilities, missing_capabilities)
 
 DEMO_ORIGIN = "https://demo.acvts.nist.gov"
 DEMO_API = "/acvp/v1"
@@ -295,9 +297,11 @@ def execute(transport, qsc: QSC, seed: str, selected: tuple[str, ...], poll_coun
     if type(large_required) is not bool or type(standard_limit) is not int:
         raise ValueError("Unexpected ACVP submission size policy")
     capability_envelope = registration(selected, drbg_validation)
+    required_coverage = required_capabilities(capability_envelope)
+    submitted_coverage = set()
     required_ecc_modes = {(item["algorithm"], item.get("mode"))
                           for item in capability_envelope[1]["algorithms"]
-                          if item["algorithm"] in ("ECDSA", "DetECDSA", "EDDSA", "XECDH", "KAS-ECC-SSC")}
+                          if item["algorithm"] in ECC_ALGORITHMS}
     session = transport.request("POST", DEMO_API + "/testSessions", token,
                                 capability_envelope)[1]
     session_path = check_path(session.get("url", ""))
@@ -352,10 +356,12 @@ def execute(transport, qsc: QSC, seed: str, selected: tuple[str, ...], poll_coun
                 vector_result["algorithm"] = KDA_HKDF
             if vector_result["algorithm"] not in selected:
                 raise ValueError("Unregistered or unsupported algorithm in vector set")
+            vector_coverage = exercised_capabilities(request, required_coverage)
             response = build_response(request, qsc)
             if large_required and standard_limit >= 0 and len(json.dumps(response).encode("utf-8")) > standard_limit:
                 raise ValueError("Vector response requires unsupported large-submission endpoint")
             transport.request("POST", validated + "/results", session_token, response)
+            submitted_coverage.update(vector_coverage)
             vector_result["status"] = "SUBMITTED"
         except (ValueError, KeyError, TypeError, urllib.error.URLError, OSError) as exc:
             vector_result["status"] = "FAIL"
@@ -367,16 +373,21 @@ def execute(transport, qsc: QSC, seed: str, selected: tuple[str, ...], poll_coun
         return report
     executed = {item["algorithm"] for item in report["vectors"]
                 if item["status"] == "SUBMITTED"}
-    exercised_ecc = {(item["algorithm"], item.get("mode")) for item in report["vectors"]
+    exercised_ecc = {(item["algorithm"],
+                      None if item["algorithm"] == "KAS-ECC-SSC" and
+                              item.get("mode") == "SSC" else item.get("mode"))
+                     for item in report["vectors"]
                      if item["status"] == "SUBMITTED" and
-                     item["algorithm"] in ("ECDSA", "DetECDSA", "EDDSA", "XECDH", "KAS-ECC-SSC")}
+                     item["algorithm"] in ECC_ALGORITHMS}
     missing = set(selected) - executed
-    if missing or required_ecc_modes - exercised_ecc:
+    missing_details = missing_capabilities(required_coverage, submitted_coverage)
+    if missing or required_ecc_modes - exercised_ecc or missing_details:
         report["status"] = "FAIL_INCOMPLETE_ALGORITHM_COVERAGE"
         report["missing_algorithms"] = sorted(missing)
         report["missing_ecc_modes"] = sorted(
             f"{name}/{mode if mode is not None else 'SSC'}"
             for name, mode in required_ecc_modes - exercised_ecc)
+        report["missing_capabilities"] = missing_details
         return report
     for attempt in range(poll_count):
         outcome = transport.request("GET", session_path + "/results", session_token)[1]

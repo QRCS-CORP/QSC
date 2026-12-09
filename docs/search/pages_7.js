@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['keywords_3a_0',['Keywords:',['../cpuidex_8h.html#keywords_sec',1,'']]]
+  ['implementation_20details_0',['Implementation Details',['../acp_8h.html#details',1,'']]]
 ];

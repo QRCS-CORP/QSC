@@ -148,7 +148,7 @@ The following values correspond to the supplied `CMakeLists.txt` and support mod
 | `QSC_HARDWARE_PROVIDERS` | Empty | Select optional hardware adapters |
 | `QSC_PSA_INCLUDE_DIR` | Empty | Include root for native PSA Crypto headers when requested |
 | `QSC_PSA_LIBRARY` | Empty | Native PSA Crypto link library when requested |
-| `QSC_CPU_TARGET` | `BASELINE` | Select portable baseline or explicitly targeted AVX2 build |
+| `QSC_CPU_TARGET` | `BASELINE` | Select BASELINE, AVX, AVX2 or AVX512 (compile-time ISA) |
 | `QSC_LIBRARY_DIR` | `QSC/` | Source-directory path, with a `Source/QSC/` fallback |
 | `QSC_VALIDATE_INVENTORY` | `ON` | Check source-file inventory against library sources/VS project |
 | `QSC_INSTALL_SDK` | `ON` | Generate SDK installation and package export rules |
@@ -293,9 +293,12 @@ Compiled support does not imply a connected HSM, token authentication, availabil
 `QSC_CPU_TARGET` has two current values:
 
 - `BASELINE` (default): uses the established QSC compiler/platform feature guards without selecting an additional AVX2 target in the CMake layer.
-- `AVX2`: explicitly enables x86/x64 AVX2 compilation. GCC/Clang add `-mavx2 -maes -mpclmul`; MSVC uses `/arch:AVX2`.
+- `AVX`: AVX, AES-NI and PCLMULQDQ; GCC/Clang use `-mavx -maes -mpclmul`, MSVC `/arch:AVX`.
+- `AVX2`: additionally requires BMI2; GCC/Clang use `-mavx2 -maes -mpclmul -mbmi2`, MSVC `/arch:AVX2`.
+- `AVX512`: requires AVX2, AES-NI, PCLMULQDQ, BMI2 and AVX512F/BW/DQ/VL; GCC/Clang select those flags, MSVC `/arch:AVX512`. Confirm CPU and OS register-state support before running. Use AVX or BASELINE if BMI2 is absent.
+- Imported archives require matching native-header compiler flags; CMake target consumers inherit selected ISA options.
 
-Example for an **AVX2-capable machine**:
+Example for an **AVX2/BMI2-capable machine**:
 
 ```powershell
 cmake -S . -B build/qsc/avx2 -DQSC_PROFILE=CRYPTO_PQC3 -DQSC_CPU_TARGET=AVX2

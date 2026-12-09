@@ -1,5 +1,6 @@
 var structqsc__aes__hba256__state =
 [
+    [ "aadlen", "structqsc__aes__hba256__state.html#a27a5300c3c612c45965596c4a00edafd", null ],
     [ "counter", "structqsc__aes__hba256__state.html#a1944753ac8107ec537f75b7e0201d866", null ],
     [ "cstate", "structqsc__aes__hba256__state.html#a4c092c1eca0d9109c41462ba34909d5e", null ],
     [ "cust", "structqsc__aes__hba256__state.html#aa0daad95efd06d820b491981635f9c72", null ],

@@ -95,6 +95,10 @@ set(QSC_ALL_SOURCES
     fileutils.c
     folderutils.c
     hcg.c
+    frodo.c
+    frodobase_avx2.c
+    frodobase_avx512.c
+    frodobase_neon.c
     hqc.c
     hqc1.c
     hqc3.c

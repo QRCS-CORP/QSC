@@ -49,6 +49,9 @@
  * Contact: contact@qrcscorp.ca
  */
 #ifndef QSCTEST_BENCHMARK_EXTENDED_H
+/*! \def QSCTEST_BENCHMARK_EXTENDED_H
+ * \brief Prevent multiple inclusion of the extended benchmark interface.
+ */
 #define QSCTEST_BENCHMARK_EXTENDED_H
 
 #include "qsctestcommon.h"
@@ -86,6 +89,12 @@ void qsctest_benchmark_mlkem_run(void);
 
 /*! \brief Measure selected HQC key generation, encapsulation, and decapsulation. */
 void qsctest_benchmark_hqc_run(void);
+
+/*! \brief Measure key generation, encapsulation and verified decapsulation for all three salted FrodoKEM-SHAKE profiles.
+ * \details Runs sequentially on one thread; reports operation failures and updates suite counters.
+ * Call qsctest_benchmark_extended_summary_run for aggregate status.
+ */
+void qsctest_benchmark_frodo_run(void);
 
 /*! \brief Print outcome counts and return aggregate asymmetric benchmark status.
  * \return True if all scheduled measurements and their preflight checks succeeded.

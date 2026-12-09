@@ -123,6 +123,9 @@
     <ClCompile Include="benchmark.c">
       <Filter>Source Files\Tests</Filter>
     </ClCompile>
+    <ClCompile Include="benchmark_asymmetric.c">
+      <Filter>Source Files\Tests</Filter>
+    </ClCompile>
     <ClCompile Include="katparser.c">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
@@ -163,6 +166,9 @@
       <Filter>Source Files\Tests</Filter>
     </ClCompile>
     <ClCompile Include="ecdsa_test.c">
+      <Filter>Source Files\Tests</Filter>
+    </ClCompile>
+    <ClCompile Include="frodo_test.c">
       <Filter>Source Files\Tests</Filter>
     </ClCompile>
     <ClCompile Include="hqc_test.c">
@@ -419,6 +425,9 @@
     <ClInclude Include="benchmark.h">
       <Filter>Header Files\Tests</Filter>
     </ClInclude>
+    <ClInclude Include="benchmark_extended.h">
+      <Filter>Header Files\Tests</Filter>
+    </ClInclude>
     <ClInclude Include="katparser.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
@@ -459,6 +468,9 @@
       <Filter>Header Files\Tests</Filter>
     </ClInclude>
     <ClInclude Include="ecdsa_test.h">
+      <Filter>Header Files\Tests</Filter>
+    </ClInclude>
+    <ClInclude Include="frodo_test.h">
       <Filter>Header Files\Tests</Filter>
     </ClInclude>
     <ClInclude Include="hqc_test.h">

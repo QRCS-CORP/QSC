@@ -59,6 +59,8 @@
 #include "sphincsplus.h"
 #include "kyber.h"
 #include "hqc.h"
+#include "frodo_multi.h"
+#include "intutils.h"
 #include "memutils.h"
 #include "timerex.h"
 #include <stdio.h>
@@ -84,12 +86,12 @@
 #define QSCTEST_BENCHMARK_MAX_CALLS 16384U
 
 /*! \def QSCTEST_BENCHMARK_PUBLIC_CAPACITY
- * \brief Maximum supported key/ciphertext buffer capacity in this suite.
+ * \brief Capacity of the peer public-key buffer in bytes.
  */
 #define QSCTEST_BENCHMARK_PUBLIC_CAPACITY 16384U
 
 /*! \def QSCTEST_BENCHMARK_PRIVATE_CAPACITY
- * \brief Maximum supported private key buffer capacity in this suite.
+ * \brief Capacity of the peer private-key buffer in bytes.
  */
 #define QSCTEST_BENCHMARK_PRIVATE_CAPACITY 8192U
 
@@ -98,11 +100,11 @@
  */
 typedef struct
 {
-	uint8_t publickey[QSCTEST_BENCHMARK_PUBLIC_CAPACITY]; /*!< Active public key. */
-	uint8_t privatekey[QSCTEST_BENCHMARK_PRIVATE_CAPACITY]; /*!< Active private key. */
+	uint8_t publickey[QSC_FRODO1344_PUBLICKEY_SIZE]; /*!< Active public key, sized for the largest Frodo profile. */
+	uint8_t privatekey[QSC_FRODO1344_PRIVATEKEY_SIZE]; /*!< Active private key, sized for the largest Frodo profile. */
 	uint8_t peer_publickey[QSCTEST_BENCHMARK_PUBLIC_CAPACITY]; /*!< Peer public key. */
 	uint8_t peer_privatekey[QSCTEST_BENCHMARK_PRIVATE_CAPACITY]; /*!< Peer private key. */
-	uint8_t ciphertext[QSCTEST_BENCHMARK_PUBLIC_CAPACITY]; /*!< Encapsulated KEM ciphertext. */
+	uint8_t ciphertext[QSC_FRODO1344_CIPHERTEXT_SIZE]; /*!< KEM ciphertext, sized for the largest Frodo profile. */
 	uint8_t secret[128U]; /*!< Shared secret or operation output. */
 	uint8_t peer_secret[128U]; /*!< Comparison shared secret. */
 	uint8_t seed[192U]; /*!< Random EdDSA key generation seed. */
@@ -918,6 +920,329 @@ void qsctest_benchmark_hqc_run(void)
 	}
 }
 
+/*! \brief Generate a FrodoKEM-640-SHAKE keypair, including system RNG costs.
+ * \param ctx: Non-NULL, caller-owned workspace with sufficient key capacity.
+ * \return True on successful generation; false on RNG or allocation failure.
+ */
+static bool qsctest_asym_frodo640_keygen(qsctest_benchmark_asymmetric_context* ctx)
+{
+	return qsc_frodo640_generate_keypair(ctx->publickey, ctx->privatekey, qsc_csp_generate);
+}
+
+/*! \brief Encapsulate a FrodoKEM-640-SHAKE shared secret, including system RNG costs.
+ * \param ctx: Non-NULL workspace with a valid public key and output capacity.
+ * \return True on successful encapsulation; false on RNG or allocation failure.
+ */
+static bool qsctest_asym_frodo640_encapsulate(qsctest_benchmark_asymmetric_context* ctx)
+{
+	return qsc_frodo640_encapsulate(ctx->secret, ctx->ciphertext, ctx->publickey, qsc_csp_generate);
+}
+
+/*! \brief Decapsulate and verify a FrodoKEM-640-SHAKE shared secret.
+ * \param ctx: Non-NULL workspace with a matching private key, ciphertext and encapsulated secret.
+ * \return True on successful decapsulation with an equal shared secret; false on failure or mismatch.
+ * \details Implicit rejection does not report a ciphertext error; the secret comparison is essential.
+ */
+static bool qsctest_asym_frodo640_decapsulate(qsctest_benchmark_asymmetric_context* ctx)
+{
+	bool valid;
+
+	valid = qsc_frodo640_decapsulate(ctx->peer_secret, ctx->ciphertext, ctx->privatekey);
+
+	if (valid == true)
+	{
+		valid = qsc_intutils_verify(ctx->secret, ctx->peer_secret, QSC_FRODO640_SHAREDSECRET_SIZE) == 0;
+
+		if (valid == false)
+		{
+			qsctest_print_line("    [FAIL] FrodoKEM-640 decapsulated shared-secret mismatch");
+		}
+	}
+
+	return valid;
+}
+
+/*! \brief Measure FrodoKEM-640-SHAKE key generation, encapsulation and verified decapsulation.
+ * \details Performs an untimed randomized exchange first, then measures each operation.
+ * Uses the suite counters and console output; invoke sequentially on one thread.
+ */
+static void qsctest_asym_frodo640_run(void)
+{
+	qsctest_benchmark_asymmetric_context* ctx;
+	const char* reason;
+	bool valid;
+
+	qsctest_asym_parameter_heading(QSC_FRODO640_ALGNAME);
+	ctx = qsctest_asym_allocate();
+
+	if (ctx == NULL)
+	{
+		qsctest_asym_preflight_fail(QSC_FRODO640_ALGNAME, "workspace allocation failed");
+	}
+	else
+	{
+		reason = "key-generation or RNG failure";
+		valid = qsctest_asym_frodo640_keygen(ctx);
+
+		if (valid == true)
+		{
+			reason = "encapsulation or RNG failure";
+			valid = qsctest_asym_frodo640_encapsulate(ctx);
+		}
+
+		if (valid == true)
+		{
+			reason = "decapsulation failure or shared-secret mismatch";
+			valid = qsctest_asym_frodo640_decapsulate(ctx);
+		}
+
+		if (valid == true)
+		{
+			valid = qsctest_asym_measure("FrodoKEM-640 KeyGen", qsctest_asym_frodo640_keygen, ctx);
+
+			if (valid == true)
+			{
+				valid = qsctest_asym_measure("FrodoKEM-640 Encapsulate", qsctest_asym_frodo640_encapsulate, ctx);
+			}
+
+			if (valid == true)
+			{
+				(void)qsctest_asym_measure("FrodoKEM-640 Decapsulate", qsctest_asym_frodo640_decapsulate, ctx);
+			}
+			else
+			{
+				qsctest_print_line("    [SKIP] FrodoKEM-640 dependent measurements: previous operation failed");
+				++qsctest_benchmark_skipped;
+			}
+		}
+		else
+		{
+			qsctest_asym_preflight_fail(QSC_FRODO640_ALGNAME, reason);
+		}
+
+		qsctest_asym_free(ctx);
+	}
+}
+
+/*! \brief Generate a FrodoKEM-976-SHAKE keypair, including system RNG costs.
+ * \param ctx: Non-NULL, caller-owned workspace with sufficient key capacity.
+ * \return True on successful generation; false on RNG or allocation failure.
+ */
+static bool qsctest_asym_frodo976_keygen(qsctest_benchmark_asymmetric_context* ctx)
+{
+	return qsc_frodo976_generate_keypair(ctx->publickey, ctx->privatekey, qsc_csp_generate);
+}
+
+/*! \brief Encapsulate a FrodoKEM-976-SHAKE shared secret, including system RNG costs.
+ * \param ctx: Non-NULL workspace with a valid public key and output capacity.
+ * \return True on successful encapsulation; false on RNG or allocation failure.
+ */
+static bool qsctest_asym_frodo976_encapsulate(qsctest_benchmark_asymmetric_context* ctx)
+{
+	return qsc_frodo976_encapsulate(ctx->secret, ctx->ciphertext, ctx->publickey, qsc_csp_generate);
+}
+
+/*! \brief Decapsulate and verify a FrodoKEM-976-SHAKE shared secret.
+ * \param ctx: Non-NULL workspace with a matching private key, ciphertext and encapsulated secret.
+ * \return True on successful decapsulation with an equal shared secret; false on failure or mismatch.
+ * \details Implicit rejection does not report a ciphertext error; the secret comparison is essential.
+ */
+static bool qsctest_asym_frodo976_decapsulate(qsctest_benchmark_asymmetric_context* ctx)
+{
+	bool valid;
+
+	valid = qsc_frodo976_decapsulate(ctx->peer_secret, ctx->ciphertext, ctx->privatekey);
+
+	if (valid == true)
+	{
+		valid = qsc_intutils_verify(ctx->secret, ctx->peer_secret, QSC_FRODO976_SHAREDSECRET_SIZE) == 0;
+
+		if (valid == false)
+		{
+			qsctest_print_line("    [FAIL] FrodoKEM-976 decapsulated shared-secret mismatch");
+		}
+	}
+
+	return valid;
+}
+
+/*! \brief Measure FrodoKEM-976-SHAKE key generation, encapsulation and verified decapsulation.
+ * \details Performs an untimed randomized exchange first, then measures each operation.
+ * Uses the suite counters and console output; invoke sequentially on one thread.
+ */
+static void qsctest_asym_frodo976_run(void)
+{
+	qsctest_benchmark_asymmetric_context* ctx;
+	const char* reason;
+	bool valid;
+
+	qsctest_asym_parameter_heading(QSC_FRODO976_ALGNAME);
+	ctx = qsctest_asym_allocate();
+
+	if (ctx == NULL)
+	{
+		qsctest_asym_preflight_fail(QSC_FRODO976_ALGNAME, "workspace allocation failed");
+	}
+	else
+	{
+		reason = "key-generation or RNG failure";
+		valid = qsctest_asym_frodo976_keygen(ctx);
+
+		if (valid == true)
+		{
+			reason = "encapsulation or RNG failure";
+			valid = qsctest_asym_frodo976_encapsulate(ctx);
+		}
+
+		if (valid == true)
+		{
+			reason = "decapsulation failure or shared-secret mismatch";
+			valid = qsctest_asym_frodo976_decapsulate(ctx);
+		}
+
+		if (valid == true)
+		{
+			valid = qsctest_asym_measure("FrodoKEM-976 KeyGen", qsctest_asym_frodo976_keygen, ctx);
+
+			if (valid == true)
+			{
+				valid = qsctest_asym_measure("FrodoKEM-976 Encapsulate", qsctest_asym_frodo976_encapsulate, ctx);
+			}
+
+			if (valid == true)
+			{
+				(void)qsctest_asym_measure("FrodoKEM-976 Decapsulate", qsctest_asym_frodo976_decapsulate, ctx);
+			}
+			else
+			{
+				qsctest_print_line("    [SKIP] FrodoKEM-976 dependent measurements: previous operation failed");
+				++qsctest_benchmark_skipped;
+			}
+		}
+		else
+		{
+			qsctest_asym_preflight_fail(QSC_FRODO976_ALGNAME, reason);
+		}
+
+		qsctest_asym_free(ctx);
+	}
+}
+
+/*! \brief Generate a FrodoKEM-1344-SHAKE keypair, including system RNG costs.
+ * \param ctx: Non-NULL, caller-owned workspace with sufficient key capacity.
+ * \return True on successful generation; false on RNG or allocation failure.
+ */
+static bool qsctest_asym_frodo1344_keygen(qsctest_benchmark_asymmetric_context* ctx)
+{
+	return qsc_frodo1344_generate_keypair(ctx->publickey, ctx->privatekey, qsc_csp_generate);
+}
+
+/*! \brief Encapsulate a FrodoKEM-1344-SHAKE shared secret, including system RNG costs.
+ * \param ctx: Non-NULL workspace with a valid public key and output capacity.
+ * \return True on successful encapsulation; false on RNG or allocation failure.
+ */
+static bool qsctest_asym_frodo1344_encapsulate(qsctest_benchmark_asymmetric_context* ctx)
+{
+	return qsc_frodo1344_encapsulate(ctx->secret, ctx->ciphertext, ctx->publickey, qsc_csp_generate);
+}
+
+/*! \brief Decapsulate and verify a FrodoKEM-1344-SHAKE shared secret.
+ * \param ctx: Non-NULL workspace with a matching private key, ciphertext and encapsulated secret.
+ * \return True on successful decapsulation with an equal shared secret; false on failure or mismatch.
+ * \details Implicit rejection does not report a ciphertext error; the secret comparison is essential.
+ */
+static bool qsctest_asym_frodo1344_decapsulate(qsctest_benchmark_asymmetric_context* ctx)
+{
+	bool valid;
+
+	valid = qsc_frodo1344_decapsulate(ctx->peer_secret, ctx->ciphertext, ctx->privatekey);
+
+	if (valid == true)
+	{
+		valid = qsc_intutils_verify(ctx->secret, ctx->peer_secret, QSC_FRODO1344_SHAREDSECRET_SIZE) == 0;
+
+		if (valid == false)
+		{
+			qsctest_print_line("    [FAIL] FrodoKEM-1344 decapsulated shared-secret mismatch");
+		}
+	}
+
+	return valid;
+}
+
+/*! \brief Measure FrodoKEM-1344-SHAKE key generation, encapsulation and verified decapsulation.
+ * \details Performs an untimed randomized exchange first, then measures each operation.
+ * Uses the suite counters and console output; invoke sequentially on one thread.
+ */
+static void qsctest_asym_frodo1344_run(void)
+{
+	qsctest_benchmark_asymmetric_context* ctx;
+	const char* reason;
+	bool valid;
+
+	qsctest_asym_parameter_heading(QSC_FRODO1344_ALGNAME);
+	ctx = qsctest_asym_allocate();
+
+	if (ctx == NULL)
+	{
+		qsctest_asym_preflight_fail(QSC_FRODO1344_ALGNAME, "workspace allocation failed");
+	}
+	else
+	{
+		reason = "key-generation or RNG failure";
+		valid = qsctest_asym_frodo1344_keygen(ctx);
+
+		if (valid == true)
+		{
+			reason = "encapsulation or RNG failure";
+			valid = qsctest_asym_frodo1344_encapsulate(ctx);
+		}
+
+		if (valid == true)
+		{
+			reason = "decapsulation failure or shared-secret mismatch";
+			valid = qsctest_asym_frodo1344_decapsulate(ctx);
+		}
+
+		if (valid == true)
+		{
+			valid = qsctest_asym_measure("FrodoKEM-1344 KeyGen", qsctest_asym_frodo1344_keygen, ctx);
+
+			if (valid == true)
+			{
+				valid = qsctest_asym_measure("FrodoKEM-1344 Encapsulate", qsctest_asym_frodo1344_encapsulate, ctx);
+			}
+
+			if (valid == true)
+			{
+				(void)qsctest_asym_measure("FrodoKEM-1344 Decapsulate", qsctest_asym_frodo1344_decapsulate, ctx);
+			}
+			else
+			{
+				qsctest_print_line("    [SKIP] FrodoKEM-1344 dependent measurements: previous operation failed");
+				++qsctest_benchmark_skipped;
+			}
+		}
+		else
+		{
+			qsctest_asym_preflight_fail(QSC_FRODO1344_ALGNAME, reason);
+		}
+
+		qsctest_asym_free(ctx);
+	}
+}
+
+/*! \brief Benchmark all three salted FrodoKEM-SHAKE parameter sets.
+ * \details Runs each profile directly and sequentially; includes system RNG for keygen/encapsulation
+ * and shared-secret verification for decapsulation. Uses the existing suite counters; not thread-safe.
+ */
+void qsctest_benchmark_frodo_run(void)
+{
+	qsctest_asym_frodo640_run();
+	qsctest_asym_frodo976_run();
+	qsctest_asym_frodo1344_run();
+}
+
 /*! \brief Print completed/failed/skipped operation measurements.
  * \return True if all scheduled asymmetric measurements and preflight checks succeeded.
  * \details Counts exclude the existing symmetric benchmark functions.
@@ -930,7 +1255,7 @@ bool qsctest_benchmark_extended_summary_run(void)
 	(void)snprintf(line, sizeof(line), "  Completed: %zu  Failed: %zu  Skipped groups: %zu", qsctest_benchmark_passed, qsctest_benchmark_failed, qsctest_benchmark_skipped);
 	qsctest_print_line(line);
 	qsctest_print_line("  Statistic: median of 7 independent samples, microseconds per operation.");
-	qsctest_print_line("  Scope: selected compile-time algorithm variants; one thread.");
+	qsctest_print_line("  Scope: scheduled algorithm variants; one thread.");
 	qsctest_print_line("");
 
 	return qsctest_benchmark_failed == 0U && qsctest_benchmark_passed > 0U;

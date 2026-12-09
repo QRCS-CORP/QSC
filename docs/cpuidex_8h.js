@@ -11,5 +11,6 @@ var cpuidex_8h =
       [ "qsc_cpuid_hygion", "cpuidex_8h.html#adba4ec2b3eb53db1f9edff8a14bb4295aeebe5803668d49dc6f269fc2d4b3f3f1", null ]
     ] ],
     [ "qsc_cpuidex_features_set", "cpuidex_8h.html#a14f95329ccbe44af10c15e49f225ac77", null ],
+    [ "qsc_cpuidex_features_set_cached", "cpuidex_8h.html#a201a84cd72703dfe052304deab0a8461", null ],
     [ "qsc_cpuidex_print_stats", "cpuidex_8h.html#a0e7399fc38fb95dab648e2a2d165dba5", null ]
 ];

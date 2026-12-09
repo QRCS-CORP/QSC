@@ -1,11 +1,13 @@
 var encoding_8h =
 [
     [ "qsc_encoding_ber_element", "structqsc__encoding__ber__element.html", "structqsc__encoding__ber__element" ],
+    [ "qsc_encoding_base64_stream_state", "structqsc__encoding__base64__stream__state.html", "structqsc__encoding__base64__stream__state" ],
     [ "QSC_BER_ENCODING_INDEFINITE_LENGTH", "encoding_8h.html#a7edb5c5817b6ff0978c5df8c52d407b9", null ],
     [ "QSC_ENCODING_BER_CLASS_APPLICATION", "encoding_8h.html#a97a73966e3f60b54835f1298970caaa2", null ],
     [ "QSC_ENCODING_BER_CLASS_CONTEXT_SPECIFIC", "encoding_8h.html#a7e17daa85942b13f18abb628cdb7227e", null ],
     [ "QSC_ENCODING_BER_CLASS_PRIVATE", "encoding_8h.html#a52fbfd11405dfd465b87d72fc88fafb9", null ],
     [ "QSC_ENCODING_BER_CLASS_UNIVERSAL", "encoding_8h.html#a7f5765fec4c6cb7edeab58601ace82a8", null ],
+    [ "qsc_encoding_base64_stream_state", "encoding_8h.html#ac2c2fb9efc77f40226a98067cee4e9ce", null ],
     [ "qsc_encoding_ber_element", "encoding_8h.html#a468c47da97c3643dc18af7769dd02d9c", null ],
     [ "qsc_encoding_ber_asn1_tag_t", "encoding_8h.html#ac0869f1cf3c3bf545684a9764726990f", [
       [ "BER_ASN1_EOC", "encoding_8h.html#ac0869f1cf3c3bf545684a9764726990fa7d6a67fa2fb5bf665b69487a987d240b", null ],
@@ -38,22 +40,28 @@ var encoding_8h =
       [ "BER_ASN1_CHARACTER_STRING", "encoding_8h.html#ac0869f1cf3c3bf545684a9764726990fa3c34928bf689b5b948904e0689b529cb", null ],
       [ "BER_ASN1_BMP_STRING", "encoding_8h.html#ac0869f1cf3c3bf545684a9764726990fa98573539510ec1673102dbde0ec252b9", null ]
     ] ],
-    [ "encoding_ber_free_element", "encoding_8h.html#a6e69b6c4d0c11a12c1acfc4b46ec498e", null ],
-    [ "qsc_encoding_base64_decode", "encoding_8h.html#a75622d4b5e57e76145104740fde15537", null ],
+    [ "qsc_encoding_base64_decode", "encoding_8h.html#af90f712432308c7fa0c8bf5c7d9862f3", null ],
     [ "qsc_encoding_base64_decoded_size", "encoding_8h.html#a1f1b3619a303cb21420f4fb577ad8931", null ],
-    [ "qsc_encoding_base64_encode", "encoding_8h.html#ac5c72ed8050ae2a1c75b040fe9f6ea31", null ],
+    [ "qsc_encoding_base64_encode", "encoding_8h.html#ac3ffe061b2a74e351c8950c852f87de4", null ],
     [ "qsc_encoding_base64_encoded_size", "encoding_8h.html#abac998b554e0d284bd3835ed916bc646", null ],
     [ "qsc_encoding_base64_is_valid_char", "encoding_8h.html#a90237c5b55449dc53f7716376cb3f2a9", null ],
+    [ "qsc_encoding_base64_stream_decode_final", "encoding_8h.html#ae28cfb75ba510a57c939f01b3c3690fe", null ],
+    [ "qsc_encoding_base64_stream_decode_update", "encoding_8h.html#a59942543a609fd75d7ddad0d02596e5c", null ],
+    [ "qsc_encoding_base64_stream_encode_final", "encoding_8h.html#aebcc43890683d080e24b1e90bf75475c", null ],
+    [ "qsc_encoding_base64_stream_encode_update", "encoding_8h.html#aecfc2c2c8c55959fc9b1175e05e177cf", null ],
+    [ "qsc_encoding_base64_stream_initialize", "encoding_8h.html#a88fcfc68e64d18d33a3c1e6e0bba6209", null ],
     [ "qsc_encoding_ber_decode_element", "encoding_8h.html#a161416a0ccf7de5558f13dd750d3ad61", null ],
     [ "qsc_encoding_ber_decode_length", "encoding_8h.html#a3a70bd4b29b4d99ee872969ad3d35837", null ],
     [ "qsc_encoding_ber_decode_tag", "encoding_8h.html#a960badcdee3593ac09b4aae1f06128bd", null ],
     [ "qsc_encoding_ber_encode_element", "encoding_8h.html#a2d37b30c6299030ae7e8fba1869140c7", null ],
     [ "qsc_encoding_ber_encode_length", "encoding_8h.html#a5198d469f8c69196957c401d50f1fdd8", null ],
     [ "qsc_encoding_ber_encode_tag", "encoding_8h.html#aeab3fea4654dc2ac4addaee64004911f", null ],
+    [ "qsc_encoding_ber_free_element", "encoding_8h.html#aba80377a1771a92c3e732af6ded5a11a", null ],
     [ "qsc_encoding_der_decode_element", "encoding_8h.html#aef3231ebce6341caf692eebe26133eb4", null ],
     [ "qsc_encoding_der_encode_element", "encoding_8h.html#a1f664f75b36419950b70c294ec68c5bf", null ],
+    [ "qsc_encoding_der_validate", "encoding_8h.html#af49bc8d2446b95be700e0295af65a07e", null ],
     [ "qsc_encoding_hex_decode", "encoding_8h.html#acf05d2c4d111b68bdbdcd6f7edb13413", null ],
     [ "qsc_encoding_hex_encode", "encoding_8h.html#a561c069de04e3090405ca25663bcd840", null ],
-    [ "qsc_encoding_pem_decode", "encoding_8h.html#af8a71dc19fc839b257d1185a7ebba246", null ],
-    [ "qsc_encoding_pem_encode", "encoding_8h.html#ad83e64eb319de6dbe7bba1fa6ed2e459", null ]
+    [ "qsc_encoding_pem_decode", "encoding_8h.html#a4e83055607fc4e2050152ff200ea667e", null ],
+    [ "qsc_encoding_pem_encode", "encoding_8h.html#a36d1cb23e3f1e1edba3ea40a53f3be6a", null ]
 ];
