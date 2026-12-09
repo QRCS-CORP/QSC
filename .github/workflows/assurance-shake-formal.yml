@@ -1,13 +1,5 @@
 name: QSA-01B formal verification
 on:
-  push:
-    branches: ['assurance/qsa-01b-shake']
-    paths:
-      - 'Assurance/Common/Runners/formal.py'
-      - 'Assurance/Components/SHAKE/formal.json'
-      - 'Assurance/Components/SHAKE/Harness/shake_formal.c'
-      - 'Assurance/Components/SHAKE/Harness/shake_ct.c'
-      - '.github/workflows/assurance-shake-formal.yml'
   workflow_dispatch:
     inputs:
       target_ids:
