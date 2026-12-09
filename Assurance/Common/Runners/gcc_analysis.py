@@ -174,9 +174,15 @@ def main():
         for tool in (cc,gcov,"objdump"):
             execute([tool,"--version"],tool+"-version")
         execute([sys.executable,str(ROOT/profile["reference"])],"reference")
-        stage("QSC-SHA3-STATIC-001",static_analysis)
-        stage("QSC-SHA3-COV-001",coverage)
-        stage("QSC-SHA3-BINARY-001",binary_analysis)
+        prefix = "QSC-" + spec["component"].upper()
+        if spec["static_sources"]:
+            stage(prefix+"-STATIC-001",static_analysis)
+        elif spec.get("inherited_static"):
+            record["inherited_static"] = spec["inherited_static"]
+        else:
+            raise RuntimeError("Missing static-analysis scope or inherited evidence")
+        stage(prefix+"-COV-001",coverage)
+        stage(prefix+"-BINARY-001",binary_analysis)
         statuses = [s["status"] for s in record["stages"].values()]
         record["status"] = "executed_review_pending" if not any(s in ("blocked","symbol_gap","coverage_gap") for s in statuses) else "incomplete"
     except Exception as exc:

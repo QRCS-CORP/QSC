@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "profile": "Assurance/Components/SHAKE/profile.json",
+  "baseline_workflow_run": 48189843907,
+  "baseline_artifact": 16232081253,
+  "static_sources": [],
+  "inherited_static": {
+    "source": "sha3.c",
+    "run_id": 48189843907,
+    "artifact_id": 16232081253,
+    "scope": "unchanged GCC scalar translation unit"
+  },
+  "coverage_source": "sha3.c",
+  "coverage_symbols": [
+    "qsc_shake128_compute",
+    "qsc_shake256_compute",
+    "qsc_shake512_compute",
+    "qsc_shake_initialize",
+    "qsc_shake_squeezeblocks",
+    "qsc_keccak_incremental_absorb",
+    "qsc_keccak_incremental_finalize",
+    "qsc_keccak_incremental_squeeze",
+    "qsc_shake_128x4",
+    "qsc_shake_128x8",
+    "qsc_shake_256x4",
+    "qsc_shake_256x8",
+    "qsc_shake_512x4",
+    "qsc_shake_512x8"
+  ],
+  "binary_symbols": [
+    "qsc_shake128_compute",
+    "qsc_shake256_compute",
+    "qsc_shake512_compute",
+    "qsc_shake_initialize",
+    "qsc_shake_squeezeblocks",
+    "qsc_keccak_incremental_absorb",
+    "qsc_keccak_incremental_finalize",
+    "qsc_keccak_incremental_squeeze",
+    "qsc_shake_128x4",
+    "qsc_shake_128x8",
+    "qsc_shake_256x4",
+    "qsc_shake_256x8",
+    "qsc_shake_512x4",
+    "qsc_shake_512x8"
+  ],
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ]
+}

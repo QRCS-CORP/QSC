@@ -83,7 +83,7 @@ def main():
     finally:
         record['artifacts'] = {p.name:sha(p) for p in sorted(out.iterdir()) if p.is_file()}
         (out/'results.json').write_text(json.dumps(record,indent=2)+'\n')
-        lines = ['# QSA-01A execution summary','','Status: '+record['status'],'','Source: '+record['source_commit'],'','Scope: GCC scalar functional and sanitizer campaign only.','']
+        lines = ['# '+profile['component']+' execution summary','','Status: '+record['status'],'','Source: '+record['source_commit'],'','Scope: GCC scalar functional and sanitizer campaign only.','']
         for item in record['runs']:
             lines += ['## '+item['mode'],'','Status: '+item['status'],'']
             lines += [f"- {c['id']}: {c['result']} — {c['name']}" for c in item['cases']]
