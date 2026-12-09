@@ -1,12 +1,15 @@
 """Execute scoped CBMC or BINSEC campaigns with qualified controls and evidence."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 from pathlib import Path
 import platform
 import re
+import signal
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,6 +25,13 @@ def main():
     profile = json.loads((ROOT/spec["profile"]).read_text())
     mode = sys.argv[2]
     config = spec[mode]
+    registered = config["tests"]
+    selected_ids = set(os.environ.get("QSA_BINSEC_TARGETS", "").split()) if mode=="binsec" else set()
+    target_ids = {t[0] for t in registered[2:]}
+    if not selected_ids <= target_ids:
+        raise ValueError("Unknown or non-target test ID: "+", ".join(sorted(selected_ids-target_ids)))
+    tests = registered[:2]+[t for t in registered[2:] if not selected_ids or t[0] in selected_ids]
+    partial = len(tests)!=len(registered)
     out = Path(sys.argv[3]).resolve()
     out.mkdir(parents=True, exist_ok=False)
     source = ROOT/"Source/QSC"
@@ -32,7 +42,9 @@ def main():
               "workflow_run_attempt":os.getenv("GITHUB_RUN_ATTEMPT"),
               "timestamp":datetime.now(timezone.utc).isoformat(),"environment":platform.platform(),
               "architecture":"x86_64","backend":"scalar","harness_sha256":sha(harness),
-              "status":"blocked","commands":[],"tests":[]}
+              "status":"blocked","commands":[],"tests":[],
+              "registered_targets":sorted(target_ids),"selected_targets":[t[0] for t in tests[2:]],
+              "selection_scope":"subset" if partial else "complete"}
     env = os.environ.copy()
     env.update(LC_ALL="C", TERM="dumb", NO_COLOR="1")
 
@@ -41,12 +53,29 @@ def main():
         err = out/(name+".stderr")
         item = {"argv":args,"cwd":str(out),"log":log.name,"stderr":err.name,"exit_code":None}
         record["commands"].append(item)
+        started = time.monotonic()
+        print(f"[START] {name}; timeout {timeout}s",flush=True)
         with log.open("wb") as f, err.open("wb") as e:
-            try:
-                p = subprocess.run(args,cwd=out,stdout=f,stderr=e,timeout=timeout,check=False,env=env)
-                item["exit_code"] = p.returncode
-            except subprocess.TimeoutExpired:
-                item["status"] = "timeout"
+            with subprocess.Popen(args,cwd=out,stdout=f,stderr=e,env=env,start_new_session=True) as proc:
+                while True:
+                    remaining = timeout-(time.monotonic()-started)
+                    try:
+                        item["exit_code"] = proc.wait(timeout=max(0,min(30,remaining)))
+                        break
+                    except subprocess.TimeoutExpired:
+                        if remaining<=30:
+                            try:
+                                os.killpg(proc.pid,signal.SIGKILL)
+                            except ProcessLookupError:
+                                pass
+                            proc.wait()
+                            item["status"]="timeout"
+                            break
+                        print(f"[RUNNING] {name}; elapsed {time.monotonic()-started:.0f}s; "
+                              f"stdout {log.stat().st_size} bytes, stderr {err.stat().st_size} bytes",flush=True)
+        item["elapsed_seconds"] = round(time.monotonic()-started,3)
+        print(f"[DONE] {name}; {item.get('status','exit')} {item['exit_code']}; "
+              f"elapsed {item['elapsed_seconds']:.1f}s",flush=True)
         return item,log,err
 
     def require(args,name):
@@ -163,6 +192,14 @@ def main():
             result["tool_diagnostic"] = (err.read_text(errors="replace") or log.read_text(errors="replace"))[-2000:]
         return result
 
+
+    def retain_test(result):
+        """Retain each completed target independently of the campaign aggregate."""
+        path = out/(result["id"]+".result.json")
+        path.write_text(json.dumps(result,indent=2)+"\n")
+        print(f"[RESULT] {result['id']}: {result['status']}",flush=True)
+        return result
+
     try:
         if platform.system()!="Linux" or platform.machine()!="x86_64":
             raise RuntimeError("Unsupported runner")
@@ -174,8 +211,8 @@ def main():
                 raise RuntimeError("Unexpected CBMC version")
             require(["gcc","--version"],"preprocessor-version")
             record["verification_scope"]=config.get("verification_scope","C model: arbitrary 1600-bit states, valid allocated buffers, fixed 24 rounds; initialize/dispose all documented fields; standard and explicit bounds, pointer, signed arithmetic and shift checks")
-            for test in config["tests"]:
-                record["tests"].append(cbmc_test(test))
+            for test in tests:
+                record["tests"].append(retain_test(cbmc_test(test)))
         elif mode=="binsec":
             version,err=require(["binsec","-version"],"binsec-version")
             if config["version"] not in (version.read_text()+err.read_text()):
@@ -189,14 +226,23 @@ def main():
             require(["objdump","-d","-w",str(binary)],"binary-disassembly")
             record["verification_scope"]=config.get("verification_scope","Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point")
             runtime_init = runtime_dispatch(binary) if config.get("capture_runtime_dispatch") else ""
-            for test in config["tests"]:
-                record["tests"].append(binsec_test(test,binary,runtime_init))
+            for test in tests[:2]:
+                record["tests"].append(retain_test(binsec_test(test,binary,runtime_init)))
+            workers = min(int(os.environ.get("QSA_BINSEC_WORKERS","1")),len(os.sched_getaffinity(0)),len(tests)-2)
+            if workers<1:
+                raise RuntimeError("Invalid BINSEC worker count")
+            record["target_workers"]=workers
+            def run_target(test):
+                return retain_test(binsec_test(test,binary,runtime_init))
+            print(f"[CAMPAIGN] {len(tests)-2} targets; {workers} independent workers",flush=True)
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                record["tests"].extend(pool.map(run_target,tests[2:]))
         else:
             raise RuntimeError("Unknown mode")
         controls = record["tests"][:2]
         targets = record["tests"][2:]
         record["controls_qualified"]=len(controls)==2 and all(t["status"]=="control_qualified" for t in controls)
-        record["status"]="verified" if record["controls_qualified"] and targets and all(t["status"]=="verified" for t in targets) else "review_required"
+        record["status"]=("selected_verified" if partial else "verified") if record["controls_qualified"] and targets and len(targets)==len(tests)-2 and all(t["status"]=="verified" for t in targets) else "review_required"
     except Exception as exc:
         record["error"]=str(exc)
     finally:
@@ -209,7 +255,7 @@ def main():
         (out/"README.md").write_text("\n".join(lines)+"\n")
         (out/"SHA256SUMS").write_text("".join(sha(p)+"  "+p.name+"\n" for p in sorted(out.iterdir()) if p.is_file() and p.name!="SHA256SUMS"))
         print(json.dumps({k:record[k] for k in ("status","engine","source_commit","tests","controls_qualified","error") if k in record},indent=2))
-    return 0 if record["status"]=="verified" else 1
+    return 0 if record["status"] in ("verified","selected_verified") else 1
 
 
 if __name__=="__main__":

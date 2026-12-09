@@ -9,11 +9,23 @@ on:
       - 'Assurance/Components/SHAKE/Harness/shake_ct.c'
       - '.github/workflows/assurance-shake-formal.yml'
   workflow_dispatch:
+    inputs:
+      target_ids:
+        description: "Space-separated BINSEC target IDs; empty selects all"
+        required: false
+        default: ""
+        type: string
+      workers:
+        description: "Maximum concurrent BINSEC target processes"
+        required: false
+        default: "2"
+        type: choice
+        options: ["1", "2"]
 permissions:
   contents: read
 jobs:
   cbmc:
-    if: github.ref == 'refs/heads/assurance/qsa-01b-shake'
+    if: github.ref == 'refs/heads/assurance/qsa-01b-shake' && (github.event_name != 'workflow_dispatch' || inputs.target_ids == '')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
@@ -67,6 +79,9 @@ jobs:
           opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
           opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
       - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: ${{ inputs.target_ids || '' }}
+          QSA_BINSEC_WORKERS: ${{ inputs.workers || '2' }}
         run: opam exec --switch=qsa -- python3 Assurance/Common/Runners/formal.py Assurance/Components/SHAKE/formal.json binsec "$RUNNER_TEMP/qsa-binsec"
       - name: Retain BINSEC evidence
         if: always()
