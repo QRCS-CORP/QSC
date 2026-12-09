@@ -1,0 +1,43 @@
+name: QSA-01E consolidated Keccak evidence
+on:
+  push:
+    branches: ['assurance/qsa-01e-keccak']
+    paths: ['.github/workflows/assurance-keccak-archive.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/assurance/qsa-01e-keccak'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate, reconcile and package accepted evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Assurance/Common/Runners/package_keccak.py Assurance/Components/KECCAK/Evidence/manifest.json "$RUNNER_TEMP/qsa-keccak"
+      - name: Retain consolidated archive
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01e-keccak-evidence-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/qsa-keccak/qsa01e-keccak-evidence.tar.gz
+            ${{ runner.temp }}/qsa-keccak/qsa01e-keccak-evidence.tar.gz.sha256
+            ${{ runner.temp }}/qsa-keccak/archive-index.json
+          if-no-files-found: error
+      - name: Prepare durable draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create assurance-qsa-01e-gcc14-scalar-9f152147 \
+            "$RUNNER_TEMP/qsa-keccak/qsa01e-keccak-evidence.tar.gz" \
+            "$RUNNER_TEMP/qsa-keccak/qsa01e-keccak-evidence.tar.gz.sha256" \
+            "$RUNNER_TEMP/qsa-keccak/archive-index.json" \
+            --repo QRCS-CORP/QSC --draft --target "$GITHUB_SHA" \
+            --title "QSA-01E Keccak-family scalar assurance evidence" \
+            --notes "QSC source 9f152147ba5cec62b443753dad9df3e1886da880. GCC 14.2.0 Linux x86-64 scalar. All registered qualification campaigns accepted. QRCS publication approval pending."
