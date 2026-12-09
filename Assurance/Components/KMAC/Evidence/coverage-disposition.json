@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "run_id": 48250534775,
+  "artifact_id": 16258364340,
+  "functions_hit": 19,
+  "functions_total": 19,
+  "lines_hit": 336,
+  "lines_total": 339,
+  "branches_hit": 385,
+  "branches_total": 732,
+  "unexecuted_lines": [
+    1316,
+    1317,
+    1318
+  ],
+  "dispositions": [
+    {
+      "source": "Source/QSC/sha3.c",
+      "function": "qsc_keccak_finalize",
+      "lines": [
+        1316,
+        1317,
+        1318
+      ],
+      "classification": "alternate_domain",
+      "rationale": "High-bit domain suffix at the final rate byte requires an extra permutation. KMAC domain suffix 0x04 has no high bit; the generic alternate-domain path is outside the KMAC profile."
+    }
+  ],
+  "raw_denominators_preserved": true
+}
