@@ -226,6 +226,18 @@ def main():
             require(["objdump","-d","-w",str(binary)],"binary-disassembly")
             record["verification_scope"]=config.get("verification_scope","Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point")
             runtime_init = runtime_dispatch(binary) if config.get("capture_runtime_dispatch") else ""
+            abi = config.get("x86_64_abi")
+            if abi is not None:
+                fs_base = int(abi["fs_base"], 0)
+                guard_offset = int(abi["stack_guard_offset"], 0)
+                guard = int(abi["public_stack_guard"], 0)
+                if fs_base != 0x600000000000 or guard_offset != 0x28 or not 0 <= guard < 2**64:
+                    raise RuntimeError("Unexpected x86-64 TLS model configuration")
+                runtime_init += f"fs_base := {fs_base:#018x}\n"
+                runtime_init += f"@[{fs_base+guard_offset:#018x}, 8] := {guard:#018x}\n"
+                runtime_init += "df := 0\n"
+                record["x86_64_abi"] = abi
+                print("[ABI] Concrete disjoint TLS base; initialized public stack guard; DF=0", flush=True)
             for test in tests[:2]:
                 record["tests"].append(retain_test(binsec_test(test,binary,runtime_init)))
             workers = min(int(os.environ.get("QSA_BINSEC_WORKERS","1")),len(os.sched_getaffinity(0)),len(tests)-2)
