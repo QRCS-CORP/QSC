@@ -42,7 +42,7 @@ jobs:
           opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
       - name: Execute relational binary verification
         env:
-          QSA_BINSEC_TARGETS: ${{ github.event_name == 'push' && 'QSC-KMAC-CT-002 QSC-KMAC-CT-008' || inputs.target_ids || '' }}
+          QSA_BINSEC_TARGETS: ${{ github.event_name == 'push' && 'QSC-KMAC-CT-001 QSC-KMAC-CT-003 QSC-KMAC-CT-004 QSC-KMAC-CT-005 QSC-KMAC-CT-006 QSC-KMAC-CT-007' || inputs.target_ids || '' }}
           QSA_BINSEC_WORKERS: ${{ inputs.workers || '2' }}
         run: opam exec --switch=qsa -- python3 Assurance/Common/Runners/formal.py Assurance/Components/KMAC/formal.json binsec "$RUNNER_TEMP/qsa-binsec"
       - name: Retain BINSEC evidence
