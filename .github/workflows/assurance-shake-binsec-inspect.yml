@@ -1,0 +1,80 @@
+name: QSA-01B retained BINSEC result inspection
+on:
+  push:
+    branches: ['assurance/qsa-01b-shake']
+    paths: ['.github/workflows/assurance-shake-binsec-inspect.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/assurance/qsa-01b-shake'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify retained archive identity and extract primary findings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api repos/QRCS-CORP/QSC/actions/artifacts/16248189401/zip > binsec.zip
+          echo '09b491628e130ad5a66fd947b7dd734d19a2f92fda26eb8cfd8a7a838ef675ac  binsec.zip' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import re
+          import zipfile
+
+          with zipfile.ZipFile("binsec.zip") as archive:
+              names = archive.namelist()
+              path = next(n for n in names if n.endswith("/results.json"))
+              root = path.rsplit("/", 1)[0] + "/"
+              def read(name):
+                  return archive.read(root + name)
+              result = json.loads(read("results.json"))
+              assert result["source_commit"] == "9f152147ba5cec62b443753dad9df3e1886da880"
+              assert str(result["workflow_run_id"]) == "48218942625"
+              for name, digest in result["artifacts"].items():
+                  assert hashlib.sha256(read(name)).hexdigest() == digest, name
+              print("Primary result and file identities verified.")
+              print("Executable SHA-256:",result["binary_sha256"])
+              print("Runtime dispatch:", json.dumps(result.get("runtime_dispatch", {})))
+              if root+"runtime-dispatch.json" in names:
+                  dispatch = json.loads(read("runtime-dispatch.json"))
+                  for entry in dispatch:
+                      if entry["kind"] == "dispatch":
+                          print("Runtime dispatch:",hex(entry["address"]),entry["target"])
+              disasm = read("binary-disassembly.log").decode(errors="replace").splitlines()
+              for test in result["tests"]:
+                  if test["id"].endswith(("CT-003","CT-007")):
+                      print("\nTARGET",test["id"],test["entry"],test["tool_status"])
+                      for suffix in (".log",".stderr",".toml"):
+                          data = read(test["id"]+suffix).decode(errors="replace")
+                          if suffix == ".toml":
+                              print(data[:18000])
+                              continue
+                          lines = data.splitlines()
+                          relevant = [i for i,line in enumerate(lines) if re.search(r"leak|insecure|counterexample|incomplete|error|warning|visited path|checks pass",line,re.I)]
+                          selected = set(range(min(12,len(lines)))) | set(range(max(0,len(lines)-45),len(lines)))
+                          for i in relevant:
+                              selected.update(range(max(0,i-4),min(len(lines),i+10)))
+                          for i in sorted(selected)[:240]:
+                              print(lines[i][:1200])
+                          addresses = set()
+                          for i in relevant:
+                              for token in re.findall(r"0x[0-9a-fA-F]+",lines[i]):
+                                  addresses.add(int(token,16))
+                          matches = []
+                          for i,line in enumerate(disasm):
+                              match = re.match(r"\s*([0-9a-fA-F]+):\s",line)
+                              if match and int(match[1],16) in addresses:
+                                  matches.append(i)
+                          for i in matches[:12]:
+                              header = next((disasm[j] for j in range(i,-1,-1) if re.match(r"^[0-9a-f]+ <.*>:$",disasm[j])),"")
+                              print("Instruction context:",header)
+                              print("\n".join(disasm[max(0,i-12):i+9]))
+              print("Retained inspection complete.")
+          PY
