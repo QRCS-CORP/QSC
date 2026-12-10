@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -34,7 +34,7 @@ jobs:
         run: python3 Assurance/Common/Runners/gcc_timing.py Assurance/Components/AES/timing.json "$RUNNER_TEMP/qsa03-timing" "$RUNNER_TEMP" "$RUNNER_TEMP/dudect"
       - name: Retain evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qsa03-gcc-timing-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qsa03-timing/
