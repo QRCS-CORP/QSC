@@ -1,0 +1,173 @@
+name: QSA-03B AES final extended qualification
+on:
+  push:
+    branches: ['assurance/qsa-03-aes']
+    paths:
+      - '.github/workflows/assurance-aes-extended.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-03-aes'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, os: ubuntu-24.04}
+          - {compiler: gcc, backend: aesni, os: ubuntu-24.04}
+          - {compiler: gcc, backend: vaes256, os: ubuntu-24.04}
+          - {compiler: gcc, backend: vaes512, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, os: ubuntu-24.04}
+          - {compiler: clang, backend: aesni, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes256, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes512, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm, os: ubuntu-24.04-arm}
+          - {compiler: msvc, backend: scalar, os: windows-2022}
+    name: '${{ matrix.compiler }}-${{ matrix.backend }} functional, sanitizer and binary'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Linux compiler and reference backend
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils python3-cryptography
+      - name: Execute Linux profile
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 Assurance/Extensions/AES/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' "$RUNNER_TEMP/qsa03b"
+      - name: Execute Windows MSVC profile
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python -m pip install cryptography==46.0.4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Assurance/Extensions/AES/qualify.py msvc scalar "$env:RUNNER_TEMP/qsa03b"
+          exit $LASTEXITCODE
+      - name: Retain profile evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa03b-${{ matrix.compiler }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa03b/
+          if-no-files-found: warn
+  timing:
+    if: github.ref == 'refs/heads/assurance/qsa-03-aes'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, variant: hkdf}
+          - {compiler: clang, backend: scalar, variant: hkdf}
+          - {compiler: gcc, backend: aesni, variant: kmac}
+          - {compiler: gcc, backend: vaes256, variant: kmac}
+          - {compiler: gcc, backend: vaes512, variant: kmac}
+          - {compiler: clang, backend: aesni, variant: kmac}
+          - {compiler: clang, backend: vaes256, variant: kmac}
+          - {compiler: clang, backend: vaes512, variant: kmac}
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.variant }} timing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned dudect
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Run selected new timing targets
+        run: /usr/bin/python3 Assurance/Extensions/AES/timing_extended.py Assurance/Components/AES/timing.json "$RUNNER_TEMP/qsa03b-timing" "$RUNNER_TEMP" "$RUNNER_TEMP/dudect" '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.variant }}'
+      - name: Retain timing evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa03b-timing-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.variant }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa03b-timing/
+          if-no-files-found: warn
+  cbmc:
+    if: github.ref == 'refs/heads/assurance/qsa-03-aes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC 6.8.0 and GCC 14 preprocessor
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute C-model verification
+        env:
+          QSA_CBMC_TARGETS: ''
+        run: python3 Assurance/Extensions/AES/formal_extended.py Assurance/Extensions/AES/formal_hkdf.json cbmc "$RUNNER_TEMP/qsa-cbmc"
+      - name: Retain CBMC evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa03b-hkdf-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: warn
+
+  binsec:
+    if: github.ref == 'refs/heads/assurance/qsa-03-aes' 
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: ''
+          QSA_BINSEC_WORKERS: '2'
+        run: opam exec --switch=qsa -- python3 Assurance/Extensions/AES/formal_extended.py Assurance/Extensions/AES/formal_hkdf.json binsec "$RUNNER_TEMP/qsa-binsec"
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa03b-hkdf-binsec-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: warn
+
