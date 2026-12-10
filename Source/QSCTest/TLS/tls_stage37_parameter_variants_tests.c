@@ -57,7 +57,7 @@
 #include "ecdsap521.h"
 #include "eddsa25519.h"
 #include "eddsa448.h"
-#include "mldsa.h"
+#include "dilithium.h"
 #include "memutils.h"
 #include "tlsgroups.h"
 #include "tlslimits.h"
@@ -126,7 +126,7 @@ static bool stage37_signature_roundtrip(qsc_tls_signature_scheme scheme)
 	qsc_tls_signer_default_context signer;
 	qsc_tls_certificate_view view;
 	uint8_t privatekey[QSC_TLS_MAX_SIGNING_PRIVATE_KEY_SIZE] = { 0U };
-	uint8_t publickey[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
+	uint8_t publickey[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
 	uint8_t signature[QSC_TLS_CERTIFICATE_VERIFY_MAX_SIGNATURE_SIZE] = { 0U };
 	uint8_t input[48U] = { 0U };
 	uint8_t p256seed[32U] = { 1U };
@@ -171,17 +171,17 @@ static bool stage37_signature_roundtrip(qsc_tls_signature_scheme scheme)
 		}
 		case qsc_tls_sig_mldsa44:
 		{
-			res = qsc_mldsa44_generate_keypair(publickey, privatekey, qsc_csp_generate);
+			res = qsc_dilithium44_generate_keypair(publickey, privatekey, qsc_csp_generate);
 			break;
 		}
 		case qsc_tls_sig_mldsa65:
 		{
-			res = qsc_mldsa65_generate_keypair(publickey, privatekey, qsc_csp_generate);
+			res = qsc_dilithium65_generate_keypair(publickey, privatekey, qsc_csp_generate);
 			break;
 		}
 		case qsc_tls_sig_mldsa87:
 		{
-			res = qsc_mldsa87_generate_keypair(publickey, privatekey, qsc_csp_generate);
+			res = qsc_dilithium87_generate_keypair(publickey, privatekey, qsc_csp_generate);
 			break;
 		}
 		default:

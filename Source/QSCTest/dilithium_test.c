@@ -55,7 +55,6 @@
 #include "nistrng.h"
 #include "testutils.h"
 #include "dilithium.h"
-#include "mldsa.h"
 #include "intutils.h"
 #include "sha2.h"
 #include "memutils.h"
@@ -176,13 +175,13 @@ static bool qsctest_mldsa_kat_verify(const char* path, size_t pkbytes, size_t sk
 {
     uint8_t msg[TEST_MESSAGE_LEN] = { 0U };
     uint8_t knownmsg[TEST_MESSAGE_LEN] = { 0U };
-    uint8_t pk[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
-    uint8_t knownpk[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
-    uint8_t sk[QSC_MLDSA87_PRIVATEKEY_SIZE] = { 0U };
-    uint8_t knownsk[QSC_MLDSA87_PRIVATEKEY_SIZE] = { 0U };
+    uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
+    uint8_t knownpk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
+    uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
+    uint8_t knownsk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
     uint8_t seed[QSCTEST_NIST_RNG_SEED_SIZE] = { 0U };
-    uint8_t signature[QSC_MLDSA87_SIGNATURE_SIZE + TEST_MESSAGE_LEN] = { 0U };
-    uint8_t knownsig[QSC_MLDSA87_SIGNATURE_SIZE + TEST_MESSAGE_LEN] = { 0U };
+    uint8_t signature[QSC_DILITHIUM87_SIGNATURE_SIZE + TEST_MESSAGE_LEN] = { 0U };
+    uint8_t knownsig[QSC_DILITHIUM87_SIGNATURE_SIZE + TEST_MESSAGE_LEN] = { 0U };
     size_t msglen;
     size_t pklen;
     size_t seedlen;
@@ -256,7 +255,7 @@ bool qsctest_mldsa44_kat_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_kat_verify("NPQC/dilithium-2544.rsp", QSC_MLDSA44_PUBLICKEY_SIZE, QSC_MLDSA44_PRIVATEKEY_SIZE, QSC_MLDSA44_SIGNATURE_SIZE, qsc_mldsa44_generate_keypair, qsc_mldsa44_sign, qsc_mldsa44_verify);
+    res = qsctest_mldsa_kat_verify("NPQC/dilithium-2544.rsp", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_verify);
     return res;
 }
 
@@ -268,7 +267,7 @@ bool qsctest_mldsa65_kat_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_kat_verify("NPQC/dilithium-4016.rsp", QSC_MLDSA65_PUBLICKEY_SIZE, QSC_MLDSA65_PRIVATEKEY_SIZE, QSC_MLDSA65_SIGNATURE_SIZE, qsc_mldsa65_generate_keypair, qsc_mldsa65_sign, qsc_mldsa65_verify);
+    res = qsctest_mldsa_kat_verify("NPQC/dilithium-4016.rsp", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_verify);
     return res;
 }
 
@@ -280,7 +279,7 @@ bool qsctest_mldsa87_kat_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_kat_verify("NPQC/dilithium-4880.rsp", QSC_MLDSA87_PUBLICKEY_SIZE, QSC_MLDSA87_PRIVATEKEY_SIZE, QSC_MLDSA87_SIGNATURE_SIZE, qsc_mldsa87_generate_keypair, qsc_mldsa87_sign, qsc_mldsa87_verify);
+    res = qsctest_mldsa_kat_verify("NPQC/dilithium-4880.rsp", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_verify);
     return res;
 }
 
@@ -572,12 +571,12 @@ static bool qsctest_mldsa_boundary_rng(uint8_t* output, size_t length)
  */
 static bool qsctest_mldsa_boundary_verify(size_t sigbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*signer_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*), bool (*verifier_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*))
 {
-    uint8_t pk[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
-    uint8_t sk[QSC_MLDSA87_PRIVATEKEY_SIZE] = { 0U };
-    uint8_t seed[QSC_MLDSA_SEED_SIZE] = { 0U };
+    uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
+    uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
+    uint8_t seed[QSC_DILITHIUM_SEED_SIZE] = { 0U };
     uint8_t msg[33U] = { 0U };
     uint8_t ctx[256U] = { 0U };
-    uint8_t signedmsg[QSC_MLDSA87_SIGNATURE_SIZE + sizeof(msg)] = { 0U };
+    uint8_t signedmsg[QSC_DILITHIUM87_SIGNATURE_SIZE + sizeof(msg)] = { 0U };
     uint8_t recovered[sizeof(msg)] = { 0U };
     size_t outlen;
     size_t recoveredlen;
@@ -634,7 +633,7 @@ bool qsctest_mldsa44_boundary_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_boundary_verify(QSC_MLDSA44_SIGNATURE_SIZE, qsc_mldsa44_seeded_generate_keypair, qsc_mldsa44_sign, qsc_mldsa44_sign_ex, qsc_mldsa44_verify, qsc_mldsa44_verify_ex);
+    res = qsctest_mldsa_boundary_verify(QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_seeded_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_sign_ex, qsc_dilithium44_verify, qsc_dilithium44_verify_ex);
     return res;
 }
 
@@ -645,7 +644,7 @@ bool qsctest_mldsa65_boundary_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_boundary_verify(QSC_MLDSA65_SIGNATURE_SIZE, qsc_mldsa65_seeded_generate_keypair, qsc_mldsa65_sign, qsc_mldsa65_sign_ex, qsc_mldsa65_verify, qsc_mldsa65_verify_ex);
+    res = qsctest_mldsa_boundary_verify(QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_seeded_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_sign_ex, qsc_dilithium65_verify, qsc_dilithium65_verify_ex);
     return res;
 }
 
@@ -656,7 +655,7 @@ bool qsctest_mldsa87_boundary_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_boundary_verify(QSC_MLDSA87_SIGNATURE_SIZE, qsc_mldsa87_seeded_generate_keypair, qsc_mldsa87_sign, qsc_mldsa87_sign_ex, qsc_mldsa87_verify, qsc_mldsa87_verify_ex);
+    res = qsctest_mldsa_boundary_verify(QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_seeded_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_sign_ex, qsc_dilithium87_verify, qsc_dilithium87_verify_ex);
     return res;
 }
 
@@ -675,9 +674,9 @@ bool qsctest_mldsa87_boundary_test(void)
  */
 static bool qsctest_mldsa_acvp_keygen_check(const char* seedhex, const char* pkhashhex, const char* skhashhex, size_t pkbytes, size_t skbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*))
 {
-    uint8_t pk[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
-    uint8_t sk[QSC_MLDSA87_PRIVATEKEY_SIZE] = { 0U };
-    uint8_t seed[QSC_MLDSA_SEED_SIZE] = { 0U };
+    uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
+    uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
+    uint8_t seed[QSC_DILITHIUM_SEED_SIZE] = { 0U };
     uint8_t expectedpk[QSC_SHA2_256_HASH_SIZE] = { 0U };
     uint8_t expectedsk[QSC_SHA2_256_HASH_SIZE] = { 0U };
     uint8_t actualpk[QSC_SHA2_256_HASH_SIZE] = { 0U };
@@ -703,7 +702,7 @@ bool qsctest_mldsa44_acvp_tc1_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("7194B13C95231010AFD2C909992BD2003BA6F437C3886BDBE3F6B867A14BA161", "838b88b6ac41e2c60698173e08ca173d0b0d2839205806e56a8a3d53195f3a03", "1c911d163cd0a5563e06f22403f7e16334fee17c2abb66f11ddf39ca6307ec58", QSC_MLDSA44_PUBLICKEY_SIZE, QSC_MLDSA44_PRIVATEKEY_SIZE, qsc_mldsa44_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("7194B13C95231010AFD2C909992BD2003BA6F437C3886BDBE3F6B867A14BA161", "838b88b6ac41e2c60698173e08ca173d0b0d2839205806e56a8a3d53195f3a03", "1c911d163cd0a5563e06f22403f7e16334fee17c2abb66f11ddf39ca6307ec58", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
     return res;
 }
 
@@ -714,7 +713,7 @@ bool qsctest_mldsa44_acvp_tc2_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("2EBE5A4123398DFBCD5BDF0A42EBDD03112BE3BC88A6E9B78D93120AB8D0120E", "366cdfa62052438e03a4bb70e8aaa2c31c535584ef83a926b4efa1796605dacb", "67c5410e10424bdb0a7a17755b9a08f86f52b3ebe372bb03caefd6bbfefd28a5", QSC_MLDSA44_PUBLICKEY_SIZE, QSC_MLDSA44_PRIVATEKEY_SIZE, qsc_mldsa44_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("2EBE5A4123398DFBCD5BDF0A42EBDD03112BE3BC88A6E9B78D93120AB8D0120E", "366cdfa62052438e03a4bb70e8aaa2c31c535584ef83a926b4efa1796605dacb", "67c5410e10424bdb0a7a17755b9a08f86f52b3ebe372bb03caefd6bbfefd28a5", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
     return res;
 }
 
@@ -725,7 +724,7 @@ bool qsctest_mldsa44_acvp_tc3_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("2AA7609556919CCE9893561BB4120CDD9CFF12734267A8CCB4B2D2CA93066E1E", "075ff22d7358e8548b4c2b59681b86e790f1ef2ef4a651d977d91264b06cfcc3", "99fc3c56f5d64075d1e0d3fc71a7c1a7f29ce42e3b16ff93421ebfd1c71d9e57", QSC_MLDSA44_PUBLICKEY_SIZE, QSC_MLDSA44_PRIVATEKEY_SIZE, qsc_mldsa44_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("2AA7609556919CCE9893561BB4120CDD9CFF12734267A8CCB4B2D2CA93066E1E", "075ff22d7358e8548b4c2b59681b86e790f1ef2ef4a651d977d91264b06cfcc3", "99fc3c56f5d64075d1e0d3fc71a7c1a7f29ce42e3b16ff93421ebfd1c71d9e57", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
     return res;
 }
 
@@ -736,7 +735,7 @@ bool qsctest_mldsa65_acvp_tc26_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("A991FD42B071D49C48AE3E75C647459E0DAAD1E1BA356A04801912D3294BCFF8", "b1a7d0d2f0d7a04b9d5ffccd9bd578864dab4a01cdd7f70a05cd1f4f0672e43a", "56c53ac82fbff7d81b7a8cfbbc73011ceccad677e16dc53f2ece66d49aa11edd", QSC_MLDSA65_PUBLICKEY_SIZE, QSC_MLDSA65_PRIVATEKEY_SIZE, qsc_mldsa65_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("A991FD42B071D49C48AE3E75C647459E0DAAD1E1BA356A04801912D3294BCFF8", "b1a7d0d2f0d7a04b9d5ffccd9bd578864dab4a01cdd7f70a05cd1f4f0672e43a", "56c53ac82fbff7d81b7a8cfbbc73011ceccad677e16dc53f2ece66d49aa11edd", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
     return res;
 }
 
@@ -747,7 +746,7 @@ bool qsctest_mldsa65_acvp_tc27_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("494F29AD1C93ABB2B9545BD14CC575A98ECD3062137B439B49EB1A8CC6652FC6", "4f2a21f2bee92fc15c91ce7dc7d96f5dac1ee1f0f7eb7325823ea96dd12ecc84", "bd37a2499543695d6d31afe6c5188fe18fa16f3980d2941edae7b5dbe5c71c14", QSC_MLDSA65_PUBLICKEY_SIZE, QSC_MLDSA65_PRIVATEKEY_SIZE, qsc_mldsa65_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("494F29AD1C93ABB2B9545BD14CC575A98ECD3062137B439B49EB1A8CC6652FC6", "4f2a21f2bee92fc15c91ce7dc7d96f5dac1ee1f0f7eb7325823ea96dd12ecc84", "bd37a2499543695d6d31afe6c5188fe18fa16f3980d2941edae7b5dbe5c71c14", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
     return res;
 }
 
@@ -758,7 +757,7 @@ bool qsctest_mldsa65_acvp_tc28_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("C4EC434D7FEDDCBFF68B77A80E45935F3E363289A493E49ACBAE366E5C6B3D01", "01d5cc69a363d4b47fffa5a042edf4293cd5290c3f4a1b5c2f11260b6446eace", "81f88ffe05449f6ac5370d632d6e969be6028023fb81570e62d7e0e0ee963269", QSC_MLDSA65_PUBLICKEY_SIZE, QSC_MLDSA65_PRIVATEKEY_SIZE, qsc_mldsa65_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("C4EC434D7FEDDCBFF68B77A80E45935F3E363289A493E49ACBAE366E5C6B3D01", "01d5cc69a363d4b47fffa5a042edf4293cd5290c3f4a1b5c2f11260b6446eace", "81f88ffe05449f6ac5370d632d6e969be6028023fb81570e62d7e0e0ee963269", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
     return res;
 }
 
@@ -769,7 +768,7 @@ bool qsctest_mldsa87_acvp_tc51_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("A16F5B0796703E2D1A0140A35CBF36EFABE70E752BA59B6A9A0E9C4B05302F73", "33f49649f05ec2fc3b050007b18ade043bbc8d1c0ded03a269d540486daaa5f4", "c64e15742f27d7d8e2832f7d55a5c014f2c9536082f3a3181cfc6246908dd649", QSC_MLDSA87_PUBLICKEY_SIZE, QSC_MLDSA87_PRIVATEKEY_SIZE, qsc_mldsa87_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("A16F5B0796703E2D1A0140A35CBF36EFABE70E752BA59B6A9A0E9C4B05302F73", "33f49649f05ec2fc3b050007b18ade043bbc8d1c0ded03a269d540486daaa5f4", "c64e15742f27d7d8e2832f7d55a5c014f2c9536082f3a3181cfc6246908dd649", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
     return res;
 }
 
@@ -780,7 +779,7 @@ bool qsctest_mldsa87_acvp_tc52_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("E46D458A660285930D9656A88D14E751730CAE7A4975B6E4FBE69E80E3F01E7F", "f445cbb034fba125d17a8ac1be6ff617ddaca04a3e6b76ccf44e3dbc94cc7946", "d679b094bb35dfba907e45fc449b5879353d7f32c65c6fe4430f55b2cef7a2f0", QSC_MLDSA87_PUBLICKEY_SIZE, QSC_MLDSA87_PRIVATEKEY_SIZE, qsc_mldsa87_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("E46D458A660285930D9656A88D14E751730CAE7A4975B6E4FBE69E80E3F01E7F", "f445cbb034fba125d17a8ac1be6ff617ddaca04a3e6b76ccf44e3dbc94cc7946", "d679b094bb35dfba907e45fc449b5879353d7f32c65c6fe4430f55b2cef7a2f0", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
     return res;
 }
 
@@ -791,7 +790,7 @@ bool qsctest_mldsa87_acvp_tc53_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("719BCE87E014ABDB6A0F77EA1C84EAC7DD674D5B03B27ECE154BA7FDDE8A0458", "e0e816ae6f6cd0180674efd3191400694ab9a713e2b319de7f54ce9de45cf6ca", "5c661320f32bed1bc5fe7f732d3e8305c164584a08c04da73b6008682b150387", QSC_MLDSA87_PUBLICKEY_SIZE, QSC_MLDSA87_PRIVATEKEY_SIZE, qsc_mldsa87_seeded_generate_keypair);
+    res = qsctest_mldsa_acvp_keygen_check("719BCE87E014ABDB6A0F77EA1C84EAC7DD674D5B03B27ECE154BA7FDDE8A0458", "e0e816ae6f6cd0180674efd3191400694ab9a713e2b319de7f54ce9de45cf6ca", "5c661320f32bed1bc5fe7f732d3e8305c164584a08c04da73b6008682b150387", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
     return res;
 }
 
@@ -808,12 +807,12 @@ bool qsctest_mldsa87_acvp_tc53_test(void)
  */
 static bool qsctest_mldsa_signature_format_verify(size_t sigbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*), bool (*verifier_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*))
 {
-    uint8_t pk[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
-    uint8_t sk[QSC_MLDSA87_PRIVATEKEY_SIZE] = { 0U };
-    uint8_t seed[QSC_MLDSA_SEED_SIZE] = { 0U };
+    uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
+    uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
+    uint8_t seed[QSC_DILITHIUM_SEED_SIZE] = { 0U };
     uint8_t msg[19U] = { 0U };
     uint8_t recovered[sizeof(msg) + 1U] = { 0U };
-    uint8_t signedmsg[QSC_MLDSA87_SIGNATURE_SIZE + sizeof(msg) + 1U] = { 0U };
+    uint8_t signedmsg[QSC_DILITHIUM87_SIGNATURE_SIZE + sizeof(msg) + 1U] = { 0U };
     uint8_t oversized[sizeof(signedmsg)] = { 0U };
     uint8_t context[1U] = { 0x7FU };
     size_t recoveredlen;
@@ -878,7 +877,7 @@ bool qsctest_mldsa44_signature_format_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_signature_format_verify(QSC_MLDSA44_SIGNATURE_SIZE, qsc_mldsa44_seeded_generate_keypair, qsc_mldsa44_sign, qsc_mldsa44_verify, qsc_mldsa44_verify_ex);
+    res = qsctest_mldsa_signature_format_verify(QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_seeded_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_verify, qsc_dilithium44_verify_ex);
     return res;
 }
 
@@ -889,7 +888,7 @@ bool qsctest_mldsa65_signature_format_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_signature_format_verify(QSC_MLDSA65_SIGNATURE_SIZE, qsc_mldsa65_seeded_generate_keypair, qsc_mldsa65_sign, qsc_mldsa65_verify, qsc_mldsa65_verify_ex);
+    res = qsctest_mldsa_signature_format_verify(QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_seeded_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_verify, qsc_dilithium65_verify_ex);
     return res;
 }
 
@@ -900,6 +899,6 @@ bool qsctest_mldsa87_signature_format_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_signature_format_verify(QSC_MLDSA87_SIGNATURE_SIZE, qsc_mldsa87_seeded_generate_keypair, qsc_mldsa87_sign, qsc_mldsa87_verify, qsc_mldsa87_verify_ex);
+    res = qsctest_mldsa_signature_format_verify(QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_seeded_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_verify, qsc_dilithium87_verify_ex);
     return res;
 }

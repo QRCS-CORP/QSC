@@ -62,6 +62,9 @@
     <ClInclude Include="cavp_sphincsplus.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="cavp_signature_kat.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="cavp_common.h">
       <Filter>Header Files</Filter>
     </ClInclude>

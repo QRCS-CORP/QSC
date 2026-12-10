@@ -50,10 +50,11 @@
  */
 
 #ifndef CAVP_SPHINCSPLUS_H
+/*! \brief Prevent multiple inclusion of this header. */
 #define CAVP_SPHINCSPLUS_H
 
 /**
- * \file sphincsplus_test.h
+ * \file cavp_sphincsplus.h
  * \brief SPHINCS+ Test Suite for the Digital Signature Scheme.
  *
  * \details
@@ -65,7 +66,7 @@
  *   NIST ACVP SPHINCS+ FIPS 205 specification. It confirms that the generated public key, secret key, signature, and recovered
  *   message exactly match the expected values.
  *
- * The known answer test uses one of the NIST FIPS 205 ACVP test vector files, selected based on the active parameter set.
+ * The suite tests all supplied standardized small-signature vector files, the configured API, and independent fast/QRCS extension self-consistency.
  *
  * \section sphincs_test_links Reference Links
  * - <a href="https://csrc.nist.gov/pubs/fips/205/final">NIST SPHINCS+ FIPS 205 Main page</a>
@@ -74,15 +75,21 @@
  * - <a href="https://github.com/usnistgov/ACVP-Server/blob/master/gen-val/json-files/SLH-DSA-sigGen-FIPS205/expectedResults.json">The ACVP signature generation known answer tests</a>
  */
 
+/*! \brief Path to the supplied key-generation vector file for SHAKE128. */
 static const char* CAVP_SLHDSA_KEYGEN_SHAKE128_KAT = "KAT/SLHDSA/SLHDSASHAKE128KeyGen.rsp";
+/*! \brief Path to the supplied key-generation vector file for SHAKE192. */
 static const char* CAVP_SLHDSA_KEYGEN_SHAKE192_KAT = "KAT/SLHDSA/SLHDSASHAKE192KeyGen.rsp";
+/*! \brief Path to the supplied key-generation vector file for SHAKE256. */
 static const char* CAVP_SLHDSA_KEYGEN_SHAKE256_KAT = "KAT/SLHDSA/SLHDSASHAKE256KeyGen.rsp";
+/*! \brief Path to the supplied signature-generation vector file for SHAKE128. */
 static const char* CAVP_SLHDSA_SIGGEN_SHAKE128_KAT = "KAT/SLHDSA/SLHDSASHAKE128SigGen.rsp";
+/*! \brief Path to the supplied signature-generation vector file for SHAKE192. */
 static const char* CAVP_SLHDSA_SIGGEN_SHAKE192_KAT = "KAT/SLHDSA/SLHDSASHAKE192SigGen.rsp";
+/*! \brief Path to the supplied signature-generation vector file for SHAKE256. */
 static const char* CAVP_SLHDSA_SIGGEN_SHAKE256_KAT = "KAT/SLHDSA/SLHDSASHAKE256SigGen.rsp";
 
 /**
- * \brief Runs the ML-DSA (Dilithium) ACVP test suite.
+ * \brief Runs the SLH-DSA configured and independent ACVP vector and applicable self-consistency tests.
  *
  * \details
  * -Tests the ACVP KAT against the key-pair generation

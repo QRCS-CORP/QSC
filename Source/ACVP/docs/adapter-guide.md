@@ -13,8 +13,9 @@ The runner builds the unchanged QSC sources, executes the six existing CAVP
 suites in their original direct-call order, checks actual printed failure
 markers (the legacy harness returns no reliable process status), and produces
 `cavp.log`, `results.json`, `report.md`, and `report.html`. Each unimplemented
-algorithm appears under **NOT RUN**. The legacy Kyber, Dilithium, and SPHINCS+
-entry points are not equivalent to qualification of the new dedicated FIPS APIs.
+algorithm appears under **NOT RUN**. The configured Kyber entry point remains a separate legacy qualification. The Dilithium and SPHINCS+ suites retain configured-interface checks and additionally exercise each independent native parameter set. The 37 ordered success markers are mandatory for a complete offline CAVP run.
+
+The supplied signature vector files cover ML-DSA-44/65/87 (25 key-generation and 15 signature-generation cases each) and SLH-DSA-SHAKE-128s/192s/256s (10 key-generation and 7 signature-generation cases each). SHAKE-128f/192f/256f and the QRCS SHAKE-512s extension receive separately labelled seeded-signature self-consistency and rejection checks; no NIST known-answer vector coverage is claimed for those four CAVP groups. The QRCS extension is outside the FIPS 205 registration. The dedicated ACVP native adapters continue to exercise all nine standardized signature parameter sets.
 
 ## Local execution
 

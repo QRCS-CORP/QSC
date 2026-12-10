@@ -85,18 +85,18 @@ class NativeApiCoverageTests(unittest.TestCase):
     def test_fips204_all_three_mldsa_native_apis(self):
         for parameter in (44, 65, 87):
             with self.subTest(parameter=parameter):
-                prefix = "qsc_mldsa" + str(parameter) + "_"
-                self.assertTrue(exported("mldsa.h", prefix + "seeded_generate_keypair"))
-                self.assertTrue(exported("mldsa.h", prefix + "sign_ex"))
-                self.assertTrue(exported("mldsa.h", prefix + "verify_ex"))
+                prefix = "qsc_dilithium" + str(parameter) + "_"
+                self.assertTrue(exported("dilithium.h", prefix + "seeded_generate_keypair"))
+                self.assertTrue(exported("dilithium.h", prefix + "sign_ex"))
+                self.assertTrue(exported("dilithium.h", prefix + "verify_ex"))
 
     def test_fips205_all_six_slhdsa_shake_native_apis(self):
         for parameter in ("128s", "128f", "192s", "192f", "256s", "256f"):
             with self.subTest(parameter=parameter):
-                prefix = "qsc_slhdsa_shake" + parameter + "_"
-                self.assertTrue(exported("slhdsa.h", prefix + "generate_seeded_keypair"))
-                self.assertTrue(exported("slhdsa.h", prefix + "sign_deterministic"))
-                self.assertTrue(exported("slhdsa.h", prefix + "verify"))
+                prefix = "qsc_sphincsplus_shake" + parameter + "_"
+                self.assertTrue(exported("sphincsplus.h", prefix + "generate_seeded_keypair"))
+                self.assertTrue(exported("sphincsplus.h", prefix + "sign_detached_deterministic"))
+                self.assertTrue(exported("sphincsplus.h", prefix + "verify_detached"))
 
 
 if __name__ == "__main__":

@@ -85,10 +85,15 @@ class RunnerDetectionTests(unittest.TestCase):
             lines.extend(successes)
         return lines
 
-    def test_source_matched_21_marker_log_passes(self):
+    def test_source_matched_37_marker_log_passes(self):
         records = runner.classify("\n".join(self.valid_lines()))
         self.assertEqual([row["status"] for row in records], ["PASS"] * 6)
-        self.assertEqual([row["success_markers"] for row in records], [8, 3, 4, 2, 2, 2])
+        self.assertEqual([row["success_markers"] for row in records], [8, 3, 4, 2, 8, 12])
+
+    def test_missing_independent_signature_marker_rejected(self):
+        lines = self.valid_lines()
+        lines.remove(runner.EXPECTED_SUCCESSES[-1][-1])
+        self.assertEqual(runner.classify("\n".join(lines))[-1]["status"], "FAIL")
 
     def test_missing_all_suite_headers_fail(self):
         records = runner.classify("")

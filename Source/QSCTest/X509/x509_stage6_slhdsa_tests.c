@@ -69,7 +69,7 @@
 #include "x509wrap.h"
 #include "memutils.h"
 #include "oid.h"
-#include "slhdsa.h"
+#include "sphincsplus.h"
 #include "x509cert.h"
 #include "x509certwrite.h"
 #include "x509crl.h"
@@ -205,32 +205,32 @@ static qsc_asn1_status test_sign(qsc_x509_signature_algorithm algorithm, const u
 		{
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128S:
 			{
-				res = qsc_slhdsa_shake128s_sign(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
+				res = qsc_sphincsplus_shake128s_sign_detached(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128F:
 			{
-				res = qsc_slhdsa_shake128f_sign(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
+				res = qsc_sphincsplus_shake128f_sign_detached(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192S:
 			{
-				res = qsc_slhdsa_shake192s_sign(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
+				res = qsc_sphincsplus_shake192s_sign_detached(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192F:
 			{
-				res = qsc_slhdsa_shake192f_sign(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
+				res = qsc_sphincsplus_shake192f_sign_detached(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256S:
 			{
-				res = qsc_slhdsa_shake256s_sign(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
+				res = qsc_sphincsplus_shake256s_sign_detached(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256F:
 			{
-				res = qsc_slhdsa_shake256f_sign(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
+				res = qsc_sphincsplus_shake256f_sign_detached(signature, siglen, data, datalen, NULL, 0U, key->privatekey, qsc_acp_generate);
 				break;
 			}
 			default:

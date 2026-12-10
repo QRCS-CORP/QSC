@@ -50,10 +50,11 @@
  */
 
 #ifndef CAVP_DILITHIUM_H
+/*! \brief Prevent multiple inclusion of this header. */
 #define CAVP_DILITHIUM_H
 
 /**
- * \file dilithium_test.h
+ * \file cavp_dilithium.h
  * \brief Dilithium Test Suite for the Digital Signature Scheme.
  *
  * \details
@@ -65,7 +66,7 @@
  *   NIST ACVP Dilithium FIPS 204 specification. It confirms that the generated public key, secret key, signature, and recovered
  *   message exactly match the expected values.
  *
- * The known answer test uses one of the NIST FIPS 204 ACVP test vector files, selected based on the active parameter set.
+ * The suite tests every supplied ML-DSA parameter-set vector file independently and retains the selected configured-API checks.
  *
  * \section dilithium_test_links Reference Links
  * - <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST Dilithium FIPS 204 Main page</a>
@@ -74,15 +75,21 @@
  * - <a href="https://github.com/usnistgov/ACVP-Server/blob/master/gen-val/json-files/ML-DSA-sigGen-FIPS204/expectedResults.json">The ACVP signature generation known answer tests</a>
  */
 
+/*! \brief Path to the supplied key-generation vector file for 44. */
 static const char* CAVP_MLDSA_KEYGEN_44_KAT = "KAT/MLDSA/MLDSA44KeyGen.rsp";
+/*! \brief Path to the supplied key-generation vector file for 65. */
 static const char* CAVP_MLDSA_KEYGEN_65_KAT = "KAT/MLDSA/MLDSA65KeyGen.rsp";
+/*! \brief Path to the supplied key-generation vector file for 87. */
 static const char* CAVP_MLDSA_KEYGEN_87_KAT = "KAT/MLDSA/MLDSA87KeyGen.rsp";
+/*! \brief Path to the supplied signature-generation vector file for 44. */
 static const char* CAVP_MLDSA_SIGGEN_44_KAT = "KAT/MLDSA/MLDSA44SigGen.rsp";
+/*! \brief Path to the supplied signature-generation vector file for 65. */
 static const char* CAVP_MLDSA_SIGGEN_65_KAT = "KAT/MLDSA/MLDSA65SigGen.rsp";
+/*! \brief Path to the supplied signature-generation vector file for 87. */
 static const char* CAVP_MLDSA_SIGGEN_87_KAT = "KAT/MLDSA/MLDSA87SigGen.rsp";
 
 /**
- * \brief Runs the ML-DSA (Dilithium) ACVP test suite.
+ * \brief Runs the ML-DSA configured and independent known-answer tests.
  *
  * \details
  * -Tests the ACVP KAT against the key-pair generation

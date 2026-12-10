@@ -124,10 +124,10 @@ endif()
 # from legacy CAVP wrappers. This is self-consistency smoke coverage only.
 set(QSC_ACVP_PQ_SOURCES
     kyber512.c kyber768.c kyber1024.c kyberbase.c kyberbase_avx2.c
-    mldsa44.c mldsa65.c mldsa87.c
-    slhdsa_shake128s.c slhdsa_shake128f.c
-    slhdsa_shake192s.c slhdsa_shake192f.c
-    slhdsa_shake256s.c slhdsa_shake256f.c
+    dilithium44.c dilithium65.c dilithium87.c
+    sphincsplus_shake128s.c sphincsplus_shake128f.c
+    sphincsplus_shake192s.c sphincsplus_shake192f.c
+    sphincsplus_shake256s.c sphincsplus_shake256f.c
     sha2.c sha3.c memutils.c intutils.c)
 set(QSC_ACVP_PQ_FILES "")
 foreach(QSC_ACVP_SOURCE IN LISTS QSC_ACVP_PQ_SOURCES)

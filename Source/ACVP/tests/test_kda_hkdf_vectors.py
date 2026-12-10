@@ -64,6 +64,7 @@ from kda_hkdf_client import registration, response, SELECTION
 from kdf_client import QscKdf
 from local_client import build_response
 from demo_client import registration as demo_registration, execute
+from capability_coverage import required_capabilities, exercised_capabilities, missing_capabilities
 
 
 def oracle(name: str, secret: bytes, salt: bytes, info: bytes, length: int) -> bytes:
@@ -120,6 +121,22 @@ class KdaHkdfSchemaTests(unittest.TestCase):
         self.assertFalse(entries[1]["performMultiExpansionTests"])
         self.assertEqual(entries[0]["prereqVals"][0],
                          {"algorithm": "DRBG", "valValue": "ACVP-123"})
+        envelope = [{"acvVersion": "1.0"}, {"algorithms": entries}]
+        required = required_capabilities(envelope)
+        self.assertEqual(required, {("KDA", "HKDF", "Sp800-56Cr1", ""),
+                                    ("KDA", "HKDF", "Sp800-56Cr2", "")})
+        first = exercised_capabilities(vectors("Sp800-56Cr1"), required)
+        self.assertEqual(missing_capabilities(required, first), ["KDA/HKDF/Sp800-56Cr2"])
+        second = exercised_capabilities(vectors("Sp800-56Cr2"), required)
+        self.assertFalse(missing_capabilities(required, first | second))
+        with self.assertRaises(ValueError):
+            required_capabilities([{"acvVersion": "1.0"}, {"algorithms": [entries[0], entries[0]]}])
+        with self.assertRaises(ValueError):
+            exercised_capabilities(vectors("unsupported"), required)
+        invalid = vectors()
+        del invalid[1]["revision"]
+        with self.assertRaises(ValueError):
+            exercised_capabilities(invalid, required)
 
     def test_registration_checks_prerequisites(self):
         with self.assertRaises(ValueError):
@@ -215,6 +232,8 @@ class KdaHkdfSchemaTests(unittest.TestCase):
                           "HMAC-SHA2-384", "HMAC-SHA2-512", SELECTION),
                          poll_count=1, drbg_validation="ACVP-123")
         self.assertEqual(result["status"], "FAIL_INCOMPLETE_ALGORITHM_COVERAGE")
+        self.assertIn("KDA/HKDF/Sp800-56Cr2", result["missing_capabilities"])
+        self.assertNotIn("KDA/HKDF/Sp800-56Cr1", result["missing_capabilities"])
         self.assertNotIn("private-session-token", str(result))
         self.assertEqual(transport.calls[3][3][1]["testGroups"][0]["tests"][0]["tcId"], 17)
 

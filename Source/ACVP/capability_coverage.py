@@ -59,6 +59,7 @@ A passing server verdict cannot compensate for missing registered capabilities.
 PQ_ALGORITHMS = frozenset(("ML-KEM", "ML-DSA", "SLH-DSA"))
 ECC_ALGORITHMS = frozenset(("ECDSA", "DetECDSA", "EDDSA", "XECDH", "KAS-ECC-SSC"))
 AES_ALGORITHMS = frozenset(("ACVP-AES-ECB", "ACVP-AES-CBC", "ACVP-AES-CTR", "ACVP-AES-GCM"))
+KDA_HKDF_REVISIONS = frozenset(("Sp800-56Cr1", "Sp800-56Cr2"))
 
 
 def _str(value, description):
@@ -113,7 +114,7 @@ def _curves(capability):
 
 
 def required_capabilities(registration):
-    """Expand registered discrete modes, parameter sets and AES direction/key sizes."""
+    """Expand registered modes, parameter sets, AES variants and KDA revisions."""
     if (not isinstance(registration, list) or len(registration) != 2 or
             registration[0] != {"acvVersion": "1.0"} or
             not isinstance(registration[1], dict)):
@@ -163,6 +164,11 @@ def required_capabilities(registration):
             if set(directions) != {"encrypt", "decrypt"} or set(lengths) != {128, 256}:
                 raise ValueError("Unsupported AES registration")
             variants = (("", str(direction) + "/" + str(length)) for direction in directions for length in lengths)
+        elif algorithm == "KDA":
+            revision = _str(entry.get("revision"), "KDA revision")
+            if mode != "HKDF" or revision not in KDA_HKDF_REVISIONS:
+                raise ValueError("Unsupported registered KDA mode or revision")
+            variants = ((revision, ""),)
         else:
             variants = (("", ""),)
         for parameter, detail in variants:
@@ -218,6 +224,11 @@ def exercised_capabilities(vector, required):
             if type(length) is not int:
                 raise ValueError("Missing AES key length")
             detail = direction + "/" + str(length)
+        elif algorithm == "KDA":
+            parameter = _str(body.get("revision"), "KDA revision")
+            if mode != "HKDF" or parameter not in KDA_HKDF_REVISIONS:
+                raise ValueError("Unsupported KDA vector mode or revision")
+            detail = ""
         else:
             parameter = ""
             detail = ""

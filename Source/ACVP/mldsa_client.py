@@ -62,7 +62,7 @@ class QscMlDsa:
         self._dll = c.CDLL(str(library.resolve()))
         self._ops = {}
         for name, (level, _, _, _) in PARAMETERS.items():
-            prefix = f"qsc_mldsa{level}_"
+            prefix = f"qsc_dilithium{level}_"
             gen = getattr(self._dll, prefix + "seeded_generate_keypair")
             gen.argtypes = [c.c_void_p] * 3
             gen.restype = None

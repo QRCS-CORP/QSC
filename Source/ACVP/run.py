@@ -76,8 +76,8 @@ SUITES = (
     ("SHA-2 and HMAC", r"Running the NIST CAVP SHA2 tests", 3),
     ("SHA-3 and SHAKE", r"Running the NIST CAVP SHA3 tests", 4),
     ("ML-KEM legacy interface", r"Running the NIST ACVP ML-KEM tests", 2),
-    ("ML-DSA legacy interface", r"Running the NIST (?:ACVP|CAVP) ML-DSA tests", 2),
-    ("SLH-DSA legacy interface", r"Running the NIST CAVP SLH-DSA tests", 2),
+    ("ML-DSA signature interfaces", r"Running the NIST (?:ACVP|CAVP) ML-DSA tests", 8),
+    ("SLH-DSA signature interfaces", r"Running the NIST CAVP SLH-DSA tests", 12),
 )
 # The expected success messages are read from the repository's CAVP runner
 # sources (cavp_aes.c, cavp_sha2.c, cavp_sha3.c, cavp_kyber.c,
@@ -112,10 +112,26 @@ EXPECTED_SUCCESSES = (
     (
         "Success! Passed the ML-DSA ACVP key generation KAT tests.",
         "Success! Passed the ML-DSA ACVP signature generation KAT tests.",
+        "Success! Passed the ML-DSA-44 independent key generation KAT tests.",
+        "Success! Passed the ML-DSA-44 independent signature generation and verification KAT tests.",
+        "Success! Passed the ML-DSA-65 independent key generation KAT tests.",
+        "Success! Passed the ML-DSA-65 independent signature generation and verification KAT tests.",
+        "Success! Passed the ML-DSA-87 independent key generation KAT tests.",
+        "Success! Passed the ML-DSA-87 independent signature generation and verification KAT tests.",
     ),
     (
         "Success! Passed the SLH-DSA ACVP key generation KAT tests.",
         "Success! Passed the SLH-DSA ACVP signature generation KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-128s independent key generation KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-128s independent signature generation and verification KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-192s independent key generation KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-192s independent signature generation and verification KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-256s independent key generation KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-256s independent signature generation and verification KAT tests.",
+        "Success! Passed the SLH-DSA-SHAKE-128f independent self-consistency tests.",
+        "Success! Passed the SLH-DSA-SHAKE-192f independent self-consistency tests.",
+        "Success! Passed the SLH-DSA-SHAKE-256f independent self-consistency tests.",
+        "Success! Passed the QRCS-SHAKE-512s independent self-consistency tests.",
     ),
 )
 # These are not silently promoted into ACVP passes.
@@ -147,7 +163,7 @@ def default_output() -> Path:
 
 
 def classify(log: str) -> list[dict]:
-    """Require exactly the CAVP source's 21 ordered passes and no negatives."""
+    """Require exactly the CAVP source's 37 ordered passes and no negatives."""
     records = []
     lines = [ANSI.sub("", line).strip() for line in log.splitlines()]
     matches = []
@@ -197,7 +213,7 @@ def classify(log: str) -> list[dict]:
 
 def render_markdown(data: dict) -> str:
     lines = ["# QSC offline CAVP qualification", "",
-             "This is **offline vector evidence**, not a NIST ACVP server verdict or CAVP certificate.", "",
+             "This is **offline vector and explicitly identified self-consistency evidence**, not a NIST ACVP server verdict or CAVP certificate.", "",
              f"Run UTC: {data['timestamp_utc']}",
              f"Platform: {data['platform']}",
              f"Security class: {data['security_class']}",

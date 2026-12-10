@@ -60,15 +60,15 @@ class QscSlhDsa:
         self._dll = c.CDLL(str(library.resolve()))
         self._ops = {}
         for name, (parameter, _, _, _, _) in PARAMETERS.items():
-            prefix = "qsc_slhdsa_shake" + parameter + "_"
+            prefix = "qsc_sphincsplus_shake" + parameter + "_"
             gen = getattr(self._dll, prefix + "generate_seeded_keypair")
             gen.argtypes = [c.c_void_p, c.c_void_p, c.c_void_p]
             gen.restype = c.c_bool
-            sign = getattr(self._dll, prefix + "sign_deterministic")
+            sign = getattr(self._dll, prefix + "sign_detached_deterministic")
             sign.argtypes = [c.c_void_p, c.POINTER(c.c_size_t), c.c_void_p,
                              c.c_size_t, c.c_void_p, c.c_size_t, c.c_void_p]
             sign.restype = c.c_bool
-            verify = getattr(self._dll, prefix + "verify")
+            verify = getattr(self._dll, prefix + "verify_detached")
             verify.argtypes = [c.c_void_p, c.c_size_t, c.c_void_p,
                                c.c_size_t, c.c_void_p, c.c_size_t, c.c_void_p]
             verify.restype = c.c_bool

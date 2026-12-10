@@ -56,7 +56,6 @@
 #include "intutils.h"
 #include "memutils.h"
 #include "sphincsplus.h"
-#include "slhdsa.h"
 
 #define TEST_MESSAGE_LEN 33
 
@@ -537,9 +536,9 @@ static bool qsctest_sphincsplus_failing_rng(uint8_t* output, size_t length)
  */
 bool qsctest_sphincsplus_shake128s_signature_test(void)
 {
-	uint8_t seed[QSC_SLHDSA_SHAKE128S_KEYGEN_SEED_SIZE] = { 0U };
-	uint8_t pk[QSC_SLHDSA_SHAKE128S_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE128S_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t seed[QSC_SPHINCSPLUS_SHAKE128S_KEYGEN_SEED_SIZE] = { 0U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE128S_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE128S_PRIVATEKEY_SIZE] = { 0U };
 	uint8_t msg[33U] = { 0U };
 	uint8_t ctx[3U] = { 0x51U, 0x53U, 0x43U };
 	uint8_t* sig;
@@ -548,7 +547,7 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 	res = true;
 	siglen = 0U;
-	sig = (uint8_t*)qsc_memutils_malloc(QSC_SLHDSA_SHAKE128S_SIGNATURE_SIZE);
+	sig = (uint8_t*)qsc_memutils_malloc(QSC_SPHINCSPLUS_SHAKE128S_SIGNATURE_SIZE);
 
 	if (sig == NULL)
 	{
@@ -566,29 +565,29 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 		msg[i] = (uint8_t)(i + 1U);
 	}
 
-	if (!qsc_slhdsa_shake128s_generate_seeded_keypair(pk, sk, seed))
+	if (!qsc_sphincsplus_shake128s_generate_seeded_keypair(pk, sk, seed))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128s seeded keygen\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake128s_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
+	else if (!qsc_sphincsplus_shake128s_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128s deterministic sign\n");
 		res = false;
 	}
-	else if (siglen != QSC_SLHDSA_SHAKE128S_SIGNATURE_SIZE)
+	else if (siglen != QSC_SPHINCSPLUS_SHAKE128S_SIGNATURE_SIZE)
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128s signature size\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+	else if (!qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128s valid verify\n");
 		res = false;
 	}
 	else
 	{
-		if (qsc_slhdsa_shake128s_verify(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128s_verify_detached(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s truncated signature accepted\n");
 			res = false;
@@ -596,7 +595,7 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 		ctx[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s incorrect context accepted\n");
 			res = false;
@@ -605,7 +604,7 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 		ctx[0U] ^= 1U;
 		msg[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s modified message accepted\n");
 			res = false;
@@ -614,7 +613,7 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 		msg[0U] ^= 1U;
 		sig[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s modified signature accepted\n");
 			res = false;
@@ -624,7 +623,7 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s incorrect public key accepted\n");
 			res = false;
@@ -632,18 +631,18 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (!qsc_slhdsa_shake128s_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
+		if (!qsc_sphincsplus_shake128s_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s hedged signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (!qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s hedged verification\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake128s_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
+		if (qsc_sphincsplus_shake128s_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s RNG failure accepted\n");
 			res = false;
@@ -654,18 +653,18 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 			res = false;
 		}
 
-		if (!qsc_slhdsa_shake128s_sign_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
+		if (!qsc_sphincsplus_shake128s_sign_detached_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s empty message sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128s_verify(sig, siglen, NULL, 0U, NULL, 0U, pk))
+		else if (!qsc_sphincsplus_shake128s_verify_detached(sig, siglen, NULL, 0U, NULL, 0U, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s empty message verify\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake128s_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
+		if (qsc_sphincsplus_shake128s_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s oversized context accepted\n");
 			res = false;
@@ -675,22 +674,22 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, sk))
+		if (!qsc_sphincsplus_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s prehash SHAKE256 sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, pk))
+		else if (!qsc_sphincsplus_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s prehash SHAKE256 verify\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake128s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (qsc_sphincsplus_shake128s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s accepted prehash as pure signature\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (qsc_sphincsplus_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s accepted mismatched prehash algorithm\n");
 			res = false;
@@ -700,12 +699,12 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, sk))
+		if (!qsc_sphincsplus_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s sha512 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, pk))
+		else if (!qsc_sphincsplus_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s sha512 prehash verification\n");
 			res = false;
@@ -714,12 +713,12 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, sk))
+		if (!qsc_sphincsplus_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s sha256 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (!qsc_sphincsplus_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s sha256 prehash verification\n");
 			res = false;
@@ -728,12 +727,12 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, sk))
+		if (!qsc_sphincsplus_shake128s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s shake128 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, pk))
+		else if (!qsc_sphincsplus_shake128s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128s shake128 prehash verification\n");
 			res = false;
@@ -741,7 +740,7 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
 	}
 
 	qsc_memutils_secure_erase(sk, sizeof(sk));
-	qsc_memutils_secure_erase(sig, QSC_SLHDSA_SHAKE128S_SIGNATURE_SIZE);
+	qsc_memutils_secure_erase(sig, QSC_SPHINCSPLUS_SHAKE128S_SIGNATURE_SIZE);
 	qsc_memutils_alloc_free(sig);
 
 	if (res == true)
@@ -762,9 +761,9 @@ bool qsctest_sphincsplus_shake128s_signature_test(void)
  */
 bool qsctest_sphincsplus_shake128f_signature_test(void)
 {
-	uint8_t seed[QSC_SLHDSA_SHAKE128F_KEYGEN_SEED_SIZE] = { 0U };
-	uint8_t pk[QSC_SLHDSA_SHAKE128F_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE128F_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t seed[QSC_SPHINCSPLUS_SHAKE128F_KEYGEN_SEED_SIZE] = { 0U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE128F_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE128F_PRIVATEKEY_SIZE] = { 0U };
 	uint8_t msg[33U] = { 0U };
 	uint8_t ctx[3U] = { 0x51U, 0x53U, 0x43U };
 	uint8_t* sig;
@@ -773,7 +772,7 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 	res = true;
 	siglen = 0U;
-	sig = (uint8_t*)qsc_memutils_malloc(QSC_SLHDSA_SHAKE128F_SIGNATURE_SIZE);
+	sig = (uint8_t*)qsc_memutils_malloc(QSC_SPHINCSPLUS_SHAKE128F_SIGNATURE_SIZE);
 
 	if (sig == NULL)
 	{
@@ -791,29 +790,29 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 		msg[i] = (uint8_t)(i + 1U);
 	}
 
-	if (!qsc_slhdsa_shake128f_generate_seeded_keypair(pk, sk, seed))
+	if (!qsc_sphincsplus_shake128f_generate_seeded_keypair(pk, sk, seed))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128f seeded keygen\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake128f_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
+	else if (!qsc_sphincsplus_shake128f_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128f deterministic sign\n");
 		res = false;
 	}
-	else if (siglen != QSC_SLHDSA_SHAKE128F_SIGNATURE_SIZE)
+	else if (siglen != QSC_SPHINCSPLUS_SHAKE128F_SIGNATURE_SIZE)
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128f signature size\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+	else if (!qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-128f valid verify\n");
 		res = false;
 	}
 	else
 	{
-		if (qsc_slhdsa_shake128f_verify(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128f_verify_detached(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f truncated signature accepted\n");
 			res = false;
@@ -821,7 +820,7 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 		ctx[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f incorrect context accepted\n");
 			res = false;
@@ -830,7 +829,7 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 		ctx[0U] ^= 1U;
 		msg[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f modified message accepted\n");
 			res = false;
@@ -839,7 +838,7 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 		msg[0U] ^= 1U;
 		sig[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f modified signature accepted\n");
 			res = false;
@@ -849,7 +848,7 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f incorrect public key accepted\n");
 			res = false;
@@ -857,18 +856,18 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (!qsc_slhdsa_shake128f_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
+		if (!qsc_sphincsplus_shake128f_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f hedged signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (!qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f hedged verification\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake128f_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
+		if (qsc_sphincsplus_shake128f_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f RNG failure accepted\n");
 			res = false;
@@ -879,18 +878,18 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 			res = false;
 		}
 
-		if (!qsc_slhdsa_shake128f_sign_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
+		if (!qsc_sphincsplus_shake128f_sign_detached_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f empty message sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128f_verify(sig, siglen, NULL, 0U, NULL, 0U, pk))
+		else if (!qsc_sphincsplus_shake128f_verify_detached(sig, siglen, NULL, 0U, NULL, 0U, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f empty message verify\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake128f_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
+		if (qsc_sphincsplus_shake128f_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f oversized context accepted\n");
 			res = false;
@@ -900,22 +899,22 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, sk))
+		if (!qsc_sphincsplus_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f prehash SHAKE256 sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, pk))
+		else if (!qsc_sphincsplus_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f prehash SHAKE256 verify\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake128f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (qsc_sphincsplus_shake128f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f accepted prehash as pure signature\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (qsc_sphincsplus_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f accepted mismatched prehash algorithm\n");
 			res = false;
@@ -925,12 +924,12 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, sk))
+		if (!qsc_sphincsplus_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f sha512 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, pk))
+		else if (!qsc_sphincsplus_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f sha512 prehash verification\n");
 			res = false;
@@ -939,12 +938,12 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, sk))
+		if (!qsc_sphincsplus_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f sha256 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (!qsc_sphincsplus_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f sha256 prehash verification\n");
 			res = false;
@@ -953,12 +952,12 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, sk))
+		if (!qsc_sphincsplus_shake128f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f shake128 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, pk))
+		else if (!qsc_sphincsplus_shake128f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-128f shake128 prehash verification\n");
 			res = false;
@@ -966,7 +965,7 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
 	}
 
 	qsc_memutils_secure_erase(sk, sizeof(sk));
-	qsc_memutils_secure_erase(sig, QSC_SLHDSA_SHAKE128F_SIGNATURE_SIZE);
+	qsc_memutils_secure_erase(sig, QSC_SPHINCSPLUS_SHAKE128F_SIGNATURE_SIZE);
 	qsc_memutils_alloc_free(sig);
 
 	if (res == true)
@@ -987,9 +986,9 @@ bool qsctest_sphincsplus_shake128f_signature_test(void)
  */
 bool qsctest_sphincsplus_shake192s_signature_test(void)
 {
-	uint8_t seed[QSC_SLHDSA_SHAKE192S_KEYGEN_SEED_SIZE] = { 0U };
-	uint8_t pk[QSC_SLHDSA_SHAKE192S_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE192S_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t seed[QSC_SPHINCSPLUS_SHAKE192S_KEYGEN_SEED_SIZE] = { 0U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE192S_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE192S_PRIVATEKEY_SIZE] = { 0U };
 	uint8_t msg[33U] = { 0U };
 	uint8_t ctx[3U] = { 0x51U, 0x53U, 0x43U };
 	uint8_t* sig;
@@ -998,7 +997,7 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 
 	res = true;
 	siglen = 0U;
-	sig = (uint8_t*)qsc_memutils_malloc(QSC_SLHDSA_SHAKE192S_SIGNATURE_SIZE);
+	sig = (uint8_t*)qsc_memutils_malloc(QSC_SPHINCSPLUS_SHAKE192S_SIGNATURE_SIZE);
 
 	if (sig == NULL)
 	{
@@ -1016,29 +1015,29 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 		msg[i] = (uint8_t)(i + 1U);
 	}
 
-	if (!qsc_slhdsa_shake192s_generate_seeded_keypair(pk, sk, seed))
+	if (!qsc_sphincsplus_shake192s_generate_seeded_keypair(pk, sk, seed))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192s seeded keygen\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake192s_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
+	else if (!qsc_sphincsplus_shake192s_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192s deterministic sign\n");
 		res = false;
 	}
-	else if (siglen != QSC_SLHDSA_SHAKE192S_SIGNATURE_SIZE)
+	else if (siglen != QSC_SPHINCSPLUS_SHAKE192S_SIGNATURE_SIZE)
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192s signature size\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+	else if (!qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192s valid verify\n");
 		res = false;
 	}
 	else
 	{
-		if (qsc_slhdsa_shake192s_verify(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192s_verify_detached(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s truncated signature accepted\n");
 			res = false;
@@ -1046,7 +1045,7 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 
 		ctx[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s incorrect context accepted\n");
 			res = false;
@@ -1055,7 +1054,7 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 		ctx[0U] ^= 1U;
 		msg[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s modified message accepted\n");
 			res = false;
@@ -1064,7 +1063,7 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 		msg[0U] ^= 1U;
 		sig[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s modified signature accepted\n");
 			res = false;
@@ -1074,7 +1073,7 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s incorrect public key accepted\n");
 			res = false;
@@ -1082,18 +1081,18 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (!qsc_slhdsa_shake192s_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
+		if (!qsc_sphincsplus_shake192s_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s hedged signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (!qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s hedged verification\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake192s_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
+		if (qsc_sphincsplus_shake192s_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s RNG failure accepted\n");
 			res = false;
@@ -1104,18 +1103,18 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 			res = false;
 		}
 
-		if (!qsc_slhdsa_shake192s_sign_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
+		if (!qsc_sphincsplus_shake192s_sign_detached_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s empty message sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192s_verify(sig, siglen, NULL, 0U, NULL, 0U, pk))
+		else if (!qsc_sphincsplus_shake192s_verify_detached(sig, siglen, NULL, 0U, NULL, 0U, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s empty message verify\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake192s_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
+		if (qsc_sphincsplus_shake192s_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s oversized context accepted\n");
 			res = false;
@@ -1125,22 +1124,22 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, sk))
+		if (!qsc_sphincsplus_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s prehash SHAKE256 sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, pk))
+		else if (!qsc_sphincsplus_shake192s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s prehash SHAKE256 verify\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake192s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (qsc_sphincsplus_shake192s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s accepted prehash as pure signature\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake192s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (qsc_sphincsplus_shake192s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s accepted mismatched prehash algorithm\n");
 			res = false;
@@ -1148,13 +1147,13 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 	}
 
 
-	if (qsc_slhdsa_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, sk))
+	if (qsc_sphincsplus_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192s accepted weak SHA-256 prehash\n");
 		res = false;
 	}
 
-	if (qsc_slhdsa_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, sk))
+	if (qsc_sphincsplus_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192s accepted weak SHAKE-128 prehash\n");
 		res = false;
@@ -1163,12 +1162,12 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, sk))
+		if (!qsc_sphincsplus_shake192s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s sha512 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, pk))
+		else if (!qsc_sphincsplus_shake192s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192s sha512 prehash verification\n");
 			res = false;
@@ -1176,7 +1175,7 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
 	}
 
 	qsc_memutils_secure_erase(sk, sizeof(sk));
-	qsc_memutils_secure_erase(sig, QSC_SLHDSA_SHAKE192S_SIGNATURE_SIZE);
+	qsc_memutils_secure_erase(sig, QSC_SPHINCSPLUS_SHAKE192S_SIGNATURE_SIZE);
 	qsc_memutils_alloc_free(sig);
 
 	if (res == true)
@@ -1197,9 +1196,9 @@ bool qsctest_sphincsplus_shake192s_signature_test(void)
  */
 bool qsctest_sphincsplus_shake192f_signature_test(void)
 {
-	uint8_t seed[QSC_SLHDSA_SHAKE192F_KEYGEN_SEED_SIZE] = { 0U };
-	uint8_t pk[QSC_SLHDSA_SHAKE192F_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE192F_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t seed[QSC_SPHINCSPLUS_SHAKE192F_KEYGEN_SEED_SIZE] = { 0U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE192F_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE192F_PRIVATEKEY_SIZE] = { 0U };
 	uint8_t msg[33U] = { 0U };
 	uint8_t ctx[3U] = { 0x51U, 0x53U, 0x43U };
 	uint8_t* sig;
@@ -1208,7 +1207,7 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 
 	res = true;
 	siglen = 0U;
-	sig = (uint8_t*)qsc_memutils_malloc(QSC_SLHDSA_SHAKE192F_SIGNATURE_SIZE);
+	sig = (uint8_t*)qsc_memutils_malloc(QSC_SPHINCSPLUS_SHAKE192F_SIGNATURE_SIZE);
 
 	if (sig == NULL)
 	{
@@ -1226,29 +1225,29 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 		msg[i] = (uint8_t)(i + 1U);
 	}
 
-	if (!qsc_slhdsa_shake192f_generate_seeded_keypair(pk, sk, seed))
+	if (!qsc_sphincsplus_shake192f_generate_seeded_keypair(pk, sk, seed))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192f seeded keygen\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake192f_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
+	else if (!qsc_sphincsplus_shake192f_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192f deterministic sign\n");
 		res = false;
 	}
-	else if (siglen != QSC_SLHDSA_SHAKE192F_SIGNATURE_SIZE)
+	else if (siglen != QSC_SPHINCSPLUS_SHAKE192F_SIGNATURE_SIZE)
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192f signature size\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+	else if (!qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192f valid verify\n");
 		res = false;
 	}
 	else
 	{
-		if (qsc_slhdsa_shake192f_verify(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192f_verify_detached(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f truncated signature accepted\n");
 			res = false;
@@ -1256,7 +1255,7 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 
 		ctx[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f incorrect context accepted\n");
 			res = false;
@@ -1265,7 +1264,7 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 		ctx[0U] ^= 1U;
 		msg[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f modified message accepted\n");
 			res = false;
@@ -1274,7 +1273,7 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 		msg[0U] ^= 1U;
 		sig[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f modified signature accepted\n");
 			res = false;
@@ -1284,7 +1283,7 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f incorrect public key accepted\n");
 			res = false;
@@ -1292,18 +1291,18 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (!qsc_slhdsa_shake192f_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
+		if (!qsc_sphincsplus_shake192f_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f hedged signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (!qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f hedged verification\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake192f_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
+		if (qsc_sphincsplus_shake192f_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f RNG failure accepted\n");
 			res = false;
@@ -1314,18 +1313,18 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 			res = false;
 		}
 
-		if (!qsc_slhdsa_shake192f_sign_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
+		if (!qsc_sphincsplus_shake192f_sign_detached_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f empty message sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192f_verify(sig, siglen, NULL, 0U, NULL, 0U, pk))
+		else if (!qsc_sphincsplus_shake192f_verify_detached(sig, siglen, NULL, 0U, NULL, 0U, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f empty message verify\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake192f_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
+		if (qsc_sphincsplus_shake192f_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f oversized context accepted\n");
 			res = false;
@@ -1335,22 +1334,22 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, sk))
+		if (!qsc_sphincsplus_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f prehash SHAKE256 sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, pk))
+		else if (!qsc_sphincsplus_shake192f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f prehash SHAKE256 verify\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake192f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (qsc_sphincsplus_shake192f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f accepted prehash as pure signature\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake192f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (qsc_sphincsplus_shake192f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f accepted mismatched prehash algorithm\n");
 			res = false;
@@ -1358,13 +1357,13 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 	}
 
 
-	if (qsc_slhdsa_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, sk))
+	if (qsc_sphincsplus_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192f accepted weak SHA-256 prehash\n");
 		res = false;
 	}
 
-	if (qsc_slhdsa_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, sk))
+	if (qsc_sphincsplus_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-192f accepted weak SHAKE-128 prehash\n");
 		res = false;
@@ -1373,12 +1372,12 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, sk))
+		if (!qsc_sphincsplus_shake192f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f sha512 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake192f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, pk))
+		else if (!qsc_sphincsplus_shake192f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-192f sha512 prehash verification\n");
 			res = false;
@@ -1386,7 +1385,7 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
 	}
 
 	qsc_memutils_secure_erase(sk, sizeof(sk));
-	qsc_memutils_secure_erase(sig, QSC_SLHDSA_SHAKE192F_SIGNATURE_SIZE);
+	qsc_memutils_secure_erase(sig, QSC_SPHINCSPLUS_SHAKE192F_SIGNATURE_SIZE);
 	qsc_memutils_alloc_free(sig);
 
 	if (res == true)
@@ -1407,9 +1406,9 @@ bool qsctest_sphincsplus_shake192f_signature_test(void)
  */
 bool qsctest_sphincsplus_shake256s_signature_test(void)
 {
-	uint8_t seed[QSC_SLHDSA_SHAKE256S_KEYGEN_SEED_SIZE] = { 0U };
-	uint8_t pk[QSC_SLHDSA_SHAKE256S_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE256S_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t seed[QSC_SPHINCSPLUS_SHAKE256S_KEYGEN_SEED_SIZE] = { 0U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE256S_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE256S_PRIVATEKEY_SIZE] = { 0U };
 	uint8_t msg[33U] = { 0U };
 	uint8_t ctx[3U] = { 0x51U, 0x53U, 0x43U };
 	uint8_t* sig;
@@ -1418,7 +1417,7 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 
 	res = true;
 	siglen = 0U;
-	sig = (uint8_t*)qsc_memutils_malloc(QSC_SLHDSA_SHAKE256S_SIGNATURE_SIZE);
+	sig = (uint8_t*)qsc_memutils_malloc(QSC_SPHINCSPLUS_SHAKE256S_SIGNATURE_SIZE);
 
 	if (sig == NULL)
 	{
@@ -1436,29 +1435,29 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 		msg[i] = (uint8_t)(i + 1U);
 	}
 
-	if (!qsc_slhdsa_shake256s_generate_seeded_keypair(pk, sk, seed))
+	if (!qsc_sphincsplus_shake256s_generate_seeded_keypair(pk, sk, seed))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256s seeded keygen\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake256s_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
+	else if (!qsc_sphincsplus_shake256s_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256s deterministic sign\n");
 		res = false;
 	}
-	else if (siglen != QSC_SLHDSA_SHAKE256S_SIGNATURE_SIZE)
+	else if (siglen != QSC_SPHINCSPLUS_SHAKE256S_SIGNATURE_SIZE)
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256s signature size\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+	else if (!qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256s valid verify\n");
 		res = false;
 	}
 	else
 	{
-		if (qsc_slhdsa_shake256s_verify(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256s_verify_detached(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s truncated signature accepted\n");
 			res = false;
@@ -1466,7 +1465,7 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 
 		ctx[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s incorrect context accepted\n");
 			res = false;
@@ -1475,7 +1474,7 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 		ctx[0U] ^= 1U;
 		msg[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s modified message accepted\n");
 			res = false;
@@ -1484,7 +1483,7 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 		msg[0U] ^= 1U;
 		sig[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s modified signature accepted\n");
 			res = false;
@@ -1494,7 +1493,7 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s incorrect public key accepted\n");
 			res = false;
@@ -1502,18 +1501,18 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (!qsc_slhdsa_shake256s_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
+		if (!qsc_sphincsplus_shake256s_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s hedged signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (!qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s hedged verification\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake256s_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
+		if (qsc_sphincsplus_shake256s_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s RNG failure accepted\n");
 			res = false;
@@ -1524,18 +1523,18 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 			res = false;
 		}
 
-		if (!qsc_slhdsa_shake256s_sign_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
+		if (!qsc_sphincsplus_shake256s_sign_detached_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s empty message sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256s_verify(sig, siglen, NULL, 0U, NULL, 0U, pk))
+		else if (!qsc_sphincsplus_shake256s_verify_detached(sig, siglen, NULL, 0U, NULL, 0U, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s empty message verify\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake256s_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
+		if (qsc_sphincsplus_shake256s_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s oversized context accepted\n");
 			res = false;
@@ -1545,22 +1544,22 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, sk))
+		if (!qsc_sphincsplus_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s prehash SHAKE256 sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, pk))
+		else if (!qsc_sphincsplus_shake256s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s prehash SHAKE256 verify\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake256s_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (qsc_sphincsplus_shake256s_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s accepted prehash as pure signature\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake256s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (qsc_sphincsplus_shake256s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s accepted mismatched prehash algorithm\n");
 			res = false;
@@ -1568,13 +1567,13 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 	}
 
 
-	if (qsc_slhdsa_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, sk))
+	if (qsc_sphincsplus_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256s accepted weak SHA-256 prehash\n");
 		res = false;
 	}
 
-	if (qsc_slhdsa_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, sk))
+	if (qsc_sphincsplus_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256s accepted weak SHAKE-128 prehash\n");
 		res = false;
@@ -1583,12 +1582,12 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, sk))
+		if (!qsc_sphincsplus_shake256s_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s sha512 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, pk))
+		else if (!qsc_sphincsplus_shake256s_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256s sha512 prehash verification\n");
 			res = false;
@@ -1596,7 +1595,7 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
 	}
 
 	qsc_memutils_secure_erase(sk, sizeof(sk));
-	qsc_memutils_secure_erase(sig, QSC_SLHDSA_SHAKE256S_SIGNATURE_SIZE);
+	qsc_memutils_secure_erase(sig, QSC_SPHINCSPLUS_SHAKE256S_SIGNATURE_SIZE);
 	qsc_memutils_alloc_free(sig);
 
 	if (res == true)
@@ -1617,9 +1616,9 @@ bool qsctest_sphincsplus_shake256s_signature_test(void)
  */
 bool qsctest_sphincsplus_shake256f_signature_test(void)
 {
-	uint8_t seed[QSC_SLHDSA_SHAKE256F_KEYGEN_SEED_SIZE] = { 0U };
-	uint8_t pk[QSC_SLHDSA_SHAKE256F_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE256F_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t seed[QSC_SPHINCSPLUS_SHAKE256F_KEYGEN_SEED_SIZE] = { 0U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE256F_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE256F_PRIVATEKEY_SIZE] = { 0U };
 	uint8_t msg[33U] = { 0U };
 	uint8_t ctx[3U] = { 0x51U, 0x53U, 0x43U };
 	uint8_t* sig;
@@ -1628,7 +1627,7 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 
 	res = true;
 	siglen = 0U;
-	sig = (uint8_t*)qsc_memutils_malloc(QSC_SLHDSA_SHAKE256F_SIGNATURE_SIZE);
+	sig = (uint8_t*)qsc_memutils_malloc(QSC_SPHINCSPLUS_SHAKE256F_SIGNATURE_SIZE);
 
 	if (sig == NULL)
 	{
@@ -1646,29 +1645,29 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 		msg[i] = (uint8_t)(i + 1U);
 	}
 
-	if (!qsc_slhdsa_shake256f_generate_seeded_keypair(pk, sk, seed))
+	if (!qsc_sphincsplus_shake256f_generate_seeded_keypair(pk, sk, seed))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256f seeded keygen\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake256f_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
+	else if (!qsc_sphincsplus_shake256f_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256f deterministic sign\n");
 		res = false;
 	}
-	else if (siglen != QSC_SLHDSA_SHAKE256F_SIGNATURE_SIZE)
+	else if (siglen != QSC_SPHINCSPLUS_SHAKE256F_SIGNATURE_SIZE)
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256f signature size\n");
 		res = false;
 	}
-	else if (!qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+	else if (!qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256f valid verify\n");
 		res = false;
 	}
 	else
 	{
-		if (qsc_slhdsa_shake256f_verify(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256f_verify_detached(sig, siglen - 1U, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f truncated signature accepted\n");
 			res = false;
@@ -1676,7 +1675,7 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 
 		ctx[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f incorrect context accepted\n");
 			res = false;
@@ -1685,7 +1684,7 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 		ctx[0U] ^= 1U;
 		msg[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f modified message accepted\n");
 			res = false;
@@ -1694,7 +1693,7 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 		msg[0U] ^= 1U;
 		sig[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f modified signature accepted\n");
 			res = false;
@@ -1704,7 +1703,7 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		if (qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f incorrect public key accepted\n");
 			res = false;
@@ -1712,18 +1711,18 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 
 		pk[0U] ^= 1U;
 
-		if (!qsc_slhdsa_shake256f_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
+		if (!qsc_sphincsplus_shake256f_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_fixed_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f hedged signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (!qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f hedged verification\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake256f_sign(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
+		if (qsc_sphincsplus_shake256f_sign_detached(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_sphincsplus_failing_rng))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f RNG failure accepted\n");
 			res = false;
@@ -1734,18 +1733,18 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 			res = false;
 		}
 
-		if (!qsc_slhdsa_shake256f_sign_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
+		if (!qsc_sphincsplus_shake256f_sign_detached_deterministic(sig, &siglen, NULL, 0U, NULL, 0U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f empty message sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256f_verify(sig, siglen, NULL, 0U, NULL, 0U, pk))
+		else if (!qsc_sphincsplus_shake256f_verify_detached(sig, siglen, NULL, 0U, NULL, 0U, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f empty message verify\n");
 			res = false;
 		}
 
-		if (qsc_slhdsa_shake256f_sign_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
+		if (qsc_sphincsplus_shake256f_sign_detached_deterministic(sig, &siglen, msg, sizeof(msg), ctx, 256U, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f oversized context accepted\n");
 			res = false;
@@ -1755,22 +1754,22 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, sk))
+		if (!qsc_sphincsplus_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f prehash SHAKE256 sign\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake256, pk))
+		else if (!qsc_sphincsplus_shake256f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f prehash SHAKE256 verify\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake256f_verify(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
+		else if (qsc_sphincsplus_shake256f_verify_detached(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f accepted prehash as pure signature\n");
 			res = false;
 		}
-		else if (qsc_slhdsa_shake256f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, pk))
+		else if (qsc_sphincsplus_shake256f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f accepted mismatched prehash algorithm\n");
 			res = false;
@@ -1778,13 +1777,13 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 	}
 
 
-	if (qsc_slhdsa_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha256, sk))
+	if (qsc_sphincsplus_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha256, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256f accepted weak SHA-256 prehash\n");
 		res = false;
 	}
 
-	if (qsc_slhdsa_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_shake128, sk))
+	if (qsc_sphincsplus_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_shake128, sk))
 	{
 		qsctest_print_safe("FAIL SLH-DSA SHAKE-256f accepted weak SHAKE-128 prehash\n");
 		res = false;
@@ -1793,12 +1792,12 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 
 	if (res == true)
 	{
-		if (!qsc_slhdsa_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, sk))
+		if (!qsc_sphincsplus_shake256f_sign_prehash_deterministic(sig, &siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, sk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f sha512 prehash signing\n");
 			res = false;
 		}
-		else if (!qsc_slhdsa_shake256f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_slhdsa_prehash_sha512, pk))
+		else if (!qsc_sphincsplus_shake256f_verify_prehash(sig, siglen, msg, sizeof(msg), ctx, sizeof(ctx), qsc_sphincsplus_prehash_sha512, pk))
 		{
 			qsctest_print_safe("FAIL SLH-DSA SHAKE-256f sha512 prehash verification\n");
 			res = false;
@@ -1806,7 +1805,7 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
 	}
 
 	qsc_memutils_secure_erase(sk, sizeof(sk));
-	qsc_memutils_secure_erase(sig, QSC_SLHDSA_SHAKE256F_SIGNATURE_SIZE);
+	qsc_memutils_secure_erase(sig, QSC_SPHINCSPLUS_SHAKE256F_SIGNATURE_SIZE);
 	qsc_memutils_alloc_free(sig);
 
 	if (res == true)
@@ -1834,14 +1833,14 @@ bool qsctest_sphincsplus_shake256f_signature_test(void)
  */
 bool qsctest_sphincsplus_shake128s_acvp_keygen_test(void)
 {
-	static const uint8_t seed[QSC_SLHDSA_SHAKE128S_KEYGEN_SEED_SIZE] = { 0x2AU, 0x2CU, 0xCFU, 0x3CU, 0xD8U, 0xF9U, 0xF8U, 0x6EU, 0x13U, 0x1BU, 0xE6U, 0x54U, 0xCFU, 0xF6U, 0xC0U, 0xB4U, 0xFDU, 0xFCU, 0xEBU, 0x1AU, 0xA2U, 0xF0U, 0xBAU, 0x2CU, 0x3CU, 0x13U, 0x88U, 0x19U, 0x4FU, 0x61U, 0x16U, 0xC7U, 0x89U, 0x0CU, 0xC7U, 0xF4U, 0xA4U, 0x6FU, 0xE6U, 0xC3U, 0x4DU, 0x3FU, 0x26U, 0xA6U, 0x2FU, 0xF9U, 0x62U, 0xE1U };
-	static const uint8_t expected_pk[QSC_SLHDSA_SHAKE128S_PUBLICKEY_SIZE] = { 0x89U, 0x0CU, 0xC7U, 0xF4U, 0xA4U, 0x6FU, 0xE6U, 0xC3U, 0x4DU, 0x3FU, 0x26U, 0xA6U, 0x2FU, 0xF9U, 0x62U, 0xE1U, 0xE8U, 0xC8U, 0x8DU, 0x2BU, 0xDCU, 0xBAU, 0x6FU, 0x66U, 0xE5U, 0x04U, 0x03U, 0xE7U, 0x7FU, 0xA9U, 0x2EU, 0xFEU };
-	static const uint8_t expected_sk[QSC_SLHDSA_SHAKE128S_PRIVATEKEY_SIZE] = { 0x2AU, 0x2CU, 0xCFU, 0x3CU, 0xD8U, 0xF9U, 0xF8U, 0x6EU, 0x13U, 0x1BU, 0xE6U, 0x54U, 0xCFU, 0xF6U, 0xC0U, 0xB4U, 0xFDU, 0xFCU, 0xEBU, 0x1AU, 0xA2U, 0xF0U, 0xBAU, 0x2CU, 0x3CU, 0x13U, 0x88U, 0x19U, 0x4FU, 0x61U, 0x16U, 0xC7U, 0x89U, 0x0CU, 0xC7U, 0xF4U, 0xA4U, 0x6FU, 0xE6U, 0xC3U, 0x4DU, 0x3FU, 0x26U, 0xA6U, 0x2FU, 0xF9U, 0x62U, 0xE1U, 0xE8U, 0xC8U, 0x8DU, 0x2BU, 0xDCU, 0xBAU, 0x6FU, 0x66U, 0xE5U, 0x04U, 0x03U, 0xE7U, 0x7FU, 0xA9U, 0x2EU, 0xFEU };
-	uint8_t pk[QSC_SLHDSA_SHAKE128S_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE128S_PRIVATEKEY_SIZE] = { 0U };
+	static const uint8_t seed[QSC_SPHINCSPLUS_SHAKE128S_KEYGEN_SEED_SIZE] = { 0x2AU, 0x2CU, 0xCFU, 0x3CU, 0xD8U, 0xF9U, 0xF8U, 0x6EU, 0x13U, 0x1BU, 0xE6U, 0x54U, 0xCFU, 0xF6U, 0xC0U, 0xB4U, 0xFDU, 0xFCU, 0xEBU, 0x1AU, 0xA2U, 0xF0U, 0xBAU, 0x2CU, 0x3CU, 0x13U, 0x88U, 0x19U, 0x4FU, 0x61U, 0x16U, 0xC7U, 0x89U, 0x0CU, 0xC7U, 0xF4U, 0xA4U, 0x6FU, 0xE6U, 0xC3U, 0x4DU, 0x3FU, 0x26U, 0xA6U, 0x2FU, 0xF9U, 0x62U, 0xE1U };
+	static const uint8_t expected_pk[QSC_SPHINCSPLUS_SHAKE128S_PUBLICKEY_SIZE] = { 0x89U, 0x0CU, 0xC7U, 0xF4U, 0xA4U, 0x6FU, 0xE6U, 0xC3U, 0x4DU, 0x3FU, 0x26U, 0xA6U, 0x2FU, 0xF9U, 0x62U, 0xE1U, 0xE8U, 0xC8U, 0x8DU, 0x2BU, 0xDCU, 0xBAU, 0x6FU, 0x66U, 0xE5U, 0x04U, 0x03U, 0xE7U, 0x7FU, 0xA9U, 0x2EU, 0xFEU };
+	static const uint8_t expected_sk[QSC_SPHINCSPLUS_SHAKE128S_PRIVATEKEY_SIZE] = { 0x2AU, 0x2CU, 0xCFU, 0x3CU, 0xD8U, 0xF9U, 0xF8U, 0x6EU, 0x13U, 0x1BU, 0xE6U, 0x54U, 0xCFU, 0xF6U, 0xC0U, 0xB4U, 0xFDU, 0xFCU, 0xEBU, 0x1AU, 0xA2U, 0xF0U, 0xBAU, 0x2CU, 0x3CU, 0x13U, 0x88U, 0x19U, 0x4FU, 0x61U, 0x16U, 0xC7U, 0x89U, 0x0CU, 0xC7U, 0xF4U, 0xA4U, 0x6FU, 0xE6U, 0xC3U, 0x4DU, 0x3FU, 0x26U, 0xA6U, 0x2FU, 0xF9U, 0x62U, 0xE1U, 0xE8U, 0xC8U, 0x8DU, 0x2BU, 0xDCU, 0xBAU, 0x6FU, 0x66U, 0xE5U, 0x04U, 0x03U, 0xE7U, 0x7FU, 0xA9U, 0x2EU, 0xFEU };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE128S_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE128S_PRIVATEKEY_SIZE] = { 0U };
 	bool result;
 
-	result = qsc_slhdsa_shake128s_generate_seeded_keypair(pk, sk, seed);
+	result = qsc_sphincsplus_shake128s_generate_seeded_keypair(pk, sk, seed);
 
 	if (result == true)
 	{
@@ -1869,14 +1868,14 @@ bool qsctest_sphincsplus_shake128s_acvp_keygen_test(void)
  */
 bool qsctest_sphincsplus_shake128f_acvp_keygen_test(void)
 {
-	static const uint8_t seed[QSC_SLHDSA_SHAKE128F_KEYGEN_SEED_SIZE] = { 0xCDU, 0x4AU, 0x30U, 0x8CU, 0x03U, 0xD9U, 0x70U, 0x50U, 0x85U, 0x72U, 0xC0U, 0x81U, 0x5DU, 0x74U, 0x88U, 0xB7U, 0xF3U, 0xFDU, 0x6DU, 0x2DU, 0xCCU, 0x7EU, 0x51U, 0x20U, 0xFAU, 0x54U, 0x48U, 0x46U, 0xAEU, 0xDDU, 0xEDU, 0x81U, 0xBCU, 0x43U, 0x5CU, 0x3EU, 0x66U, 0xE4U, 0xC2U, 0xE4U, 0xFBU, 0xC0U, 0x97U, 0x79U, 0xDAU, 0x5FU, 0x74U, 0xD4U };
-	static const uint8_t expected_pk[QSC_SLHDSA_SHAKE128F_PUBLICKEY_SIZE] = { 0xBCU, 0x43U, 0x5CU, 0x3EU, 0x66U, 0xE4U, 0xC2U, 0xE4U, 0xFBU, 0xC0U, 0x97U, 0x79U, 0xDAU, 0x5FU, 0x74U, 0xD4U, 0x4EU, 0xA0U, 0xE0U, 0xDFU, 0x05U, 0xC2U, 0x45U, 0x7BU, 0xCCU, 0x81U, 0xF5U, 0x99U, 0x28U, 0x43U, 0x33U, 0x90U };
-	static const uint8_t expected_sk[QSC_SLHDSA_SHAKE128F_PRIVATEKEY_SIZE] = { 0xCDU, 0x4AU, 0x30U, 0x8CU, 0x03U, 0xD9U, 0x70U, 0x50U, 0x85U, 0x72U, 0xC0U, 0x81U, 0x5DU, 0x74U, 0x88U, 0xB7U, 0xF3U, 0xFDU, 0x6DU, 0x2DU, 0xCCU, 0x7EU, 0x51U, 0x20U, 0xFAU, 0x54U, 0x48U, 0x46U, 0xAEU, 0xDDU, 0xEDU, 0x81U, 0xBCU, 0x43U, 0x5CU, 0x3EU, 0x66U, 0xE4U, 0xC2U, 0xE4U, 0xFBU, 0xC0U, 0x97U, 0x79U, 0xDAU, 0x5FU, 0x74U, 0xD4U, 0x4EU, 0xA0U, 0xE0U, 0xDFU, 0x05U, 0xC2U, 0x45U, 0x7BU, 0xCCU, 0x81U, 0xF5U, 0x99U, 0x28U, 0x43U, 0x33U, 0x90U };
-	uint8_t pk[QSC_SLHDSA_SHAKE128F_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE128F_PRIVATEKEY_SIZE] = { 0U };
+	static const uint8_t seed[QSC_SPHINCSPLUS_SHAKE128F_KEYGEN_SEED_SIZE] = { 0xCDU, 0x4AU, 0x30U, 0x8CU, 0x03U, 0xD9U, 0x70U, 0x50U, 0x85U, 0x72U, 0xC0U, 0x81U, 0x5DU, 0x74U, 0x88U, 0xB7U, 0xF3U, 0xFDU, 0x6DU, 0x2DU, 0xCCU, 0x7EU, 0x51U, 0x20U, 0xFAU, 0x54U, 0x48U, 0x46U, 0xAEU, 0xDDU, 0xEDU, 0x81U, 0xBCU, 0x43U, 0x5CU, 0x3EU, 0x66U, 0xE4U, 0xC2U, 0xE4U, 0xFBU, 0xC0U, 0x97U, 0x79U, 0xDAU, 0x5FU, 0x74U, 0xD4U };
+	static const uint8_t expected_pk[QSC_SPHINCSPLUS_SHAKE128F_PUBLICKEY_SIZE] = { 0xBCU, 0x43U, 0x5CU, 0x3EU, 0x66U, 0xE4U, 0xC2U, 0xE4U, 0xFBU, 0xC0U, 0x97U, 0x79U, 0xDAU, 0x5FU, 0x74U, 0xD4U, 0x4EU, 0xA0U, 0xE0U, 0xDFU, 0x05U, 0xC2U, 0x45U, 0x7BU, 0xCCU, 0x81U, 0xF5U, 0x99U, 0x28U, 0x43U, 0x33U, 0x90U };
+	static const uint8_t expected_sk[QSC_SPHINCSPLUS_SHAKE128F_PRIVATEKEY_SIZE] = { 0xCDU, 0x4AU, 0x30U, 0x8CU, 0x03U, 0xD9U, 0x70U, 0x50U, 0x85U, 0x72U, 0xC0U, 0x81U, 0x5DU, 0x74U, 0x88U, 0xB7U, 0xF3U, 0xFDU, 0x6DU, 0x2DU, 0xCCU, 0x7EU, 0x51U, 0x20U, 0xFAU, 0x54U, 0x48U, 0x46U, 0xAEU, 0xDDU, 0xEDU, 0x81U, 0xBCU, 0x43U, 0x5CU, 0x3EU, 0x66U, 0xE4U, 0xC2U, 0xE4U, 0xFBU, 0xC0U, 0x97U, 0x79U, 0xDAU, 0x5FU, 0x74U, 0xD4U, 0x4EU, 0xA0U, 0xE0U, 0xDFU, 0x05U, 0xC2U, 0x45U, 0x7BU, 0xCCU, 0x81U, 0xF5U, 0x99U, 0x28U, 0x43U, 0x33U, 0x90U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE128F_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE128F_PRIVATEKEY_SIZE] = { 0U };
 	bool result;
 
-	result = qsc_slhdsa_shake128f_generate_seeded_keypair(pk, sk, seed);
+	result = qsc_sphincsplus_shake128f_generate_seeded_keypair(pk, sk, seed);
 
 	if (result == true)
 	{
@@ -1904,14 +1903,14 @@ bool qsctest_sphincsplus_shake128f_acvp_keygen_test(void)
  */
 bool qsctest_sphincsplus_shake192s_acvp_keygen_test(void)
 {
-	static const uint8_t seed[QSC_SLHDSA_SHAKE192S_KEYGEN_SEED_SIZE] = { 0x91U, 0x51U, 0x73U, 0xEEU, 0x0DU, 0x17U, 0xF3U, 0x08U, 0x77U, 0xE1U, 0xD4U, 0x63U, 0xE3U, 0xDEU, 0xC9U, 0x14U, 0xE7U, 0x1FU, 0x43U, 0x68U, 0x67U, 0xADU, 0x76U, 0x15U, 0xEDU, 0x78U, 0x2EU, 0x70U, 0x33U, 0xC4U, 0x96U, 0x3AU, 0x7FU, 0xF0U, 0xB6U, 0x71U, 0x81U, 0xDEU, 0x0FU, 0x0EU, 0xA7U, 0xEFU, 0xABU, 0xB3U, 0x26U, 0xD4U, 0x0AU, 0x86U, 0x52U, 0x06U, 0x60U, 0xF6U, 0x54U, 0xD5U, 0x37U, 0xDAU, 0x69U, 0x34U, 0xF9U, 0x6EU, 0x5EU, 0xE0U, 0x1BU, 0x24U, 0xA2U, 0xF3U, 0x61U, 0x02U, 0xF6U, 0x8DU, 0xCDU, 0x10U };
-	static const uint8_t expected_pk[QSC_SLHDSA_SHAKE192S_PUBLICKEY_SIZE] = { 0x52U, 0x06U, 0x60U, 0xF6U, 0x54U, 0xD5U, 0x37U, 0xDAU, 0x69U, 0x34U, 0xF9U, 0x6EU, 0x5EU, 0xE0U, 0x1BU, 0x24U, 0xA2U, 0xF3U, 0x61U, 0x02U, 0xF6U, 0x8DU, 0xCDU, 0x10U, 0xAAU, 0x20U, 0x6FU, 0xC7U, 0x98U, 0x03U, 0xE6U, 0x38U, 0x50U, 0xDAU, 0x5EU, 0x86U, 0x96U, 0x95U, 0x69U, 0xFCU, 0x8FU, 0xB0U, 0x21U, 0xB6U, 0xC4U, 0x06U, 0x16U, 0xE2U };
-	static const uint8_t expected_sk[QSC_SLHDSA_SHAKE192S_PRIVATEKEY_SIZE] = { 0x91U, 0x51U, 0x73U, 0xEEU, 0x0DU, 0x17U, 0xF3U, 0x08U, 0x77U, 0xE1U, 0xD4U, 0x63U, 0xE3U, 0xDEU, 0xC9U, 0x14U, 0xE7U, 0x1FU, 0x43U, 0x68U, 0x67U, 0xADU, 0x76U, 0x15U, 0xEDU, 0x78U, 0x2EU, 0x70U, 0x33U, 0xC4U, 0x96U, 0x3AU, 0x7FU, 0xF0U, 0xB6U, 0x71U, 0x81U, 0xDEU, 0x0FU, 0x0EU, 0xA7U, 0xEFU, 0xABU, 0xB3U, 0x26U, 0xD4U, 0x0AU, 0x86U, 0x52U, 0x06U, 0x60U, 0xF6U, 0x54U, 0xD5U, 0x37U, 0xDAU, 0x69U, 0x34U, 0xF9U, 0x6EU, 0x5EU, 0xE0U, 0x1BU, 0x24U, 0xA2U, 0xF3U, 0x61U, 0x02U, 0xF6U, 0x8DU, 0xCDU, 0x10U, 0xAAU, 0x20U, 0x6FU, 0xC7U, 0x98U, 0x03U, 0xE6U, 0x38U, 0x50U, 0xDAU, 0x5EU, 0x86U, 0x96U, 0x95U, 0x69U, 0xFCU, 0x8FU, 0xB0U, 0x21U, 0xB6U, 0xC4U, 0x06U, 0x16U, 0xE2U };
-	uint8_t pk[QSC_SLHDSA_SHAKE192S_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE192S_PRIVATEKEY_SIZE] = { 0U };
+	static const uint8_t seed[QSC_SPHINCSPLUS_SHAKE192S_KEYGEN_SEED_SIZE] = { 0x91U, 0x51U, 0x73U, 0xEEU, 0x0DU, 0x17U, 0xF3U, 0x08U, 0x77U, 0xE1U, 0xD4U, 0x63U, 0xE3U, 0xDEU, 0xC9U, 0x14U, 0xE7U, 0x1FU, 0x43U, 0x68U, 0x67U, 0xADU, 0x76U, 0x15U, 0xEDU, 0x78U, 0x2EU, 0x70U, 0x33U, 0xC4U, 0x96U, 0x3AU, 0x7FU, 0xF0U, 0xB6U, 0x71U, 0x81U, 0xDEU, 0x0FU, 0x0EU, 0xA7U, 0xEFU, 0xABU, 0xB3U, 0x26U, 0xD4U, 0x0AU, 0x86U, 0x52U, 0x06U, 0x60U, 0xF6U, 0x54U, 0xD5U, 0x37U, 0xDAU, 0x69U, 0x34U, 0xF9U, 0x6EU, 0x5EU, 0xE0U, 0x1BU, 0x24U, 0xA2U, 0xF3U, 0x61U, 0x02U, 0xF6U, 0x8DU, 0xCDU, 0x10U };
+	static const uint8_t expected_pk[QSC_SPHINCSPLUS_SHAKE192S_PUBLICKEY_SIZE] = { 0x52U, 0x06U, 0x60U, 0xF6U, 0x54U, 0xD5U, 0x37U, 0xDAU, 0x69U, 0x34U, 0xF9U, 0x6EU, 0x5EU, 0xE0U, 0x1BU, 0x24U, 0xA2U, 0xF3U, 0x61U, 0x02U, 0xF6U, 0x8DU, 0xCDU, 0x10U, 0xAAU, 0x20U, 0x6FU, 0xC7U, 0x98U, 0x03U, 0xE6U, 0x38U, 0x50U, 0xDAU, 0x5EU, 0x86U, 0x96U, 0x95U, 0x69U, 0xFCU, 0x8FU, 0xB0U, 0x21U, 0xB6U, 0xC4U, 0x06U, 0x16U, 0xE2U };
+	static const uint8_t expected_sk[QSC_SPHINCSPLUS_SHAKE192S_PRIVATEKEY_SIZE] = { 0x91U, 0x51U, 0x73U, 0xEEU, 0x0DU, 0x17U, 0xF3U, 0x08U, 0x77U, 0xE1U, 0xD4U, 0x63U, 0xE3U, 0xDEU, 0xC9U, 0x14U, 0xE7U, 0x1FU, 0x43U, 0x68U, 0x67U, 0xADU, 0x76U, 0x15U, 0xEDU, 0x78U, 0x2EU, 0x70U, 0x33U, 0xC4U, 0x96U, 0x3AU, 0x7FU, 0xF0U, 0xB6U, 0x71U, 0x81U, 0xDEU, 0x0FU, 0x0EU, 0xA7U, 0xEFU, 0xABU, 0xB3U, 0x26U, 0xD4U, 0x0AU, 0x86U, 0x52U, 0x06U, 0x60U, 0xF6U, 0x54U, 0xD5U, 0x37U, 0xDAU, 0x69U, 0x34U, 0xF9U, 0x6EU, 0x5EU, 0xE0U, 0x1BU, 0x24U, 0xA2U, 0xF3U, 0x61U, 0x02U, 0xF6U, 0x8DU, 0xCDU, 0x10U, 0xAAU, 0x20U, 0x6FU, 0xC7U, 0x98U, 0x03U, 0xE6U, 0x38U, 0x50U, 0xDAU, 0x5EU, 0x86U, 0x96U, 0x95U, 0x69U, 0xFCU, 0x8FU, 0xB0U, 0x21U, 0xB6U, 0xC4U, 0x06U, 0x16U, 0xE2U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE192S_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE192S_PRIVATEKEY_SIZE] = { 0U };
 	bool result;
 
-	result = qsc_slhdsa_shake192s_generate_seeded_keypair(pk, sk, seed);
+	result = qsc_sphincsplus_shake192s_generate_seeded_keypair(pk, sk, seed);
 
 	if (result == true)
 	{
@@ -1939,14 +1938,14 @@ bool qsctest_sphincsplus_shake192s_acvp_keygen_test(void)
  */
 bool qsctest_sphincsplus_shake192f_acvp_keygen_test(void)
 {
-	static const uint8_t seed[QSC_SLHDSA_SHAKE192F_KEYGEN_SEED_SIZE] = { 0x85U, 0x50U, 0x00U, 0xFDU, 0xFFU, 0xFBU, 0xA7U, 0x69U, 0x62U, 0x80U, 0x9CU, 0x69U, 0x43U, 0x24U, 0x52U, 0xF3U, 0xDCU, 0x79U, 0x42U, 0x8FU, 0x66U, 0x2CU, 0x59U, 0xB1U, 0x43U, 0xB1U, 0xFCU, 0x38U, 0x1CU, 0x30U, 0x0BU, 0x5EU, 0xCEU, 0xC7U, 0x57U, 0x1BU, 0x5DU, 0xE2U, 0xFCU, 0xA1U, 0x67U, 0x37U, 0xE4U, 0xC1U, 0x49U, 0x11U, 0xF6U, 0x83U, 0x12U, 0x46U, 0x23U, 0xBAU, 0x6CU, 0xA1U, 0xBCU, 0x1BU, 0x0EU, 0x1AU, 0x30U, 0x30U, 0x99U, 0xE2U, 0xA6U, 0x08U, 0xB0U, 0xACU, 0x41U, 0x71U, 0x5BU, 0xC7U, 0x88U, 0xA1U };
-	static const uint8_t expected_pk[QSC_SLHDSA_SHAKE192F_PUBLICKEY_SIZE] = { 0x12U, 0x46U, 0x23U, 0xBAU, 0x6CU, 0xA1U, 0xBCU, 0x1BU, 0x0EU, 0x1AU, 0x30U, 0x30U, 0x99U, 0xE2U, 0xA6U, 0x08U, 0xB0U, 0xACU, 0x41U, 0x71U, 0x5BU, 0xC7U, 0x88U, 0xA1U, 0x98U, 0x73U, 0xC7U, 0x83U, 0x37U, 0x8FU, 0x93U, 0x57U, 0x94U, 0xABU, 0xC0U, 0x31U, 0x32U, 0x43U, 0xEFU, 0xC3U, 0xF4U, 0xA1U, 0x0AU, 0x61U, 0x9CU, 0xB1U, 0xB1U, 0xFEU };
-	static const uint8_t expected_sk[QSC_SLHDSA_SHAKE192F_PRIVATEKEY_SIZE] = { 0x85U, 0x50U, 0x00U, 0xFDU, 0xFFU, 0xFBU, 0xA7U, 0x69U, 0x62U, 0x80U, 0x9CU, 0x69U, 0x43U, 0x24U, 0x52U, 0xF3U, 0xDCU, 0x79U, 0x42U, 0x8FU, 0x66U, 0x2CU, 0x59U, 0xB1U, 0x43U, 0xB1U, 0xFCU, 0x38U, 0x1CU, 0x30U, 0x0BU, 0x5EU, 0xCEU, 0xC7U, 0x57U, 0x1BU, 0x5DU, 0xE2U, 0xFCU, 0xA1U, 0x67U, 0x37U, 0xE4U, 0xC1U, 0x49U, 0x11U, 0xF6U, 0x83U, 0x12U, 0x46U, 0x23U, 0xBAU, 0x6CU, 0xA1U, 0xBCU, 0x1BU, 0x0EU, 0x1AU, 0x30U, 0x30U, 0x99U, 0xE2U, 0xA6U, 0x08U, 0xB0U, 0xACU, 0x41U, 0x71U, 0x5BU, 0xC7U, 0x88U, 0xA1U, 0x98U, 0x73U, 0xC7U, 0x83U, 0x37U, 0x8FU, 0x93U, 0x57U, 0x94U, 0xABU, 0xC0U, 0x31U, 0x32U, 0x43U, 0xEFU, 0xC3U, 0xF4U, 0xA1U, 0x0AU, 0x61U, 0x9CU, 0xB1U, 0xB1U, 0xFEU };
-	uint8_t pk[QSC_SLHDSA_SHAKE192F_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE192F_PRIVATEKEY_SIZE] = { 0U };
+	static const uint8_t seed[QSC_SPHINCSPLUS_SHAKE192F_KEYGEN_SEED_SIZE] = { 0x85U, 0x50U, 0x00U, 0xFDU, 0xFFU, 0xFBU, 0xA7U, 0x69U, 0x62U, 0x80U, 0x9CU, 0x69U, 0x43U, 0x24U, 0x52U, 0xF3U, 0xDCU, 0x79U, 0x42U, 0x8FU, 0x66U, 0x2CU, 0x59U, 0xB1U, 0x43U, 0xB1U, 0xFCU, 0x38U, 0x1CU, 0x30U, 0x0BU, 0x5EU, 0xCEU, 0xC7U, 0x57U, 0x1BU, 0x5DU, 0xE2U, 0xFCU, 0xA1U, 0x67U, 0x37U, 0xE4U, 0xC1U, 0x49U, 0x11U, 0xF6U, 0x83U, 0x12U, 0x46U, 0x23U, 0xBAU, 0x6CU, 0xA1U, 0xBCU, 0x1BU, 0x0EU, 0x1AU, 0x30U, 0x30U, 0x99U, 0xE2U, 0xA6U, 0x08U, 0xB0U, 0xACU, 0x41U, 0x71U, 0x5BU, 0xC7U, 0x88U, 0xA1U };
+	static const uint8_t expected_pk[QSC_SPHINCSPLUS_SHAKE192F_PUBLICKEY_SIZE] = { 0x12U, 0x46U, 0x23U, 0xBAU, 0x6CU, 0xA1U, 0xBCU, 0x1BU, 0x0EU, 0x1AU, 0x30U, 0x30U, 0x99U, 0xE2U, 0xA6U, 0x08U, 0xB0U, 0xACU, 0x41U, 0x71U, 0x5BU, 0xC7U, 0x88U, 0xA1U, 0x98U, 0x73U, 0xC7U, 0x83U, 0x37U, 0x8FU, 0x93U, 0x57U, 0x94U, 0xABU, 0xC0U, 0x31U, 0x32U, 0x43U, 0xEFU, 0xC3U, 0xF4U, 0xA1U, 0x0AU, 0x61U, 0x9CU, 0xB1U, 0xB1U, 0xFEU };
+	static const uint8_t expected_sk[QSC_SPHINCSPLUS_SHAKE192F_PRIVATEKEY_SIZE] = { 0x85U, 0x50U, 0x00U, 0xFDU, 0xFFU, 0xFBU, 0xA7U, 0x69U, 0x62U, 0x80U, 0x9CU, 0x69U, 0x43U, 0x24U, 0x52U, 0xF3U, 0xDCU, 0x79U, 0x42U, 0x8FU, 0x66U, 0x2CU, 0x59U, 0xB1U, 0x43U, 0xB1U, 0xFCU, 0x38U, 0x1CU, 0x30U, 0x0BU, 0x5EU, 0xCEU, 0xC7U, 0x57U, 0x1BU, 0x5DU, 0xE2U, 0xFCU, 0xA1U, 0x67U, 0x37U, 0xE4U, 0xC1U, 0x49U, 0x11U, 0xF6U, 0x83U, 0x12U, 0x46U, 0x23U, 0xBAU, 0x6CU, 0xA1U, 0xBCU, 0x1BU, 0x0EU, 0x1AU, 0x30U, 0x30U, 0x99U, 0xE2U, 0xA6U, 0x08U, 0xB0U, 0xACU, 0x41U, 0x71U, 0x5BU, 0xC7U, 0x88U, 0xA1U, 0x98U, 0x73U, 0xC7U, 0x83U, 0x37U, 0x8FU, 0x93U, 0x57U, 0x94U, 0xABU, 0xC0U, 0x31U, 0x32U, 0x43U, 0xEFU, 0xC3U, 0xF4U, 0xA1U, 0x0AU, 0x61U, 0x9CU, 0xB1U, 0xB1U, 0xFEU };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE192F_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE192F_PRIVATEKEY_SIZE] = { 0U };
 	bool result;
 
-	result = qsc_slhdsa_shake192f_generate_seeded_keypair(pk, sk, seed);
+	result = qsc_sphincsplus_shake192f_generate_seeded_keypair(pk, sk, seed);
 
 	if (result == true)
 	{
@@ -1974,14 +1973,14 @@ bool qsctest_sphincsplus_shake192f_acvp_keygen_test(void)
  */
 bool qsctest_sphincsplus_shake256s_acvp_keygen_test(void)
 {
-	static const uint8_t seed[QSC_SLHDSA_SHAKE256S_KEYGEN_SEED_SIZE] = { 0x7DU, 0x88U, 0x44U, 0x5AU, 0x7BU, 0x00U, 0x22U, 0xF1U, 0x2EU, 0x9EU, 0x2DU, 0x74U, 0x75U, 0x54U, 0x31U, 0x50U, 0x5FU, 0xF6U, 0xDBU, 0x1CU, 0x38U, 0xA8U, 0xCEU, 0x44U, 0x86U, 0x4DU, 0x34U, 0xCFU, 0xF1U, 0xA1U, 0x2CU, 0xE0U, 0xFFU, 0x2CU, 0xD1U, 0x33U, 0xADU, 0x00U, 0x72U, 0x8EU, 0xB2U, 0x9DU, 0xD0U, 0xCEU, 0x88U, 0x1CU, 0x41U, 0xC6U, 0x40U, 0xF2U, 0xE2U, 0x88U, 0x61U, 0x55U, 0x5BU, 0x59U, 0xD4U, 0xE0U, 0xBAU, 0xA0U, 0x44U, 0x7BU, 0xB5U, 0x42U, 0x87U, 0xA1U, 0x33U, 0xB9U, 0x2EU, 0xB6U, 0xC8U, 0x17U, 0x71U, 0xAEU, 0x00U, 0x28U, 0x19U, 0xB4U, 0xC0U, 0x30U, 0x0FU, 0xA6U, 0x3CU, 0xD7U, 0x18U, 0x1CU, 0x80U, 0x50U, 0x96U, 0xBFU, 0xB1U, 0x60U, 0x67U, 0xF5U, 0x2AU, 0x45U };
-	static const uint8_t expected_pk[QSC_SLHDSA_SHAKE256S_PUBLICKEY_SIZE] = { 0x87U, 0xA1U, 0x33U, 0xB9U, 0x2EU, 0xB6U, 0xC8U, 0x17U, 0x71U, 0xAEU, 0x00U, 0x28U, 0x19U, 0xB4U, 0xC0U, 0x30U, 0x0FU, 0xA6U, 0x3CU, 0xD7U, 0x18U, 0x1CU, 0x80U, 0x50U, 0x96U, 0xBFU, 0xB1U, 0x60U, 0x67U, 0xF5U, 0x2AU, 0x45U, 0xCCU, 0x78U, 0x52U, 0x37U, 0xC2U, 0x4DU, 0x92U, 0x35U, 0xB6U, 0xBCU, 0x31U, 0x94U, 0xB7U, 0x9EU, 0x5AU, 0x9FU, 0x95U, 0x33U, 0x88U, 0xEAU, 0x74U, 0x5DU, 0x7CU, 0xFBU, 0x87U, 0x82U, 0x6AU, 0x94U, 0xE5U, 0xB2U, 0x71U, 0xD5U };
-	static const uint8_t expected_sk[QSC_SLHDSA_SHAKE256S_PRIVATEKEY_SIZE] = { 0x7DU, 0x88U, 0x44U, 0x5AU, 0x7BU, 0x00U, 0x22U, 0xF1U, 0x2EU, 0x9EU, 0x2DU, 0x74U, 0x75U, 0x54U, 0x31U, 0x50U, 0x5FU, 0xF6U, 0xDBU, 0x1CU, 0x38U, 0xA8U, 0xCEU, 0x44U, 0x86U, 0x4DU, 0x34U, 0xCFU, 0xF1U, 0xA1U, 0x2CU, 0xE0U, 0xFFU, 0x2CU, 0xD1U, 0x33U, 0xADU, 0x00U, 0x72U, 0x8EU, 0xB2U, 0x9DU, 0xD0U, 0xCEU, 0x88U, 0x1CU, 0x41U, 0xC6U, 0x40U, 0xF2U, 0xE2U, 0x88U, 0x61U, 0x55U, 0x5BU, 0x59U, 0xD4U, 0xE0U, 0xBAU, 0xA0U, 0x44U, 0x7BU, 0xB5U, 0x42U, 0x87U, 0xA1U, 0x33U, 0xB9U, 0x2EU, 0xB6U, 0xC8U, 0x17U, 0x71U, 0xAEU, 0x00U, 0x28U, 0x19U, 0xB4U, 0xC0U, 0x30U, 0x0FU, 0xA6U, 0x3CU, 0xD7U, 0x18U, 0x1CU, 0x80U, 0x50U, 0x96U, 0xBFU, 0xB1U, 0x60U, 0x67U, 0xF5U, 0x2AU, 0x45U, 0xCCU, 0x78U, 0x52U, 0x37U, 0xC2U, 0x4DU, 0x92U, 0x35U, 0xB6U, 0xBCU, 0x31U, 0x94U, 0xB7U, 0x9EU, 0x5AU, 0x9FU, 0x95U, 0x33U, 0x88U, 0xEAU, 0x74U, 0x5DU, 0x7CU, 0xFBU, 0x87U, 0x82U, 0x6AU, 0x94U, 0xE5U, 0xB2U, 0x71U, 0xD5U };
-	uint8_t pk[QSC_SLHDSA_SHAKE256S_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE256S_PRIVATEKEY_SIZE] = { 0U };
+	static const uint8_t seed[QSC_SPHINCSPLUS_SHAKE256S_KEYGEN_SEED_SIZE] = { 0x7DU, 0x88U, 0x44U, 0x5AU, 0x7BU, 0x00U, 0x22U, 0xF1U, 0x2EU, 0x9EU, 0x2DU, 0x74U, 0x75U, 0x54U, 0x31U, 0x50U, 0x5FU, 0xF6U, 0xDBU, 0x1CU, 0x38U, 0xA8U, 0xCEU, 0x44U, 0x86U, 0x4DU, 0x34U, 0xCFU, 0xF1U, 0xA1U, 0x2CU, 0xE0U, 0xFFU, 0x2CU, 0xD1U, 0x33U, 0xADU, 0x00U, 0x72U, 0x8EU, 0xB2U, 0x9DU, 0xD0U, 0xCEU, 0x88U, 0x1CU, 0x41U, 0xC6U, 0x40U, 0xF2U, 0xE2U, 0x88U, 0x61U, 0x55U, 0x5BU, 0x59U, 0xD4U, 0xE0U, 0xBAU, 0xA0U, 0x44U, 0x7BU, 0xB5U, 0x42U, 0x87U, 0xA1U, 0x33U, 0xB9U, 0x2EU, 0xB6U, 0xC8U, 0x17U, 0x71U, 0xAEU, 0x00U, 0x28U, 0x19U, 0xB4U, 0xC0U, 0x30U, 0x0FU, 0xA6U, 0x3CU, 0xD7U, 0x18U, 0x1CU, 0x80U, 0x50U, 0x96U, 0xBFU, 0xB1U, 0x60U, 0x67U, 0xF5U, 0x2AU, 0x45U };
+	static const uint8_t expected_pk[QSC_SPHINCSPLUS_SHAKE256S_PUBLICKEY_SIZE] = { 0x87U, 0xA1U, 0x33U, 0xB9U, 0x2EU, 0xB6U, 0xC8U, 0x17U, 0x71U, 0xAEU, 0x00U, 0x28U, 0x19U, 0xB4U, 0xC0U, 0x30U, 0x0FU, 0xA6U, 0x3CU, 0xD7U, 0x18U, 0x1CU, 0x80U, 0x50U, 0x96U, 0xBFU, 0xB1U, 0x60U, 0x67U, 0xF5U, 0x2AU, 0x45U, 0xCCU, 0x78U, 0x52U, 0x37U, 0xC2U, 0x4DU, 0x92U, 0x35U, 0xB6U, 0xBCU, 0x31U, 0x94U, 0xB7U, 0x9EU, 0x5AU, 0x9FU, 0x95U, 0x33U, 0x88U, 0xEAU, 0x74U, 0x5DU, 0x7CU, 0xFBU, 0x87U, 0x82U, 0x6AU, 0x94U, 0xE5U, 0xB2U, 0x71U, 0xD5U };
+	static const uint8_t expected_sk[QSC_SPHINCSPLUS_SHAKE256S_PRIVATEKEY_SIZE] = { 0x7DU, 0x88U, 0x44U, 0x5AU, 0x7BU, 0x00U, 0x22U, 0xF1U, 0x2EU, 0x9EU, 0x2DU, 0x74U, 0x75U, 0x54U, 0x31U, 0x50U, 0x5FU, 0xF6U, 0xDBU, 0x1CU, 0x38U, 0xA8U, 0xCEU, 0x44U, 0x86U, 0x4DU, 0x34U, 0xCFU, 0xF1U, 0xA1U, 0x2CU, 0xE0U, 0xFFU, 0x2CU, 0xD1U, 0x33U, 0xADU, 0x00U, 0x72U, 0x8EU, 0xB2U, 0x9DU, 0xD0U, 0xCEU, 0x88U, 0x1CU, 0x41U, 0xC6U, 0x40U, 0xF2U, 0xE2U, 0x88U, 0x61U, 0x55U, 0x5BU, 0x59U, 0xD4U, 0xE0U, 0xBAU, 0xA0U, 0x44U, 0x7BU, 0xB5U, 0x42U, 0x87U, 0xA1U, 0x33U, 0xB9U, 0x2EU, 0xB6U, 0xC8U, 0x17U, 0x71U, 0xAEU, 0x00U, 0x28U, 0x19U, 0xB4U, 0xC0U, 0x30U, 0x0FU, 0xA6U, 0x3CU, 0xD7U, 0x18U, 0x1CU, 0x80U, 0x50U, 0x96U, 0xBFU, 0xB1U, 0x60U, 0x67U, 0xF5U, 0x2AU, 0x45U, 0xCCU, 0x78U, 0x52U, 0x37U, 0xC2U, 0x4DU, 0x92U, 0x35U, 0xB6U, 0xBCU, 0x31U, 0x94U, 0xB7U, 0x9EU, 0x5AU, 0x9FU, 0x95U, 0x33U, 0x88U, 0xEAU, 0x74U, 0x5DU, 0x7CU, 0xFBU, 0x87U, 0x82U, 0x6AU, 0x94U, 0xE5U, 0xB2U, 0x71U, 0xD5U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE256S_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE256S_PRIVATEKEY_SIZE] = { 0U };
 	bool result;
 
-	result = qsc_slhdsa_shake256s_generate_seeded_keypair(pk, sk, seed);
+	result = qsc_sphincsplus_shake256s_generate_seeded_keypair(pk, sk, seed);
 
 	if (result == true)
 	{
@@ -2009,14 +2008,14 @@ bool qsctest_sphincsplus_shake256s_acvp_keygen_test(void)
  */
 bool qsctest_sphincsplus_shake256f_acvp_keygen_test(void)
 {
-	static const uint8_t seed[QSC_SLHDSA_SHAKE256F_KEYGEN_SEED_SIZE] = { 0x3DU, 0xE4U, 0xB5U, 0x4AU, 0x5FU, 0x5FU, 0xB9U, 0x8DU, 0x66U, 0x38U, 0xFBU, 0x3DU, 0x88U, 0x99U, 0x35U, 0x5CU, 0xC3U, 0x58U, 0x2EU, 0x8AU, 0x39U, 0x7DU, 0x09U, 0x90U, 0xCAU, 0xD0U, 0x32U, 0xD7U, 0x8EU, 0xE9U, 0xE1U, 0x99U, 0xDAU, 0x7FU, 0x71U, 0xD2U, 0x1DU, 0x01U, 0x82U, 0xA9U, 0x9DU, 0xE3U, 0x4EU, 0x27U, 0x96U, 0xFEU, 0x5DU, 0xDEU, 0x04U, 0x6DU, 0x9CU, 0x9EU, 0x96U, 0x1DU, 0xCEU, 0x24U, 0xC2U, 0x56U, 0x27U, 0x28U, 0xBEU, 0x7DU, 0x96U, 0x32U, 0xB3U, 0xEFU, 0x38U, 0x25U, 0xA5U, 0x15U, 0xE0U, 0xB2U, 0xE4U, 0x16U, 0x4DU, 0xB7U, 0xECU, 0x80U, 0x5BU, 0x4CU, 0xF1U, 0xC7U, 0xA2U, 0xDEU, 0x6EU, 0x63U, 0xD7U, 0xDFU, 0x35U, 0x9BU, 0x99U, 0xB1U, 0xF3U, 0x06U, 0x3FU, 0x25U };
-	static const uint8_t expected_pk[QSC_SLHDSA_SHAKE256F_PUBLICKEY_SIZE] = { 0xB3U, 0xEFU, 0x38U, 0x25U, 0xA5U, 0x15U, 0xE0U, 0xB2U, 0xE4U, 0x16U, 0x4DU, 0xB7U, 0xECU, 0x80U, 0x5BU, 0x4CU, 0xF1U, 0xC7U, 0xA2U, 0xDEU, 0x6EU, 0x63U, 0xD7U, 0xDFU, 0x35U, 0x9BU, 0x99U, 0xB1U, 0xF3U, 0x06U, 0x3FU, 0x25U, 0xAEU, 0xC3U, 0x8FU, 0xF5U, 0x3CU, 0x46U, 0xAAU, 0xD9U, 0x30U, 0x16U, 0x69U, 0x57U, 0xCAU, 0x0DU, 0xB5U, 0xC5U, 0x46U, 0x6DU, 0x0CU, 0xBEU, 0x9AU, 0x11U, 0x97U, 0x09U, 0x87U, 0xA2U, 0x30U, 0xEBU, 0xBBU, 0x54U, 0x50U, 0xA4U };
-	static const uint8_t expected_sk[QSC_SLHDSA_SHAKE256F_PRIVATEKEY_SIZE] = { 0x3DU, 0xE4U, 0xB5U, 0x4AU, 0x5FU, 0x5FU, 0xB9U, 0x8DU, 0x66U, 0x38U, 0xFBU, 0x3DU, 0x88U, 0x99U, 0x35U, 0x5CU, 0xC3U, 0x58U, 0x2EU, 0x8AU, 0x39U, 0x7DU, 0x09U, 0x90U, 0xCAU, 0xD0U, 0x32U, 0xD7U, 0x8EU, 0xE9U, 0xE1U, 0x99U, 0xDAU, 0x7FU, 0x71U, 0xD2U, 0x1DU, 0x01U, 0x82U, 0xA9U, 0x9DU, 0xE3U, 0x4EU, 0x27U, 0x96U, 0xFEU, 0x5DU, 0xDEU, 0x04U, 0x6DU, 0x9CU, 0x9EU, 0x96U, 0x1DU, 0xCEU, 0x24U, 0xC2U, 0x56U, 0x27U, 0x28U, 0xBEU, 0x7DU, 0x96U, 0x32U, 0xB3U, 0xEFU, 0x38U, 0x25U, 0xA5U, 0x15U, 0xE0U, 0xB2U, 0xE4U, 0x16U, 0x4DU, 0xB7U, 0xECU, 0x80U, 0x5BU, 0x4CU, 0xF1U, 0xC7U, 0xA2U, 0xDEU, 0x6EU, 0x63U, 0xD7U, 0xDFU, 0x35U, 0x9BU, 0x99U, 0xB1U, 0xF3U, 0x06U, 0x3FU, 0x25U, 0xAEU, 0xC3U, 0x8FU, 0xF5U, 0x3CU, 0x46U, 0xAAU, 0xD9U, 0x30U, 0x16U, 0x69U, 0x57U, 0xCAU, 0x0DU, 0xB5U, 0xC5U, 0x46U, 0x6DU, 0x0CU, 0xBEU, 0x9AU, 0x11U, 0x97U, 0x09U, 0x87U, 0xA2U, 0x30U, 0xEBU, 0xBBU, 0x54U, 0x50U, 0xA4U };
-	uint8_t pk[QSC_SLHDSA_SHAKE256F_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_SLHDSA_SHAKE256F_PRIVATEKEY_SIZE] = { 0U };
+	static const uint8_t seed[QSC_SPHINCSPLUS_SHAKE256F_KEYGEN_SEED_SIZE] = { 0x3DU, 0xE4U, 0xB5U, 0x4AU, 0x5FU, 0x5FU, 0xB9U, 0x8DU, 0x66U, 0x38U, 0xFBU, 0x3DU, 0x88U, 0x99U, 0x35U, 0x5CU, 0xC3U, 0x58U, 0x2EU, 0x8AU, 0x39U, 0x7DU, 0x09U, 0x90U, 0xCAU, 0xD0U, 0x32U, 0xD7U, 0x8EU, 0xE9U, 0xE1U, 0x99U, 0xDAU, 0x7FU, 0x71U, 0xD2U, 0x1DU, 0x01U, 0x82U, 0xA9U, 0x9DU, 0xE3U, 0x4EU, 0x27U, 0x96U, 0xFEU, 0x5DU, 0xDEU, 0x04U, 0x6DU, 0x9CU, 0x9EU, 0x96U, 0x1DU, 0xCEU, 0x24U, 0xC2U, 0x56U, 0x27U, 0x28U, 0xBEU, 0x7DU, 0x96U, 0x32U, 0xB3U, 0xEFU, 0x38U, 0x25U, 0xA5U, 0x15U, 0xE0U, 0xB2U, 0xE4U, 0x16U, 0x4DU, 0xB7U, 0xECU, 0x80U, 0x5BU, 0x4CU, 0xF1U, 0xC7U, 0xA2U, 0xDEU, 0x6EU, 0x63U, 0xD7U, 0xDFU, 0x35U, 0x9BU, 0x99U, 0xB1U, 0xF3U, 0x06U, 0x3FU, 0x25U };
+	static const uint8_t expected_pk[QSC_SPHINCSPLUS_SHAKE256F_PUBLICKEY_SIZE] = { 0xB3U, 0xEFU, 0x38U, 0x25U, 0xA5U, 0x15U, 0xE0U, 0xB2U, 0xE4U, 0x16U, 0x4DU, 0xB7U, 0xECU, 0x80U, 0x5BU, 0x4CU, 0xF1U, 0xC7U, 0xA2U, 0xDEU, 0x6EU, 0x63U, 0xD7U, 0xDFU, 0x35U, 0x9BU, 0x99U, 0xB1U, 0xF3U, 0x06U, 0x3FU, 0x25U, 0xAEU, 0xC3U, 0x8FU, 0xF5U, 0x3CU, 0x46U, 0xAAU, 0xD9U, 0x30U, 0x16U, 0x69U, 0x57U, 0xCAU, 0x0DU, 0xB5U, 0xC5U, 0x46U, 0x6DU, 0x0CU, 0xBEU, 0x9AU, 0x11U, 0x97U, 0x09U, 0x87U, 0xA2U, 0x30U, 0xEBU, 0xBBU, 0x54U, 0x50U, 0xA4U };
+	static const uint8_t expected_sk[QSC_SPHINCSPLUS_SHAKE256F_PRIVATEKEY_SIZE] = { 0x3DU, 0xE4U, 0xB5U, 0x4AU, 0x5FU, 0x5FU, 0xB9U, 0x8DU, 0x66U, 0x38U, 0xFBU, 0x3DU, 0x88U, 0x99U, 0x35U, 0x5CU, 0xC3U, 0x58U, 0x2EU, 0x8AU, 0x39U, 0x7DU, 0x09U, 0x90U, 0xCAU, 0xD0U, 0x32U, 0xD7U, 0x8EU, 0xE9U, 0xE1U, 0x99U, 0xDAU, 0x7FU, 0x71U, 0xD2U, 0x1DU, 0x01U, 0x82U, 0xA9U, 0x9DU, 0xE3U, 0x4EU, 0x27U, 0x96U, 0xFEU, 0x5DU, 0xDEU, 0x04U, 0x6DU, 0x9CU, 0x9EU, 0x96U, 0x1DU, 0xCEU, 0x24U, 0xC2U, 0x56U, 0x27U, 0x28U, 0xBEU, 0x7DU, 0x96U, 0x32U, 0xB3U, 0xEFU, 0x38U, 0x25U, 0xA5U, 0x15U, 0xE0U, 0xB2U, 0xE4U, 0x16U, 0x4DU, 0xB7U, 0xECU, 0x80U, 0x5BU, 0x4CU, 0xF1U, 0xC7U, 0xA2U, 0xDEU, 0x6EU, 0x63U, 0xD7U, 0xDFU, 0x35U, 0x9BU, 0x99U, 0xB1U, 0xF3U, 0x06U, 0x3FU, 0x25U, 0xAEU, 0xC3U, 0x8FU, 0xF5U, 0x3CU, 0x46U, 0xAAU, 0xD9U, 0x30U, 0x16U, 0x69U, 0x57U, 0xCAU, 0x0DU, 0xB5U, 0xC5U, 0x46U, 0x6DU, 0x0CU, 0xBEU, 0x9AU, 0x11U, 0x97U, 0x09U, 0x87U, 0xA2U, 0x30U, 0xEBU, 0xBBU, 0x54U, 0x50U, 0xA4U };
+	uint8_t pk[QSC_SPHINCSPLUS_SHAKE256F_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_SPHINCSPLUS_SHAKE256F_PRIVATEKEY_SIZE] = { 0U };
 	bool result;
 
-	result = qsc_slhdsa_shake256f_generate_seeded_keypair(pk, sk, seed);
+	result = qsc_sphincsplus_shake256f_generate_seeded_keypair(pk, sk, seed);
 
 	if (result == true)
 	{

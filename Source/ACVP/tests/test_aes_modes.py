@@ -161,6 +161,26 @@ class DemoAesModesTests(unittest.TestCase):
     def test_cbc_then_ctr_session_submissions(self):
         from demo_client import execute
 
+        def complete_request(factory, vsid):
+            """Supply each registered direction and key size in a distinct group."""
+            envelope = factory()
+            groups = []
+            for direction in ('encrypt', 'decrypt'):
+                for keylen in (128, 256):
+                    group = factory(direction=direction)[1]['testGroups'][0]
+                    group['tgId'] = len(groups) + 1
+                    group['keyLen'] = keylen
+                    case = group['tests'][0]
+                    case['tcId'] = group['tgId']
+                    case['key'] = '01' * (keylen // 8)
+                    if envelope[1]['algorithm'] == 'ACVP-AES-CTR':
+                        case['payloadLen'] = 128
+                        case['pt' if direction == 'encrypt' else 'ct'] = '03' * 16
+                    groups.append(group)
+            envelope[1]['vsId'] = vsid
+            envelope[1]['testGroups'] = groups
+            return envelope
+
         class Server:
             def __init__(self):
                 self.session = '/acvp/v1/testSessions/212'
@@ -174,13 +194,9 @@ class DemoAesModesTests(unittest.TestCase):
                             'vectorSetUrls': [self.session + '/vectorSets/1',
                                               self.session + '/vectorSets/2']}]
                 if method == 'GET' and path.endswith('vectorSets/1'):
-                    envelope = AesModesVectorTests().cbc_request()
-                    envelope[1]['vsId'] = 1
-                    return envelope
+                    return complete_request(AesModesVectorTests().cbc_request, 1)
                 if method == 'GET' and path.endswith('vectorSets/2'):
-                    envelope = AesModesVectorTests().ctr_request()
-                    envelope[1]['vsId'] = 2
-                    return envelope
+                    return complete_request(AesModesVectorTests().ctr_request, 2)
                 if method == 'POST' and path.endswith('/results'):
                     self.submitted.append(body[1]['vsId'])
                     return [{'acvVersion': '1.0'}, {'status': 'received'}]
@@ -197,6 +213,7 @@ class DemoAesModesTests(unittest.TestCase):
                          ('ACVP-AES-CBC', 'ACVP-AES-CTR'), poll_count=1)
         self.assertEqual(server.submitted, [1, 2])
         self.assertEqual(report['status'], 'PASS_DEMO_SAMPLE')
+        self.assertTrue(report['server_passed'])
         self.assertNotIn('protected-token', str(report))
 
 

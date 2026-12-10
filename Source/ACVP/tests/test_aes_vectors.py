@@ -167,14 +167,29 @@ class DemoAesTransportTests(unittest.TestCase):
                             'vectorSetUrls': [self.session + '/vectorSets/1',
                                               self.session + '/vectorSets/2']}]
                 if method == 'GET' and path.endswith('vectorSets/1'):
+                    groups = []
+                    for direction in ('encrypt', 'decrypt'):
+                        for keylen in (128, 256):
+                            groupid = len(groups) + 1
+                            groups.append({'tgId': groupid, 'testType': 'AFT',
+                                           'direction': direction, 'keyLen': keylen,
+                                           'tests': [{'tcId': groupid, 'key': '00' * (keylen // 8),
+                                                      'pt' if direction == 'encrypt' else 'ct': '11' * 16}]})
                     return [{'acvVersion': '1.0'}, {'vsId': 1, 'algorithm': 'ACVP-AES-ECB',
-                            'testGroups': [{'tgId': 1, 'testType': 'AFT',
-                                            'direction': 'encrypt', 'keyLen': 128,
-                                            'tests': [{'tcId': 1, 'key': '00' * 16,
-                                                       'pt': '11' * 16}]}]}]
+                            'testGroups': groups}]
                 if method == 'GET' and path.endswith('vectorSets/2'):
                     value = AesVectorTests().gcm()
-                    value[1]["vsId"] = 2
+                    groups = []
+                    for direction in ('encrypt', 'decrypt'):
+                        for keylen in (128, 256):
+                            group = AesVectorTests().gcm(direction)[1]['testGroups'][0]
+                            group['tgId'] = len(groups) + 1
+                            group['keyLen'] = keylen
+                            group['tests'][0]['tcId'] = group['tgId']
+                            group['tests'][0]['key'] = '00' * (keylen // 8)
+                            groups.append(group)
+                    value[1]['vsId'] = 2
+                    value[1]['testGroups'] = groups
                     return value
                 if method == 'POST' and path.endswith('/results'):
                     self.submitted.append(body[1]['vsId'])
@@ -194,5 +209,6 @@ class DemoAesTransportTests(unittest.TestCase):
                                      ('ACVP-AES-ECB', 'ACVP-AES-GCM'),
                                      poll_count=1)
         self.assertEqual(result['status'], 'PASS_DEMO_SAMPLE')
+        self.assertTrue(result['server_passed'])
         self.assertEqual(server.submitted, [1, 2])
         self.assertNotIn('never-print-this', repr(result))

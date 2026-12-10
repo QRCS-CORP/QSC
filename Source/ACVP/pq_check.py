@@ -94,7 +94,7 @@ RNG = c.CFUNCTYPE(c.c_bool, c.c_void_p, c.c_size_t)
 def check_mldsa(library: c.CDLL, level: int) -> int:
     """Check attached signatures, message recovery and corruption rejection."""
     public_size, private_size, signature_size = MLDSA_SIZES[level]
-    prefix = f"qsc_mldsa{level}_"
+    prefix = f"qsc_dilithium{level}_"
     generate = bind(library, prefix + "seeded_generate_keypair", None,
                     [c.c_void_p, c.c_void_p, c.c_void_p])
     sign = bind(library, prefix + "sign", c.c_bool,
@@ -138,13 +138,13 @@ def check_mldsa(library: c.CDLL, level: int) -> int:
 def check_slhdsa(library: c.CDLL, parameter: str) -> int:
     """Exercise deterministic FIPS 205 signatures and negative verification."""
     public_size, private_size, sig_size, seed_size = SLH_SIZES[parameter]
-    prefix = "qsc_slhdsa_shake" + parameter + "_"
+    prefix = "qsc_sphincsplus_shake" + parameter + "_"
     generate = bind(library, prefix + "generate_seeded_keypair", c.c_bool,
                     [c.c_void_p, c.c_void_p, c.c_void_p])
-    sign = bind(library, prefix + "sign_deterministic", c.c_bool,
+    sign = bind(library, prefix + "sign_detached_deterministic", c.c_bool,
                 [c.c_void_p, c.POINTER(c.c_size_t), c.c_void_p,
                  c.c_size_t, c.c_void_p, c.c_size_t, c.c_void_p])
-    verify = bind(library, prefix + "verify", c.c_bool,
+    verify = bind(library, prefix + "verify_detached", c.c_bool,
                   [c.c_void_p, c.c_size_t, c.c_void_p,
                    c.c_size_t, c.c_void_p, c.c_size_t, c.c_void_p])
     seed = buf(bytes(x & 255 for x in range(seed_size)))
