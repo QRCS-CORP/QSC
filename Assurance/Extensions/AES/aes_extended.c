@@ -351,8 +351,8 @@ static bool vector_test(const char* filename, unsigned int mode, size_t klen)
 	uint8_t key[32U];
 	uint8_t iv[32U];
 	uint8_t aad[256U];
-	uint8_t msg[4096U];
-	uint8_t expected[4128U];
+	uint8_t msg[8192U];
+	uint8_t expected[8224U];
 	FILE* fp = fopen(filename, "rb");
 	size_t count = 0U;
 	bool res = fp != NULL;
