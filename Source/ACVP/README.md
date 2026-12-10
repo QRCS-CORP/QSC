@@ -1,6 +1,6 @@
 # QSC ACVP Qualification
 
-Qualification project integrated into [QRCS QSC](https://github.com/QRCS-CORP/QSC).
+Standalone qualification project for [QRCS QSC](https://github.com/QRCS-CORP/QSC).
 Includes the offline ACVP vector adapters, local test simulator, CAVP integration,
 strict evidence reporting and an authenticated NIST ACVTS Demo client.
 The offline simulator is not NIST; a Demo result is not a production CAVP certificate.
@@ -14,13 +14,13 @@ docs/adapter-guide.md      Adapter command reference
 dependency/QSC/             External QSC checkout (ignored, not committed)
 ```
 
-**The ACVP adapter does not duplicate or modify the production QSC implementation.** In the public QSC checkout the native source and CAVP are adjacent to `Source/ACVP`; the separately maintained campaign checkout may instead use a pinned external dependency. The modified CAVP entry
+**No QSC production source is copied into this repository.** The modified CAVP entry
 point is maintained here as `Source/ACVP/cavp_runner.c`, and is compiled with the
 remaining upstream `Source/CAVP` sources. QSC itself is not patched.
 
 ## Initial setup
 
-For a standalone campaign checkout, the following historical setup remains applicable. The public QSC checkout needs no extra clone for local offline builds; see the in-repository commands below.
+Create a new repository named `QRCS-CORP/QSC-ACVP`, on branch `main`. From its root:
 
 ```sh
 git clone https://github.com/QRCS-CORP/QSC.git dependency/QSC
@@ -39,7 +39,8 @@ in a temporary or platform-appropriate user data directory.
 
 `qsc-acvp-offline.yml` runs the Linux/Windows security-class matrix on changes,
 weekly on a schedule, and manually. Its separate checkout of `QRCS-CORP/QSC`
-uses the resolved immutable revision selected by the workflow; the manual input `qsc_ref` selects a branch, tag or commit. The QSC commit is printed in logs and recorded in the offline JSON reports
+uses `master` by default; the manual input `qsc_ref` selects a branch, tag or
+commit. The QSC commit is printed in logs and recorded in the offline JSON reports
 alongside the qualification repository revision.
 The NIST Demo workflow is manually triggered and requires a protected `acvts-demo`
 environment with the issued client certificate, key and OTP seed. ECC and KDA
@@ -52,7 +53,3 @@ registrations must not be enabled without satisfying their DRBG prerequisites.
 - A real ACVTS Demo PASS requires issued NIST credentials and server verdicts.
 - Review source-file license notices and the repository license with QRCS before public publication.
 - For individual adapter commands see `docs/adapter-guide.md`.
-
-## In-repository offline build
-
-From the public repository root: `cmake -S Source/ACVP -B build/acvp -DCMAKE_BUILD_TYPE=Release` and `cmake --build build/acvp --parallel 4`. The default resolves the existing workflow dependency checkout if present, otherwise `Source/`. Override `-DQSC_ROOT` with the exact matching Source tree. Network Demo sessions remain explicit, credential-controlled workflow operations.

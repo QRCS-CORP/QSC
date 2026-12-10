@@ -50,8 +50,8 @@
  */
 
 #include "x509sigver.h"
-#include "mldsa.h"
-#include "slhdsa.h"
+#include "dilithium.h"
+#include "sphincsplus.h"
 #include "ecdsap256.h"
 #include "ecdsap384.h"
 #include "ecdsap521.h"
@@ -350,15 +350,15 @@ static bool x509_qsc_verify_mldsa(const uint8_t* data, size_t datalen, const uin
 
             if (sigalg == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44)
             {
-                verified = qsc_mldsa44_verify(recovered, &msglen, signedmsg, signaturelen + datalen, spki->publickey);
+                verified = qsc_dilithium44_verify(recovered, &msglen, signedmsg, signaturelen + datalen, spki->publickey);
             }
             else if (sigalg == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_65)
             {
-                verified = qsc_mldsa65_verify(recovered, &msglen, signedmsg, signaturelen + datalen, spki->publickey);
+                verified = qsc_dilithium65_verify(recovered, &msglen, signedmsg, signaturelen + datalen, spki->publickey);
             }
             else if (sigalg == QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_87)
             {
-                verified = qsc_mldsa87_verify(recovered, &msglen, signedmsg, signaturelen + datalen, spki->publickey);
+                verified = qsc_dilithium87_verify(recovered, &msglen, signedmsg, signaturelen + datalen, spki->publickey);
             }
 
             if (verified == true)
@@ -393,32 +393,32 @@ static bool x509_qsc_verify_slhdsa(const uint8_t* data, size_t datalen, const ui
 		{
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128S:
 			{
-				res = qsc_slhdsa_shake128s_verify(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
+				res = qsc_sphincsplus_shake128s_verify_detached(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_128F:
 			{
-				res = qsc_slhdsa_shake128f_verify(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
+				res = qsc_sphincsplus_shake128f_verify_detached(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192S:
 			{
-				res = qsc_slhdsa_shake192s_verify(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
+				res = qsc_sphincsplus_shake192s_verify_detached(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_192F:
 			{
-				res = qsc_slhdsa_shake192f_verify(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
+				res = qsc_sphincsplus_shake192f_verify_detached(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256S:
 			{
-				res = qsc_slhdsa_shake256s_verify(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
+				res = qsc_sphincsplus_shake256s_verify_detached(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
 				break;
 			}
 			case QSC_X509_SIGNATURE_ALGORITHM_SLH_DSA_SHAKE_256F:
 			{
-				res = qsc_slhdsa_shake256f_verify(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
+				res = qsc_sphincsplus_shake256f_verify_detached(signature, signaturelen, data, datalen, NULL, 0U, spki->publickey);
 				break;
 			}
 			default:

@@ -55,7 +55,7 @@
 #include "qsccommon.h"
 #include "tlsdefs.h"
 #include "kyber1024.h"
-#include "mldsa.h"
+#include "dilithium.h"
 
 QSC_CPLUSPLUS_ENABLED_START
 
@@ -305,7 +305,7 @@ QSC_CPLUSPLUS_ENABLED_START
  * \def QSC_TLS_CERTIFICATE_VERIFY_MAX_SIGNATURE_SIZE
  * \brief Maximum CertificateVerify signature size in bytes across the registered signature schemes.
  */
-#define QSC_TLS_CERTIFICATE_VERIFY_MAX_SIGNATURE_SIZE QSC_MLDSA87_SIGNATURE_SIZE
+#define QSC_TLS_CERTIFICATE_VERIFY_MAX_SIGNATURE_SIZE QSC_DILITHIUM87_SIGNATURE_SIZE
 
 /*!
  * \def QSC_TLS_MAX_SIGNING_PRIVATE_KEY_SIZE
@@ -425,7 +425,7 @@ typedef char qsc_tls_limit_assert_private[(QSC_TLS_MAX_PRIVATE_KEY_SIZE >= (QSC_
 /** \typedef qsc_tls_limit_assert_signature
  * \brief Validate that CertificateVerify storage covers the largest supported ML-DSA signature.
  */
-typedef char qsc_tls_limit_assert_signature[(QSC_TLS_CERTIFICATE_VERIFY_MAX_SIGNATURE_SIZE >= QSC_MLDSA87_SIGNATURE_SIZE) ? 1 : -1];
+typedef char qsc_tls_limit_assert_signature[(QSC_TLS_CERTIFICATE_VERIFY_MAX_SIGNATURE_SIZE >= QSC_DILITHIUM87_SIGNATURE_SIZE) ? 1 : -1];
 /** \typedef qsc_tls_limit_assert_ciphersuites
  * \brief Validate that the cipher-suite table can hold the configured algorithm choices.
  */

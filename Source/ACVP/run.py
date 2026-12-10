@@ -71,10 +71,6 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-# Keep the workflow-pinned dependency when it exists; otherwise use this checkout.
-SOURCE = ROOT / "dependency" / "QSC" / "Source"
-if not (SOURCE / "QSC" / "qsccommon.h").is_file():
-    SOURCE = Path(__file__).resolve().parent.parent
 SUITES = (
     ("AES", r"Running the NIST CAVP AES tests", 8),
     ("SHA-2 and HMAC", r"Running the NIST CAVP SHA2 tests", 3),
@@ -231,8 +227,8 @@ def main() -> int:
 
     if not args.binary.is_file():
         parser.error(f"Missing executable: {args.binary}")
-    if not (SOURCE / "CAVP" / "KAT").is_dir():
-        parser.error("CAVP/KAT is missing in the selected Source tree")
+    if not (ROOT / "dependency" / "QSC" / "Source" / "CAVP" / "KAT").is_dir():
+        parser.error("CAVP/KAT is missing; expected dependency/QSC/Source/CAVP/KAT")
     if args.timeout < 1:
         parser.error("--timeout must be positive")
     if args.output.resolve().is_relative_to(ROOT.resolve()):
@@ -247,7 +243,7 @@ def main() -> int:
         with log_path.open("wb") as stream:
             result = subprocess.run([str(args.binary.resolve())], stdin=subprocess.DEVNULL,
                                     stdout=stream, stderr=subprocess.STDOUT, env=environment,
-                                    cwd=SOURCE / "CAVP", timeout=args.timeout, check=False)
+                                    cwd=ROOT / "dependency" / "QSC" / "Source" / "CAVP", timeout=args.timeout, check=False)
     except subprocess.TimeoutExpired:
         error = f"Executable exceeded {args.timeout} seconds"
     except OSError as exc:
@@ -266,7 +262,7 @@ def main() -> int:
 
     if not log_path.exists():
         log_path.write_text(log, encoding="utf-8")
-    qsc_header = SOURCE / "QSC" / "qsccommon.h"
+    qsc_header = ROOT / "dependency" / "QSC" / "Source" / "QSC" / "qsccommon.h"
     data = {
         "type": "OFFLINE_CAVP_NOT_ACVTS",
         "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),

@@ -71,7 +71,7 @@ QSC_CPLUSPLUS_ENABLED_START
  *   qsc_tls_sig_ecdsa_secp256r1_sha256  -> qsc_ecdsa_* (DER-wrapped r||s per RFC 9846 Section 4.3.3)
  *   qsc_tls_sig_ecdsa_secp384r1_sha384  -> qsc_ecdsa_* (DER-wrapped r||s per RFC 9846 Section 4.3.3)
  *   qsc_tls_sig_ecdsa_secp521r1_sha512  -> qsc_ecdsa_* (DER-wrapped r||s per RFC 9846 Section 4.3.3)
- *   qsc_tls_sig_mldsa44/65/87           -> qsc_dilithium_* (parameter set selected at compile time)
+ *   qsc_tls_sig_mldsa44/65/87           -> qsc_dilithium44/65/87_* (explicit parameter set)
  *
  * QSC sign primitives produce the combined signed_message = signature || message form; the
  * TLS detached-signature form is extracted on sign and reassembled on verify with a
@@ -92,7 +92,7 @@ QSC_CPLUSPLUS_ENABLED_START
  *   qsc_tls_sig_ecdsa_secp256r1_sha256   QSC_ECDSA_PRIVATEKEY_SIZE
  *   qsc_tls_sig_ecdsa_secp384r1_sha384   QSC_ECDSA_PRIVATEKEY_SIZE
  *   qsc_tls_sig_ecdsa_secp521r1_sha512   QSC_ECDSA_PRIVATEKEY_SIZE
- *   qsc_tls_sig_mldsa44/65/87            QSC_DILITHIUM_PRIVATEKEY_SIZE
+ *   qsc_tls_sig_mldsa44/65/87            QSC_DILITHIUM44/65/87_PRIVATEKEY_SIZE (matching scheme)
  */
 typedef struct qsc_tls_signer_default_context
 {

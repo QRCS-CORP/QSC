@@ -51,7 +51,7 @@
 
 #include "x509key.h"
 #include "asn1.h"
-#include "mldsa.h"
+#include "dilithium.h"
 #include "eddsa25519.h"
 #include "eddsa448.h"
 #include "kyber512.h"
@@ -76,7 +76,7 @@
  * \param parameter Cryptographic parameter set selected by the private-key OID.
  * \param publickey Caller-owned output at least ML-DSA-87 public-key size.
  * \param privatekey Caller-owned output at least ML-DSA-87 private-key size.
- * \param seed Input seed of QSC_MLDSA_SEED_SIZE bytes.
+ * \param seed Input seed of QSC_DILITHIUM_GENERATE_SEED_SIZE bytes.
  * \return True if the parameter set is recognized; false otherwise.
  * \note Buffers must not overlap and must be securely cleared by the caller.
  */
@@ -88,15 +88,15 @@ static bool x509_generate_mldsa_seeded(qsc_x509_pqc_parameter_set parameter, uin
 
     if (parameter == QSC_X509_PQC_PARAMETER_SET_ML_DSA_44)
     {
-        qsc_mldsa44_seeded_generate_keypair(publickey, privatekey, seed);
+        qsc_dilithium44_seeded_generate_keypair(publickey, privatekey, seed);
     }
     else if (parameter == QSC_X509_PQC_PARAMETER_SET_ML_DSA_65)
     {
-        qsc_mldsa65_seeded_generate_keypair(publickey, privatekey, seed);
+        qsc_dilithium65_seeded_generate_keypair(publickey, privatekey, seed);
     }
     else if (parameter == QSC_X509_PQC_PARAMETER_SET_ML_DSA_87)
     {
-        qsc_mldsa87_seeded_generate_keypair(publickey, privatekey, seed);
+        qsc_dilithium87_seeded_generate_keypair(publickey, privatekey, seed);
     }
     else
     {
@@ -183,7 +183,7 @@ static qsc_asn1_status x509_decode_pkcs8_mldsa_private(const qsc_x509_algorithm_
 {
     uint8_t generatedprivate[QSC_X509_ML_DSA_87_PRIVATEKEY_SIZE] = { 0U };
     uint8_t generatedpublic[QSC_X509_ML_DSA_87_PUBLICKEY_SIZE] = { 0U };
-    uint8_t seed[QSC_MLDSA_SEED_SIZE] = { 0U };
+    uint8_t seed[QSC_DILITHIUM_GENERATE_SEED_SIZE] = { 0U };
     qsc_encoding_ber_element* inner;
     const qsc_encoding_ber_element* child;
     size_t expectedprivate;
@@ -220,9 +220,9 @@ static qsc_asn1_status x509_decode_pkcs8_mldsa_private(const qsc_x509_algorithm_
         }
         else if (qsc_asn1_element_is_tag(inner, QSC_ENCODING_BER_CLASS_CONTEXT_SPECIFIC, false, 0U) == true)
         {
-            if ((inner->length != QSC_MLDSA_SEED_SIZE) || (expectedprivate > sizeof(generatedprivate)))
+            if ((inner->length != QSC_DILITHIUM_GENERATE_SEED_SIZE) || (expectedprivate > sizeof(generatedprivate)))
             {
-                status = (inner->length != QSC_MLDSA_SEED_SIZE) ? QSC_ASN1_STATUS_INVALID_LENGTH : QSC_ASN1_STATUS_UNSUPPORTED;
+                status = (inner->length != QSC_DILITHIUM_GENERATE_SEED_SIZE) ? QSC_ASN1_STATUS_INVALID_LENGTH : QSC_ASN1_STATUS_UNSUPPORTED;
             }
             else if ((privatekeycapacity < expectedprivate) || ((publickey != (uint8_t*)NULL) && (publickeycapacity < expectedpublic)))
             {
@@ -286,7 +286,7 @@ static qsc_asn1_status x509_decode_pkcs8_mldsa_private(const qsc_x509_algorithm_
                 status = (child == (const qsc_encoding_ber_element*)NULL) ? QSC_ASN1_STATUS_NOT_FOUND : qsc_asn1_decode_octet_string(child, seed, sizeof(seed), &seedlen);
             }
 
-            if ((status == QSC_ASN1_STATUS_SUCCESS) && (seedlen != QSC_MLDSA_SEED_SIZE))
+            if ((status == QSC_ASN1_STATUS_SUCCESS) && (seedlen != QSC_DILITHIUM_GENERATE_SEED_SIZE))
             {
                 status = QSC_ASN1_STATUS_INVALID_LENGTH;
             }

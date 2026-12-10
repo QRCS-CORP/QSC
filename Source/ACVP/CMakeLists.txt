@@ -12,14 +12,10 @@ if(NOT QSC_ACVP_TLS_CLASS MATCHES "^[135]$")
 endif()
 
 # External QSC dependency is checked out by CI; never modify the QSC repository.
-set(_qsc_acvp_default_root "${CMAKE_CURRENT_LIST_DIR}/../../dependency/QSC/Source")
-if(NOT EXISTS "${_qsc_acvp_default_root}/QSC/aes.c")
-    set(_qsc_acvp_default_root "${CMAKE_CURRENT_LIST_DIR}/..")
-endif()
-set(QSC_ROOT "${_qsc_acvp_default_root}" CACHE PATH
-    "Matching QSC Source directory containing QSC and CAVP")
+set(QSC_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../dependency/QSC/Source" CACHE PATH
+    "External QSC Source directory containing QSC and CAVP")
 if(NOT EXISTS "${QSC_ROOT}/QSC/aes.c" OR NOT EXISTS "${QSC_ROOT}/CAVP/cavp.c")
-    message(FATAL_ERROR "Expected matching QSC and CAVP sources at ${QSC_ROOT}; set QSC_ROOT to the intended Source directory.")
+    message(FATAL_ERROR "Expected external QSC checkout at ${QSC_ROOT}. Run: git clone https://github.com/QRCS-CORP/QSC.git dependency/QSC")
 endif()
 file(GLOB QSC_SOURCES CONFIGURE_DEPENDS "${QSC_ROOT}/QSC/*.c")
 file(GLOB CAVP_SOURCES CONFIGURE_DEPENDS "${QSC_ROOT}/CAVP/*.c")

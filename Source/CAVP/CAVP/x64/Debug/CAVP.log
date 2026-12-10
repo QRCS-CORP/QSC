@@ -1,0 +1,10 @@
+﻿  cavp-utils.c
+  cavp.c
+  cavp_aes.c
+  cavp_dilithium.c
+  cavp_kyber.c
+  cavp_sha2.c
+  cavp_sha3.c
+  cavp_sphincsplus.c
+  Generating Code...
+  CAVP.vcxproj -> C:\Users\stepp\Documents\Visual Studio 2022\Projects\C\QSC\CAVP\x64\Debug\CAVP.exe
