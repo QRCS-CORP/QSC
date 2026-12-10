@@ -1,4 +1,4 @@
-name: QSA-03B AES final extended qualification
+name: QSA-03B AES consolidated extended qualification
 on:
   push:
     branches: ['assurance/qsa-03-aes']
