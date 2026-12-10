@@ -146,9 +146,9 @@ set(QSC_ALL_SOURCES
     mceliecebase.c
     mceliecebase_avx2.c
     memutils.c
-    mldsa44.c
-    mldsa65.c
-    mldsa87.c
+    dilithium44.c
+    dilithium65.c
+    dilithium87.c
     netutils.c
     oid.c
     p11agree.c
@@ -168,12 +168,13 @@ set(QSC_ALL_SOURCES
     selftest.c
     sha2.c
     sha3.c
-    slhdsa_shake128f.c
-    slhdsa_shake128s.c
-    slhdsa_shake192f.c
-    slhdsa_shake192s.c
-    slhdsa_shake256f.c
-    slhdsa_shake256s.c
+    sphincsplus_shake128f.c
+    sphincsplus_shake128s.c
+    sphincsplus_shake192f.c
+    sphincsplus_shake192s.c
+    sphincsplus_shake256f.c
+    sphincsplus_shake256s.c
+    sphincsplus_shake512s.c
     socket.c
     socketbase.c
     socketclient.c
@@ -254,8 +255,8 @@ set(QSC_HARDWARE_SOURCES
 )
 set(QSC_COMPACT_BASE_SOURCES intutils.c memutils.c)
 set(QSC_CLASSICAL_SOURCES eddh25519.c ecdsap256.c)
-set(QSC_PQC3_SOURCES kyber768.c mldsa65.c)
-set(QSC_PQC5_SOURCES kyber1024.c mldsa87.c)
+set(QSC_PQC3_SOURCES kyber768.c dilithium65.c)
+set(QSC_PQC5_SOURCES kyber1024.c dilithium87.c)
 
 # The source inventory deliberately does not enumerate source code under the
 # repository root: only the QSC library directory is scanned.
@@ -314,15 +315,21 @@ set(QSC_TLS_COMPATIBLE_SOURCES
     kyber512.c
     kyber768.c
     memutils.c
-    mldsa44.c
-    mldsa65.c
-    mldsa87.c
+    dilithium44.c
+    dilithium65.c
+    dilithium87.c
     netutils.c
     oid.c
     pbmac1.c
     poly1305.c
     sha2.c
     sha3.c
+    sphincsplus_shake128s.c
+    sphincsplus_shake128f.c
+    sphincsplus_shake192s.c
+    sphincsplus_shake192f.c
+    sphincsplus_shake256s.c
+    sphincsplus_shake256f.c
     socketbase.c
     socketclient.c
     socketserver.c

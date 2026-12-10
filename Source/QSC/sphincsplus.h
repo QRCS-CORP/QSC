@@ -538,6 +538,20 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake128s_sign(uint8_t* signedmsg, size_t* s
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake128s_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
 
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE128S_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE128S_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE128S_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake128s_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
+
 /*! \brief Verify and recover a 128s attached message with an empty FIPS 205 context.
  * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE128S_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
  * \param msglen: Writable recovered length, zero on failure.
@@ -714,6 +728,20 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake128f_sign(uint8_t* signedmsg, size_t* s
  * \note No allocation; caller supplies capacity. Reentrant with a thread-safe RNG and independent outputs.
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake128f_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
+
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE128F_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE128F_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE128F_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake128f_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
 
 /*! \brief Verify and recover a 128f attached message with an empty FIPS 205 context.
  * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE128F_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
@@ -892,6 +920,20 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake192s_sign(uint8_t* signedmsg, size_t* s
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake192s_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
 
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE192S_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE192S_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE192S_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake192s_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
+
 /*! \brief Verify and recover a 192s attached message with an empty FIPS 205 context.
  * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE192S_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
  * \param msglen: Writable recovered length, zero on failure.
@@ -1068,6 +1110,20 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake192f_sign(uint8_t* signedmsg, size_t* s
  * \note No allocation; caller supplies capacity. Reentrant with a thread-safe RNG and independent outputs.
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake192f_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
+
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE192F_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE192F_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE192F_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake192f_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
 
 /*! \brief Verify and recover a 192f attached message with an empty FIPS 205 context.
  * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE192F_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
@@ -1246,6 +1302,20 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake256s_sign(uint8_t* signedmsg, size_t* s
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake256s_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
 
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE256S_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE256S_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE256S_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake256s_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
+
 /*! \brief Verify and recover a 256s attached message with an empty FIPS 205 context.
  * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE256S_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
  * \param msglen: Writable recovered length, zero on failure.
@@ -1423,6 +1493,20 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake256f_sign(uint8_t* signedmsg, size_t* s
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake256f_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
 
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE256F_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE256F_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE256F_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake256f_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
+
 /*! \brief Verify and recover a 256f attached message with an empty FIPS 205 context.
  * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE256F_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
  * \param msglen: Writable recovered length, zero on failure.
@@ -1446,6 +1530,159 @@ QSC_EXPORT_API bool qsc_sphincsplus_shake256f_verify(uint8_t* message, size_t* m
  * \note No allocation; caller supplies capacity. Reentrant with independent outputs.
  */
 QSC_EXPORT_API bool qsc_sphincsplus_shake256f_verify_ex(uint8_t* message, size_t* msglen, const uint8_t* context, size_t ctxlen, const uint8_t* signedmsg, size_t smsglen, const uint8_t* publickey);
+
+/*! \name QRCS independent SHAKE-512s extension
+ * \details Preserves the configured extended construction and its parameter sizes.
+ * This profile is distinct from the six standardized FIPS 205 profiles.
+ */
+
+/** \def QSC_SPHINCSPLUS_SHAKE512S_PUBLICKEY_SIZE
+ * \brief Public key size, bytes for QRCS SHAKE-512s.
+ */
+#define QSC_SPHINCSPLUS_SHAKE512S_PUBLICKEY_SIZE 128U
+
+/** \def QSC_SPHINCSPLUS_SHAKE512S_PRIVATEKEY_SIZE
+ * \brief Private key size, bytes for QRCS SHAKE-512s.
+ */
+#define QSC_SPHINCSPLUS_SHAKE512S_PRIVATEKEY_SIZE 256U
+
+/** \def QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE
+ * \brief Detached signature size, bytes for QRCS SHAKE-512s.
+ */
+#define QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE 113344U
+
+/** \def QSC_SPHINCSPLUS_SHAKE512S_KEYGEN_SEED_SIZE
+ * \brief Deterministic key-generation seed size, bytes for QRCS SHAKE-512s.
+ */
+#define QSC_SPHINCSPLUS_SHAKE512S_KEYGEN_SEED_SIZE 192U
+
+/** \def QSC_SPHINCSPLUS_SHAKE512S_SIGN_RANDOM_SIZE
+ * \brief Hedged signing randomizer size, bytes for QRCS SHAKE-512s.
+ */
+#define QSC_SPHINCSPLUS_SHAKE512S_SIGN_RANDOM_SIZE 64U
+
+/** \brief Generates the QRCS SHAKE-512s key pair with a random generator.
+ * \param publickey Output buffer, at least 128 bytes.
+ * \param privatekey Output buffer, at least 256 bytes; contains secret material.
+ * \param rng_generate Cryptographically secure generator, return true on success.
+ * \return True on success, false on invalid input or cryptographic failure.
+ * \note Reentrant. All buffers are caller-owned. No shared mutable state.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_generate_keypair(uint8_t* publickey, uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Generates a repeatable QRCS SHAKE-512s key pair from 3*n bytes.
+ * \param publickey Output buffer, at least 128 bytes.
+ * \param privatekey Output buffer, at least 256 bytes.
+ * \param seed Exactly 192 bytes, caller-owned and not modified.
+ * \return True on success, false on invalid input or cryptographic failure.
+ * \note Reentrant. All buffers are caller-owned. No shared mutable state.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_generate_seeded_keypair(uint8_t* publickey, uint8_t* privatekey, const uint8_t seed[QSC_SPHINCSPLUS_SHAKE512S_KEYGEN_SEED_SIZE]);
+
+/** \brief Creates a QRCS extended pure hedged detached signature with RNG-supplied randomizer.
+ * \param signature Output buffer, at least 113344 bytes.
+ * \param siglen Receives 113344 on success, zero on failure.
+ * \param message Message pointer; NULL allowed only if msglen is zero.
+ * \param msglen Message length in bytes.
+ * \param context Optional context, at most 255 bytes; NULL iff ctxlen is zero.
+ * \param ctxlen Context length in bytes.
+ * \param privatekey Input 256-byte secret key.
+ * \param rng_generate Secure randomizer generator, must return true.
+ * \return True on success, false on invalid input or cryptographic failure.
+ * \note Reentrant. All buffers are caller-owned. Signing reads secret material; never share writable buffers across calls.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_sign_detached(uint8_t* signature, size_t* siglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Creates a QRCS extended pure deterministic detached signature using PK.seed as randomizer.
+ * \param signature Output buffer, at least 113344 bytes.
+ * \param siglen Receives 113344 on success, zero on failure.
+ * \param message Message pointer; NULL permitted only when msglen is zero.
+ * \param msglen Message length.
+ * \param context Context pointer; NULL permitted only when ctxlen is zero.
+ * \param ctxlen Context length, at most 255 bytes.
+ * \param privatekey Input 256-byte secret key.
+ * \return True on success, false on invalid input or cryptographic failure.
+ * \note Reentrant. All buffers are caller-owned. Signing reads secret material; never share writable buffers across calls.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_sign_detached_deterministic(uint8_t* signature, size_t* siglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey);
+
+/** \brief Verifies an exactly 113344-byte pure detached QRCS SHAKE-512s signature.
+ * \param signature Exactly 113344 bytes, caller-owned.
+ * \param siglen Must equal 113344.
+ * \param message Message pointer; NULL permitted only when msglen is zero.
+ * \param msglen Message length.
+ * \param context Optional context; NULL iff ctxlen is zero.
+ * \param ctxlen Context length, at most 255 bytes.
+ * \param publickey Input 128-byte public key.
+ * \return True on success, false on invalid input or cryptographic failure.
+ * \note Reentrant. All buffers are caller-owned. No shared mutable state.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_verify_detached(const uint8_t* signature, size_t siglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* publickey);
+
+/*! \brief Sign a 512s attached message with an empty QRCS context.
+ * \param signedmsg: Writable QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE + msglen bytes.
+ * \param smsglen: Writable total length, zero on failure.
+ * \param message: Caller-owned input, NULL only for zero length; may overlap signedmsg.
+ * \param msglen: Input message length in bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE512S_PRIVATEKEY_SIZE-byte signing key.
+ * \param rng_generate: Caller-supplied secure randomizer callback.
+ * \return True on success, false otherwise; signedmsg may change on failure and must be discarded.
+ * \note No allocation; caller supplies capacity. Reentrant with a thread-safe RNG and independent outputs.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_sign(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
+
+/*! \brief Sign a 512s attached message with an explicit QRCS context.
+ * \param signedmsg: Writable QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE + msglen bytes.
+ * \param smsglen: Writable total length, zero on failure.
+ * \param message: Caller-owned input, NULL only for zero length; may overlap signedmsg.
+ * \param msglen: Input message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE512S_PRIVATEKEY_SIZE-byte signing key.
+ * \param rng_generate: Caller-supplied secure randomizer callback.
+ * \return True on success, false otherwise; signedmsg may change on failure and must be discarded.
+ * \note No allocation; caller supplies capacity. Reentrant with a thread-safe RNG and independent outputs.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, bool (*rng_generate)(uint8_t*, size_t));
+
+/*! \brief Create an attached signature with caller-supplied signing randomness.
+ * \param signedmsg: Caller-owned output of QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE + msglen bytes; may overlap message.
+ * \param smsglen: Receives total length, zero on failure.
+ * \param message: Caller-owned input; NULL only for zero length.
+ * \param msglen: Message length in bytes.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param privatekey: Caller-owned QSC_SPHINCSPLUS_SHAKE512S_PRIVATEKEY_SIZE-byte signing key.
+ * \param seed: Caller-owned QSC_SPHINCSPLUS_SHAKE512S_SIGN_RANDOM_SIZE-byte additional randomizer; not retained.
+ * \return True on success, false on invalid inputs or signing failure; output invalid on failure.
+ * \note No allocation or shared mutable state. Only message and signedmsg may overlap.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_seeded_sign_ex(uint8_t* signedmsg, size_t* smsglen, const uint8_t* message, size_t msglen, const uint8_t* context, size_t ctxlen, const uint8_t* privatekey, const uint8_t* seed);
+
+/*! \brief Verify and recover a 512s attached message with an empty QRCS context.
+ * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
+ * \param msglen: Writable recovered length, zero on failure.
+ * \param signedmsg: Caller-owned signed input of smsglen bytes.
+ * \param smsglen: Total signature and message length.
+ * \param publickey: Caller-owned QSC_SPHINCSPLUS_SHAKE512S_PUBLICKEY_SIZE-byte verification key.
+ * \return True on authentication success; no message copied on failure.
+ * \note No allocation; caller supplies capacity. Reentrant with independent outputs.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_verify(uint8_t* message, size_t* msglen, const uint8_t* signedmsg, size_t smsglen, const uint8_t* publickey);
+
+/*! \brief Verify and recover a 512s attached message with an explicit QRCS context.
+ * \param message: Non-NULL output of at least smsglen - QSC_SPHINCSPLUS_SHAKE512S_SIGNATURE_SIZE bytes for valid input; may overlap signedmsg.
+ * \param msglen: Writable recovered length, zero on failure.
+ * \param context: Caller-owned context, NULL only for zero length.
+ * \param ctxlen: Context length, at most 255 bytes.
+ * \param signedmsg: Caller-owned signed input of smsglen bytes.
+ * \param smsglen: Total signature and message length.
+ * \param publickey: Caller-owned QSC_SPHINCSPLUS_SHAKE512S_PUBLICKEY_SIZE-byte verification key.
+ * \return True on authentication success; no message copied on failure.
+ * \note No allocation; caller supplies capacity. Reentrant with independent outputs.
+ */
+QSC_EXPORT_API bool qsc_sphincsplus_shake512s_verify_ex(uint8_t* message, size_t* msglen, const uint8_t* context, size_t ctxlen, const uint8_t* signedmsg, size_t smsglen, const uint8_t* publickey);
+
 
 /** @} */
 

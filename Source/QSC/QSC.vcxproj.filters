@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -285,10 +285,7 @@
     <ClInclude Include="dilithium.h">
       <Filter>Header Files\Asymmetric\Signature\Dilithium</Filter>
     </ClInclude>
-    <ClInclude Include="mldsa.h">
-      <Filter>Header Files\Asymmetric\Signature\Dilithium</Filter>
-    </ClInclude>
-    <ClInclude Include="mldsa_parameter_impl.h">
+    <ClInclude Include="dilithium_parameter_impl.h">
       <Filter>Header Files\Asymmetric\Signature\Dilithium\Support</Filter>
     </ClInclude>
     <ClInclude Include="sphincsplus.h">
@@ -449,9 +446,6 @@
     </ClInclude>
     <ClInclude Include="dilithiumbase_avx2.h">
       <Filter>Header Files\Asymmetric\Signature\Dilithium\Support</Filter>
-    </ClInclude>
-    <ClInclude Include="slhdsa.h">
-      <Filter>Header Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClInclude>
     <ClInclude Include="sphincsplusbase.h">
       <Filter>Header Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
@@ -824,13 +818,13 @@
     <ClCompile Include="dilithium.c">
       <Filter>Source Files\Asymmetric\Signature\Dilithium</Filter>
     </ClCompile>
-    <ClCompile Include="mldsa44.c">
+    <ClCompile Include="dilithium44.c">
       <Filter>Source Files\Asymmetric\Signature\Dilithium</Filter>
     </ClCompile>
-    <ClCompile Include="mldsa65.c">
+    <ClCompile Include="dilithium65.c">
       <Filter>Source Files\Asymmetric\Signature\Dilithium</Filter>
     </ClCompile>
-    <ClCompile Include="mldsa87.c">
+    <ClCompile Include="dilithium87.c">
       <Filter>Source Files\Asymmetric\Signature\Dilithium</Filter>
     </ClCompile>
     <ClCompile Include="sphincsplus.c">
@@ -986,22 +980,25 @@
     <ClCompile Include="dilithiumbase_avx2.c">
       <Filter>Source Files\Asymmetric\Signature\Dilithium\Support</Filter>
     </ClCompile>
-    <ClCompile Include="slhdsa_shake128s.c">
+    <ClCompile Include="sphincsplus_shake128s.c">
       <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClCompile>
-    <ClCompile Include="slhdsa_shake128f.c">
+    <ClCompile Include="sphincsplus_shake128f.c">
       <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClCompile>
-    <ClCompile Include="slhdsa_shake192s.c">
+    <ClCompile Include="sphincsplus_shake192s.c">
       <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClCompile>
-    <ClCompile Include="slhdsa_shake192f.c">
+    <ClCompile Include="sphincsplus_shake192f.c">
       <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClCompile>
-    <ClCompile Include="slhdsa_shake256s.c">
+    <ClCompile Include="sphincsplus_shake256s.c">
       <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClCompile>
-    <ClCompile Include="slhdsa_shake256f.c">
+    <ClCompile Include="sphincsplus_shake512s.c">
+      <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
+    </ClCompile>
+    <ClCompile Include="sphincsplus_shake256f.c">
       <Filter>Source Files\Asymmetric\Signature\SphincsPlus\Support</Filter>
     </ClCompile>
     <ClCompile Include="sphincsplusbase.c">

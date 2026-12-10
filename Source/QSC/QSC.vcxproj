@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|ARM">
@@ -732,8 +732,7 @@
     <ClInclude Include="csg.h" />
     <ClInclude Include="csx.h" />
     <ClInclude Include="dilithium.h" />
-    <ClInclude Include="mldsa.h" />
-    <ClInclude Include="mldsa_parameter_impl.h" />
+    <ClInclude Include="dilithium_parameter_impl.h" />
     <ClInclude Include="dilithiumbase.h" />
     <ClInclude Include="dilithiumbase_avx2.h" />
     <ClInclude Include="donna128.h" />
@@ -781,7 +780,6 @@
     <ClInclude Include="socketserver.h" />
     <ClInclude Include="qsort.h" />
     <ClInclude Include="sphincsplus.h" />
-    <ClInclude Include="slhdsa.h" />
     <ClInclude Include="csp.h" />
     <ClInclude Include="intutils.h" />
     <ClInclude Include="sphincsplusbase.h" />
@@ -871,9 +869,9 @@
     <ClCompile Include="csg.c" />
     <ClCompile Include="csx.c" />
     <ClCompile Include="dilithium.c" />
-    <ClCompile Include="mldsa44.c" />
-    <ClCompile Include="mldsa65.c" />
-    <ClCompile Include="mldsa87.c" />
+    <ClCompile Include="dilithium44.c" />
+    <ClCompile Include="dilithium65.c" />
+    <ClCompile Include="dilithium87.c" />
     <ClCompile Include="dilithiumbase.c" />
     <ClCompile Include="dilithiumbase_avx2.c" />
     <ClCompile Include="donna128.c" />
@@ -963,12 +961,13 @@
     <ClCompile Include="csp.c" />
     <ClCompile Include="intutils.c" />
     <ClCompile Include="sphincsplusbase.c" />
-    <ClCompile Include="slhdsa_shake128s.c" />
-    <ClCompile Include="slhdsa_shake128f.c" />
-    <ClCompile Include="slhdsa_shake192s.c" />
-    <ClCompile Include="slhdsa_shake192f.c" />
-    <ClCompile Include="slhdsa_shake256s.c" />
-    <ClCompile Include="slhdsa_shake256f.c" />
+    <ClCompile Include="sphincsplus_shake128s.c" />
+    <ClCompile Include="sphincsplus_shake128f.c" />
+    <ClCompile Include="sphincsplus_shake192s.c" />
+    <ClCompile Include="sphincsplus_shake192f.c" />
+    <ClCompile Include="sphincsplus_shake256s.c" />
+    <ClCompile Include="sphincsplus_shake512s.c" />
+    <ClCompile Include="sphincsplus_shake256f.c" />
     <ClCompile Include="sphincsplusbase_avx2.c" />
     <ClCompile Include="stringutils.c" />
     <ClCompile Include="sysutils.c" />

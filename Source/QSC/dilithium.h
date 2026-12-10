@@ -276,6 +276,264 @@ QSC_EXPORT_API bool qsc_dilithium_verify(uint8_t* message, size_t* msglen, const
  */
 QSC_EXPORT_API bool qsc_dilithium_verify_ex(uint8_t* message, size_t* msglen, const uint8_t* context, size_t ctxlen, const uint8_t* signedmsg, size_t smsglen, const uint8_t* publickey);
 
+/*! \name Independent FIPS 204 parameter interfaces
+ * \details Each interface selects its own fixed parameter set irrespective of the configured generic API.
+ * @{
+ */
+
+/** \par Constant: \c QSC_DILITHIUM_SEED_SIZE
+ * \brief Length of the seeded key-generation input in bytes.
+ */
+#define QSC_DILITHIUM_SEED_SIZE 32U
+
+/** \def QSC_DILITHIUM44_PUBLICKEY_SIZE
+ * \brief Byte count of the ML-DSA-44 verification key.
+ */
+#define QSC_DILITHIUM44_PUBLICKEY_SIZE 1312U
+
+/** \def QSC_DILITHIUM44_PRIVATEKEY_SIZE
+ * \brief Byte count of the ML-DSA-44 private signing key.
+ */
+#define QSC_DILITHIUM44_PRIVATEKEY_SIZE 2560U
+
+/** \def QSC_DILITHIUM44_SIGNATURE_SIZE
+ * \brief Byte count of the ML-DSA-44 detached signature.
+ */
+#define QSC_DILITHIUM44_SIGNATURE_SIZE 2420U
+
+/** \brief Generate an ML-DSA-44 key pair with caller RNG.
+ * \param pk Caller-owned output, QSC_DILITHIUM44_PUBLICKEY_SIZE bytes.
+ * \param sk Caller-owned secret output, QSC_DILITHIUM44_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate Random-byte callback, true on success; must be thread safe if called concurrently.
+ * \return True on successful generation; false on invalid argument or RNG failure.
+ * \note Non-thread-safe if the supplied RNG is non-thread-safe; caller must erase the secret key.
+ */
+QSC_EXPORT_API bool qsc_dilithium44_generate_keypair(uint8_t* pk, uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Deterministically derive an ML-DSA-44 key pair from a 32-byte seed.
+ * \param pk Output, QSC_DILITHIUM44_PUBLICKEY_SIZE bytes.
+ * \param sk Secret output, QSC_DILITHIUM44_PRIVATEKEY_SIZE bytes.
+ * \param seed Input array of QSC_DILITHIUM_SEED_SIZE bytes.
+ * \note Not thread-sensitive; caller owns and erases keys; invalid pointers perform no operation.
+ */
+QSC_EXPORT_API void qsc_dilithium44_seeded_generate_keypair(uint8_t* pk, uint8_t* sk, const uint8_t* seed);
+
+/** \brief Sign a message with ML-DSA-44; append message to signature.
+ * \param sm Caller-owned output, at least QSC_DILITHIUM44_SIGNATURE_SIZE + msglen bytes.
+ * \param smlen Receives output length.
+ * \param msg Input message, msglen bytes.
+ * \param msglen Message length in bytes.
+ * \param sk Secret signing key, QSC_DILITHIUM44_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate RNG callback needed for hedged signing; ignored in deterministic mode.
+ * \return True on signing success; false on invalid arguments, rejected length or RNG failure.
+ * \note Use sign_ex for context binding. Caller owns buffers, protect secret and output aliasing.
+ */
+QSC_EXPORT_API bool qsc_dilithium44_sign(uint8_t* sm, size_t* smlen, const uint8_t* msg, size_t msglen, const uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Sign using explicit ML-DSA-44 context binding.
+ * \param sm Output, QSC_DILITHIUM44_SIGNATURE_SIZE + msglen bytes.
+ * \param smlen Receives signed output length.
+ * \param msg Message input, msglen bytes.
+ * \param msglen Message length.
+ * \param ctx Optional context string, at most 255 bytes; non-null when ctxlen is nonzero.
+ * \param ctxlen Context length (0 to 255 bytes).
+ * \param sk Signing key, QSC_DILITHIUM44_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate RNG callback for randomized signing, or null in deterministic builds.
+ * \return True on successful signing; false on invalid parameters, RNG or backend failure.
+ * \note Caller owns outputs; thread safety depends on the supplied RNG.
+ */
+QSC_EXPORT_API bool qsc_dilithium44_sign_ex(uint8_t* sm, size_t* smlen, const uint8_t* msg, size_t msglen, const uint8_t* ctx, size_t ctxlen, const uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Verify an ML-DSA-44 signature and recover its attached message.
+ * \param msg Caller-owned message output, at least smlen - signature-size bytes when valid.
+ * \param msglen Receives verified message length, zero on failure.
+ * \param sm Input signature followed by message.
+ * \param smlen Total input length.
+ * \param pk Public verification key, QSC_DILITHIUM44_PUBLICKEY_SIZE bytes.
+ * \return True on a valid signature, otherwise false.
+ * \note No output size is inferred from pointer; caller must allocate appropriately.
+ */
+QSC_EXPORT_API bool qsc_dilithium44_verify(uint8_t* msg, size_t* msglen, const uint8_t* sm, size_t smlen, const uint8_t* pk);
+
+/** \brief Verify an ML-DSA-44 signed message with context binding.
+ * \param msg Caller-owned recovered message output.
+ * \param msglen Receives output length; zero on failure.
+ * \param ctx Context input, non-null when ctxlen is nonzero.
+ * \param ctxlen Context length in the range 0 to 255 bytes.
+ * \param sm Signed message input.
+ * \param smlen Signed-message length.
+ * \param pk Public verification key, QSC_DILITHIUM44_PUBLICKEY_SIZE bytes.
+ * \return True if signature, message and context match; otherwise false.
+ * \note No mutable shared state; output owned by caller.
+ */
+QSC_EXPORT_API bool qsc_dilithium44_verify_ex(uint8_t* msg, size_t* msglen, const uint8_t* ctx, size_t ctxlen, const uint8_t* sm, size_t smlen, const uint8_t* pk);
+
+/** \def QSC_DILITHIUM65_PUBLICKEY_SIZE
+ * \brief Byte count of the ML-DSA-65 verification key.
+ */
+#define QSC_DILITHIUM65_PUBLICKEY_SIZE 1952U
+
+/** \def QSC_DILITHIUM65_PRIVATEKEY_SIZE
+ * \brief Byte count of the ML-DSA-65 private signing key.
+ */
+#define QSC_DILITHIUM65_PRIVATEKEY_SIZE 4032U
+
+/** \def QSC_DILITHIUM65_SIGNATURE_SIZE
+ * \brief Byte count of the ML-DSA-65 detached signature.
+ */
+#define QSC_DILITHIUM65_SIGNATURE_SIZE 3309U
+
+/** \brief Generate an ML-DSA-65 key pair with caller RNG.
+ * \param pk Caller-owned output, QSC_DILITHIUM65_PUBLICKEY_SIZE bytes.
+ * \param sk Caller-owned secret output, QSC_DILITHIUM65_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate Random-byte callback, true on success; must be thread safe if called concurrently.
+ * \return True on successful generation; false on invalid argument or RNG failure.
+ * \note Non-thread-safe if the supplied RNG is non-thread-safe; caller must erase the secret key.
+ */
+QSC_EXPORT_API bool qsc_dilithium65_generate_keypair(uint8_t* pk, uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Deterministically derive an ML-DSA-65 key pair from a 32-byte seed.
+ * \param pk Output, QSC_DILITHIUM65_PUBLICKEY_SIZE bytes.
+ * \param sk Secret output, QSC_DILITHIUM65_PRIVATEKEY_SIZE bytes.
+ * \param seed Input array of QSC_DILITHIUM_SEED_SIZE bytes.
+ * \note Not thread-sensitive; caller owns and erases keys; invalid pointers perform no operation.
+ */
+QSC_EXPORT_API void qsc_dilithium65_seeded_generate_keypair(uint8_t* pk, uint8_t* sk, const uint8_t* seed);
+
+/** \brief Sign a message with ML-DSA-65; append message to signature.
+ * \param sm Caller-owned output, at least QSC_DILITHIUM65_SIGNATURE_SIZE + msglen bytes.
+ * \param smlen Receives output length.
+ * \param msg Input message, msglen bytes.
+ * \param msglen Message length in bytes.
+ * \param sk Secret signing key, QSC_DILITHIUM65_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate RNG callback needed for hedged signing; ignored in deterministic mode.
+ * \return True on signing success; false on invalid arguments, rejected length or RNG failure.
+ * \note Use sign_ex for context binding. Caller owns buffers, protect secret and output aliasing.
+ */
+QSC_EXPORT_API bool qsc_dilithium65_sign(uint8_t* sm, size_t* smlen, const uint8_t* msg, size_t msglen, const uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Sign using explicit ML-DSA-65 context binding.
+ * \param sm Output, QSC_DILITHIUM65_SIGNATURE_SIZE + msglen bytes.
+ * \param smlen Receives signed output length.
+ * \param msg Message input, msglen bytes.
+ * \param msglen Message length.
+ * \param ctx Optional context string, at most 255 bytes; non-null when ctxlen is nonzero.
+ * \param ctxlen Context length (0 to 255 bytes).
+ * \param sk Signing key, QSC_DILITHIUM65_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate RNG callback for randomized signing, or null in deterministic builds.
+ * \return True on successful signing; false on invalid parameters, RNG or backend failure.
+ * \note Caller owns outputs; thread safety depends on the supplied RNG.
+ */
+QSC_EXPORT_API bool qsc_dilithium65_sign_ex(uint8_t* sm, size_t* smlen, const uint8_t* msg, size_t msglen, const uint8_t* ctx, size_t ctxlen, const uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Verify an ML-DSA-65 signature and recover its attached message.
+ * \param msg Caller-owned message output, at least smlen - signature-size bytes when valid.
+ * \param msglen Receives verified message length, zero on failure.
+ * \param sm Input signature followed by message.
+ * \param smlen Total input length.
+ * \param pk Public verification key, QSC_DILITHIUM65_PUBLICKEY_SIZE bytes.
+ * \return True on a valid signature, otherwise false.
+ * \note No output size is inferred from pointer; caller must allocate appropriately.
+ */
+QSC_EXPORT_API bool qsc_dilithium65_verify(uint8_t* msg, size_t* msglen, const uint8_t* sm, size_t smlen, const uint8_t* pk);
+
+/** \brief Verify an ML-DSA-65 signed message with context binding.
+ * \param msg Caller-owned recovered message output.
+ * \param msglen Receives output length; zero on failure.
+ * \param ctx Context input, non-null when ctxlen is nonzero.
+ * \param ctxlen Context length in the range 0 to 255 bytes.
+ * \param sm Signed message input.
+ * \param smlen Signed-message length.
+ * \param pk Public verification key, QSC_DILITHIUM65_PUBLICKEY_SIZE bytes.
+ * \return True if signature, message and context match; otherwise false.
+ * \note No mutable shared state; output owned by caller.
+ */
+QSC_EXPORT_API bool qsc_dilithium65_verify_ex(uint8_t* msg, size_t* msglen, const uint8_t* ctx, size_t ctxlen, const uint8_t* sm, size_t smlen, const uint8_t* pk);
+
+/** \def QSC_DILITHIUM87_PUBLICKEY_SIZE
+ * \brief Byte count of the ML-DSA-87 verification key.
+ */
+#define QSC_DILITHIUM87_PUBLICKEY_SIZE 2592U
+
+/** \def QSC_DILITHIUM87_PRIVATEKEY_SIZE
+ * \brief Byte count of the ML-DSA-87 private signing key.
+ */
+#define QSC_DILITHIUM87_PRIVATEKEY_SIZE 4896U
+
+/** \def QSC_DILITHIUM87_SIGNATURE_SIZE
+ * \brief Byte count of the ML-DSA-87 detached signature.
+ */
+#define QSC_DILITHIUM87_SIGNATURE_SIZE 4627U
+
+/** \brief Generate an ML-DSA-87 key pair with caller RNG.
+ * \param pk Caller-owned output, QSC_DILITHIUM87_PUBLICKEY_SIZE bytes.
+ * \param sk Caller-owned secret output, QSC_DILITHIUM87_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate Random-byte callback, true on success; must be thread safe if called concurrently.
+ * \return True on successful generation; false on invalid argument or RNG failure.
+ * \note Non-thread-safe if the supplied RNG is non-thread-safe; caller must erase the secret key.
+ */
+QSC_EXPORT_API bool qsc_dilithium87_generate_keypair(uint8_t* pk, uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Deterministically derive an ML-DSA-87 key pair from a 32-byte seed.
+ * \param pk Output, QSC_DILITHIUM87_PUBLICKEY_SIZE bytes.
+ * \param sk Secret output, QSC_DILITHIUM87_PRIVATEKEY_SIZE bytes.
+ * \param seed Input array of QSC_DILITHIUM_SEED_SIZE bytes.
+ * \note Not thread-sensitive; caller owns and erases keys; invalid pointers perform no operation.
+ */
+QSC_EXPORT_API void qsc_dilithium87_seeded_generate_keypair(uint8_t* pk, uint8_t* sk, const uint8_t* seed);
+
+/** \brief Sign a message with ML-DSA-87; append message to signature.
+ * \param sm Caller-owned output, at least QSC_DILITHIUM87_SIGNATURE_SIZE + msglen bytes.
+ * \param smlen Receives output length.
+ * \param msg Input message, msglen bytes.
+ * \param msglen Message length in bytes.
+ * \param sk Secret signing key, QSC_DILITHIUM87_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate RNG callback needed for hedged signing; ignored in deterministic mode.
+ * \return True on signing success; false on invalid arguments, rejected length or RNG failure.
+ * \note Use sign_ex for context binding. Caller owns buffers, protect secret and output aliasing.
+ */
+QSC_EXPORT_API bool qsc_dilithium87_sign(uint8_t* sm, size_t* smlen, const uint8_t* msg, size_t msglen, const uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Sign using explicit ML-DSA-87 context binding.
+ * \param sm Output, QSC_DILITHIUM87_SIGNATURE_SIZE + msglen bytes.
+ * \param smlen Receives signed output length.
+ * \param msg Message input, msglen bytes.
+ * \param msglen Message length.
+ * \param ctx Optional context string, at most 255 bytes; non-null when ctxlen is nonzero.
+ * \param ctxlen Context length (0 to 255 bytes).
+ * \param sk Signing key, QSC_DILITHIUM87_PRIVATEKEY_SIZE bytes.
+ * \param rng_generate RNG callback for randomized signing, or null in deterministic builds.
+ * \return True on successful signing; false on invalid parameters, RNG or backend failure.
+ * \note Caller owns outputs; thread safety depends on the supplied RNG.
+ */
+QSC_EXPORT_API bool qsc_dilithium87_sign_ex(uint8_t* sm, size_t* smlen, const uint8_t* msg, size_t msglen, const uint8_t* ctx, size_t ctxlen, const uint8_t* sk, bool (*rng_generate)(uint8_t*, size_t));
+
+/** \brief Verify an ML-DSA-87 signature and recover its attached message.
+ * \param msg Caller-owned message output, at least smlen - signature-size bytes when valid.
+ * \param msglen Receives verified message length, zero on failure.
+ * \param sm Input signature followed by message.
+ * \param smlen Total input length.
+ * \param pk Public verification key, QSC_DILITHIUM87_PUBLICKEY_SIZE bytes.
+ * \return True on a valid signature, otherwise false.
+ * \note No output size is inferred from pointer; caller must allocate appropriately.
+ */
+QSC_EXPORT_API bool qsc_dilithium87_verify(uint8_t* msg, size_t* msglen, const uint8_t* sm, size_t smlen, const uint8_t* pk);
+
+/** \brief Verify an ML-DSA-87 signed message with context binding.
+ * \param msg Caller-owned recovered message output.
+ * \param msglen Receives output length; zero on failure.
+ * \param ctx Context input, non-null when ctxlen is nonzero.
+ * \param ctxlen Context length in the range 0 to 255 bytes.
+ * \param sm Signed message input.
+ * \param smlen Signed-message length.
+ * \param pk Public verification key, QSC_DILITHIUM87_PUBLICKEY_SIZE bytes.
+ * \return True if signature, message and context match; otherwise false.
+ * \note No mutable shared state; output owned by caller.
+ */
+QSC_EXPORT_API bool qsc_dilithium87_verify_ex(uint8_t* msg, size_t* msglen, const uint8_t* ctx, size_t ctxlen, const uint8_t* sm, size_t smlen, const uint8_t* pk);
+
+/** @} */
+
 QSC_CPLUSPLUS_ENABLED_END
 
 #endif
