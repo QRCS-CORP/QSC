@@ -29,7 +29,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -56,7 +56,7 @@ jobs:
           exit $LASTEXITCODE
       - name: Retain profile evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qsa03b-${{ matrix.compiler }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qsa03b/
@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -94,7 +94,7 @@ jobs:
         run: /usr/bin/python3 Assurance/Extensions/AES/timing_extended.py Assurance/Components/AES/timing.json "$RUNNER_TEMP/qsa03b-timing" "$RUNNER_TEMP" "$RUNNER_TEMP/dudect" '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.variant }}'
       - name: Retain timing evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qsa03b-timing-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.variant }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qsa03b-timing/
@@ -104,7 +104,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -128,7 +128,7 @@ jobs:
         run: python3 Assurance/Extensions/AES/cbmc_retry.py Assurance/Extensions/AES/cbmc_retry.json "$RUNNER_TEMP/qsa-cbmc"
       - name: Retain CBMC evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qsa03b-hkdf-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -141,7 +141,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -163,7 +163,7 @@ jobs:
         run: opam exec --switch=qsa -- python3 Assurance/Extensions/AES/formal_extended.py Assurance/Extensions/AES/formal_hkdf.json binsec "$RUNNER_TEMP/qsa-binsec"
       - name: Retain BINSEC evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: qsa03b-hkdf-binsec-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
