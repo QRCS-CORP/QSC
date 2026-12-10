@@ -1,0 +1,47 @@
+name: QSA-03 GCC scalar AES qualification
+on:
+  push:
+    branches: ['assurance/qsa-03-aes']
+    paths:
+      - 'Assurance/Components/AES/**'
+      - 'Assurance/Common/Runners/gcc_functional.py'
+      - 'Assurance/Common/Runners/gcc_analysis.py'
+      - '.github/workflows/assurance-aes.yml'
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-03-aes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify selected GCC toolchain
+        run: |
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14=14.2.0-4ubuntu2~24.04.1
+          fi
+          test "$(gcc-14 -dumpfullversion)" = 14.2.0
+          test "$(dpkg-query -W -f='${Version}' gcc-14)" = 14.2.0-4ubuntu2~24.04.1
+          test "$(gcov-14 --version | head -n1 | awk '{print $NF}')" = 14.2.0
+          test "$(objdump --version | head -n1 | awk '{print $NF}')" = 2.42
+      - name: Provision distribution reference backend
+        run: sudo apt-get update && sudo apt-get install -y python3-cryptography
+      - name: Execute AES reference and sanitizer qualification
+        run: /usr/bin/python3 Assurance/Common/Runners/gcc_functional.py Assurance/Components/AES/profile.json "$RUNNER_TEMP/qsa-aes-functional"
+      - name: Measure AES coverage and retain compiled code
+        if: ${{ !cancelled() }}
+        run: /usr/bin/python3 Assurance/Common/Runners/gcc_analysis.py Assurance/Components/AES/analysis.json "$RUNNER_TEMP/qsa-aes-analysis"
+      - name: Retain primary evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa03-gcc-scalar-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-aes-functional/
+            ${{ runner.temp }}/qsa-aes-analysis/
+          if-no-files-found: error

@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "compiler": "gcc-14",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "sources": [
+    "aes.c",
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Components/AES/Harness/aes_qualification.c",
+  "reference": "Assurance/Components/AES/References/generate.py",
+  "tests": [
+    "QSC-AES-FUNC-001",
+    "QSC-AES-FUNC-002",
+    "QSC-AES-FUNC-003",
+    "QSC-AES-FUNC-004",
+    "QSC-AES-FUNC-005",
+    "QSC-AES-FUNC-006",
+    "QSC-AES-FUNC-007",
+    "QSC-AES-FUNC-008",
+    "QSC-AES-FUNC-009",
+    "QSC-AES-FUNC-010",
+    "QSC-AES-FUNC-011",
+    "QSC-AES-FUNC-012",
+    "QSC-AES-FUNC-013",
+    "QSC-AES-FUNC-014"
+  ],
+  "pending": [
+    "combined_review",
+    "publication"
+  ]
+}

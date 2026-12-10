@@ -1,0 +1,148 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "profile": "Assurance/Components/AES/profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/AES/Harness/aes_formal.c",
+    "unwind": 520,
+    "verification_scope": "Fixed public valid lengths; arbitrary key and fixture bytes; selected key expansion, CTR/CBC, GCM, HBA, disposal and padding contracts; bounds, arithmetic and unwinding checks",
+    "required_properties": {
+      "qsa_cbmc_enc128": [
+        "disposed key length cleared",
+        "disposed nonce cleared"
+      ],
+      "qsa_cbmc_enc256": [
+        "disposed key length cleared",
+        "disposed nonce cleared"
+      ],
+      "qsa_cbmc_ctr256": [
+        "disposed key length cleared",
+        "disposed nonce cleared"
+      ],
+      "qsa_cbmc_cbc256": [
+        "disposed key length cleared",
+        "disposed nonce cleared"
+      ],
+      "qsa_cbmc_padding": [
+        "padding result bounded"
+      ]
+    },
+    "tests": [
+      [
+        "QSC-AES-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSC-AES-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-001",
+        "qsa_cbmc_enc128",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-002",
+        "qsa_cbmc_enc256",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-003",
+        "qsa_cbmc_ctr256",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-004",
+        "qsa_cbmc_cbc256",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-005",
+        "qsa_cbmc_gcm256",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-006",
+        "qsa_cbmc_hba256",
+        "verified"
+      ],
+      [
+        "QSC-AES-CBMC-007",
+        "qsa_cbmc_padding",
+        "verified"
+      ]
+    ]
+  },
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/AES/Harness/aes_ct.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 300000,
+    "timeout": 600,
+    "verification_scope": "Selected scalar key expansion, block encryption/decryption, bulk bitslice, GCM/HBA encryption and padding inspection; symbolic fixture bytes with fixed public lengths and initialized non-RTM runtime and TLS model; distinct accepted entry-to-halt paths",
+    "tests": [
+      [
+        "QSC-AES-CT-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSC-AES-CT-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-001",
+        "qsa_ct_enc128",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-002",
+        "qsa_ct_enc256",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-003",
+        "qsa_ct_dec256",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-004",
+        "qsa_ct_bulk256",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-005",
+        "qsa_ct_gcm256",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-006",
+        "qsa_ct_hba256",
+        "secure"
+      ],
+      [
+        "QSC-AES-CT-007",
+        "qsa_ct_padding",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+    },
+    "forbidden_dispatch_substrings": [
+      "_rtm"
+    ]
+  }
+}

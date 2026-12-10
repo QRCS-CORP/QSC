@@ -60,52 +60,56 @@ def main():
             raise RuntimeError("Unexpected dudect revision")
         record["dudect_header_sha256"] = sha(dudect/"src/dudect.h")
         record["harness_sha256"] = sha(ROOT/spec["harness"])
-        # Bind instruction inventory to the exact prior executable and verify retained file hashes.
-        previous = json.loads((prior/"results.json").read_text())
-        if previous["source_commit"] != profile["source_commit"] or str(previous["workflow_run_id"]) != str(spec["prior_run"]):
-            raise RuntimeError("Prior evidence identity mismatch")
-        for name, value in previous["artifacts"].items():
-            if Path(name).name != name or sha(prior/name) != value:
-                raise RuntimeError("Prior artifact digest mismatch: "+name)
-        binary = prior/"release"
-        expected = previous["stages"]["QSC-"+spec["component"].upper()+"-BINARY-001"]["binary_sha256"]
-        if sha(binary)!=expected:
-            raise RuntimeError("Prior binary identity mismatch")
-        full = run(["objdump","-d","-w","-M","intel","--no-show-raw-insn",str(binary)],"retained-binary-disassembly")
-        symbols = {}
-        current = None
-        for line in full.read_text().splitlines():
-            m = re.match(r"^[0-9a-f]+ <([^>]+)>:$",line)
-            if m:
-                current = m.group(1)
-                symbols[current] = []
-            elif current is not None and re.match(r"^\s*[0-9a-f]+:\s+\S",line):
-                symbols[current].append(line.strip())
-        prefixes = ("qsc_keccak_permute_p1600c","qsc_keccak_permute_p1600u",
-                    "qsc_keccak_permute","qsc_keccak_dispose","qsc_memutils_secure_erase")
-        prefixes = tuple(spec.get("binary_symbols", prefixes))
-        optional = tuple(spec.get("optional_binary_prefixes", []))
-        inventory = []
-        for name, insns in symbols.items():
-            if not any(name==p or name.startswith(p+".") for p in prefixes+optional):
-                continue
-            transfers = []
-            addresses = {}
-            for i, instruction in enumerate(insns):
-                op = instruction.split(":",1)[1].strip().split(None,1)
-                if op[0].startswith(("j","call","ret","loop")):
-                    transfers.append({"instruction":instruction,"preceding":insns[max(0,i-4):i]})
-                for operand in re.findall(r"\[[^\]]+\]",instruction.split("#",1)[0]):
-                    addresses[operand] = addresses.get(operand,0)+1
-            inventory.append({"symbol":name,"instruction_count":len(insns),
-                              "control_transfers":transfers,"memory_operand_histogram":addresses})
-        if not all(any(i["symbol"]==p for i in inventory) for p in prefixes):
-            raise RuntimeError("Required binary symbol missing")
-        (out/"binary-inventory.json").write_text(json.dumps(inventory,indent=2)+"\n")
-        record["binary_inventory"] = {"status":"extracted_review_pending","binary_sha256":expected,
-                                      "symbols":[{"symbol":i["symbol"],"instruction_count":i["instruction_count"],
-                                                  "transfer_count":len(i["control_transfers"]),
-                                                  "address_expression_count":len(i["memory_operand_histogram"])} for i in inventory]}
+        if spec["prior_run"] is not None:
+            # Bind instruction inventory to the exact prior executable and verify retained file hashes.
+            previous = json.loads((prior/"results.json").read_text())
+            if previous["source_commit"] != profile["source_commit"] or str(previous["workflow_run_id"]) != str(spec["prior_run"]):
+                raise RuntimeError("Prior evidence identity mismatch")
+            for name, value in previous["artifacts"].items():
+                if Path(name).name != name or sha(prior/name) != value:
+                    raise RuntimeError("Prior artifact digest mismatch: "+name)
+            binary = prior/"release"
+            expected = previous["stages"]["QSC-"+spec["component"].upper()+"-BINARY-001"]["binary_sha256"]
+            if sha(binary)!=expected:
+                raise RuntimeError("Prior binary identity mismatch")
+            full = run(["objdump","-d","-w","-M","intel","--no-show-raw-insn",str(binary)],"retained-binary-disassembly")
+            symbols = {}
+            current = None
+            for line in full.read_text().splitlines():
+                m = re.match(r"^[0-9a-f]+ <([^>]+)>:$",line)
+                if m:
+                    current = m.group(1)
+                    symbols[current] = []
+                elif current is not None and re.match(r"^\s*[0-9a-f]+:\s+\S",line):
+                    symbols[current].append(line.strip())
+            prefixes = ("qsc_keccak_permute_p1600c","qsc_keccak_permute_p1600u",
+                        "qsc_keccak_permute","qsc_keccak_dispose","qsc_memutils_secure_erase")
+            prefixes = tuple(spec.get("binary_symbols", prefixes))
+            optional = tuple(spec.get("optional_binary_prefixes", []))
+            inventory = []
+            for name, insns in symbols.items():
+                if not any(name==p or name.startswith(p+".") for p in prefixes+optional):
+                    continue
+                transfers = []
+                addresses = {}
+                for i, instruction in enumerate(insns):
+                    op = instruction.split(":",1)[1].strip().split(None,1)
+                    if op[0].startswith(("j","call","ret","loop")):
+                        transfers.append({"instruction":instruction,"preceding":insns[max(0,i-4):i]})
+                    for operand in re.findall(r"\[[^\]]+\]",instruction.split("#",1)[0]):
+                        addresses[operand] = addresses.get(operand,0)+1
+                inventory.append({"symbol":name,"instruction_count":len(insns),
+                                  "control_transfers":transfers,"memory_operand_histogram":addresses})
+            if not all(any(i["symbol"]==p for i in inventory) for p in prefixes):
+                raise RuntimeError("Required binary symbol missing")
+            (out/"binary-inventory.json").write_text(json.dumps(inventory,indent=2)+"\n")
+            record["binary_inventory"] = {"status":"extracted_review_pending","binary_sha256":expected,
+                                          "symbols":[{"symbol":i["symbol"],"instruction_count":i["instruction_count"],
+                                                      "transfer_count":len(i["control_transfers"]),
+                                                      "address_expression_count":len(i["memory_operand_histogram"])} for i in inventory]}
+        else:
+            record["binary_inventory"] = {"status":"separate_concurrent_analysis"}
+            inventory = []
         # Build timing harness with the same optimization/ISA configuration; retain its distinct binary.
         src = ROOT/"Source/QSC"
         exe = out/"timing"
