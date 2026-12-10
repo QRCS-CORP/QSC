@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       target_ids:
-        description: "Space-separated BINSEC target IDs; empty selects all"
+        description: "Space-separated CBMC target IDs; empty selects all"
         required: false
         default: ""
         type: string
@@ -22,7 +22,7 @@ permissions:
   contents: read
 jobs:
   cbmc:
-    if: github.ref == 'refs/heads/assurance/qsa-03-aes' && (github.event_name != 'workflow_dispatch' || inputs.target_ids == '')
+    if: github.ref == 'refs/heads/assurance/qsa-03-aes'
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
@@ -45,6 +45,8 @@ jobs:
           sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
           cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
       - name: Execute C-model verification
+        env:
+          QSA_CBMC_TARGETS: ${{ github.event_name == 'push' && 'QSC-AES-CBMC-003' || inputs.target_ids || '' }}
         run: python3 Assurance/Common/Runners/formal.py Assurance/Components/AES/formal.json cbmc "$RUNNER_TEMP/qsa-cbmc"
       - name: Retain CBMC evidence
         if: always()

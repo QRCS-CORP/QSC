@@ -26,7 +26,7 @@ def main():
     mode = sys.argv[2]
     config = spec[mode]
     registered = config["tests"]
-    selected_ids = set(os.environ.get("QSA_BINSEC_TARGETS", "").split()) if mode=="binsec" else set()
+    selected_ids = set(os.environ.get("QSA_BINSEC_TARGETS" if mode=="binsec" else "QSA_CBMC_TARGETS", "").split())
     target_ids = {t[0] for t in registered[2:]}
     if not selected_ids <= target_ids:
         raise ValueError("Unknown or non-target test ID: "+", ".join(sorted(selected_ids-target_ids)))
@@ -92,9 +92,12 @@ def main():
                 "--signed-overflow-check","--undefined-shift-check","--div-by-zero-check",
                 "--retain-trivial-checks","--json-ui","-I",str(source),
                 str(harness),*[str(source/s) for s in profile["sources"]]]
+        unwindset = config.get("target_unwindset", {}).get(tid, {})
+        if unwindset:
+            args[1:1] = ["--unwindset", ",".join(f"{loop}:{bound}" for loop,bound in sorted(unwindset.items()))]
         command,log,err = execute(args,tid,timeout=600)
         result = {"id":tid,"entry":entry,"expected":expected,"status":"inconclusive","exit_code":command["exit_code"],
-                  "log":log.name,"unwind":config["unwind"]}
+                  "log":log.name,"unwind":config["unwind"],"unwindset":unwindset}
         try:
             data = json.loads(log.read_text())
             properties = [p for block in data if isinstance(block,dict) for p in block.get("result",[])]
@@ -118,6 +121,7 @@ def main():
                     result["status"]="control_qualified" if entry.endswith("negative") else "verified"
             elif failed:
                 result["status"]="review_required"
+                result["failed_property_details"] = [{k:p[k] for k in ("property","description","sourceLocation") if k in p} for p in failed]
         except (ValueError,TypeError,KeyError) as exc:
             result["parse_error"]=str(exc)
         return result

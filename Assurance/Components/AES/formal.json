@@ -74,7 +74,12 @@
         "qsa_cbmc_padding",
         "verified"
       ]
-    ]
+    ],
+    "target_unwindset": {
+      "QSC-AES-CBMC-003": {
+        "qsc_memutils_secure_erase.0": 1024
+      }
+    }
   },
   "binsec": {
     "version": "0.11.3",
