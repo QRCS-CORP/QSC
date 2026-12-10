@@ -124,8 +124,8 @@ jobs:
           cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
       - name: Execute C-model verification
         env:
-          QSA_CBMC_TARGETS: ''
-        run: python3 Assurance/Extensions/AES/formal_extended.py Assurance/Extensions/AES/formal_hkdf.json cbmc "$RUNNER_TEMP/qsa-cbmc"
+          PYTHONUNBUFFERED: '1'
+        run: python3 Assurance/Extensions/AES/cbmc_retry.py Assurance/Extensions/AES/cbmc_retry.json "$RUNNER_TEMP/qsa-cbmc"
       - name: Retain CBMC evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
