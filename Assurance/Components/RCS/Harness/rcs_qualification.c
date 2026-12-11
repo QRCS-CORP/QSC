@@ -58,6 +58,24 @@
 #include <stdio.h>
 #include <string.h>
 
+/** \brief Reject builds that do not select the requested public backend. */
+#if defined(QSA_EXPECT_SCALAR) && (defined(QSC_SYSTEM_RCS_AESNI_ENABLED) || defined(QSC_SYSTEM_ARM_AES_ENABLED))
+#	error Expected scalar RCS backend
+#endif
+#if defined(QSA_EXPECT_AESNI) && (!defined(QSC_SYSTEM_RCS_AESNI_ENABLED) || defined(QSC_SYSTEM_HAS_VAES512))
+#	error Expected AES-NI RCS backend
+#endif
+#if defined(QSA_EXPECT_VAES256) && (!defined(QSC_SYSTEM_RCS_AESNI_ENABLED) || !defined(QSC_RCS_ENABLE_VAES256) || !defined(__VAES__) || !defined(__AVX2__) || defined(QSC_SYSTEM_HAS_VAES512))
+#	error Expected VAES256 RCS backend
+#endif
+#if defined(QSA_EXPECT_VAES512) && !defined(QSC_SYSTEM_HAS_VAES512)
+#	error Expected VAES512 RCS backend
+#endif
+#if defined(QSA_EXPECT_ARM) && !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+#	error Expected ARM AES RCS backend
+#endif
+
+
 /** \brief Output callback for retained original-source KATs.
  * \param input: Borrowed NUL-terminated diagnostic.
  */
