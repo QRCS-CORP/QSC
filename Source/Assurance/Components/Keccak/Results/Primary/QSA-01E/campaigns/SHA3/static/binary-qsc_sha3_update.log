@@ -1,0 +1,26 @@
+
+/home/runner/work/_temp/qsa01a-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000009970 <qsc_sha3_update>:
+    9970:	f3 0f 1e fa          	endbr64
+    9974:	48 85 ff             	test   %rdi,%rdi
+    9977:	74 17                	je     9990 <qsc_sha3_update+0x20>
+    9979:	48 85 d2             	test   %rdx,%rdx
+    997c:	74 12                	je     9990 <qsc_sha3_update+0x20>
+    997e:	41 b8 18 00 00 00    	mov    $0x18,%r8d
+    9984:	e9 47 9d ff ff       	jmp    36d0 <qsc_keccak_update.part.0>
+    9989:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    9990:	c3                   	ret
+
+Disassembly of section .fini:

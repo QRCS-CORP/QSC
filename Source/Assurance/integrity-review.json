@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-10",
+  "downloaded_aes_archives": 25,
+  "downloaded_keccak_consolidated_archive": 1,
+  "github_digest_matches": 26,
+  "verified_manifest_entries": 2679,
+  "manifest_checks": [
+    {
+      "artifact": "QSA-01E",
+      "manifest": "Components/Keccak/Results/Primary/QSA-01E/SHA256SUMS",
+      "entries_verified": 1460,
+      "original_tar_sha256": "719dffdfd9774daada2c5174db1e6c3a2989f782630e4ce9b9a204f564773350"
+    },
+    {
+      "artifact": 16361454165,
+      "manifest": "qsa-aes-analysis/SHA256SUMS",
+      "entries_verified": 95
+    },
+    {
+      "artifact": 16361454165,
+      "manifest": "qsa-aes-functional/SHA256SUMS",
+      "entries_verified": 22
+    },
+    {
+      "artifact": 16356908740,
+      "manifest": "qsa-binsec/SHA256SUMS",
+      "entries_verified": 70
+    },
+    {
+      "artifact": 16356253432,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16359959791,
+      "manifest": "qsa-cbmc/SHA256SUMS",
+      "entries_verified": 17
+    },
+    {
+      "artifact": 16471050587,
+      "manifest": "qsa-cbmc/SHA256SUMS",
+      "entries_verified": 28
+    },
+    {
+      "artifact": 16470930716,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16470905794,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 198
+    },
+    {
+      "artifact": 16470705615,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16470605681,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16470532694,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 81
+    },
+    {
+      "artifact": 16470532452,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16470517414,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16470495903,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 59
+    },
+    {
+      "artifact": 16470417786,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16470412725,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16470269261,
+      "manifest": "qsa-binsec/SHA256SUMS",
+      "entries_verified": 40
+    },
+    {
+      "artifact": 16470207995,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16470097979,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16470058059,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    },
+    {
+      "artifact": 16469722621,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16469638097,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 15
+    },
+    {
+      "artifact": 16469508535,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16469279471,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 15
+    },
+    {
+      "artifact": 16469253759,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 29
+    },
+    {
+      "artifact": 16468489045,
+      "manifest": "SHA256SUMS",
+      "entries_verified": 47
+    }
+  ],
+  "scope": "Byte integrity and record reconciliation; no new cryptographic execution.",
+  "open_items": [
+    "Six original core CBMC targets have retained CI transcript results but no recovered per-target solver artifact. The corrected CTR result has its original artifact.",
+    "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
+    "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding.",
+    "Publication approval."
+  ],
+  "publication_relative_links_verified": 4490,
+  "indexed_test_ids": 232,
+  "indexed_execution_records": 1128
+}

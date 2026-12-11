@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "SHAKE",
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-SHAKE-FUNC-001",
+        "QSC-SHAKE-FUNC-002",
+        "QSC-SHAKE-FUNC-003",
+        "QSC-SHAKE-FUNC-004",
+        "QSC-SHAKE-FUNC-005",
+        "QSC-SHAKE-FUNC-006",
+        "QSC-SHAKE-FUNC-007",
+        "QSC-SHAKE-FUNC-008",
+        "QSC-SHAKE-FUNC-009",
+        "QSC-SHAKE-FUNC-010",
+        "QSC-SHAKE-FUNC-011",
+        "QSC-SHAKE-FUNC-012",
+        "QSC-SHAKE-FUNC-013",
+        "QSC-SHAKE-FUNC-014",
+        "QSC-SHAKE-FUNC-015",
+        "QSC-SHAKE-FUNC-016",
+        "QSC-SHAKE-FUNC-017",
+        "QSC-SHAKE-FUNC-018"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "memory",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "Instrumented functional executions are distinguished by build profile.",
+      "test_ids": [
+        "QSC-SHAKE-FUNC-001",
+        "QSC-SHAKE-FUNC-002",
+        "QSC-SHAKE-FUNC-003",
+        "QSC-SHAKE-FUNC-004",
+        "QSC-SHAKE-FUNC-005",
+        "QSC-SHAKE-FUNC-006",
+        "QSC-SHAKE-FUNC-007",
+        "QSC-SHAKE-FUNC-008",
+        "QSC-SHAKE-FUNC-009",
+        "QSC-SHAKE-FUNC-010",
+        "QSC-SHAKE-FUNC-011",
+        "QSC-SHAKE-FUNC-012",
+        "QSC-SHAKE-FUNC-013",
+        "QSC-SHAKE-FUNC-014",
+        "QSC-SHAKE-FUNC-015",
+        "QSC-SHAKE-FUNC-016",
+        "QSC-SHAKE-FUNC-017",
+        "QSC-SHAKE-FUNC-018"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "static",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-SHAKE-COV-001"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-SHAKE-TIMING-001",
+        "QSC-SHAKE-TIMING-002",
+        "QSC-SHAKE-TIMING-003",
+        "QSC-SHAKE-TIMING-004",
+        "QSC-SHAKE-TIMING-005",
+        "QSC-SHAKE-TIMING-006",
+        "QSC-SHAKE-TIMING-007"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-SHAKE-CBMC-001",
+        "QSC-SHAKE-CBMC-002",
+        "QSC-SHAKE-CBMC-003",
+        "QSC-SHAKE-CBMC-004",
+        "QSC-SHAKE-CBMC-005",
+        "QSC-SHAKE-CBMC-006",
+        "QSC-SHAKE-CBMC-007"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-SHAKE-CT-001",
+        "QSC-SHAKE-CT-002",
+        "QSC-SHAKE-CT-003",
+        "QSC-SHAKE-CT-004",
+        "QSC-SHAKE-CT-005",
+        "QSC-SHAKE-CT-006",
+        "QSC-SHAKE-CT-007"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "binary",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-SHAKE-BINARY-001"
+      ]
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "fuzz",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "Selective discipline; only actual executed targets are recorded.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "threading",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "Registered harnesses use local or disjoint contexts; no shared-state concurrency claim.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "SHAKE",
+      "discipline": "design",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "Standard reference basis is distinct from a new formal design proof.",
+      "test_ids": []
+    }
+  ]
+}

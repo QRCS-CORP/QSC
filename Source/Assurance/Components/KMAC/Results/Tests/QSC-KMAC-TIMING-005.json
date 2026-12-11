@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-KMAC-TIMING-005",
+  "subject_id": "KMAC",
+  "description": "KMACXOF256 rate-boundary suffix",
+  "discipline": "timing",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "KMACXOF256 rate-boundary suffix",
+      "discipline": "timing",
+      "profile": "timing/scalar",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+        "workflow_run_id": "48359785477",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T17:18:15.642841+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "harness_sha256": "e567c29dc123225527783e272bed0813d98a5a6f5896adcc91cba8d2f65647f3"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/results.json",
+      "artifact_id": 16310539393,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-005.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Common/Runners/gcc_timing.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/.github/workflows/assurance-kmac-timing.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/Harness/kmac_timing.c"
+      },
+      "observation": {
+        "id": "QSC-KMAC-TIMING-005",
+        "target": 6,
+        "name": "KMACXOF256 rate-boundary suffix",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          143025,
+          143310
+        ],
+        "maximum_test_absolute_t": 1.8406734507341311,
+        "leakage_detected": false,
+        "raw_trace": "QSC-KMAC-TIMING-005.bin",
+        "raw_trace_sha256": "53e8d066464b5c7e598540d7d236d7a01861d5c44dc43ef6c067e440d62f8e77",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-005.bin",
+        "sha256": "53e8d066464b5c7e598540d7d236d7a01861d5c44dc43ef6c067e440d62f8e77"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Common/Runners/gcc_timing.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/timing.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/.github/workflows/assurance-kmac-timing.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/Harness/kmac_timing.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

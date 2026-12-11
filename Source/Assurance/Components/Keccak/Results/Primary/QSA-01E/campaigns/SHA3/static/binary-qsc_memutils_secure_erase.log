@@ -1,0 +1,31 @@
+
+/home/runner/work/_temp/qsa01a-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000e720 <qsc_memutils_secure_erase>:
+    e720:	f3 0f 1e fa          	endbr64
+    e724:	48 85 ff             	test   %rdi,%rdi
+    e727:	74 26                	je     e74f <qsc_memutils_secure_erase+0x2f>
+    e729:	48 85 f6             	test   %rsi,%rsi
+    e72c:	74 21                	je     e74f <qsc_memutils_secure_erase+0x2f>
+    e72e:	48 01 fe             	add    %rdi,%rsi
+    e731:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    e73c:	0f 1f 40 00          	nopl   0x0(%rax)
+    e740:	48 89 f8             	mov    %rdi,%rax
+    e743:	48 83 c7 01          	add    $0x1,%rdi
+    e747:	c6 00 00             	movb   $0x0,(%rax)
+    e74a:	48 39 fe             	cmp    %rdi,%rsi
+    e74d:	75 f1                	jne    e740 <qsc_memutils_secure_erase+0x20>
+    e74f:	c3                   	ret
+
+Disassembly of section .fini:

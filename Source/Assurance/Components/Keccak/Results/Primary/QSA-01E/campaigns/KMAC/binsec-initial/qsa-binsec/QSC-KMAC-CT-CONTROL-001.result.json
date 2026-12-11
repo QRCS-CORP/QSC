@@ -1,0 +1,11 @@
+{
+  "id": "QSC-KMAC-CT-CONTROL-001",
+  "entry": "qsa_ct_positive",
+  "expected": "insecure",
+  "tool_status": "insecure",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "script": "QSC-KMAC-CT-CONTROL-001.ini",
+  "log": "QSC-KMAC-CT-CONTROL-001.log",
+  "stats": "QSC-KMAC-CT-CONTROL-001.toml"
+}

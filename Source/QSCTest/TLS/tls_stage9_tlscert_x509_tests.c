@@ -56,9 +56,9 @@ static bool qsctest_tls_stage9_spki_to_signer_key_mirror(const qsc_x509_subject_
 		}
 		break;
 	}
-	case qsc_tls_sig_mldsa44:
-	case qsc_tls_sig_mldsa65:
-	case qsc_tls_sig_mldsa87:
+	case qsc_tls_sig_dilithium44:
+	case qsc_tls_sig_dilithium65:
+	case qsc_tls_sig_dilithium87:
 	{
 		*out_key = spki->publickey;
 		*out_keylen = spki->publickeylen;
@@ -148,7 +148,7 @@ static bool qsctest_tls_stage9_spki_ecdsa_p384(void)
 	return res;
 }
 
-static bool qsctest_tls_stage9_spki_mldsa(void)
+static bool qsctest_tls_stage9_spki_dilithium(void)
 {
 	qsc_x509_subject_public_key_info spki = { 0 };
 	const uint8_t* key;
@@ -163,7 +163,7 @@ static bool qsctest_tls_stage9_spki_mldsa(void)
 	}
 
 	spki.publickeylen = 1312U;
-	res = qsctest_tls_stage9_spki_to_signer_key_mirror(&spki, qsc_tls_sig_mldsa44, &key, &keylen);
+	res = qsctest_tls_stage9_spki_to_signer_key_mirror(&spki, qsc_tls_sig_dilithium44, &key, &keylen);
 	res = (res == true && keylen == 1312U && key == spki.publickey);
 
 	return res;
@@ -292,7 +292,7 @@ bool qsctest_tls_stage9_tests(void)
 		res = false;
 	}
 
-	if (qsctest_tls_stage9_spki_mldsa() == true)
+	if (qsctest_tls_stage9_spki_dilithium() == true)
 	{
 		qsctest_print_line("[PASS] TLS Stage 9 SPKI ML-DSA mapping test.");
 	}

@@ -1,0 +1,3613 @@
+[
+  {
+    "symbol": "keccak_oneshot",
+    "instruction_count": 77,
+    "control_transfers": [
+      {
+        "instruction": "251b:\tjb     2546 <keccak_oneshot+0x76>",
+        "preceding": [
+          "250b:\tmov    QWORD PTR [rsp+0xd8],rax",
+          "2513:\txor    eax,eax",
+          "2515:\trep stos QWORD PTR es:[rdi],rax",
+          "2518:\tcmp    rbx,rbp"
+        ]
+      },
+      {
+        "instruction": "252c:\tcall   e9e0 <qsc_memutils_xor>",
+        "preceding": [
+          "2520:\tmov    rsi,r15",
+          "2523:\tmov    rdx,rbp",
+          "2526:\tmov    rdi,r12",
+          "2529:\tsub    rbx,rbp"
+        ]
+      },
+      {
+        "instruction": "253c:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "252c:\tcall   e9e0 <qsc_memutils_xor>",
+          "2531:\tmov    esi,0x18",
+          "2536:\tmov    rdi,r12",
+          "2539:\tadd    r15,rbp"
+        ]
+      },
+      {
+        "instruction": "2544:\tjae    2520 <keccak_oneshot+0x50>",
+        "preceding": [
+          "2536:\tmov    rdi,r12",
+          "2539:\tadd    r15,rbp",
+          "253c:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "2541:\tcmp    rbx,rbp"
+        ]
+      },
+      {
+        "instruction": "2549:\tjne    25c8 <keccak_oneshot+0xf8>",
+        "preceding": [
+          "253c:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "2541:\tcmp    rbx,rbp",
+          "2544:\tjae    2520 <keccak_oneshot+0x50>",
+          "2546:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "255d:\tje     2591 <keccak_oneshot+0xc1>",
+        "preceding": [
+          "254b:\tmovzx  eax,BYTE PTR [rsp+0xc]",
+          "2550:\txor    BYTE PTR [r12+rbx*1],al",
+          "2554:\tadd    BYTE PTR [r12+rbp*1-0x1],0x80",
+          "255a:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "2568:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "255d:\tje     2591 <keccak_oneshot+0xc1>",
+          "255f:\tnop",
+          "2560:\tmov    esi,0x18",
+          "2565:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "2573:\tcall   d9a0 <qsc_intutils_min>",
+        "preceding": [
+          "2565:\tmov    rdi,r12",
+          "2568:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "256d:\tmov    rsi,rbp",
+          "2570:\tmov    rdi,r13"
+        ]
+      },
+      {
+        "instruction": "2584:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "2578:\tmov    rdi,r14",
+          "257b:\tmov    rsi,r12",
+          "257e:\tmov    rbx,rax",
+          "2581:\tmov    rdx,rax"
+        ]
+      },
+      {
+        "instruction": "258f:\tjne    2560 <keccak_oneshot+0x90>",
+        "preceding": [
+          "2581:\tmov    rdx,rax",
+          "2584:\tcall   e060 <qsc_memutils_copy>",
+          "2589:\tadd    r14,rbx",
+          "258c:\tsub    r13,rbx"
+        ]
+      },
+      {
+        "instruction": "2599:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "258c:\tsub    r13,rbx",
+          "258f:\tjne    2560 <keccak_oneshot+0x90>",
+          "2591:\tmov    esi,0xc8",
+          "2596:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "25af:\tjne    25db <keccak_oneshot+0x10b>",
+        "preceding": [
+          "2596:\tmov    rdi,r12",
+          "2599:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "259e:\tmov    rax,QWORD PTR [rsp+0xd8]",
+          "25a6:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "25c2:\tret",
+        "preceding": [
+          "25ba:\tpop    r12",
+          "25bc:\tpop    r13",
+          "25be:\tpop    r14",
+          "25c0:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "25d1:\tcall   e9e0 <qsc_memutils_xor>",
+        "preceding": [
+          "25c3:\tnop    DWORD PTR [rax+rax*1+0x0]",
+          "25c8:\tmov    rdx,rbx",
+          "25cb:\tmov    rsi,r15",
+          "25ce:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "25d6:\tjmp    254b <keccak_oneshot+0x7b>",
+        "preceding": [
+          "25c8:\tmov    rdx,rbx",
+          "25cb:\tmov    rsi,r15",
+          "25ce:\tmov    rdi,r12",
+          "25d1:\tcall   e9e0 <qsc_memutils_xor>"
+        ]
+      },
+      {
+        "instruction": "25db:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "25cb:\tmov    rsi,r15",
+          "25ce:\tmov    rdi,r12",
+          "25d1:\tcall   e9e0 <qsc_memutils_xor>",
+          "25d6:\tjmp    254b <keccak_oneshot+0x7b>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0xc]": 2,
+      "[rsp+0x10]": 1,
+      "[rsp+0xd8]": 2,
+      "[rdi]": 1,
+      "[rax]": 1,
+      "[r12+rbx*1]": 1,
+      "[r12+rbp*1-0x1]": 1,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_keccak_squeezeblocks.part.0",
+    "instruction_count": 48,
+    "control_transfers": [
+      {
+        "instruction": "25f5:\tja     2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+        "preceding": [
+          "25eb:\tpush   r12",
+          "25ed:\tpush   rbp",
+          "25ee:\tpush   rbx",
+          "25ef:\tcmp    rax,0xc7"
+        ]
+      },
+      {
+        "instruction": "25fa:\tjne    2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+        "preceding": [
+          "25ee:\tpush   rbx",
+          "25ef:\tcmp    rax,0xc7",
+          "25f5:\tja     2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+          "25f7:\tand    ecx,0x7"
+        ]
+      },
+      {
+        "instruction": "2603:\tjbe    2610 <qsc_keccak_squeezeblocks.part.0+0x30>",
+        "preceding": [
+          "25f7:\tand    ecx,0x7",
+          "25fa:\tjne    2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+          "25fc:\tmov    r14,r8",
+          "25ff:\tcmp    r8,0x30"
+        ]
+      },
+      {
+        "instruction": "260d:\tret",
+        "preceding": [
+          "2606:\tpop    rbp",
+          "2607:\tpop    r12",
+          "2609:\tpop    r13",
+          "260b:\tpop    r14"
+        ]
+      },
+      {
+        "instruction": "2614:\tjne    2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+        "preceding": [
+          "260b:\tpop    r14",
+          "260d:\tret",
+          "260e:\txchg   ax,ax",
+          "2610:\ttest   r8b,0x1"
+        ]
+      },
+      {
+        "instruction": "2622:\tje     2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+        "preceding": [
+          "2616:\tmov    r12,rdi",
+          "2619:\tmov    rbp,rsi",
+          "261c:\tmov    rbx,rdx",
+          "261f:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "2633:\tje     2640 <qsc_keccak_squeezeblocks.part.0+0x60>",
+        "preceding": [
+          "2622:\tje     2605 <qsc_keccak_squeezeblocks.part.0+0x25>",
+          "2624:\tdata16 cs nop WORD PTR [rax+rax*1+0x0]",
+          "262f:\tnop",
+          "2630:\ttest   r12,r12"
+        ]
+      },
+      {
+        "instruction": "263b:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "2630:\ttest   r12,r12",
+          "2633:\tje     2640 <qsc_keccak_squeezeblocks.part.0+0x60>",
+          "2635:\tmov    rsi,r14",
+          "2638:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "264c:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "2640:\tmov    rdi,rbp",
+          "2643:\tmov    rdx,r13",
+          "2646:\tmov    rsi,r12",
+          "2649:\tadd    rbp,r13"
+        ]
+      },
+      {
+        "instruction": "2655:\tjne    2630 <qsc_keccak_squeezeblocks.part.0+0x50>",
+        "preceding": [
+          "2646:\tmov    rsi,r12",
+          "2649:\tadd    rbp,r13",
+          "264c:\tcall   e060 <qsc_memutils_copy>",
+          "2651:\tsub    rbx,0x1"
+        ]
+      },
+      {
+        "instruction": "265f:\tret",
+        "preceding": [
+          "2658:\tpop    rbp",
+          "2659:\tpop    r12",
+          "265b:\tpop    r13",
+          "265d:\tpop    r14"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[r13-0x1]": 1,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_keccak_incremental_absorb",
+    "instruction_count": 197,
+    "control_transfers": [
+      {
+        "instruction": "26d0:\tje     26ec <qsc_keccak_incremental_absorb+0x4c>",
+        "preceding": [
+          "26c0:\txor    eax,eax",
+          "26c2:\tmov    r14,rsp",
+          "26c5:\tmov    QWORD PTR [rsp],0x0",
+          "26cd:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "26d8:\tje     26ec <qsc_keccak_incremental_absorb+0x4c>",
+        "preceding": [
+          "26cd:\ttest   rdi,rdi",
+          "26d0:\tje     26ec <qsc_keccak_incremental_absorb+0x4c>",
+          "26d2:\tmov    rbp,rdx",
+          "26d5:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "26ea:\tjbe    2720 <qsc_keccak_incremental_absorb+0x80>",
+        "preceding": [
+          "26da:\tmov    r13d,esi",
+          "26dd:\tmov    r12d,esi",
+          "26e0:\tlea    rax,[r13-0x1]",
+          "26e4:\tcmp    rax,0xc7"
+        ]
+      },
+      {
+        "instruction": "26f4:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "26e4:\tcmp    rax,0xc7",
+          "26ea:\tjbe    2720 <qsc_keccak_incremental_absorb+0x80>",
+          "26ec:\tmov    esi,0x8",
+          "26f1:\tmov    rdi,r14"
+        ]
+      },
+      {
+        "instruction": "2707:\tjne    29c4 <qsc_keccak_incremental_absorb+0x324>",
+        "preceding": [
+          "26f1:\tmov    rdi,r14",
+          "26f4:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "26f9:\tmov    rax,QWORD PTR [rsp+0x8]",
+          "26fe:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "271b:\tret",
+        "preceding": [
+          "2713:\tpop    r12",
+          "2715:\tpop    r13",
+          "2717:\tpop    r14",
+          "2719:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "2724:\tjne    26ec <qsc_keccak_incremental_absorb+0x4c>",
+        "preceding": [
+          "2719:\tpop    r15",
+          "271b:\tret",
+          "271c:\tnop    DWORD PTR [rax+0x0]",
+          "2720:\ttest   sil,0x7"
+        ]
+      },
+      {
+        "instruction": "2736:\tjae    26ec <qsc_keccak_incremental_absorb+0x4c>",
+        "preceding": [
+          "2726:\tmov    r8,QWORD PTR [rdi+0x190]",
+          "272d:\tmov    rbx,rdi",
+          "2730:\tmov    rdx,r8",
+          "2733:\tcmp    r8,r13"
+        ]
+      },
+      {
+        "instruction": "2741:\tje     2803 <qsc_keccak_incremental_absorb+0x163>",
+        "preceding": [
+          "2736:\tjae    26ec <qsc_keccak_incremental_absorb+0x4c>",
+          "2738:\tmov    rax,r8",
+          "273b:\tmov    r15,rcx",
+          "273e:\tand    eax,0x7"
+        ]
+      },
+      {
+        "instruction": "274a:\tje     2871 <qsc_keccak_incremental_absorb+0x1d1>",
+        "preceding": [
+          "273b:\tmov    r15,rcx",
+          "273e:\tand    eax,0x7",
+          "2741:\tje     2803 <qsc_keccak_incremental_absorb+0x163>",
+          "2747:\ttest   rcx,rcx"
+        ]
+      },
+      {
+        "instruction": "2753:\tjmp    2785 <qsc_keccak_incremental_absorb+0xe5>",
+        "preceding": [
+          "2741:\tje     2803 <qsc_keccak_incremental_absorb+0x163>",
+          "2747:\ttest   rcx,rcx",
+          "274a:\tje     2871 <qsc_keccak_incremental_absorb+0x1d1>",
+          "2750:\tsub    r8,rax"
+        ]
+      },
+      {
+        "instruction": "2783:\tje     27aa <qsc_keccak_incremental_absorb+0x10a>",
+        "preceding": [
+          "2760:\tdata16 cs nop WORD PTR [rax+rax*1+0x0]",
+          "276b:\tdata16 cs nop WORD PTR [rax+rax*1+0x0]",
+          "2776:\tcs nop WORD PTR [rax+rax*1+0x0]",
+          "2780:\ttest   r15,r15"
+        ]
+      },
+      {
+        "instruction": "27a8:\tjne    2780 <qsc_keccak_incremental_absorb+0xe0>",
+        "preceding": [
+          "2795:\tadd    rax,0x1",
+          "2799:\tlea    rdx,[rax+r8*1]",
+          "279d:\tmov    QWORD PTR [rbx+0x190],rdx",
+          "27a4:\tcmp    rax,0x8"
+        ]
+      },
+      {
+        "instruction": "2806:\tjne    291c <qsc_keccak_incremental_absorb+0x27c>",
+        "preceding": [
+          "27f8:\tshl    rcx,0x38",
+          "27fc:\tor     rax,rcx",
+          "27ff:\txor    QWORD PTR [rbx+r8*8],rax",
+          "2803:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "2813:\tjb     286a <qsc_keccak_incremental_absorb+0x1ca>",
+        "preceding": [
+          "2803:\ttest   rdx,rdx",
+          "2806:\tjne    291c <qsc_keccak_incremental_absorb+0x27c>",
+          "280c:\tshr    r12d,0x3",
+          "2810:\tcmp    r15,r13"
+        ]
+      },
+      {
+        "instruction": "2850:\tjne    2840 <qsc_keccak_incremental_absorb+0x1a0>",
+        "preceding": [
+          "2840:\tmov    rdx,QWORD PTR [rbp+rax*8+0x0]",
+          "2845:\txor    QWORD PTR [rbx+rax*8],rdx",
+          "2849:\tadd    rax,0x1",
+          "284d:\tcmp    rax,r12"
+        ]
+      },
+      {
+        "instruction": "2860:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "2852:\tsub    r15,r13",
+          "2855:\tmov    esi,0x18",
+          "285a:\tmov    rdi,rbx",
+          "285d:\tadd    rbp,r13"
+        ]
+      },
+      {
+        "instruction": "2868:\tjae    2820 <qsc_keccak_incremental_absorb+0x180>",
+        "preceding": [
+          "285a:\tmov    rdi,rbx",
+          "285d:\tadd    rbp,r13",
+          "2860:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "2865:\tcmp    r15,r13"
+        ]
+      },
+      {
+        "instruction": "2878:\tje     2998 <qsc_keccak_incremental_absorb+0x2f8>",
+        "preceding": [
+          "2868:\tjae    2820 <qsc_keccak_incremental_absorb+0x180>",
+          "286a:\tmov    r8,QWORD PTR [rbx+0x190]",
+          "2871:\tmov    rsi,r15",
+          "2874:\tshr    rsi,0x3"
+        ]
+      },
+      {
+        "instruction": "28b0:\tjne    28a0 <qsc_keccak_incremental_absorb+0x200>",
+        "preceding": [
+          "28a0:\tmov    rcx,QWORD PTR [rbp+rdx*8+0x0]",
+          "28a5:\txor    QWORD PTR [rax+rdx*8],rcx",
+          "28a9:\tadd    rdx,0x1",
+          "28ad:\tcmp    rdx,rsi"
+        ]
+      },
+      {
+        "instruction": "28ca:\tje     26ec <qsc_keccak_incremental_absorb+0x4c>",
+        "preceding": [
+          "28b9:\tlea    rdx,[rsi+r8*1]",
+          "28bd:\tsub    rax,rsi",
+          "28c0:\tmov    QWORD PTR [rbx+0x190],rdx",
+          "28c7:\ttest   rax,rax"
+        ]
+      },
+      {
+        "instruction": "28df:\tjae    297b <qsc_keccak_incremental_absorb+0x2db>",
+        "preceding": [
+          "28ca:\tje     26ec <qsc_keccak_incremental_absorb+0x4c>",
+          "28d0:\tmov    QWORD PTR [rsp],0x0",
+          "28d8:\tadd    rsi,rbp",
+          "28db:\tcmp    rax,0x8"
+        ]
+      },
+      {
+        "instruction": "28e7:\tjne    29a3 <qsc_keccak_incremental_absorb+0x303>",
+        "preceding": [
+          "28d8:\tadd    rsi,rbp",
+          "28db:\tcmp    rax,0x8",
+          "28df:\tjae    297b <qsc_keccak_incremental_absorb+0x2db>",
+          "28e5:\ttest   al,0x4"
+        ]
+      },
+      {
+        "instruction": "28f0:\tje     2900 <qsc_keccak_incremental_absorb+0x260>",
+        "preceding": [
+          "28df:\tjae    297b <qsc_keccak_incremental_absorb+0x2db>",
+          "28e5:\ttest   al,0x4",
+          "28e7:\tjne    29a3 <qsc_keccak_incremental_absorb+0x303>",
+          "28ed:\ttest   rax,rax"
+        ]
+      },
+      {
+        "instruction": "28fa:\tjne    29b5 <qsc_keccak_incremental_absorb+0x315>",
+        "preceding": [
+          "28f0:\tje     2900 <qsc_keccak_incremental_absorb+0x260>",
+          "28f2:\tmovzx  ecx,BYTE PTR [rsi]",
+          "28f5:\tmov    BYTE PTR [rsp],cl",
+          "28f8:\ttest   al,0x2"
+        ]
+      },
+      {
+        "instruction": "2917:\tjmp    26ec <qsc_keccak_incremental_absorb+0x4c>",
+        "preceding": [
+          "2904:\tmov    rax,QWORD PTR [rsp]",
+          "2908:\txor    QWORD PTR [rbx+rdx*8],rax",
+          "290c:\tlea    rax,[r15+r8*1]",
+          "2910:\tmov    QWORD PTR [rbx+0x190],rax"
+        ]
+      },
+      {
+        "instruction": "2925:\tjb     280c <qsc_keccak_incremental_absorb+0x16c>",
+        "preceding": [
+          "2917:\tjmp    26ec <qsc_keccak_incremental_absorb+0x4c>",
+          "291c:\tmov    r8,r13",
+          "291f:\tsub    r8,rdx",
+          "2922:\tcmp    r15,r8"
+        ]
+      },
+      {
+        "instruction": "2932:\tje     2952 <qsc_keccak_incremental_absorb+0x2b2>",
+        "preceding": [
+          "2922:\tcmp    r15,r8",
+          "2925:\tjb     280c <qsc_keccak_incremental_absorb+0x16c>",
+          "292b:\tmov    rdi,r8",
+          "292e:\tshr    rdi,0x3"
+        ]
+      },
+      {
+        "instruction": "2950:\tjne    2940 <qsc_keccak_incremental_absorb+0x2a0>",
+        "preceding": [
+          "2940:\tmov    rsi,QWORD PTR [rbp+rax*8+0x0]",
+          "2945:\txor    QWORD PTR [rcx+rax*8],rsi",
+          "2949:\tadd    rax,0x1",
+          "294d:\tcmp    rax,rdi"
+        ]
+      },
+      {
+        "instruction": "2971:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "295d:\tadd    rbp,r8",
+          "2960:\tmov    QWORD PTR [rbx+0x190],0x0",
+          "296b:\tsub    rdx,r13",
+          "296e:\tmov    r15,rdx"
+        ]
+      },
+      {
+        "instruction": "2976:\tjmp    280c <qsc_keccak_incremental_absorb+0x16c>",
+        "preceding": [
+          "2960:\tmov    QWORD PTR [rbx+0x190],0x0",
+          "296b:\tsub    rdx,r13",
+          "296e:\tmov    r15,rdx",
+          "2971:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>"
+        ]
+      },
+      {
+        "instruction": "2993:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>",
+        "preceding": [
+          "2983:\tmov    QWORD PTR [rsp+rax*1-0x8],rcx",
+          "2988:\tlea    rcx,[rax-0x1]",
+          "298c:\tshr    rcx,0x3",
+          "2990:\trep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]"
+        ]
+      },
+      {
+        "instruction": "299e:\tjmp    28c0 <qsc_keccak_incremental_absorb+0x220>",
+        "preceding": [
+          "2990:\trep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]",
+          "2993:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>",
+          "2998:\tmov    rax,r15",
+          "299b:\tmov    rdx,r8"
+        ]
+      },
+      {
+        "instruction": "29b0:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>",
+        "preceding": [
+          "29a3:\tmov    ecx,DWORD PTR [rsi]",
+          "29a5:\tmov    DWORD PTR [rsp],ecx",
+          "29a8:\tmov    ecx,DWORD PTR [rsi+rax*1-0x4]",
+          "29ac:\tmov    DWORD PTR [rsp+rax*1-0x4],ecx"
+        ]
+      },
+      {
+        "instruction": "29bf:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>",
+        "preceding": [
+          "29ac:\tmov    DWORD PTR [rsp+rax*1-0x4],ecx",
+          "29b0:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>",
+          "29b5:\tmovzx  ecx,WORD PTR [rsi+rax*1-0x2]",
+          "29ba:\tmov    WORD PTR [rsp+rax*1-0x2],cx"
+        ]
+      },
+      {
+        "instruction": "29c4:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "29b0:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>",
+          "29b5:\tmovzx  ecx,WORD PTR [rsi+rax*1-0x2]",
+          "29ba:\tmov    WORD PTR [rsp+rax*1-0x2],cx",
+          "29bf:\tjmp    2900 <qsc_keccak_incremental_absorb+0x260>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x8]": 2,
+      "[rsp]": 5,
+      "[r13-0x1]": 1,
+      "[rax+0x0]": 2,
+      "[rdi+0x190]": 1,
+      "[rax+rax*1+0x0]": 10,
+      "[rbp+0x0]": 1,
+      "[r14+rax*1]": 1,
+      "[rax+r8*1]": 1,
+      "[rbx+0x190]": 5,
+      "[rsp+0x1]": 1,
+      "[rsp+0x2]": 1,
+      "[rsp+0x3]": 1,
+      "[rsp+0x4]": 1,
+      "[rsp+0x5]": 1,
+      "[rsp+0x6]": 1,
+      "[rsp+0x7]": 1,
+      "[rbx+r8*8]": 1,
+      "[rbp+rax*8+0x0]": 2,
+      "[rbx+rax*8]": 1,
+      "[rbp+rdx*8+0x0]": 1,
+      "[rax+rdx*8]": 1,
+      "[rsi+r8*1]": 1,
+      "[rsi]": 3,
+      "[rbx+rdx*8]": 1,
+      "[r15+r8*1]": 1,
+      "[rcx+rax*8]": 1,
+      "[rsi+rax*1-0x8]": 1,
+      "[rsp+rax*1-0x8]": 1,
+      "[rax-0x1]": 1,
+      "[rdi]": 1,
+      "[rsi+rax*1-0x4]": 1,
+      "[rsp+rax*1-0x4]": 1,
+      "[rsi+rax*1-0x2]": 1,
+      "[rsp+rax*1-0x2]": 1
+    }
+  },
+  {
+    "symbol": "qsc_keccak_incremental_finalize",
+    "instruction_count": 42,
+    "control_transfers": [
+      {
+        "instruction": "29d7:\tje     2a60 <qsc_keccak_incremental_finalize+0x90>",
+        "preceding": [
+          "29d0:\tendbr64",
+          "29d4:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "29ee:\tja     2a55 <qsc_keccak_incremental_finalize+0x85>",
+        "preceding": [
+          "29e0:\tmov    ebp,esi",
+          "29e2:\tlea    rsi,[rax-0x1]",
+          "29e6:\tpush   rbx",
+          "29e7:\tcmp    rsi,0xc7"
+        ]
+      },
+      {
+        "instruction": "29f4:\tjne    2a55 <qsc_keccak_incremental_finalize+0x85>",
+        "preceding": [
+          "29e6:\tpush   rbx",
+          "29e7:\tcmp    rsi,0xc7",
+          "29ee:\tja     2a55 <qsc_keccak_incremental_finalize+0x85>",
+          "29f0:\ttest   bpl,0x7"
+        ]
+      },
+      {
+        "instruction": "2a03:\tjae    2a55 <qsc_keccak_incremental_finalize+0x85>",
+        "preceding": [
+          "29f4:\tjne    2a55 <qsc_keccak_incremental_finalize+0x85>",
+          "29f6:\tmov    rbx,rdi",
+          "29f9:\tmov    rdi,QWORD PTR [rdi+0x190]",
+          "2a00:\tcmp    rdi,rax"
+        ]
+      },
+      {
+        "instruction": "2a22:\tjne    2a40 <qsc_keccak_incremental_finalize+0x70>",
+        "preceding": [
+          "2a15:\tshl    ecx,0x3",
+          "2a18:\tshl    rax,cl",
+          "2a1b:\txor    QWORD PTR [rbx+r8*8],rax",
+          "2a1f:\tcmp    rdi,rsi"
+        ]
+      },
+      {
+        "instruction": "2a26:\tjns    2a40 <qsc_keccak_incremental_finalize+0x70>",
+        "preceding": [
+          "2a1b:\txor    QWORD PTR [rbx+r8*8],rax",
+          "2a1f:\tcmp    rdi,rsi",
+          "2a22:\tjne    2a40 <qsc_keccak_incremental_finalize+0x70>",
+          "2a24:\ttest   dl,dl"
+        ]
+      },
+      {
+        "instruction": "2a30:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "2a24:\ttest   dl,dl",
+          "2a26:\tjns    2a40 <qsc_keccak_incremental_finalize+0x70>",
+          "2a28:\tmov    esi,0x18",
+          "2a2d:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "2a57:\tret",
+        "preceding": [
+          "2a43:\tbtc    QWORD PTR [rbx+rbp*8-0x8],0x3f",
+          "2a4a:\tmov    QWORD PTR [rbx+0x190],0x0",
+          "2a55:\tpop    rbx",
+          "2a56:\tpop    rbp"
+        ]
+      },
+      {
+        "instruction": "2a60:\tret",
+        "preceding": [
+          "2a55:\tpop    rbx",
+          "2a56:\tpop    rbp",
+          "2a57:\tret",
+          "2a58:\tnop    DWORD PTR [rax+rax*1+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax-0x1]": 1,
+      "[rdi+0x190]": 1,
+      "[rbx+r8*8]": 1,
+      "[rax+rax*1+0x0]": 3,
+      "[rbx+rbp*8-0x8]": 1,
+      "[rbx+0x190]": 1,
+      "[rax+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_keccak_incremental_squeeze",
+    "instruction_count": 226,
+    "control_transfers": [
+      {
+        "instruction": "2a98:\tje     2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2a82:\tmov    r15,QWORD PTR fs:0x28",
+          "2a8b:\tmov    QWORD PTR [rsp+0x18],r15",
+          "2a90:\tlea    r15,[rsp+0x10]",
+          "2a95:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "2aa0:\tje     2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2a95:\ttest   rdi,rdi",
+          "2a98:\tje     2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2a9a:\tmov    r12,rdx",
+          "2a9d:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "2aaf:\tjbe    2ae8 <qsc_keccak_incremental_squeeze+0x78>",
+        "preceding": [
+          "2aa0:\tje     2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2aa2:\tlea    rax,[rsi-0x1]",
+          "2aa6:\tmov    rbp,rsi",
+          "2aa9:\tcmp    rax,0xc7"
+        ]
+      },
+      {
+        "instruction": "2ab9:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "2aa9:\tcmp    rax,0xc7",
+          "2aaf:\tjbe    2ae8 <qsc_keccak_incremental_squeeze+0x78>",
+          "2ab1:\tmov    esi,0x8",
+          "2ab6:\tmov    rdi,r15"
+        ]
+      },
+      {
+        "instruction": "2acc:\tjne    2dd8 <qsc_keccak_incremental_squeeze+0x368>",
+        "preceding": [
+          "2ab6:\tmov    rdi,r15",
+          "2ab9:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "2abe:\tmov    rax,QWORD PTR [rsp+0x18]",
+          "2ac3:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "2ae0:\tret",
+        "preceding": [
+          "2ad8:\tpop    r12",
+          "2ada:\tpop    r13",
+          "2adc:\tpop    r14",
+          "2ade:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "2aef:\tjne    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2ae0:\tret",
+          "2ae1:\tnop    DWORD PTR [rax+0x0]",
+          "2ae8:\tmov    r8,rsi",
+          "2aeb:\tand    r8d,0x7"
+        ]
+      },
+      {
+        "instruction": "2afe:\tjae    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2aef:\tjne    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2af1:\tmov    rax,QWORD PTR [rdi+0x190]",
+          "2af8:\tmov    rbx,rdi",
+          "2afb:\tcmp    rax,rsi"
+        ]
+      },
+      {
+        "instruction": "2b09:\tjne    2d59 <qsc_keccak_incremental_squeeze+0x2e9>",
+        "preceding": [
+          "2afe:\tjae    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2b00:\tmov    rdx,rax",
+          "2b03:\tmov    r13,rcx",
+          "2b06:\tand    edx,0x7"
+        ]
+      },
+      {
+        "instruction": "2b12:\tjne    2ca8 <qsc_keccak_incremental_squeeze+0x238>",
+        "preceding": [
+          "2b03:\tmov    r13,rcx",
+          "2b06:\tand    edx,0x7",
+          "2b09:\tjne    2d59 <qsc_keccak_incremental_squeeze+0x2e9>",
+          "2b0f:\ttest   rax,rax"
+        ]
+      },
+      {
+        "instruction": "2b1b:\tjb     2bb0 <qsc_keccak_incremental_squeeze+0x140>",
+        "preceding": [
+          "2b09:\tjne    2d59 <qsc_keccak_incremental_squeeze+0x2e9>",
+          "2b0f:\ttest   rax,rax",
+          "2b12:\tjne    2ca8 <qsc_keccak_incremental_squeeze+0x238>",
+          "2b18:\tcmp    r13,rbp"
+        ]
+      },
+      {
+        "instruction": "2b3d:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "2b28:\tnop    DWORD PTR [rax+rax*1+0x0]",
+          "2b30:\tmov    esi,0x18",
+          "2b35:\tmov    rdi,rbx",
+          "2b38:\tmov    QWORD PTR [rsp+0x8],r8"
+        ]
+      },
+      {
+        "instruction": "2ba3:\tjb     2b50 <qsc_keccak_incremental_squeeze+0xe0>",
+        "preceding": [
+          "2b95:\tshr    rsi,0x30",
+          "2b99:\tmov    BYTE PTR [rdx-0x1],al",
+          "2b9c:\tmov    BYTE PTR [rdx-0x2],sil",
+          "2ba0:\tcmp    rcx,r14"
+        ]
+      },
+      {
+        "instruction": "2bae:\tjae    2b30 <qsc_keccak_incremental_squeeze+0xc0>",
+        "preceding": [
+          "2ba3:\tjb     2b50 <qsc_keccak_incremental_squeeze+0xe0>",
+          "2ba5:\tsub    r13,rbp",
+          "2ba8:\tadd    r12,rbp",
+          "2bab:\tcmp    r13,rbp"
+        ]
+      },
+      {
+        "instruction": "2bb3:\tje     2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2ba8:\tadd    r12,rbp",
+          "2bab:\tcmp    r13,rbp",
+          "2bae:\tjae    2b30 <qsc_keccak_incremental_squeeze+0xc0>",
+          "2bb0:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "2bc3:\tje     2dbc <qsc_keccak_incremental_squeeze+0x34c>",
+        "preceding": [
+          "2bb0:\ttest   r13,r13",
+          "2bb3:\tje     2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2bb9:\tmov    rbp,QWORD PTR [rbx+0x190]",
+          "2bc0:\ttest   rbp,rbp"
+        ]
+      },
+      {
+        "instruction": "2bd0:\tje     2c4d <qsc_keccak_incremental_squeeze+0x1dd>",
+        "preceding": [
+          "2bc0:\ttest   rbp,rbp",
+          "2bc3:\tje     2dbc <qsc_keccak_incremental_squeeze+0x34c>",
+          "2bc9:\tmov    rdi,r13",
+          "2bcc:\tshr    rdi,0x3"
+        ]
+      },
+      {
+        "instruction": "2c41:\tjne    2be0 <qsc_keccak_incremental_squeeze+0x170>",
+        "preceding": [
+          "2c30:\tmov    BYTE PTR [rdx-0x1],al",
+          "2c33:\tmov    BYTE PTR [rdx-0x2],sil",
+          "2c37:\tmov    rbp,QWORD PTR [rbx+0x190]",
+          "2c3e:\tcmp    rcx,rdi"
+        ]
+      },
+      {
+        "instruction": "2c69:\tje     2c99 <qsc_keccak_incremental_squeeze+0x229>",
+        "preceding": [
+          "2c5b:\tmov    rdx,QWORD PTR [rbx+rax*8]",
+          "2c5f:\tmov    QWORD PTR [rsp+0x10],rdx",
+          "2c64:\tmov    eax,edx",
+          "2c66:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "2c6f:\tjmp    2c85 <qsc_keccak_incremental_squeeze+0x215>",
+        "preceding": [
+          "2c64:\tmov    eax,edx",
+          "2c66:\ttest   r13,r13",
+          "2c69:\tje     2c99 <qsc_keccak_incremental_squeeze+0x229>",
+          "2c6b:\tlea    rdx,[r12+rdi*1]"
+        ]
+      },
+      {
+        "instruction": "2c90:\tjne    2c80 <qsc_keccak_incremental_squeeze+0x210>",
+        "preceding": [
+          "2c80:\tmovzx  eax,BYTE PTR [r15+r8*1]",
+          "2c85:\tmov    BYTE PTR [rdx+r8*1],al",
+          "2c89:\tadd    r8,0x1",
+          "2c8d:\tcmp    r8,r13"
+        ]
+      },
+      {
+        "instruction": "2ca3:\tjmp    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2c90:\tjne    2c80 <qsc_keccak_incremental_squeeze+0x210>",
+          "2c92:\tmov    rbp,QWORD PTR [rbx+0x190]",
+          "2c99:\tadd    r13,rbp",
+          "2c9c:\tmov    QWORD PTR [rbx+0x190],r13"
+        ]
+      },
+      {
+        "instruction": "2cb1:\tjb     2b18 <qsc_keccak_incremental_squeeze+0xa8>",
+        "preceding": [
+          "2ca3:\tjmp    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2ca8:\tmov    rsi,rbp",
+          "2cab:\tsub    rsi,rax",
+          "2cae:\tcmp    r13,rsi"
+        ]
+      },
+      {
+        "instruction": "2cbe:\tje     2d40 <qsc_keccak_incremental_squeeze+0x2d0>",
+        "preceding": [
+          "2cae:\tcmp    r13,rsi",
+          "2cb1:\tjb     2b18 <qsc_keccak_incremental_squeeze+0xa8>",
+          "2cb7:\tmov    rdi,rsi",
+          "2cba:\tshr    rdi,0x3"
+        ]
+      },
+      {
+        "instruction": "2d3e:\tjb     2cd0 <qsc_keccak_incremental_squeeze+0x260>",
+        "preceding": [
+          "2d31:\tsub    rsi,rax",
+          "2d34:\tmov    rdi,rsi",
+          "2d37:\tshr    rdi,0x3",
+          "2d3b:\tcmp    rcx,rdi"
+        ]
+      },
+      {
+        "instruction": "2d54:\tjmp    2b18 <qsc_keccak_incremental_squeeze+0xa8>",
+        "preceding": [
+          "2d40:\tsub    r13,rbp",
+          "2d43:\tadd    r12,rsi",
+          "2d46:\tmov    QWORD PTR [rbx+0x190],0x0",
+          "2d51:\tadd    r13,rax"
+        ]
+      },
+      {
+        "instruction": "2d69:\tjne    2d89 <qsc_keccak_incremental_squeeze+0x319>",
+        "preceding": [
+          "2d59:\tshr    rax,0x3",
+          "2d5d:\tmov    rax,QWORD PTR [rdi+rax*8]",
+          "2d61:\tmov    QWORD PTR [rsp+0x10],rax",
+          "2d66:\ttest   rcx,rcx"
+        ]
+      },
+      {
+        "instruction": "2d6b:\tjmp    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+        "preceding": [
+          "2d5d:\tmov    rax,QWORD PTR [rdi+rax*8]",
+          "2d61:\tmov    QWORD PTR [rsp+0x10],rax",
+          "2d66:\ttest   rcx,rcx",
+          "2d69:\tjne    2d89 <qsc_keccak_incremental_squeeze+0x319>"
+        ]
+      },
+      {
+        "instruction": "2d83:\tje     2b0f <qsc_keccak_incremental_squeeze+0x9f>",
+        "preceding": [
+          "2d6b:\tjmp    2ab1 <qsc_keccak_incremental_squeeze+0x41>",
+          "2d70:\tdata16 cs nop WORD PTR [rax+rax*1+0x0]",
+          "2d7b:\tnop    DWORD PTR [rax+rax*1+0x0]",
+          "2d80:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "2db5:\tjne    2d80 <qsc_keccak_incremental_squeeze+0x310>",
+        "preceding": [
+          "2d9f:\tmov    rax,QWORD PTR [rbx+0x190]",
+          "2da6:\tadd    rax,0x1",
+          "2daa:\tmov    QWORD PTR [rbx+0x190],rax",
+          "2db1:\tcmp    rdx,0x8"
+        ]
+      },
+      {
+        "instruction": "2db7:\tjmp    2b0f <qsc_keccak_incremental_squeeze+0x9f>",
+        "preceding": [
+          "2da6:\tadd    rax,0x1",
+          "2daa:\tmov    QWORD PTR [rbx+0x190],rax",
+          "2db1:\tcmp    rdx,0x8",
+          "2db5:\tjne    2d80 <qsc_keccak_incremental_squeeze+0x310>"
+        ]
+      },
+      {
+        "instruction": "2dc9:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "2db7:\tjmp    2b0f <qsc_keccak_incremental_squeeze+0x9f>",
+          "2dbc:\tmov    esi,0x18",
+          "2dc1:\tmov    rdi,rbx",
+          "2dc4:\tmov    QWORD PTR [rsp+0x8],r8"
+        ]
+      },
+      {
+        "instruction": "2dd3:\tjmp    2bc9 <qsc_keccak_incremental_squeeze+0x159>",
+        "preceding": [
+          "2dc1:\tmov    rdi,rbx",
+          "2dc4:\tmov    QWORD PTR [rsp+0x8],r8",
+          "2dc9:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "2dce:\tmov    r8,QWORD PTR [rsp+0x8]"
+        ]
+      },
+      {
+        "instruction": "2dd8:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "2dc4:\tmov    QWORD PTR [rsp+0x8],r8",
+          "2dc9:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "2dce:\tmov    r8,QWORD PTR [rsp+0x8]",
+          "2dd3:\tjmp    2bc9 <qsc_keccak_incremental_squeeze+0x159>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x18]": 2,
+      "[rsp+0x10]": 3,
+      "[rsi-0x1]": 1,
+      "[rax+0x0]": 4,
+      "[rdi+0x190]": 1,
+      "[rax+rax*1+0x0]": 5,
+      "[rsp+0x8]": 4,
+      "[rbx+rcx*8]": 1,
+      "[rdx-0x8]": 3,
+      "[rdx-0x7]": 3,
+      "[rdx-0x6]": 3,
+      "[rdx-0x5]": 3,
+      "[rdx-0x4]": 3,
+      "[rdx-0x3]": 3,
+      "[rdx-0x1]": 3,
+      "[rdx-0x2]": 3,
+      "[rbx+0x190]": 9,
+      "[rbx+rbp*8]": 1,
+      "[rbx+rax*8]": 2,
+      "[r12+rdi*1]": 1,
+      "[r15+r8*1]": 1,
+      "[rdx+r8*1]": 1,
+      "[rdi+rax*8]": 1,
+      "[r15+rdx*1]": 1,
+      "[r12-0x1]": 1,
+      "[rax]": 1
+    }
+  },
+  {
+    "symbol": "qsc_keccak_absorb",
+    "instruction_count": 102,
+    "control_transfers": [
+      {
+        "instruction": "2e3c:\tje     2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2e25:\tmov    rbx,QWORD PTR fs:0x28",
+          "2e2e:\tmov    QWORD PTR [rsp+0xd8],rbx",
+          "2e36:\tmov    rbx,rdx",
+          "2e39:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "2e41:\tje     2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2e36:\tmov    rbx,rdx",
+          "2e39:\ttest   rdi,rdi",
+          "2e3c:\tje     2e56 <qsc_keccak_absorb+0x46>",
+          "2e3e:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "2e54:\tjbe    2e80 <qsc_keccak_absorb+0x70>",
+        "preceding": [
+          "2e43:\tmov    r15d,esi",
+          "2e46:\tlea    rax,[r15-0x1]",
+          "2e4a:\tmov    QWORD PTR [rsp],rax",
+          "2e4e:\tcmp    rax,0xc7"
+        ]
+      },
+      {
+        "instruction": "2e67:\tjne    2f74 <qsc_keccak_absorb+0x164>",
+        "preceding": [
+          "2e4e:\tcmp    rax,0xc7",
+          "2e54:\tjbe    2e80 <qsc_keccak_absorb+0x70>",
+          "2e56:\tmov    rax,QWORD PTR [rsp+0xd8]",
+          "2e5e:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "2e7e:\tret",
+        "preceding": [
+          "2e76:\tpop    r12",
+          "2e78:\tpop    r13",
+          "2e7a:\tpop    r14",
+          "2e7c:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "2e83:\tjne    2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2e7c:\tpop    r15",
+          "2e7e:\tret",
+          "2e7f:\tnop",
+          "2e80:\tand    esi,0x7"
+        ]
+      },
+      {
+        "instruction": "2e8c:\tja     2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2e80:\tand    esi,0x7",
+          "2e83:\tjne    2e56 <qsc_keccak_absorb+0x46>",
+          "2e85:\tmov    r12,r9",
+          "2e88:\tcmp    r9,0x30"
+        ]
+      },
+      {
+        "instruction": "2e92:\tjne    2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2e85:\tmov    r12,r9",
+          "2e88:\tcmp    r9,0x30",
+          "2e8c:\tja     2e56 <qsc_keccak_absorb+0x46>",
+          "2e8e:\ttest   r9b,0x1"
+        ]
+      },
+      {
+        "instruction": "2e9e:\tjae    2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2e8e:\ttest   r9b,0x1",
+          "2e92:\tjne    2e56 <qsc_keccak_absorb+0x46>",
+          "2e94:\tmov    rbp,rdi",
+          "2e97:\tcmp    QWORD PTR [rdi+0x190],r15"
+        ]
+      },
+      {
+        "instruction": "2ea9:\tjb     2ed4 <qsc_keccak_absorb+0xc4>",
+        "preceding": [
+          "2e9e:\tjae    2e56 <qsc_keccak_absorb+0x46>",
+          "2ea0:\tmov    r14,rcx",
+          "2ea3:\tmov    r13d,r8d",
+          "2ea6:\tcmp    rcx,r15"
+        ]
+      },
+      {
+        "instruction": "2ebc:\tcall   e9e0 <qsc_memutils_xor>",
+        "preceding": [
+          "2eb0:\tmov    rsi,rbx",
+          "2eb3:\tmov    rdx,r15",
+          "2eb6:\tmov    rdi,rbp",
+          "2eb9:\tsub    r14,r15"
+        ]
+      },
+      {
+        "instruction": "2eca:\tcall   2de0 <qsc_keccak_permute>",
+        "preceding": [
+          "2ebc:\tcall   e9e0 <qsc_memutils_xor>",
+          "2ec1:\tmov    rsi,r12",
+          "2ec4:\tmov    rdi,rbp",
+          "2ec7:\tadd    rbx,r15"
+        ]
+      },
+      {
+        "instruction": "2ed2:\tjae    2eb0 <qsc_keccak_absorb+0xa0>",
+        "preceding": [
+          "2ec4:\tmov    rdi,rbp",
+          "2ec7:\tadd    rbx,r15",
+          "2eca:\tcall   2de0 <qsc_keccak_permute>",
+          "2ecf:\tcmp    r14,r15"
+        ]
+      },
+      {
+        "instruction": "2eea:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "2edc:\tmov    rdx,r14",
+          "2edf:\tmov    rdi,rax",
+          "2ee2:\tmov    QWORD PTR [rsp+0x8],rax",
+          "2ee7:\tmov    rbx,rax"
+        ]
+      },
+      {
+        "instruction": "2efe:\tje     2f0e <qsc_keccak_absorb+0xfe>",
+        "preceding": [
+          "2eef:\tmov    rsi,r15",
+          "2ef2:\tmov    BYTE PTR [rsp+r14*1+0x10],r13b",
+          "2ef7:\tsub    rsi,r14",
+          "2efa:\tcmp    rsi,0x1"
+        ]
+      },
+      {
+        "instruction": "2f09:\tcall   deb0 <qsc_memutils_clear>",
+        "preceding": [
+          "2efa:\tcmp    rsi,0x1",
+          "2efe:\tje     2f0e <qsc_keccak_absorb+0xfe>",
+          "2f00:\tsub    rsi,0x1",
+          "2f04:\tlea    rdi,[rbx+r14*1+0x1]"
+        ]
+      },
+      {
+        "instruction": "2f11:\tjns    2f19 <qsc_keccak_absorb+0x109>",
+        "preceding": [
+          "2f00:\tsub    rsi,0x1",
+          "2f04:\tlea    rdi,[rbx+r14*1+0x1]",
+          "2f09:\tcall   deb0 <qsc_memutils_clear>",
+          "2f0e:\ttest   r13b,r13b"
+        ]
+      },
+      {
+        "instruction": "2f17:\tje     2f47 <qsc_keccak_absorb+0x137>",
+        "preceding": [
+          "2f09:\tcall   deb0 <qsc_memutils_clear>",
+          "2f0e:\ttest   r13b,r13b",
+          "2f11:\tjns    2f19 <qsc_keccak_absorb+0x109>",
+          "2f13:\tcmp    QWORD PTR [rsp],r14"
+        ]
+      },
+      {
+        "instruction": "2f30:\tcall   e9e0 <qsc_memutils_xor>",
+        "preceding": [
+          "2f22:\tmov    rdi,rbp",
+          "2f25:\tmov    rdx,r15",
+          "2f28:\tmov    rsi,rbx",
+          "2f2b:\tor     BYTE PTR [rsp+rax*1+0x10],0x80"
+        ]
+      },
+      {
+        "instruction": "2f3d:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "2f2b:\tor     BYTE PTR [rsp+rax*1+0x10],0x80",
+          "2f30:\tcall   e9e0 <qsc_memutils_xor>",
+          "2f35:\tmov    esi,0xc8",
+          "2f3a:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "2f42:\tjmp    2e56 <qsc_keccak_absorb+0x46>",
+        "preceding": [
+          "2f30:\tcall   e9e0 <qsc_memutils_xor>",
+          "2f35:\tmov    esi,0xc8",
+          "2f3a:\tmov    rdi,rbx",
+          "2f3d:\tcall   eaa0 <qsc_memutils_secure_erase>"
+        ]
+      },
+      {
+        "instruction": "2f55:\tcall   e9e0 <qsc_memutils_xor>",
+        "preceding": [
+          "2f47:\tmov    rbx,QWORD PTR [rsp+0x8]",
+          "2f4c:\tmov    rdx,r15",
+          "2f4f:\tmov    rdi,rbp",
+          "2f52:\tmov    rsi,rbx"
+        ]
+      },
+      {
+        "instruction": "2f60:\tcall   2de0 <qsc_keccak_permute>",
+        "preceding": [
+          "2f52:\tmov    rsi,rbx",
+          "2f55:\tcall   e9e0 <qsc_memutils_xor>",
+          "2f5a:\tmov    rsi,r12",
+          "2f5d:\tmov    rdi,rbp"
+        ]
+      },
+      {
+        "instruction": "2f6d:\tcall   deb0 <qsc_memutils_clear>",
+        "preceding": [
+          "2f5d:\tmov    rdi,rbp",
+          "2f60:\tcall   2de0 <qsc_keccak_permute>",
+          "2f65:\tmov    esi,0xc8",
+          "2f6a:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "2f72:\tjmp    2f19 <qsc_keccak_absorb+0x109>",
+        "preceding": [
+          "2f60:\tcall   2de0 <qsc_keccak_permute>",
+          "2f65:\tmov    esi,0xc8",
+          "2f6a:\tmov    rdi,rbx",
+          "2f6d:\tcall   deb0 <qsc_memutils_clear>"
+        ]
+      },
+      {
+        "instruction": "2f74:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "2f65:\tmov    esi,0xc8",
+          "2f6a:\tmov    rdi,rbx",
+          "2f6d:\tcall   deb0 <qsc_memutils_clear>",
+          "2f72:\tjmp    2f19 <qsc_keccak_absorb+0x109>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0xd8]": 2,
+      "[r15-0x1]": 1,
+      "[rsp]": 3,
+      "[rdi+0x190]": 1,
+      "[rax+rax*1+0x0]": 1,
+      "[rsp+0x10]": 1,
+      "[rsp+0x8]": 3,
+      "[rsp+r14*1+0x10]": 1,
+      "[rbx+r14*1+0x1]": 1,
+      "[rsp+rax*1+0x10]": 1,
+      "[rax+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake128_compute.part.0",
+    "instruction_count": 119,
+    "control_transfers": [
+      {
+        "instruction": "3025:\tjne    3110 <qsc_shake128_compute.part.0+0x190>",
+        "preceding": [
+          "300a:\tmovaps XMMWORD PTR [rsp+0x220],xmm0",
+          "3012:\tmovaps XMMWORD PTR [rsp+0x230],xmm0",
+          "301a:\tmovaps XMMWORD PTR [rsp+0x240],xmm0",
+          "3022:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "3040:\tje     308a <qsc_shake128_compute.part.0+0x10a>",
+        "preceding": [
+          "302b:\tlea    rax,[rsp+0xd8]",
+          "3033:\tlea    r12,[rsp+0x10]",
+          "3038:\tmov    QWORD PTR [rsp+0x8],rax",
+          "303d:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "3049:\tjbe    308a <qsc_shake128_compute.part.0+0x10a>",
+        "preceding": [
+          "3038:\tmov    QWORD PTR [rsp+0x8],rax",
+          "303d:\ttest   r14,r14",
+          "3040:\tje     308a <qsc_shake128_compute.part.0+0x10a>",
+          "3042:\tcmp    r13,0xa7"
+        ]
+      },
+      {
+        "instruction": "3068:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "3051:\tdata16 cs nop WORD PTR [rax+rax*1+0x0]",
+          "305c:\tnop    DWORD PTR [rax+0x0]",
+          "3060:\tmov    esi,0x18",
+          "3065:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "3078:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3068:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "306d:\tmov    rdi,rbx",
+          "3070:\tmov    edx,0xa8",
+          "3075:\tmov    rsi,r12"
+        ]
+      },
+      {
+        "instruction": "3088:\tjne    3060 <qsc_shake128_compute.part.0+0xe0>",
+        "preceding": [
+          "3075:\tmov    rsi,r12",
+          "3078:\tcall   e060 <qsc_memutils_copy>",
+          "307d:\tadd    rbx,0xa8",
+          "3084:\tsub    rbp,0x1"
+        ]
+      },
+      {
+        "instruction": "30b5:\tjne    3170 <qsc_shake128_compute.part.0+0x1f0>",
+        "preceding": [
+          "30a6:\tlea    rax,[rdx+rdx*4]",
+          "30aa:\tlea    rax,[rdx+rax*4]",
+          "30ae:\tshl    rax,0x3",
+          "30b2:\tsub    r13,rax"
+        ]
+      },
+      {
+        "instruction": "30c3:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "30b2:\tsub    r13,rax",
+          "30b5:\tjne    3170 <qsc_shake128_compute.part.0+0x1f0>",
+          "30bb:\tmov    esi,0xa8",
+          "30c0:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "30d0:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "30c0:\tmov    rdi,rbx",
+          "30c3:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "30c8:\tmov    esi,0xc8",
+          "30cd:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "30df:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "30cd:\tmov    rdi,r12",
+          "30d0:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "30d5:\tmov    rdi,QWORD PTR [rsp+0x8]",
+          "30da:\tmov    esi,0xc8"
+        ]
+      },
+      {
+        "instruction": "30f5:\tjne    31a9 <qsc_shake128_compute.part.0+0x229>",
+        "preceding": [
+          "30da:\tmov    esi,0xc8",
+          "30df:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "30e4:\tmov    rax,QWORD PTR [rsp+0x258]",
+          "30ec:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "310c:\tret",
+        "preceding": [
+          "3104:\tpop    r12",
+          "3106:\tpop    r13",
+          "3108:\tpop    r14",
+          "310a:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "3120:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "3110:\tlea    r12,[rsp+0x10]",
+          "3115:\tmov    esi,0xc8",
+          "311a:\tmov    rbp,rcx",
+          "311d:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "313a:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "3125:\tlea    rax,[rsp+0xd8]",
+          "312d:\tmov    esi,0xc8",
+          "3132:\tmov    rdi,rax",
+          "3135:\tmov    QWORD PTR [rsp+0x8],rax"
+        ]
+      },
+      {
+        "instruction": "3165:\tcall   2e10 <qsc_keccak_absorb>",
+        "preceding": [
+          "314a:\tmov    r9d,0x18",
+          "3150:\tmov    rdi,r12",
+          "3153:\tmov    r8d,0x1f",
+          "3159:\tmov    QWORD PTR [rsp+0x1a0],0x0"
+        ]
+      },
+      {
+        "instruction": "316a:\tjmp    303d <qsc_shake128_compute.part.0+0xbd>",
+        "preceding": [
+          "3150:\tmov    rdi,r12",
+          "3153:\tmov    r8d,0x1f",
+          "3159:\tmov    QWORD PTR [rsp+0x1a0],0x0",
+          "3165:\tcall   2e10 <qsc_keccak_absorb>"
+        ]
+      },
+      {
+        "instruction": "3178:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "316a:\tjmp    303d <qsc_shake128_compute.part.0+0xbd>",
+          "316f:\tnop",
+          "3170:\tmov    rdi,r12",
+          "3173:\tmov    esi,0x18"
+        ]
+      },
+      {
+        "instruction": "3188:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3178:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "317d:\tmov    rsi,r12",
+          "3180:\tmov    rdi,rbx",
+          "3183:\tmov    edx,0xa8"
+        ]
+      },
+      {
+        "instruction": "319f:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3191:\tmov    rdx,r13",
+          "3194:\tmov    rsi,rbx",
+          "3197:\tlea    rax,[r15+rax*4]",
+          "319b:\tlea    rdi,[r14+rax*8]"
+        ]
+      },
+      {
+        "instruction": "31a4:\tjmp    30bb <qsc_shake128_compute.part.0+0x13b>",
+        "preceding": [
+          "3194:\tmov    rsi,rbx",
+          "3197:\tlea    rax,[r15+rax*4]",
+          "319b:\tlea    rdi,[r14+rax*8]",
+          "319f:\tcall   e060 <qsc_memutils_copy>"
+        ]
+      },
+      {
+        "instruction": "31a9:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "3197:\tlea    rax,[r15+rax*4]",
+          "319b:\tlea    rdi,[r14+rax*8]",
+          "319f:\tcall   e060 <qsc_memutils_copy>",
+          "31a4:\tjmp    30bb <qsc_shake128_compute.part.0+0x13b>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x258]": 2,
+      "[rsp+0x250]": 1,
+      "[rsp+0x1b0]": 2,
+      "[rsp+0x1c0]": 1,
+      "[rsp+0x1d0]": 1,
+      "[rsp+0x1e0]": 1,
+      "[rsp+0x1f0]": 1,
+      "[rsp+0x200]": 1,
+      "[rsp+0x210]": 1,
+      "[rsp+0x220]": 1,
+      "[rsp+0x230]": 1,
+      "[rsp+0x240]": 1,
+      "[rsp+0xd8]": 2,
+      "[rsp+0x10]": 2,
+      "[rsp+0x8]": 3,
+      "[rax+rax*1+0x0]": 1,
+      "[rax+0x0]": 1,
+      "[rdx+rdx*4]": 1,
+      "[rdx+rax*4]": 1,
+      "[rax]": 1,
+      "[rsp+0x1a0]": 1,
+      "[r15+r15*4]": 1,
+      "[r15+rax*4]": 1,
+      "[r14+rax*8]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake256_compute.part.0",
+    "instruction_count": 116,
+    "control_transfers": [
+      {
+        "instruction": "3244:\tjne    3320 <qsc_shake256_compute.part.0+0x170>",
+        "preceding": [
+          "3229:\tmovaps XMMWORD PTR [rsp+0x200],xmm0",
+          "3231:\tmovaps XMMWORD PTR [rsp+0x210],xmm0",
+          "3239:\tmovaps XMMWORD PTR [rsp+0x220],xmm0",
+          "3241:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "325a:\tje     329a <qsc_shake256_compute.part.0+0xea>",
+        "preceding": [
+          "3244:\tjne    3320 <qsc_shake256_compute.part.0+0x170>",
+          "324a:\tlea    r12,[rsp+0x10]",
+          "324f:\tlea    r15,[rsp+0xd8]",
+          "3257:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "3263:\tjbe    329a <qsc_shake256_compute.part.0+0xea>",
+        "preceding": [
+          "324f:\tlea    r15,[rsp+0xd8]",
+          "3257:\ttest   r14,r14",
+          "325a:\tje     329a <qsc_shake256_compute.part.0+0xea>",
+          "325c:\tcmp    r13,0x87"
+        ]
+      },
+      {
+        "instruction": "3278:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "326a:\tmov    rbx,r14",
+          "326d:\tnop    DWORD PTR [rax]",
+          "3270:\tmov    esi,0x18",
+          "3275:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "3288:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3278:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "327d:\tmov    rdi,rbx",
+          "3280:\tmov    edx,0x88",
+          "3285:\tmov    rsi,r12"
+        ]
+      },
+      {
+        "instruction": "3298:\tjne    3270 <qsc_shake256_compute.part.0+0xc0>",
+        "preceding": [
+          "3285:\tmov    rsi,r12",
+          "3288:\tcall   e060 <qsc_memutils_copy>",
+          "328d:\tadd    rbx,0x88",
+          "3294:\tsub    rbp,0x1"
+        ]
+      },
+      {
+        "instruction": "32ca:\tjne    3380 <qsc_shake256_compute.part.0+0x1d0>",
+        "preceding": [
+          "32bd:\tadd    rax,rbx",
+          "32c0:\tmov    rbx,r13",
+          "32c3:\tshl    rax,0x3",
+          "32c7:\tsub    rbx,rax"
+        ]
+      },
+      {
+        "instruction": "32d8:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "32c7:\tsub    rbx,rax",
+          "32ca:\tjne    3380 <qsc_shake256_compute.part.0+0x1d0>",
+          "32d0:\tmov    esi,0x88",
+          "32d5:\tmov    rdi,rbp"
+        ]
+      },
+      {
+        "instruction": "32e5:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "32d5:\tmov    rdi,rbp",
+          "32d8:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "32dd:\tmov    esi,0xc8",
+          "32e2:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "32f2:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "32e2:\tmov    rdi,r12",
+          "32e5:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "32ea:\tmov    esi,0xc8",
+          "32ef:\tmov    rdi,r15"
+        ]
+      },
+      {
+        "instruction": "3308:\tjne    33c0 <qsc_shake256_compute.part.0+0x210>",
+        "preceding": [
+          "32ef:\tmov    rdi,r15",
+          "32f2:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "32f7:\tmov    rax,QWORD PTR [rsp+0x238]",
+          "32ff:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "331f:\tret",
+        "preceding": [
+          "3317:\tpop    r12",
+          "3319:\tpop    r13",
+          "331b:\tpop    r14",
+          "331d:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "3338:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "3325:\tmov    esi,0xc8",
+          "332a:\tlea    r15,[rsp+0xd8]",
+          "3332:\tmov    rbp,rcx",
+          "3335:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "3345:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "3335:\tmov    rdi,r12",
+          "3338:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "333d:\tmov    rdi,r15",
+          "3340:\tmov    esi,0xc8"
+        ]
+      },
+      {
+        "instruction": "3370:\tcall   2e10 <qsc_keccak_absorb>",
+        "preceding": [
+          "3355:\tmov    r9d,0x18",
+          "335b:\tmov    rdi,r12",
+          "335e:\tmov    r8d,0x1f",
+          "3364:\tmov    QWORD PTR [rsp+0x1a0],0x0"
+        ]
+      },
+      {
+        "instruction": "3375:\tjmp    3257 <qsc_shake256_compute.part.0+0xa7>",
+        "preceding": [
+          "335b:\tmov    rdi,r12",
+          "335e:\tmov    r8d,0x1f",
+          "3364:\tmov    QWORD PTR [rsp+0x1a0],0x0",
+          "3370:\tcall   2e10 <qsc_keccak_absorb>"
+        ]
+      },
+      {
+        "instruction": "3388:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "3375:\tjmp    3257 <qsc_shake256_compute.part.0+0xa7>",
+          "337a:\tnop    WORD PTR [rax+rax*1+0x0]",
+          "3380:\tmov    rdi,r12",
+          "3383:\tmov    esi,0x18"
+        ]
+      },
+      {
+        "instruction": "3398:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3388:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "338d:\tmov    rsi,r12",
+          "3390:\tmov    rdi,rbp",
+          "3393:\tmov    edx,0x88"
+        ]
+      },
+      {
+        "instruction": "33b6:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "33a8:\tmov    rax,rcx",
+          "33ab:\tshl    rax,0x4",
+          "33af:\tadd    rax,rcx",
+          "33b2:\tlea    rdi,[r14+rax*8]"
+        ]
+      },
+      {
+        "instruction": "33bb:\tjmp    32d0 <qsc_shake256_compute.part.0+0x120>",
+        "preceding": [
+          "33ab:\tshl    rax,0x4",
+          "33af:\tadd    rax,rcx",
+          "33b2:\tlea    rdi,[r14+rax*8]",
+          "33b6:\tcall   e060 <qsc_memutils_copy>"
+        ]
+      },
+      {
+        "instruction": "33c0:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "33af:\tadd    rax,rcx",
+          "33b2:\tlea    rdi,[r14+rax*8]",
+          "33b6:\tcall   e060 <qsc_memutils_copy>",
+          "33bb:\tjmp    32d0 <qsc_shake256_compute.part.0+0x120>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x238]": 2,
+      "[rsp+0x230]": 1,
+      "[rsp+0x1b0]": 2,
+      "[rsp+0x1c0]": 1,
+      "[rsp+0x1d0]": 1,
+      "[rsp+0x8]": 3,
+      "[rsp+0x1e0]": 1,
+      "[rsp+0x1f0]": 1,
+      "[rsp+0x200]": 1,
+      "[rsp+0x210]": 1,
+      "[rsp+0x220]": 1,
+      "[rsp+0x10]": 2,
+      "[rsp+0xd8]": 2,
+      "[rax]": 1,
+      "[rsp+0x1a0]": 1,
+      "[rax+rax*1+0x0]": 2,
+      "[r14+rax*8]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake512_compute.part.0",
+    "instruction_count": 109,
+    "control_transfers": [
+      {
+        "instruction": "3444:\tjne    3520 <qsc_shake512_compute.part.0+0x150>",
+        "preceding": [
+          "342c:\tmovaps XMMWORD PTR [rsp+0x1d0],xmm0",
+          "3434:\tmov    QWORD PTR [rsp+0x8],rdx",
+          "3439:\tmovaps XMMWORD PTR [rsp+0x1e0],xmm0",
+          "3441:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "345a:\tje     3497 <qsc_shake512_compute.part.0+0xc7>",
+        "preceding": [
+          "3444:\tjne    3520 <qsc_shake512_compute.part.0+0x150>",
+          "344a:\tlea    r12,[rsp+0x10]",
+          "344f:\tlea    r15,[rsp+0xd8]",
+          "3457:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "3460:\tjbe    3497 <qsc_shake512_compute.part.0+0xc7>",
+        "preceding": [
+          "344f:\tlea    r15,[rsp+0xd8]",
+          "3457:\ttest   r14,r14",
+          "345a:\tje     3497 <qsc_shake512_compute.part.0+0xc7>",
+          "345c:\tcmp    r13,0x47"
+        ]
+      },
+      {
+        "instruction": "3478:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "3467:\tmov    rbx,r14",
+          "346a:\tnop    WORD PTR [rax+rax*1+0x0]",
+          "3470:\tmov    esi,0x18",
+          "3475:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "3488:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3478:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "347d:\tmov    rdi,rbx",
+          "3480:\tmov    edx,0x48",
+          "3485:\tmov    rsi,r12"
+        ]
+      },
+      {
+        "instruction": "3495:\tjne    3470 <qsc_shake512_compute.part.0+0xa0>",
+        "preceding": [
+          "3485:\tmov    rsi,r12",
+          "3488:\tcall   e060 <qsc_memutils_copy>",
+          "348d:\tadd    rbx,0x48",
+          "3491:\tsub    rbp,0x1"
+        ]
+      },
+      {
+        "instruction": "34c1:\tjne    3580 <qsc_shake512_compute.part.0+0x1b0>",
+        "preceding": [
+          "34b3:\tlea    rax,[rbx+rbx*8]",
+          "34b7:\tmov    rbx,r13",
+          "34ba:\tshl    rax,0x3",
+          "34be:\tsub    rbx,rax"
+        ]
+      },
+      {
+        "instruction": "34cf:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "34be:\tsub    rbx,rax",
+          "34c1:\tjne    3580 <qsc_shake512_compute.part.0+0x1b0>",
+          "34c7:\tmov    esi,0x48",
+          "34cc:\tmov    rdi,rbp"
+        ]
+      },
+      {
+        "instruction": "34dc:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "34cc:\tmov    rdi,rbp",
+          "34cf:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "34d4:\tmov    esi,0xc8",
+          "34d9:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "34e9:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "34d9:\tmov    rdi,r12",
+          "34dc:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "34e1:\tmov    esi,0xc8",
+          "34e6:\tmov    rdi,r15"
+        ]
+      },
+      {
+        "instruction": "34ff:\tjne    35ba <qsc_shake512_compute.part.0+0x1ea>",
+        "preceding": [
+          "34e6:\tmov    rdi,r15",
+          "34e9:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "34ee:\tmov    rax,QWORD PTR [rsp+0x1f8]",
+          "34f6:\tsub    rax,QWORD PTR fs:0x28"
+        ]
+      },
+      {
+        "instruction": "3516:\tret",
+        "preceding": [
+          "350e:\tpop    r12",
+          "3510:\tpop    r13",
+          "3512:\tpop    r14",
+          "3514:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "3538:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "3525:\tmov    esi,0xc8",
+          "352a:\tlea    r15,[rsp+0xd8]",
+          "3532:\tmov    rbp,rcx",
+          "3535:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "3545:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "3535:\tmov    rdi,r12",
+          "3538:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "353d:\tmov    rdi,r15",
+          "3540:\tmov    esi,0xc8"
+        ]
+      },
+      {
+        "instruction": "3570:\tcall   2e10 <qsc_keccak_absorb>",
+        "preceding": [
+          "3555:\tmov    r9d,0x18",
+          "355b:\tmov    rdi,r12",
+          "355e:\tmov    r8d,0x1f",
+          "3564:\tmov    QWORD PTR [rsp+0x1a0],0x0"
+        ]
+      },
+      {
+        "instruction": "3575:\tjmp    3457 <qsc_shake512_compute.part.0+0x87>",
+        "preceding": [
+          "355b:\tmov    rdi,r12",
+          "355e:\tmov    r8d,0x1f",
+          "3564:\tmov    QWORD PTR [rsp+0x1a0],0x0",
+          "3570:\tcall   2e10 <qsc_keccak_absorb>"
+        ]
+      },
+      {
+        "instruction": "3588:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+        "preceding": [
+          "3575:\tjmp    3457 <qsc_shake512_compute.part.0+0x87>",
+          "357a:\tnop    WORD PTR [rax+rax*1+0x0]",
+          "3580:\tmov    rdi,r12",
+          "3583:\tmov    esi,0x18"
+        ]
+      },
+      {
+        "instruction": "3598:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "3588:\tcall   1b80 <qsc_keccak_permute_p1600c.part.0>",
+          "358d:\tmov    rsi,r12",
+          "3590:\tmov    rdi,rbp",
+          "3593:\tmov    edx,0x48"
+        ]
+      },
+      {
+        "instruction": "35b0:\tcall   e060 <qsc_memutils_copy>",
+        "preceding": [
+          "35a2:\tmov    rdx,rbx",
+          "35a5:\tmov    rsi,rbp",
+          "35a8:\tlea    rax,[rax+rax*8]",
+          "35ac:\tlea    rdi,[r14+rax*8]"
+        ]
+      },
+      {
+        "instruction": "35b5:\tjmp    34c7 <qsc_shake512_compute.part.0+0xf7>",
+        "preceding": [
+          "35a5:\tmov    rsi,rbp",
+          "35a8:\tlea    rax,[rax+rax*8]",
+          "35ac:\tlea    rdi,[r14+rax*8]",
+          "35b0:\tcall   e060 <qsc_memutils_copy>"
+        ]
+      },
+      {
+        "instruction": "35ba:\tcall   1220 <__stack_chk_fail@plt>",
+        "preceding": [
+          "35a8:\tlea    rax,[rax+rax*8]",
+          "35ac:\tlea    rdi,[r14+rax*8]",
+          "35b0:\tcall   e060 <qsc_memutils_copy>",
+          "35b5:\tjmp    34c7 <qsc_shake512_compute.part.0+0xf7>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x1f8]": 2,
+      "[rsp+0x1f0]": 1,
+      "[rsp+0x1b0]": 2,
+      "[rsp+0x1c0]": 1,
+      "[rsp+0x1d0]": 1,
+      "[rsp+0x8]": 3,
+      "[rsp+0x1e0]": 1,
+      "[rsp+0x10]": 2,
+      "[rsp+0xd8]": 2,
+      "[rax+rax*1+0x0]": 3,
+      "[rbx+rbx*8]": 1,
+      "[rsp+0x1a0]": 1,
+      "[rax+rax*8]": 1,
+      "[r14+rax*8]": 1
+    }
+  },
+  {
+    "symbol": "qsc_keccak_squeezeblocks",
+    "instruction_count": 9,
+    "control_transfers": [
+      {
+        "instruction": "9617:\tje     9628 <qsc_keccak_squeezeblocks+0x18>",
+        "preceding": [
+          "9610:\tendbr64",
+          "9614:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "961c:\tje     9628 <qsc_keccak_squeezeblocks+0x18>",
+        "preceding": [
+          "9610:\tendbr64",
+          "9614:\ttest   rdi,rdi",
+          "9617:\tje     9628 <qsc_keccak_squeezeblocks+0x18>",
+          "9619:\ttest   rsi,rsi"
+        ]
+      },
+      {
+        "instruction": "961e:\tjmp    25e0 <qsc_keccak_squeezeblocks.part.0>",
+        "preceding": [
+          "9614:\ttest   rdi,rdi",
+          "9617:\tje     9628 <qsc_keccak_squeezeblocks+0x18>",
+          "9619:\ttest   rsi,rsi",
+          "961c:\tje     9628 <qsc_keccak_squeezeblocks+0x18>"
+        ]
+      },
+      {
+        "instruction": "9628:\tret",
+        "preceding": [
+          "9619:\ttest   rsi,rsi",
+          "961c:\tje     9628 <qsc_keccak_squeezeblocks+0x18>",
+          "961e:\tjmp    25e0 <qsc_keccak_squeezeblocks.part.0>",
+          "9623:\tnop    DWORD PTR [rax+rax*1+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+rax*1+0x0]": 1,
+      "[rax+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake128_compute",
+    "instruction_count": 17,
+    "control_transfers": [
+      {
+        "instruction": "9d27:\tje     9d58 <qsc_shake128_compute+0x38>",
+        "preceding": [
+          "9d20:\tendbr64",
+          "9d24:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "9d2c:\tje     9d58 <qsc_shake128_compute+0x38>",
+        "preceding": [
+          "9d20:\tendbr64",
+          "9d24:\ttest   rdi,rdi",
+          "9d27:\tje     9d58 <qsc_shake128_compute+0x38>",
+          "9d29:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "9d35:\tja     9d60 <qsc_shake128_compute+0x40>",
+        "preceding": [
+          "9d27:\tje     9d58 <qsc_shake128_compute+0x38>",
+          "9d29:\ttest   rdx,rdx",
+          "9d2c:\tje     9d58 <qsc_shake128_compute+0x38>",
+          "9d2e:\tcmp    rcx,0x100"
+        ]
+      },
+      {
+        "instruction": "9d3e:\tja     9d60 <qsc_shake128_compute+0x40>",
+        "preceding": [
+          "9d2c:\tje     9d58 <qsc_shake128_compute+0x38>",
+          "9d2e:\tcmp    rcx,0x100",
+          "9d35:\tja     9d60 <qsc_shake128_compute+0x40>",
+          "9d37:\tcmp    rsi,0xa8"
+        ]
+      },
+      {
+        "instruction": "9d4c:\tjmp    24d0 <keccak_oneshot>",
+        "preceding": [
+          "9d37:\tcmp    rsi,0xa8",
+          "9d3e:\tja     9d60 <qsc_shake128_compute+0x40>",
+          "9d40:\tmov    r9d,0x1f",
+          "9d46:\tmov    r8d,0xa8"
+        ]
+      },
+      {
+        "instruction": "9d58:\tret",
+        "preceding": [
+          "9d40:\tmov    r9d,0x1f",
+          "9d46:\tmov    r8d,0xa8",
+          "9d4c:\tjmp    24d0 <keccak_oneshot>",
+          "9d51:\tnop    DWORD PTR [rax+0x0]"
+        ]
+      },
+      {
+        "instruction": "9d60:\tjmp    2f80 <qsc_shake128_compute.part.0>",
+        "preceding": [
+          "9d4c:\tjmp    24d0 <keccak_oneshot>",
+          "9d51:\tnop    DWORD PTR [rax+0x0]",
+          "9d58:\tret",
+          "9d59:\tnop    DWORD PTR [rax+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+0x0]": 2,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake256_compute",
+    "instruction_count": 17,
+    "control_transfers": [
+      {
+        "instruction": "9d77:\tje     9da8 <qsc_shake256_compute+0x38>",
+        "preceding": [
+          "9d70:\tendbr64",
+          "9d74:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "9d7c:\tje     9da8 <qsc_shake256_compute+0x38>",
+        "preceding": [
+          "9d70:\tendbr64",
+          "9d74:\ttest   rdi,rdi",
+          "9d77:\tje     9da8 <qsc_shake256_compute+0x38>",
+          "9d79:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "9d85:\tja     9db0 <qsc_shake256_compute+0x40>",
+        "preceding": [
+          "9d77:\tje     9da8 <qsc_shake256_compute+0x38>",
+          "9d79:\ttest   rdx,rdx",
+          "9d7c:\tje     9da8 <qsc_shake256_compute+0x38>",
+          "9d7e:\tcmp    rcx,0x100"
+        ]
+      },
+      {
+        "instruction": "9d8e:\tja     9db0 <qsc_shake256_compute+0x40>",
+        "preceding": [
+          "9d7c:\tje     9da8 <qsc_shake256_compute+0x38>",
+          "9d7e:\tcmp    rcx,0x100",
+          "9d85:\tja     9db0 <qsc_shake256_compute+0x40>",
+          "9d87:\tcmp    rsi,0x88"
+        ]
+      },
+      {
+        "instruction": "9d9c:\tjmp    24d0 <keccak_oneshot>",
+        "preceding": [
+          "9d87:\tcmp    rsi,0x88",
+          "9d8e:\tja     9db0 <qsc_shake256_compute+0x40>",
+          "9d90:\tmov    r9d,0x1f",
+          "9d96:\tmov    r8d,0x88"
+        ]
+      },
+      {
+        "instruction": "9da8:\tret",
+        "preceding": [
+          "9d90:\tmov    r9d,0x1f",
+          "9d96:\tmov    r8d,0x88",
+          "9d9c:\tjmp    24d0 <keccak_oneshot>",
+          "9da1:\tnop    DWORD PTR [rax+0x0]"
+        ]
+      },
+      {
+        "instruction": "9db0:\tjmp    31b0 <qsc_shake256_compute.part.0>",
+        "preceding": [
+          "9d9c:\tjmp    24d0 <keccak_oneshot>",
+          "9da1:\tnop    DWORD PTR [rax+0x0]",
+          "9da8:\tret",
+          "9da9:\tnop    DWORD PTR [rax+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+0x0]": 2,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake512_compute",
+    "instruction_count": 17,
+    "control_transfers": [
+      {
+        "instruction": "9dc7:\tje     9df0 <qsc_shake512_compute+0x30>",
+        "preceding": [
+          "9dc0:\tendbr64",
+          "9dc4:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "9dcc:\tje     9df0 <qsc_shake512_compute+0x30>",
+        "preceding": [
+          "9dc0:\tendbr64",
+          "9dc4:\ttest   rdi,rdi",
+          "9dc7:\tje     9df0 <qsc_shake512_compute+0x30>",
+          "9dc9:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "9dd5:\tja     9df8 <qsc_shake512_compute+0x38>",
+        "preceding": [
+          "9dc7:\tje     9df0 <qsc_shake512_compute+0x30>",
+          "9dc9:\ttest   rdx,rdx",
+          "9dcc:\tje     9df0 <qsc_shake512_compute+0x30>",
+          "9dce:\tcmp    rcx,0x100"
+        ]
+      },
+      {
+        "instruction": "9ddb:\tja     9df8 <qsc_shake512_compute+0x38>",
+        "preceding": [
+          "9dcc:\tje     9df0 <qsc_shake512_compute+0x30>",
+          "9dce:\tcmp    rcx,0x100",
+          "9dd5:\tja     9df8 <qsc_shake512_compute+0x38>",
+          "9dd7:\tcmp    rsi,0x48"
+        ]
+      },
+      {
+        "instruction": "9de9:\tjmp    24d0 <keccak_oneshot>",
+        "preceding": [
+          "9dd7:\tcmp    rsi,0x48",
+          "9ddb:\tja     9df8 <qsc_shake512_compute+0x38>",
+          "9ddd:\tmov    r9d,0x1f",
+          "9de3:\tmov    r8d,0x48"
+        ]
+      },
+      {
+        "instruction": "9df0:\tret",
+        "preceding": [
+          "9ddd:\tmov    r9d,0x1f",
+          "9de3:\tmov    r8d,0x48",
+          "9de9:\tjmp    24d0 <keccak_oneshot>",
+          "9dee:\txchg   ax,ax"
+        ]
+      },
+      {
+        "instruction": "9df8:\tjmp    33d0 <qsc_shake512_compute.part.0>",
+        "preceding": [
+          "9de9:\tjmp    24d0 <keccak_oneshot>",
+          "9dee:\txchg   ax,ax",
+          "9df0:\tret",
+          "9df1:\tnop    DWORD PTR [rax+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+0x0]": 1,
+      "[rax]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake_initialize",
+    "instruction_count": 40,
+    "control_transfers": [
+      {
+        "instruction": "9e11:\tje     9e88 <qsc_shake_initialize+0x88>",
+        "preceding": [
+          "9e05:\tpush   rbx",
+          "9e06:\tsub    rsp,0x18",
+          "9e0a:\tmov    QWORD PTR [rsp],rcx",
+          "9e0e:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "9e1b:\tje     9e88 <qsc_shake_initialize+0x88>",
+        "preceding": [
+          "9e0e:\ttest   rdi,rdi",
+          "9e11:\tje     9e88 <qsc_shake_initialize+0x88>",
+          "9e13:\ttest   rdx,rdx",
+          "9e16:\tmov    QWORD PTR [rsp+0x8],rdx"
+        ]
+      },
+      {
+        "instruction": "9e2b:\tja     9e88 <qsc_shake_initialize+0x88>",
+        "preceding": [
+          "9e1d:\tmov    eax,esi",
+          "9e1f:\tmov    ebp,esi",
+          "9e21:\tsub    rax,0x1",
+          "9e25:\tcmp    rax,0xc7"
+        ]
+      },
+      {
+        "instruction": "9e31:\tjne    9e88 <qsc_shake_initialize+0x88>",
+        "preceding": [
+          "9e21:\tsub    rax,0x1",
+          "9e25:\tcmp    rax,0xc7",
+          "9e2b:\tja     9e88 <qsc_shake_initialize+0x88>",
+          "9e2d:\ttest   sil,0x7"
+        ]
+      },
+      {
+        "instruction": "9e3b:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "9e2d:\ttest   sil,0x7",
+          "9e31:\tjne    9e88 <qsc_shake_initialize+0x88>",
+          "9e33:\tmov    rbx,rdi",
+          "9e36:\tmov    esi,0xc8"
+        ]
+      },
+      {
+        "instruction": "9e4c:\tcall   eaa0 <qsc_memutils_secure_erase>",
+        "preceding": [
+          "9e36:\tmov    esi,0xc8",
+          "9e3b:\tcall   eaa0 <qsc_memutils_secure_erase>",
+          "9e40:\tlea    rdi,[rbx+0xc8]",
+          "9e47:\tmov    esi,0xc8"
+        ]
+      },
+      {
+        "instruction": "9e7c:\tjmp    2e10 <qsc_keccak_absorb>",
+        "preceding": [
+          "9e70:\tadd    rsp,0x18",
+          "9e74:\tpop    rbx",
+          "9e75:\tmov    r8d,0x1f",
+          "9e7b:\tpop    rbp"
+        ]
+      },
+      {
+        "instruction": "9e8e:\tret",
+        "preceding": [
+          "9e81:\tnop    DWORD PTR [rax+0x0]",
+          "9e88:\tadd    rsp,0x18",
+          "9e8c:\tpop    rbx",
+          "9e8d:\tpop    rbp"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp]": 2,
+      "[rsp+0x8]": 2,
+      "[rbx+0xc8]": 1,
+      "[rbx+0x190]": 1,
+      "[rax+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake_squeezeblocks",
+    "instruction_count": 14,
+    "control_transfers": [
+      {
+        "instruction": "9e9f:\tje     9eb8 <qsc_shake_squeezeblocks+0x28>",
+        "preceding": [
+          "9e94:\tmov    eax,esi",
+          "9e96:\tmov    rsi,rdx",
+          "9e99:\tmov    rdx,rcx",
+          "9e9c:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "9ea4:\tje     9eb8 <qsc_shake_squeezeblocks+0x28>",
+        "preceding": [
+          "9e99:\tmov    rdx,rcx",
+          "9e9c:\ttest   rdi,rdi",
+          "9e9f:\tje     9eb8 <qsc_shake_squeezeblocks+0x28>",
+          "9ea1:\ttest   rsi,rsi"
+        ]
+      },
+      {
+        "instruction": "9eae:\tjmp    25e0 <qsc_keccak_squeezeblocks.part.0>",
+        "preceding": [
+          "9ea1:\ttest   rsi,rsi",
+          "9ea4:\tje     9eb8 <qsc_shake_squeezeblocks+0x28>",
+          "9ea6:\tmov    r8d,0x18",
+          "9eac:\tmov    ecx,eax"
+        ]
+      },
+      {
+        "instruction": "9eb8:\tret",
+        "preceding": [
+          "9ea6:\tmov    r8d,0x18",
+          "9eac:\tmov    ecx,eax",
+          "9eae:\tjmp    25e0 <qsc_keccak_squeezeblocks.part.0>",
+          "9eb3:\tnop    DWORD PTR [rax+rax*1+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+rax*1+0x0]": 1,
+      "[rax+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake_128x4",
+    "instruction_count": 69,
+    "control_transfers": [
+      {
+        "instruction": "b0d9:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0c7:\tmov    r14,QWORD PTR [rsp+0x58]",
+          "b0cc:\tmov    rax,QWORD PTR [rsp+0x60]",
+          "b0d1:\tmov    r15,QWORD PTR [rsp+0x68]",
+          "b0d6:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "b0e1:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0d6:\ttest   rdi,rdi",
+          "b0d9:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0db:\tmov    rbx,rsi",
+          "b0de:\ttest   rsi,rsi"
+        ]
+      },
+      {
+        "instruction": "b0e9:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0de:\ttest   rsi,rsi",
+          "b0e1:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0e3:\tmov    r12,rdx",
+          "b0e6:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "b0f1:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0e6:\ttest   rdx,rdx",
+          "b0e9:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0eb:\tmov    rbp,rcx",
+          "b0ee:\ttest   rcx,rcx"
+        ]
+      },
+      {
+        "instruction": "b0f6:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0eb:\tmov    rbp,rcx",
+          "b0ee:\ttest   rcx,rcx",
+          "b0f1:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0f3:\ttest   r9,r9"
+        ]
+      },
+      {
+        "instruction": "b0fb:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0f1:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0f3:\ttest   r9,r9",
+          "b0f6:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0f8:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "b100:\tje     b10b <qsc_shake_128x4+0x5b>",
+        "preceding": [
+          "b0f6:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0f8:\ttest   r13,r13",
+          "b0fb:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b0fd:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "b109:\tjne    b120 <qsc_shake_128x4+0x70>",
+        "preceding": [
+          "b0fd:\ttest   r14,r14",
+          "b100:\tje     b10b <qsc_shake_128x4+0x5b>",
+          "b102:\ttest   rax,rax",
+          "b105:\tmov    QWORD PTR [rsp],rax"
+        ]
+      },
+      {
+        "instruction": "b119:\tret",
+        "preceding": [
+          "b111:\tpop    r12",
+          "b113:\tpop    r13",
+          "b115:\tpop    r14",
+          "b117:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "b12e:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b120:\tmov    rdx,r9",
+          "b123:\tmov    rsi,r8",
+          "b126:\tmov    rcx,r15",
+          "b129:\tmov    QWORD PTR [rsp+0x8],r8"
+        ]
+      },
+      {
+        "instruction": "b141:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b133:\tmov    rsi,QWORD PTR [rsp+0x8]",
+          "b138:\tmov    rcx,r15",
+          "b13b:\tmov    rdx,r13",
+          "b13e:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "b154:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b146:\tmov    rsi,QWORD PTR [rsp+0x8]",
+          "b14b:\tmov    rcx,r15",
+          "b14e:\tmov    rdx,r14",
+          "b151:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "b176:\tjmp    9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b16e:\tpop    r12",
+          "b170:\tpop    r13",
+          "b172:\tpop    r14",
+          "b174:\tpop    r15"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x50]": 1,
+      "[rsp+0x58]": 1,
+      "[rsp+0x60]": 1,
+      "[rsp+0x68]": 1,
+      "[rsp]": 2,
+      "[rax+rax*1+0x0]": 2,
+      "[rsp+0x8]": 4
+    }
+  },
+  {
+    "symbol": "qsc_shake_256x4",
+    "instruction_count": 69,
+    "control_transfers": [
+      {
+        "instruction": "b1a9:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b197:\tmov    r14,QWORD PTR [rsp+0x58]",
+          "b19c:\tmov    rax,QWORD PTR [rsp+0x60]",
+          "b1a1:\tmov    r15,QWORD PTR [rsp+0x68]",
+          "b1a6:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "b1b1:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b1a6:\ttest   rdi,rdi",
+          "b1a9:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1ab:\tmov    rbx,rsi",
+          "b1ae:\ttest   rsi,rsi"
+        ]
+      },
+      {
+        "instruction": "b1b9:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b1ae:\ttest   rsi,rsi",
+          "b1b1:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1b3:\tmov    r12,rdx",
+          "b1b6:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "b1c1:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b1b6:\ttest   rdx,rdx",
+          "b1b9:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1bb:\tmov    rbp,rcx",
+          "b1be:\ttest   rcx,rcx"
+        ]
+      },
+      {
+        "instruction": "b1c6:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b1bb:\tmov    rbp,rcx",
+          "b1be:\ttest   rcx,rcx",
+          "b1c1:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1c3:\ttest   r9,r9"
+        ]
+      },
+      {
+        "instruction": "b1cb:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b1c1:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1c3:\ttest   r9,r9",
+          "b1c6:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1c8:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "b1d0:\tje     b1db <qsc_shake_256x4+0x5b>",
+        "preceding": [
+          "b1c6:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1c8:\ttest   r13,r13",
+          "b1cb:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1cd:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "b1d9:\tjne    b1f0 <qsc_shake_256x4+0x70>",
+        "preceding": [
+          "b1cd:\ttest   r14,r14",
+          "b1d0:\tje     b1db <qsc_shake_256x4+0x5b>",
+          "b1d2:\ttest   rax,rax",
+          "b1d5:\tmov    QWORD PTR [rsp],rax"
+        ]
+      },
+      {
+        "instruction": "b1e9:\tret",
+        "preceding": [
+          "b1e1:\tpop    r12",
+          "b1e3:\tpop    r13",
+          "b1e5:\tpop    r14",
+          "b1e7:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "b1fe:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b1f0:\tmov    rdx,r9",
+          "b1f3:\tmov    rsi,r8",
+          "b1f6:\tmov    rcx,r15",
+          "b1f9:\tmov    QWORD PTR [rsp+0x8],r8"
+        ]
+      },
+      {
+        "instruction": "b211:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b203:\tmov    rsi,QWORD PTR [rsp+0x8]",
+          "b208:\tmov    rcx,r15",
+          "b20b:\tmov    rdx,r13",
+          "b20e:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "b224:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b216:\tmov    rsi,QWORD PTR [rsp+0x8]",
+          "b21b:\tmov    rcx,r15",
+          "b21e:\tmov    rdx,r14",
+          "b221:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "b246:\tjmp    9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b23e:\tpop    r12",
+          "b240:\tpop    r13",
+          "b242:\tpop    r14",
+          "b244:\tpop    r15"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x50]": 1,
+      "[rsp+0x58]": 1,
+      "[rsp+0x60]": 1,
+      "[rsp+0x68]": 1,
+      "[rsp]": 2,
+      "[rax+rax*1+0x0]": 2,
+      "[rsp+0x8]": 4
+    }
+  },
+  {
+    "symbol": "qsc_shake_512x4",
+    "instruction_count": 69,
+    "control_transfers": [
+      {
+        "instruction": "b279:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b267:\tmov    r14,QWORD PTR [rsp+0x58]",
+          "b26c:\tmov    rax,QWORD PTR [rsp+0x60]",
+          "b271:\tmov    r15,QWORD PTR [rsp+0x68]",
+          "b276:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "b281:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b276:\ttest   rdi,rdi",
+          "b279:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b27b:\tmov    rbx,rsi",
+          "b27e:\ttest   rsi,rsi"
+        ]
+      },
+      {
+        "instruction": "b289:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b27e:\ttest   rsi,rsi",
+          "b281:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b283:\tmov    r12,rdx",
+          "b286:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "b291:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b286:\ttest   rdx,rdx",
+          "b289:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b28b:\tmov    rbp,rcx",
+          "b28e:\ttest   rcx,rcx"
+        ]
+      },
+      {
+        "instruction": "b296:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b28b:\tmov    rbp,rcx",
+          "b28e:\ttest   rcx,rcx",
+          "b291:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b293:\ttest   r9,r9"
+        ]
+      },
+      {
+        "instruction": "b29b:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b291:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b293:\ttest   r9,r9",
+          "b296:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b298:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "b2a0:\tje     b2ab <qsc_shake_512x4+0x5b>",
+        "preceding": [
+          "b296:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b298:\ttest   r13,r13",
+          "b29b:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b29d:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "b2a9:\tjne    b2c0 <qsc_shake_512x4+0x70>",
+        "preceding": [
+          "b29d:\ttest   r14,r14",
+          "b2a0:\tje     b2ab <qsc_shake_512x4+0x5b>",
+          "b2a2:\ttest   rax,rax",
+          "b2a5:\tmov    QWORD PTR [rsp],rax"
+        ]
+      },
+      {
+        "instruction": "b2b9:\tret",
+        "preceding": [
+          "b2b1:\tpop    r12",
+          "b2b3:\tpop    r13",
+          "b2b5:\tpop    r14",
+          "b2b7:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "b2ce:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b2c0:\tmov    rdx,r9",
+          "b2c3:\tmov    rsi,r8",
+          "b2c6:\tmov    rcx,r15",
+          "b2c9:\tmov    QWORD PTR [rsp+0x8],r8"
+        ]
+      },
+      {
+        "instruction": "b2e1:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b2d3:\tmov    rsi,QWORD PTR [rsp+0x8]",
+          "b2d8:\tmov    rcx,r15",
+          "b2db:\tmov    rdx,r13",
+          "b2de:\tmov    rdi,rbx"
+        ]
+      },
+      {
+        "instruction": "b2f4:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b2e6:\tmov    rsi,QWORD PTR [rsp+0x8]",
+          "b2eb:\tmov    rcx,r15",
+          "b2ee:\tmov    rdx,r14",
+          "b2f1:\tmov    rdi,r12"
+        ]
+      },
+      {
+        "instruction": "b316:\tjmp    9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b30e:\tpop    r12",
+          "b310:\tpop    r13",
+          "b312:\tpop    r14",
+          "b314:\tpop    r15"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0x50]": 1,
+      "[rsp+0x58]": 1,
+      "[rsp+0x60]": 1,
+      "[rsp+0x68]": 1,
+      "[rsp]": 2,
+      "[rax+rax*1+0x0]": 2,
+      "[rsp+0x8]": 4
+    }
+  },
+  {
+    "symbol": "qsc_shake_128x8",
+    "instruction_count": 122,
+    "control_transfers": [
+      {
+        "instruction": "b3ac:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b394:\tmov    QWORD PTR [rsp+0x10],rcx",
+          "b399:\tmov    r11,QWORD PTR [rsp+0xc8]",
+          "b3a1:\tmov    rcx,QWORD PTR [rsp+0xe8]",
+          "b3a9:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "b3b5:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3a1:\tmov    rcx,QWORD PTR [rsp+0xe8]",
+          "b3a9:\ttest   rdi,rdi",
+          "b3ac:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3b2:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "b3be:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3ac:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3b2:\ttest   rbx,rbx",
+          "b3b5:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3bb:\ttest   rbp,rbp"
+        ]
+      },
+      {
+        "instruction": "b3c7:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3b5:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3bb:\ttest   rbp,rbp",
+          "b3be:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3c4:\ttest   r12,r12"
+        ]
+      },
+      {
+        "instruction": "b3d5:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3c4:\ttest   r12,r12",
+          "b3c7:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3cd:\ttest   r8,r8",
+          "b3d0:\tmov    QWORD PTR [rsp+0x18],r8"
+        ]
+      },
+      {
+        "instruction": "b3e3:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3d0:\tmov    QWORD PTR [rsp+0x18],r8",
+          "b3d5:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3db:\ttest   r9,r9",
+          "b3de:\tmov    QWORD PTR [rsp+0x20],r9"
+        ]
+      },
+      {
+        "instruction": "b3ec:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3db:\ttest   r9,r9",
+          "b3de:\tmov    QWORD PTR [rsp+0x20],r9",
+          "b3e3:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3e9:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "b3f5:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3e3:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3e9:\ttest   r13,r13",
+          "b3ec:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3f2:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "b3fe:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3ec:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3f2:\ttest   r14,r14",
+          "b3f5:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3fb:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "b407:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b3f5:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b3fb:\ttest   rdx,rdx",
+          "b3fe:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b404:\ttest   r15,r15"
+        ]
+      },
+      {
+        "instruction": "b415:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b404:\ttest   r15,r15",
+          "b407:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b40d:\ttest   rax,rax",
+          "b410:\tmov    QWORD PTR [rsp+0x28],rax"
+        ]
+      },
+      {
+        "instruction": "b423:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b410:\tmov    QWORD PTR [rsp+0x28],rax",
+          "b415:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b41b:\ttest   r10,r10",
+          "b41e:\tmov    QWORD PTR [rsp+0x30],r10"
+        ]
+      },
+      {
+        "instruction": "b431:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b41e:\tmov    QWORD PTR [rsp+0x30],r10",
+          "b423:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b429:\ttest   r11,r11",
+          "b42c:\tmov    QWORD PTR [rsp+0x38],r11"
+        ]
+      },
+      {
+        "instruction": "b43c:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b429:\ttest   r11,r11",
+          "b42c:\tmov    QWORD PTR [rsp+0x38],r11",
+          "b431:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b437:\tcmp    QWORD PTR [rsp],0x0"
+        ]
+      },
+      {
+        "instruction": "b448:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b431:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b437:\tcmp    QWORD PTR [rsp],0x0",
+          "b43c:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b442:\tcmp    QWORD PTR [rsp+0x8],0x0"
+        ]
+      },
+      {
+        "instruction": "b454:\tje     b530 <qsc_shake_128x8+0x210>",
+        "preceding": [
+          "b43c:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b442:\tcmp    QWORD PTR [rsp+0x8],0x0",
+          "b448:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b44e:\tcmp    QWORD PTR [rsp+0x10],0x0"
+        ]
+      },
+      {
+        "instruction": "b464:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b44e:\tcmp    QWORD PTR [rsp+0x10],0x0",
+          "b454:\tje     b530 <qsc_shake_128x8+0x210>",
+          "b45a:\tmov    QWORD PTR [rsp+0x40],rcx",
+          "b45f:\tmov    QWORD PTR [rsp+0x48],rsi"
+        ]
+      },
+      {
+        "instruction": "b479:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b469:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b46e:\tmov    rdx,r15",
+          "b471:\tmov    rdi,rbx",
+          "b474:\tmov    rsi,QWORD PTR [rsp+0x48]"
+        ]
+      },
+      {
+        "instruction": "b495:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b483:\tmov    rsi,QWORD PTR [rsp+0x48]",
+          "b488:\tmov    rdi,rbp",
+          "b48b:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b490:\tmov    QWORD PTR [rsp+0x28],rsi"
+        ]
+      },
+      {
+        "instruction": "b4ac:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b49a:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b49f:\tmov    rdx,QWORD PTR [rsp+0x30]",
+          "b4a4:\tmov    rdi,r12",
+          "b4a7:\tmov    rsi,QWORD PTR [rsp+0x28]"
+        ]
+      },
+      {
+        "instruction": "b4ca:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b4b6:\tmov    rdx,QWORD PTR [rsp+0x38]",
+          "b4bb:\tmov    rsi,QWORD PTR [rsp+0x28]",
+          "b4c0:\tmov    rdi,QWORD PTR [rsp+0x18]",
+          "b4c5:\tmov    QWORD PTR [rsp+0x30],rcx"
+        ]
+      },
+      {
+        "instruction": "b4eb:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b4d8:\tmov    rsi,QWORD PTR [rsp+0x28]",
+          "b4dd:\tmov    rdi,QWORD PTR [rsp+0x20]",
+          "b4e2:\tmov    QWORD PTR [rsp+0x18],rcx",
+          "b4e7:\tmov    QWORD PTR [rsp],rsi"
+        ]
+      },
+      {
+        "instruction": "b501:\tcall   9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b4f0:\tmov    rcx,QWORD PTR [rsp+0x18]",
+          "b4f5:\tmov    rdx,QWORD PTR [rsp+0x8]",
+          "b4fa:\tmov    rdi,r13",
+          "b4fd:\tmov    rsi,QWORD PTR [rsp]"
+        ]
+      },
+      {
+        "instruction": "b525:\tjmp    9d20 <qsc_shake128_compute>",
+        "preceding": [
+          "b51d:\tpop    r12",
+          "b51f:\tpop    r13",
+          "b521:\tpop    r14",
+          "b523:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "b53e:\tret",
+        "preceding": [
+          "b536:\tpop    r12",
+          "b538:\tpop    r13",
+          "b53a:\tpop    r14",
+          "b53c:\tpop    r15"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0xd0]": 1,
+      "[rsp+0x90]": 1,
+      "[rsp+0x98]": 1,
+      "[rsp+0xa0]": 1,
+      "[rsp]": 6,
+      "[rsp+0xd8]": 1,
+      "[rsp+0xa8]": 1,
+      "[rsp+0xb0]": 1,
+      "[rsp+0x8]": 3,
+      "[rsp+0xe0]": 1,
+      "[rsp+0xb8]": 1,
+      "[rsp+0xc0]": 1,
+      "[rsp+0x10]": 3,
+      "[rsp+0xc8]": 1,
+      "[rsp+0xe8]": 1,
+      "[rsp+0x18]": 5,
+      "[rsp+0x20]": 2,
+      "[rsp+0x28]": 6,
+      "[rsp+0x30]": 4,
+      "[rsp+0x38]": 2,
+      "[rsp+0x40]": 5,
+      "[rsp+0x48]": 3,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake_256x8",
+    "instruction_count": 122,
+    "control_transfers": [
+      {
+        "instruction": "b5cc:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5b4:\tmov    QWORD PTR [rsp+0x10],rcx",
+          "b5b9:\tmov    r11,QWORD PTR [rsp+0xc8]",
+          "b5c1:\tmov    rcx,QWORD PTR [rsp+0xe8]",
+          "b5c9:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "b5d5:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5c1:\tmov    rcx,QWORD PTR [rsp+0xe8]",
+          "b5c9:\ttest   rdi,rdi",
+          "b5cc:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5d2:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "b5de:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5cc:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5d2:\ttest   rbx,rbx",
+          "b5d5:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5db:\ttest   rbp,rbp"
+        ]
+      },
+      {
+        "instruction": "b5e7:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5d5:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5db:\ttest   rbp,rbp",
+          "b5de:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5e4:\ttest   r12,r12"
+        ]
+      },
+      {
+        "instruction": "b5f5:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5e4:\ttest   r12,r12",
+          "b5e7:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5ed:\ttest   r8,r8",
+          "b5f0:\tmov    QWORD PTR [rsp+0x18],r8"
+        ]
+      },
+      {
+        "instruction": "b603:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5f0:\tmov    QWORD PTR [rsp+0x18],r8",
+          "b5f5:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b5fb:\ttest   r9,r9",
+          "b5fe:\tmov    QWORD PTR [rsp+0x20],r9"
+        ]
+      },
+      {
+        "instruction": "b60c:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b5fb:\ttest   r9,r9",
+          "b5fe:\tmov    QWORD PTR [rsp+0x20],r9",
+          "b603:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b609:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "b615:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b603:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b609:\ttest   r13,r13",
+          "b60c:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b612:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "b61e:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b60c:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b612:\ttest   r14,r14",
+          "b615:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b61b:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "b627:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b615:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b61b:\ttest   rdx,rdx",
+          "b61e:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b624:\ttest   r15,r15"
+        ]
+      },
+      {
+        "instruction": "b635:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b624:\ttest   r15,r15",
+          "b627:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b62d:\ttest   rax,rax",
+          "b630:\tmov    QWORD PTR [rsp+0x28],rax"
+        ]
+      },
+      {
+        "instruction": "b643:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b630:\tmov    QWORD PTR [rsp+0x28],rax",
+          "b635:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b63b:\ttest   r10,r10",
+          "b63e:\tmov    QWORD PTR [rsp+0x30],r10"
+        ]
+      },
+      {
+        "instruction": "b651:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b63e:\tmov    QWORD PTR [rsp+0x30],r10",
+          "b643:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b649:\ttest   r11,r11",
+          "b64c:\tmov    QWORD PTR [rsp+0x38],r11"
+        ]
+      },
+      {
+        "instruction": "b65c:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b649:\ttest   r11,r11",
+          "b64c:\tmov    QWORD PTR [rsp+0x38],r11",
+          "b651:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b657:\tcmp    QWORD PTR [rsp],0x0"
+        ]
+      },
+      {
+        "instruction": "b668:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b651:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b657:\tcmp    QWORD PTR [rsp],0x0",
+          "b65c:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b662:\tcmp    QWORD PTR [rsp+0x8],0x0"
+        ]
+      },
+      {
+        "instruction": "b674:\tje     b750 <qsc_shake_256x8+0x210>",
+        "preceding": [
+          "b65c:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b662:\tcmp    QWORD PTR [rsp+0x8],0x0",
+          "b668:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b66e:\tcmp    QWORD PTR [rsp+0x10],0x0"
+        ]
+      },
+      {
+        "instruction": "b684:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b66e:\tcmp    QWORD PTR [rsp+0x10],0x0",
+          "b674:\tje     b750 <qsc_shake_256x8+0x210>",
+          "b67a:\tmov    QWORD PTR [rsp+0x40],rcx",
+          "b67f:\tmov    QWORD PTR [rsp+0x48],rsi"
+        ]
+      },
+      {
+        "instruction": "b699:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b689:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b68e:\tmov    rdx,r15",
+          "b691:\tmov    rdi,rbx",
+          "b694:\tmov    rsi,QWORD PTR [rsp+0x48]"
+        ]
+      },
+      {
+        "instruction": "b6b5:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b6a3:\tmov    rsi,QWORD PTR [rsp+0x48]",
+          "b6a8:\tmov    rdi,rbp",
+          "b6ab:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b6b0:\tmov    QWORD PTR [rsp+0x28],rsi"
+        ]
+      },
+      {
+        "instruction": "b6cc:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b6ba:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b6bf:\tmov    rdx,QWORD PTR [rsp+0x30]",
+          "b6c4:\tmov    rdi,r12",
+          "b6c7:\tmov    rsi,QWORD PTR [rsp+0x28]"
+        ]
+      },
+      {
+        "instruction": "b6ea:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b6d6:\tmov    rdx,QWORD PTR [rsp+0x38]",
+          "b6db:\tmov    rsi,QWORD PTR [rsp+0x28]",
+          "b6e0:\tmov    rdi,QWORD PTR [rsp+0x18]",
+          "b6e5:\tmov    QWORD PTR [rsp+0x30],rcx"
+        ]
+      },
+      {
+        "instruction": "b70b:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b6f8:\tmov    rsi,QWORD PTR [rsp+0x28]",
+          "b6fd:\tmov    rdi,QWORD PTR [rsp+0x20]",
+          "b702:\tmov    QWORD PTR [rsp+0x18],rcx",
+          "b707:\tmov    QWORD PTR [rsp],rsi"
+        ]
+      },
+      {
+        "instruction": "b721:\tcall   9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b710:\tmov    rcx,QWORD PTR [rsp+0x18]",
+          "b715:\tmov    rdx,QWORD PTR [rsp+0x8]",
+          "b71a:\tmov    rdi,r13",
+          "b71d:\tmov    rsi,QWORD PTR [rsp]"
+        ]
+      },
+      {
+        "instruction": "b745:\tjmp    9d70 <qsc_shake256_compute>",
+        "preceding": [
+          "b73d:\tpop    r12",
+          "b73f:\tpop    r13",
+          "b741:\tpop    r14",
+          "b743:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "b75e:\tret",
+        "preceding": [
+          "b756:\tpop    r12",
+          "b758:\tpop    r13",
+          "b75a:\tpop    r14",
+          "b75c:\tpop    r15"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0xd0]": 1,
+      "[rsp+0x90]": 1,
+      "[rsp+0x98]": 1,
+      "[rsp+0xa0]": 1,
+      "[rsp]": 6,
+      "[rsp+0xd8]": 1,
+      "[rsp+0xa8]": 1,
+      "[rsp+0xb0]": 1,
+      "[rsp+0x8]": 3,
+      "[rsp+0xe0]": 1,
+      "[rsp+0xb8]": 1,
+      "[rsp+0xc0]": 1,
+      "[rsp+0x10]": 3,
+      "[rsp+0xc8]": 1,
+      "[rsp+0xe8]": 1,
+      "[rsp+0x18]": 5,
+      "[rsp+0x20]": 2,
+      "[rsp+0x28]": 6,
+      "[rsp+0x30]": 4,
+      "[rsp+0x38]": 2,
+      "[rsp+0x40]": 5,
+      "[rsp+0x48]": 3,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_shake_512x8",
+    "instruction_count": 122,
+    "control_transfers": [
+      {
+        "instruction": "b7ec:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b7d4:\tmov    QWORD PTR [rsp+0x10],rcx",
+          "b7d9:\tmov    r11,QWORD PTR [rsp+0xc8]",
+          "b7e1:\tmov    rcx,QWORD PTR [rsp+0xe8]",
+          "b7e9:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "b7f5:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b7e1:\tmov    rcx,QWORD PTR [rsp+0xe8]",
+          "b7e9:\ttest   rdi,rdi",
+          "b7ec:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b7f2:\ttest   rbx,rbx"
+        ]
+      },
+      {
+        "instruction": "b7fe:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b7ec:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b7f2:\ttest   rbx,rbx",
+          "b7f5:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b7fb:\ttest   rbp,rbp"
+        ]
+      },
+      {
+        "instruction": "b807:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b7f5:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b7fb:\ttest   rbp,rbp",
+          "b7fe:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b804:\ttest   r12,r12"
+        ]
+      },
+      {
+        "instruction": "b815:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b804:\ttest   r12,r12",
+          "b807:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b80d:\ttest   r8,r8",
+          "b810:\tmov    QWORD PTR [rsp+0x18],r8"
+        ]
+      },
+      {
+        "instruction": "b823:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b810:\tmov    QWORD PTR [rsp+0x18],r8",
+          "b815:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b81b:\ttest   r9,r9",
+          "b81e:\tmov    QWORD PTR [rsp+0x20],r9"
+        ]
+      },
+      {
+        "instruction": "b82c:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b81b:\ttest   r9,r9",
+          "b81e:\tmov    QWORD PTR [rsp+0x20],r9",
+          "b823:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b829:\ttest   r13,r13"
+        ]
+      },
+      {
+        "instruction": "b835:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b823:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b829:\ttest   r13,r13",
+          "b82c:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b832:\ttest   r14,r14"
+        ]
+      },
+      {
+        "instruction": "b83e:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b82c:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b832:\ttest   r14,r14",
+          "b835:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b83b:\ttest   rdx,rdx"
+        ]
+      },
+      {
+        "instruction": "b847:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b835:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b83b:\ttest   rdx,rdx",
+          "b83e:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b844:\ttest   r15,r15"
+        ]
+      },
+      {
+        "instruction": "b855:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b844:\ttest   r15,r15",
+          "b847:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b84d:\ttest   rax,rax",
+          "b850:\tmov    QWORD PTR [rsp+0x28],rax"
+        ]
+      },
+      {
+        "instruction": "b863:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b850:\tmov    QWORD PTR [rsp+0x28],rax",
+          "b855:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b85b:\ttest   r10,r10",
+          "b85e:\tmov    QWORD PTR [rsp+0x30],r10"
+        ]
+      },
+      {
+        "instruction": "b871:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b85e:\tmov    QWORD PTR [rsp+0x30],r10",
+          "b863:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b869:\ttest   r11,r11",
+          "b86c:\tmov    QWORD PTR [rsp+0x38],r11"
+        ]
+      },
+      {
+        "instruction": "b87c:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b869:\ttest   r11,r11",
+          "b86c:\tmov    QWORD PTR [rsp+0x38],r11",
+          "b871:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b877:\tcmp    QWORD PTR [rsp],0x0"
+        ]
+      },
+      {
+        "instruction": "b888:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b871:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b877:\tcmp    QWORD PTR [rsp],0x0",
+          "b87c:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b882:\tcmp    QWORD PTR [rsp+0x8],0x0"
+        ]
+      },
+      {
+        "instruction": "b894:\tje     b970 <qsc_shake_512x8+0x210>",
+        "preceding": [
+          "b87c:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b882:\tcmp    QWORD PTR [rsp+0x8],0x0",
+          "b888:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b88e:\tcmp    QWORD PTR [rsp+0x10],0x0"
+        ]
+      },
+      {
+        "instruction": "b8a4:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b88e:\tcmp    QWORD PTR [rsp+0x10],0x0",
+          "b894:\tje     b970 <qsc_shake_512x8+0x210>",
+          "b89a:\tmov    QWORD PTR [rsp+0x40],rcx",
+          "b89f:\tmov    QWORD PTR [rsp+0x48],rsi"
+        ]
+      },
+      {
+        "instruction": "b8b9:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b8a9:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b8ae:\tmov    rdx,r15",
+          "b8b1:\tmov    rdi,rbx",
+          "b8b4:\tmov    rsi,QWORD PTR [rsp+0x48]"
+        ]
+      },
+      {
+        "instruction": "b8d5:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b8c3:\tmov    rsi,QWORD PTR [rsp+0x48]",
+          "b8c8:\tmov    rdi,rbp",
+          "b8cb:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b8d0:\tmov    QWORD PTR [rsp+0x28],rsi"
+        ]
+      },
+      {
+        "instruction": "b8ec:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b8da:\tmov    rcx,QWORD PTR [rsp+0x40]",
+          "b8df:\tmov    rdx,QWORD PTR [rsp+0x30]",
+          "b8e4:\tmov    rdi,r12",
+          "b8e7:\tmov    rsi,QWORD PTR [rsp+0x28]"
+        ]
+      },
+      {
+        "instruction": "b90a:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b8f6:\tmov    rdx,QWORD PTR [rsp+0x38]",
+          "b8fb:\tmov    rsi,QWORD PTR [rsp+0x28]",
+          "b900:\tmov    rdi,QWORD PTR [rsp+0x18]",
+          "b905:\tmov    QWORD PTR [rsp+0x30],rcx"
+        ]
+      },
+      {
+        "instruction": "b92b:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b918:\tmov    rsi,QWORD PTR [rsp+0x28]",
+          "b91d:\tmov    rdi,QWORD PTR [rsp+0x20]",
+          "b922:\tmov    QWORD PTR [rsp+0x18],rcx",
+          "b927:\tmov    QWORD PTR [rsp],rsi"
+        ]
+      },
+      {
+        "instruction": "b941:\tcall   9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b930:\tmov    rcx,QWORD PTR [rsp+0x18]",
+          "b935:\tmov    rdx,QWORD PTR [rsp+0x8]",
+          "b93a:\tmov    rdi,r13",
+          "b93d:\tmov    rsi,QWORD PTR [rsp]"
+        ]
+      },
+      {
+        "instruction": "b965:\tjmp    9dc0 <qsc_shake512_compute>",
+        "preceding": [
+          "b95d:\tpop    r12",
+          "b95f:\tpop    r13",
+          "b961:\tpop    r14",
+          "b963:\tpop    r15"
+        ]
+      },
+      {
+        "instruction": "b97e:\tret",
+        "preceding": [
+          "b976:\tpop    r12",
+          "b978:\tpop    r13",
+          "b97a:\tpop    r14",
+          "b97c:\tpop    r15"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rsp+0xd0]": 1,
+      "[rsp+0x90]": 1,
+      "[rsp+0x98]": 1,
+      "[rsp+0xa0]": 1,
+      "[rsp]": 6,
+      "[rsp+0xd8]": 1,
+      "[rsp+0xa8]": 1,
+      "[rsp+0xb0]": 1,
+      "[rsp+0x8]": 3,
+      "[rsp+0xe0]": 1,
+      "[rsp+0xb8]": 1,
+      "[rsp+0xc0]": 1,
+      "[rsp+0x10]": 3,
+      "[rsp+0xc8]": 1,
+      "[rsp+0xe8]": 1,
+      "[rsp+0x18]": 5,
+      "[rsp+0x20]": 2,
+      "[rsp+0x28]": 6,
+      "[rsp+0x30]": 4,
+      "[rsp+0x38]": 2,
+      "[rsp+0x40]": 5,
+      "[rsp+0x48]": 3,
+      "[rax+rax*1+0x0]": 1
+    }
+  },
+  {
+    "symbol": "qsc_memutils_copy",
+    "instruction_count": 13,
+    "control_transfers": [
+      {
+        "instruction": "e072:\tje     e079 <qsc_memutils_copy+0x19>",
+        "preceding": [
+          "e067:\tsetne  cl",
+          "e06a:\ttest   rdx,rdx",
+          "e06d:\tsetne  al",
+          "e070:\ttest   cl,al"
+        ]
+      },
+      {
+        "instruction": "e077:\tjne    e080 <qsc_memutils_copy+0x20>",
+        "preceding": [
+          "e06d:\tsetne  al",
+          "e070:\ttest   cl,al",
+          "e072:\tje     e079 <qsc_memutils_copy+0x19>",
+          "e074:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "e079:\tret",
+        "preceding": [
+          "e070:\ttest   cl,al",
+          "e072:\tje     e079 <qsc_memutils_copy+0x19>",
+          "e074:\ttest   rdi,rdi",
+          "e077:\tjne    e080 <qsc_memutils_copy+0x20>"
+        ]
+      },
+      {
+        "instruction": "e080:\tjmp    1280 <memcpy@plt>",
+        "preceding": [
+          "e074:\ttest   rdi,rdi",
+          "e077:\tjne    e080 <qsc_memutils_copy+0x20>",
+          "e079:\tret",
+          "e07a:\tnop    WORD PTR [rax+rax*1+0x0]"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+rax*1+0x0]": 2
+    }
+  },
+  {
+    "symbol": "qsc_memutils_secure_erase",
+    "instruction_count": 14,
+    "control_transfers": [
+      {
+        "instruction": "eaa7:\tje     eacf <qsc_memutils_secure_erase+0x2f>",
+        "preceding": [
+          "eaa0:\tendbr64",
+          "eaa4:\ttest   rdi,rdi"
+        ]
+      },
+      {
+        "instruction": "eaac:\tje     eacf <qsc_memutils_secure_erase+0x2f>",
+        "preceding": [
+          "eaa0:\tendbr64",
+          "eaa4:\ttest   rdi,rdi",
+          "eaa7:\tje     eacf <qsc_memutils_secure_erase+0x2f>",
+          "eaa9:\ttest   rsi,rsi"
+        ]
+      },
+      {
+        "instruction": "eacd:\tjne    eac0 <qsc_memutils_secure_erase+0x20>",
+        "preceding": [
+          "eac0:\tmov    rax,rdi",
+          "eac3:\tadd    rdi,0x1",
+          "eac7:\tmov    BYTE PTR [rax],0x0",
+          "eaca:\tcmp    rsi,rdi"
+        ]
+      },
+      {
+        "instruction": "eacf:\tret",
+        "preceding": [
+          "eac3:\tadd    rdi,0x1",
+          "eac7:\tmov    BYTE PTR [rax],0x0",
+          "eaca:\tcmp    rsi,rdi",
+          "eacd:\tjne    eac0 <qsc_memutils_secure_erase+0x20>"
+        ]
+      }
+    ],
+    "memory_operand_histogram": {
+      "[rax+rax*1+0x0]": 1,
+      "[rax+0x0]": 1,
+      "[rax]": 1
+    }
+  }
+]

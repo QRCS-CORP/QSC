@@ -1,0 +1,22 @@
+QRCS QSA-01D KMAC scalar qualification
+[PASS] QSC-KMAC-FUNC-001 KMAC128 NIST known-answer vector
+[PASS] QSC-KMAC-FUNC-002 KMAC256 NIST known-answer vector
+[PASS] QSC-KMAC-FUNC-003 KMAC128 fixed-output matrix
+[PASS] QSC-KMAC-FUNC-004 KMAC128 full incremental update
+[PASS] QSC-KMAC-FUNC-005 KMAC128 fragmented incremental update
+[PASS] QSC-KMAC-FUNC-006 KMAC128 KMACXOF output matrix
+[PASS] QSC-KMAC-FUNC-007 KMAC128 four-lane scalar fallback
+[PASS] QSC-KMAC-FUNC-008 KMAC128 eight-lane scalar fallback
+[PASS] QSC-KMAC-FUNC-009 KMAC256 fixed-output matrix
+[PASS] QSC-KMAC-FUNC-010 KMAC256 full incremental update
+[PASS] QSC-KMAC-FUNC-011 KMAC256 fragmented incremental update
+[PASS] QSC-KMAC-FUNC-012 KMAC256 KMACXOF output matrix
+[PASS] QSC-KMAC-FUNC-013 KMAC256 four-lane scalar fallback
+[PASS] QSC-KMAC-FUNC-014 KMAC256 eight-lane scalar fallback
+[PASS] QSC-KMAC-FUNC-015 KMAC512 fixed-output matrix
+[PASS] QSC-KMAC-FUNC-016 KMAC512 full incremental update
+[PASS] QSC-KMAC-FUNC-017 KMAC512 fragmented incremental update
+[PASS] QSC-KMAC-FUNC-018 KMAC512 KMACXOF output matrix
+[PASS] QSC-KMAC-FUNC-019 KMAC512 four-lane scalar fallback
+[PASS] QSC-KMAC-FUNC-020 KMAC512 eight-lane scalar fallback
+Summary: PASS

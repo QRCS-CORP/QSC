@@ -1,0 +1,52 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000008280 <qsc_aes_gcm256_set_associated>:
+    8280:	f3 0f 1e fa          	endbr64
+    8284:	48 85 ff             	test   %rdi,%rdi
+    8287:	74 1f                	je     82a8 <qsc_aes_gcm256_set_associated+0x28>
+    8289:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    8291:	74 15                	je     82a8 <qsc_aes_gcm256_set_associated+0x28>
+    8293:	48 85 f6             	test   %rsi,%rsi
+    8296:	75 18                	jne    82b0 <qsc_aes_gcm256_set_associated+0x30>
+    8298:	48 85 d2             	test   %rdx,%rdx
+    829b:	74 13                	je     82b0 <qsc_aes_gcm256_set_associated+0x30>
+    829d:	48 c7 87 48 02 00 00 ff ff ff ff 	movq   $0xffffffffffffffff,0x248(%rdi)
+    82a8:	c3                   	ret
+    82a9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    82b0:	48 83 bf 50 02 00 00 00 	cmpq   $0x0,0x250(%rdi)
+    82b8:	75 e3                	jne    829d <qsc_aes_gcm256_set_associated+0x1d>
+    82ba:	48 8b 87 48 02 00 00 	mov    0x248(%rdi),%rax
+    82c1:	a8 07                	test   $0x7,%al
+    82c3:	75 d8                	jne    829d <qsc_aes_gcm256_set_associated+0x1d>
+    82c5:	48 3d 00 00 08 00    	cmp    $0x80000,%rax
+    82cb:	77 d0                	ja     829d <qsc_aes_gcm256_set_associated+0x1d>
+    82cd:	48 c1 e8 03          	shr    $0x3,%rax
+    82d1:	b9 00 00 01 00       	mov    $0x10000,%ecx
+    82d6:	48 29 c1             	sub    %rax,%rcx
+    82d9:	48 39 d1             	cmp    %rdx,%rcx
+    82dc:	72 bf                	jb     829d <qsc_aes_gcm256_set_associated+0x1d>
+    82de:	48 85 d2             	test   %rdx,%rdx
+    82e1:	74 c5                	je     82a8 <qsc_aes_gcm256_set_associated+0x28>
+    82e3:	4c 8d 97 18 02 00 00 	lea    0x218(%rdi),%r10
+    82ea:	48 8d 87 08 02 00 00 	lea    0x208(%rdi),%rax
+    82f1:	49 89 d1             	mov    %rdx,%r9
+    82f4:	49 89 f0             	mov    %rsi,%r8
+    82f7:	48 8d 8f 48 02 00 00 	lea    0x248(%rdi),%rcx
+    82fe:	4c 89 d2             	mov    %r10,%rdx
+    8301:	48 81 c7 38 02 00 00 	add    $0x238,%rdi
+    8308:	48 89 c6             	mov    %rax,%rsi
+    830b:	e9 70 a7 ff ff       	jmp    2a80 <gcm_public_append_aad>
+
+Disassembly of section .fini:

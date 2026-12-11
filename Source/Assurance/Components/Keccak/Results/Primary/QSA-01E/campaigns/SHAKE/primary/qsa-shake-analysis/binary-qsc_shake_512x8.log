@@ -1,0 +1,138 @@
+
+/home/runner/work/_temp/qsa-shake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000b760 <qsc_shake_512x8>:
+    b760:	f3 0f 1e fa          	endbr64
+    b764:	41 57                	push   %r15
+    b766:	41 56                	push   %r14
+    b768:	41 55                	push   %r13
+    b76a:	41 54                	push   %r12
+    b76c:	49 89 cc             	mov    %rcx,%r12
+    b76f:	55                   	push   %rbp
+    b770:	48 89 d5             	mov    %rdx,%rbp
+    b773:	53                   	push   %rbx
+    b774:	48 89 f3             	mov    %rsi,%rbx
+    b777:	48 83 ec 58          	sub    $0x58,%rsp
+    b77b:	48 8b 8c 24 d0 00 00 00 	mov    0xd0(%rsp),%rcx
+    b783:	4c 8b ac 24 90 00 00 00 	mov    0x90(%rsp),%r13
+    b78b:	4c 8b b4 24 98 00 00 00 	mov    0x98(%rsp),%r14
+    b793:	48 8b b4 24 a0 00 00 00 	mov    0xa0(%rsp),%rsi
+    b79b:	48 89 0c 24          	mov    %rcx,(%rsp)
+    b79f:	48 8b 8c 24 d8 00 00 00 	mov    0xd8(%rsp),%rcx
+    b7a7:	48 8b 94 24 a8 00 00 00 	mov    0xa8(%rsp),%rdx
+    b7af:	4c 8b bc 24 b0 00 00 00 	mov    0xb0(%rsp),%r15
+    b7b7:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+    b7bc:	48 8b 8c 24 e0 00 00 00 	mov    0xe0(%rsp),%rcx
+    b7c4:	48 8b 84 24 b8 00 00 00 	mov    0xb8(%rsp),%rax
+    b7cc:	4c 8b 94 24 c0 00 00 00 	mov    0xc0(%rsp),%r10
+    b7d4:	48 89 4c 24 10       	mov    %rcx,0x10(%rsp)
+    b7d9:	4c 8b 9c 24 c8 00 00 00 	mov    0xc8(%rsp),%r11
+    b7e1:	48 8b 8c 24 e8 00 00 00 	mov    0xe8(%rsp),%rcx
+    b7e9:	48 85 ff             	test   %rdi,%rdi
+    b7ec:	0f 84 7e 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b7f2:	48 85 db             	test   %rbx,%rbx
+    b7f5:	0f 84 75 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b7fb:	48 85 ed             	test   %rbp,%rbp
+    b7fe:	0f 84 6c 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b804:	4d 85 e4             	test   %r12,%r12
+    b807:	0f 84 63 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b80d:	4d 85 c0             	test   %r8,%r8
+    b810:	4c 89 44 24 18       	mov    %r8,0x18(%rsp)
+    b815:	0f 84 55 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b81b:	4d 85 c9             	test   %r9,%r9
+    b81e:	4c 89 4c 24 20       	mov    %r9,0x20(%rsp)
+    b823:	0f 84 47 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b829:	4d 85 ed             	test   %r13,%r13
+    b82c:	0f 84 3e 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b832:	4d 85 f6             	test   %r14,%r14
+    b835:	0f 84 35 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b83b:	48 85 d2             	test   %rdx,%rdx
+    b83e:	0f 84 2c 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b844:	4d 85 ff             	test   %r15,%r15
+    b847:	0f 84 23 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b84d:	48 85 c0             	test   %rax,%rax
+    b850:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    b855:	0f 84 15 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b85b:	4d 85 d2             	test   %r10,%r10
+    b85e:	4c 89 54 24 30       	mov    %r10,0x30(%rsp)
+    b863:	0f 84 07 01 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b869:	4d 85 db             	test   %r11,%r11
+    b86c:	4c 89 5c 24 38       	mov    %r11,0x38(%rsp)
+    b871:	0f 84 f9 00 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b877:	48 83 3c 24 00       	cmpq   $0x0,(%rsp)
+    b87c:	0f 84 ee 00 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b882:	48 83 7c 24 08 00    	cmpq   $0x0,0x8(%rsp)
+    b888:	0f 84 e2 00 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b88e:	48 83 7c 24 10 00    	cmpq   $0x0,0x10(%rsp)
+    b894:	0f 84 d6 00 00 00    	je     b970 <qsc_shake_512x8+0x210>
+    b89a:	48 89 4c 24 40       	mov    %rcx,0x40(%rsp)
+    b89f:	48 89 74 24 48       	mov    %rsi,0x48(%rsp)
+    b8a4:	e8 17 e5 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b8a9:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    b8ae:	4c 89 fa             	mov    %r15,%rdx
+    b8b1:	48 89 df             	mov    %rbx,%rdi
+    b8b4:	48 8b 74 24 48       	mov    0x48(%rsp),%rsi
+    b8b9:	e8 02 e5 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b8be:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+    b8c3:	48 8b 74 24 48       	mov    0x48(%rsp),%rsi
+    b8c8:	48 89 ef             	mov    %rbp,%rdi
+    b8cb:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    b8d0:	48 89 74 24 28       	mov    %rsi,0x28(%rsp)
+    b8d5:	e8 e6 e4 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b8da:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    b8df:	48 8b 54 24 30       	mov    0x30(%rsp),%rdx
+    b8e4:	4c 89 e7             	mov    %r12,%rdi
+    b8e7:	48 8b 74 24 28       	mov    0x28(%rsp),%rsi
+    b8ec:	e8 cf e4 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b8f1:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    b8f6:	48 8b 54 24 38       	mov    0x38(%rsp),%rdx
+    b8fb:	48 8b 74 24 28       	mov    0x28(%rsp),%rsi
+    b900:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+    b905:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    b90a:	e8 b1 e4 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b90f:	48 8b 4c 24 30       	mov    0x30(%rsp),%rcx
+    b914:	48 8b 14 24          	mov    (%rsp),%rdx
+    b918:	48 8b 74 24 28       	mov    0x28(%rsp),%rsi
+    b91d:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+    b922:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+    b927:	48 89 34 24          	mov    %rsi,(%rsp)
+    b92b:	e8 90 e4 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b930:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+    b935:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    b93a:	4c 89 ef             	mov    %r13,%rdi
+    b93d:	48 8b 34 24          	mov    (%rsp),%rsi
+    b941:	e8 7a e4 ff ff       	call   9dc0 <qsc_shake512_compute>
+    b946:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+    b94b:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    b950:	4c 89 f7             	mov    %r14,%rdi
+    b953:	48 8b 34 24          	mov    (%rsp),%rsi
+    b957:	48 83 c4 58          	add    $0x58,%rsp
+    b95b:	5b                   	pop    %rbx
+    b95c:	5d                   	pop    %rbp
+    b95d:	41 5c                	pop    %r12
+    b95f:	41 5d                	pop    %r13
+    b961:	41 5e                	pop    %r14
+    b963:	41 5f                	pop    %r15
+    b965:	e9 56 e4 ff ff       	jmp    9dc0 <qsc_shake512_compute>
+    b96a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    b970:	48 83 c4 58          	add    $0x58,%rsp
+    b974:	5b                   	pop    %rbx
+    b975:	5d                   	pop    %rbp
+    b976:	41 5c                	pop    %r12
+    b978:	41 5d                	pop    %r13
+    b97a:	41 5e                	pop    %r14
+    b97c:	41 5f                	pop    %r15
+    b97e:	c3                   	ret
+
+Disassembly of section .fini:

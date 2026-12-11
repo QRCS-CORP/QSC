@@ -99,7 +99,7 @@ typedef struct qsc_tls_signature_scheme_descriptor
 	bool supported;                     /*!< True if the scheme is implemented by the TLS registry. */
 	bool certificateverifycapable;      /*!< True if the scheme may be used in the TLS CertificateVerify message. */
 	bool ispq;                          /*!< True if the scheme is post-quantum. */
-	bool ismldsa;                       /*!< True if the scheme belongs to the ML-DSA family. */
+	bool isdilithium;                       /*!< True if the scheme belongs to the ML-DSA family. */
 } qsc_tls_signature_scheme_descriptor; /*!< Public typedef alias for the preceding documented structure or enumeration. */
 
 /**
@@ -149,7 +149,7 @@ QSC_EXPORT_API bool qsc_tls_signature_scheme_is_pq(qsc_tls_signature_scheme sche
  *
  * \return Returns true if the scheme is an ML-DSA variant.
  */
-QSC_EXPORT_API bool qsc_tls_signature_scheme_is_mldsa(qsc_tls_signature_scheme scheme);
+QSC_EXPORT_API bool qsc_tls_signature_scheme_is_dilithium(qsc_tls_signature_scheme scheme);
 
 /**
  * \brief Get the private key size associated with a TLS signature scheme.

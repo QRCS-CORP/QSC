@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-EXT-CBMC-CONTROL-001",
+  "subject_id": "AES",
+  "description": "qsa_cbmc_positive",
+  "discipline": "cbmc",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_cbmc_positive",
+      "discipline": "cbmc",
+      "profile": "scalar/HKDF",
+      "result": "control_qualified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:31.490376+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "tool_version": "6.8.0",
+        "scope": "Fixed-length alternate HBA-HKDF encryption and disposal; arbitrary key, AAD and message bytes; no customization.",
+        "controls_qualified": true,
+        "global_unwind": 272,
+        "unwindset": {
+          "qsc_memutils_secure_erase.0": 497,
+          "qsa_cbmc_is_zero.0": 497,
+          "qsc_hkdf256_expand.0": 3,
+          "qsc_hkdf256_expand.1": 3,
+          "qsc_sha256_update.0": 3
+        },
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "65cdcb849cea2cd6def554fd0738fb2127f14e5e62b92739bafefcfe155ac3e0",
+        "runner_sha256": "9bd8c83a000abb55815987c51a4c7514758a1c0b486294eb271d24074d639a33"
+      },
+      "raw_result": "Components/AES/Results/Primary/16471050587/qsa-cbmc/results.json",
+      "artifact_id": 16471050587,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16471050587/qsa-cbmc/QSC-AES-EXT-CBMC-CONTROL-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/cbmc_retry.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/cbmc_retry.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_hkdf_cbmc.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSC-AES-EXT-CBMC-CONTROL-001.log",
+        "stderr": "QSC-AES-EXT-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 13967,
+        "successful_properties": 13966,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Extensions/AES/aes_hkdf_cbmc.c",
+              "function": "qsa_cbmc_positive",
+              "line": "69",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "stderr": "Components/AES/Results/Primary/16471050587/qsa-cbmc/QSC-AES-EXT-CBMC-CONTROL-001.stderr"
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

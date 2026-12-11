@@ -82,7 +82,7 @@ QSC_CPLUSPLUS_ENABLED_START
  *
  * \return Returns true if the test completed successfully; otherwise returns false.
  */
-bool x509_stage4b_mldsa_spki_roundtrip(void);
+bool x509_stage4b_dilithium_spki_roundtrip(void);
 
 /*!
  * \brief Test ML-DSA CSR round-trip encoding and verification.
@@ -93,7 +93,7 @@ bool x509_stage4b_mldsa_spki_roundtrip(void);
  *
  * \return Returns true if the test completed successfully; otherwise returns false.
  */
-bool x509_stage4b_mldsa_csr_roundtrip(void);
+bool x509_stage4b_dilithium_csr_roundtrip(void);
 
 /*!
  * \brief Test rejection of a tampered ML-DSA CSR.
@@ -105,7 +105,7 @@ bool x509_stage4b_mldsa_csr_roundtrip(void);
  *
  * \return Returns true if the tampered CSR is correctly rejected; otherwise returns false.
  */
-bool x509_stage4b_mldsa_csr_tamper_reject(void);
+bool x509_stage4b_dilithium_csr_tamper_reject(void);
 
 /*!
  * \brief Test ML-DSA certificate chain verification.
@@ -117,7 +117,7 @@ bool x509_stage4b_mldsa_csr_tamper_reject(void);
  *
  * \return Returns true if the chain verification test completed successfully; otherwise returns false.
  */
-bool x509_stage4b_mldsa_chain_verify(void);
+bool x509_stage4b_dilithium_chain_verify(void);
 
 /*!
  * \brief Test rejection of ML-KEM keys in CA signing roles.
@@ -165,7 +165,7 @@ bool x509_stage4b_pqc_key_usage_profiles(void);
  *
  * \return Returns true if the test completed successfully; otherwise returns false.
  */
-bool x509_stage4b_mldsa_pkcs8_roundtrip_and_match(void);
+bool x509_stage4b_dilithium_pkcs8_roundtrip_and_match(void);
 
 /*!
  * \brief Test RFC 9881 ML-DSA private-key encodings.
@@ -177,7 +177,7 @@ bool x509_stage4b_mldsa_pkcs8_roundtrip_and_match(void);
  *
  * \return Returns true if the RFC 9881 private-key tests complete successfully; otherwise returns false.
  */
-bool x509_stage4b_mldsa_rfc9881_private_key_formats(void);
+bool x509_stage4b_dilithium_rfc9881_private_key_formats(void);
 
 /*!
  * \brief Test RFC 9935 ML-KEM private-key encodings.

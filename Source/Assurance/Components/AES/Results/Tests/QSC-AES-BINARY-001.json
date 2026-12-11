@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-BINARY-001",
+  "subject_id": "AES",
+  "description": "binary qualification",
+  "discipline": "binary",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "binary qualification",
+      "discipline": "binary",
+      "profile": "core/scalar",
+      "result": "extracted_review_pending",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "546e9f2d2658971080135ae85891d9578f223acf",
+        "workflow_run_id": "48461717546",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T03:07:29.355419+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/results.json",
+      "artifact_id": 16361454165,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_initialize.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_dispose.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_ecb_encrypt_block.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_ecb_decrypt_block.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_ecb_encrypt_blocks.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_ecb_decrypt_blocks.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_cbc_encrypt.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_cbc_decrypt.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_cbc_encrypt_block.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_cbc_decrypt_block.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_pkcs7_add_padding.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_pkcs7_padding_length.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_ctrbe_transform.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_ctrle_transform.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm128_initialize.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm128_set_associated.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm128_encrypt.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm128_decrypt.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm128_transform.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm128_dispose.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm256_initialize.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm256_set_associated.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm256_encrypt.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm256_decrypt.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm256_transform.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_gcm256_dispose.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_hba256_initialize.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_hba256_set_associated.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_hba256_transform.log",
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/binary-qsc_aes_hba256_dispose.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Components/AES/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/.github/workflows/assurance-aes.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Components/AES/Harness/aes_qualification.c"
+      },
+      "observation": {
+        "status": "extracted_review_pending",
+        "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+        "binary_sha256": "6b96f0624a7b0a273da3a263b9a44c00e0f7044971260cffbd14e1163917b11e",
+        "cases": [
+          {
+            "id": "QSC-AES-FUNC-001",
+            "name": "AES-128 ecb independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-002",
+            "name": "AES-128 cbcblock independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-003",
+            "name": "AES-128 cbc independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-004",
+            "name": "AES-128 ctrbe independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-005",
+            "name": "AES-128 ctrle independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-006",
+            "name": "AES-128 gcm independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-007",
+            "name": "AES-256 ecb independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-008",
+            "name": "AES-256 cbcblock independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-009",
+            "name": "AES-256 cbc independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-010",
+            "name": "AES-256 ctrbe independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-011",
+            "name": "AES-256 ctrle independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-012",
+            "name": "AES-256 gcm independent reference",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-013",
+            "name": "HBA-256 CEX known-answer and authentication",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-AES-FUNC-014",
+            "name": "PKCS#7 valid and invalid padding",
+            "result": "pass"
+          }
+        ],
+        "symbols": [
+          {
+            "symbol": "qsc_aes_initialize",
+            "status": "disassembled",
+            "instruction_count": 65,
+            "log": "binary-qsc_aes_initialize.log"
+          },
+          {
+            "symbol": "qsc_aes_dispose",
+            "status": "disassembled",
+            "instruction_count": 14,
+            "log": "binary-qsc_aes_dispose.log"
+          },
+          {
+            "symbol": "qsc_aes_ecb_encrypt_block",
+            "status": "disassembled",
+            "instruction_count": 12,
+            "log": "binary-qsc_aes_ecb_encrypt_block.log"
+          },
+          {
+            "symbol": "qsc_aes_ecb_decrypt_block",
+            "status": "disassembled",
+            "instruction_count": 12,
+            "log": "binary-qsc_aes_ecb_decrypt_block.log"
+          },
+          {
+            "symbol": "qsc_aes_ecb_encrypt_blocks",
+            "status": "disassembled",
+            "instruction_count": 15,
+            "log": "binary-qsc_aes_ecb_encrypt_blocks.log"
+          },
+          {
+            "symbol": "qsc_aes_ecb_decrypt_blocks",
+            "status": "disassembled",
+            "instruction_count": 15,
+            "log": "binary-qsc_aes_ecb_decrypt_blocks.log"
+          },
+          {
+            "symbol": "qsc_aes_cbc_encrypt",
+            "status": "disassembled",
+            "instruction_count": 211,
+            "log": "binary-qsc_aes_cbc_encrypt.log"
+          },
+          {
+            "symbol": "qsc_aes_cbc_decrypt",
+            "status": "disassembled",
+            "instruction_count": 207,
+            "log": "binary-qsc_aes_cbc_decrypt.log"
+          },
+          {
+            "symbol": "qsc_aes_cbc_encrypt_block",
+            "status": "disassembled",
+            "instruction_count": 33,
+            "log": "binary-qsc_aes_cbc_encrypt_block.log"
+          },
+          {
+            "symbol": "qsc_aes_cbc_decrypt_block",
+            "status": "disassembled",
+            "instruction_count": 56,
+            "log": "binary-qsc_aes_cbc_decrypt_block.log"
+          },
+          {
+            "symbol": "qsc_pkcs7_add_padding",
+            "status": "disassembled",
+            "instruction_count": 12,
+            "log": "binary-qsc_pkcs7_add_padding.log"
+          },
+          {
+            "symbol": "qsc_pkcs7_padding_length",
+            "status": "disassembled",
+            "instruction_count": 37,
+            "log": "binary-qsc_pkcs7_padding_length.log"
+          },
+          {
+            "symbol": "qsc_aes_ctrbe_transform",
+            "status": "disassembled",
+            "instruction_count": 137,
+            "log": "binary-qsc_aes_ctrbe_transform.log"
+          },
+          {
+            "symbol": "qsc_aes_ctrle_transform",
+            "status": "disassembled",
+            "instruction_count": 18,
+            "log": "binary-qsc_aes_ctrle_transform.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm128_initialize",
+            "status": "disassembled",
+            "instruction_count": 130,
+            "log": "binary-qsc_aes_gcm128_initialize.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm128_set_associated",
+            "status": "disassembled",
+            "instruction_count": 35,
+            "log": "binary-qsc_aes_gcm128_set_associated.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm128_encrypt",
+            "status": "disassembled",
+            "instruction_count": 17,
+            "log": "binary-qsc_aes_gcm128_encrypt.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm128_decrypt",
+            "status": "disassembled",
+            "instruction_count": 18,
+            "log": "binary-qsc_aes_gcm128_decrypt.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm128_transform",
+            "status": "disassembled",
+            "instruction_count": 42,
+            "log": "binary-qsc_aes_gcm128_transform.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm128_dispose",
+            "status": "disassembled",
+            "instruction_count": 6,
+            "log": "binary-qsc_aes_gcm128_dispose.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm256_initialize",
+            "status": "disassembled",
+            "instruction_count": 131,
+            "log": "binary-qsc_aes_gcm256_initialize.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm256_set_associated",
+            "status": "disassembled",
+            "instruction_count": 35,
+            "log": "binary-qsc_aes_gcm256_set_associated.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm256_encrypt",
+            "status": "disassembled",
+            "instruction_count": 17,
+            "log": "binary-qsc_aes_gcm256_encrypt.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm256_decrypt",
+            "status": "disassembled",
+            "instruction_count": 18,
+            "log": "binary-qsc_aes_gcm256_decrypt.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm256_transform",
+            "status": "disassembled",
+            "instruction_count": 42,
+            "log": "binary-qsc_aes_gcm256_transform.log"
+          },
+          {
+            "symbol": "qsc_aes_gcm256_dispose",
+            "status": "disassembled",
+            "instruction_count": 6,
+            "log": "binary-qsc_aes_gcm256_dispose.log"
+          },
+          {
+            "symbol": "qsc_aes_hba256_initialize",
+            "status": "disassembled",
+            "instruction_count": 172,
+            "log": "binary-qsc_aes_hba256_initialize.log"
+          },
+          {
+            "symbol": "qsc_aes_hba256_set_associated",
+            "status": "disassembled",
+            "instruction_count": 55,
+            "log": "binary-qsc_aes_hba256_set_associated.log"
+          },
+          {
+            "symbol": "qsc_aes_hba256_transform",
+            "status": "disassembled",
+            "instruction_count": 118,
+            "log": "binary-qsc_aes_hba256_transform.log"
+          },
+          {
+            "symbol": "qsc_aes_hba256_dispose",
+            "status": "disassembled",
+            "instruction_count": 27,
+            "log": "binary-qsc_aes_hba256_dispose.log"
+          }
+        ],
+        "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

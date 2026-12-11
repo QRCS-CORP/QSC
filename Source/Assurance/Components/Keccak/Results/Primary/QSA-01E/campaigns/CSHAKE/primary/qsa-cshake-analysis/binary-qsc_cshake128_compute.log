@@ -1,0 +1,162 @@
+
+/home/runner/work/_temp/qsa-cshake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000009cb0 <qsc_cshake128_compute>:
+    9cb0:	f3 0f 1e fa          	endbr64
+    9cb4:	41 57                	push   %r15
+    9cb6:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    9cba:	41 56                	push   %r14
+    9cbc:	41 55                	push   %r13
+    9cbe:	41 54                	push   %r12
+    9cc0:	55                   	push   %rbp
+    9cc1:	48 89 d5             	mov    %rdx,%rbp
+    9cc4:	53                   	push   %rbx
+    9cc5:	48 81 ec 68 02 00 00 	sub    $0x268,%rsp
+    9ccc:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    9cd5:	48 89 84 24 58 02 00 00 	mov    %rax,0x258(%rsp)
+    9cdd:	48 8b 84 24 a0 02 00 00 	mov    0x2a0(%rsp),%rax
+    9ce5:	0f 29 84 24 b0 01 00 00 	movaps %xmm0,0x1b0(%rsp)
+    9ced:	48 c7 84 24 50 02 00 00 00 00 00 00 	movq   $0x0,0x250(%rsp)
+    9cf9:	0f 29 84 24 c0 01 00 00 	movaps %xmm0,0x1c0(%rsp)
+    9d01:	0f 29 84 24 d0 01 00 00 	movaps %xmm0,0x1d0(%rsp)
+    9d09:	0f 29 84 24 e0 01 00 00 	movaps %xmm0,0x1e0(%rsp)
+    9d11:	0f 29 84 24 f0 01 00 00 	movaps %xmm0,0x1f0(%rsp)
+    9d19:	0f 29 84 24 00 02 00 00 	movaps %xmm0,0x200(%rsp)
+    9d21:	0f 29 84 24 10 02 00 00 	movaps %xmm0,0x210(%rsp)
+    9d29:	0f 29 84 24 20 02 00 00 	movaps %xmm0,0x220(%rsp)
+    9d31:	0f 29 84 24 30 02 00 00 	movaps %xmm0,0x230(%rsp)
+    9d39:	0f 29 84 24 40 02 00 00 	movaps %xmm0,0x240(%rsp)
+    9d41:	48 85 ff             	test   %rdi,%rdi
+    9d44:	74 15                	je     9d5b <qsc_cshake128_compute+0xab>
+    9d46:	48 85 d2             	test   %rdx,%rdx
+    9d49:	74 10                	je     9d5b <qsc_cshake128_compute+0xab>
+    9d4b:	48 89 fb             	mov    %rdi,%rbx
+    9d4e:	49 89 f6             	mov    %rsi,%r14
+    9d51:	4d 85 c0             	test   %r8,%r8
+    9d54:	75 32                	jne    9d88 <qsc_cshake128_compute+0xd8>
+    9d56:	4d 85 c9             	test   %r9,%r9
+    9d59:	74 2d                	je     9d88 <qsc_cshake128_compute+0xd8>
+    9d5b:	48 8b 84 24 58 02 00 00 	mov    0x258(%rsp),%rax
+    9d63:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    9d6c:	0f 85 d7 01 00 00    	jne    9f49 <qsc_cshake128_compute+0x299>
+    9d72:	48 81 c4 68 02 00 00 	add    $0x268,%rsp
+    9d79:	5b                   	pop    %rbx
+    9d7a:	5d                   	pop    %rbp
+    9d7b:	41 5c                	pop    %r12
+    9d7d:	41 5d                	pop    %r13
+    9d7f:	41 5e                	pop    %r14
+    9d81:	41 5f                	pop    %r15
+    9d83:	c3                   	ret
+    9d84:	0f 1f 40 00          	nopl   0x0(%rax)
+    9d88:	48 85 c0             	test   %rax,%rax
+    9d8b:	75 0b                	jne    9d98 <qsc_cshake128_compute+0xe8>
+    9d8d:	48 83 bc 24 a8 02 00 00 00 	cmpq   $0x0,0x2a8(%rsp)
+    9d96:	75 c3                	jne    9d5b <qsc_cshake128_compute+0xab>
+    9d98:	48 8b 94 24 a8 02 00 00 	mov    0x2a8(%rsp),%rdx
+    9da0:	4c 09 ca             	or     %r9,%rdx
+    9da3:	48 89 d6             	mov    %rdx,%rsi
+    9da6:	48 c1 ee 3d          	shr    $0x3d,%rsi
+    9daa:	75 af                	jne    9d5b <qsc_cshake128_compute+0xab>
+    9dac:	48 85 d2             	test   %rdx,%rdx
+    9daf:	0f 84 eb 00 00 00    	je     9ea0 <qsc_cshake128_compute+0x1f0>
+    9db5:	4c 8d 6c 24 10       	lea    0x10(%rsp),%r13
+    9dba:	ff b4 24 a8 02 00 00 	push   0x2a8(%rsp)
+    9dc1:	48 89 ea             	mov    %rbp,%rdx
+    9dc4:	be a8 00 00 00       	mov    $0xa8,%esi
+    9dc9:	50                   	push   %rax
+    9dca:	4c 89 ef             	mov    %r13,%rdi
+    9dcd:	e8 ae fd ff ff       	call   9b80 <qsc_cshake_initialize>
+    9dd2:	58                   	pop    %rax
+    9dd3:	5a                   	pop    %rdx
+    9dd4:	48 8d 84 24 d8 00 00 00 	lea    0xd8(%rsp),%rax
+    9ddc:	48 89 04 24          	mov    %rax,(%rsp)
+    9de0:	48 b8 31 0c c3 30 0c c3 30 0c 	movabs $0xc30c30c30c30c31,%rax
+    9dea:	4d 89 f7             	mov    %r14,%r15
+    9ded:	48 89 dd             	mov    %rbx,%rbp
+    9df0:	49 c1 ef 03          	shr    $0x3,%r15
+    9df4:	49 f7 e7             	mul    %r15
+    9df7:	49 89 d7             	mov    %rdx,%r15
+    9dfa:	49 89 d4             	mov    %rdx,%r12
+    9dfd:	49 81 fe a7 00 00 00 	cmp    $0xa7,%r14
+    9e04:	76 34                	jbe    9e3a <qsc_cshake128_compute+0x18a>
+    9e06:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+    9e10:	be 18 00 00 00       	mov    $0x18,%esi
+    9e15:	4c 89 ef             	mov    %r13,%rdi
+    9e18:	e8 23 7a ff ff       	call   1840 <qsc_keccak_permute_p1600c.part.0>
+    9e1d:	48 89 ef             	mov    %rbp,%rdi
+    9e20:	ba a8 00 00 00       	mov    $0xa8,%edx
+    9e25:	4c 89 ee             	mov    %r13,%rsi
+    9e28:	e8 f3 3e 00 00       	call   dd20 <qsc_memutils_copy>
+    9e2d:	48 81 c5 a8 00 00 00 	add    $0xa8,%rbp
+    9e34:	49 83 ec 01          	sub    $0x1,%r12
+    9e38:	75 d6                	jne    9e10 <qsc_cshake128_compute+0x160>
+    9e3a:	4c 89 f2             	mov    %r14,%rdx
+    9e3d:	4c 8d a4 24 b0 01 00 00 	lea    0x1b0(%rsp),%r12
+    9e45:	48 b8 31 0c c3 30 0c c3 30 0c 	movabs $0xc30c30c30c30c31,%rax
+    9e4f:	48 c1 ea 03          	shr    $0x3,%rdx
+    9e53:	48 f7 e2             	mul    %rdx
+    9e56:	48 8d 04 92          	lea    (%rdx,%rdx,4),%rax
+    9e5a:	48 8d 04 82          	lea    (%rdx,%rax,4),%rax
+    9e5e:	48 c1 e0 03          	shl    $0x3,%rax
+    9e62:	49 29 c6             	sub    %rax,%r14
+    9e65:	0f 85 9d 00 00 00    	jne    9f08 <qsc_cshake128_compute+0x258>
+    9e6b:	4c 89 e7             	mov    %r12,%rdi
+    9e6e:	be a8 00 00 00       	mov    $0xa8,%esi
+    9e73:	e8 e8 48 00 00       	call   e760 <qsc_memutils_secure_erase>
+    9e78:	4c 89 ef             	mov    %r13,%rdi
+    9e7b:	be c8 00 00 00       	mov    $0xc8,%esi
+    9e80:	e8 db 48 00 00       	call   e760 <qsc_memutils_secure_erase>
+    9e85:	48 8b 3c 24          	mov    (%rsp),%rdi
+    9e89:	be c8 00 00 00       	mov    $0xc8,%esi
+    9e8e:	e8 cd 48 00 00       	call   e760 <qsc_memutils_secure_erase>
+    9e93:	e9 c3 fe ff ff       	jmp    9d5b <qsc_cshake128_compute+0xab>
+    9e98:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    9ea0:	4c 8d 6c 24 10       	lea    0x10(%rsp),%r13
+    9ea5:	be c8 00 00 00       	mov    $0xc8,%esi
+    9eaa:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+    9eaf:	4c 89 ef             	mov    %r13,%rdi
+    9eb2:	e8 a9 48 00 00       	call   e760 <qsc_memutils_secure_erase>
+    9eb7:	48 8d 84 24 d8 00 00 00 	lea    0xd8(%rsp),%rax
+    9ebf:	be c8 00 00 00       	mov    $0xc8,%esi
+    9ec4:	48 89 c7             	mov    %rax,%rdi
+    9ec7:	48 89 04 24          	mov    %rax,(%rsp)
+    9ecb:	e8 90 48 00 00       	call   e760 <qsc_memutils_secure_erase>
+    9ed0:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+    9ed5:	48 89 ea             	mov    %rbp,%rdx
+    9ed8:	4c 89 ef             	mov    %r13,%rdi
+    9edb:	41 b9 18 00 00 00    	mov    $0x18,%r9d
+    9ee1:	41 b8 1f 00 00 00    	mov    $0x1f,%r8d
+    9ee7:	be a8 00 00 00       	mov    $0xa8,%esi
+    9eec:	48 c7 84 24 a0 01 00 00 00 00 00 00 	movq   $0x0,0x1a0(%rsp)
+    9ef8:	e8 d3 8b ff ff       	call   2ad0 <qsc_keccak_absorb>
+    9efd:	e9 de fe ff ff       	jmp    9de0 <qsc_cshake128_compute+0x130>
+    9f02:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    9f08:	4c 89 ef             	mov    %r13,%rdi
+    9f0b:	4c 8d a4 24 b0 01 00 00 	lea    0x1b0(%rsp),%r12
+    9f13:	be 18 00 00 00       	mov    $0x18,%esi
+    9f18:	e8 23 79 ff ff       	call   1840 <qsc_keccak_permute_p1600c.part.0>
+    9f1d:	4c 89 ee             	mov    %r13,%rsi
+    9f20:	4c 89 e7             	mov    %r12,%rdi
+    9f23:	ba a8 00 00 00       	mov    $0xa8,%edx
+    9f28:	e8 f3 3d 00 00       	call   dd20 <qsc_memutils_copy>
+    9f2d:	4b 8d 04 bf          	lea    (%r15,%r15,4),%rax
+    9f31:	4c 89 f2             	mov    %r14,%rdx
+    9f34:	4c 89 e6             	mov    %r12,%rsi
+    9f37:	49 8d 04 87          	lea    (%r15,%rax,4),%rax
+    9f3b:	48 8d 3c c3          	lea    (%rbx,%rax,8),%rdi
+    9f3f:	e8 dc 3d 00 00       	call   dd20 <qsc_memutils_copy>
+    9f44:	e9 22 ff ff ff       	jmp    9e6b <qsc_cshake128_compute+0x1bb>
+    9f49:	e8 d2 72 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

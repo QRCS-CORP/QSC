@@ -1,0 +1,375 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee",
+  "workflow_run_id": "48154865281",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-08T20:32:52.778839+00:00",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "backend": "scalar",
+  "hosted_runner": true,
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "gcc-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lscpu"
+      ],
+      "log": "processor.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/dudect",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "dudect-revision.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "-M",
+        "intel",
+        "--no-show-raw-insn",
+        "/home/runner/work/_temp/qsa01a-prior/release"
+      ],
+      "log": "retained-binary-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-lm",
+        "-o",
+        "/home/runner/work/_temp/qsa01a-timing/timing"
+      ],
+      "log": "timing-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/QSC-SHA3-TIMING-CONTROL-001.bin"
+      ],
+      "log": "QSC-SHA3-TIMING-CONTROL-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa01a-timing/QSC-SHA3-TIMING-CONTROL-002.bin"
+      ],
+      "log": "QSC-SHA3-TIMING-CONTROL-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa01a-timing/QSC-SHA3-TIMING-001.bin"
+      ],
+      "log": "QSC-SHA3-TIMING-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa01a-timing/QSC-SHA3-TIMING-002.bin"
+      ],
+      "log": "QSC-SHA3-TIMING-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/timing",
+        "4",
+        "/home/runner/work/_temp/qsa01a-timing/QSC-SHA3-TIMING-003.bin"
+      ],
+      "log": "QSC-SHA3-TIMING-003.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01a-timing/timing",
+        "5",
+        "/home/runner/work/_temp/qsa01a-timing/QSC-SHA3-TIMING-004.bin"
+      ],
+      "log": "QSC-SHA3-TIMING-004.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-SHA3-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload positive control",
+      "batches": 2,
+      "raw_class_counts": [
+        24980,
+        25009
+      ],
+      "selected_test_class_counts": [
+        23548,
+        22597
+      ],
+      "maximum_test_absolute_t": 225.2789447006249,
+      "leakage_detected": true,
+      "raw_trace": "QSC-SHA3-TIMING-CONTROL-001.bin",
+      "raw_trace_sha256": "e62770a3707031bfcc458e60ea57cc1dc6f3c0f711ffc36a623cb0b07641f205",
+      "status": "timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed-workload negative control",
+      "batches": 21,
+      "raw_class_counts": [
+        499931,
+        499849
+      ],
+      "selected_test_class_counts": [
+        491511,
+        491389
+      ],
+      "maximum_test_absolute_t": 1.591996540496603,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHA3-TIMING-CONTROL-002.bin",
+      "raw_trace_sha256": "b3bb0b284a3314d735e70dab872432a6188f4f673f2be8433a13333e4f386201",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-001",
+      "target": 2,
+      "name": "Compact Keccak-f[1600]",
+      "batches": 21,
+      "raw_class_counts": [
+        499931,
+        499849
+      ],
+      "selected_test_class_counts": [
+        499671,
+        499592
+      ],
+      "maximum_test_absolute_t": 1.296026329199137,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHA3-TIMING-001.bin",
+      "raw_trace_sha256": "ce461fe54c44b9e973d729fdf95208fe7d8c800f0a51eeae9b1de66a4a95504c",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-002",
+      "target": 3,
+      "name": "Unrolled Keccak-f[1600]",
+      "batches": 21,
+      "raw_class_counts": [
+        499931,
+        499849
+      ],
+      "selected_test_class_counts": [
+        499931,
+        499849
+      ],
+      "maximum_test_absolute_t": 1.8890586822797168,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHA3-TIMING-002.bin",
+      "raw_trace_sha256": "a258f6b65e763749c55f8a089d7d3dfb6b04f5fecde9585cac96618acab287cf",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-003",
+      "target": 4,
+      "name": "SHA3-256 32-byte input",
+      "batches": 21,
+      "raw_class_counts": [
+        499931,
+        499849
+      ],
+      "selected_test_class_counts": [
+        499931,
+        499849
+      ],
+      "maximum_test_absolute_t": 2.363352421862739,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHA3-TIMING-003.bin",
+      "raw_trace_sha256": "574496c0b8af3cc182ea2399d8fc8c3a1bee9cf77b582f62311a58f909fb7382",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-004",
+      "target": 5,
+      "name": "SHA3-256 257-byte input",
+      "batches": 21,
+      "raw_class_counts": [
+        499986,
+        499794
+      ],
+      "selected_test_class_counts": [
+        494523,
+        494266
+      ],
+      "maximum_test_absolute_t": 3.3720749229653433,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHA3-TIMING-004.bin",
+      "raw_trace_sha256": "dbdcfd3102545fc510a8c51e2187547b7e8cafeb82f1cdb9cc973554fb155ded",
+      "status": "no_timing_difference_detected"
+    }
+  ],
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48152572844,
+  "prior_artifact_id": 16211017859,
+  "measurement_policy": {
+    "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+    "seed": "0x243f6a8885a308d3",
+    "measurements_per_batch": 50000,
+    "maximum_batches": 21,
+    "warmup_batches": 1,
+    "tool_threshold": 10,
+    "repetitions": 1
+  },
+  "dudect_header_sha256": "3fb3b2bd7f9e17ae34b7c92518c1311c67342c56facc80da925d85f121b649da",
+  "harness_sha256": "73e3d3413e228a5194ebe5441b0f47e28df74d7afc05748f1e8318eaaefe65f5",
+  "binary_inventory": {
+    "status": "extracted_review_pending",
+    "binary_sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012",
+    "symbols": [
+      {
+        "symbol": "qsc_keccak_permute_p1600c.part.0",
+        "instruction_count": 639,
+        "transfer_count": 4,
+        "address_expression_count": 84
+      },
+      {
+        "symbol": "qsc_keccak_dispose",
+        "instruction_count": 16,
+        "transfer_count": 5,
+        "address_expression_count": 4
+      },
+      {
+        "symbol": "qsc_keccak_permute",
+        "instruction_count": 11,
+        "transfer_count": 5,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_keccak_permute_p1600c",
+        "instruction_count": 11,
+        "transfer_count": 5,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_keccak_permute_p1600u",
+        "instruction_count": 6062,
+        "transfer_count": 3,
+        "address_expression_count": 75
+      },
+      {
+        "symbol": "qsc_memutils_secure_erase",
+        "instruction_count": 14,
+        "transfer_count": 4,
+        "address_expression_count": 3
+      }
+    ]
+  },
+  "timing_binary_sha256": "cfa613059d54839aa25696ee1a85d33aa09e4b9a9df32015dd374acea4980470",
+  "logical_cpu": 0,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-SHA3-TIMING-001.bin": "ce461fe54c44b9e973d729fdf95208fe7d8c800f0a51eeae9b1de66a4a95504c",
+    "QSC-SHA3-TIMING-001.log": "afffc33749c7e60c51f7bf416954c2c848d46f5a31abd66c7768ad674df2c16c",
+    "QSC-SHA3-TIMING-002.bin": "a258f6b65e763749c55f8a089d7d3dfb6b04f5fecde9585cac96618acab287cf",
+    "QSC-SHA3-TIMING-002.log": "0428f3a91461c84aa48f6896f34a5de8056d497c006e9a200ec5c3af16410e18",
+    "QSC-SHA3-TIMING-003.bin": "574496c0b8af3cc182ea2399d8fc8c3a1bee9cf77b582f62311a58f909fb7382",
+    "QSC-SHA3-TIMING-003.log": "38f793009200191e959e40f13901fe3740493c03bc194d731b720e638f5bc3ef",
+    "QSC-SHA3-TIMING-004.bin": "dbdcfd3102545fc510a8c51e2187547b7e8cafeb82f1cdb9cc973554fb155ded",
+    "QSC-SHA3-TIMING-004.log": "7425cefcae1a78dcd661b57f196ccaa2158cdef5e2d67023d1cbe4d19f961c04",
+    "QSC-SHA3-TIMING-CONTROL-001.bin": "e62770a3707031bfcc458e60ea57cc1dc6f3c0f711ffc36a623cb0b07641f205",
+    "QSC-SHA3-TIMING-CONTROL-001.log": "68f81349d46f387ef79046576f10fdbc068292a53187b05fa100870ff2b0a4d7",
+    "QSC-SHA3-TIMING-CONTROL-002.bin": "b3bb0b284a3314d735e70dab872432a6188f4f673f2be8433a13333e4f386201",
+    "QSC-SHA3-TIMING-CONTROL-002.log": "8c62b54dba59c9dccb9d6b900c0c08ea522813d557fc62d284593af8f93344bf",
+    "binary-inventory.json": "21962bd0eae4c2347c26a3e37ee0f242df3245fc35adb694bd38f56f812c82fc",
+    "dudect-revision.log": "edc2c8b8d9f5601960e7dcc3ef8e9c91247bd3905dcb7e5bf1f038309bb1d64e",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "processor.log": "01ea3cf14dd1d056af683892e0c2719f82754335b6de3a2b55690465f5d89b35",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained-binary-disassembly.log": "425bbfbbf411d12e206a5dd6e323d11848dffe4d4e2d049afabbd9028ab1eacf",
+    "timing": "cfa613059d54839aa25696ee1a85d33aa09e4b9a9df32015dd374acea4980470",
+    "timing-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

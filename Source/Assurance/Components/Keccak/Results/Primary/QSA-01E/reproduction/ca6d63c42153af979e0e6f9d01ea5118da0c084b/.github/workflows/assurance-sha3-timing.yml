@@ -1,0 +1,45 @@
+name: QSA-01A GCC timing and binary review
+on:
+  push:
+    branches: ['assurance/qsa-01a-sha3']
+    paths:
+      - 'Assurance/Common/Runners/gcc_timing.py'
+      - 'Assurance/Components/SHA3/timing.json'
+      - 'Assurance/Components/SHA3/Harness/sha3_timing.c'
+      - '.github/workflows/assurance-sha3-timing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screening:
+    if: github.ref == 'refs/heads/assurance/qsa-01a-sha3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision GCC 14 and pinned dudect
+        run: |
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Retrieve exact previous analysis artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48152572844 --repo QRCS-CORP/QSC --name qsa01a-gcc-analysis-48152572844-1 --dir "$RUNNER_TEMP/qsa01a-prior"
+      - name: Execute timing and compiled-code evidence campaign
+        run: python3 Assurance/Common/Runners/gcc_timing.py Assurance/Components/SHA3/timing.json "$RUNNER_TEMP/qsa01a-timing" "$RUNNER_TEMP/qsa01a-prior" "$RUNNER_TEMP/dudect"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01a-gcc-timing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa01a-timing/
+          if-no-files-found: error

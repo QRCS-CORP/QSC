@@ -1,0 +1,16 @@
+{
+  "id": "QSC-CSHAKE-CBMC-CONTROL-002",
+  "entry": "qsa_cbmc_negative",
+  "expected": "verified",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "log": "QSC-CSHAKE-CBMC-CONTROL-002.log",
+  "unwind": 520,
+  "property_count": 4788,
+  "successful_properties": 4788,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "engine": "binsec",
+  "engine_version_requested": "0.11.3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+  "workflow_run_id": "48677226796",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-11T00:05:21.978617+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "defines": [
+    "QSC_HBA_HKDF_EXTENSION"
+  ],
+  "harness_sha256": "48d436a45ba8bcef6a2df717e38117f7fabdb0261475ae27f89b4f0a73d98677",
+  "status": "verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002
+    },
+    {
+      "argv": [
+        "binsec",
+        "-version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binsec-version.log",
+      "stderr": "binsec-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008
+    },
+    {
+      "argv": [
+        "z3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "z3-version.log",
+      "stderr": "z3-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gcc-version.log",
+      "stderr": "gcc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.115
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-fno-pie",
+        "-no-pie",
+        "-static",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-DQSC_HBA_HKDF_EXTENSION",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/Harness/aes_ct.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-build.log",
+      "stderr": "binary-build.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 3.324
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-disassembly.log",
+      "stderr": "binary-disassembly.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "argv": [
+        "readelf",
+        "-rW",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-relocations.log",
+      "stderr": "runtime-relocations.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.009
+    },
+    {
+      "argv": [
+        "nm",
+        "-S",
+        "--defined-only",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-symbols.log",
+      "stderr": "runtime-symbols.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032
+    },
+    {
+      "argv": [
+        "gdb",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gdb-version.log",
+      "stderr": "gdb-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.265
+    },
+    {
+      "argv": [
+        "gdb",
+        "--batch",
+        "--nx",
+        "--quiet",
+        "-ex",
+        "set disable-randomization off",
+        "-ex",
+        "set environment GLIBC_TUNABLES glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+        "-ex",
+        "start",
+        "-ex",
+        "source /home/runner/work/_temp/qsa-binsec/runtime-capture.py",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-capture.log",
+      "stderr": "runtime-capture.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.114
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-AES-EXT-CT-CONTROL-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-AES-EXT-CT-CONTROL-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-AES-EXT-CT-CONTROL-001.log",
+      "stderr": "QSC-AES-EXT-CT-CONTROL-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-AES-EXT-CT-CONTROL-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-AES-EXT-CT-CONTROL-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-AES-EXT-CT-CONTROL-002.log",
+      "stderr": "QSC-AES-EXT-CT-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-AES-EXT-CT-006.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-AES-EXT-CT-006.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-AES-EXT-CT-006.log",
+      "stderr": "QSC-AES-EXT-CT-006.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 1.819
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-AES-EXT-CT-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-AES-EXT-CT-CONTROL-001.ini",
+      "log": "QSC-AES-EXT-CT-CONTROL-001.log",
+      "stats": "QSC-AES-EXT-CT-CONTROL-001.toml"
+    },
+    {
+      "id": "QSC-AES-EXT-CT-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-AES-EXT-CT-CONTROL-002.ini",
+      "log": "QSC-AES-EXT-CT-CONTROL-002.log",
+      "stats": "QSC-AES-EXT-CT-CONTROL-002.toml"
+    },
+    {
+      "id": "QSC-AES-EXT-CT-006",
+      "entry": "qsa_ct_hba256",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-AES-EXT-CT-006.ini",
+      "log": "QSC-AES-EXT-CT-006.log",
+      "stats": "QSC-AES-EXT-CT-006.toml"
+    }
+  ],
+  "registered_targets": [
+    "QSC-AES-EXT-CT-006"
+  ],
+  "selected_targets": [
+    "QSC-AES-EXT-CT-006"
+  ],
+  "selection_scope": "complete",
+  "source_sha256": {
+    "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+    "sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "d578ad89426f590763d7f132561987465441dd2f0053d43e805f241aee2bf834",
+  "verification_scope": "Selected GCC scalar alternate HKDF/HMAC-SHA256 HBA encryption entry-to-halt, fixed public lengths and initialized non-RTM runtime/TLS model.",
+  "runtime_dispatch": {
+    "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "capture": "runtime-dispatch.json",
+    "captured_dispatch_slots": 22,
+    "captured_public_scalars": 9
+  },
+  "x86_64_abi": {
+    "fs_base": "0x0000600000000000",
+    "stack_guard_offset": "0x28",
+    "public_stack_guard": "0x7bd24f369ac81500",
+    "direction_flag": 0,
+    "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+  },
+  "target_workers": 1,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-AES-EXT-CT-006.ini": "0185f6ccc1b73c3105b8618ca7249009dbab1605538782b554df1831f60f1ccd",
+    "QSC-AES-EXT-CT-006.log": "c468f37e31f799d560c8185c7197d08f4dc86255a168d3ed81d07d50c0eeccf5",
+    "QSC-AES-EXT-CT-006.result.json": "4415c147bda8da742979edea482a09e9143fbbe0fcf2d5196940d08b5acb0047",
+    "QSC-AES-EXT-CT-006.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-AES-EXT-CT-006.toml": "8ace7cc151157350ac9f28c8f54f5ad73752e8a5ff11658cd04736af6d54afff",
+    "QSC-AES-EXT-CT-CONTROL-001.ini": "d2313002b8df962bec7666aa7a85ff5688ddc23e46bf383a49c9cec659c2a1be",
+    "QSC-AES-EXT-CT-CONTROL-001.log": "4bc5756ffeb624de4b4247ac80cccc4b374ac91c7a37f86ce1dc08000a21dacf",
+    "QSC-AES-EXT-CT-CONTROL-001.result.json": "b0a66c4cd1c472eb3b63a88f1d16e743d56c4c62ed1601e9b100d37c21b5ee30",
+    "QSC-AES-EXT-CT-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-AES-EXT-CT-CONTROL-001.toml": "593f90cae322e6c4c42441d4c0d5174d627cb466a15eba4459e50f31b3b21759",
+    "QSC-AES-EXT-CT-CONTROL-002.ini": "8bbda0065944973a8e06cb94748fc28e8abb8dd7c02b8bf65a412b558d5456ea",
+    "QSC-AES-EXT-CT-CONTROL-002.log": "796b1193fce94177bbdd3becb20c9d0b8b58c9403fe7854fa7b69f51278c067a",
+    "QSC-AES-EXT-CT-CONTROL-002.result.json": "2016b5593667aace127d78c052231161312411534bcd10dec12fb102dd87671c",
+    "QSC-AES-EXT-CT-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-AES-EXT-CT-CONTROL-002.toml": "551164a29b109c5e22a64d337a3ebb4153a0aa88e6f1318b973038470117dc40",
+    "binary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-disassembly.log": "c8839c49f9ed0a40c85cd8e60a57b81c2dc7ac97a05e43177d88ea8a915c56b3",
+    "binary-disassembly.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binsec-version.log": "273c9ad1a47c7dac068b49cb62d30efff13ef5a7a7412f3c3ddb102d4c269b93",
+    "binsec-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ct-verification": "d578ad89426f590763d7f132561987465441dd2f0053d43e805f241aee2bf834",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gdb-version.log": "ba629d43b60066f7f75fa61fd28746eabedfd1527ba5f40516d4057243583846",
+    "gdb-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-capture.log": "3fa97a5c586f23334d4a7cc8daffe6446abec63035e30dd621ac6e06e4d73c3f",
+    "runtime-capture.py": "aca38056800c44c529fd991caa5ae4affdca709d0b87a94c147ea0baa5e96c54",
+    "runtime-capture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-dispatch.json": "d1dafceac1d9716bff554ca81627b8db0b2fbfb8c7863503e8c9b0c8bf06b4cf",
+    "runtime-relocations.log": "d174f1a21da578b9780d495724efe313fff389f5fc485b1f0b85a0b67f40c7b2",
+    "runtime-relocations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-symbols.log": "9ed912dbe205d23b3b62101e658883eedf986c508fb642dae0add2e7c647503c",
+    "runtime-symbols.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "z3-version.log": "703d116fa674f2212151f3253e1325e3f94564d83e39b1870430a4df254bf5bd",
+    "z3-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

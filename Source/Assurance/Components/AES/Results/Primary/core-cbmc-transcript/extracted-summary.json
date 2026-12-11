@@ -1,0 +1,157 @@
+{
+  "origin": "Extracted JSON summary from supplied CI transcript, not raw solver result",
+  "summary": {
+    "status": "review_required",
+    "engine": "cbmc",
+    "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "tests": [
+      {
+        "id": "QSC-AES-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "log": "QSC-AES-CBMC-CONTROL-001.log",
+        "unwind": 520,
+        "property_count": 12189,
+        "successful_properties": 12188,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-CONTROL-002",
+        "entry": "qsa_cbmc_negative",
+        "expected": "verified",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-CONTROL-002.log",
+        "unwind": 520,
+        "property_count": 12189,
+        "successful_properties": 12189,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-001",
+        "entry": "qsa_cbmc_enc128",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-001.log",
+        "unwind": 520,
+        "property_count": 12412,
+        "successful_properties": 12412,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-002",
+        "entry": "qsa_cbmc_enc256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-002.log",
+        "unwind": 520,
+        "property_count": 12412,
+        "successful_properties": 12412,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-003",
+        "entry": "qsa_cbmc_ctr256",
+        "expected": "verified",
+        "status": "review_required",
+        "exit_code": 10,
+        "log": "QSC-AES-CBMC-003.log",
+        "unwind": 520,
+        "property_count": 12413,
+        "successful_properties": 12412,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-004",
+        "entry": "qsa_cbmc_cbc256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-004.log",
+        "unwind": 520,
+        "property_count": 12412,
+        "successful_properties": 12412,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-005",
+        "entry": "qsa_cbmc_gcm256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-005.log",
+        "unwind": 520,
+        "property_count": 12412,
+        "successful_properties": 12412,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-006",
+        "entry": "qsa_cbmc_hba256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-006.log",
+        "unwind": 520,
+        "property_count": 12412,
+        "successful_properties": 12412,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      {
+        "id": "QSC-AES-CBMC-007",
+        "entry": "qsa_cbmc_padding",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-007.log",
+        "unwind": 520,
+        "property_count": 12189,
+        "successful_properties": 12189,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      }
+    ],
+    "controls_qualified": true,
+    "assurance_commit": "07312b8e481356c3232349b3548f0f115d3c03b9",
+    "workflow_run_id": "48452823573"
+  }
+}

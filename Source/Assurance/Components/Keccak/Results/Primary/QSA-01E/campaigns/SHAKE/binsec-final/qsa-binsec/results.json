@@ -1,0 +1,511 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "engine": "binsec",
+  "engine_version_requested": "0.11.3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "64ab3584835dcc98be6668bca88056305e079153",
+  "workflow_run_id": "48390102440",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-09T19:55:14.598771+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "harness_sha256": "6157f953d8f789de339f3d2ed3c558ca639d44bf4dd0a763da1beb27e18dc881",
+  "status": "selected_verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "binsec",
+        "-version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binsec-version.log",
+      "stderr": "binsec-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008
+    },
+    {
+      "argv": [
+        "z3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "z3-version.log",
+      "stderr": "z3-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gcc-version.log",
+      "stderr": "gcc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.149
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-fno-pie",
+        "-no-pie",
+        "-static",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHAKE/Harness/shake_ct.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-build.log",
+      "stderr": "binary-build.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 2.77
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-disassembly.log",
+      "stderr": "binary-disassembly.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.114
+    },
+    {
+      "argv": [
+        "readelf",
+        "-rW",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-relocations.log",
+      "stderr": "runtime-relocations.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008
+    },
+    {
+      "argv": [
+        "nm",
+        "-S",
+        "--defined-only",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-symbols.log",
+      "stderr": "runtime-symbols.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032
+    },
+    {
+      "argv": [
+        "gdb",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gdb-version.log",
+      "stderr": "gdb-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.315
+    },
+    {
+      "argv": [
+        "gdb",
+        "--batch",
+        "--nx",
+        "--quiet",
+        "-ex",
+        "set disable-randomization off",
+        "-ex",
+        "set environment GLIBC_TUNABLES glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+        "-ex",
+        "start",
+        "-ex",
+        "source /home/runner/work/_temp/qsa-binsec/runtime-capture.py",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-capture.log",
+      "stderr": "runtime-capture.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.114
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-CONTROL-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-CONTROL-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-CONTROL-001.log",
+      "stderr": "QSC-SHAKE-CT-CONTROL-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-CONTROL-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-CONTROL-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-CONTROL-002.log",
+      "stderr": "QSC-SHAKE-CT-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-001.log",
+      "stderr": "QSC-SHAKE-CT-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.315
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-002.log",
+      "stderr": "QSC-SHAKE-CT-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.416
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-004.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-004.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-004.log",
+      "stderr": "QSC-SHAKE-CT-004.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.414
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-005.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-005.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-005.log",
+      "stderr": "QSC-SHAKE-CT-005.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.314
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-006.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHAKE-CT-006.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHAKE-CT-006.log",
+      "stderr": "QSC-SHAKE-CT-006.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.415
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-SHAKE-CT-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-CONTROL-001.ini",
+      "log": "QSC-SHAKE-CT-CONTROL-001.log",
+      "stats": "QSC-SHAKE-CT-CONTROL-001.toml"
+    },
+    {
+      "id": "QSC-SHAKE-CT-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-CONTROL-002.ini",
+      "log": "QSC-SHAKE-CT-CONTROL-002.log",
+      "stats": "QSC-SHAKE-CT-CONTROL-002.toml"
+    },
+    {
+      "id": "QSC-SHAKE-CT-001",
+      "entry": "qsa_ct_shake128_short",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-001.ini",
+      "log": "QSC-SHAKE-CT-001.log",
+      "stats": "QSC-SHAKE-CT-001.toml"
+    },
+    {
+      "id": "QSC-SHAKE-CT-002",
+      "entry": "qsa_ct_shake128_long",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-002.ini",
+      "log": "QSC-SHAKE-CT-002.log",
+      "stats": "QSC-SHAKE-CT-002.toml"
+    },
+    {
+      "id": "QSC-SHAKE-CT-004",
+      "entry": "qsa_ct_shake256_long",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-004.ini",
+      "log": "QSC-SHAKE-CT-004.log",
+      "stats": "QSC-SHAKE-CT-004.toml"
+    },
+    {
+      "id": "QSC-SHAKE-CT-005",
+      "entry": "qsa_ct_shake512_short",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-005.ini",
+      "log": "QSC-SHAKE-CT-005.log",
+      "stats": "QSC-SHAKE-CT-005.toml"
+    },
+    {
+      "id": "QSC-SHAKE-CT-006",
+      "entry": "qsa_ct_shake512_long",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHAKE-CT-006.ini",
+      "log": "QSC-SHAKE-CT-006.log",
+      "stats": "QSC-SHAKE-CT-006.toml"
+    }
+  ],
+  "registered_targets": [
+    "QSC-SHAKE-CT-001",
+    "QSC-SHAKE-CT-002",
+    "QSC-SHAKE-CT-003",
+    "QSC-SHAKE-CT-004",
+    "QSC-SHAKE-CT-005",
+    "QSC-SHAKE-CT-006",
+    "QSC-SHAKE-CT-007"
+  ],
+  "selected_targets": [
+    "QSC-SHAKE-CT-001",
+    "QSC-SHAKE-CT-002",
+    "QSC-SHAKE-CT-004",
+    "QSC-SHAKE-CT-005",
+    "QSC-SHAKE-CT-006"
+  ],
+  "selection_scope": "subset",
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "9f565603818fdc117affe37da7f681196f4aa2342a7d91761315e34f23f12092",
+  "verification_scope": "Dedicated GCC scalar executable with actual initialized static glibc dispatch slots and public x86 runtime scalars captured at main; restricted CPU feature profile; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational execution from named entry to halt; concrete disjoint TLS region and shared initialized public stack guard; SysV direction flag clear; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+  "runtime_dispatch": {
+    "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "capture": "runtime-dispatch.json",
+    "captured_dispatch_slots": 22,
+    "captured_public_scalars": 9
+  },
+  "x86_64_abi": {
+    "fs_base": "0x0000600000000000",
+    "stack_guard_offset": "0x28",
+    "public_stack_guard": "0x7bd24f369ac81500",
+    "direction_flag": 0,
+    "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+  },
+  "target_workers": 2,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-SHAKE-CT-001.ini": "dccdf806845abcca73e524a5f532329149235ba7d87093ea0dd40c84a6c666c7",
+    "QSC-SHAKE-CT-001.log": "4d41c3e19e6fbd2017c098f81a675f408d3dc7633f334d4285078053acc0fa60",
+    "QSC-SHAKE-CT-001.result.json": "e9111f7a22cd6292ddadbfd3c39a1d493a6ebfa057f28c71d0210fcbd6dd25f6",
+    "QSC-SHAKE-CT-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-001.toml": "b7553f270e8955c3a6162906cce862527a446ae1612003ff9ba40c0d2721fa6c",
+    "QSC-SHAKE-CT-002.ini": "bc153d49ed26804ad266db8ab3ad44087b62d4c37b9f15f7b3045d3f6ab1fcbd",
+    "QSC-SHAKE-CT-002.log": "dcd1fdf821dd8a8596db7ae435520668599b9c677aa449d95bc606338b5e5cea",
+    "QSC-SHAKE-CT-002.result.json": "e38a13fdd5a002a0e9746154f19730512814b788e4396645d332907ee9bf70f6",
+    "QSC-SHAKE-CT-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-002.toml": "d95cdb8dfdbde7dac65d250e8cbf68d39e1e2cdcb1f7d9fff98561bf8ca9f36d",
+    "QSC-SHAKE-CT-004.ini": "c207b5e07ca1657d5e3a5ed238dbbd7cac953d8ef969f7b48ff258b88e25e3a0",
+    "QSC-SHAKE-CT-004.log": "cd5a231c93eea943a12e36439dda7b31fb1186feba435316886b9164f9261924",
+    "QSC-SHAKE-CT-004.result.json": "f71e2a514bbcb616a82c554050286d46ffad7ad13487200bf3d9f74522b7973e",
+    "QSC-SHAKE-CT-004.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-004.toml": "5782f42bd9bbd1a4adfe7070e1f4cabdaeb02be2ae453b7ec1f408eaa4e98288",
+    "QSC-SHAKE-CT-005.ini": "ab578296f1766312bcfec63d624c0a4c468df1868d58a7648a1dbfb7d2e009e9",
+    "QSC-SHAKE-CT-005.log": "eeac7efc43c089386b8422845edc0e4827dc201e472ffb83c7f74c7ad8ba0fe2",
+    "QSC-SHAKE-CT-005.result.json": "9ef4f98bb35602b18a60efc813ffe4b9336b35e126ea47ba2960d5110678e639",
+    "QSC-SHAKE-CT-005.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-005.toml": "9a3aca1091aa895ed2b35f812c88768c7016b432fa13b369dabb065cdde9343e",
+    "QSC-SHAKE-CT-006.ini": "c51165a960d87d22726f66b083b875b98376b0af93a55d64e853ed07180b6a15",
+    "QSC-SHAKE-CT-006.log": "34b46a2eeef055d45bf6b0fd29d8ede507fe603b52577a525caa061229959afe",
+    "QSC-SHAKE-CT-006.result.json": "b8de7ccbfbc5f801a67c471362fd2931f46b50d146a4221f063755c873b28620",
+    "QSC-SHAKE-CT-006.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-006.toml": "030b1837eaa253ab10e34986accc2296cbf33800d3c1a8d1da8362cbfa42a20e",
+    "QSC-SHAKE-CT-CONTROL-001.ini": "e18154bca14ae9c7fe736ff704c63a2eb98d8570443683e09faacea0b7c67fc2",
+    "QSC-SHAKE-CT-CONTROL-001.log": "c3b18c4d920fb3e4ee068e03f6682eb7f1ff846e5ce7beade7a13d468ed19341",
+    "QSC-SHAKE-CT-CONTROL-001.result.json": "e1140da2634a416c958af8c26fda0798dc17c9e9790c9d928cf474b78efc929d",
+    "QSC-SHAKE-CT-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-CONTROL-001.toml": "6f795f5a886247c20dad7329db268850f8df7751e4291cd21ddbf2c0c6203778",
+    "QSC-SHAKE-CT-CONTROL-002.ini": "6adb00e0aabe24b6dacebb32df9cdbf948afb6660f004c32553a389ef85a7884",
+    "QSC-SHAKE-CT-CONTROL-002.log": "796b1193fce94177bbdd3becb20c9d0b8b58c9403fe7854fa7b69f51278c067a",
+    "QSC-SHAKE-CT-CONTROL-002.result.json": "f987f8229d535de04a801425a30ed9a9a47356500c35b87b4760258fca79ab13",
+    "QSC-SHAKE-CT-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHAKE-CT-CONTROL-002.toml": "d770ec7eaaa0219f6d669223f9dc9ce63ee0ad57659c57da0346679b5136d870",
+    "binary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-disassembly.log": "157f931dff2ede17cdd05bbe0698d2fe98cbdaa2594d56a307617ebd83bfb220",
+    "binary-disassembly.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binsec-version.log": "273c9ad1a47c7dac068b49cb62d30efff13ef5a7a7412f3c3ddb102d4c269b93",
+    "binsec-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ct-verification": "9f565603818fdc117affe37da7f681196f4aa2342a7d91761315e34f23f12092",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gdb-version.log": "ba629d43b60066f7f75fa61fd28746eabedfd1527ba5f40516d4057243583846",
+    "gdb-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-capture.log": "106c4b016319a3070686234cb8b33d5a4c9c7348d4b93f9101416699c34ccbf3",
+    "runtime-capture.py": "1b0fda3ca8b00b741e0e8e1570093cab93c001996ba5115cab79de32ae7244e9",
+    "runtime-capture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-dispatch.json": "fa45bdb281229f929914335a4ca8fe8e84d6b43774def0ea228cd6f65b0c83f4",
+    "runtime-relocations.log": "c7ed455540f73bde792f909b8a060e1efeb6b777002f0a4a29de685350d3b4cb",
+    "runtime-relocations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-symbols.log": "3726936181192b11cda931755e3aca455e8b56c9e72bec2b857bc7e2ae20cb10",
+    "runtime-symbols.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "z3-version.log": "703d116fa674f2212151f3253e1325e3f94564d83e39b1870430a4df254bf5bd",
+    "z3-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

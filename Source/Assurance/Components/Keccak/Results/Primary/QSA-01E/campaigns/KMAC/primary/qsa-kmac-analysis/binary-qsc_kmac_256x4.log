@@ -1,0 +1,181 @@
+
+/home/runner/work/_temp/qsa-kmac-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000bf20 <qsc_kmac_256x4>:
+    bf20:	f3 0f 1e fa          	endbr64
+    bf24:	41 57                	push   %r15
+    bf26:	41 56                	push   %r14
+    bf28:	41 55                	push   %r13
+    bf2a:	41 54                	push   %r12
+    bf2c:	55                   	push   %rbp
+    bf2d:	53                   	push   %rbx
+    bf2e:	4c 89 c3             	mov    %r8,%rbx
+    bf31:	4d 89 c8             	mov    %r9,%r8
+    bf34:	48 83 ec 68          	sub    $0x68,%rsp
+    bf38:	48 89 4c 24 28       	mov    %rcx,0x28(%rsp)
+    bf3d:	48 8b 8c 24 f8 00 00 00 	mov    0xf8(%rsp),%rcx
+    bf45:	48 89 74 24 18       	mov    %rsi,0x18(%rsp)
+    bf4a:	4c 8b 8c 24 b8 00 00 00 	mov    0xb8(%rsp),%r9
+    bf52:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+    bf57:	48 8b 8c 24 00 01 00 00 	mov    0x100(%rsp),%rcx
+    bf5f:	48 89 54 24 20       	mov    %rdx,0x20(%rsp)
+    bf64:	48 8b ac 24 e0 00 00 00 	mov    0xe0(%rsp),%rbp
+    bf6c:	48 89 4c 24 10       	mov    %rcx,0x10(%rsp)
+    bf71:	4c 8b a4 24 a0 00 00 00 	mov    0xa0(%rsp),%r12
+    bf79:	4c 8b b4 24 a8 00 00 00 	mov    0xa8(%rsp),%r14
+    bf81:	48 8b 84 24 b0 00 00 00 	mov    0xb0(%rsp),%rax
+    bf89:	48 8b b4 24 c0 00 00 00 	mov    0xc0(%rsp),%rsi
+    bf91:	4c 8b ac 24 c8 00 00 00 	mov    0xc8(%rsp),%r13
+    bf99:	4c 8b bc 24 d0 00 00 00 	mov    0xd0(%rsp),%r15
+    bfa1:	4c 8b 9c 24 d8 00 00 00 	mov    0xd8(%rsp),%r11
+    bfa9:	48 8b 94 24 e8 00 00 00 	mov    0xe8(%rsp),%rdx
+    bfb1:	4c 8b 94 24 f0 00 00 00 	mov    0xf0(%rsp),%r10
+    bfb9:	48 8b 8c 24 08 01 00 00 	mov    0x108(%rsp),%rcx
+    bfc1:	48 89 4c 24 30       	mov    %rcx,0x30(%rsp)
+    bfc6:	4c 89 c9             	mov    %r9,%rcx
+    bfc9:	48 09 e9             	or     %rbp,%rcx
+    bfcc:	48 09 d9             	or     %rbx,%rcx
+    bfcf:	48 c1 e9 3d          	shr    $0x3d,%rcx
+    bfd3:	74 13                	je     bfe8 <qsc_kmac_256x4+0xc8>
+    bfd5:	48 83 c4 68          	add    $0x68,%rsp
+    bfd9:	5b                   	pop    %rbx
+    bfda:	5d                   	pop    %rbp
+    bfdb:	41 5c                	pop    %r12
+    bfdd:	41 5d                	pop    %r13
+    bfdf:	41 5e                	pop    %r14
+    bfe1:	41 5f                	pop    %r15
+    bfe3:	c3                   	ret
+    bfe4:	0f 1f 40 00          	nopl   0x0(%rax)
+    bfe8:	48 85 ed             	test   %rbp,%rbp
+    bfeb:	0f 85 d7 00 00 00    	jne    c0c8 <qsc_kmac_256x4+0x1a8>
+    bff1:	4d 85 c0             	test   %r8,%r8
+    bff4:	74 df                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    bff6:	4d 85 e4             	test   %r12,%r12
+    bff9:	74 da                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    bffb:	4d 85 f6             	test   %r14,%r14
+    bffe:	74 d5                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c000:	48 85 c0             	test   %rax,%rax
+    c003:	74 d0                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c005:	48 85 d2             	test   %rdx,%rdx
+    c008:	74 cb                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c00a:	4d 85 d2             	test   %r10,%r10
+    c00d:	74 c6                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c00f:	48 83 7c 24 08 00    	cmpq   $0x0,0x8(%rsp)
+    c015:	74 be                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c017:	48 83 7c 24 10 00    	cmpq   $0x0,0x10(%rsp)
+    c01d:	74 b6                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c01f:	48 85 ff             	test   %rdi,%rdi
+    c022:	74 b1                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c024:	48 83 7c 24 18 00    	cmpq   $0x0,0x18(%rsp)
+    c02a:	74 a9                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c02c:	48 83 7c 24 20 00    	cmpq   $0x0,0x20(%rsp)
+    c032:	74 a1                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c034:	48 83 7c 24 28 00    	cmpq   $0x0,0x28(%rsp)
+    c03a:	74 99                	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c03c:	48 85 ed             	test   %rbp,%rbp
+    c03f:	0f 94 44 24 3f       	sete   0x3f(%rsp)
+    c044:	0f b6 4c 24 3f       	movzbl 0x3f(%rsp),%ecx
+    c049:	48 85 f6             	test   %rsi,%rsi
+    c04c:	0f 85 21 01 00 00    	jne    c173 <qsc_kmac_256x4+0x253>
+    c052:	84 c9                	test   %cl,%cl
+    c054:	0f 85 19 01 00 00    	jne    c173 <qsc_kmac_256x4+0x253>
+    c05a:	4d 85 ed             	test   %r13,%r13
+    c05d:	0f 85 d0 00 00 00    	jne    c133 <qsc_kmac_256x4+0x213>
+    c063:	80 7c 24 3f 00       	cmpb   $0x0,0x3f(%rsp)
+    c068:	0f 85 c5 00 00 00    	jne    c133 <qsc_kmac_256x4+0x213>
+    c06e:	4d 85 ff             	test   %r15,%r15
+    c071:	75 7e                	jne    c0f1 <qsc_kmac_256x4+0x1d1>
+    c073:	80 7c 24 3f 00       	cmpb   $0x0,0x3f(%rsp)
+    c078:	75 77                	jne    c0f1 <qsc_kmac_256x4+0x1d1>
+    c07a:	4d 85 db             	test   %r11,%r11
+    c07d:	75 0b                	jne    c08a <qsc_kmac_256x4+0x16a>
+    c07f:	80 7c 24 3f 00       	cmpb   $0x0,0x3f(%rsp)
+    c084:	0f 84 4b ff ff ff    	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c08a:	48 8b 4c 24 30       	mov    0x30(%rsp),%rcx
+    c08f:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    c094:	48 89 de             	mov    %rbx,%rsi
+    c097:	49 89 c0             	mov    %rax,%r8
+    c09a:	48 89 ac 24 a8 00 00 00 	mov    %rbp,0xa8(%rsp)
+    c0a2:	48 8b 7c 24 28       	mov    0x28(%rsp),%rdi
+    c0a7:	4c 89 9c 24 a0 00 00 00 	mov    %r11,0xa0(%rsp)
+    c0af:	48 83 c4 68          	add    $0x68,%rsp
+    c0b3:	5b                   	pop    %rbx
+    c0b4:	5d                   	pop    %rbp
+    c0b5:	41 5c                	pop    %r12
+    c0b7:	41 5d                	pop    %r13
+    c0b9:	41 5e                	pop    %r14
+    c0bb:	41 5f                	pop    %r15
+    c0bd:	e9 fe ec ff ff       	jmp    adc0 <qsc_kmac256_compute.part.0>
+    c0c2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    c0c8:	48 85 f6             	test   %rsi,%rsi
+    c0cb:	0f 84 04 ff ff ff    	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c0d1:	4d 85 ed             	test   %r13,%r13
+    c0d4:	0f 84 fb fe ff ff    	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c0da:	4d 85 ff             	test   %r15,%r15
+    c0dd:	0f 84 f2 fe ff ff    	je     bfd5 <qsc_kmac_256x4+0xb5>
+    c0e3:	4d 85 db             	test   %r11,%r11
+    c0e6:	0f 85 05 ff ff ff    	jne    bff1 <qsc_kmac_256x4+0xd1>
+    c0ec:	e9 e4 fe ff ff       	jmp    bfd5 <qsc_kmac_256x4+0xb5>
+    c0f1:	4c 89 5c 24 48       	mov    %r11,0x48(%rsp)
+    c0f6:	4d 89 f0             	mov    %r14,%r8
+    c0f9:	48 89 de             	mov    %rbx,%rsi
+    c0fc:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+    c101:	55                   	push   %rbp
+    c102:	41 57                	push   %r15
+    c104:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    c109:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+    c10e:	48 8b 7c 24 30       	mov    0x30(%rsp),%rdi
+    c113:	4c 89 4c 24 28       	mov    %r9,0x28(%rsp)
+    c118:	e8 a3 ec ff ff       	call   adc0 <qsc_kmac256_compute.part.0>
+    c11d:	58                   	pop    %rax
+    c11e:	5a                   	pop    %rdx
+    c11f:	4c 8b 5c 24 48       	mov    0x48(%rsp),%r11
+    c124:	48 8b 44 24 40       	mov    0x40(%rsp),%rax
+    c129:	4c 8b 4c 24 18       	mov    0x18(%rsp),%r9
+    c12e:	e9 47 ff ff ff       	jmp    c07a <qsc_kmac_256x4+0x15a>
+    c133:	4c 89 5c 24 50       	mov    %r11,0x50(%rsp)
+    c138:	48 89 de             	mov    %rbx,%rsi
+    c13b:	4d 89 e0             	mov    %r12,%r8
+    c13e:	4c 89 d2             	mov    %r10,%rdx
+    c141:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    c146:	55                   	push   %rbp
+    c147:	41 55                	push   %r13
+    c149:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    c14e:	48 8b 7c 24 28       	mov    0x28(%rsp),%rdi
+    c153:	4c 89 4c 24 50       	mov    %r9,0x50(%rsp)
+    c158:	e8 63 ec ff ff       	call   adc0 <qsc_kmac256_compute.part.0>
+    c15d:	59                   	pop    %rcx
+    c15e:	5e                   	pop    %rsi
+    c15f:	4c 8b 5c 24 50       	mov    0x50(%rsp),%r11
+    c164:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    c169:	4c 8b 4c 24 40       	mov    0x40(%rsp),%r9
+    c16e:	e9 fb fe ff ff       	jmp    c06e <qsc_kmac_256x4+0x14e>
+    c173:	4c 89 5c 24 50       	mov    %r11,0x50(%rsp)
+    c178:	4c 89 54 24 58       	mov    %r10,0x58(%rsp)
+    c17d:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    c182:	55                   	push   %rbp
+    c183:	56                   	push   %rsi
+    c184:	48 8b 4c 24 40       	mov    0x40(%rsp),%rcx
+    c189:	48 89 de             	mov    %rbx,%rsi
+    c18c:	4c 89 4c 24 50       	mov    %r9,0x50(%rsp)
+    c191:	e8 2a ec ff ff       	call   adc0 <qsc_kmac256_compute.part.0>
+    c196:	5f                   	pop    %rdi
+    c197:	41 58                	pop    %r8
+    c199:	4c 8b 54 24 58       	mov    0x58(%rsp),%r10
+    c19e:	4c 8b 5c 24 50       	mov    0x50(%rsp),%r11
+    c1a3:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    c1a8:	4c 8b 4c 24 40       	mov    0x40(%rsp),%r9
+    c1ad:	e9 a8 fe ff ff       	jmp    c05a <qsc_kmac_256x4+0x13a>
+
+Disassembly of section .fini:

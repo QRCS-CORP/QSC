@@ -1,0 +1,35 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000006f40 <qsc_aes_ctrle_transform>:
+    6f40:	f3 0f 1e fa          	endbr64
+    6f44:	48 85 ff             	test   %rdi,%rdi
+    6f47:	74 37                	je     6f80 <qsc_aes_ctrle_transform+0x40>
+    6f49:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    6f51:	74 2d                	je     6f80 <qsc_aes_ctrle_transform+0x40>
+    6f53:	48 83 bf 00 02 00 00 00 	cmpq   $0x0,0x200(%rdi)
+    6f5b:	74 23                	je     6f80 <qsc_aes_ctrle_transform+0x40>
+    6f5d:	48 85 d2             	test   %rdx,%rdx
+    6f60:	41 0f 95 c0          	setne  %r8b
+    6f64:	48 85 f6             	test   %rsi,%rsi
+    6f67:	0f 95 c0             	setne  %al
+    6f6a:	41 84 c0             	test   %al,%r8b
+    6f6d:	74 11                	je     6f80 <qsc_aes_ctrle_transform+0x40>
+    6f6f:	48 85 c9             	test   %rcx,%rcx
+    6f72:	74 0c                	je     6f80 <qsc_aes_ctrle_transform+0x40>
+    6f74:	e9 17 de ff ff       	jmp    4d90 <qsc_aes_ctrle_transform.part.0>
+    6f79:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    6f80:	c3                   	ret
+
+Disassembly of section .fini:

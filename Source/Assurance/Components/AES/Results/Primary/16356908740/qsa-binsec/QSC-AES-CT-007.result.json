@@ -1,0 +1,11 @@
+{
+  "id": "QSC-AES-CT-007",
+  "entry": "qsa_ct_padding",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-AES-CT-007.ini",
+  "log": "QSC-AES-CT-007.log",
+  "stats": "QSC-AES-CT-007.toml"
+}

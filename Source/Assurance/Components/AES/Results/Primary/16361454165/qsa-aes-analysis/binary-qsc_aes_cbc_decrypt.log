@@ -1,0 +1,224 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000007180 <qsc_aes_cbc_decrypt>:
+    7180:	f3 0f 1e fa          	endbr64
+    7184:	41 57                	push   %r15
+    7186:	41 56                	push   %r14
+    7188:	41 55                	push   %r13
+    718a:	41 54                	push   %r12
+    718c:	55                   	push   %rbp
+    718d:	53                   	push   %rbx
+    718e:	48 81 ec a8 04 00 00 	sub    $0x4a8,%rsp
+    7195:	64 48 8b 2c 25 28 00 00 00 	mov    %fs:0x28,%rbp
+    719e:	48 89 ac 24 98 04 00 00 	mov    %rbp,0x498(%rsp)
+    71a6:	48 89 d5             	mov    %rdx,%rbp
+    71a9:	48 85 ed             	test   %rbp,%rbp
+    71ac:	0f 84 3e 01 00 00    	je     72f0 <qsc_aes_cbc_decrypt+0x170>
+    71b2:	48 c7 45 00 00 00 00 00 	movq   $0x0,0x0(%rbp)
+    71ba:	48 89 ca             	mov    %rcx,%rdx
+    71bd:	48 85 c9             	test   %rcx,%rcx
+    71c0:	0f 84 2a 01 00 00    	je     72f0 <qsc_aes_cbc_decrypt+0x170>
+    71c6:	48 89 fb             	mov    %rdi,%rbx
+    71c9:	48 85 ff             	test   %rdi,%rdi
+    71cc:	0f 84 1e 01 00 00    	je     72f0 <qsc_aes_cbc_decrypt+0x170>
+    71d2:	49 89 f6             	mov    %rsi,%r14
+    71d5:	48 85 f6             	test   %rsi,%rsi
+    71d8:	0f 84 12 01 00 00    	je     72f0 <qsc_aes_cbc_decrypt+0x170>
+    71de:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    71e6:	0f 84 04 01 00 00    	je     72f0 <qsc_aes_cbc_decrypt+0x170>
+    71ec:	48 83 bf 00 02 00 00 00 	cmpq   $0x0,0x200(%rdi)
+    71f4:	0f 84 f6 00 00 00    	je     72f0 <qsc_aes_cbc_decrypt+0x170>
+    71fa:	49 83 f8 0f          	cmp    $0xf,%r8
+    71fe:	0f 86 ec 00 00 00    	jbe    72f0 <qsc_aes_cbc_decrypt+0x170>
+    7204:	4d 89 c7             	mov    %r8,%r15
+    7207:	41 83 e7 0f          	and    $0xf,%r15d
+    720b:	0f 85 df 00 00 00    	jne    72f0 <qsc_aes_cbc_decrypt+0x170>
+    7211:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    7215:	48 89 c8             	mov    %rcx,%rax
+    7218:	41 bd 10 00 00 00    	mov    $0x10,%r13d
+    721e:	0f 29 84 24 00 04 00 00 	movaps %xmm0,0x400(%rsp)
+    7226:	49 83 f8 40          	cmp    $0x40,%r8
+    722a:	0f 87 e9 00 00 00    	ja     7319 <qsc_aes_cbc_decrypt+0x199>
+    7230:	49 83 f8 10          	cmp    $0x10,%r8
+    7234:	74 64                	je     729a <qsc_aes_cbc_decrypt+0x11a>
+    7236:	4c 89 44 24 18       	mov    %r8,0x18(%rsp)
+    723b:	4b 8d 0c 07          	lea    (%r15,%r8,1),%rcx
+    723f:	49 89 d5             	mov    %rdx,%r13
+    7242:	4c 89 7c 24 08       	mov    %r15,0x8(%rsp)
+    7247:	4c 8d 24 0a          	lea    (%rdx,%rcx,1),%r12
+    724b:	49 89 cf             	mov    %rcx,%r15
+    724e:	48 89 6c 24 10       	mov    %rbp,0x10(%rsp)
+    7253:	4c 89 c5             	mov    %r8,%rbp
+    7256:	4c 89 e2             	mov    %r12,%rdx
+    7259:	4b 8d 34 3e          	lea    (%r14,%r15,1),%rsi
+    725d:	48 89 df             	mov    %rbx,%rdi
+    7260:	48 29 ea             	sub    %rbp,%rdx
+    7263:	48 29 ee             	sub    %rbp,%rsi
+    7266:	48 83 ed 10          	sub    $0x10,%rbp
+    726a:	e8 f1 f5 ff ff       	call   6860 <qsc_aes_cbc_decrypt_block>
+    726f:	48 83 fd 10          	cmp    $0x10,%rbp
+    7273:	77 e1                	ja     7256 <qsc_aes_cbc_decrypt+0xd6>
+    7275:	4c 8b 44 24 18       	mov    0x18(%rsp),%r8
+    727a:	4c 8b 7c 24 08       	mov    0x8(%rsp),%r15
+    727f:	48 8b 6c 24 10       	mov    0x10(%rsp),%rbp
+    7284:	49 83 e8 11          	sub    $0x11,%r8
+    7288:	49 83 e0 f0          	and    $0xfffffffffffffff0,%r8
+    728c:	4f 8d 7c 07 10       	lea    0x10(%r15,%r8,1),%r15
+    7291:	4b 8d 44 3d 00       	lea    0x0(%r13,%r15,1),%rax
+    7296:	4d 8d 6f 10          	lea    0x10(%r15),%r13
+    729a:	4c 8d a4 24 00 04 00 00 	lea    0x400(%rsp),%r12
+    72a2:	48 89 df             	mov    %rbx,%rdi
+    72a5:	48 89 c2             	mov    %rax,%rdx
+    72a8:	4c 89 e6             	mov    %r12,%rsi
+    72ab:	e8 b0 f5 ff ff       	call   6860 <qsc_aes_cbc_decrypt_block>
+    72b0:	4c 89 e7             	mov    %r12,%rdi
+    72b3:	e8 38 fe ff ff       	call   70f0 <qsc_pkcs7_padding_length>
+    72b8:	48 89 c3             	mov    %rax,%rbx
+    72bb:	48 85 c0             	test   %rax,%rax
+    72be:	0f 84 bd 01 00 00    	je     7481 <qsc_aes_cbc_decrypt+0x301>
+    72c4:	48 83 f8 0f          	cmp    $0xf,%rax
+    72c8:	0f 86 19 02 00 00    	jbe    74e7 <qsc_aes_cbc_decrypt+0x367>
+    72ce:	4d 89 ef             	mov    %r13,%r15
+    72d1:	49 29 df             	sub    %rbx,%r15
+    72d4:	4c 89 7d 00          	mov    %r15,0x0(%rbp)
+    72d8:	be 10 00 00 00       	mov    $0x10,%esi
+    72dd:	4c 89 e7             	mov    %r12,%rdi
+    72e0:	e8 fb df 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    72e5:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    72f0:	48 8b 84 24 98 04 00 00 	mov    0x498(%rsp),%rax
+    72f8:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    7301:	0f 85 f9 01 00 00    	jne    7500 <qsc_aes_cbc_decrypt+0x380>
+    7307:	48 81 c4 a8 04 00 00 	add    $0x4a8,%rsp
+    730e:	5b                   	pop    %rbx
+    730f:	5d                   	pop    %rbp
+    7310:	41 5c                	pop    %r12
+    7312:	41 5d                	pop    %r13
+    7314:	41 5e                	pop    %r14
+    7316:	41 5f                	pop    %r15
+    7318:	c3                   	ret
+    7319:	48 8d 74 24 40       	lea    0x40(%rsp),%rsi
+    731e:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+    7323:	45 31 ff             	xor    %r15d,%r15d
+    7326:	4c 8d a4 24 10 04 00 00 	lea    0x410(%rsp),%r12
+    732e:	48 89 4c 24 38       	mov    %rcx,0x38(%rsp)
+    7333:	4c 8d ac 24 50 04 00 00 	lea    0x450(%rsp),%r13
+    733b:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    7340:	e8 fb b1 ff ff       	call   2540 <aes_bitslice_prepare_keys>
+    7345:	4c 8b 44 24 10       	mov    0x10(%rsp),%r8
+    734a:	48 89 6c 24 30       	mov    %rbp,0x30(%rsp)
+    734f:	48 89 dd             	mov    %rbx,%rbp
+    7352:	48 8b 5c 24 38       	mov    0x38(%rsp),%rbx
+    7357:	49 8d 40 bf          	lea    -0x41(%r8),%rax
+    735b:	4c 89 44 24 38       	mov    %r8,0x38(%rsp)
+    7360:	48 89 c7             	mov    %rax,%rdi
+    7363:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    7368:	48 83 e7 c0          	and    $0xffffffffffffffc0,%rdi
+    736c:	48 89 7c 24 10       	mov    %rdi,0x10(%rsp)
+    7371:	48 83 c7 40          	add    $0x40,%rdi
+    7375:	48 89 7c 24 20       	mov    %rdi,0x20(%rsp)
+    737a:	48 8d bc 24 40 04 00 00 	lea    0x440(%rsp),%rdi
+    7382:	48 89 7c 24 18       	mov    %rdi,0x18(%rsp)
+    7387:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+    7390:	4a 8d 34 3b          	lea    (%rbx,%r15,1),%rsi
+    7394:	ba 40 00 00 00       	mov    $0x40,%edx
+    7399:	4c 89 e7             	mov    %r12,%rdi
+    739c:	e8 ff d4 00 00       	call   148a0 <qsc_memutils_copy>
+    73a1:	4c 8b 44 24 08       	mov    0x8(%rsp),%r8
+    73a6:	31 c9                	xor    %ecx,%ecx
+    73a8:	4c 89 ee             	mov    %r13,%rsi
+    73ab:	48 89 ef             	mov    %rbp,%rdi
+    73ae:	4c 89 e2             	mov    %r12,%rdx
+    73b1:	e8 2a cf ff ff       	call   42e0 <aes_ecb_scalar_four_precomputed>
+    73b6:	4b 8d 0c 3e          	lea    (%r14,%r15,1),%rcx
+    73ba:	4c 89 e7             	mov    %r12,%rdi
+    73bd:	4c 89 ee             	mov    %r13,%rsi
+    73c0:	45 31 c0             	xor    %r8d,%r8d
+    73c3:	0f b6 06             	movzbl (%rsi),%eax
+    73c6:	31 d2                	xor    %edx,%edx
+    73c8:	4d 85 c0             	test   %r8,%r8
+    73cb:	75 17                	jne    73e4 <qsc_aes_cbc_decrypt+0x264>
+    73cd:	e9 92 00 00 00       	jmp    7464 <qsc_aes_cbc_decrypt+0x2e4>
+    73d2:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    73dd:	0f 1f 00             	nopl   (%rax)
+    73e0:	0f b6 04 16          	movzbl (%rsi,%rdx,1),%eax
+    73e4:	32 44 17 f0          	xor    -0x10(%rdi,%rdx,1),%al
+    73e8:	88 04 11             	mov    %al,(%rcx,%rdx,1)
+    73eb:	48 83 c2 01          	add    $0x1,%rdx
+    73ef:	48 83 fa 10          	cmp    $0x10,%rdx
+    73f3:	75 eb                	jne    73e0 <qsc_aes_cbc_decrypt+0x260>
+    73f5:	49 83 c0 01          	add    $0x1,%r8
+    73f9:	48 83 c1 10          	add    $0x10,%rcx
+    73fd:	48 83 c7 10          	add    $0x10,%rdi
+    7401:	48 83 c6 10          	add    $0x10,%rsi
+    7405:	49 83 f8 04          	cmp    $0x4,%r8
+    7409:	75 b8                	jne    73c3 <qsc_aes_cbc_decrypt+0x243>
+    740b:	48 8b bd 00 02 00 00 	mov    0x200(%rbp),%rdi
+    7412:	48 8b 74 24 18       	mov    0x18(%rsp),%rsi
+    7417:	ba 10 00 00 00       	mov    $0x10,%edx
+    741c:	e8 7f d4 00 00       	call   148a0 <qsc_memutils_copy>
+    7421:	be 40 00 00 00       	mov    $0x40,%esi
+    7426:	4c 89 e7             	mov    %r12,%rdi
+    7429:	e8 b2 de 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    742e:	4c 89 ef             	mov    %r13,%rdi
+    7431:	be 40 00 00 00       	mov    $0x40,%esi
+    7436:	e8 a5 de 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    743b:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    7440:	49 8d 47 40          	lea    0x40(%r15),%rax
+    7444:	49 39 ff             	cmp    %rdi,%r15
+    7447:	74 48                	je     7491 <qsc_aes_cbc_decrypt+0x311>
+    7449:	49 89 c7             	mov    %rax,%r15
+    744c:	e9 3f ff ff ff       	jmp    7390 <qsc_aes_cbc_decrypt+0x210>
+    7451:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    745c:	0f 1f 40 00          	nopl   0x0(%rax)
+    7460:	0f b6 04 16          	movzbl (%rsi,%rdx,1),%eax
+    7464:	4c 8b 8d 00 02 00 00 	mov    0x200(%rbp),%r9
+    746b:	41 32 04 11          	xor    (%r9,%rdx,1),%al
+    746f:	88 04 11             	mov    %al,(%rcx,%rdx,1)
+    7472:	48 83 c2 01          	add    $0x1,%rdx
+    7476:	48 83 fa 10          	cmp    $0x10,%rdx
+    747a:	75 e4                	jne    7460 <qsc_aes_cbc_decrypt+0x2e0>
+    747c:	e9 74 ff ff ff       	jmp    73f5 <qsc_aes_cbc_decrypt+0x275>
+    7481:	4c 89 ee             	mov    %r13,%rsi
+    7484:	4c 89 f7             	mov    %r14,%rdi
+    7487:	e8 54 de 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    748c:	e9 47 fe ff ff       	jmp    72d8 <qsc_aes_cbc_decrypt+0x158>
+    7491:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    7496:	4c 8b 44 24 38       	mov    0x38(%rsp),%r8
+    749b:	be c0 03 00 00       	mov    $0x3c0,%esi
+    74a0:	48 89 5c 24 18       	mov    %rbx,0x18(%rsp)
+    74a5:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+    74aa:	48 89 eb             	mov    %rbp,%rbx
+    74ad:	48 8b 6c 24 30       	mov    0x30(%rsp),%rbp
+    74b2:	4d 8d 6f 50          	lea    0x50(%r15),%r13
+    74b6:	48 83 e0 c0          	and    $0xffffffffffffffc0,%rax
+    74ba:	48 f7 d8             	neg    %rax
+    74bd:	4d 8d 44 00 c0       	lea    -0x40(%r8,%rax,1),%r8
+    74c2:	4c 89 44 24 10       	mov    %r8,0x10(%rsp)
+    74c7:	e8 14 de 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    74cc:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+    74d1:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+    74d6:	4c 8b 44 24 10       	mov    0x10(%rsp),%r8
+    74db:	48 8d 04 3a          	lea    (%rdx,%rdi,1),%rax
+    74df:	49 89 ff             	mov    %rdi,%r15
+    74e2:	e9 49 fd ff ff       	jmp    7230 <qsc_aes_cbc_decrypt+0xb0>
+    74e7:	ba 10 00 00 00       	mov    $0x10,%edx
+    74ec:	4b 8d 3c 3e          	lea    (%r14,%r15,1),%rdi
+    74f0:	4c 89 e6             	mov    %r12,%rsi
+    74f3:	48 29 c2             	sub    %rax,%rdx
+    74f6:	e8 a5 d3 00 00       	call   148a0 <qsc_memutils_copy>
+    74fb:	e9 ce fd ff ff       	jmp    72ce <qsc_aes_cbc_decrypt+0x14e>
+    7500:	e8 1b 9d ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

@@ -1,0 +1,29 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000070c0 <qsc_pkcs7_add_padding>:
+    70c0:	f3 0f 1e fa          	endbr64
+    70c4:	48 8d 46 ff          	lea    -0x1(%rsi),%rax
+    70c8:	48 83 f8 0f          	cmp    $0xf,%rax
+    70cc:	77 05                	ja     70d3 <qsc_pkcs7_add_padding+0x13>
+    70ce:	48 85 ff             	test   %rdi,%rdi
+    70d1:	75 05                	jne    70d8 <qsc_pkcs7_add_padding+0x18>
+    70d3:	c3                   	ret
+    70d4:	0f 1f 40 00          	nopl   0x0(%rax)
+    70d8:	48 29 f7             	sub    %rsi,%rdi
+    70db:	48 89 f2             	mov    %rsi,%rdx
+    70de:	48 83 c7 10          	add    $0x10,%rdi
+    70e2:	e9 59 a1 ff ff       	jmp    1240 <memset@plt>
+
+Disassembly of section .fini:

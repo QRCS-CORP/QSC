@@ -1,0 +1,33 @@
+
+/home/runner/work/_temp/qsa-shake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000009dc0 <qsc_shake512_compute>:
+    9dc0:	f3 0f 1e fa          	endbr64
+    9dc4:	48 85 ff             	test   %rdi,%rdi
+    9dc7:	74 27                	je     9df0 <qsc_shake512_compute+0x30>
+    9dc9:	48 85 d2             	test   %rdx,%rdx
+    9dcc:	74 22                	je     9df0 <qsc_shake512_compute+0x30>
+    9dce:	48 81 f9 00 01 00 00 	cmp    $0x100,%rcx
+    9dd5:	77 21                	ja     9df8 <qsc_shake512_compute+0x38>
+    9dd7:	48 83 fe 48          	cmp    $0x48,%rsi
+    9ddb:	77 1b                	ja     9df8 <qsc_shake512_compute+0x38>
+    9ddd:	41 b9 1f 00 00 00    	mov    $0x1f,%r9d
+    9de3:	41 b8 48 00 00 00    	mov    $0x48,%r8d
+    9de9:	e9 e2 86 ff ff       	jmp    24d0 <keccak_oneshot>
+    9dee:	66 90                	xchg   %ax,%ax
+    9df0:	c3                   	ret
+    9df1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    9df8:	e9 d3 95 ff ff       	jmp    33d0 <qsc_shake512_compute.part.0>
+
+Disassembly of section .fini:

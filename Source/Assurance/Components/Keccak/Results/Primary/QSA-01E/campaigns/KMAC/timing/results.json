@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+  "workflow_run_id": "48359785477",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-09T17:18:15.642841+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "backend": "scalar",
+  "hosted_runner": true,
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "gcc-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lscpu"
+      ],
+      "log": "processor.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/dudect",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "dudect-revision.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "-M",
+        "intel",
+        "--no-show-raw-insn",
+        "/home/runner/work/_temp/qsa01d-prior/qsa-kmac-analysis/release"
+      ],
+      "log": "retained-binary-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/Harness/kmac_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-lm",
+        "-o",
+        "/home/runner/work/_temp/qsa01d-timing/timing"
+      ],
+      "log": "timing-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-CONTROL-001.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-CONTROL-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-CONTROL-002.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-CONTROL-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-001.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-002.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "4",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-003.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-003.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "5",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-004.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-004.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "6",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-005.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-005.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "7",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-006.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-006.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "8",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-007.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-007.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01d-timing/timing",
+        "9",
+        "/home/runner/work/_temp/qsa01d-timing/QSC-KMAC-TIMING-008.bin"
+      ],
+      "log": "QSC-KMAC-TIMING-008.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-KMAC-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload",
+      "batches": 2,
+      "raw_class_counts": [
+        25123,
+        24866
+      ],
+      "selected_test_class_counts": [
+        25123,
+        24628
+      ],
+      "maximum_test_absolute_t": 2204.8082897136233,
+      "leakage_detected": true,
+      "raw_trace": "QSC-KMAC-TIMING-CONTROL-001.bin",
+      "raw_trace_sha256": "5943ab26612e859c0a469ca1b4376b1c7dd85781d0f0f14b9d7b848973cf553c",
+      "status": "timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        12111,
+        12021
+      ],
+      "maximum_test_absolute_t": 1.4991468212529344,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-CONTROL-002.bin",
+      "raw_trace_sha256": "dc6010738ec1c4ff7316d8264abe5cac6fb19d6890616a7715218b2f52c5b903",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-001",
+      "target": 2,
+      "name": "KMAC128 fixed-output",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        382336,
+        381815
+      ],
+      "maximum_test_absolute_t": 1.4937509167233816,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-001.bin",
+      "raw_trace_sha256": "9740b10574987c3adcb9aa954ddf6d2a4cd0b8e42eb0f467c19228e93d1cb1a8",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-002",
+      "target": 3,
+      "name": "KMAC256 fixed-output",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        499246,
+        498680
+      ],
+      "maximum_test_absolute_t": 1.3725381935675791,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-002.bin",
+      "raw_trace_sha256": "8b927522e4452bbfac3d5dac6f415ca62a971644f8f3175e0f2f9acbaab6be4a",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-003",
+      "target": 4,
+      "name": "KMAC512 fixed-output",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        498664,
+        498162
+      ],
+      "maximum_test_absolute_t": 1.9017669636385646,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-003.bin",
+      "raw_trace_sha256": "c176093aacf4a59f8f2610da36931370f91eaaa141fb3e84cc1011012135711b",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-004",
+      "target": 5,
+      "name": "KMACXOF128 rate-boundary suffix",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        113091,
+        113272
+      ],
+      "maximum_test_absolute_t": 2.416719113685474,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-004.bin",
+      "raw_trace_sha256": "65013d6aef7d3d4ac0cd625acc94321c65f9d0fc3114549e9d0b3b0ff8837a26",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-005",
+      "target": 6,
+      "name": "KMACXOF256 rate-boundary suffix",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        143025,
+        143310
+      ],
+      "maximum_test_absolute_t": 1.8406734507341311,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-005.bin",
+      "raw_trace_sha256": "53e8d066464b5c7e598540d7d236d7a01861d5c44dc43ef6c067e440d62f8e77",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-006",
+      "target": 7,
+      "name": "KMACXOF512 rate-boundary suffix",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        498843,
+        498266
+      ],
+      "maximum_test_absolute_t": 1.9620451773676686,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-006.bin",
+      "raw_trace_sha256": "53e877cdabaef3f4d2c9e95e33316f6c7617cbee4f31c0c51eb12961fade6477",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-007",
+      "target": 8,
+      "name": "KMAC256 fragmented, exact bytepads and right-encoding crossing",
+      "batches": 21,
+      "raw_class_counts": [
+        499618,
+        500162
+      ],
+      "selected_test_class_counts": [
+        121315,
+        120722
+      ],
+      "maximum_test_absolute_t": 1.8926559717495663,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-007.bin",
+      "raw_trace_sha256": "1ce900ebcf282017b74eb81c65eef617ba041cad1fe44b6f4f3e69efd9e8c45f",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-008",
+      "target": 9,
+      "name": "KMAC256 exact-rate key and customization bytepads",
+      "batches": 21,
+      "raw_class_counts": [
+        499618,
+        500162
+      ],
+      "selected_test_class_counts": [
+        254585,
+        254229
+      ],
+      "maximum_test_absolute_t": 1.4281101243807872,
+      "leakage_detected": false,
+      "raw_trace": "QSC-KMAC-TIMING-008.bin",
+      "raw_trace_sha256": "b71bca150f0ad0bbcde593937b47037977f864d02f15eee3e2eba54f4df421e8",
+      "status": "no_timing_difference_detected"
+    }
+  ],
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48250534775,
+  "prior_artifact_id": 16258364340,
+  "measurement_policy": {
+    "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+    "seed": "0x243f6a8885a308d3",
+    "measurements_per_batch": 50000,
+    "maximum_batches": 21,
+    "warmup_batches": 1,
+    "tool_threshold": 10,
+    "repetitions": 1
+  },
+  "dudect_header_sha256": "3fb3b2bd7f9e17ae34b7c92518c1311c67342c56facc80da925d85f121b649da",
+  "harness_sha256": "e567c29dc123225527783e272bed0813d98a5a6f5896adcc91cba8d2f65647f3",
+  "binary_inventory": {
+    "status": "extracted_review_pending",
+    "binary_sha256": "83c078c6f6500694f77b5212ac946872a9722120442f9bbbf2852bf30f76910d",
+    "symbols": [
+      {
+        "symbol": "qsc_keccak_squeezeblocks.part.0",
+        "instruction_count": 48,
+        "transfer_count": 11,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_keccak_dispose",
+        "instruction_count": 16,
+        "transfer_count": 5,
+        "address_expression_count": 4
+      },
+      {
+        "symbol": "qsc_keccak_absorb",
+        "instruction_count": 102,
+        "transfer_count": 26,
+        "address_expression_count": 11
+      },
+      {
+        "symbol": "qsc_keccak_finalize",
+        "instruction_count": 259,
+        "transfer_count": 44,
+        "address_expression_count": 39
+      },
+      {
+        "symbol": "qsc_keccak_update.part.0",
+        "instruction_count": 92,
+        "transfer_count": 22,
+        "address_expression_count": 11
+      },
+      {
+        "symbol": "qsc_keccak_absorb_custom",
+        "instruction_count": 221,
+        "transfer_count": 42,
+        "address_expression_count": 22
+      },
+      {
+        "symbol": "qsc_keccak_absorb_key_custom",
+        "instruction_count": 166,
+        "transfer_count": 35,
+        "address_expression_count": 23
+      },
+      {
+        "symbol": "qsc_keccak_squeezeblocks",
+        "instruction_count": 9,
+        "transfer_count": 4,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_keccak_initialize_state",
+        "instruction_count": 16,
+        "transfer_count": 5,
+        "address_expression_count": 4
+      },
+      {
+        "symbol": "qsc_keccak_update",
+        "instruction_count": 9,
+        "transfer_count": 4,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_kmac_finalize",
+        "instruction_count": 5,
+        "transfer_count": 1,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_kmac_initialize",
+        "instruction_count": 63,
+        "transfer_count": 14,
+        "address_expression_count": 13
+      },
+      {
+        "symbol": "qsc_kmac128_compute.part.0",
+        "instruction_count": 60,
+        "transfer_count": 11,
+        "address_expression_count": 6
+      },
+      {
+        "symbol": "qsc_kmac128_compute",
+        "instruction_count": 24,
+        "transfer_count": 6,
+        "address_expression_count": 3
+      },
+      {
+        "symbol": "qsc_kmac256_compute.part.0",
+        "instruction_count": 60,
+        "transfer_count": 11,
+        "address_expression_count": 6
+      },
+      {
+        "symbol": "qsc_kmac256_compute",
+        "instruction_count": 24,
+        "transfer_count": 6,
+        "address_expression_count": 3
+      },
+      {
+        "symbol": "qsc_kmac512_compute.part.0",
+        "instruction_count": 60,
+        "transfer_count": 11,
+        "address_expression_count": 6
+      },
+      {
+        "symbol": "qsc_kmac512_compute",
+        "instruction_count": 24,
+        "transfer_count": 6,
+        "address_expression_count": 3
+      },
+      {
+        "symbol": "keccak_kmac_xof_compute",
+        "instruction_count": 149,
+        "transfer_count": 27,
+        "address_expression_count": 28
+      },
+      {
+        "symbol": "qsc_kmac_update",
+        "instruction_count": 11,
+        "transfer_count": 4,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_kmac_xof128_compute",
+        "instruction_count": 9,
+        "transfer_count": 2,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_kmac_xof256_compute",
+        "instruction_count": 9,
+        "transfer_count": 2,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_kmac_xof512_compute",
+        "instruction_count": 9,
+        "transfer_count": 2,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_kmac_128x4",
+        "instruction_count": 166,
+        "transfer_count": 35,
+        "address_expression_count": 28
+      },
+      {
+        "symbol": "qsc_kmac_256x4",
+        "instruction_count": 166,
+        "transfer_count": 35,
+        "address_expression_count": 28
+      },
+      {
+        "symbol": "qsc_kmac_512x4",
+        "instruction_count": 166,
+        "transfer_count": 35,
+        "address_expression_count": 28
+      },
+      {
+        "symbol": "qsc_kmac_128x8",
+        "instruction_count": 232,
+        "transfer_count": 44,
+        "address_expression_count": 61
+      },
+      {
+        "symbol": "qsc_kmac_256x8",
+        "instruction_count": 232,
+        "transfer_count": 44,
+        "address_expression_count": 61
+      },
+      {
+        "symbol": "qsc_kmac_512x8",
+        "instruction_count": 234,
+        "transfer_count": 44,
+        "address_expression_count": 62
+      },
+      {
+        "symbol": "qsc_memutils_clear",
+        "instruction_count": 14,
+        "transfer_count": 4,
+        "address_expression_count": 4
+      },
+      {
+        "symbol": "qsc_memutils_copy",
+        "instruction_count": 13,
+        "transfer_count": 4,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_memutils_xor",
+        "instruction_count": 22,
+        "transfer_count": 5,
+        "address_expression_count": 5
+      },
+      {
+        "symbol": "qsc_memutils_secure_erase",
+        "instruction_count": 14,
+        "transfer_count": 4,
+        "address_expression_count": 3
+      }
+    ]
+  },
+  "timing_binary_sha256": "5a8d3e0f5f2a0c716dead859d11938aa322639a0d73f7cc76e1626797474d19e",
+  "logical_cpu": 0,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-KMAC-TIMING-001.bin": "9740b10574987c3adcb9aa954ddf6d2a4cd0b8e42eb0f467c19228e93d1cb1a8",
+    "QSC-KMAC-TIMING-001.log": "40cf4d4f2d1a61e7d995aad6642a6cb872aa3d5f9fe7cdf294c6e45b4a38f538",
+    "QSC-KMAC-TIMING-002.bin": "8b927522e4452bbfac3d5dac6f415ca62a971644f8f3175e0f2f9acbaab6be4a",
+    "QSC-KMAC-TIMING-002.log": "5eddee35b34e3ecfc62364b6fb4865fe21c4653da6d07323b0588ce360a6f155",
+    "QSC-KMAC-TIMING-003.bin": "c176093aacf4a59f8f2610da36931370f91eaaa141fb3e84cc1011012135711b",
+    "QSC-KMAC-TIMING-003.log": "888879cc56e8ba47957a21b95ee44357e1f37d583074c910bbd1a19235c26406",
+    "QSC-KMAC-TIMING-004.bin": "65013d6aef7d3d4ac0cd625acc94321c65f9d0fc3114549e9d0b3b0ff8837a26",
+    "QSC-KMAC-TIMING-004.log": "3561de98c391069df016b07528978b4f1e9aa7fdff9a7c577a6b022f22b92d71",
+    "QSC-KMAC-TIMING-005.bin": "53e8d066464b5c7e598540d7d236d7a01861d5c44dc43ef6c067e440d62f8e77",
+    "QSC-KMAC-TIMING-005.log": "1afc86f9c5464510996a2de806c24af5317ed6dcea2d9ec351cf6e658147b9e6",
+    "QSC-KMAC-TIMING-006.bin": "53e877cdabaef3f4d2c9e95e33316f6c7617cbee4f31c0c51eb12961fade6477",
+    "QSC-KMAC-TIMING-006.log": "a3c393b761a8ba555b76c1dcf6752cfbeafa9ed5bfe36a0524ba7f07564717a1",
+    "QSC-KMAC-TIMING-007.bin": "1ce900ebcf282017b74eb81c65eef617ba041cad1fe44b6f4f3e69efd9e8c45f",
+    "QSC-KMAC-TIMING-007.log": "afebba9aa8cfaf0bc1217dce5fd0424d6a52ff7b523480e466ead51c2cfbf333",
+    "QSC-KMAC-TIMING-008.bin": "b71bca150f0ad0bbcde593937b47037977f864d02f15eee3e2eba54f4df421e8",
+    "QSC-KMAC-TIMING-008.log": "1ca0d1bcbef6544601292c060869e56a3a9a407f5635313b93fb72da78d34cf2",
+    "QSC-KMAC-TIMING-CONTROL-001.bin": "5943ab26612e859c0a469ca1b4376b1c7dd85781d0f0f14b9d7b848973cf553c",
+    "QSC-KMAC-TIMING-CONTROL-001.log": "2560808bd849c1ae1d65296eb414fe61591c38f24d134f917af80e13bd5e3268",
+    "QSC-KMAC-TIMING-CONTROL-002.bin": "dc6010738ec1c4ff7316d8264abe5cac6fb19d6890616a7715218b2f52c5b903",
+    "QSC-KMAC-TIMING-CONTROL-002.log": "7cb1a4e160febeff7c976e0d2abd6c1412ec9f0fe8aff5f8f09130ed6d61f7be",
+    "binary-inventory.json": "90518b755b283561e8ca24b2abcfbb3175e45dee6651b517f8ac2161b325d3ac",
+    "dudect-revision.log": "edc2c8b8d9f5601960e7dcc3ef8e9c91247bd3905dcb7e5bf1f038309bb1d64e",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "processor.log": "3d9601a374bc3faf0c92865c7dfdd07f45e654ae6742304cea818ce3e5a7bdb4",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained-binary-disassembly.log": "162ccf291bdc6d25d37b1186bf5a4585dda471cd3d64e7d6e7c348dfabf4d1bc",
+    "timing": "5a8d3e0f5f2a0c716dead859d11938aa322639a0d73f7cc76e1626797474d19e",
+    "timing-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

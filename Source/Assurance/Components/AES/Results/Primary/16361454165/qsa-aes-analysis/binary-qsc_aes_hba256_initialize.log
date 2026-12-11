@@ -1,0 +1,189 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000075b0 <qsc_aes_hba256_initialize>:
+    75b0:	f3 0f 1e fa          	endbr64
+    75b4:	41 57                	push   %r15
+    75b6:	41 56                	push   %r14
+    75b8:	41 55                	push   %r13
+    75ba:	41 54                	push   %r12
+    75bc:	55                   	push   %rbp
+    75bd:	53                   	push   %rbx
+    75be:	48 81 ec 98 02 00 00 	sub    $0x298,%rsp
+    75c5:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    75ce:	48 89 84 24 88 02 00 00 	mov    %rax,0x288(%rsp)
+    75d6:	31 c0                	xor    %eax,%eax
+    75d8:	48 85 ff             	test   %rdi,%rdi
+    75db:	0f 84 a4 00 00 00    	je     7685 <qsc_aes_hba256_initialize+0xd5>
+    75e1:	49 89 ff             	mov    %rdi,%r15
+    75e4:	89 d3                	mov    %edx,%ebx
+    75e6:	49 89 f6             	mov    %rsi,%r14
+    75e9:	4d 8d a7 98 01 00 00 	lea    0x198(%r15),%r12
+    75f0:	4d 8d af c8 03 00 00 	lea    0x3c8(%r15),%r13
+    75f7:	e8 a4 18 00 00       	call   8ea0 <qsc_keccak_dispose>
+    75fc:	be f0 01 00 00       	mov    $0x1f0,%esi
+    7601:	4c 89 e7             	mov    %r12,%rdi
+    7604:	49 8d af a8 03 00 00 	lea    0x3a8(%r15),%rbp
+    760b:	e8 d0 dc 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7610:	be 00 01 00 00       	mov    $0x100,%esi
+    7615:	4c 89 ef             	mov    %r13,%rdi
+    7618:	49 c7 87 88 03 00 00 00 00 00 00 	movq   $0x0,0x388(%r15)
+    7623:	49 c7 87 90 03 00 00 00 00 00 00 	movq   $0x0,0x390(%r15)
+    762e:	49 c7 87 98 03 00 00 00 00 00 00 	movq   $0x0,0x398(%r15)
+    7639:	e8 a2 dc 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    763e:	be 20 00 00 00       	mov    $0x20,%esi
+    7643:	48 89 ef             	mov    %rbp,%rdi
+    7646:	e8 95 dc 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    764b:	31 f6                	xor    %esi,%esi
+    764d:	41 c6 87 d0 04 00 00 00 	movb   $0x0,0x4d0(%r15)
+    7655:	49 c7 87 a0 03 00 00 00 00 00 00 	movq   $0x0,0x3a0(%r15)
+    7660:	49 c7 87 c8 04 00 00 00 00 00 00 	movq   $0x0,0x4c8(%r15)
+    766b:	66 41 89 b7 d2 04 00 00 	mov    %si,0x4d2(%r15)
+    7673:	4d 85 f6             	test   %r14,%r14
+    7676:	74 0d                	je     7685 <qsc_aes_hba256_initialize+0xd5>
+    7678:	49 83 3e 00          	cmpq   $0x0,(%r14)
+    767c:	74 07                	je     7685 <qsc_aes_hba256_initialize+0xd5>
+    767e:	49 83 7e 08 20       	cmpq   $0x20,0x8(%r14)
+    7683:	74 2b                	je     76b0 <qsc_aes_hba256_initialize+0x100>
+    7685:	48 8b 84 24 88 02 00 00 	mov    0x288(%rsp),%rax
+    768d:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    7696:	0f 85 4f 02 00 00    	jne    78eb <qsc_aes_hba256_initialize+0x33b>
+    769c:	48 81 c4 98 02 00 00 	add    $0x298,%rsp
+    76a3:	5b                   	pop    %rbx
+    76a4:	5d                   	pop    %rbp
+    76a5:	41 5c                	pop    %r12
+    76a7:	41 5d                	pop    %r13
+    76a9:	41 5e                	pop    %r14
+    76ab:	41 5f                	pop    %r15
+    76ad:	c3                   	ret
+    76ae:	66 90                	xchg   %ax,%ax
+    76b0:	49 83 7e 10 00       	cmpq   $0x0,0x10(%r14)
+    76b5:	74 ce                	je     7685 <qsc_aes_hba256_initialize+0xd5>
+    76b7:	49 83 7e 18 10       	cmpq   $0x10,0x18(%r14)
+    76bc:	75 c7                	jne    7685 <qsc_aes_hba256_initialize+0xd5>
+    76be:	49 83 7e 20 00       	cmpq   $0x0,0x20(%r14)
+    76c3:	49 8b 7e 28          	mov    0x28(%r14),%rdi
+    76c7:	0f 84 eb 01 00 00    	je     78b8 <qsc_aes_hba256_initialize+0x308>
+    76cd:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    76d1:	be 00 01 00 00       	mov    $0x100,%esi
+    76d6:	0f 29 84 24 e0 01 00 00 	movaps %xmm0,0x1e0(%rsp)
+    76de:	0f 29 84 24 f0 01 00 00 	movaps %xmm0,0x1f0(%rsp)
+    76e6:	e8 f5 ca 00 00       	call   141e0 <qsc_intutils_min>
+    76eb:	49 89 87 c8 04 00 00 	mov    %rax,0x4c8(%r15)
+    76f2:	48 85 c0             	test   %rax,%rax
+    76f5:	0f 85 cb 01 00 00    	jne    78c6 <qsc_aes_hba256_initialize+0x316>
+    76fb:	48 89 ef             	mov    %rbp,%rdi
+    76fe:	be 20 00 00 00       	mov    $0x20,%esi
+    7703:	e8 f8 c6 00 00       	call   13e00 <qsc_intutils_clear8>
+    7708:	48 8d 7c 24 40       	lea    0x40(%rsp),%rdi
+    770d:	31 c0                	xor    %eax,%eax
+    770f:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    7713:	b9 33 00 00 00       	mov    $0x33,%ecx
+    7718:	be 19 00 00 00       	mov    $0x19,%esi
+    771d:	0f 29 84 24 00 02 00 00 	movaps %xmm0,0x200(%rsp)
+    7725:	f3 48 ab             	rep stos %rax,%es:(%rdi)
+    7728:	48 8d 44 24 40       	lea    0x40(%rsp),%rax
+    772d:	0f 29 84 24 10 02 00 00 	movaps %xmm0,0x210(%rsp)
+    7735:	48 89 c7             	mov    %rax,%rdi
+    7738:	0f 29 84 24 20 02 00 00 	movaps %xmm0,0x220(%rsp)
+    7740:	49 89 c5             	mov    %rax,%r13
+    7743:	0f 29 84 24 30 02 00 00 	movaps %xmm0,0x230(%rsp)
+    774b:	0f 29 84 24 40 02 00 00 	movaps %xmm0,0x240(%rsp)
+    7753:	0f 29 84 24 50 02 00 00 	movaps %xmm0,0x250(%rsp)
+    775b:	0f 29 84 24 60 02 00 00 	movaps %xmm0,0x260(%rsp)
+    7763:	0f 29 84 24 70 02 00 00 	movaps %xmm0,0x270(%rsp)
+    776b:	48 c7 84 24 80 02 00 00 00 00 00 00 	movq   $0x0,0x280(%rsp)
+    7777:	e8 b4 c6 00 00       	call   13e30 <qsc_intutils_clear64>
+    777c:	49 8b 4e 08          	mov    0x8(%r14),%rcx
+    7780:	49 8b 16             	mov    (%r14),%rdx
+    7783:	41 ff 76 28          	push   0x28(%r14)
+    7787:	41 ff 76 20          	push   0x20(%r14)
+    778b:	41 b9 1d 00 00 00    	mov    $0x1d,%r9d
+    7791:	4c 89 ef             	mov    %r13,%rdi
+    7794:	be 88 00 00 00       	mov    $0x88,%esi
+    7799:	4c 8d 05 a0 f8 00 00 	lea    0xf8a0(%rip),%r8        # 17040 <aes_hba256_name>
+    77a0:	4c 89 6c 24 10       	mov    %r13,0x10(%rsp)
+    77a5:	4c 8d ac 24 10 02 00 00 	lea    0x210(%rsp),%r13
+    77ad:	e8 4e 8f 00 00       	call   10700 <qsc_cshake_initialize>
+    77b2:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    77b7:	b9 01 00 00 00       	mov    $0x1,%ecx
+    77bc:	4c 89 ea             	mov    %r13,%rdx
+    77bf:	be 88 00 00 00       	mov    $0x88,%esi
+    77c4:	e8 e7 97 00 00       	call   10fb0 <qsc_cshake_squeezeblocks>
+    77c9:	48 8d 84 24 f0 01 00 00 	lea    0x1f0(%rsp),%rax
+    77d1:	ba 20 00 00 00       	mov    $0x20,%edx
+    77d6:	4c 89 ee             	mov    %r13,%rsi
+    77d9:	48 89 c7             	mov    %rax,%rdi
+    77dc:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    77e1:	e8 ba d0 00 00       	call   148a0 <qsc_memutils_copy>
+    77e6:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    77eb:	b9 01 00 00 00       	mov    $0x1,%ecx
+    77f0:	4c 89 ea             	mov    %r13,%rdx
+    77f3:	be 88 00 00 00       	mov    $0x88,%esi
+    77f8:	e8 b3 97 00 00       	call   10fb0 <qsc_cshake_squeezeblocks>
+    77fd:	ba 20 00 00 00       	mov    $0x20,%edx
+    7802:	4c 89 ee             	mov    %r13,%rsi
+    7805:	48 89 ef             	mov    %rbp,%rdi
+    7808:	e8 93 d0 00 00       	call   148a0 <qsc_memutils_copy>
+    780d:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    7812:	e8 89 16 00 00       	call   8ea0 <qsc_keccak_dispose>
+    7817:	be 88 00 00 00       	mov    $0x88,%esi
+    781c:	4c 89 ef             	mov    %r13,%rdi
+    781f:	e8 bc da 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7824:	45 31 c9             	xor    %r9d,%r9d
+    7827:	45 31 c0             	xor    %r8d,%r8d
+    782a:	48 89 ea             	mov    %rbp,%rdx
+    782d:	b9 20 00 00 00       	mov    $0x20,%ecx
+    7832:	be 88 00 00 00       	mov    $0x88,%esi
+    7837:	4c 89 ff             	mov    %r15,%rdi
+    783a:	e8 71 98 00 00       	call   110b0 <qsc_kmac_initialize>
+    783f:	49 8b 46 10          	mov    0x10(%r14),%rax
+    7843:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    7847:	4c 89 e7             	mov    %r12,%rdi
+    784a:	48 8b 6c 24 18       	mov    0x18(%rsp),%rbp
+    784f:	48 8d 74 24 20       	lea    0x20(%rsp),%rsi
+    7854:	b9 02 00 00 00       	mov    $0x2,%ecx
+    7859:	ba 01 00 00 00       	mov    $0x1,%edx
+    785e:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    7863:	49 8b 46 18          	mov    0x18(%r14),%rax
+    7867:	0f 29 44 24 40       	movaps %xmm0,0x40(%rsp)
+    786c:	48 89 44 24 38       	mov    %rax,0x38(%rsp)
+    7871:	48 89 6c 24 20       	mov    %rbp,0x20(%rsp)
+    7876:	48 c7 44 24 28 20 00 00 00 	movq   $0x20,0x28(%rsp)
+    787f:	e8 cc ee ff ff       	call   6750 <qsc_aes_initialize>
+    7884:	31 c0                	xor    %eax,%eax
+    7886:	be 20 00 00 00       	mov    $0x20,%esi
+    788b:	48 89 ef             	mov    %rbp,%rdi
+    788e:	49 c7 87 a0 03 00 00 01 00 00 00 	movq   $0x1,0x3a0(%r15)
+    7899:	66 41 89 87 d2 04 00 00 	mov    %ax,0x4d2(%r15)
+    78a1:	41 88 9f d0 04 00 00 	mov    %bl,0x4d0(%r15)
+    78a8:	e8 33 da 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    78ad:	5a                   	pop    %rdx
+    78ae:	59                   	pop    %rcx
+    78af:	e9 d1 fd ff ff       	jmp    7685 <qsc_aes_hba256_initialize+0xd5>
+    78b4:	0f 1f 40 00          	nopl   0x0(%rax)
+    78b8:	48 85 ff             	test   %rdi,%rdi
+    78bb:	0f 85 c4 fd ff ff    	jne    7685 <qsc_aes_hba256_initialize+0xd5>
+    78c1:	e9 07 fe ff ff       	jmp    76cd <qsc_aes_hba256_initialize+0x11d>
+    78c6:	4c 89 ef             	mov    %r13,%rdi
+    78c9:	be 00 01 00 00       	mov    $0x100,%esi
+    78ce:	e8 1d ce 00 00       	call   146f0 <qsc_memutils_clear>
+    78d3:	49 8b 97 c8 04 00 00 	mov    0x4c8(%r15),%rdx
+    78da:	49 8b 76 20          	mov    0x20(%r14),%rsi
+    78de:	4c 89 ef             	mov    %r13,%rdi
+    78e1:	e8 ba cf 00 00       	call   148a0 <qsc_memutils_copy>
+    78e6:	e9 10 fe ff ff       	jmp    76fb <qsc_aes_hba256_initialize+0x14b>
+    78eb:	e8 30 99 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

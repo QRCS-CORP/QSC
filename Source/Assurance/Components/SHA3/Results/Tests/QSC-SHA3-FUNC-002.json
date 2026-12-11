@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHA3-FUNC-002",
+  "subject_id": "SHA3",
+  "description": "Unrolled permutation reference equivalence",
+  "discipline": "functional",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 2,
+  "executions": [
+    {
+      "description": "Unrolled permutation reference equivalence",
+      "discipline": "functional",
+      "profile": "primary/scalar/release",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+        "workflow_run_id": "48189843907",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T23:47:03.293147+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "9b36d06aeae2f4285af15e8fdbeb62e81cbc49febaee6908167a0d04e07dce1c"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/results.json",
+      "artifact_id": 16232081253,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/release-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      },
+      "observation": {
+        "id": "QSC-SHA3-FUNC-002",
+        "name": "Unrolled permutation reference equivalence",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-extended-functional/release"
+      ],
+      "binary_sha256": "80d5d85da8e909f1a724da2ab1109a8109ff9e11aaa3a602d0ee4ec9c1ead396",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      }
+    },
+    {
+      "description": "Unrolled permutation reference equivalence",
+      "discipline": "functional",
+      "profile": "primary/scalar/asan-ubsan",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+        "workflow_run_id": "48189843907",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T23:47:03.293147+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "9b36d06aeae2f4285af15e8fdbeb62e81cbc49febaee6908167a0d04e07dce1c"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/results.json",
+      "artifact_id": 16232081253,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/asan-ubsan-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      },
+      "observation": {
+        "id": "QSC-SHA3-FUNC-002",
+        "name": "Unrolled permutation reference equivalence",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-extended-functional/asan-ubsan"
+      ],
+      "binary_sha256": "739e32d345d4c3a2eb0ff36356baa6c2b7d4ad1b804105a9c681a0a0032c8809",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

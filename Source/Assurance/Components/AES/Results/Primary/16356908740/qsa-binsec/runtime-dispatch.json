@@ -1,0 +1,250 @@
+[
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993192,
+    "value": 4468480,
+    "target": "__strchr_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993184,
+    "value": 4345376,
+    "target": "__strlen_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993176,
+    "value": 4726896,
+    "target": "__strspn_sse42 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993168,
+    "value": 4691504,
+    "target": "__strcspn_sse42 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993160,
+    "value": 4323520,
+    "target": "__mempcpy_avx_unaligned in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993152,
+    "value": 4479872,
+    "target": "__strcmp_sse42 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993144,
+    "value": 4697312,
+    "target": "__wcsnlen_sse4_1 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993136,
+    "value": 4341856,
+    "target": "__memset_sse2_unaligned in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993128,
+    "value": 4730480,
+    "target": "__wmemchr_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993120,
+    "value": 4681616,
+    "target": "__strcasecmp_l_sse42 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993112,
+    "value": 4462144,
+    "target": "__memcmp_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993104,
+    "value": 4494544,
+    "target": "__strncmp_sse42 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993096,
+    "value": 4454912,
+    "target": "__strstr_generic in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993088,
+    "value": 4458512,
+    "target": "__memchr_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993080,
+    "value": 4343712,
+    "target": "__strchrnul_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993072,
+    "value": 4464800,
+    "target": "__stpcpy_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993064,
+    "value": 4503360,
+    "target": "__strrchr_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993056,
+    "value": 4694512,
+    "target": "__wcslen_sse4_1 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993048,
+    "value": 4323536,
+    "target": "__memmove_avx_unaligned in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993040,
+    "value": 4323536,
+    "target": "__memmove_avx_unaligned in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993032,
+    "value": 4500704,
+    "target": "__strnlen_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "R_X86_64_IRELATIVE",
+    "kind": "dispatch",
+    "address": 4993024,
+    "value": 4689680,
+    "target": "__strcpy_sse2 in section .text of /home/runner/work/_temp/qsa-binsec/ct-verification"
+  },
+  {
+    "size": 8,
+    "name": "__x86_data_cache_size",
+    "kind": "public_runtime_scalar",
+    "address": 4993264,
+    "value": 32768,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_data_cache_size_half",
+    "kind": "public_runtime_scalar",
+    "address": 4993272,
+    "value": 16384,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_rep_movsb_stop_threshold",
+    "kind": "public_runtime_scalar",
+    "address": 5000280,
+    "value": 1048576,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_rep_movsb_threshold",
+    "kind": "public_runtime_scalar",
+    "address": 4993240,
+    "value": 2112,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_rep_stosb_threshold",
+    "kind": "public_runtime_scalar",
+    "address": 4993232,
+    "value": 2048,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_shared_cache_size",
+    "kind": "public_runtime_scalar",
+    "address": 4993248,
+    "value": 33554432,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_shared_cache_size_half",
+    "kind": "public_runtime_scalar",
+    "address": 4993256,
+    "value": 16777216,
+    "target": null
+  },
+  {
+    "size": 8,
+    "name": "__x86_shared_non_temporal_threshold",
+    "kind": "public_runtime_scalar",
+    "address": 5000288,
+    "value": 25165824,
+    "target": null
+  },
+  {
+    "size": 4,
+    "name": "__x86_string_control",
+    "kind": "public_runtime_scalar",
+    "address": 5000272,
+    "value": 0,
+    "target": null
+  }
+]

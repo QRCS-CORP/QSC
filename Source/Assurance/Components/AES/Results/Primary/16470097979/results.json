@@ -1,0 +1,470 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+  "workflow_run_id": "48677226796",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-10T23:58:41.490721+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "backend": "vaes512",
+  "compiler_profile": "gcc",
+  "hba_profile": "kmac",
+  "hosted_runner": true,
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "gcc-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lscpu"
+      ],
+      "log": "processor.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/dudect",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "dudect-revision.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-maes",
+        "-mpclmul",
+        "-mssse3",
+        "-msse4.1",
+        "-mavx2",
+        "-mbmi2",
+        "-mvaes",
+        "-mvpclmulqdq",
+        "-mavx512f",
+        "-mavx512bw",
+        "-mavx512dq",
+        "-mavx512vl",
+        "-DQSA_EXPECT_VAES512",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "/home/runner/work/QSC/QSC/Assurance/Extensions/AES/aes_timing_extended.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-pthread",
+        "-lm",
+        "-o",
+        "/home/runner/work/_temp/qsa03b-timing/timing"
+      ],
+      "log": "timing-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-CONTROL-001.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-CONTROL-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-CONTROL-002.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-CONTROL-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-001.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-002.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "4",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-003.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-003.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "5",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-004.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-004.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "6",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-005.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-005.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "7",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-006.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-006.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "8",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-007.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-007.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa03b-timing/timing",
+        "9",
+        "/home/runner/work/_temp/qsa03b-timing/QSC-AES-EXT-TIMING-008.bin"
+      ],
+      "log": "QSC-AES-EXT-TIMING-008.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-AES-EXT-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload",
+      "batches": 2,
+      "raw_class_counts": [
+        25123,
+        24866
+      ],
+      "selected_test_class_counts": [
+        25123,
+        24606
+      ],
+      "maximum_test_absolute_t": 2122.9373721794295,
+      "leakage_detected": true,
+      "raw_trace": "QSC-AES-EXT-TIMING-CONTROL-001.bin",
+      "raw_trace_sha256": "7258580f8652e4c063b908736fff043345ffe9acd4da0e23b8b2b30f98a29932",
+      "status": "timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        22352,
+        22375
+      ],
+      "maximum_test_absolute_t": 0.7621892161058638,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-CONTROL-002.bin",
+      "raw_trace_sha256": "c8182fcff053a2325fae210137e8b460b80ec6ad2b84b4d47376911be2d85f26",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-001",
+      "target": 2,
+      "name": "AES128 key expansion and encrypt block",
+      "batches": 21,
+      "raw_class_counts": [
+        499329,
+        500451
+      ],
+      "selected_test_class_counts": [
+        300414,
+        301706
+      ],
+      "maximum_test_absolute_t": 2.39870700357835,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+      "raw_trace_sha256": "cc38334e0bbe31599d5f0ff14f6d28cb4abb9dab6a982e00c24601b9f12e0285",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-002",
+      "target": 3,
+      "name": "AES256 key expansion and encrypt block",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        161787,
+        161802
+      ],
+      "maximum_test_absolute_t": 1.9014275492350805,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-002.bin",
+      "raw_trace_sha256": "195d9363ad4d6df8e24763a6a4f75799832c9cb7d659f9cd98f1e9e09b765257",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-003",
+      "target": 4,
+      "name": "AES256 key expansion and decrypt block",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        499383,
+        498824
+      ],
+      "maximum_test_absolute_t": 2.5661709218253264,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-003.bin",
+      "raw_trace_sha256": "3238f4e64f196f7432ba11dc25983f6bcc1908e66fd5645f79ffc5dcea29370a",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-004",
+      "target": 5,
+      "name": "AES256 four-block bitsliced encryption",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        499215,
+        498622
+      ],
+      "maximum_test_absolute_t": 2.8124418893400756,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-004.bin",
+      "raw_trace_sha256": "9b576a728f04ddb1daf3a07883b5b20f095bbde254d02e9e2eb3a4e9f4b0abb5",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-005",
+      "target": 6,
+      "name": "AES256 CTR-LE bulk and partial block",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        499124,
+        498597
+      ],
+      "maximum_test_absolute_t": 2.105481153843713,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-005.bin",
+      "raw_trace_sha256": "b6f00cf388c1b12fcda274658e66488b9e10b6a9c756d6481a340a110b3c3d80",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-006",
+      "target": 7,
+      "name": "AES256 CBC padded encryption",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        322533,
+        321217
+      ],
+      "maximum_test_absolute_t": 2.6087281427549973,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-006.bin",
+      "raw_trace_sha256": "0324a32ef99aeaa2931db29631440f2914818ad21fc3680400cdf2ba39f6cc2b",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-007",
+      "target": 8,
+      "name": "AES256 GCM/GHASH encryption, 4097-byte public message",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        223742,
+        223071
+      ],
+      "maximum_test_absolute_t": 2.5652585448447716,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-007.bin",
+      "raw_trace_sha256": "d8b39b156c489e2c01d21ce46a6de7131a6d6ac0c380a29904b59f6290ffbd9e",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-AES-EXT-TIMING-008",
+      "target": 9,
+      "name": "HBA256 KMAC encryption",
+      "batches": 21,
+      "raw_class_counts": [
+        500163,
+        499617
+      ],
+      "selected_test_class_counts": [
+        335356,
+        334405
+      ],
+      "maximum_test_absolute_t": 1.7240764945733176,
+      "leakage_detected": false,
+      "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+      "raw_trace_sha256": "273b7c990fab37f1661855dc3320c4b96ecfe4087b6670b21d3268ccd19697fa",
+      "status": "no_timing_difference_detected"
+    }
+  ],
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": null,
+  "prior_artifact_id": null,
+  "measurement_policy": {
+    "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+    "seed": "0x243f6a8885a308d3",
+    "measurements_per_batch": 50000,
+    "maximum_batches": 21,
+    "warmup_batches": 1,
+    "tool_threshold": 10,
+    "repetitions": 1
+  },
+  "source_sha256": {
+    "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+  },
+  "dudect_header_sha256": "3fb3b2bd7f9e17ae34b7c92518c1311c67342c56facc80da925d85f121b649da",
+  "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c",
+  "binary_inventory": {
+    "status": "separate_concurrent_analysis"
+  },
+  "timing_binary_sha256": "b88cd7c10a8ddc03ec8a00035f743a0d770479c2a653094f1526ecb3dd2d405c",
+  "logical_cpu": 0,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-AES-EXT-TIMING-001.bin": "cc38334e0bbe31599d5f0ff14f6d28cb4abb9dab6a982e00c24601b9f12e0285",
+    "QSC-AES-EXT-TIMING-001.log": "d419e3b55070b8a349b9669e63b1bac0ba7a9166d7c93151ad3afe8b144fac81",
+    "QSC-AES-EXT-TIMING-002.bin": "195d9363ad4d6df8e24763a6a4f75799832c9cb7d659f9cd98f1e9e09b765257",
+    "QSC-AES-EXT-TIMING-002.log": "b8f02868987bc6b25ea07243e967874196d6e4dae222727309da2e3f16281a53",
+    "QSC-AES-EXT-TIMING-003.bin": "3238f4e64f196f7432ba11dc25983f6bcc1908e66fd5645f79ffc5dcea29370a",
+    "QSC-AES-EXT-TIMING-003.log": "d15ba1611016ab1cd52620b1c8d20487daded3d669cc1904e9452632c96f8f05",
+    "QSC-AES-EXT-TIMING-004.bin": "9b576a728f04ddb1daf3a07883b5b20f095bbde254d02e9e2eb3a4e9f4b0abb5",
+    "QSC-AES-EXT-TIMING-004.log": "4ed90c329217cb5512c43b720ca05a42abc265bf6accef93f2f420d9b3dd3538",
+    "QSC-AES-EXT-TIMING-005.bin": "b6f00cf388c1b12fcda274658e66488b9e10b6a9c756d6481a340a110b3c3d80",
+    "QSC-AES-EXT-TIMING-005.log": "4c209f928edcb82ec555a5b0ff6cb37e9db4236368b9a67b2cc5fc6479f4bccd",
+    "QSC-AES-EXT-TIMING-006.bin": "0324a32ef99aeaa2931db29631440f2914818ad21fc3680400cdf2ba39f6cc2b",
+    "QSC-AES-EXT-TIMING-006.log": "dbf8fa9e13e3c78e2fb76caef53feaad3b30f1151f6ae291478454d4ea8e297a",
+    "QSC-AES-EXT-TIMING-007.bin": "d8b39b156c489e2c01d21ce46a6de7131a6d6ac0c380a29904b59f6290ffbd9e",
+    "QSC-AES-EXT-TIMING-007.log": "9ed5fa23484e68f2a97c4cea09853fd93a84e31ae1b55355c3691af8989f6cfe",
+    "QSC-AES-EXT-TIMING-008.bin": "273b7c990fab37f1661855dc3320c4b96ecfe4087b6670b21d3268ccd19697fa",
+    "QSC-AES-EXT-TIMING-008.log": "3a6d21e8a217780ef31d1c35e4c0daff3bd111f8838f878e83c44a57d5b88e24",
+    "QSC-AES-EXT-TIMING-CONTROL-001.bin": "7258580f8652e4c063b908736fff043345ffe9acd4da0e23b8b2b30f98a29932",
+    "QSC-AES-EXT-TIMING-CONTROL-001.log": "1f5245df495b09e0e911f4427aedc8cd909a4fcc6dcf260fc589d7d5ff302b80",
+    "QSC-AES-EXT-TIMING-CONTROL-002.bin": "c8182fcff053a2325fae210137e8b460b80ec6ad2b84b4d47376911be2d85f26",
+    "QSC-AES-EXT-TIMING-CONTROL-002.log": "82137b3490d1f9291244c2c0db09d9b76d8c8237b542f9d7267d25b0f452f40c",
+    "dudect-revision.log": "edc2c8b8d9f5601960e7dcc3ef8e9c91247bd3905dcb7e5bf1f038309bb1d64e",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "processor.log": "3d9601a374bc3faf0c92865c7dfdd07f45e654ae6742304cea818ce3e5a7bdb4",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "b88cd7c10a8ddc03ec8a00035f743a0d770479c2a653094f1526ecb3dd2d405c",
+    "timing-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -89,7 +89,7 @@ static bool x509_sigver_ct_equal(const uint8_t* left, const uint8_t* right, size
     return res;
 }
 
-static size_t x509_sigver_expected_mldsa_signature_size(qsc_x509_signature_algorithm sigalg)
+static size_t x509_sigver_expected_dilithium_signature_size(qsc_x509_signature_algorithm sigalg)
 {
     return qsc_x509_signature_expected_size(sigalg, QSC_X509_NAMED_CURVE_NONE);
 }
@@ -312,7 +312,7 @@ static bool x509_qsc_verify_ecdsa(const uint8_t* data, size_t datalen, const uin
     return res;
 }
 
-static bool x509_qsc_verify_mldsa(const uint8_t* data, size_t datalen, const uint8_t* signature, size_t signaturelen,
+static bool x509_qsc_verify_dilithium(const uint8_t* data, size_t datalen, const uint8_t* signature, size_t signaturelen,
     qsc_x509_signature_algorithm sigalg, const qsc_x509_subject_public_key_info* spki, qsc_x509_verify_state* vstate)
 {
     uint8_t* signedmsg;
@@ -333,7 +333,7 @@ static bool x509_qsc_verify_mldsa(const uint8_t* data, size_t datalen, const uin
         (signature != NULL) && (signaturelen != 0U) &&
         (spki != NULL) && (x509_sigver_state_is_valid(vstate) == true) &&
         (qsc_x509_signature_algorithm_matches_spki(sigalg, spki) == true) &&
-        (signaturelen == x509_sigver_expected_mldsa_signature_size(sigalg)) &&
+        (signaturelen == x509_sigver_expected_dilithium_signature_size(sigalg)) &&
         (spki->publickeylen == qsc_x509_pqc_public_key_size(spki->algorithm.pqcparameter)))
     {
         required = signaturelen + (2U * datalen);
@@ -380,7 +380,7 @@ static bool x509_qsc_verify_mldsa(const uint8_t* data, size_t datalen, const uin
  * \param spki: Validated issuer public key with matching algorithm.
  * \return True only for a valid signature of the specified parameter set.
  */
-static bool x509_qsc_verify_slhdsa(const uint8_t* data, size_t datalen, const uint8_t* signature, size_t signaturelen,
+static bool x509_qsc_verify_sphincsplus(const uint8_t* data, size_t datalen, const uint8_t* signature, size_t signaturelen,
 	qsc_x509_signature_algorithm sigalg, const qsc_x509_subject_public_key_info* spki)
 {
 	bool res;
@@ -611,12 +611,12 @@ bool qsc_x509_qsc_verify_signed_data(const uint8_t* data, size_t datalen, const 
 		{
 			if (unusedbits == 0U)
 			{
-				res = x509_qsc_verify_mldsa(data, datalen, signature, signaturelen, signaturealgorithm, spki, workspace);
+				res = x509_qsc_verify_dilithium(data, datalen, signature, signaturelen, signaturealgorithm, spki, workspace);
 			}
 		}
 		else if (qsc_x509_signature_algorithm_is_slh_dsa(signaturealgorithm))
 		{
-			res = unusedbits == 0U && x509_qsc_verify_slhdsa(data, datalen, signature, signaturelen, signaturealgorithm, spki);
+			res = unusedbits == 0U && x509_qsc_verify_sphincsplus(data, datalen, signature, signaturelen, signaturealgorithm, spki);
 		}
 		else
 		{

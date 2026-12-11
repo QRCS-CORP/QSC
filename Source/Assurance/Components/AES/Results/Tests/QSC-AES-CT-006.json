@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-CT-006",
+  "subject_id": "AES",
+  "description": "qsa_ct_hba256",
+  "discipline": "binsec",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_ct_hba256",
+      "discipline": "binsec",
+      "profile": "core/scalar",
+      "result": "verified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "07312b8e481356c3232349b3548f0f115d3c03b9",
+        "workflow_run_id": "48452823671",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T02:07:48.866203+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "backend": "scalar",
+        "engine": "binsec",
+        "engine_version_requested": "0.11.3",
+        "verification_scope": "Selected scalar key expansion, block encryption/decryption, bulk bitslice, GCM/HBA encryption and padding inspection; symbolic fixture bytes with fixed public lengths and initialized non-RTM runtime and TLS model; distinct accepted entry-to-halt paths",
+        "controls_qualified": true,
+        "binary_sha256": "f00c3e61703a0792c4c717b8a1cbbe6d0684c8dcb442c389855c737d34ada657",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "48d436a45ba8bcef6a2df717e38117f7fabdb0261475ae27f89b4f0a73d98677"
+      },
+      "raw_result": "Components/AES/Results/Primary/16356908740/qsa-binsec/results.json",
+      "artifact_id": 16356908740,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16356908740/qsa-binsec/QSC-AES-CT-006.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Common/Runners/formal.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/formal.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/.github/workflows/assurance-aes-binsec.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/Harness/aes_ct.c"
+      },
+      "observation": {
+        "id": "QSC-AES-CT-006",
+        "entry": "qsa_ct_hba256",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "verified",
+        "exit_code": 0,
+        "script": "QSC-AES-CT-006.ini",
+        "log": "QSC-AES-CT-006.log",
+        "stats": "QSC-AES-CT-006.toml"
+      },
+      "script": "Components/AES/Results/Primary/16356908740/qsa-binsec/QSC-AES-CT-006.ini",
+      "stats": "Components/AES/Results/Primary/16356908740/qsa-binsec/QSC-AES-CT-006.toml"
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

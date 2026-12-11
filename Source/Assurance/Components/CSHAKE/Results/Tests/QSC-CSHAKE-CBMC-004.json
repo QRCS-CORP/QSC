@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-CSHAKE-CBMC-004",
+  "subject_id": "CSHAKE",
+  "description": "qsa_cbmc_long256",
+  "discipline": "cbmc",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_cbmc_long256",
+      "discipline": "cbmc",
+      "profile": "cbmc/scalar",
+      "result": "verified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68",
+        "workflow_run_id": "48245814801",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T06:42:56.772534+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "backend": "scalar",
+        "engine": "cbmc",
+        "engine_version_requested": "6.8.0",
+        "verification_scope": "CBMC exact allocated input/output buffers, arbitrary message, name, customization and update bytes at fixed public lengths; six cSHAKE and prefix/update targets; bytepad position and cleared-buffer checks, direct-state position contracts; bounds, pointer, signed arithmetic, shift and unwinding assertions",
+        "controls_qualified": true,
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "9a726d74d55c401b42336a44f7eea23517f8d34b160981e6eaab0e30848358d2"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/cbmc/qsa-cbmc/results.json",
+      "artifact_id": 16255189205,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/cbmc/qsa-cbmc/QSC-CSHAKE-CBMC-004.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/Assurance/Common/Runners/formal.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/Assurance/Components/CSHAKE/formal.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/.github/workflows/assurance-cshake-formal.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/Assurance/Components/CSHAKE/Harness/cshake_formal.c"
+      },
+      "observation": {
+        "id": "QSC-CSHAKE-CBMC-004",
+        "entry": "qsa_cbmc_long256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-CSHAKE-CBMC-004.log",
+        "unwind": 520,
+        "property_count": 5011,
+        "successful_properties": 5011,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/Assurance/Common/Runners/formal.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/Assurance/Components/CSHAKE/formal.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/.github/workflows/assurance-cshake-formal.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68/Assurance/Components/CSHAKE/Harness/cshake_formal.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

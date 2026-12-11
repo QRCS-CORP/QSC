@@ -1,0 +1,1214 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+  "workflow_run_id": "48189843907",
+  "workflow_run_attempt": "1",
+  "baseline_workflow_run": 48143058050,
+  "baseline_artifact": 16207651304,
+  "timestamp": "2026-12-08T23:47:08.973938+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "backend": "scalar",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "gcc-14-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcov-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "gcov-14-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/References/generate.py"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "reference.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "-fanalyzer",
+        "-fdiagnostics-format=json",
+        "-fdiagnostics-show-option",
+        "-x",
+        "c",
+        "-c",
+        "-",
+        "-o",
+        "positive.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "analyzer-positive.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "-fanalyzer",
+        "-fdiagnostics-format=json",
+        "-fdiagnostics-show-option",
+        "-x",
+        "c",
+        "-c",
+        "-",
+        "-o",
+        "negative.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "analyzer-negative.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "-fanalyzer",
+        "-fdiagnostics-format=json",
+        "-fdiagnostics-show-option",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "static-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "static-sha3.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "coverage-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "coverage-sha3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-o",
+        "coverage-intutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "coverage-intutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-o",
+        "coverage-memutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "coverage-memutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
+        "-o",
+        "coverage-harness.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "coverage-harness-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "coverage-sha3.o",
+        "coverage-intutils.o",
+        "coverage-memutils.o",
+        "coverage-harness.o",
+        "-pthread",
+        "-o",
+        "coverage"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "coverage-link.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa-extended-analysis/coverage"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "coverage-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcov-14",
+        "-j",
+        "-b",
+        "-c",
+        "/home/runner/work/_temp/qsa-extended-analysis/coverage-sha3.gcno"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "gcov.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "release-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-sha3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-o",
+        "release-intutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-intutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-o",
+        "release-memutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-memutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
+        "-o",
+        "release-harness.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-harness-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-O2",
+        "release-sha3.o",
+        "release-intutils.o",
+        "release-memutils.o",
+        "release-harness.o",
+        "-pthread",
+        "-o",
+        "release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-link.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "release-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_keccak_permute_p1600c",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_keccak_permute_p1600c.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_keccak_permute_p1600u",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_keccak_permute_p1600u.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_keccak_permute",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_keccak_permute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_sha3_compute128",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_sha3_compute128.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_sha3_compute256",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_sha3_compute256.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_sha3_compute512",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_sha3_compute512.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_sha3_update",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_sha3_update.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_sha3_finalize",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_sha3_finalize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_keccak_dispose",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_keccak_dispose.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_memutils_secure_erase",
+        "/home/runner/work/_temp/qsa-extended-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-extended-analysis",
+      "log": "binary-qsc_memutils_secure_erase.log",
+      "exit_code": 0
+    }
+  ],
+  "stages": {
+    "QSC-SHA3-STATIC-001": {
+      "status": "executed_no_diagnostics",
+      "positive_control": "detected",
+      "negative_control": "clean",
+      "sources": [
+        {
+          "source": "sha3.c",
+          "diagnostic_count": 0,
+          "warning_count": 0,
+          "error_count": 0,
+          "log": "static-sha3.log"
+        }
+      ],
+      "scope": "GCC analyzer diagnostic search, not an exhaustive safety proof"
+    },
+    "QSC-SHA3-COV-001": {
+      "status": "executed",
+      "configuration": "GCC scalar -O0 --coverage (instrumented, not production)",
+      "binary_sha256": "fc7c45dea2dc6080f5851653244999f5d6973caa7672afc7028a823779228da6",
+      "cases": [
+        {
+          "id": "QSC-SHA3-FUNC-001",
+          "name": "Compact permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-002",
+          "name": "Unrolled permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-003",
+          "name": "SHA3-256 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-004",
+          "name": "SHA3-512 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-005",
+          "name": "QSC SHA3-128 extension vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-006",
+          "name": "SHA3-256 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-007",
+          "name": "SHA3-512 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-008",
+          "name": "QSC SHA3-128 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-009",
+          "name": "Keccak context disposal",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-010",
+          "name": "SHA3-256 direct full-block updates",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-011",
+          "name": "SHA3-512 direct full-block updates",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-012",
+          "name": "QSC SHA3-128 direct full-block updates",
+          "result": "pass"
+        }
+      ],
+      "functions": [
+        {
+          "function": "qsc_keccak_permute_p1600c",
+          "status": "executed",
+          "execution_count": 811,
+          "lines_hit": 228,
+          "lines_total": 228,
+          "branches_hit": 7,
+          "branches_total": 12,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            1551,
+            1552,
+            1640
+          ]
+        },
+        {
+          "function": "qsc_keccak_permute_p1600u",
+          "status": "executed",
+          "execution_count": 34,
+          "lines_hit": 2118,
+          "lines_total": 2118,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            1894,
+            1957
+          ]
+        },
+        {
+          "function": "qsc_keccak_permute",
+          "status": "executed",
+          "execution_count": 701,
+          "lines_hit": 5,
+          "lines_total": 5,
+          "branches_hit": 4,
+          "branches_total": 8,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            1530,
+            1532
+          ]
+        },
+        {
+          "function": "qsc_keccak_initialize_state",
+          "status": "executed",
+          "execution_count": 150,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4129,
+            4131
+          ]
+        },
+        {
+          "function": "qsc_keccak_dispose",
+          "status": "executed",
+          "execution_count": 151,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            1268,
+            1270
+          ]
+        },
+        {
+          "function": "qsc_keccak_absorb",
+          "status": "executed",
+          "execution_count": 18,
+          "lines_hit": 18,
+          "lines_total": 21,
+          "branches_hit": 11,
+          "branches_total": 20,
+          "unexecuted_lines": [
+            1163,
+            1164,
+            1165
+          ],
+          "partially_covered_branch_lines": [
+            1131,
+            1132,
+            1134,
+            1161
+          ]
+        },
+        {
+          "function": "qsc_keccak_squeezeblocks",
+          "status": "executed",
+          "execution_count": 18,
+          "lines_hit": 10,
+          "lines_total": 10,
+          "branches_hit": 7,
+          "branches_total": 12,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4104,
+            4105,
+            4107
+          ]
+        },
+        {
+          "function": "qsc_keccak_update",
+          "status": "executed",
+          "execution_count": 1638,
+          "lines_hit": 22,
+          "lines_total": 22,
+          "branches_hit": 17,
+          "branches_total": 24,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4141,
+            4142,
+            4144,
+            4150
+          ]
+        },
+        {
+          "function": "qsc_sha3_compute128",
+          "status": "executed",
+          "execution_count": 22,
+          "lines_hit": 14,
+          "lines_total": 14,
+          "branches_hit": 6,
+          "branches_total": 10,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4224,
+            4225,
+            4227
+          ]
+        },
+        {
+          "function": "qsc_sha3_compute256",
+          "status": "executed",
+          "execution_count": 22,
+          "lines_hit": 14,
+          "lines_total": 14,
+          "branches_hit": 6,
+          "branches_total": 10,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4252,
+            4253,
+            4255
+          ]
+        },
+        {
+          "function": "qsc_sha3_compute512",
+          "status": "executed",
+          "execution_count": 22,
+          "lines_hit": 14,
+          "lines_total": 14,
+          "branches_hit": 6,
+          "branches_total": 10,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4280,
+            4281,
+            4283
+          ]
+        },
+        {
+          "function": "qsc_sha3_initialize",
+          "status": "executed",
+          "execution_count": 150,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_sha3_update",
+          "status": "executed",
+          "execution_count": 1638,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_sha3_finalize",
+          "status": "executed",
+          "execution_count": 132,
+          "lines_hit": 14,
+          "lines_total": 14,
+          "branches_hit": 6,
+          "branches_total": 12,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4308,
+            4309,
+            4313,
+            4314
+          ]
+        }
+      ],
+      "other_functions": [
+        {
+          "name": "keccak_parameters_valid",
+          "execution_count": 1806
+        },
+        {
+          "name": "keccak_fast_absorb",
+          "execution_count": 518
+        },
+        {
+          "name": "keccak_load64",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_store64",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_rotl64",
+          "execution_count": 588120
+        },
+        {
+          "name": "keccak_left_encode",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_right_encode",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_absorb_custom",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_absorb_key_custom",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_finalize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_incremental_absorb",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_incremental_finalize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_incremental_squeeze",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_oneshot",
+          "execution_count": 48
+        },
+        {
+          "name": "qsc_shake128_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake256_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake512_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_initialize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_squeezeblocks",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake128_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake256_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake512_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake_initialize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake_squeezeblocks",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake_update",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac128_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac256_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac512_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_finalize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_initialize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_update",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_kmac_xof_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_xof128_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_xof256_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_xof512_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_128x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_256x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_512x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_128x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_256x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_512x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_128x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_256x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_512x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_128x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_256x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_kmac_512x8",
+          "execution_count": 0
+        }
+      ],
+      "scope": "Measured coverage, no aggregate completeness claim; gaps require disposition"
+    },
+    "QSC-SHA3-BINARY-001": {
+      "status": "extracted_review_pending",
+      "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+      "binary_sha256": "c07c9693b98140ca0e84966ec4e959790e6cd950c602f9dfc5ca680c88851750",
+      "cases": [
+        {
+          "id": "QSC-SHA3-FUNC-001",
+          "name": "Compact permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-002",
+          "name": "Unrolled permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-003",
+          "name": "SHA3-256 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-004",
+          "name": "SHA3-512 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-005",
+          "name": "QSC SHA3-128 extension vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-006",
+          "name": "SHA3-256 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-007",
+          "name": "SHA3-512 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-008",
+          "name": "QSC SHA3-128 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-009",
+          "name": "Keccak context disposal",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-010",
+          "name": "SHA3-256 direct full-block updates",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-011",
+          "name": "SHA3-512 direct full-block updates",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-012",
+          "name": "QSC SHA3-128 direct full-block updates",
+          "result": "pass"
+        }
+      ],
+      "symbols": [
+        {
+          "symbol": "qsc_keccak_permute_p1600c",
+          "status": "disassembled",
+          "instruction_count": 10,
+          "log": "binary-qsc_keccak_permute_p1600c.log"
+        },
+        {
+          "symbol": "qsc_keccak_permute_p1600u",
+          "status": "disassembled",
+          "instruction_count": 6060,
+          "log": "binary-qsc_keccak_permute_p1600u.log"
+        },
+        {
+          "symbol": "qsc_keccak_permute",
+          "status": "disassembled",
+          "instruction_count": 10,
+          "log": "binary-qsc_keccak_permute.log"
+        },
+        {
+          "symbol": "qsc_sha3_compute128",
+          "status": "disassembled",
+          "instruction_count": 94,
+          "log": "binary-qsc_sha3_compute128.log"
+        },
+        {
+          "symbol": "qsc_sha3_compute256",
+          "status": "disassembled",
+          "instruction_count": 92,
+          "log": "binary-qsc_sha3_compute256.log"
+        },
+        {
+          "symbol": "qsc_sha3_compute512",
+          "status": "disassembled",
+          "instruction_count": 88,
+          "log": "binary-qsc_sha3_compute512.log"
+        },
+        {
+          "symbol": "qsc_sha3_update",
+          "status": "disassembled",
+          "instruction_count": 9,
+          "log": "binary-qsc_sha3_update.log"
+        },
+        {
+          "symbol": "qsc_sha3_finalize",
+          "status": "disassembled",
+          "instruction_count": 64,
+          "log": "binary-qsc_sha3_finalize.log"
+        },
+        {
+          "symbol": "qsc_keccak_dispose",
+          "status": "disassembled",
+          "instruction_count": 15,
+          "log": "binary-qsc_keccak_dispose.log"
+        },
+        {
+          "symbol": "qsc_memutils_secure_erase",
+          "status": "disassembled",
+          "instruction_count": 14,
+          "log": "binary-qsc_memutils_secure_erase.log"
+        }
+      ],
+      "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+    }
+  },
+  "pending": [
+    "coverage_gap_disposition",
+    "publication"
+  ],
+  "status": "executed_review_pending",
+  "artifacts": {
+    "analyzer-negative.log": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "analyzer-positive.log": "3d156fea4604c91c22ad6b5a8a2f5268206dc2f3d0b09b180781357542ab7bf4",
+    "binary-qsc_keccak_dispose.log": "bd578134e1df7348a731546e1441f2bdd7f5735ea16fd9d117a5e783cb2be85b",
+    "binary-qsc_keccak_permute.log": "14a516262906e2a7246ec147f5194636fecb3c4348793937cb67e19b497ae036",
+    "binary-qsc_keccak_permute_p1600c.log": "c5f2f852eab2942b87e6a7236ef97de2c297b04a72b6de0c356a9fb388456b43",
+    "binary-qsc_keccak_permute_p1600u.log": "fd87de666180cfef99cc0d1a0b361bfdb59b9479ee3bb9d3cd9fb4fe645d4eac",
+    "binary-qsc_memutils_secure_erase.log": "eee00cca5c83b21c150965c83f2bba8d42364050c09053e4987a2cd0ae73ed96",
+    "binary-qsc_sha3_compute128.log": "6b43c8d161e43dc98ae40802afe986634a067a2b4b0a5599301c532aaac05539",
+    "binary-qsc_sha3_compute256.log": "5139a57b9d3d0f06df55f50fd1ac4a253db57c7c01de69b53f04d77851fcd162",
+    "binary-qsc_sha3_compute512.log": "f6c307a660ebbb203a9eabd12d313ad3dc1676774b0d7530d129b0126cdf5084",
+    "binary-qsc_sha3_finalize.log": "d0d12a526739de352d0a0f90fb831e0d1341dba889a6fff18f932da2e19b92d2",
+    "binary-qsc_sha3_update.log": "fb49c75cd177f102cbf2eb9ecaa922116612676e6b6ed7247ef710c3d9f7101b",
+    "coverage": "fc7c45dea2dc6080f5851653244999f5d6973caa7672afc7028a823779228da6",
+    "coverage-harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-harness.gcda": "1ee11bb5b92085f91e642fb1530e9061d63754ee9dd69005cadf1a36387ace4b",
+    "coverage-harness.gcno": "f5d4b08ae7dc44e3f9b7417d6633578d622ebd3e4674986424f4b316c9d166e9",
+    "coverage-harness.o": "0980ed20f960279871170cedaa8848b153efd7e5f3e226c51c212a4001d5c69a",
+    "coverage-intutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-intutils.gcda": "1d06e98bb95e9f252b80d3521615d14fdf9194a0accc5ca7a41ae4e6186a8a5a",
+    "coverage-intutils.gcno": "6c358a11a26507c54eee5c33ab00d8024ed8d495f2a538a3569c69bac13d305c",
+    "coverage-intutils.o": "b20e09de61f19ed400beea196ac58e764e55f802bd8bf54f1e3412b89e08bd32",
+    "coverage-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-memutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-memutils.gcda": "f26630188501745d7ee09875f2f5447bebc03c5ab3bae53f8807ec580f0c551b",
+    "coverage-memutils.gcno": "8dab6e7c3ac9bdc757a416e7ee3ee4ea5d7835e524bf1469e1f5ff9ad1990ee0",
+    "coverage-memutils.o": "72a9a1a87d6bc5e301bee57b1d83be92dd124d39f046d13cfe40bcf1f0aa38f3",
+    "coverage-run.log": "50cc8c5ae79ac62add7ca419b08134dd134b5901ed1dd337a914d24481f3aa33",
+    "coverage-sha3-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-sha3.gcda": "521d0b2bddb7c41ccf62bbcb36678c6b6bc980c8cee8bf4e6c1a981b340eea5a",
+    "coverage-sha3.gcno": "e9ee70704003c4ad73d07af726e5b30d88b9e20c8985a4caf039804cca6a953b",
+    "coverage-sha3.gcov.json.gz": "f686ea59ea763bc5204dd083b97a4d4299463ab2e4ec4834db4a3be83d0f1798",
+    "coverage-sha3.o": "cd8bf69b0d2b017dc0582919a296c8cba803f53c62aa6b18677cf9a64a168bdb",
+    "gcc-14-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcov-14-version.log": "c55114a54615bfc5256c51a426fe6954e49078977a87ed4c6c3943e7a20490de",
+    "gcov.log": "a6c7ec7e9cfac63edd65c5990013fb652454052e0adda6b5ade3e6a51336db0f",
+    "negative.o": "7318a1f5c5e74ab86de6aa8032f178007df3f376202d147a02d5b87eac78d186",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "permutation.bin": "2df9c5872b7a5b290ef31211950a8b831448eca68758cb48e052d8f7a768e8cb",
+    "positive.o": "19a267e0c8366ef21705e981a55c07dcf5eb23965e3454894fed0079a9f1470f",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release": "c07c9693b98140ca0e84966ec4e959790e6cd950c602f9dfc5ca680c88851750",
+    "release-disassembly.log": "c334b2fd8645a2da038ceb97c993d4859c0bc6b6b6f859cd7a2ceeead9ac9ab0",
+    "release-harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-harness.o": "006ac2f18d67de224022e7963bcd67e298b830b560fa2682c621ed88e5bc5dfa",
+    "release-intutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-intutils.o": "d4601afd88c2b9dee08fc1110054845e2e42988f0cf5b939efe4f0c10f7a5be6",
+    "release-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-memutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-memutils.o": "15d74842809411318f4c18c94fb244a7c0ba24e13104b553dd5c50eb29f40f38",
+    "release-run.log": "50cc8c5ae79ac62add7ca419b08134dd134b5901ed1dd337a914d24481f3aa33",
+    "release-sha3-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-sha3.o": "5cfcf299ecce9c19f61b866b5a3318e69ec86f5993f5638800725dd4b79b519f",
+    "sha128.bin": "4c53691654d2b69fa34384c598d81cfd63239fba1bdbfc9be0a542c7a3a840ad",
+    "sha256.bin": "143736497ec1302f9dff495f0b7f22dd8cfa4e0cb358dccdc0930ecdb9da222b",
+    "sha512.bin": "7af3fe5a116cee9633c998621e88a227b3238af9b8e1d02631a7568f7cd866a0",
+    "static-sha3.log": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "static-sha3.o": "004d293a4318d5bb5b2ec6db7343cccae8e04d1e43802901b236e5a2de56b7f4"
+  }
+}

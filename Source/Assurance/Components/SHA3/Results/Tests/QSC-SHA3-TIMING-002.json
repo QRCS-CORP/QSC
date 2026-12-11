@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHA3-TIMING-002",
+  "subject_id": "SHA3",
+  "description": "Unrolled Keccak-f[1600]",
+  "discipline": "timing",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "Unrolled Keccak-f[1600]",
+      "discipline": "timing",
+      "profile": "timing/scalar",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee",
+        "workflow_run_id": "48154865281",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T20:32:52.778839+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "harness_sha256": "73e3d3413e228a5194ebe5441b0f47e28df74d7afc05748f1e8318eaaefe65f5"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/results.json",
+      "artifact_id": 16210709607,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-002.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/Assurance/Common/Runners/gcc_timing.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/Assurance/Components/SHA3/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/.github/workflows/assurance-sha3-timing.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/Assurance/Components/SHA3/Harness/sha3_timing.c"
+      },
+      "observation": {
+        "id": "QSC-SHA3-TIMING-002",
+        "target": 3,
+        "name": "Unrolled Keccak-f[1600]",
+        "batches": 21,
+        "raw_class_counts": [
+          499931,
+          499849
+        ],
+        "selected_test_class_counts": [
+          499931,
+          499849
+        ],
+        "maximum_test_absolute_t": 1.8890586822797168,
+        "leakage_detected": false,
+        "raw_trace": "QSC-SHA3-TIMING-002.bin",
+        "raw_trace_sha256": "a258f6b65e763749c55f8a089d7d3dfb6b04f5fecde9585cac96618acab287cf",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-002.bin",
+        "sha256": "a258f6b65e763749c55f8a089d7d3dfb6b04f5fecde9585cac96618acab287cf"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/Assurance/Common/Runners/gcc_timing.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/Assurance/Components/SHA3/timing.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/.github/workflows/assurance-sha3-timing.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee/Assurance/Components/SHA3/Harness/sha3_timing.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

@@ -1,0 +1,579 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-BINARY-001",
+      "subject_id": "SHAKE",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-BINARY-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-001",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake128_short: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-002",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake128_long: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-003",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake256_short: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-004",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake256_long: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-005",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake512_short: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-006",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake512_long: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-007",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_incremental: verified: 1; 4758 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-COV-001",
+      "subject_id": "SHAKE",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-COV-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-001",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake128_short: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-002",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake128_long: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-003",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake256_short: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-004",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake256_long: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-005",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake512_short: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-006",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake512_long: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-007",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_incremental: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-001",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 one-shot length matrix: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-002",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 full-block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-003",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 fragmented absorb/squeeze: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-004",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 full-call incremental: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-005",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-006",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-007",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 one-shot length matrix: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-008",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 full-block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-008"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-009",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 fragmented absorb/squeeze: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-009"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-010",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 full-call incremental: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-010"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-010.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-011",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-011"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-011.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-012",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-012"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-012.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-013",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 one-shot length matrix: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-013"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-013.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-014",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 full-block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-014"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-014.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-015",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 fragmented absorb/squeeze: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-015"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-015.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-016",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 full-call incremental: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-016"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-016.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-017",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-017"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-017.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-018",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-018"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-018.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-001",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128, input 32, output 32: no_timing_difference_detected: 1; max absolute t=1.921.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-002",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128, input 257, output 337: no_timing_difference_detected: 1; max absolute t=1.501.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-003",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256, input 32, output 32: no_timing_difference_detected: 1; max absolute t=1.594.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-004",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256, input 257, output 273: no_timing_difference_detected: 1; max absolute t=2.146.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-005",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512, input 32, output 32: no_timing_difference_detected: 1; max absolute t=1.969.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-006",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512, input 257, output 145: no_timing_difference_detected: 1; max absolute t=1.760.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-007",
+      "subject_id": "SHAKE",
+      "statement": "Fragmented SHAKE256, input 17, output 137: no_timing_difference_detected: 1; max absolute t=1.826.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-007.json",
+      "review_status": "archive_accepted"
+    }
+  ]
+}

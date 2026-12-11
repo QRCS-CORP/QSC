@@ -242,7 +242,7 @@ QSC_EXPORT_API size_t qsc_x509_pqc_public_key_size(qsc_x509_pqc_parameter_set pa
  *
  * \return Returns true if the algorithm identifier represents ML-DSA; otherwise returns false.
  */
-QSC_EXPORT_API bool qsc_x509_algorithm_identifier_is_mldsa(const qsc_x509_algorithm_identifier* algorithm);
+QSC_EXPORT_API bool qsc_x509_algorithm_identifier_is_dilithium(const qsc_x509_algorithm_identifier* algorithm);
 
 /*!
  * \brief Test whether an AlgorithmIdentifier denotes ML-KEM.
@@ -269,7 +269,7 @@ QSC_EXPORT_API bool qsc_x509_algorithm_identifier_is_mlkem(const qsc_x509_algori
  *
  * \return [enum] Returns a qsc_asn1_status code.
  */
-QSC_EXPORT_API qsc_asn1_status qsc_x509_algorithm_identifier_initialize_mldsa(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset);
+QSC_EXPORT_API qsc_asn1_status qsc_x509_algorithm_identifier_initialize_dilithium(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset);
 
 /*!
  * \brief Initialize an AlgorithmIdentifier for ML-KEM.
@@ -340,7 +340,7 @@ QSC_EXPORT_API qsc_asn1_status qsc_x509_spki_initialize_ml_kem(qsc_x509_subject_
  * \param parameterset: One of the six SHAKE SLH-DSA parameter sets.
  * \return Success or an input/unsupported-parameter error.
  */
-QSC_EXPORT_API qsc_asn1_status qsc_x509_algorithm_identifier_initialize_slhdsa(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset);
+QSC_EXPORT_API qsc_asn1_status qsc_x509_algorithm_identifier_initialize_sphincsplus(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset);
 
 /*! \brief Initialize an SLH-DSA subject public key with its raw key bytes.
  * \param spki: Writable SPKI descriptor.

@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "engine": "cbmc",
+  "engine_version_requested": "6.8.0",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "546e9f2d2658971080135ae85891d9578f223acf",
+  "workflow_run_id": "48461717451",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-10T03:07:12.361817+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "harness_sha256": "656e777f86b4ea6f2bc7d38e47f0ce661eb490ca4367f7d005187ae804f7ee5d",
+  "status": "selected_verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "cbmc-version.log",
+      "stderr": "cbmc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "preprocessor-version.log",
+      "stderr": "preprocessor-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.193
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_positive",
+        "--unwind",
+        "520",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/Harness/aes_formal.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSC-AES-CBMC-CONTROL-001.log",
+      "stderr": "QSC-AES-CBMC-CONTROL-001.stderr",
+      "exit_code": 10,
+      "elapsed_seconds": 2.42
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_negative",
+        "--unwind",
+        "520",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/Harness/aes_formal.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSC-AES-CBMC-CONTROL-002.log",
+      "stderr": "QSC-AES-CBMC-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.866
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--unwindset",
+        "qsc_memutils_secure_erase.0:1024",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_ctr256",
+        "--unwind",
+        "520",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/Harness/aes_formal.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSC-AES-CBMC-003.log",
+      "stderr": "QSC-AES-CBMC-003.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 12.838
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-AES-CBMC-CONTROL-001",
+      "entry": "qsa_cbmc_positive",
+      "expected": "counterexample",
+      "status": "control_qualified",
+      "exit_code": 10,
+      "log": "QSC-AES-CBMC-CONTROL-001.log",
+      "unwind": 520,
+      "unwindset": {},
+      "property_count": 12189,
+      "successful_properties": 12188,
+      "failed_properties": 1,
+      "other_properties": 0,
+      "tool_status": [
+        "FAILURE"
+      ]
+    },
+    {
+      "id": "QSC-AES-CBMC-CONTROL-002",
+      "entry": "qsa_cbmc_negative",
+      "expected": "verified",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "log": "QSC-AES-CBMC-CONTROL-002.log",
+      "unwind": 520,
+      "unwindset": {},
+      "property_count": 12189,
+      "successful_properties": 12189,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "id": "QSC-AES-CBMC-003",
+      "entry": "qsa_cbmc_ctr256",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSC-AES-CBMC-003.log",
+      "unwind": 520,
+      "unwindset": {
+        "qsc_memutils_secure_erase.0": 1024
+      },
+      "property_count": 12412,
+      "successful_properties": 12412,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ]
+    }
+  ],
+  "registered_targets": [
+    "QSC-AES-CBMC-001",
+    "QSC-AES-CBMC-002",
+    "QSC-AES-CBMC-003",
+    "QSC-AES-CBMC-004",
+    "QSC-AES-CBMC-005",
+    "QSC-AES-CBMC-006",
+    "QSC-AES-CBMC-007"
+  ],
+  "selected_targets": [
+    "QSC-AES-CBMC-003"
+  ],
+  "selection_scope": "subset",
+  "source_sha256": {
+    "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "verification_scope": "Fixed public valid lengths; arbitrary key and fixture bytes; selected key expansion, CTR/CBC, GCM, HBA, disposal and padding contracts; bounds, arithmetic and unwinding checks",
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-AES-CBMC-003.log": "bb65419010ce86b848f0468b9a09ba6922828fff47e813464336eba139071ca9",
+    "QSC-AES-CBMC-003.result.json": "6dbecbc439fbc81d88d377dff9b753527f7ae0102a63a492c30ed071eda85458",
+    "QSC-AES-CBMC-003.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-AES-CBMC-CONTROL-001.log": "39b791362fe62c88df0c6032d01fc0b78fc1aec5eafb24ef284631ada69ce60c",
+    "QSC-AES-CBMC-CONTROL-001.result.json": "ccd69cf2940452460abafc1457cc1c29eb4405648ebe9aece15a280fca56a595",
+    "QSC-AES-CBMC-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-AES-CBMC-CONTROL-002.log": "bdd317b4abfa10418c27a2e16fa1e542071378ff2c98792c35bb3eca6d7e3a10",
+    "QSC-AES-CBMC-CONTROL-002.result.json": "900c92b25a95ce1c4c09ae5ae810de2db29222b43ff702f0c22316cfac69f2ab",
+    "QSC-AES-CBMC-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cbmc-version.log": "0b2b29a66cc028ccfbc74af8c23f8ad19228258a509858e72a0d13575c9e37fb",
+    "cbmc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preprocessor-version.log": "ca5a34018929160ce72d41617109550c49d7f8bf537d0d76167c4de4f5bba80b",
+    "preprocessor-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,135 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000079c0 <qsc_aes_hba256_transform>:
+    79c0:	f3 0f 1e fa          	endbr64
+    79c4:	41 57                	push   %r15
+    79c6:	41 56                	push   %r14
+    79c8:	41 55                	push   %r13
+    79ca:	41 54                	push   %r12
+    79cc:	55                   	push   %rbp
+    79cd:	53                   	push   %rbx
+    79ce:	48 83 ec 38          	sub    $0x38,%rsp
+    79d2:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    79db:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    79e0:	31 c0                	xor    %eax,%eax
+    79e2:	48 85 ff             	test   %rdi,%rdi
+    79e5:	74 0d                	je     79f4 <qsc_aes_hba256_transform+0x34>
+    79e7:	48 83 bf 88 03 00 00 00 	cmpq   $0x0,0x388(%rdi)
+    79ef:	48 89 fb             	mov    %rdi,%rbx
+    79f2:	75 2c                	jne    7a20 <qsc_aes_hba256_transform+0x60>
+    79f4:	31 ed                	xor    %ebp,%ebp
+    79f6:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    79fb:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    7a04:	0f 85 7a 01 00 00    	jne    7b84 <qsc_aes_hba256_transform+0x1c4>
+    7a0a:	48 83 c4 38          	add    $0x38,%rsp
+    7a0e:	89 e8                	mov    %ebp,%eax
+    7a10:	5b                   	pop    %rbx
+    7a11:	5d                   	pop    %rbp
+    7a12:	41 5c                	pop    %r12
+    7a14:	41 5d                	pop    %r13
+    7a16:	41 5e                	pop    %r14
+    7a18:	41 5f                	pop    %r15
+    7a1a:	c3                   	ret
+    7a1b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    7a20:	49 89 d5             	mov    %rdx,%r13
+    7a23:	48 8b 97 98 03 00 00 	mov    0x398(%rdi),%rdx
+    7a2a:	48 85 d2             	test   %rdx,%rdx
+    7a2d:	74 c5                	je     79f4 <qsc_aes_hba256_transform+0x34>
+    7a2f:	4d 85 ed             	test   %r13,%r13
+    7a32:	49 89 cc             	mov    %rcx,%r12
+    7a35:	49 89 f6             	mov    %rsi,%r14
+    7a38:	0f 95 c1             	setne  %cl
+    7a3b:	48 85 f6             	test   %rsi,%rsi
+    7a3e:	0f 95 c0             	setne  %al
+    7a41:	84 c1                	test   %al,%cl
+    7a43:	74 af                	je     79f4 <qsc_aes_hba256_transform+0x34>
+    7a45:	4d 85 e4             	test   %r12,%r12
+    7a48:	74 aa                	je     79f4 <qsc_aes_hba256_transform+0x34>
+    7a4a:	66 81 bf d2 04 00 00 00 01 	cmpw   $0x100,0x4d2(%rdi)
+    7a53:	40 0f 96 c5          	setbe  %bpl
+    7a57:	49 83 fc df          	cmp    $0xffffffffffffffdf,%r12
+    7a5b:	0f 96 c0             	setbe  %al
+    7a5e:	40 20 c5             	and    %al,%bpl
+    7a61:	74 91                	je     79f4 <qsc_aes_hba256_transform+0x34>
+    7a63:	48 8b 87 a0 03 00 00 	mov    0x3a0(%rdi),%rax
+    7a6a:	48 83 f8 e7          	cmp    $0xffffffffffffffe7,%rax
+    7a6e:	77 84                	ja     79f4 <qsc_aes_hba256_transform+0x34>
+    7a70:	48 c7 c1 e7 ff ff ff 	mov    $0xffffffffffffffe7,%rcx
+    7a77:	48 29 c1             	sub    %rax,%rcx
+    7a7a:	4c 39 e1             	cmp    %r12,%rcx
+    7a7d:	0f 82 71 ff ff ff    	jb     79f4 <qsc_aes_hba256_transform+0x34>
+    7a83:	4c 01 e0             	add    %r12,%rax
+    7a86:	80 bf d0 04 00 00 00 	cmpb   $0x0,0x4d0(%rdi)
+    7a8d:	48 89 87 a0 03 00 00 	mov    %rax,0x3a0(%rdi)
+    7a94:	74 65                	je     7afb <qsc_aes_hba256_transform+0x13b>
+    7a96:	b9 10 00 00 00       	mov    $0x10,%ecx
+    7a9b:	be 88 00 00 00       	mov    $0x88,%esi
+    7aa0:	e8 bb 9d 00 00       	call   11860 <qsc_kmac_update>
+    7aa5:	48 83 bb 88 03 00 00 00 	cmpq   $0x0,0x388(%rbx)
+    7aad:	74 1f                	je     7ace <qsc_aes_hba256_transform+0x10e>
+    7aaf:	48 83 bb 98 03 00 00 00 	cmpq   $0x0,0x398(%rbx)
+    7ab7:	74 15                	je     7ace <qsc_aes_hba256_transform+0x10e>
+    7ab9:	48 8d bb 98 01 00 00 	lea    0x198(%rbx),%rdi
+    7ac0:	4c 89 e1             	mov    %r12,%rcx
+    7ac3:	4c 89 ea             	mov    %r13,%rdx
+    7ac6:	4c 89 f6             	mov    %r14,%rsi
+    7ac9:	e8 c2 d2 ff ff       	call   4d90 <qsc_aes_ctrle_transform.part.0>
+    7ace:	be 88 00 00 00       	mov    $0x88,%esi
+    7ad3:	48 89 df             	mov    %rbx,%rdi
+    7ad6:	4c 89 e1             	mov    %r12,%rcx
+    7ad9:	4c 89 f2             	mov    %r14,%rdx
+    7adc:	e8 7f 9d 00 00       	call   11860 <qsc_kmac_update>
+    7ae1:	4b 8d 34 26          	lea    (%r14,%r12,1),%rsi
+    7ae5:	48 89 df             	mov    %rbx,%rdi
+    7ae8:	e8 d3 ab ff ff       	call   26c0 <aes_hba256_finalize>
+    7aed:	31 c0                	xor    %eax,%eax
+    7aef:	66 89 83 d2 04 00 00 	mov    %ax,0x4d2(%rbx)
+    7af6:	e9 fb fe ff ff       	jmp    79f6 <qsc_aes_hba256_transform+0x36>
+    7afb:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    7aff:	b9 10 00 00 00       	mov    $0x10,%ecx
+    7b04:	be 88 00 00 00       	mov    $0x88,%esi
+    7b09:	0f 29 04 24          	movaps %xmm0,(%rsp)
+    7b0d:	0f 29 44 24 10       	movaps %xmm0,0x10(%rsp)
+    7b12:	e8 49 9d 00 00       	call   11860 <qsc_kmac_update>
+    7b17:	4c 89 ea             	mov    %r13,%rdx
+    7b1a:	4c 89 e1             	mov    %r12,%rcx
+    7b1d:	be 88 00 00 00       	mov    $0x88,%esi
+    7b22:	48 89 df             	mov    %rbx,%rdi
+    7b25:	e8 36 9d 00 00       	call   11860 <qsc_kmac_update>
+    7b2a:	48 89 e6             	mov    %rsp,%rsi
+    7b2d:	48 89 df             	mov    %rbx,%rdi
+    7b30:	e8 8b ab ff ff       	call   26c0 <aes_hba256_finalize>
+    7b35:	4b 8d 74 25 00       	lea    0x0(%r13,%r12,1),%rsi
+    7b3a:	ba 20 00 00 00       	mov    $0x20,%edx
+    7b3f:	48 89 e7             	mov    %rsp,%rdi
+    7b42:	e8 89 c7 00 00       	call   142d0 <qsc_intutils_verify>
+    7b47:	85 c0                	test   %eax,%eax
+    7b49:	74 12                	je     7b5d <qsc_aes_hba256_transform+0x19d>
+    7b4b:	be 20 00 00 00       	mov    $0x20,%esi
+    7b50:	48 89 e7             	mov    %rsp,%rdi
+    7b53:	e8 88 d7 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7b58:	e9 97 fe ff ff       	jmp    79f4 <qsc_aes_hba256_transform+0x34>
+    7b5d:	48 8d bb 98 01 00 00 	lea    0x198(%rbx),%rdi
+    7b64:	4c 89 f6             	mov    %r14,%rsi
+    7b67:	4c 89 e1             	mov    %r12,%rcx
+    7b6a:	4c 89 ea             	mov    %r13,%rdx
+    7b6d:	e8 ce f3 ff ff       	call   6f40 <qsc_aes_ctrle_transform>
+    7b72:	be 20 00 00 00       	mov    $0x20,%esi
+    7b77:	48 89 e7             	mov    %rsp,%rdi
+    7b7a:	e8 61 d7 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7b7f:	e9 69 ff ff ff       	jmp    7aed <qsc_aes_hba256_transform+0x12d>
+    7b84:	e8 97 96 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

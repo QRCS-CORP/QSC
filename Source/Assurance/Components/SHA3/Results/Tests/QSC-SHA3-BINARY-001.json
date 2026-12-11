@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHA3-BINARY-001",
+  "subject_id": "SHA3",
+  "description": "binary qualification",
+  "discipline": "binary",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 2,
+  "executions": [
+    {
+      "description": "binary qualification",
+      "discipline": "binary",
+      "profile": "primary/scalar",
+      "result": "extracted_review_pending",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+        "workflow_run_id": "48189843907",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T23:47:08.973938+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/results.json",
+      "artifact_id": 16232081253,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_keccak_permute_p1600c.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_keccak_permute_p1600u.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_keccak_permute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_sha3_compute128.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_sha3_compute256.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_sha3_compute512.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_sha3_update.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_sha3_finalize.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_keccak_dispose.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/binary-qsc_memutils_secure_erase.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      },
+      "observation": {
+        "status": "extracted_review_pending",
+        "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+        "binary_sha256": "c07c9693b98140ca0e84966ec4e959790e6cd950c602f9dfc5ca680c88851750",
+        "cases": [
+          {
+            "id": "QSC-SHA3-FUNC-001",
+            "name": "Compact permutation reference equivalence",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-002",
+            "name": "Unrolled permutation reference equivalence",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-003",
+            "name": "SHA3-256 independent digest vectors",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-004",
+            "name": "SHA3-512 independent digest vectors",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-005",
+            "name": "QSC SHA3-128 extension vectors",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-006",
+            "name": "SHA3-256 incremental boundaries",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-007",
+            "name": "SHA3-512 incremental boundaries",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-008",
+            "name": "QSC SHA3-128 incremental boundaries",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-009",
+            "name": "Keccak context disposal",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-010",
+            "name": "SHA3-256 direct full-block updates",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-011",
+            "name": "SHA3-512 direct full-block updates",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-012",
+            "name": "QSC SHA3-128 direct full-block updates",
+            "result": "pass"
+          }
+        ],
+        "symbols": [
+          {
+            "symbol": "qsc_keccak_permute_p1600c",
+            "status": "disassembled",
+            "instruction_count": 10,
+            "log": "binary-qsc_keccak_permute_p1600c.log"
+          },
+          {
+            "symbol": "qsc_keccak_permute_p1600u",
+            "status": "disassembled",
+            "instruction_count": 6060,
+            "log": "binary-qsc_keccak_permute_p1600u.log"
+          },
+          {
+            "symbol": "qsc_keccak_permute",
+            "status": "disassembled",
+            "instruction_count": 10,
+            "log": "binary-qsc_keccak_permute.log"
+          },
+          {
+            "symbol": "qsc_sha3_compute128",
+            "status": "disassembled",
+            "instruction_count": 94,
+            "log": "binary-qsc_sha3_compute128.log"
+          },
+          {
+            "symbol": "qsc_sha3_compute256",
+            "status": "disassembled",
+            "instruction_count": 92,
+            "log": "binary-qsc_sha3_compute256.log"
+          },
+          {
+            "symbol": "qsc_sha3_compute512",
+            "status": "disassembled",
+            "instruction_count": 88,
+            "log": "binary-qsc_sha3_compute512.log"
+          },
+          {
+            "symbol": "qsc_sha3_update",
+            "status": "disassembled",
+            "instruction_count": 9,
+            "log": "binary-qsc_sha3_update.log"
+          },
+          {
+            "symbol": "qsc_sha3_finalize",
+            "status": "disassembled",
+            "instruction_count": 64,
+            "log": "binary-qsc_sha3_finalize.log"
+          },
+          {
+            "symbol": "qsc_keccak_dispose",
+            "status": "disassembled",
+            "instruction_count": 15,
+            "log": "binary-qsc_keccak_dispose.log"
+          },
+          {
+            "symbol": "qsc_memutils_secure_erase",
+            "status": "disassembled",
+            "instruction_count": 14,
+            "log": "binary-qsc_memutils_secure_erase.log"
+          }
+        ],
+        "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      }
+    },
+    {
+      "description": "binary qualification",
+      "discipline": "binary",
+      "profile": "static/scalar",
+      "result": "extracted_review_pending",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "4bf0f919422567b00723f112a40f6997ddc10e67",
+        "workflow_run_id": "48152572844",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T20:20:50.612444+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/results.json",
+      "artifact_id": 16211017859,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_keccak_permute_p1600c.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_keccak_permute_p1600u.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_keccak_permute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_sha3_compute128.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_sha3_compute256.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_sha3_compute512.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_sha3_update.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_sha3_finalize.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_keccak_dispose.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/binary-qsc_memutils_secure_erase.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/.github/workflows/assurance-sha3-analysis.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/Harness/sha3_qualification.c"
+      },
+      "observation": {
+        "status": "extracted_review_pending",
+        "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+        "binary_sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012",
+        "cases": [
+          {
+            "id": "QSC-SHA3-FUNC-001",
+            "name": "Compact permutation reference equivalence",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-002",
+            "name": "Unrolled permutation reference equivalence",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-003",
+            "name": "SHA3-256 independent digest vectors",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-004",
+            "name": "SHA3-512 independent digest vectors",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-005",
+            "name": "QSC SHA3-128 extension vectors",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-006",
+            "name": "SHA3-256 incremental boundaries",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-007",
+            "name": "SHA3-512 incremental boundaries",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-008",
+            "name": "QSC SHA3-128 incremental boundaries",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHA3-FUNC-009",
+            "name": "Keccak context disposal",
+            "result": "pass"
+          }
+        ],
+        "symbols": [
+          {
+            "symbol": "qsc_keccak_permute_p1600c",
+            "status": "disassembled",
+            "instruction_count": 10,
+            "log": "binary-qsc_keccak_permute_p1600c.log"
+          },
+          {
+            "symbol": "qsc_keccak_permute_p1600u",
+            "status": "disassembled",
+            "instruction_count": 6060,
+            "log": "binary-qsc_keccak_permute_p1600u.log"
+          },
+          {
+            "symbol": "qsc_keccak_permute",
+            "status": "disassembled",
+            "instruction_count": 10,
+            "log": "binary-qsc_keccak_permute.log"
+          },
+          {
+            "symbol": "qsc_sha3_compute128",
+            "status": "disassembled",
+            "instruction_count": 94,
+            "log": "binary-qsc_sha3_compute128.log"
+          },
+          {
+            "symbol": "qsc_sha3_compute256",
+            "status": "disassembled",
+            "instruction_count": 92,
+            "log": "binary-qsc_sha3_compute256.log"
+          },
+          {
+            "symbol": "qsc_sha3_compute512",
+            "status": "disassembled",
+            "instruction_count": 88,
+            "log": "binary-qsc_sha3_compute512.log"
+          },
+          {
+            "symbol": "qsc_sha3_update",
+            "status": "disassembled",
+            "instruction_count": 9,
+            "log": "binary-qsc_sha3_update.log"
+          },
+          {
+            "symbol": "qsc_sha3_finalize",
+            "status": "disassembled",
+            "instruction_count": 64,
+            "log": "binary-qsc_sha3_finalize.log"
+          },
+          {
+            "symbol": "qsc_keccak_dispose",
+            "status": "disassembled",
+            "instruction_count": 15,
+            "log": "binary-qsc_keccak_dispose.log"
+          },
+          {
+            "symbol": "qsc_memutils_secure_erase",
+            "status": "disassembled",
+            "instruction_count": 14,
+            "log": "binary-qsc_memutils_secure_erase.log"
+          }
+        ],
+        "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/.github/workflows/assurance-sha3-analysis.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/Harness/sha3_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

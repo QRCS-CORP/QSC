@@ -1,0 +1,57 @@
+
+/home/runner/work/_temp/qsa-shake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000029d0 <qsc_keccak_incremental_finalize>:
+    29d0:	f3 0f 1e fa          	endbr64
+    29d4:	48 85 ff             	test   %rdi,%rdi
+    29d7:	0f 84 83 00 00 00    	je     2a60 <qsc_keccak_incremental_finalize+0x90>
+    29dd:	89 f0                	mov    %esi,%eax
+    29df:	55                   	push   %rbp
+    29e0:	89 f5                	mov    %esi,%ebp
+    29e2:	48 8d 70 ff          	lea    -0x1(%rax),%rsi
+    29e6:	53                   	push   %rbx
+    29e7:	48 81 fe c7 00 00 00 	cmp    $0xc7,%rsi
+    29ee:	77 65                	ja     2a55 <qsc_keccak_incremental_finalize+0x85>
+    29f0:	40 f6 c5 07          	test   $0x7,%bpl
+    29f4:	75 5f                	jne    2a55 <qsc_keccak_incremental_finalize+0x85>
+    29f6:	48 89 fb             	mov    %rdi,%rbx
+    29f9:	48 8b bf 90 01 00 00 	mov    0x190(%rdi),%rdi
+    2a00:	48 39 c7             	cmp    %rax,%rdi
+    2a03:	73 50                	jae    2a55 <qsc_keccak_incremental_finalize+0x85>
+    2a05:	48 89 f9             	mov    %rdi,%rcx
+    2a08:	49 89 f8             	mov    %rdi,%r8
+    2a0b:	0f b6 c2             	movzbl %dl,%eax
+    2a0e:	83 e1 07             	and    $0x7,%ecx
+    2a11:	49 c1 e8 03          	shr    $0x3,%r8
+    2a15:	c1 e1 03             	shl    $0x3,%ecx
+    2a18:	48 d3 e0             	shl    %cl,%rax
+    2a1b:	4a 31 04 c3          	xor    %rax,(%rbx,%r8,8)
+    2a1f:	48 39 f7             	cmp    %rsi,%rdi
+    2a22:	75 1c                	jne    2a40 <qsc_keccak_incremental_finalize+0x70>
+    2a24:	84 d2                	test   %dl,%dl
+    2a26:	79 18                	jns    2a40 <qsc_keccak_incremental_finalize+0x70>
+    2a28:	be 18 00 00 00       	mov    $0x18,%esi
+    2a2d:	48 89 df             	mov    %rbx,%rdi
+    2a30:	e8 4b f1 ff ff       	call   1b80 <qsc_keccak_permute_p1600c.part.0>
+    2a35:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2a40:	c1 ed 03             	shr    $0x3,%ebp
+    2a43:	48 0f ba 7c eb f8 3f 	btcq   $0x3f,-0x8(%rbx,%rbp,8)
+    2a4a:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    2a55:	5b                   	pop    %rbx
+    2a56:	5d                   	pop    %rbp
+    2a57:	c3                   	ret
+    2a58:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    2a60:	c3                   	ret
+
+Disassembly of section .fini:

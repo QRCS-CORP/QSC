@@ -1,0 +1,27 @@
+
+/home/runner/work/_temp/qsa01a-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000003e80 <qsc_keccak_permute_p1600c>:
+    3e80:	f3 0f 1e fa          	endbr64
+    3e84:	48 85 ff             	test   %rdi,%rdi
+    3e87:	74 0c                	je     3e95 <qsc_keccak_permute_p1600c+0x15>
+    3e89:	48 83 fe 30          	cmp    $0x30,%rsi
+    3e8d:	77 06                	ja     3e95 <qsc_keccak_permute_p1600c+0x15>
+    3e8f:	40 f6 c6 01          	test   $0x1,%sil
+    3e93:	74 0b                	je     3ea0 <qsc_keccak_permute_p1600c+0x20>
+    3e95:	c3                   	ret
+    3e96:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+    3ea0:	e9 5b d9 ff ff       	jmp    1800 <qsc_keccak_permute_p1600c.part.0>
+
+Disassembly of section .fini:

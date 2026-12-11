@@ -1,0 +1,436 @@
+CBMC version 6.8.0 (cbmc-6.8.0) 64-bit x86_64 linux
+Type-checking aes
+Type-checking aes_hkdf_cbmc
+Type-checking intutils
+Type-checking memutils
+Type-checking sha2
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Loop qsc_sha256_finalize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 153 function qsc_sha256_finalize
+
+Loop qsc_sha256_update.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 987 function qsc_sha256_update
+
+Loop qsc_sha384_finalize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1147 function qsc_sha384_finalize
+
+Loop qsc_sha384_update.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1214 function qsc_sha384_update
+
+Loop qsc_sha512_finalize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1371 function qsc_sha512_finalize
+
+Loop qsc_sha512_update.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 2543 function qsc_sha512_update
+
+Loop qsc_hkdf256_expand.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 2879 function qsc_hkdf256_expand
+
+Loop qsc_hkdf256_expand.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 2907 function qsc_hkdf256_expand
+
+Loop qsc_hkdf384_expand.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 2992 function qsc_hkdf384_expand
+
+Loop qsc_hkdf384_expand.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 3021 function qsc_hkdf384_expand
+
+Loop qsc_hkdf512_expand.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 3106 function qsc_hkdf512_expand
+
+Loop qsc_hkdf512_expand.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 3135 function qsc_hkdf512_expand
+
+Loop qsc_aes_cbc_decrypt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1962 function qsc_aes_cbc_decrypt
+
+Loop qsc_aes_cbc_decrypt.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1996 function qsc_aes_cbc_decrypt
+
+Loop qsc_aes_cbc_encrypt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2045 function qsc_aes_cbc_encrypt
+
+Loop qsc_aes_cbc_encrypt.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2064 function qsc_aes_cbc_encrypt
+
+Loop qsc_aes_cbc_decrypt_block.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2097 function qsc_aes_cbc_decrypt_block
+
+Loop qsc_aes_cbc_encrypt_block.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2114 function qsc_aes_cbc_encrypt_block
+
+Loop qsc_pkcs7_add_padding.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3324 function qsc_pkcs7_add_padding
+
+Loop qsc_pkcs7_padding_length.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3349 function qsc_pkcs7_padding_length
+
+Loop qsc_aes_ctrbe_transform.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2183 function qsc_aes_ctrbe_transform
+
+Loop qsc_aes_ctrbe_transform.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2198 function qsc_aes_ctrbe_transform
+
+Loop qsc_aes_ctrbe_transform.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2194 function qsc_aes_ctrbe_transform
+
+Loop qsc_aes_ctrbe_transform.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2215 function qsc_aes_ctrbe_transform
+
+Loop qsc_aes_ctrle_transform.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2247 function qsc_aes_ctrle_transform
+
+Loop qsc_aes_ctrle_transform.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2264 function qsc_aes_ctrle_transform
+
+Loop qsc_aes_ctrle_transform.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2258 function qsc_aes_ctrle_transform
+
+Loop qsc_aes_ctrle_transform.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2282 function qsc_aes_ctrle_transform
+
+Loop qsc_aes_gcm128_decrypt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4627 function qsc_aes_gcm128_decrypt
+
+Loop qsc_aes_gcm128_decrypt.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4643 function qsc_aes_gcm128_decrypt
+
+Loop qsc_aes_gcm128_decrypt.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4638 function qsc_aes_gcm128_decrypt
+
+Loop qsc_aes_gcm128_decrypt.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4662 function qsc_aes_gcm128_decrypt
+
+Loop qsc_aes_gcm128_encrypt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4747 function qsc_aes_gcm128_encrypt
+
+Loop qsc_aes_gcm128_encrypt.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4761 function qsc_aes_gcm128_encrypt
+
+Loop qsc_aes_gcm128_encrypt.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4757 function qsc_aes_gcm128_encrypt
+
+Loop qsc_aes_gcm128_encrypt.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4780 function qsc_aes_gcm128_encrypt
+
+Loop qsc_aes_gcm128_initialize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4849 function qsc_aes_gcm128_initialize
+
+Loop qsc_aes_gcm128_initialize.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4856 function qsc_aes_gcm128_initialize
+
+Loop qsc_aes_gcm256_decrypt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4998 function qsc_aes_gcm256_decrypt
+
+Loop qsc_aes_gcm256_decrypt.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5014 function qsc_aes_gcm256_decrypt
+
+Loop qsc_aes_gcm256_decrypt.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5009 function qsc_aes_gcm256_decrypt
+
+Loop qsc_aes_gcm256_decrypt.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5032 function qsc_aes_gcm256_decrypt
+
+Loop qsc_aes_gcm256_encrypt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5118 function qsc_aes_gcm256_encrypt
+
+Loop qsc_aes_gcm256_encrypt.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5133 function qsc_aes_gcm256_encrypt
+
+Loop qsc_aes_gcm256_encrypt.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5129 function qsc_aes_gcm256_encrypt
+
+Loop qsc_aes_gcm256_encrypt.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5151 function qsc_aes_gcm256_encrypt
+
+Loop qsc_aes_gcm256_initialize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5219 function qsc_aes_gcm256_initialize
+
+Loop qsc_aes_gcm256_initialize.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 5226 function qsc_aes_gcm256_initialize
+
+Loop qsa_cbmc_is_zero.0:
+  file /home/runner/work/QSC/QSC/Assurance/Extensions/AES/aes_hkdf_cbmc.c line 90 function qsa_cbmc_is_zero
+
+Loop qsc_intutils_are_equal8.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 21 function qsc_intutils_are_equal8
+
+Loop qsc_intutils_be8increment.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 42 function qsc_intutils_be8increment
+
+Loop qsc_intutils_be8increment_rfc3686.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 61 function qsc_intutils_be8increment_rfc3686
+
+Loop qsc_intutils_bit_reverse.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 165 function qsc_intutils_bit_reverse
+
+Loop qsc_intutils_calculate_exp.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 252 function qsc_intutils_calculate_exp
+
+Loop qsc_intutils_calculate_log.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 331 function qsc_intutils_calculate_log
+
+Loop qsc_intutils_calculate_log.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 337 function qsc_intutils_calculate_log
+
+Loop qsc_intutils_calculate_log.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 351 function qsc_intutils_calculate_log
+
+Loop qsc_intutils_calculate_sqrt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 401 function qsc_intutils_calculate_sqrt
+
+Loop qsc_intutils_cmov.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 471 function qsc_intutils_cmov
+
+Loop qsc_intutils_expand_mask.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 484 function qsc_intutils_expand_mask
+
+Loop qsc_intutils_next_power_of_2.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 636 function qsc_intutils_next_power_of_2
+
+Loop qsc_intutils_hex_to_bin.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 545 function qsc_intutils_hex_to_bin
+
+Loop qsc_intutils_hex_to_bin_checked.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 599 function qsc_intutils_hex_to_bin_checked
+
+Loop qsc_intutils_hex_to_bin_checked.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 612 function qsc_intutils_hex_to_bin_checked
+
+Loop qsc_intutils_bin_to_hex.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 515 function qsc_intutils_bin_to_hex
+
+Loop qsc_intutils_le8increment.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 657 function qsc_intutils_le8increment
+
+Loop qsc_intutils_verify.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 850 function qsc_intutils_verify
+
+Loop qsc_memutils_prefetch_l1.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 81 function qsc_memutils_prefetch_l1
+
+Loop qsc_memutils_prefetch_l2.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 117 function qsc_memutils_prefetch_l2
+
+Loop qsc_memutils_prefetch_l3.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 153 function qsc_memutils_prefetch_l3
+
+Loop qsc_memutils_clear.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 515 function qsc_memutils_clear
+
+Loop qsc_memutils_array_uniform.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 633 function qsc_memutils_array_uniform
+
+Loop qsc_memutils_are_equal.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 693 function qsc_memutils_are_equal
+
+Loop qsc_memutils_are_equal_128.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 728 function qsc_memutils_are_equal_128
+
+Loop qsc_memutils_are_equal_256.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 764 function qsc_memutils_are_equal_256
+
+Loop qsc_memutils_are_equal_512.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 805 function qsc_memutils_are_equal_512
+
+Loop qsc_memutils_clmulepi64_si256.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1150 function qsc_memutils_clmulepi64_si256
+
+Loop qsc_memutils_secure_erase.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1901 function qsc_memutils_secure_erase
+
+Loop qsc_memutils_xor.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1751 function qsc_memutils_xor
+
+Loop qsc_memutils_xorv.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1879 function qsc_memutils_xorv
+
+Loop qsc_memutils_zeroed.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 2027 function qsc_memutils_zeroed
+
+Loop aes_add_roundkey.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1534 function aes_add_roundkey
+
+Loop aes_invmix_columns.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1565 function aes_invmix_columns
+
+Loop aes_mix_columns.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1619 function aes_mix_columns
+
+Loop aes_decrypt_block.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1671 function aes_decrypt_block
+
+Loop aes_encrypt_block.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1693 function aes_encrypt_block
+
+Loop aes_bitslice_prepare_keys.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2888 function aes_bitslice_prepare_keys
+
+Loop aes_ecb_scalar_four_precomputed.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2903 function aes_ecb_scalar_four_precomputed
+
+Loop aes_ecb_scalar_four_precomputed.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2916 function aes_ecb_scalar_four_precomputed
+
+Loop aes_ecb_scalar_four_precomputed.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2910 function aes_ecb_scalar_four_precomputed
+
+Loop aes_ecb_scalar_four_precomputed.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2925 function aes_ecb_scalar_four_precomputed
+
+Loop aes_ecb_scalar_four_precomputed.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2937 function aes_ecb_scalar_four_precomputed
+
+Loop aes_ecb_scalar_four_precomputed.5:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2932 function aes_ecb_scalar_four_precomputed
+
+Loop aes_ecb_scalar_four_precomputed.6:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2948 function aes_ecb_scalar_four_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3046 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3051 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3058 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3069 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3063 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.5:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3078 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_one_precomputed.6:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3085 function aes_cbc_scalar_one_precomputed
+
+Loop aes_cbc_scalar_four.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1921 function aes_cbc_scalar_four
+
+Loop aes_cbc_scalar_four.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 1919 function aes_cbc_scalar_four
+
+Loop aes_ctr_scalar_four.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2135 function aes_ctr_scalar_four
+
+Loop aes_ctr_scalar_four.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2151 function aes_ctr_scalar_four
+
+Loop aes_bitslice_shiftrows.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2736 function aes_bitslice_shiftrows
+
+Loop aes_bitslice_mixcolumns.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2780 function aes_bitslice_mixcolumns
+
+Loop aes_bitslice_mixcolumns.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2788 function aes_bitslice_mixcolumns
+
+Loop aes_bitslice_invmixcolumns.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2802 function aes_bitslice_invmixcolumns
+
+Loop aes_bitslice_invmixcolumns.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2810 function aes_bitslice_invmixcolumns
+
+Loop aes_bitslice_pack.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2827 function aes_bitslice_pack
+
+Loop aes_bitslice_pack.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2824 function aes_bitslice_pack
+
+Loop aes_bitslice_unpack.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2846 function aes_bitslice_unpack
+
+Loop aes_bitslice_unpack.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2844 function aes_bitslice_unpack
+
+Loop aes_bitslice_addkey.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2861 function aes_bitslice_addkey
+
+Loop aes_bitslice_addkey.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2866 function aes_bitslice_addkey
+
+Loop aes_bitslice_addkey.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2874 function aes_bitslice_addkey
+
+Loop aes_bitslice_shiftrows32.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 2987 function aes_bitslice_shiftrows32
+
+Loop aes_bitslice_mixcolumns32.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3021 function aes_bitslice_mixcolumns32
+
+Loop aes_bitslice_mixcolumns32.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3029 function aes_bitslice_mixcolumns32
+
+Loop aes_ecb_transform_blocks.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3265 function aes_ecb_transform_blocks
+
+Loop aes_ecb_transform_blocks.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 3271 function aes_ecb_transform_blocks
+
+Loop gcm_prepare_multiples.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4283 function gcm_prepare_multiples
+
+Loop gcm_mult_precomputed.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4320 function gcm_mult_precomputed
+
+Loop gcm_mult_precomputed.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4309 function gcm_mult_precomputed
+
+Loop gcm_mult_precomputed.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4307 function gcm_mult_precomputed
+
+Loop gcm_public_append_aad.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4459 function gcm_public_append_aad
+
+Loop aes_gcm128_finalize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4525 function aes_gcm128_finalize
+
+Loop aes_gcm128_finalize.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4534 function aes_gcm128_finalize
+
+Loop gcm_public_scalar_four.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4553 function gcm_public_scalar_four
+
+Loop gcm_public_scalar_four.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4565 function gcm_public_scalar_four
+
+Loop gcm_public_scalar_four.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4559 function gcm_public_scalar_four
+
+Loop aes_gcm256_finalize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4934 function aes_gcm256_finalize
+
+Loop aes_gcm256_finalize.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/aes.c line 4943 function aes_gcm256_finalize
+
+Loop sha256_oneshot_small.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 73 function sha256_oneshot_small
+
+Loop sha256_oneshot_small.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 79 function sha256_oneshot_small
+
+Loop sha384_oneshot_small.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1054 function sha384_oneshot_small
+
+Loop sha384_oneshot_small.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1059 function sha384_oneshot_small
+
+Loop sha512_oneshot_small.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1278 function sha512_oneshot_small
+
+Loop sha512_oneshot_small.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha2.c line 1283 function sha512_oneshot_small
+
+Loop memutils_clmulepi64.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1029 function memutils_clmulepi64
+
+Loop memutils_greater_bytes.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1214 function memutils_greater_bytes
+

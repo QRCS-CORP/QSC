@@ -1,0 +1,11 @@
+QRCS QSA-01C cSHAKE scalar qualification
+[PASS] QSC-CSHAKE-FUNC-001 cSHAKE128 one-shot message/domain/output matrix
+[PASS] QSC-CSHAKE-FUNC-002 cSHAKE128 block continuation
+[PASS] QSC-CSHAKE-FUNC-003 cSHAKE128 direct-state update
+[PASS] QSC-CSHAKE-FUNC-004 cSHAKE256 one-shot message/domain/output matrix
+[PASS] QSC-CSHAKE-FUNC-005 cSHAKE256 block continuation
+[PASS] QSC-CSHAKE-FUNC-006 cSHAKE256 direct-state update
+[PASS] QSC-CSHAKE-FUNC-007 cSHAKE512 one-shot message/domain/output matrix
+[PASS] QSC-CSHAKE-FUNC-008 cSHAKE512 block continuation
+[PASS] QSC-CSHAKE-FUNC-009 cSHAKE512 direct-state update
+Summary: PASS

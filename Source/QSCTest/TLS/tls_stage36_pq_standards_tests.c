@@ -42,14 +42,14 @@ static qsc_tls_named_group stage36_active_mlkem_group(void)
 #endif
 }
 
-static qsc_tls_signature_scheme stage36_active_mldsa_scheme(void)
+static qsc_tls_signature_scheme stage36_active_dilithium_scheme(void)
 {
 #if defined(QSC_DILITHIUM_S1P44)
-    return qsc_tls_sig_mldsa44;
+    return qsc_tls_sig_dilithium44;
 #elif defined(QSC_DILITHIUM_S5P87)
-    return qsc_tls_sig_mldsa87;
+    return qsc_tls_sig_dilithium87;
 #else
-    return qsc_tls_sig_mldsa65;
+    return qsc_tls_sig_dilithium65;
 #endif
 }
 
@@ -64,18 +64,18 @@ static bool stage36_identifier_and_size_test(void)
         (uint16_t)qsc_tls_group_x25519_mlkem768 == 0x11ECU &&
         (uint16_t)qsc_tls_group_secp256r1_mlkem768 == 0x11EBU &&
         (uint16_t)qsc_tls_group_secp384r1_mlkem1024 == 0x11EDU &&
-        (uint16_t)qsc_tls_sig_mldsa44 == 0x0904U &&
-        (uint16_t)qsc_tls_sig_mldsa65 == 0x0905U &&
-        (uint16_t)qsc_tls_sig_mldsa87 == 0x0906U);
+        (uint16_t)qsc_tls_sig_dilithium44 == 0x0904U &&
+        (uint16_t)qsc_tls_sig_dilithium65 == 0x0905U &&
+        (uint16_t)qsc_tls_sig_dilithium87 == 0x0906U);
 
     if (res == true)
     {
-        res = (qsc_tls_signature_scheme_signature_size(qsc_tls_sig_mldsa44) == 2420U &&
-            qsc_tls_signature_scheme_signature_size(qsc_tls_sig_mldsa65) == 3309U &&
-            qsc_tls_signature_scheme_signature_size(qsc_tls_sig_mldsa87) == 4627U &&
-            qsc_tls_signature_scheme_public_key_size(qsc_tls_sig_mldsa44) == 1312U &&
-            qsc_tls_signature_scheme_public_key_size(qsc_tls_sig_mldsa65) == 1952U &&
-            qsc_tls_signature_scheme_public_key_size(qsc_tls_sig_mldsa87) == 2592U);
+        res = (qsc_tls_signature_scheme_signature_size(qsc_tls_sig_dilithium44) == 2420U &&
+            qsc_tls_signature_scheme_signature_size(qsc_tls_sig_dilithium65) == 3309U &&
+            qsc_tls_signature_scheme_signature_size(qsc_tls_sig_dilithium87) == 4627U &&
+            qsc_tls_signature_scheme_public_key_size(qsc_tls_sig_dilithium44) == 1312U &&
+            qsc_tls_signature_scheme_public_key_size(qsc_tls_sig_dilithium65) == 1952U &&
+            qsc_tls_signature_scheme_public_key_size(qsc_tls_sig_dilithium87) == 2592U);
     }
 
     if (res == true)
@@ -244,7 +244,7 @@ static bool stage36_mlkem_primitive_input_check_test(void)
     return res;
 }
 
-static bool stage36_mldsa_tls_empty_context_test(void)
+static bool stage36_dilithium_tls_empty_context_test(void)
 {
     qsc_tls_signer_default_context signer;
     qsc_tls_certificate_view view;
@@ -264,7 +264,7 @@ static bool stage36_mldsa_tls_empty_context_test(void)
     qsc_memutils_clear(&signer, sizeof(signer));
     recoveredlen = 0U;
     signaturelen = sizeof(signature);
-    scheme = stage36_active_mldsa_scheme();
+    scheme = stage36_active_dilithium_scheme();
 
     for (i = 0U; i < sizeof(message); ++i)
     {
@@ -318,7 +318,7 @@ static bool stage36_rfc9881_algorithm_identifier_test(void)
     for (i = 0U; i < 3U && res == true; ++i)
     {
         qsc_x509_algorithm_identifier_initialize(&algorithm);
-        status = qsc_x509_algorithm_identifier_initialize_mldsa(&algorithm, parameters[i]);
+        status = qsc_x509_algorithm_identifier_initialize_dilithium(&algorithm, parameters[i]);
 
         res = (status == QSC_ASN1_STATUS_SUCCESS && algorithm.oid == oids[i] &&
             algorithm.parameters_present == false && algorithm.parameters_null == false && algorithm.parameters_oid == false &&
@@ -392,7 +392,7 @@ bool qsctest_tls_stage36_tests(void)
         res = false;
     }
 
-    if (stage36_mldsa_tls_empty_context_test() == true)
+    if (stage36_dilithium_tls_empty_context_test() == true)
     {
         qsctest_print_line("[PASS] TLS Stage 36 ML-DSA pure-signature empty-context test.");
     }

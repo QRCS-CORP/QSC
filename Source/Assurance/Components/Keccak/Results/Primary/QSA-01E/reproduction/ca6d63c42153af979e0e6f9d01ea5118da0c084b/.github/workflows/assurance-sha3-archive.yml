@@ -1,0 +1,43 @@
+name: QSA-01A evidence archive
+on:
+  push:
+    branches: ['assurance/qsa-01a-sha3']
+    paths:
+      - '.github/workflows/assurance-sha3-archive.yml'
+      - 'Assurance/Common/Runners/package_evidence.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/assurance/qsa-01a-sha3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate and package accepted evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Assurance/Common/Runners/package_evidence.py Assurance/Components/SHA3/Evidence/manifest.json "$RUNNER_TEMP/qsa-archive"
+      - name: Retain archive in workflow
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01a-evidence-archive-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/qsa-archive/qsa01a-evidence.tar.gz
+            ${{ runner.temp }}/qsa-archive/qsa01a-evidence.tar.gz.sha256
+          if-no-files-found: error
+      - name: Prepare durable draft release for QRCS approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create assurance-qsa-01a-gcc14-scalar-9f152147 \
+            "$RUNNER_TEMP/qsa-archive/qsa01a-evidence.tar.gz" \
+            "$RUNNER_TEMP/qsa-archive/qsa01a-evidence.tar.gz.sha256" \
+            --repo QRCS-CORP/QSC --draft --target "$GITHUB_SHA" \
+            --title "QSA-01A Keccak and SHA-3 scalar assurance evidence" \
+            --notes "Source revision 9f152147ba5cec62b443753dad9df3e1886da880. GCC 14.2.0 Linux x86-64 scalar qualification. QRCS publication approval pending."

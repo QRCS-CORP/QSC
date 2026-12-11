@@ -1,0 +1,11 @@
+{
+  "id": "QSC-AES-EXT-CT-CONTROL-002",
+  "entry": "qsa_ct_negative",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "script": "QSC-AES-EXT-CT-CONTROL-002.ini",
+  "log": "QSC-AES-EXT-CT-CONTROL-002.log",
+  "stats": "QSC-AES-EXT-CT-CONTROL-002.toml"
+}

@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "KMAC-QSC-KMAC-BINARY-001",
+      "subject_id": "KMAC",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-BINARY-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-001",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fixed128: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-002",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fixed256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-003",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fixed512: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-004",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_xof128: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-005",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_xof256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-006",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_xof512: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-007",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fragmented256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-008",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_prefix256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-COV-001",
+      "subject_id": "KMAC",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-COV-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-001",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fixed128: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-002",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fixed256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-003",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fixed512: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-004",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_xof128: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-005",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_xof256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-006",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_xof512: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-007",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fragmented256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-008",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_prefix256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-001",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 NIST known-answer vector: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-002",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 NIST known-answer vector: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-003",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 fixed-output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-004",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 full incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-005",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 fragmented incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-006",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 KMACXOF output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-007",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-008",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-009",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fixed-output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-009"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-010",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 full incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-010"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-010.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-011",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fragmented incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-011"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-011.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-012",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 KMACXOF output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-012"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-012.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-013",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-013"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-013.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-014",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-014"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-014.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-015",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 fixed-output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-015"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-015.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-016",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 full incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-016"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-016.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-017",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 fragmented incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-017"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-017.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-018",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 KMACXOF output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-018"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-018.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-019",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-019"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-019.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-020",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-020"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-020.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-001",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 fixed-output: no_timing_difference_detected: 1; max absolute t=1.494.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-002",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fixed-output: no_timing_difference_detected: 1; max absolute t=1.373.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-003",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 fixed-output: no_timing_difference_detected: 1; max absolute t=1.902.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-004",
+      "subject_id": "KMAC",
+      "statement": "KMACXOF128 rate-boundary suffix: no_timing_difference_detected: 1; max absolute t=2.417.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-005",
+      "subject_id": "KMAC",
+      "statement": "KMACXOF256 rate-boundary suffix: no_timing_difference_detected: 1; max absolute t=1.841.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-006",
+      "subject_id": "KMAC",
+      "statement": "KMACXOF512 rate-boundary suffix: no_timing_difference_detected: 1; max absolute t=1.962.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-007",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fragmented, exact bytepads and right-encoding crossing: no_timing_difference_detected: 1; max absolute t=1.893.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-008",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 exact-rate key and customization bytepads: no_timing_difference_detected: 1; max absolute t=1.428.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-008.json",
+      "review_status": "archive_accepted"
+    }
+  ]
+}

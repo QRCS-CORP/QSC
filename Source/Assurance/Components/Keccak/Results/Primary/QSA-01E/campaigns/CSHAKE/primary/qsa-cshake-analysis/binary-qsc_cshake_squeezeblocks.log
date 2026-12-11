@@ -1,0 +1,30 @@
+
+/home/runner/work/_temp/qsa-cshake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000a430 <qsc_cshake_squeezeblocks>:
+    a430:	f3 0f 1e fa          	endbr64
+    a434:	89 f0                	mov    %esi,%eax
+    a436:	48 89 d6             	mov    %rdx,%rsi
+    a439:	48 89 ca             	mov    %rcx,%rdx
+    a43c:	48 85 ff             	test   %rdi,%rdi
+    a43f:	74 17                	je     a458 <qsc_cshake_squeezeblocks+0x28>
+    a441:	48 85 f6             	test   %rsi,%rsi
+    a444:	74 12                	je     a458 <qsc_cshake_squeezeblocks+0x28>
+    a446:	41 b8 18 00 00 00    	mov    $0x18,%r8d
+    a44c:	89 c1                	mov    %eax,%ecx
+    a44e:	e9 4d 7e ff ff       	jmp    22a0 <qsc_keccak_squeezeblocks.part.0>
+    a453:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    a458:	c3                   	ret
+
+Disassembly of section .fini:

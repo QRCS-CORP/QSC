@@ -1,0 +1,288 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+  "workflow_run_id": "48213855678",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-09T02:32:38.209891+00:00",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "status": "pass",
+  "runs": [
+    {
+      "mode": "release",
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHAKE/Harness/shake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-shake-functional/release"
+      ],
+      "status": "pass",
+      "cases": [
+        {
+          "id": "QSC-SHAKE-FUNC-001",
+          "name": "SHAKE128 one-shot length matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-002",
+          "name": "SHAKE128 full-block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-003",
+          "name": "SHAKE128 fragmented absorb/squeeze",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-004",
+          "name": "SHAKE128 full-call incremental",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-005",
+          "name": "SHAKE128 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-006",
+          "name": "SHAKE128 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-007",
+          "name": "SHAKE256 one-shot length matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-008",
+          "name": "SHAKE256 full-block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-009",
+          "name": "SHAKE256 fragmented absorb/squeeze",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-010",
+          "name": "SHAKE256 full-call incremental",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-011",
+          "name": "SHAKE256 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-012",
+          "name": "SHAKE256 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-013",
+          "name": "SHAKE512 one-shot length matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-014",
+          "name": "SHAKE512 full-block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-015",
+          "name": "SHAKE512 fragmented absorb/squeeze",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-016",
+          "name": "SHAKE512 full-call incremental",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-017",
+          "name": "SHAKE512 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-018",
+          "name": "SHAKE512 eight-lane scalar fallback",
+          "result": "pass"
+        }
+      ],
+      "build_exit": 0,
+      "binary_sha256": "ff6d148971caa20ced8caf39bcdce08227dc7d7a374e2b8fd4982412ce4376c9",
+      "execute_exit": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHAKE/Harness/shake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-shake-functional/asan-ubsan"
+      ],
+      "status": "pass",
+      "cases": [
+        {
+          "id": "QSC-SHAKE-FUNC-001",
+          "name": "SHAKE128 one-shot length matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-002",
+          "name": "SHAKE128 full-block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-003",
+          "name": "SHAKE128 fragmented absorb/squeeze",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-004",
+          "name": "SHAKE128 full-call incremental",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-005",
+          "name": "SHAKE128 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-006",
+          "name": "SHAKE128 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-007",
+          "name": "SHAKE256 one-shot length matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-008",
+          "name": "SHAKE256 full-block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-009",
+          "name": "SHAKE256 fragmented absorb/squeeze",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-010",
+          "name": "SHAKE256 full-call incremental",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-011",
+          "name": "SHAKE256 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-012",
+          "name": "SHAKE256 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-013",
+          "name": "SHAKE512 one-shot length matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-014",
+          "name": "SHAKE512 full-block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-015",
+          "name": "SHAKE512 fragmented absorb/squeeze",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-016",
+          "name": "SHAKE512 full-call incremental",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-017",
+          "name": "SHAKE512 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHAKE-FUNC-018",
+          "name": "SHAKE512 eight-lane scalar fallback",
+          "result": "pass"
+        }
+      ],
+      "build_exit": 0,
+      "binary_sha256": "fa7068ea6f78ecff334f531f01ebafe85f518694f36c5ba9f1c0c032ee9a7260",
+      "execute_exit": 0
+    }
+  ],
+  "product_claims": [],
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ],
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "harness_sha256": "161ad6b7ac5613b89c38b5253aac9fe47a4a72fe5c5683123620a4bb81bba7fb",
+  "reference_sha256": "4edcd8b4d20751b0d75388f90f189064328a35a5f68593d9ab46ad2dc3e09376",
+  "artifacts": {
+    "asan-ubsan": "fa7068ea6f78ecff334f531f01ebafe85f518694f36c5ba9f1c0c032ee9a7260",
+    "asan-ubsan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asan-ubsan-run.log": "8c24ead346b83cd6202bc40c4e0704a9a9d952ab095dd2bd3999df1b90d91df6",
+    "reference.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release": "ff6d148971caa20ced8caf39bcdce08227dc7d7a374e2b8fd4982412ce4376c9",
+    "release-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-run.log": "8c24ead346b83cd6202bc40c4e0704a9a9d952ab095dd2bd3999df1b90d91df6",
+    "shake128.bin": "456f09b75fbea4c401354ae612207106a02e7a0e5c7c029efe48e2842cba00b0",
+    "shake256.bin": "e271977b487a2d17ab7f4b995b535b75c02d976b3f84d27169af4eda330ac849",
+    "shake512.bin": "be3a0d98ff9616f82632c94636c8de8e65d5a69761c981c484d171c87ecaaa65"
+  }
+}

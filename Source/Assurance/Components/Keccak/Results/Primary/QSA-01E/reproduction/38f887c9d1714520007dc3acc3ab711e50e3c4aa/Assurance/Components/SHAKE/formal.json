@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "profile": "Assurance/Components/SHAKE/profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/SHAKE/Harness/shake_formal.c",
+    "unwind": 520,
+    "verification_scope": "CBMC exact allocated buffers, arbitrary message bytes, six fixed public one-shot length pairs and fragmented SHAKE256 state-position contracts; bounds, pointer, signed arithmetic, shift and unwinding checks",
+    "required_properties": {
+      "qsa_cbmc_incremental": [
+        "first absorb position",
+        "second absorb position",
+        "finalized position",
+        "first squeeze position",
+        "second squeeze position"
+      ]
+    },
+    "tests": [
+      [
+        "QSC-SHAKE-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSC-SHAKE-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-001",
+        "qsa_cbmc_shake128_short",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-002",
+        "qsa_cbmc_shake128_long",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-003",
+        "qsa_cbmc_shake256_short",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-004",
+        "qsa_cbmc_shake256_long",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-005",
+        "qsa_cbmc_shake512_short",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-006",
+        "qsa_cbmc_shake512_long",
+        "verified"
+      ],
+      [
+        "QSC-SHAKE-CBMC-007",
+        "qsa_cbmc_incremental",
+        "verified"
+      ]
+    ]
+  },
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/SHAKE/Harness/shake_ct.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 300000,
+    "timeout": 600,
+    "verification_scope": "Dedicated GCC scalar executable with actual initialized static glibc dispatch slots and public x86 runtime scalars captured at main; restricted CPU feature profile; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational execution from named entry to halt; concrete disjoint TLS region and shared initialized public stack guard; SysV direction flag clear",
+    "tests": [
+      [
+        "QSC-SHAKE-CT-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSC-SHAKE-CT-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-001",
+        "qsa_ct_shake128_short",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-002",
+        "qsa_ct_shake128_long",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-003",
+        "qsa_ct_shake256_short",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-004",
+        "qsa_ct_shake256_long",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-005",
+        "qsa_ct_shake512_short",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-006",
+        "qsa_ct_shake512_long",
+        "secure"
+      ],
+      [
+        "QSC-SHAKE-CT-007",
+        "qsa_ct_incremental",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+    }
+  }
+}

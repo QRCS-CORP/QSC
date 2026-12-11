@@ -1,0 +1,73 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000006860 <qsc_aes_cbc_decrypt_block>:
+    6860:	f3 0f 1e fa          	endbr64
+    6864:	41 55                	push   %r13
+    6866:	41 54                	push   %r12
+    6868:	55                   	push   %rbp
+    6869:	53                   	push   %rbx
+    686a:	48 83 ec 28          	sub    $0x28,%rsp
+    686e:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    6877:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+    687c:	31 c0                	xor    %eax,%eax
+    687e:	48 85 ff             	test   %rdi,%rdi
+    6881:	0f 84 89 00 00 00    	je     6910 <qsc_aes_cbc_decrypt_block+0xb0>
+    6887:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    688f:	48 89 fb             	mov    %rdi,%rbx
+    6892:	74 7c                	je     6910 <qsc_aes_cbc_decrypt_block+0xb0>
+    6894:	48 83 bf 00 02 00 00 00 	cmpq   $0x0,0x200(%rdi)
+    689c:	74 72                	je     6910 <qsc_aes_cbc_decrypt_block+0xb0>
+    689e:	49 89 d4             	mov    %rdx,%r12
+    68a1:	48 85 d2             	test   %rdx,%rdx
+    68a4:	74 6a                	je     6910 <qsc_aes_cbc_decrypt_block+0xb0>
+    68a6:	48 89 f5             	mov    %rsi,%rbp
+    68a9:	48 85 f6             	test   %rsi,%rsi
+    68ac:	74 62                	je     6910 <qsc_aes_cbc_decrypt_block+0xb0>
+    68ae:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    68b2:	ba 10 00 00 00       	mov    $0x10,%edx
+    68b7:	4c 89 e6             	mov    %r12,%rsi
+    68ba:	48 89 e7             	mov    %rsp,%rdi
+    68bd:	0f 29 04 24          	movaps %xmm0,(%rsp)
+    68c1:	49 89 e5             	mov    %rsp,%r13
+    68c4:	e8 d7 df 00 00       	call   148a0 <qsc_memutils_copy>
+    68c9:	4c 89 e2             	mov    %r12,%rdx
+    68cc:	48 89 ee             	mov    %rbp,%rsi
+    68cf:	48 89 df             	mov    %rbx,%rdi
+    68d2:	e8 99 c7 ff ff       	call   3070 <aes_decrypt_block>
+    68d7:	31 c0                	xor    %eax,%eax
+    68d9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    68e0:	48 8b 93 00 02 00 00 	mov    0x200(%rbx),%rdx
+    68e7:	0f b6 14 02          	movzbl (%rdx,%rax,1),%edx
+    68eb:	30 54 05 00          	xor    %dl,0x0(%rbp,%rax,1)
+    68ef:	48 83 c0 01          	add    $0x1,%rax
+    68f3:	48 83 f8 10          	cmp    $0x10,%rax
+    68f7:	75 e7                	jne    68e0 <qsc_aes_cbc_decrypt_block+0x80>
+    68f9:	48 8b bb 00 02 00 00 	mov    0x200(%rbx),%rdi
+    6900:	ba 10 00 00 00       	mov    $0x10,%edx
+    6905:	4c 89 ee             	mov    %r13,%rsi
+    6908:	e8 93 df 00 00       	call   148a0 <qsc_memutils_copy>
+    690d:	0f 1f 00             	nopl   (%rax)
+    6910:	48 8b 44 24 18       	mov    0x18(%rsp),%rax
+    6915:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    691e:	75 0b                	jne    692b <qsc_aes_cbc_decrypt_block+0xcb>
+    6920:	48 83 c4 28          	add    $0x28,%rsp
+    6924:	5b                   	pop    %rbx
+    6925:	5d                   	pop    %rbp
+    6926:	41 5c                	pop    %r12
+    6928:	41 5d                	pop    %r13
+    692a:	c3                   	ret
+    692b:	e8 f0 a8 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

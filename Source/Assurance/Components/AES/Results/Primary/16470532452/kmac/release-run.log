@@ -1,0 +1,31 @@
+QRCS QSA-03B AES extended qualification
+Records ecb128.bin: 680
+[PASS] QSC-AES-FUNC-001 AES-128 ecb independent reference
+Records cbcblock128.bin: 680
+[PASS] QSC-AES-FUNC-002 AES-128 cbcblock independent reference
+Records cbc128.bin: 175
+[PASS] QSC-AES-FUNC-003 AES-128 cbc independent reference
+Records ctrbe128.bin: 172
+[PASS] QSC-AES-FUNC-004 AES-128 ctrbe independent reference
+Records ctrle128.bin: 172
+[PASS] QSC-AES-FUNC-005 AES-128 ctrle independent reference
+Records gcm128.bin: 175
+[PASS] QSC-AES-FUNC-006 AES-128 gcm independent reference
+Records ecb256.bin: 936
+[PASS] QSC-AES-FUNC-007 AES-256 ecb independent reference
+Records cbcblock256.bin: 936
+[PASS] QSC-AES-FUNC-008 AES-256 cbcblock independent reference
+Records cbc256.bin: 175
+[PASS] QSC-AES-FUNC-009 AES-256 cbc independent reference
+Records ctrbe256.bin: 172
+[PASS] QSC-AES-FUNC-010 AES-256 ctrbe independent reference
+Records ctrle256.bin: 172
+[PASS] QSC-AES-FUNC-011 AES-256 ctrle independent reference
+Records gcm256.bin: 175
+[PASS] QSC-AES-FUNC-012 AES-256 gcm independent reference
+Records hba256.bin: 3
+[PASS] QSC-AES-FUNC-013 HBA-256 reference and authentication
+[PASS] QSC-AES-FUNC-014 PKCS#7 valid and invalid padding
+[PASS] QSC-AES-EXT-001 HBA cumulative associated-data boundary
+[PASS] QSC-AES-EXT-002 GCM truncated-tag boundary
+Summary: PASS

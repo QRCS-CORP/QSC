@@ -51,12 +51,12 @@
 
 
 
-/*! \file x509_stage6_slhdsa_tests.h
+/*! \file x509_stage6_sphincsplus_tests.h
  * \brief RFC 9909 pure SHAKE SLH-DSA X.509 interoperability tests.
  */
-#ifndef QSCTEST_X509_STAGE6_SLHDSA_TESTS_H
+#ifndef QSCTEST_X509_STAGE6_SPHINCSPLUS_TESTS_H
 /*! \brief Include guard for the Stage 6 SLH-DSA test declarations. */
-#define QSCTEST_X509_STAGE6_SLHDSA_TESTS_H
+#define QSCTEST_X509_STAGE6_SPHINCSPLUS_TESTS_H
 
 #include "qsccommon.h"
 
@@ -67,7 +67,7 @@ QSC_CPLUSPLUS_ENABLED_START
  * \note Sequential test runner; requires the bundled test-only fixtures under
  * X509/Vectors/Stage6, relative to the QSCTest working directory.
  */
-bool qsctest_x509_stage6_slhdsa_tests(void);
+bool qsctest_x509_stage6_sphincsplus_tests(void);
 
 QSC_CPLUSPLUS_ENABLED_END
 

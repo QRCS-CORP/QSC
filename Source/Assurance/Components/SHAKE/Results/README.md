@@ -1,0 +1,14 @@
+# Execution and primary evidence index
+
+[Component report](../README.md) · [Structured results](results.json)
+
+Every recorded profile execution has a direct link to the runner, configuration, original result and retained log. Select a discipline or functional group below. Individual test JSON records preserve the original tool observations.
+
+| Test discipline or group | Indexed records | Detailed execution table |
+|---|---:|---|
+| binary | 1 | [Open execution table](Executions-binary.md) |
+| binsec | 11 | [Open execution table](Executions-binsec.md) |
+| cbmc | 9 | [Open execution table](Executions-cbmc.md) |
+| coverage | 1 | [Open execution table](Executions-coverage.md) |
+| functional | 36 | [Open execution table](Executions-functional.md) |
+| timing | 9 | [Open execution table](Executions-timing.md) |

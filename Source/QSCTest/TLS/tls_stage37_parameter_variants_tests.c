@@ -169,17 +169,17 @@ static bool stage37_signature_roundtrip(qsc_tls_signature_scheme scheme)
 			res = true;
 			break;
 		}
-		case qsc_tls_sig_mldsa44:
+		case qsc_tls_sig_dilithium44:
 		{
 			res = qsc_dilithium44_generate_keypair(publickey, privatekey, qsc_csp_generate);
 			break;
 		}
-		case qsc_tls_sig_mldsa65:
+		case qsc_tls_sig_dilithium65:
 		{
 			res = qsc_dilithium65_generate_keypair(publickey, privatekey, qsc_csp_generate);
 			break;
 		}
-		case qsc_tls_sig_mldsa87:
+		case qsc_tls_sig_dilithium87:
 		{
 			res = qsc_dilithium87_generate_keypair(publickey, privatekey, qsc_csp_generate);
 			break;
@@ -317,21 +317,21 @@ static bool stage37_sign_ed448_test(void)
 }
 
 /** \brief Validate ML-DSA-44 signing and tamper rejection. \return True if checks pass. */
-static bool stage37_sign_mldsa44_test(void)
+static bool stage37_sign_dilithium44_test(void)
 {
-	return stage37_signature_roundtrip(qsc_tls_sig_mldsa44);
+	return stage37_signature_roundtrip(qsc_tls_sig_dilithium44);
 }
 
 /** \brief Validate ML-DSA-65 signing and tamper rejection. \return True if checks pass. */
-static bool stage37_sign_mldsa65_test(void)
+static bool stage37_sign_dilithium65_test(void)
 {
-	return stage37_signature_roundtrip(qsc_tls_sig_mldsa65);
+	return stage37_signature_roundtrip(qsc_tls_sig_dilithium65);
 }
 
 /** \brief Validate ML-DSA-87 signing and tamper rejection. \return True if checks pass. */
-static bool stage37_sign_mldsa87_test(void)
+static bool stage37_sign_dilithium87_test(void)
 {
-	return stage37_signature_roundtrip(qsc_tls_sig_mldsa87);
+	return stage37_signature_roundtrip(qsc_tls_sig_dilithium87);
 }
 
 /** \brief Execute all TLS parameter-variant tests sequentially. \return True if all checks pass. */
@@ -501,7 +501,7 @@ bool qsctest_tls_stage37_tests(void)
 		res = false;
 	}
 
-	if (stage37_sign_mldsa44_test() == true)
+	if (stage37_sign_dilithium44_test() == true)
 	{
 		qsctest_print_line("[PASS] TLS Stage 37 ML-DSA-44 sign, verify and tamper rejection.");
 	}
@@ -511,7 +511,7 @@ bool qsctest_tls_stage37_tests(void)
 		res = false;
 	}
 
-	if (stage37_sign_mldsa65_test() == true)
+	if (stage37_sign_dilithium65_test() == true)
 	{
 		qsctest_print_line("[PASS] TLS Stage 37 ML-DSA-65 sign, verify and tamper rejection.");
 	}
@@ -521,7 +521,7 @@ bool qsctest_tls_stage37_tests(void)
 		res = false;
 	}
 
-	if (stage37_sign_mldsa87_test() == true)
+	if (stage37_sign_dilithium87_test() == true)
 	{
 		qsctest_print_line("[PASS] TLS Stage 37 ML-DSA-87 sign, verify and tamper rejection.");
 	}

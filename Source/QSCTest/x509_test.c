@@ -114,7 +114,7 @@ bool qsctest_x509_stage5_run(void)
  */
 bool qsctest_x509_stage6_run(void)
 {
-	return qsctest_x509_stage6_slhdsa_tests();
+	return qsctest_x509_stage6_sphincsplus_tests();
 }
 
 void qsctest_x509_run(void)

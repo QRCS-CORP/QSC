@@ -1,0 +1,2064 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "546e9f2d2658971080135ae85891d9578f223acf",
+  "workflow_run_id": "48461717546",
+  "workflow_run_attempt": "1",
+  "baseline_workflow_run": null,
+  "baseline_artifact": null,
+  "timestamp": "2026-12-10T03:07:29.355419+00:00",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "backend": "scalar",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "gcc-14-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcov-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "gcov-14-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/References/generate.py"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "reference.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "-fanalyzer",
+        "-fdiagnostics-format=json",
+        "-fdiagnostics-show-option",
+        "-x",
+        "c",
+        "-c",
+        "-",
+        "-o",
+        "positive.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "analyzer-positive.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "-fanalyzer",
+        "-fdiagnostics-format=json",
+        "-fdiagnostics-show-option",
+        "-x",
+        "c",
+        "-c",
+        "-",
+        "-o",
+        "negative.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "analyzer-negative.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "-fanalyzer",
+        "-fdiagnostics-format=json",
+        "-fdiagnostics-show-option",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "-o",
+        "static-aes.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "static-aes.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "-o",
+        "coverage-aes.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-aes-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "coverage-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-sha3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-o",
+        "coverage-intutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-intutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-o",
+        "coverage-memutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-memutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/Harness/aes_qualification.c",
+        "-o",
+        "coverage-harness.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-harness-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "coverage-aes.o",
+        "coverage-sha3.o",
+        "coverage-intutils.o",
+        "coverage-memutils.o",
+        "coverage-harness.o",
+        "-pthread",
+        "-o",
+        "coverage"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-link.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa-aes-analysis/coverage"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "coverage-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcov-14",
+        "-j",
+        "-b",
+        "-c",
+        "/home/runner/work/_temp/qsa-aes-analysis/coverage-aes.gcno"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "gcov.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "-o",
+        "release-aes.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-aes-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "release-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-sha3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-o",
+        "release-intutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-intutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-o",
+        "release-memutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-memutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Assurance/Components/AES/Harness/aes_qualification.c",
+        "-o",
+        "release-harness.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-harness-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-O2",
+        "release-aes.o",
+        "release-sha3.o",
+        "release-intutils.o",
+        "release-memutils.o",
+        "release-harness.o",
+        "-pthread",
+        "-o",
+        "release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-link.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "release-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_initialize",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_initialize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_dispose",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_dispose.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_ecb_encrypt_block",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_ecb_encrypt_block.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_ecb_decrypt_block",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_ecb_decrypt_block.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_ecb_encrypt_blocks",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_ecb_encrypt_blocks.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_ecb_decrypt_blocks",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_ecb_decrypt_blocks.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_cbc_encrypt",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_cbc_encrypt.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_cbc_decrypt",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_cbc_decrypt.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_cbc_encrypt_block",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_cbc_encrypt_block.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_cbc_decrypt_block",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_cbc_decrypt_block.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_pkcs7_add_padding",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_pkcs7_add_padding.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_pkcs7_padding_length",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_pkcs7_padding_length.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_ctrbe_transform",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_ctrbe_transform.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_ctrle_transform",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_ctrle_transform.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm128_initialize",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm128_initialize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm128_set_associated",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm128_set_associated.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm128_encrypt",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm128_encrypt.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm128_decrypt",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm128_decrypt.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm128_transform",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm128_transform.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm128_dispose",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm128_dispose.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm256_initialize",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm256_initialize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm256_set_associated",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm256_set_associated.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm256_encrypt",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm256_encrypt.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm256_decrypt",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm256_decrypt.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm256_transform",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm256_transform.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_gcm256_dispose",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_gcm256_dispose.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_hba256_initialize",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_hba256_initialize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_hba256_set_associated",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_hba256_set_associated.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_hba256_transform",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_hba256_transform.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_aes_hba256_dispose",
+        "/home/runner/work/_temp/qsa-aes-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-aes-analysis",
+      "log": "binary-qsc_aes_hba256_dispose.log",
+      "exit_code": 0
+    }
+  ],
+  "stages": {
+    "QSC-AES-STATIC-001": {
+      "status": "review_required",
+      "positive_control": "detected",
+      "negative_control": "clean",
+      "sources": [
+        {
+          "source": "aes.c",
+          "diagnostic_count": 1,
+          "warning_count": 1,
+          "error_count": 0,
+          "log": "static-aes.log"
+        }
+      ],
+      "scope": "GCC analyzer diagnostic search, not an exhaustive safety proof"
+    },
+    "QSC-AES-COV-001": {
+      "status": "executed",
+      "configuration": "GCC scalar -O0 --coverage (instrumented, not production)",
+      "binary_sha256": "429a44c07ae8344060737428c62da423bfbad5d8322961bbec7077a2fe53424b",
+      "cases": [
+        {
+          "id": "QSC-AES-FUNC-001",
+          "name": "AES-128 ecb independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-002",
+          "name": "AES-128 cbcblock independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-003",
+          "name": "AES-128 cbc independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-004",
+          "name": "AES-128 ctrbe independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-005",
+          "name": "AES-128 ctrle independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-006",
+          "name": "AES-128 gcm independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-007",
+          "name": "AES-256 ecb independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-008",
+          "name": "AES-256 cbcblock independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-009",
+          "name": "AES-256 cbc independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-010",
+          "name": "AES-256 ctrbe independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-011",
+          "name": "AES-256 ctrle independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-012",
+          "name": "AES-256 gcm independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-013",
+          "name": "HBA-256 CEX known-answer and authentication",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-014",
+          "name": "PKCS#7 valid and invalid padding",
+          "result": "pass"
+        }
+      ],
+      "functions": [
+        {
+          "function": "qsc_aes_initialize",
+          "status": "executed",
+          "execution_count": 8877,
+          "lines_hit": 20,
+          "lines_total": 22,
+          "branches_hit": 17,
+          "branches_total": 28,
+          "unexecuted_lines": [
+            1892,
+            1893
+          ],
+          "partially_covered_branch_lines": [
+            1857,
+            1858,
+            1862,
+            1867,
+            1868,
+            1869,
+            1871,
+            1884
+          ]
+        },
+        {
+          "function": "qsc_aes_dispose",
+          "status": "executed",
+          "execution_count": 16761,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 1,
+          "branches_total": 2,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2323
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_encrypt_block",
+          "status": "executed",
+          "execution_count": 3716,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 7,
+          "branches_total": 14,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2309,
+            2310,
+            2311,
+            2313
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_decrypt_block",
+          "status": "executed",
+          "execution_count": 2672,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 7,
+          "branches_total": 14,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2297,
+            2298,
+            2299,
+            2301
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_encrypt_blocks",
+          "status": "executed",
+          "execution_count": 1362,
+          "lines_hit": 5,
+          "lines_total": 5,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3293,
+            3294
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_decrypt_blocks",
+          "status": "executed",
+          "execution_count": 1362,
+          "lines_hit": 5,
+          "lines_total": 5,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3302,
+            3303
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_encrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 29,
+          "lines_total": 29,
+          "branches_hit": 19,
+          "branches_total": 32,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2026,
+            2027,
+            2028,
+            2030,
+            2031
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_decrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 31,
+          "lines_total": 32,
+          "branches_hit": 22,
+          "branches_total": 36,
+          "unexecuted_lines": [
+            2017
+          ],
+          "partially_covered_branch_lines": [
+            1935,
+            1936,
+            1937,
+            1938,
+            1940,
+            1945,
+            1946,
+            1947,
+            2006
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_encrypt_block",
+          "status": "executed",
+          "execution_count": 1848,
+          "lines_hit": 10,
+          "lines_total": 10,
+          "branches_hit": 10,
+          "branches_total": 18,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2108,
+            2109,
+            2110,
+            2112
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_decrypt_block",
+          "status": "executed",
+          "execution_count": 1926,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 10,
+          "branches_total": 18,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2086,
+            2087,
+            2088,
+            2090
+          ]
+        },
+        {
+          "function": "qsc_pkcs7_add_padding",
+          "status": "executed",
+          "execution_count": 112,
+          "lines_hit": 11,
+          "lines_total": 11,
+          "branches_hit": 7,
+          "branches_total": 12,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3312,
+            3313,
+            3315
+          ]
+        },
+        {
+          "function": "qsc_pkcs7_padding_length",
+          "status": "executed",
+          "execution_count": 114,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 4,
+          "branches_total": 6,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3339,
+            3343
+          ]
+        },
+        {
+          "function": "qsc_aes_ctrbe_transform",
+          "status": "executed",
+          "execution_count": 180,
+          "lines_hit": 30,
+          "lines_total": 30,
+          "branches_hit": 24,
+          "branches_total": 36,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2163,
+            2164,
+            2165,
+            2166,
+            2167,
+            2172
+          ]
+        },
+        {
+          "function": "qsc_aes_ctrle_transform",
+          "status": "executed",
+          "execution_count": 186,
+          "lines_hit": 31,
+          "lines_total": 31,
+          "branches_hit": 22,
+          "branches_total": 32,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2228,
+            2229,
+            2230,
+            2231,
+            2236
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_initialize",
+          "status": "executed",
+          "execution_count": 144,
+          "lines_hit": 34,
+          "lines_total": 34,
+          "branches_hit": 17,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4804,
+            4805,
+            4807,
+            4812,
+            4813,
+            4814,
+            4841
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_set_associated",
+          "status": "executed",
+          "execution_count": 192,
+          "lines_hit": 9,
+          "lines_total": 10,
+          "branches_hit": 9,
+          "branches_total": 20,
+          "unexecuted_lines": [
+            4893
+          ],
+          "partially_covered_branch_lines": [
+            4877,
+            4878,
+            4880,
+            4882
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_encrypt",
+          "status": "executed",
+          "execution_count": 48,
+          "lines_hit": 41,
+          "lines_total": 41,
+          "branches_hit": 26,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4710,
+            4711,
+            4712,
+            4714,
+            4715,
+            4716
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_decrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 48,
+          "lines_total": 48,
+          "branches_hit": 28,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4581,
+            4582,
+            4583,
+            4589,
+            4590,
+            4591
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_transform",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 15,
+          "lines_total": 15,
+          "branches_hit": 15,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4899,
+            4900,
+            4901,
+            4907,
+            4908,
+            4913,
+            4921
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_dispose",
+          "status": "executed",
+          "execution_count": 288,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4693,
+            4695
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_initialize",
+          "status": "executed",
+          "execution_count": 144,
+          "lines_hit": 34,
+          "lines_total": 34,
+          "branches_hit": 17,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5175,
+            5176,
+            5178,
+            5183,
+            5184,
+            5185,
+            5210
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_set_associated",
+          "status": "executed",
+          "execution_count": 192,
+          "lines_hit": 9,
+          "lines_total": 10,
+          "branches_hit": 9,
+          "branches_total": 20,
+          "unexecuted_lines": [
+            5263
+          ],
+          "partially_covered_branch_lines": [
+            5247,
+            5248,
+            5250,
+            5252
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_encrypt",
+          "status": "executed",
+          "execution_count": 48,
+          "lines_hit": 41,
+          "lines_total": 41,
+          "branches_hit": 26,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5081,
+            5082,
+            5083,
+            5085,
+            5086,
+            5087
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_decrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 48,
+          "lines_total": 48,
+          "branches_hit": 28,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4954,
+            4955,
+            4956,
+            4962,
+            4963,
+            4964
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_transform",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 15,
+          "lines_total": 15,
+          "branches_hit": 15,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5269,
+            5270,
+            5271,
+            5277,
+            5278,
+            5283,
+            5291
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_dispose",
+          "status": "executed",
+          "execution_count": 288,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5064,
+            5066
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_initialize",
+          "status": "executed",
+          "execution_count": 9,
+          "lines_hit": 22,
+          "lines_total": 24,
+          "branches_hit": 12,
+          "branches_total": 24,
+          "unexecuted_lines": [
+            3526,
+            3527
+          ],
+          "partially_covered_branch_lines": [
+            3507,
+            3508,
+            3510,
+            3515,
+            3516,
+            3517,
+            3518,
+            3524
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_set_associated",
+          "status": "executed",
+          "execution_count": 9,
+          "lines_hit": 14,
+          "lines_total": 15,
+          "branches_hit": 9,
+          "branches_total": 22,
+          "unexecuted_lines": [
+            3583
+          ],
+          "partially_covered_branch_lines": [
+            3559,
+            3560,
+            3562,
+            3564,
+            3565,
+            3566,
+            3569
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_transform",
+          "status": "executed",
+          "execution_count": 9,
+          "lines_hit": 29,
+          "lines_total": 29,
+          "branches_hit": 20,
+          "branches_total": 34,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3590,
+            3591,
+            3592,
+            3593,
+            3599,
+            3600,
+            3602,
+            3603
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_dispose",
+          "status": "executed",
+          "execution_count": 18,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3484,
+            3486
+          ]
+        }
+      ],
+      "other_functions": [
+        {
+          "name": "aes_swapn",
+          "execution_count": 16396848
+        },
+        {
+          "name": "aes_swap2",
+          "execution_count": 5465616
+        },
+        {
+          "name": "aes_swap4",
+          "execution_count": 5465616
+        },
+        {
+          "name": "aes_swap8",
+          "execution_count": 5465616
+        },
+        {
+          "name": "aes_ct_ortho",
+          "execution_count": 1366404
+        },
+        {
+          "name": "aes_ct_sbox",
+          "execution_count": 687756
+        },
+        {
+          "name": "sub_word",
+          "execution_count": 417612
+        },
+        {
+          "name": "aes_ct_isbox",
+          "execution_count": 113424
+        },
+        {
+          "name": "aes_sub_bytes",
+          "execution_count": 75876
+        },
+        {
+          "name": "aes_substitution",
+          "execution_count": 104403
+        },
+        {
+          "name": "aes_invsub_bytes",
+          "execution_count": 56712
+        },
+        {
+          "name": "aes_add_roundkey",
+          "execution_count": 143380
+        },
+        {
+          "name": "aes_gf256_reduce",
+          "execution_count": 833824
+        },
+        {
+          "name": "aes_invmix_columns",
+          "execution_count": 52114
+        },
+        {
+          "name": "aes_invshift_rows",
+          "execution_count": 56712
+        },
+        {
+          "name": "aes_mix_columns",
+          "execution_count": 69682
+        },
+        {
+          "name": "aes_shift_rows",
+          "execution_count": 75876
+        },
+        {
+          "name": "aes_decrypt_block",
+          "execution_count": 4598
+        },
+        {
+          "name": "aes_encrypt_block",
+          "execution_count": 6194
+        },
+        {
+          "name": "aes_expand_rot",
+          "execution_count": 73137
+        },
+        {
+          "name": "aes_expand_sub",
+          "execution_count": 31266
+        },
+        {
+          "name": "aes_standard_expand",
+          "execution_count": 8877
+        },
+        {
+          "name": "aes_cbc_scalar_four",
+          "execution_count": 84
+        },
+        {
+          "name": "aes_ctr_scalar_four",
+          "execution_count": 338
+        },
+        {
+          "name": "aes_swapn64",
+          "execution_count": 516960
+        },
+        {
+          "name": "aes_ct_ortho64",
+          "execution_count": 43080
+        },
+        {
+          "name": "aes_ct_sbox64",
+          "execution_count": 10204
+        },
+        {
+          "name": "aes_ct_isbox64",
+          "execution_count": 2064
+        },
+        {
+          "name": "aes_bitslice_rotl1",
+          "execution_count": 74832
+        },
+        {
+          "name": "aes_bitslice_rotr1",
+          "execution_count": 74832
+        },
+        {
+          "name": "aes_bitslice_rot2",
+          "execution_count": 89968
+        },
+        {
+          "name": "aes_bitslice_shiftrows",
+          "execution_count": 10204
+        },
+        {
+          "name": "aes_bitslice_xtime",
+          "execution_count": 13138
+        },
+        {
+          "name": "aes_bitslice_mixcolumns",
+          "execution_count": 9354
+        },
+        {
+          "name": "aes_bitslice_invmixcolumns",
+          "execution_count": 1892
+        },
+        {
+          "name": "aes_bitslice_pack",
+          "execution_count": 850
+        },
+        {
+          "name": "aes_bitslice_unpack",
+          "execution_count": 850
+        },
+        {
+          "name": "aes_bitslice_addkey",
+          "execution_count": 41380
+        },
+        {
+          "name": "aes_bitslice_prepare_keys",
+          "execution_count": 3104
+        },
+        {
+          "name": "aes_ecb_scalar_four_precomputed",
+          "execution_count": 850
+        },
+        {
+          "name": "aes_bitslice_rotl1_32",
+          "execution_count": 36432
+        },
+        {
+          "name": "aes_bitslice_rotr1_32",
+          "execution_count": 36432
+        },
+        {
+          "name": "aes_bitslice_rot2_32",
+          "execution_count": 36432
+        },
+        {
+          "name": "aes_bitslice_shiftrows32",
+          "execution_count": 4968
+        },
+        {
+          "name": "aes_bitslice_xtime32",
+          "execution_count": 4554
+        },
+        {
+          "name": "aes_bitslice_mixcolumns32",
+          "execution_count": 4554
+        },
+        {
+          "name": "aes_cbc_scalar_one_precomputed",
+          "execution_count": 414
+        },
+        {
+          "name": "aes_ecb_transform_blocks",
+          "execution_count": 2724
+        },
+        {
+          "name": "aes_hba256_update",
+          "execution_count": 45
+        },
+        {
+          "name": "aes_hba256_finalize",
+          "execution_count": 9
+        },
+        {
+          "name": "aes_hba256_genkeys",
+          "execution_count": 9
+        },
+        {
+          "name": "gcm_prepare_multiples",
+          "execution_count": 3090
+        },
+        {
+          "name": "gcm_mult_precomputed",
+          "execution_count": 3972
+        },
+        {
+          "name": "gcm_mult",
+          "execution_count": 2964
+        },
+        {
+          "name": "ghash_update_precomputed",
+          "execution_count": 1008
+        },
+        {
+          "name": "ghash_update",
+          "execution_count": 2964
+        },
+        {
+          "name": "gcm_increment",
+          "execution_count": 1956
+        },
+        {
+          "name": "gcm_public_finish_aad",
+          "execution_count": 288
+        },
+        {
+          "name": "gcm_public_aad_length_valid",
+          "execution_count": 864
+        },
+        {
+          "name": "gcm_public_append_aad",
+          "execution_count": 256
+        },
+        {
+          "name": "gcm_public_length_valid",
+          "execution_count": 480
+        },
+        {
+          "name": "aes_gcm128_finalize",
+          "execution_count": 144
+        },
+        {
+          "name": "gcm_public_scalar_four",
+          "execution_count": 252
+        },
+        {
+          "name": "aes_gcm256_finalize",
+          "execution_count": 144
+        }
+      ],
+      "scope": "Measured coverage, no aggregate completeness claim; gaps require disposition"
+    },
+    "QSC-AES-BINARY-001": {
+      "status": "extracted_review_pending",
+      "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+      "binary_sha256": "6b96f0624a7b0a273da3a263b9a44c00e0f7044971260cffbd14e1163917b11e",
+      "cases": [
+        {
+          "id": "QSC-AES-FUNC-001",
+          "name": "AES-128 ecb independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-002",
+          "name": "AES-128 cbcblock independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-003",
+          "name": "AES-128 cbc independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-004",
+          "name": "AES-128 ctrbe independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-005",
+          "name": "AES-128 ctrle independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-006",
+          "name": "AES-128 gcm independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-007",
+          "name": "AES-256 ecb independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-008",
+          "name": "AES-256 cbcblock independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-009",
+          "name": "AES-256 cbc independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-010",
+          "name": "AES-256 ctrbe independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-011",
+          "name": "AES-256 ctrle independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-012",
+          "name": "AES-256 gcm independent reference",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-013",
+          "name": "HBA-256 CEX known-answer and authentication",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-AES-FUNC-014",
+          "name": "PKCS#7 valid and invalid padding",
+          "result": "pass"
+        }
+      ],
+      "symbols": [
+        {
+          "symbol": "qsc_aes_initialize",
+          "status": "disassembled",
+          "instruction_count": 65,
+          "log": "binary-qsc_aes_initialize.log"
+        },
+        {
+          "symbol": "qsc_aes_dispose",
+          "status": "disassembled",
+          "instruction_count": 14,
+          "log": "binary-qsc_aes_dispose.log"
+        },
+        {
+          "symbol": "qsc_aes_ecb_encrypt_block",
+          "status": "disassembled",
+          "instruction_count": 12,
+          "log": "binary-qsc_aes_ecb_encrypt_block.log"
+        },
+        {
+          "symbol": "qsc_aes_ecb_decrypt_block",
+          "status": "disassembled",
+          "instruction_count": 12,
+          "log": "binary-qsc_aes_ecb_decrypt_block.log"
+        },
+        {
+          "symbol": "qsc_aes_ecb_encrypt_blocks",
+          "status": "disassembled",
+          "instruction_count": 15,
+          "log": "binary-qsc_aes_ecb_encrypt_blocks.log"
+        },
+        {
+          "symbol": "qsc_aes_ecb_decrypt_blocks",
+          "status": "disassembled",
+          "instruction_count": 15,
+          "log": "binary-qsc_aes_ecb_decrypt_blocks.log"
+        },
+        {
+          "symbol": "qsc_aes_cbc_encrypt",
+          "status": "disassembled",
+          "instruction_count": 211,
+          "log": "binary-qsc_aes_cbc_encrypt.log"
+        },
+        {
+          "symbol": "qsc_aes_cbc_decrypt",
+          "status": "disassembled",
+          "instruction_count": 207,
+          "log": "binary-qsc_aes_cbc_decrypt.log"
+        },
+        {
+          "symbol": "qsc_aes_cbc_encrypt_block",
+          "status": "disassembled",
+          "instruction_count": 33,
+          "log": "binary-qsc_aes_cbc_encrypt_block.log"
+        },
+        {
+          "symbol": "qsc_aes_cbc_decrypt_block",
+          "status": "disassembled",
+          "instruction_count": 56,
+          "log": "binary-qsc_aes_cbc_decrypt_block.log"
+        },
+        {
+          "symbol": "qsc_pkcs7_add_padding",
+          "status": "disassembled",
+          "instruction_count": 12,
+          "log": "binary-qsc_pkcs7_add_padding.log"
+        },
+        {
+          "symbol": "qsc_pkcs7_padding_length",
+          "status": "disassembled",
+          "instruction_count": 37,
+          "log": "binary-qsc_pkcs7_padding_length.log"
+        },
+        {
+          "symbol": "qsc_aes_ctrbe_transform",
+          "status": "disassembled",
+          "instruction_count": 137,
+          "log": "binary-qsc_aes_ctrbe_transform.log"
+        },
+        {
+          "symbol": "qsc_aes_ctrle_transform",
+          "status": "disassembled",
+          "instruction_count": 18,
+          "log": "binary-qsc_aes_ctrle_transform.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm128_initialize",
+          "status": "disassembled",
+          "instruction_count": 130,
+          "log": "binary-qsc_aes_gcm128_initialize.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm128_set_associated",
+          "status": "disassembled",
+          "instruction_count": 35,
+          "log": "binary-qsc_aes_gcm128_set_associated.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm128_encrypt",
+          "status": "disassembled",
+          "instruction_count": 17,
+          "log": "binary-qsc_aes_gcm128_encrypt.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm128_decrypt",
+          "status": "disassembled",
+          "instruction_count": 18,
+          "log": "binary-qsc_aes_gcm128_decrypt.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm128_transform",
+          "status": "disassembled",
+          "instruction_count": 42,
+          "log": "binary-qsc_aes_gcm128_transform.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm128_dispose",
+          "status": "disassembled",
+          "instruction_count": 6,
+          "log": "binary-qsc_aes_gcm128_dispose.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm256_initialize",
+          "status": "disassembled",
+          "instruction_count": 131,
+          "log": "binary-qsc_aes_gcm256_initialize.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm256_set_associated",
+          "status": "disassembled",
+          "instruction_count": 35,
+          "log": "binary-qsc_aes_gcm256_set_associated.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm256_encrypt",
+          "status": "disassembled",
+          "instruction_count": 17,
+          "log": "binary-qsc_aes_gcm256_encrypt.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm256_decrypt",
+          "status": "disassembled",
+          "instruction_count": 18,
+          "log": "binary-qsc_aes_gcm256_decrypt.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm256_transform",
+          "status": "disassembled",
+          "instruction_count": 42,
+          "log": "binary-qsc_aes_gcm256_transform.log"
+        },
+        {
+          "symbol": "qsc_aes_gcm256_dispose",
+          "status": "disassembled",
+          "instruction_count": 6,
+          "log": "binary-qsc_aes_gcm256_dispose.log"
+        },
+        {
+          "symbol": "qsc_aes_hba256_initialize",
+          "status": "disassembled",
+          "instruction_count": 172,
+          "log": "binary-qsc_aes_hba256_initialize.log"
+        },
+        {
+          "symbol": "qsc_aes_hba256_set_associated",
+          "status": "disassembled",
+          "instruction_count": 55,
+          "log": "binary-qsc_aes_hba256_set_associated.log"
+        },
+        {
+          "symbol": "qsc_aes_hba256_transform",
+          "status": "disassembled",
+          "instruction_count": 118,
+          "log": "binary-qsc_aes_hba256_transform.log"
+        },
+        {
+          "symbol": "qsc_aes_hba256_dispose",
+          "status": "disassembled",
+          "instruction_count": 27,
+          "log": "binary-qsc_aes_hba256_dispose.log"
+        }
+      ],
+      "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+    }
+  },
+  "pending": [
+    "compiled_code_review",
+    "publication"
+  ],
+  "status": "executed_review_pending",
+  "artifacts": {
+    "analyzer-negative.log": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "analyzer-positive.log": "3d156fea4604c91c22ad6b5a8a2f5268206dc2f3d0b09b180781357542ab7bf4",
+    "binary-qsc_aes_cbc_decrypt.log": "1be04648d148c5d9c33c73746190e6e09e833053607f4a9775f19c413dbf8ea4",
+    "binary-qsc_aes_cbc_decrypt_block.log": "99c44da268f52d86f3dc601f844a4ffdcaac0efff4e8464c31b4eaa41a39de47",
+    "binary-qsc_aes_cbc_encrypt.log": "1f3150c3d0cd533bb1bee3fcd20e63cb7dc68e7ceda6316af62a8d9b3b5e0a5d",
+    "binary-qsc_aes_cbc_encrypt_block.log": "d3ca1293672944b668dbc2e79c213e0bd95b3784d2e2629a485eeef15c996fc3",
+    "binary-qsc_aes_ctrbe_transform.log": "b83d3080f6900177b2475b7d7331fd7c5f941d4c7706b892dde81a7dc4158036",
+    "binary-qsc_aes_ctrle_transform.log": "44d3b9b7d12b8ee2f47da8242795ba656ea09c310ed1d9f19ce90bdd56f9e7dd",
+    "binary-qsc_aes_dispose.log": "36b6e7f525dcc83622345ebf76eeea09d63da04b934a53c5a80ef860aff1a01d",
+    "binary-qsc_aes_ecb_decrypt_block.log": "8e358a27b5edcf10e43efedd932d312274d940a9005ae3f59eee0e82d873f733",
+    "binary-qsc_aes_ecb_decrypt_blocks.log": "d541a678c0e7e4b44060f48aa94c4a42e74da8f66029ddc7e64e8ebfed2c39d8",
+    "binary-qsc_aes_ecb_encrypt_block.log": "81fd0256710e41f057d73bd01741d18fd534dd5574aa8ceb256efc67aed41bb6",
+    "binary-qsc_aes_ecb_encrypt_blocks.log": "713bb7d8747d003473f51a98338193bcb4a0f8dda4c695274cfc56c1dc9fdf10",
+    "binary-qsc_aes_gcm128_decrypt.log": "6e1b2aad3581bd3548ec7283954bda952facffbf46d8f1e640cd11eb6c959e35",
+    "binary-qsc_aes_gcm128_dispose.log": "1a516163fbd70be61e2ce30cd9e8853d01e051dd4b8c9aef842c70a640c1305e",
+    "binary-qsc_aes_gcm128_encrypt.log": "1a4759ac2c74f93bd1d1a336cf6eee5710316999f6ac5cc944339d48529c398d",
+    "binary-qsc_aes_gcm128_initialize.log": "68d2d6c4779681455e52c9380d75e94366c30eb74c5e30c6cb8d026620a21540",
+    "binary-qsc_aes_gcm128_set_associated.log": "251bb0ab596e9ebd8e38b11907456ba77dd98726ac70cb0dcfa379347fd7d7de",
+    "binary-qsc_aes_gcm128_transform.log": "01795aa68967bc4f149fb54b98f53f13551b76e3b4b1cb7c9de5d82fb2691cd5",
+    "binary-qsc_aes_gcm256_decrypt.log": "73191b7a974ef18a1a597874cfdfa1d895f9cc117e3da08fe1ae22cb5cc99662",
+    "binary-qsc_aes_gcm256_dispose.log": "8adf76ea1e4ba6b5baccbc2f72fa78242e2198c758bdf3cfd4df9deeab5b5040",
+    "binary-qsc_aes_gcm256_encrypt.log": "66c8d540eaff47e31bb6a3641d5348277c041bd2132834641f1f42ffeeab8d14",
+    "binary-qsc_aes_gcm256_initialize.log": "5c597a5131cb17099722f7468caf4926dc1d04a67662f8eb1f9133946a0df67a",
+    "binary-qsc_aes_gcm256_set_associated.log": "d15d074035a35271fd8c2be58b0b57c5bcf682d13b408c5836a5ed1427a03079",
+    "binary-qsc_aes_gcm256_transform.log": "ed378f70046245adcb1cc3f43216f93ee588ad5229d9ed8c89cf3c9790a8b60e",
+    "binary-qsc_aes_hba256_dispose.log": "1786f5c79441fc03b455014a048829d0a2e65cc309ffb9f33354e2a824c219f3",
+    "binary-qsc_aes_hba256_initialize.log": "a2f25c7915f67935ad5589a17053acabb15d59056bca1b5299f8c058245509c6",
+    "binary-qsc_aes_hba256_set_associated.log": "2d17cc19e292bf1c0b6272dbffd62da2387685415bf839184fa3aea55d318500",
+    "binary-qsc_aes_hba256_transform.log": "eda7f37b192b054fe203d778ef21a346759df812cb057658f5a1f5beac4f6834",
+    "binary-qsc_aes_initialize.log": "74397ab9dc414edddc89431a43fbdedfa7fb662715692a31e8cc2f98c97becd3",
+    "binary-qsc_pkcs7_add_padding.log": "4e141b60d036344bb51e8a08ecb10d961e45d12afb6f750270f2b55116993349",
+    "binary-qsc_pkcs7_padding_length.log": "388ccc2dd9e989f8a6771c3b74d400bd4826cd60612ca597e932bd74d79b3c79",
+    "cbc128.bin": "0fec661958c93e53d5bf5c74b923bd676b986a110ddcc7e195430b82331563a3",
+    "cbc256.bin": "4825a0f0eeedc618d7ea59c86464f0a846df2aada03db8c34230e56c81305578",
+    "cbcblock128.bin": "f0ab45302a2bea892ca4d3ce5c2b8ee6ec820ebe93769068fe86b4037b6abc4b",
+    "cbcblock256.bin": "2955027c3edf0e9573fbedb1b2847ab1d1eba2aeb0a923246bc36919891b7f40",
+    "coverage": "429a44c07ae8344060737428c62da423bfbad5d8322961bbec7077a2fe53424b",
+    "coverage-aes-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-aes.gcda": "070e7767eeab82de18606d3c7e9f071f6a54885bb3e715c490c4e7ad3e0a88a1",
+    "coverage-aes.gcno": "02880d33b2c9b73b1b7747adf7ead3f0b0476f124857c39636eb78fed9b1ff5f",
+    "coverage-aes.gcov.json.gz": "e5e91e0715c3ecf0ed1577193b4e0e72fefa6326e39324707b11dd9f44dee749",
+    "coverage-aes.o": "bd15bf259b1c8e46e4e1e0dcf1b54e2676018b88e7fe180a4108ff47650b7fe5",
+    "coverage-harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-harness.gcda": "24bd61a3b7f216c05a8f24427aed23107fd9322cbc376ac2905a88f7c66c6a9c",
+    "coverage-harness.gcno": "5fdb6213475f61010f0031931e18fe16ebf3300e64b34710ddb74183ac5e33d8",
+    "coverage-harness.o": "d573225530d2b9c7b329e523da8ce83be22bb7acaa9344a04ac865a43b8fded0",
+    "coverage-intutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-intutils.gcda": "7ade2dacad984034e07c82a56b5c99c5524d09a7ae7ed449d1b31c41f66c8190",
+    "coverage-intutils.gcno": "36c14fe5578a53d5ef32826935d8903e2afc2b125ebfb629cf79af2d2f8aaacb",
+    "coverage-intutils.o": "f6c0ee15bca951cca6d4ec83b89babefd54b8d84179653446c7d4aa992f565c2",
+    "coverage-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-memutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-memutils.gcda": "8485ffa81e90dd7c59faa706ff6e38bcacc1c21729df19ba3022153e4a4ec9dd",
+    "coverage-memutils.gcno": "add44bdc85b47ea84b937dcd879db4953ceb0d0eca763cceab2ee78bda71e10a",
+    "coverage-memutils.o": "1680a07cd01ec0b40fdda92d18b1fbabefd83324bb7c7aa8ebd7f6eed71308f2",
+    "coverage-run.log": "c7ee7ed81c3294cdc952816bbbf7d13a2a6765b99b8b00efbfa4fda13acb21d5",
+    "coverage-sha3-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-sha3.gcda": "e923b8fc6abe50a1e57ca6cf8653afadb6481c06db3be2095919e5545f63222a",
+    "coverage-sha3.gcno": "dbd0d72684e4d4353709819101c9b20aaf9c007549dc2d950381d5ec414369dc",
+    "coverage-sha3.o": "2a244dad430428ee34ac4b5197339410298553b1541d8b77245ceb99554af893",
+    "ctrbe128.bin": "72ad40cc3d0998131fd7d91cb1bae25c3678f7ef34a1db33de0420c28dbf6992",
+    "ctrbe256.bin": "9168be9878c440eb4c045f89334ca157e6026ecc7a4d49295c690415b9088e6d",
+    "ctrle128.bin": "705507373a7d1889bd5534ddf2639d169f51899247adf0b8b2a518fc41e359c5",
+    "ctrle256.bin": "97268601e244fad557c575a774c9e1bbe673a1c0d2fd25d02bc00bd345aff2b4",
+    "ecb128.bin": "a0af838cd235a26767a1733f39a46c5a960228791df44a6d2775eda36a968fb1",
+    "ecb256.bin": "65deaf9723493c00f320d27ed7862e7fbdc7d545621c84b60f7dad1b135fb7e4",
+    "gcc-14-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcm128.bin": "8dd520e88bdc5135d11a6aefd5db4aa7f08cfe9578edc2c4de5b35927028ed6f",
+    "gcm256.bin": "5d76462d950668413b25a817babab5525907ab65070fe87613da700b5ed23a24",
+    "gcov-14-version.log": "c55114a54615bfc5256c51a426fe6954e49078977a87ed4c6c3943e7a20490de",
+    "gcov.log": "70d3d69962d963b4bafe598aa9f934c0ded913872840c2b73d25a2a2b244e437",
+    "hba256.bin": "8180073328fe4438c59843c56ea32614741a66f92e6f6216abc7e6a42905933e",
+    "negative.o": "0c88c2429848b64cb90510c54c925010a1a00aba2a8bba69f0e6911c83976c67",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "positive.o": "d8d78638b605706c8ade4f5065f0c701e089cd9b005a34ecbb39365b4ea9f56f",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference.log": "72f61d8b7e68028068e50082aa4d3dbbc4009239f263349475293150cd8b7395",
+    "release": "6b96f0624a7b0a273da3a263b9a44c00e0f7044971260cffbd14e1163917b11e",
+    "release-aes-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-aes.o": "87593c541520ebc52b6bf82353f9df42f5d2defd3afd6206c5481668e6fdbb4d",
+    "release-disassembly.log": "5a20ebec440a1709d28a5867e8c739c145143eb166790baf9ff8d4beead7f0f3",
+    "release-harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-harness.o": "b7cb7722de5e31f0c12e87ddccaae4e5216b03126a41edf911f078bec39cc44a",
+    "release-intutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-intutils.o": "7c62c7dca8d7f4bd860302f67965103aaa3757d7796c9cddebac66fc1e6cdd07",
+    "release-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-memutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-memutils.o": "22f06a478ffafdb304dbfcd14aaeef3b4be876a5f8c749f99831bc64441de92d",
+    "release-run.log": "c7ee7ed81c3294cdc952816bbbf7d13a2a6765b99b8b00efbfa4fda13acb21d5",
+    "release-sha3-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-sha3.o": "ec84e234ccb5e6b6d6046072bcd21772855e660f82b5e5c70758ee84f78c1ef1",
+    "static-aes.log": "4477d5823093cc630014dad24c080b34b4f4e472a8458644380b7bc25c28710c",
+    "static-aes.o": "11182cb637ec0b3c19db7d0df114df6203dd28ac8e453e09d04abd27ed49601f"
+  }
+}

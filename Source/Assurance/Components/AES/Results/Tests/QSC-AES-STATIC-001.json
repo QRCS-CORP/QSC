@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-STATIC-001",
+  "subject_id": "AES",
+  "description": "static qualification",
+  "discipline": "static",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "static qualification",
+      "discipline": "static",
+      "profile": "core/scalar",
+      "result": "review_required",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "546e9f2d2658971080135ae85891d9578f223acf",
+        "workflow_run_id": "48461717546",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T03:07:29.355419+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/results.json",
+      "artifact_id": 16361454165,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/static-aes.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Components/AES/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/.github/workflows/assurance-aes.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Components/AES/Harness/aes_qualification.c"
+      },
+      "observation": {
+        "status": "review_required",
+        "positive_control": "detected",
+        "negative_control": "clean",
+        "sources": [
+          {
+            "source": "aes.c",
+            "diagnostic_count": 1,
+            "warning_count": 1,
+            "error_count": 0,
+            "log": "static-aes.log"
+          }
+        ],
+        "scope": "GCC analyzer diagnostic search, not an exhaustive safety proof"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

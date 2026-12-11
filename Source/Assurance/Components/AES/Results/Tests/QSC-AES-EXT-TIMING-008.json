@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-EXT-TIMING-008",
+  "subject_id": "AES",
+  "description": "HBA256 KMAC encryption",
+  "discipline": "timing",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 8,
+  "executions": [
+    {
+      "description": "HBA256 KMAC encryption",
+      "discipline": "timing",
+      "profile": "gcc/vaes256/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:30.419669+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "vaes256",
+        "compiler_profile": "gcc",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470705615/results.json",
+      "artifact_id": 16470705615,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470705615/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          470683,
+          469952
+        ],
+        "maximum_test_absolute_t": 4.583162069298825,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "e0a1d26e528663a54e437ac4519bf9db2ca5f29d7536912c769b2a9eb5aebc03",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16470705615.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "e0a1d26e528663a54e437ac4519bf9db2ca5f29d7536912c769b2a9eb5aebc03"
+      }
+    },
+    {
+      "description": "HBA256 KMAC encryption",
+      "discipline": "timing",
+      "profile": "clang/vaes256/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:31.387159+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "vaes256",
+        "compiler_profile": "clang",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470517414/results.json",
+      "artifact_id": 16470517414,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470517414/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          405626,
+          405638
+        ],
+        "maximum_test_absolute_t": 1.6984934724892213,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "fec9d92fd69431dfa490439a2f058504c861d0c896ff751ae3c7a2d792734c4c",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16470517414.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "fec9d92fd69431dfa490439a2f058504c861d0c896ff751ae3c7a2d792734c4c"
+      }
+    },
+    {
+      "description": "HBA256 KMAC encryption",
+      "discipline": "timing",
+      "profile": "gcc/vaes512/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:41.490721+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "vaes512",
+        "compiler_profile": "gcc",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470097979/results.json",
+      "artifact_id": 16470097979,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470097979/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          335356,
+          334405
+        ],
+        "maximum_test_absolute_t": 1.7240764945733176,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "273b7c990fab37f1661855dc3320c4b96ecfe4087b6670b21d3268ccd19697fa",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16470097979.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "273b7c990fab37f1661855dc3320c4b96ecfe4087b6670b21d3268ccd19697fa"
+      }
+    },
+    {
+      "description": "HBA256 KMAC encryption",
+      "discipline": "timing",
+      "profile": "clang/vaes512/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:40.319671+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "vaes512",
+        "compiler_profile": "clang",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469722621/results.json",
+      "artifact_id": 16469722621,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469722621/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          494015,
+          493425
+        ],
+        "maximum_test_absolute_t": 2.0094970319280834,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "f164a2e05b4a3e47882bda608460b78054182e7c7350163ab4ace2898595e04c",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469722621.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "f164a2e05b4a3e47882bda608460b78054182e7c7350163ab4ace2898595e04c"
+      }
+    },
+    {
+      "description": "HBA256 HKDF encryption",
+      "discipline": "timing",
+      "profile": "gcc/scalar/hkdf",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:33.575030+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar",
+        "compiler_profile": "gcc",
+        "hba_profile": "hkdf",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469638097/results.json",
+      "artifact_id": 16469638097,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469638097/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 HKDF encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          492075,
+          491409
+        ],
+        "maximum_test_absolute_t": 3.2334011425149205,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "9ac9a097e15cb1df543a88ceed0511f21eb64294cc90b514f7cfedb93e509a28",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469638097.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "9ac9a097e15cb1df543a88ceed0511f21eb64294cc90b514f7cfedb93e509a28"
+      }
+    },
+    {
+      "description": "HBA256 KMAC encryption",
+      "discipline": "timing",
+      "profile": "clang/aesni/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:39.811923+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "aesni",
+        "compiler_profile": "clang",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469508535/results.json",
+      "artifact_id": 16469508535,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469508535/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          499212,
+          498664
+        ],
+        "maximum_test_absolute_t": 2.1610339245866976,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "e7aaa52026ce790dd157a7e10ecbeeeb81a8776f3770502a22577fa6287fe75e",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469508535.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "e7aaa52026ce790dd157a7e10ecbeeeb81a8776f3770502a22577fa6287fe75e"
+      }
+    },
+    {
+      "description": "HBA256 HKDF encryption",
+      "discipline": "timing",
+      "profile": "clang/scalar/hkdf",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:23.504378+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar",
+        "compiler_profile": "clang",
+        "hba_profile": "hkdf",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469279471/results.json",
+      "artifact_id": 16469279471,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469279471/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 HKDF encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          495801,
+          495222
+        ],
+        "maximum_test_absolute_t": 1.6688028097846273,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "89832fc431d945b1bcbfe85f3cb2dae00e15da97801147ebedba88e049b8cc1d",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469279471.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "89832fc431d945b1bcbfe85f3cb2dae00e15da97801147ebedba88e049b8cc1d"
+      }
+    },
+    {
+      "description": "HBA256 KMAC encryption",
+      "discipline": "timing",
+      "profile": "gcc/aesni/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:43.535812+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "aesni",
+        "compiler_profile": "gcc",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469253759/results.json",
+      "artifact_id": 16469253759,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469253759/QSC-AES-EXT-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          433724,
+          432389
+        ],
+        "maximum_test_absolute_t": 1.6761057302473195,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-008.bin",
+        "raw_trace_sha256": "6243c2f86af69af06824ec4133aaac76e8fb9f2692d28e0fa3211caccebbb709",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469253759.zip",
+        "member": "QSC-AES-EXT-TIMING-008.bin",
+        "sha256": "6243c2f86af69af06824ec4133aaac76e8fb9f2692d28e0fa3211caccebbb709"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

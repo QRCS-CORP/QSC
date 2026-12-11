@@ -1,0 +1,275 @@
+
+/home/runner/work/_temp/qsa-kmac-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000038c0 <qsc_keccak_finalize>:
+    38c0:	f3 0f 1e fa          	endbr64
+    38c4:	41 57                	push   %r15
+    38c6:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    38ca:	41 56                	push   %r14
+    38cc:	41 55                	push   %r13
+    38ce:	41 54                	push   %r12
+    38d0:	55                   	push   %rbp
+    38d1:	48 89 d5             	mov    %rdx,%rbp
+    38d4:	53                   	push   %rbx
+    38d5:	48 81 ec 38 01 00 00 	sub    $0x138,%rsp
+    38dc:	4c 89 4c 24 08       	mov    %r9,0x8(%rsp)
+    38e1:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    38ea:	48 89 84 24 28 01 00 00 	mov    %rax,0x128(%rsp)
+    38f2:	31 c0                	xor    %eax,%eax
+    38f4:	48 85 d2             	test   %rdx,%rdx
+    38f7:	48 89 c8             	mov    %rcx,%rax
+    38fa:	c6 44 24 5f 00       	movb   $0x0,0x5f(%rsp)
+    38ff:	0f 95 c2             	setne  %dl
+    3902:	48 c1 e8 3d          	shr    $0x3d,%rax
+    3906:	48 c7 44 24 57 00 00 00 00 	movq   $0x0,0x57(%rsp)
+    390f:	0f 94 c0             	sete   %al
+    3912:	0f 29 44 24 60       	movaps %xmm0,0x60(%rsp)
+    3917:	48 c7 84 24 20 01 00 00 00 00 00 00 	movq   $0x0,0x120(%rsp)
+    3923:	0f 29 44 24 70       	movaps %xmm0,0x70(%rsp)
+    3928:	0f 29 84 24 80 00 00 00 	movaps %xmm0,0x80(%rsp)
+    3930:	0f 29 84 24 90 00 00 00 	movaps %xmm0,0x90(%rsp)
+    3938:	0f 29 84 24 a0 00 00 00 	movaps %xmm0,0xa0(%rsp)
+    3940:	0f 29 84 24 b0 00 00 00 	movaps %xmm0,0xb0(%rsp)
+    3948:	0f 29 84 24 c0 00 00 00 	movaps %xmm0,0xc0(%rsp)
+    3950:	0f 29 84 24 d0 00 00 00 	movaps %xmm0,0xd0(%rsp)
+    3958:	0f 29 84 24 e0 00 00 00 	movaps %xmm0,0xe0(%rsp)
+    3960:	0f 29 84 24 f0 00 00 00 	movaps %xmm0,0xf0(%rsp)
+    3968:	0f 29 84 24 00 01 00 00 	movaps %xmm0,0x100(%rsp)
+    3970:	0f 29 84 24 10 01 00 00 	movaps %xmm0,0x110(%rsp)
+    3978:	84 c2                	test   %al,%dl
+    397a:	0f 84 e0 02 00 00    	je     3c60 <qsc_keccak_finalize+0x3a0>
+    3980:	49 89 fc             	mov    %rdi,%r12
+    3983:	48 8d 44 24 60       	lea    0x60(%rsp),%rax
+    3988:	4c 8d 7c 24 57       	lea    0x57(%rsp),%r15
+    398d:	48 85 ff             	test   %rdi,%rdi
+    3990:	75 46                	jne    39d8 <qsc_keccak_finalize+0x118>
+    3992:	48 89 c7             	mov    %rax,%rdi
+    3995:	be c8 00 00 00       	mov    $0xc8,%esi
+    399a:	e8 01 b4 00 00       	call   eda0 <qsc_memutils_secure_erase>
+    399f:	be 09 00 00 00       	mov    $0x9,%esi
+    39a4:	4c 89 ff             	mov    %r15,%rdi
+    39a7:	e8 f4 b3 00 00       	call   eda0 <qsc_memutils_secure_erase>
+    39ac:	48 8b 84 24 28 01 00 00 	mov    0x128(%rsp),%rax
+    39b4:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    39bd:	0f 85 81 03 00 00    	jne    3d44 <qsc_keccak_finalize+0x484>
+    39c3:	48 81 c4 38 01 00 00 	add    $0x138,%rsp
+    39ca:	5b                   	pop    %rbx
+    39cb:	5d                   	pop    %rbp
+    39cc:	41 5c                	pop    %r12
+    39ce:	41 5d                	pop    %r13
+    39d0:	41 5e                	pop    %r14
+    39d2:	41 5f                	pop    %r15
+    39d4:	c3                   	ret
+    39d5:	0f 1f 00             	nopl   (%rax)
+    39d8:	41 89 f6             	mov    %esi,%r14d
+    39db:	41 89 f5             	mov    %esi,%r13d
+    39de:	4d 8d 5e ff          	lea    -0x1(%r14),%r11
+    39e2:	49 81 fb c7 00 00 00 	cmp    $0xc7,%r11
+    39e9:	77 a7                	ja     3992 <qsc_keccak_finalize+0xd2>
+    39eb:	40 f6 c6 07          	test   $0x7,%sil
+    39ef:	75 a1                	jne    3992 <qsc_keccak_finalize+0xd2>
+    39f1:	48 89 cb             	mov    %rcx,%rbx
+    39f4:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+    39f9:	48 83 f9 30          	cmp    $0x30,%rcx
+    39fd:	77 93                	ja     3992 <qsc_keccak_finalize+0xd2>
+    39ff:	49 89 ca             	mov    %rcx,%r10
+    3a02:	41 83 e2 01          	and    $0x1,%r10d
+    3a06:	75 8a                	jne    3992 <qsc_keccak_finalize+0xd2>
+    3a08:	48 8b 97 90 01 00 00 	mov    0x190(%rdi),%rdx
+    3a0f:	4c 39 f2             	cmp    %r14,%rdx
+    3a12:	0f 83 7a ff ff ff    	jae    3992 <qsc_keccak_finalize+0xd2>
+    3a18:	48 8d 8f c8 00 00 00 	lea    0xc8(%rdi),%rcx
+    3a1f:	48 89 c7             	mov    %rax,%rdi
+    3a22:	44 89 44 24 28       	mov    %r8d,0x28(%rsp)
+    3a27:	48 89 ce             	mov    %rcx,%rsi
+    3a2a:	4c 89 5c 24 20       	mov    %r11,0x20(%rsp)
+    3a2f:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    3a34:	4c 89 54 24 30       	mov    %r10,0x30(%rsp)
+    3a39:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+    3a3e:	e8 1d a9 00 00       	call   e360 <qsc_memutils_copy>
+    3a43:	48 89 df             	mov    %rbx,%rdi
+    3a46:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    3a4b:	4c 8b 5c 24 20       	mov    0x20(%rsp),%r11
+    3a50:	48 c1 e7 03          	shl    $0x3,%rdi
+    3a54:	44 8b 44 24 28       	mov    0x28(%rsp),%r8d
+    3a59:	0f 84 88 02 00 00    	je     3ce7 <qsc_keccak_finalize+0x427>
+    3a5f:	4c 8b 54 24 30       	mov    0x30(%rsp),%r10
+    3a64:	48 89 fa             	mov    %rdi,%rdx
+    3a67:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    3a72:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    3a7d:	0f 1f 00             	nopl   (%rax)
+    3a80:	4c 89 d1             	mov    %r10,%rcx
+    3a83:	49 83 c2 01          	add    $0x1,%r10
+    3a87:	48 c1 ea 08          	shr    $0x8,%rdx
+    3a8b:	74 06                	je     3a93 <qsc_keccak_finalize+0x1d3>
+    3a8d:	49 83 fa 08          	cmp    $0x8,%r10
+    3a91:	75 ed                	jne    3a80 <qsc_keccak_finalize+0x1c0>
+    3a93:	48 83 c1 02          	add    $0x2,%rcx
+    3a97:	45 89 d1             	mov    %r10d,%r9d
+    3a9a:	48 89 4c 24 10       	mov    %rcx,0x10(%rsp)
+    3a9f:	4c 8d 7c 24 57       	lea    0x57(%rsp),%r15
+    3aa4:	42 8d 0c d5 f8 ff ff ff 	lea    -0x8(,%r10,8),%ecx
+    3aac:	4c 89 fa             	mov    %r15,%rdx
+    3aaf:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    3aba:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    3ac0:	48 89 fe             	mov    %rdi,%rsi
+    3ac3:	48 83 c2 01          	add    $0x1,%rdx
+    3ac7:	48 d3 ee             	shr    %cl,%rsi
+    3aca:	83 e9 08             	sub    $0x8,%ecx
+    3acd:	40 88 72 ff          	mov    %sil,-0x1(%rdx)
+    3ad1:	83 f9 f8             	cmp    $0xfffffff8,%ecx
+    3ad4:	75 ea                	jne    3ac0 <qsc_keccak_finalize+0x200>
+    3ad6:	49 8b 8c 24 90 01 00 00 	mov    0x190(%r12),%rcx
+    3ade:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    3ae3:	46 88 4c 14 57       	mov    %r9b,0x57(%rsp,%r10,1)
+    3ae8:	48 01 ca             	add    %rcx,%rdx
+    3aeb:	48 8d 3c 08          	lea    (%rax,%rcx,1),%rdi
+    3aef:	4c 39 f2             	cmp    %r14,%rdx
+    3af2:	0f 82 78 01 00 00    	jb     3c70 <qsc_keccak_finalize+0x3b0>
+    3af8:	4d 89 f2             	mov    %r14,%r10
+    3afb:	4c 89 fe             	mov    %r15,%rsi
+    3afe:	44 89 44 24 4c       	mov    %r8d,0x4c(%rsp)
+    3b03:	49 29 ca             	sub    %rcx,%r10
+    3b06:	4c 89 5c 24 40       	mov    %r11,0x40(%rsp)
+    3b0b:	4c 89 d2             	mov    %r10,%rdx
+    3b0e:	48 89 4c 24 38       	mov    %rcx,0x38(%rsp)
+    3b13:	4c 89 54 24 30       	mov    %r10,0x30(%rsp)
+    3b18:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+    3b1d:	e8 3e a8 00 00       	call   e360 <qsc_memutils_copy>
+    3b22:	48 8b 74 24 20       	mov    0x20(%rsp),%rsi
+    3b27:	4c 89 f2             	mov    %r14,%rdx
+    3b2a:	4c 89 e7             	mov    %r12,%rdi
+    3b2d:	e8 ae b1 00 00       	call   ece0 <qsc_memutils_xor>
+    3b32:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    3b37:	4c 89 e7             	mov    %r12,%rdi
+    3b3a:	e8 a1 f5 ff ff       	call   30e0 <qsc_keccak_permute>
+    3b3f:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+    3b44:	be c8 00 00 00       	mov    $0xc8,%esi
+    3b49:	48 89 c7             	mov    %rax,%rdi
+    3b4c:	48 89 44 24 28       	mov    %rax,0x28(%rsp)
+    3b51:	e8 5a a6 00 00       	call   e1b0 <qsc_memutils_clear>
+    3b56:	48 8b 4c 24 38       	mov    0x38(%rsp),%rcx
+    3b5b:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    3b60:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    3b65:	4c 8b 54 24 30       	mov    0x30(%rsp),%r10
+    3b6a:	4c 29 f1             	sub    %r14,%rcx
+    3b6d:	48 01 d1             	add    %rdx,%rcx
+    3b70:	48 89 c7             	mov    %rax,%rdi
+    3b73:	4b 8d 34 17          	lea    (%r15,%r10,1),%rsi
+    3b77:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    3b7c:	48 89 ca             	mov    %rcx,%rdx
+    3b7f:	48 89 4c 24 20       	mov    %rcx,0x20(%rsp)
+    3b84:	e8 d7 a7 00 00       	call   e360 <qsc_memutils_copy>
+    3b89:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    3b8e:	48 8b 4c 24 20       	mov    0x20(%rsp),%rcx
+    3b93:	49 c7 84 24 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%r12)
+    3b9f:	4c 8b 5c 24 40       	mov    0x40(%rsp),%r11
+    3ba4:	44 8b 44 24 4c       	mov    0x4c(%rsp),%r8d
+    3ba9:	44 88 44 0c 60       	mov    %r8b,0x60(%rsp,%rcx,1)
+    3bae:	45 84 c0             	test   %r8b,%r8b
+    3bb1:	79 09                	jns    3bbc <qsc_keccak_finalize+0x2fc>
+    3bb3:	49 39 cb             	cmp    %rcx,%r11
+    3bb6:	0f 84 45 01 00 00    	je     3d01 <qsc_keccak_finalize+0x441>
+    3bbc:	48 89 c6             	mov    %rax,%rsi
+    3bbf:	4c 89 f2             	mov    %r14,%rdx
+    3bc2:	4c 89 e7             	mov    %r12,%rdi
+    3bc5:	42 80 4c 1c 60 80    	orb    $0x80,0x60(%rsp,%r11,1)
+    3bcb:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    3bd0:	e8 0b b1 00 00       	call   ece0 <qsc_memutils_xor>
+    3bd5:	4c 39 f3             	cmp    %r14,%rbx
+    3bd8:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    3bdd:	72 4d                	jb     3c2c <qsc_keccak_finalize+0x36c>
+    3bdf:	4c 89 7c 24 10       	mov    %r15,0x10(%rsp)
+    3be4:	49 89 df             	mov    %rbx,%r15
+    3be7:	48 89 c3             	mov    %rax,%rbx
+    3bea:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    3bf0:	4c 8b 44 24 08       	mov    0x8(%rsp),%r8
+    3bf5:	44 89 e9             	mov    %r13d,%ecx
+    3bf8:	ba 01 00 00 00       	mov    $0x1,%edx
+    3bfd:	48 89 de             	mov    %rbx,%rsi
+    3c00:	4c 89 e7             	mov    %r12,%rdi
+    3c03:	4d 29 f7             	sub    %r14,%r15
+    3c06:	e8 d5 ec ff ff       	call   28e0 <qsc_keccak_squeezeblocks.part.0>
+    3c0b:	48 89 ef             	mov    %rbp,%rdi
+    3c0e:	4c 89 f2             	mov    %r14,%rdx
+    3c11:	48 89 de             	mov    %rbx,%rsi
+    3c14:	e8 47 a7 00 00       	call   e360 <qsc_memutils_copy>
+    3c19:	4c 01 f5             	add    %r14,%rbp
+    3c1c:	4d 39 f7             	cmp    %r14,%r15
+    3c1f:	73 cf                	jae    3bf0 <qsc_keccak_finalize+0x330>
+    3c21:	48 89 d8             	mov    %rbx,%rax
+    3c24:	4c 89 fb             	mov    %r15,%rbx
+    3c27:	4c 8b 7c 24 10       	mov    0x10(%rsp),%r15
+    3c2c:	48 85 db             	test   %rbx,%rbx
+    3c2f:	75 7f                	jne    3cb0 <qsc_keccak_finalize+0x3f0>
+    3c31:	48 8b 7c 24 18       	mov    0x18(%rsp),%rdi
+    3c36:	be c8 00 00 00       	mov    $0xc8,%esi
+    3c3b:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    3c40:	e8 5b b1 00 00       	call   eda0 <qsc_memutils_secure_erase>
+    3c45:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    3c4a:	49 c7 84 24 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%r12)
+    3c56:	e9 37 fd ff ff       	jmp    3992 <qsc_keccak_finalize+0xd2>
+    3c5b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    3c60:	48 8d 44 24 60       	lea    0x60(%rsp),%rax
+    3c65:	4c 8d 7c 24 57       	lea    0x57(%rsp),%r15
+    3c6a:	e9 23 fd ff ff       	jmp    3992 <qsc_keccak_finalize+0xd2>
+    3c6f:	90                   	nop
+    3c70:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+    3c75:	4c 89 fe             	mov    %r15,%rsi
+    3c78:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+    3c7d:	44 89 44 24 28       	mov    %r8d,0x28(%rsp)
+    3c82:	4c 89 5c 24 20       	mov    %r11,0x20(%rsp)
+    3c87:	e8 d4 a6 00 00       	call   e360 <qsc_memutils_copy>
+    3c8c:	48 8b 4c 24 10       	mov    0x10(%rsp),%rcx
+    3c91:	48 8b 44 24 30       	mov    0x30(%rsp),%rax
+    3c96:	44 8b 44 24 28       	mov    0x28(%rsp),%r8d
+    3c9b:	4c 8b 5c 24 20       	mov    0x20(%rsp),%r11
+    3ca0:	49 03 8c 24 90 01 00 00 	add    0x190(%r12),%rcx
+    3ca8:	e9 fc fe ff ff       	jmp    3ba9 <qsc_keccak_finalize+0x2e9>
+    3cad:	0f 1f 00             	nopl   (%rax)
+    3cb0:	4c 8b 44 24 08       	mov    0x8(%rsp),%r8
+    3cb5:	48 89 c6             	mov    %rax,%rsi
+    3cb8:	44 89 e9             	mov    %r13d,%ecx
+    3cbb:	ba 01 00 00 00       	mov    $0x1,%edx
+    3cc0:	4c 89 e7             	mov    %r12,%rdi
+    3cc3:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    3cc8:	e8 13 ec ff ff       	call   28e0 <qsc_keccak_squeezeblocks.part.0>
+    3ccd:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    3cd2:	48 89 da             	mov    %rbx,%rdx
+    3cd5:	48 89 ef             	mov    %rbp,%rdi
+    3cd8:	e8 83 a6 00 00       	call   e360 <qsc_memutils_copy>
+    3cdd:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    3ce2:	e9 4a ff ff ff       	jmp    3c31 <qsc_keccak_finalize+0x371>
+    3ce7:	48 c7 44 24 10 02 00 00 00 	movq   $0x2,0x10(%rsp)
+    3cf0:	41 b9 01 00 00 00    	mov    $0x1,%r9d
+    3cf6:	41 ba 01 00 00 00    	mov    $0x1,%r10d
+    3cfc:	e9 9e fd ff ff       	jmp    3a9f <qsc_keccak_finalize+0x1df>
+    3d01:	48 89 c6             	mov    %rax,%rsi
+    3d04:	4c 89 f2             	mov    %r14,%rdx
+    3d07:	4c 89 e7             	mov    %r12,%rdi
+    3d0a:	4c 89 5c 24 20       	mov    %r11,0x20(%rsp)
+    3d0f:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+    3d14:	e8 c7 af 00 00       	call   ece0 <qsc_memutils_xor>
+    3d19:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    3d1e:	4c 89 e7             	mov    %r12,%rdi
+    3d21:	e8 ba f3 ff ff       	call   30e0 <qsc_keccak_permute>
+    3d26:	48 8b 7c 24 10       	mov    0x10(%rsp),%rdi
+    3d2b:	be c8 00 00 00       	mov    $0xc8,%esi
+    3d30:	e8 7b a4 00 00       	call   e1b0 <qsc_memutils_clear>
+    3d35:	4c 8b 5c 24 20       	mov    0x20(%rsp),%r11
+    3d3a:	48 8b 44 24 10       	mov    0x10(%rsp),%rax
+    3d3f:	e9 78 fe ff ff       	jmp    3bbc <qsc_keccak_finalize+0x2fc>
+    3d44:	e8 e7 d4 ff ff       	call   1230 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

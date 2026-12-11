@@ -1,0 +1,200 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "50a69b4dcb76a6cc446ba029b5a8d2aadeb92b90",
+  "workflow_run_id": "48143058050",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-08T19:32:14.652637+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "status": "pass",
+  "runs": [
+    {
+      "mode": "release",
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa01a/release"
+      ],
+      "status": "pass",
+      "cases": [
+        {
+          "id": "QSC-SHA3-FUNC-001",
+          "name": "Compact permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-002",
+          "name": "Unrolled permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-003",
+          "name": "SHA3-256 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-004",
+          "name": "SHA3-512 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-005",
+          "name": "QSC SHA3-128 extension vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-006",
+          "name": "SHA3-256 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-007",
+          "name": "SHA3-512 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-008",
+          "name": "QSC SHA3-128 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-009",
+          "name": "Keccak context disposal",
+          "result": "pass"
+        }
+      ],
+      "build_exit": 0,
+      "binary_sha256": "34c052fbd1b8aa18632eb45ac0f4c0b725d23aaa01303aa92e3676431f05258c",
+      "execute_exit": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa01a/asan-ubsan"
+      ],
+      "status": "pass",
+      "cases": [
+        {
+          "id": "QSC-SHA3-FUNC-001",
+          "name": "Compact permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-002",
+          "name": "Unrolled permutation reference equivalence",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-003",
+          "name": "SHA3-256 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-004",
+          "name": "SHA3-512 independent digest vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-005",
+          "name": "QSC SHA3-128 extension vectors",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-006",
+          "name": "SHA3-256 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-007",
+          "name": "SHA3-512 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-008",
+          "name": "QSC SHA3-128 incremental boundaries",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-SHA3-FUNC-009",
+          "name": "Keccak context disposal",
+          "result": "pass"
+        }
+      ],
+      "build_exit": 0,
+      "binary_sha256": "091be0fd691122003362366501c7dfd8f2e89f8469e574d8559038e200c0f25a",
+      "execute_exit": 0
+    }
+  ],
+  "product_claims": [],
+  "pending": [
+    "STATIC",
+    "COV",
+    "BINARY",
+    "CT",
+    "TIMING",
+    "CBMC"
+  ],
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "harness_sha256": "a1556b904412e2e09f246fa6a8e9b77802c1edf2d11bb4ca991bd0c39b9996f1",
+  "reference_sha256": "69f25817b195b4f87781792813ded3b23845b75092083ec6ef75374159c312c0",
+  "artifacts": {
+    "asan-ubsan": "091be0fd691122003362366501c7dfd8f2e89f8469e574d8559038e200c0f25a",
+    "asan-ubsan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asan-ubsan-run.log": "869e678b6025dd4b1ae934b3fb8e5e42234268f57c7abae27a81655663865621",
+    "permutation.bin": "2df9c5872b7a5b290ef31211950a8b831448eca68758cb48e052d8f7a768e8cb",
+    "reference.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release": "34c052fbd1b8aa18632eb45ac0f4c0b725d23aaa01303aa92e3676431f05258c",
+    "release-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-run.log": "869e678b6025dd4b1ae934b3fb8e5e42234268f57c7abae27a81655663865621",
+    "sha128.bin": "4c53691654d2b69fa34384c598d81cfd63239fba1bdbfc9be0a542c7a3a840ad",
+    "sha256.bin": "143736497ec1302f9dff495f0b7f22dd8cfa4e0cb358dccdc0930ecdb9da222b",
+    "sha512.bin": "7af3fe5a116cee9633c998621e88a227b3238af9b8e1d02631a7568f7cd866a0"
+  }
+}

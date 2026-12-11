@@ -1,0 +1,16 @@
+{
+  "id": "QSC-KMAC-CBMC-005",
+  "entry": "qsa_cbmc_xof256",
+  "expected": "verified",
+  "status": "verified",
+  "exit_code": 0,
+  "log": "QSC-KMAC-CBMC-005.log",
+  "unwind": 520,
+  "property_count": 5025,
+  "successful_properties": 5025,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ]
+}

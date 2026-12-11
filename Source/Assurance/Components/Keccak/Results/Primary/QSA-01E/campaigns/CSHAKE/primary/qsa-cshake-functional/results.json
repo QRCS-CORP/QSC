@@ -1,0 +1,201 @@
+{
+  "schema_version": "0.1",
+  "component": "CSHAKE",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+  "workflow_run_id": "48238516033",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-09T05:46:44.238576+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "status": "pass",
+  "runs": [
+    {
+      "mode": "release",
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSHAKE/Harness/cshake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-cshake-functional/release"
+      ],
+      "status": "pass",
+      "cases": [
+        {
+          "id": "QSC-CSHAKE-FUNC-001",
+          "name": "cSHAKE128 one-shot message/domain/output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-002",
+          "name": "cSHAKE128 block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-003",
+          "name": "cSHAKE128 direct-state update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-004",
+          "name": "cSHAKE256 one-shot message/domain/output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-005",
+          "name": "cSHAKE256 block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-006",
+          "name": "cSHAKE256 direct-state update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-007",
+          "name": "cSHAKE512 one-shot message/domain/output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-008",
+          "name": "cSHAKE512 block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-009",
+          "name": "cSHAKE512 direct-state update",
+          "result": "pass"
+        }
+      ],
+      "build_exit": 0,
+      "binary_sha256": "5c4b8262765c56a9e336d63593dda01f8847917689a97fb5fc169d03d67b97c1",
+      "execute_exit": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSHAKE/Harness/cshake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-cshake-functional/asan-ubsan"
+      ],
+      "status": "pass",
+      "cases": [
+        {
+          "id": "QSC-CSHAKE-FUNC-001",
+          "name": "cSHAKE128 one-shot message/domain/output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-002",
+          "name": "cSHAKE128 block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-003",
+          "name": "cSHAKE128 direct-state update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-004",
+          "name": "cSHAKE256 one-shot message/domain/output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-005",
+          "name": "cSHAKE256 block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-006",
+          "name": "cSHAKE256 direct-state update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-007",
+          "name": "cSHAKE512 one-shot message/domain/output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-008",
+          "name": "cSHAKE512 block continuation",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-CSHAKE-FUNC-009",
+          "name": "cSHAKE512 direct-state update",
+          "result": "pass"
+        }
+      ],
+      "build_exit": 0,
+      "binary_sha256": "17ae4928df688d055c87c1f5478eae06d4338e030d00f4a1e638dafde66de5b7",
+      "execute_exit": 0
+    }
+  ],
+  "product_claims": [],
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ],
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "harness_sha256": "3a82d48a6c12e94e2fdaba76c03bbc4356016e5fb7c0bdbaebca9d6a78fef773",
+  "reference_sha256": "f43388d33289c5dba3180dbb374a4554c43c1e32e9a43d20a1050224b5c70c5f",
+  "artifacts": {
+    "asan-ubsan": "17ae4928df688d055c87c1f5478eae06d4338e030d00f4a1e638dafde66de5b7",
+    "asan-ubsan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "asan-ubsan-run.log": "ed9d4c712d6cbd943dc7ceb7ccfacbd8110cb396882cc935196e83df8f6d6f68",
+    "cshake128.bin": "971637bc68e5578773024e983d1990fc98140edd1d41d0899c677382e169c564",
+    "cshake128_update.bin": "9face0237cc2452a84c775b5e51d8541d9da0c3b4bac96cb9614f68fe615a7a2",
+    "cshake256.bin": "b5c42adfb0ac18661e151752158d9146cd21b69893dcc4e03a82978581b67104",
+    "cshake256_update.bin": "c1983c4e85a5b1f12ddc6a7c506b39bcdfa4cf2de488652a0afec98027709b84",
+    "cshake512.bin": "cc3be74bb0175c7366d746908530cb6a8952c43cc29ee1d41073566c07d4cf4b",
+    "cshake512_update.bin": "69eba64996be4240f9d5a3a918750ef8e16ed53bbf9ef2cdd054af7ebeca3c5d",
+    "reference.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release": "5c4b8262765c56a9e336d63593dda01f8847917689a97fb5fc169d03d67b97c1",
+    "release-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-run.log": "ed9d4c712d6cbd943dc7ceb7ccfacbd8110cb396882cc935196e83df8f6d6f68"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "QSC-KMAC-CT-002",
+  "entry": "qsa_ct_fixed256",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-KMAC-CT-002.ini",
+  "log": "QSC-KMAC-CT-002.log",
+  "stats": "QSC-KMAC-CT-002.toml"
+}

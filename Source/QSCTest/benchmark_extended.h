@@ -79,10 +79,10 @@ void qsctest_benchmark_eddh_run(void);
 void qsctest_benchmark_eddsa_run(void);
 
 /*! \brief Measure selected ML-DSA key generation, signing, and verification. */
-void qsctest_benchmark_mldsa_run(void);
+void qsctest_benchmark_dilithium_run(void);
 
 /*! \brief Measure selected SLH-DSA key generation, signing, and verification. */
-void qsctest_benchmark_slhdsa_run(void);
+void qsctest_benchmark_sphincsplus_run(void);
 
 /*! \brief Measure selected ML-KEM key generation, encapsulation, and decapsulation. */
 void qsctest_benchmark_mlkem_run(void);

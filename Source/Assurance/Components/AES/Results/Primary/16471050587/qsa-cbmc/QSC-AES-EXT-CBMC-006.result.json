@@ -1,0 +1,27 @@
+{
+  "id": "QSC-AES-EXT-CBMC-006",
+  "entry": "qsa_cbmc_hba256",
+  "expected": "verified",
+  "status": "verified",
+  "exit_code": 0,
+  "execution_status": "exited",
+  "log": "QSC-AES-EXT-CBMC-006.log",
+  "stderr": "QSC-AES-EXT-CBMC-006.stderr",
+  "unwind": 272,
+  "unwindset": {
+    "qsc_memutils_secure_erase.0": 497,
+    "qsa_cbmc_is_zero.0": 497,
+    "qsc_hkdf256_expand.0": 3,
+    "qsc_hkdf256_expand.1": 3,
+    "qsc_sha256_update.0": 3
+  },
+  "property_count": 9803,
+  "successful_properties": 9803,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ],
+  "missing_required_properties": [],
+  "failed_property_details": []
+}

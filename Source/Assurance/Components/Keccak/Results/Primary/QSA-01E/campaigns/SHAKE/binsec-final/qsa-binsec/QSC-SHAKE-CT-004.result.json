@@ -1,0 +1,11 @@
+{
+  "id": "QSC-SHAKE-CT-004",
+  "entry": "qsa_ct_shake256_long",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-SHAKE-CT-004.ini",
+  "log": "QSC-SHAKE-CT-004.log",
+  "stats": "QSC-SHAKE-CT-004.toml"
+}

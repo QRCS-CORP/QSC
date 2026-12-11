@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "profile": "Assurance/Components/SHA3/profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/SHA3/Harness/sha3_formal.c",
+    "unwind": 202,
+    "tests": [
+      [
+        "QSC-SHA3-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSC-SHA3-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSC-SHA3-CBMC-001",
+        "qsa_cbmc_initialize",
+        "verified"
+      ],
+      [
+        "QSC-SHA3-CBMC-002",
+        "qsa_cbmc_dispose",
+        "verified"
+      ],
+      [
+        "QSC-SHA3-CBMC-003",
+        "qsa_cbmc_compact",
+        "verified"
+      ],
+      [
+        "QSC-SHA3-CBMC-004",
+        "qsa_cbmc_unrolled",
+        "verified"
+      ]
+    ]
+  },
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/SHA3/Harness/sha3_ct.c",
+    "secret_global": "qsa_state",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 100000,
+    "timeout": 300,
+    "tests": [
+      [
+        "QSC-SHA3-CT-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSC-SHA3-CT-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSC-SHA3-CT-001",
+        "qsa_ct_compact",
+        "secure"
+      ],
+      [
+        "QSC-SHA3-CT-002",
+        "qsa_ct_unrolled",
+        "secure"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "SHA3",
+  "path_base": "Assurance/",
+  "artifacts": [
+    {
+      "artifact_id": 16232081253,
+      "workflow_run_id": 48189843907,
+      "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+      "sha256": "bdff30d61edade424bb5c0ac4e4931383fb423ed16343c18d351eda899b42ac2",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/original-artifact.zip",
+      "bytes": 1419592,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/results.json",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16211017859,
+      "workflow_run_id": 48152572844,
+      "assurance_commit": "4bf0f919422567b00723f112a40f6997ddc10e67",
+      "sha256": "a8931dce50a0d3204530e214cb4e2af2876ca79687baf49992626482dc27d96a",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/original-artifact.zip",
+      "bytes": 887355,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16210709607,
+      "workflow_run_id": 48154865281,
+      "assurance_commit": "ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee",
+      "sha256": "9b7114b1e3cf3d9450670cdc35194901f986cb1d0e69488ecd243467568e0ecf",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/original-artifact.zip",
+      "bytes": 2399085,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16230492043,
+      "workflow_run_id": 48189395819,
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "sha256": "c5f1c8678a247d528d6dab486fc1620f881249f0848fa0cbffcdaaa2eb7574e8",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/cbmc/original-artifact.zip",
+      "bytes": 650017,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/cbmc/qsa-cbmc/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16231803361,
+      "workflow_run_id": 48189395819,
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "sha256": "7369ce778cb7c6514affdacf0615e41133d124affc6bb05011df94035974315f",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/binsec/original-artifact.zip",
+      "bytes": 1882459,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/binsec/qsa-binsec/results.json"
+      ]
+    }
+  ]
+}

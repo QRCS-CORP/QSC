@@ -1,0 +1,149 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "profile": "Assurance/Components/KMAC/profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/KMAC/Harness/kmac_formal.c",
+    "unwind": 520,
+    "verification_scope": "Exact allocated buffers, arbitrary key/message/customization bytes at fixed public lengths; KMAC and KMACXOF across three rates, exact key and customization bytepad, fragmented update and right-encoding crossing; bounds, arithmetic, pointer, state-position and unwinding assertions",
+    "required_properties": {
+      "qsa_cbmc_fragmented256": [
+        "keyed position cleared",
+        "first message position",
+        "right-encoding boundary position",
+        "disposed position cleared"
+      ],
+      "qsa_cbmc_prefix256": [
+        "key bytepad position cleared",
+        "key bytepad buffer cleared"
+      ]
+    },
+    "tests": [
+      [
+        "QSC-KMAC-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSC-KMAC-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-001",
+        "qsa_cbmc_fixed128",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-002",
+        "qsa_cbmc_fixed256",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-003",
+        "qsa_cbmc_fixed512",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-004",
+        "qsa_cbmc_xof128",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-005",
+        "qsa_cbmc_xof256",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-006",
+        "qsa_cbmc_xof512",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-007",
+        "qsa_cbmc_fragmented256",
+        "verified"
+      ],
+      [
+        "QSC-KMAC-CBMC-008",
+        "qsa_cbmc_prefix256",
+        "verified"
+      ]
+    ]
+  },
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/KMAC/Harness/kmac_ct.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 300000,
+    "timeout": 600,
+    "verification_scope": "Dedicated GCC scalar executable with captured initialized static libc runtime dispatch and public x86 scalars, disjoint TLS guard and clear DF; symbolic key/message/customization bytes at fixed public lengths and addresses; eight operation-specific targets, complete relational exploration required; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+    "tests": [
+      [
+        "QSC-KMAC-CT-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSC-KMAC-CT-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-001",
+        "qsa_ct_fixed128",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-002",
+        "qsa_ct_fixed256",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-003",
+        "qsa_ct_fixed512",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-004",
+        "qsa_ct_xof128",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-005",
+        "qsa_ct_xof256",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-006",
+        "qsa_ct_xof512",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-007",
+        "qsa_ct_fragmented256",
+        "secure"
+      ],
+      [
+        "QSC-KMAC-CT-008",
+        "qsa_ct_prefix256",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+    },
+    "forbidden_dispatch_substrings": [
+      "_rtm"
+    ]
+  }
+}

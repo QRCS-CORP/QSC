@@ -9,9 +9,9 @@ static const qsc_tls_signature_scheme_descriptor qsc_tls_sigalg_descriptors[] =
 	{ qsc_tls_sig_ecdsa_secp521r1_sha512, "ecdsa_secp521r1_sha512", qsc_tls_hash_sha512, 141U, true, true, false, false },
 	{ qsc_tls_sig_ed25519, "ed25519", qsc_tls_hash_none, 64U, true, true, false, false },
 	{ qsc_tls_sig_ed448, "ed448", qsc_tls_hash_none, 114U, true, true, false, false },
-	{ qsc_tls_sig_mldsa44, "mldsa44", qsc_tls_hash_none, 2420U, true, true, true, true },
-	{ qsc_tls_sig_mldsa65, "mldsa65", qsc_tls_hash_none, 3309U, true, true, true, true },
-	{ qsc_tls_sig_mldsa87, "mldsa87", qsc_tls_hash_none, 4627U, true, true, true, true }
+	{ qsc_tls_sig_dilithium44, "dilithium44", qsc_tls_hash_none, 2420U, true, true, true, true },
+	{ qsc_tls_sig_dilithium65, "dilithium65", qsc_tls_hash_none, 3309U, true, true, true, true },
+	{ qsc_tls_sig_dilithium87, "dilithium87", qsc_tls_hash_none, 4627U, true, true, true, true }
 };
 
 const qsc_tls_signature_scheme_descriptor* qsc_tls_signature_scheme_descriptor_get(qsc_tls_signature_scheme scheme)
@@ -59,13 +59,13 @@ bool qsc_tls_signature_scheme_is_pq(qsc_tls_signature_scheme scheme)
 	return (desc != NULL) ? desc->ispq : false;
 }
 
-bool qsc_tls_signature_scheme_is_mldsa(qsc_tls_signature_scheme scheme)
+bool qsc_tls_signature_scheme_is_dilithium(qsc_tls_signature_scheme scheme)
 {
 	const qsc_tls_signature_scheme_descriptor* desc;
 
 	desc = qsc_tls_signature_scheme_descriptor_get(scheme);
 
-	return (desc != NULL) ? desc->ismldsa : false;
+	return (desc != NULL) ? desc->isdilithium : false;
 }
 
 size_t qsc_tls_signature_scheme_private_key_size(qsc_tls_signature_scheme scheme)
@@ -92,15 +92,15 @@ size_t qsc_tls_signature_scheme_private_key_size(qsc_tls_signature_scheme scheme
 		{
 			return 114U;
 		}
-		case qsc_tls_sig_mldsa44:
+		case qsc_tls_sig_dilithium44:
 		{
 			return 2560U;
 		}
-		case qsc_tls_sig_mldsa65:
+		case qsc_tls_sig_dilithium65:
 		{
 			return 4032U;
 		}
-		case qsc_tls_sig_mldsa87:
+		case qsc_tls_sig_dilithium87:
 		{
 			return 4896U;
 		}
@@ -135,15 +135,15 @@ size_t qsc_tls_signature_scheme_public_key_size(qsc_tls_signature_scheme scheme)
 		{
 			return 57U;
 		}
-		case qsc_tls_sig_mldsa44:
+		case qsc_tls_sig_dilithium44:
 		{
 			return 1312U;
 		}
-		case qsc_tls_sig_mldsa65:
+		case qsc_tls_sig_dilithium65:
 		{
 			return 1952U;
 		}
-		case qsc_tls_sig_mldsa87:
+		case qsc_tls_sig_dilithium87:
 		{
 			return 2592U;
 		}
@@ -187,17 +187,17 @@ qsc_x509_signature_algorithm qsc_tls_signature_scheme_x509_algorithm(qsc_tls_sig
 			res = QSC_X509_SIGNATURE_ALGORITHM_ED448;
 			break;
 		}
-		case qsc_tls_sig_mldsa44:
+		case qsc_tls_sig_dilithium44:
 		{
 			res = QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44;
 			break;
 		}
-		case qsc_tls_sig_mldsa65:
+		case qsc_tls_sig_dilithium65:
 		{
 			res = QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_65;
 			break;
 		}
-		case qsc_tls_sig_mldsa87:
+		case qsc_tls_sig_dilithium87:
 		{
 			res = QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_87;
 			break;

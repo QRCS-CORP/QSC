@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-EXT-CT-CONTROL-001",
+  "subject_id": "AES",
+  "description": "qsa_ct_positive",
+  "discipline": "binsec",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_ct_positive",
+      "discipline": "binsec",
+      "profile": "scalar",
+      "result": "control_qualified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-11T00:05:21.978617+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "backend": "scalar",
+        "engine": "binsec",
+        "engine_version_requested": "0.11.3",
+        "defines": [
+          "QSC_HBA_HKDF_EXTENSION"
+        ],
+        "verification_scope": "Selected GCC scalar alternate HKDF/HMAC-SHA256 HBA encryption entry-to-halt, fixed public lengths and initialized non-RTM runtime/TLS model.",
+        "controls_qualified": true,
+        "binary_sha256": "d578ad89426f590763d7f132561987465441dd2f0053d43e805f241aee2bf834",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "48d436a45ba8bcef6a2df717e38117f7fabdb0261475ae27f89b4f0a73d98677"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470269261/qsa-binsec/results.json",
+      "artifact_id": 16470269261,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470269261/qsa-binsec/QSC-AES-EXT-CT-CONTROL-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/formal_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/formal_hkdf.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/Harness/aes_ct.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-CT-CONTROL-001",
+        "entry": "qsa_ct_positive",
+        "expected": "insecure",
+        "tool_status": "insecure",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "script": "QSC-AES-EXT-CT-CONTROL-001.ini",
+        "log": "QSC-AES-EXT-CT-CONTROL-001.log",
+        "stats": "QSC-AES-EXT-CT-CONTROL-001.toml"
+      },
+      "script": "Components/AES/Results/Primary/16470269261/qsa-binsec/QSC-AES-EXT-CT-CONTROL-001.ini",
+      "stats": "Components/AES/Results/Primary/16470269261/qsa-binsec/QSC-AES-EXT-CT-CONTROL-001.toml"
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

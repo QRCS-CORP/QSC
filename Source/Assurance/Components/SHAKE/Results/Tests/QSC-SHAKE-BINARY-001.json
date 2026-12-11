@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHAKE-BINARY-001",
+  "subject_id": "SHAKE",
+  "description": "binary qualification",
+  "discipline": "binary",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "binary qualification",
+      "discipline": "binary",
+      "profile": "primary/scalar",
+      "result": "extracted_review_pending",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+        "workflow_run_id": "48213855678",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T02:32:44.651040+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/results.json",
+      "artifact_id": 16240094863,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake128_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake256_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake512_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_initialize.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_squeezeblocks.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_keccak_incremental_absorb.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_keccak_incremental_finalize.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_keccak_incremental_squeeze.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_128x4.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_128x8.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_256x4.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_256x8.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_512x4.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake_512x8.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      },
+      "observation": {
+        "status": "extracted_review_pending",
+        "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+        "binary_sha256": "3cd984669e34d9537c3c3becd62cff989026c2903f1d3b83627ce8ed95fc9565",
+        "cases": [
+          {
+            "id": "QSC-SHAKE-FUNC-001",
+            "name": "SHAKE128 one-shot length matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-002",
+            "name": "SHAKE128 full-block continuation",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-003",
+            "name": "SHAKE128 fragmented absorb/squeeze",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-004",
+            "name": "SHAKE128 full-call incremental",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-005",
+            "name": "SHAKE128 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-006",
+            "name": "SHAKE128 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-007",
+            "name": "SHAKE256 one-shot length matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-008",
+            "name": "SHAKE256 full-block continuation",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-009",
+            "name": "SHAKE256 fragmented absorb/squeeze",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-010",
+            "name": "SHAKE256 full-call incremental",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-011",
+            "name": "SHAKE256 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-012",
+            "name": "SHAKE256 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-013",
+            "name": "SHAKE512 one-shot length matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-014",
+            "name": "SHAKE512 full-block continuation",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-015",
+            "name": "SHAKE512 fragmented absorb/squeeze",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-016",
+            "name": "SHAKE512 full-call incremental",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-017",
+            "name": "SHAKE512 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-018",
+            "name": "SHAKE512 eight-lane scalar fallback",
+            "result": "pass"
+          }
+        ],
+        "symbols": [
+          {
+            "symbol": "qsc_shake128_compute",
+            "status": "disassembled",
+            "instruction_count": 16,
+            "log": "binary-qsc_shake128_compute.log"
+          },
+          {
+            "symbol": "qsc_shake256_compute",
+            "status": "disassembled",
+            "instruction_count": 16,
+            "log": "binary-qsc_shake256_compute.log"
+          },
+          {
+            "symbol": "qsc_shake512_compute",
+            "status": "disassembled",
+            "instruction_count": 16,
+            "log": "binary-qsc_shake512_compute.log"
+          },
+          {
+            "symbol": "qsc_shake_initialize",
+            "status": "disassembled",
+            "instruction_count": 39,
+            "log": "binary-qsc_shake_initialize.log"
+          },
+          {
+            "symbol": "qsc_shake_squeezeblocks",
+            "status": "disassembled",
+            "instruction_count": 13,
+            "log": "binary-qsc_shake_squeezeblocks.log"
+          },
+          {
+            "symbol": "qsc_keccak_incremental_absorb",
+            "status": "disassembled",
+            "instruction_count": 196,
+            "log": "binary-qsc_keccak_incremental_absorb.log"
+          },
+          {
+            "symbol": "qsc_keccak_incremental_finalize",
+            "status": "disassembled",
+            "instruction_count": 40,
+            "log": "binary-qsc_keccak_incremental_finalize.log"
+          },
+          {
+            "symbol": "qsc_keccak_incremental_squeeze",
+            "status": "disassembled",
+            "instruction_count": 225,
+            "log": "binary-qsc_keccak_incremental_squeeze.log"
+          },
+          {
+            "symbol": "qsc_shake_128x4",
+            "status": "disassembled",
+            "instruction_count": 68,
+            "log": "binary-qsc_shake_128x4.log"
+          },
+          {
+            "symbol": "qsc_shake_128x8",
+            "status": "disassembled",
+            "instruction_count": 121,
+            "log": "binary-qsc_shake_128x8.log"
+          },
+          {
+            "symbol": "qsc_shake_256x4",
+            "status": "disassembled",
+            "instruction_count": 68,
+            "log": "binary-qsc_shake_256x4.log"
+          },
+          {
+            "symbol": "qsc_shake_256x8",
+            "status": "disassembled",
+            "instruction_count": 121,
+            "log": "binary-qsc_shake_256x8.log"
+          },
+          {
+            "symbol": "qsc_shake_512x4",
+            "status": "disassembled",
+            "instruction_count": 68,
+            "log": "binary-qsc_shake_512x4.log"
+          },
+          {
+            "symbol": "qsc_shake_512x8",
+            "status": "disassembled",
+            "instruction_count": 121,
+            "log": "binary-qsc_shake_512x8.log"
+          }
+        ],
+        "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

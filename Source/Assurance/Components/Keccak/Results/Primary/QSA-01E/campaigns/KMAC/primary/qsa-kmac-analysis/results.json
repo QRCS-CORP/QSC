@@ -1,0 +1,1506 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+  "workflow_run_id": "48250534775",
+  "workflow_run_attempt": "1",
+  "baseline_workflow_run": 48189843907,
+  "baseline_artifact": 16232081253,
+  "timestamp": "2026-12-09T07:16:52.444189+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "backend": "scalar",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "gcc-14-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcov-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "gcov-14-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/References/generate.py"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "reference.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "coverage-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "coverage-sha3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-o",
+        "coverage-intutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "coverage-intutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-o",
+        "coverage-memutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "coverage-memutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "-c",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/Harness/kmac_qualification.c",
+        "-o",
+        "coverage-harness.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "coverage-harness-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-O0",
+        "--coverage",
+        "-fprofile-abs-path",
+        "coverage-sha3.o",
+        "coverage-intutils.o",
+        "coverage-memutils.o",
+        "coverage-harness.o",
+        "-pthread",
+        "-o",
+        "coverage"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "coverage-link.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa-kmac-analysis/coverage"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "coverage-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcov-14",
+        "-j",
+        "-b",
+        "-c",
+        "/home/runner/work/_temp/qsa-kmac-analysis/coverage-sha3.gcno"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "gcov.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "-o",
+        "release-sha3.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-sha3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-o",
+        "release-intutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-intutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-o",
+        "release-memutils.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-memutils-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-O2",
+        "-c",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/Harness/kmac_qualification.c",
+        "-o",
+        "release-harness.o"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-harness-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-O2",
+        "release-sha3.o",
+        "release-intutils.o",
+        "release-memutils.o",
+        "release-harness.o",
+        "-pthread",
+        "-o",
+        "release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-link.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "release-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac128_compute",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac128_compute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_xof128_compute",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_xof128_compute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_128x4",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_128x4.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_128x8",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_128x8.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac256_compute",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac256_compute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_xof256_compute",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_xof256_compute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_256x4",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_256x4.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_256x8",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_256x8.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac512_compute",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac512_compute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_xof512_compute",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_xof512_compute.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_512x4",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_512x4.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_512x8",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_512x8.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_initialize",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_initialize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_update",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_update.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_kmac_finalize",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_kmac_finalize.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_keccak_absorb_key_custom",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_keccak_absorb_key_custom.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "--disassemble=qsc_keccak_finalize",
+        "/home/runner/work/_temp/qsa-kmac-analysis/release"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-kmac-analysis",
+      "log": "binary-qsc_keccak_finalize.log",
+      "exit_code": 0
+    }
+  ],
+  "stages": {
+    "QSC-KMAC-COV-001": {
+      "status": "executed",
+      "configuration": "GCC scalar -O0 --coverage (instrumented, not production)",
+      "binary_sha256": "b7348e460e7392c7748cdcb231ce293e5fc18de541a3e15b5a702c2aa1fb44dd",
+      "cases": [
+        {
+          "id": "QSC-KMAC-FUNC-001",
+          "name": "KMAC128 NIST known-answer vector",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-002",
+          "name": "KMAC256 NIST known-answer vector",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-003",
+          "name": "KMAC128 fixed-output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-004",
+          "name": "KMAC128 full incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-005",
+          "name": "KMAC128 fragmented incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-006",
+          "name": "KMAC128 KMACXOF output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-007",
+          "name": "KMAC128 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-008",
+          "name": "KMAC128 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-009",
+          "name": "KMAC256 fixed-output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-010",
+          "name": "KMAC256 full incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-011",
+          "name": "KMAC256 fragmented incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-012",
+          "name": "KMAC256 KMACXOF output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-013",
+          "name": "KMAC256 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-014",
+          "name": "KMAC256 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-015",
+          "name": "KMAC512 fixed-output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-016",
+          "name": "KMAC512 full incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-017",
+          "name": "KMAC512 fragmented incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-018",
+          "name": "KMAC512 KMACXOF output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-019",
+          "name": "KMAC512 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-020",
+          "name": "KMAC512 eight-lane scalar fallback",
+          "result": "pass"
+        }
+      ],
+      "functions": [
+        {
+          "function": "qsc_kmac128_compute",
+          "status": "executed",
+          "execution_count": 4005,
+          "lines_hit": 11,
+          "lines_total": 11,
+          "branches_hit": 12,
+          "branches_total": 22,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4641,
+            4642,
+            4643,
+            4647,
+            4648
+          ]
+        },
+        {
+          "function": "qsc_kmac_xof128_compute",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_kmac_128x4",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 22,
+          "lines_total": 22,
+          "branches_hit": 33,
+          "branches_total": 64,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            6082,
+            6083,
+            6084,
+            6085,
+            6086,
+            6087,
+            6088,
+            6089,
+            6090,
+            6091,
+            6092,
+            6093,
+            6095,
+            6096,
+            6097,
+            6098
+          ]
+        },
+        {
+          "function": "qsc_kmac_128x8",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 39,
+          "lines_total": 39,
+          "branches_hit": 61,
+          "branches_total": 120,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            6512,
+            6513,
+            6514,
+            6515,
+            6516,
+            6517,
+            6518,
+            6519,
+            6520,
+            6521,
+            6522,
+            6523,
+            6524,
+            6525,
+            6526,
+            6527,
+            6528,
+            6529,
+            6530,
+            6531,
+            6532,
+            6533,
+            6534,
+            6535,
+            6537,
+            6538,
+            6539,
+            6540,
+            6541
+          ]
+        },
+        {
+          "function": "qsc_kmac256_compute",
+          "status": "executed",
+          "execution_count": 4005,
+          "lines_hit": 11,
+          "lines_total": 11,
+          "branches_hit": 12,
+          "branches_total": 22,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4659,
+            4660,
+            4661,
+            4665,
+            4666
+          ]
+        },
+        {
+          "function": "qsc_kmac_xof256_compute",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_kmac_256x4",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 22,
+          "lines_total": 22,
+          "branches_hit": 33,
+          "branches_total": 64,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            6131,
+            6132,
+            6133,
+            6134,
+            6135,
+            6136,
+            6137,
+            6138,
+            6139,
+            6140,
+            6141,
+            6142,
+            6144,
+            6145,
+            6146,
+            6147
+          ]
+        },
+        {
+          "function": "qsc_kmac_256x8",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 39,
+          "lines_total": 39,
+          "branches_hit": 61,
+          "branches_total": 120,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            6586,
+            6587,
+            6588,
+            6589,
+            6590,
+            6591,
+            6592,
+            6593,
+            6594,
+            6595,
+            6596,
+            6597,
+            6598,
+            6599,
+            6600,
+            6601,
+            6602,
+            6603,
+            6604,
+            6605,
+            6606,
+            6607,
+            6608,
+            6609,
+            6611,
+            6612,
+            6613,
+            6614,
+            6615
+          ]
+        },
+        {
+          "function": "qsc_kmac512_compute",
+          "status": "executed",
+          "execution_count": 4004,
+          "lines_hit": 11,
+          "lines_total": 11,
+          "branches_hit": 12,
+          "branches_total": 22,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4677,
+            4678,
+            4679,
+            4683,
+            4684
+          ]
+        },
+        {
+          "function": "qsc_kmac_xof512_compute",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_kmac_512x4",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 22,
+          "lines_total": 22,
+          "branches_hit": 33,
+          "branches_total": 64,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            6180,
+            6181,
+            6182,
+            6183,
+            6184,
+            6185,
+            6186,
+            6187,
+            6188,
+            6189,
+            6190,
+            6191,
+            6193,
+            6194,
+            6195,
+            6196
+          ]
+        },
+        {
+          "function": "qsc_kmac_512x8",
+          "status": "executed",
+          "execution_count": 308,
+          "lines_hit": 39,
+          "lines_total": 39,
+          "branches_hit": 61,
+          "branches_total": 120,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            6660,
+            6661,
+            6662,
+            6663,
+            6664,
+            6665,
+            6666,
+            6667,
+            6668,
+            6669,
+            6670,
+            6671,
+            6672,
+            6673,
+            6674,
+            6675,
+            6676,
+            6677,
+            6678,
+            6679,
+            6680,
+            6681,
+            6682,
+            6683,
+            6685,
+            6686,
+            6687,
+            6688,
+            6689
+          ]
+        },
+        {
+          "function": "qsc_kmac_initialize",
+          "status": "executed",
+          "execution_count": 14786,
+          "lines_hit": 9,
+          "lines_total": 9,
+          "branches_hit": 10,
+          "branches_total": 18,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4700,
+            4701,
+            4705,
+            4706
+          ]
+        },
+        {
+          "function": "qsc_kmac_update",
+          "status": "executed",
+          "execution_count": 32023,
+          "lines_hit": 5,
+          "lines_total": 5,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4715,
+            4716
+          ]
+        },
+        {
+          "function": "qsc_kmac_finalize",
+          "status": "executed",
+          "execution_count": 13862,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_keccak_absorb_key_custom",
+          "status": "executed",
+          "execution_count": 14786,
+          "lines_hit": 24,
+          "lines_total": 24,
+          "branches_hit": 19,
+          "branches_total": 36,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            1229,
+            1230,
+            1231,
+            1236,
+            1237,
+            1238
+          ]
+        },
+        {
+          "function": "qsc_keccak_finalize",
+          "status": "executed",
+          "execution_count": 13862,
+          "lines_hit": 36,
+          "lines_total": 39,
+          "branches_hit": 14,
+          "branches_total": 24,
+          "unexecuted_lines": [
+            1316,
+            1317,
+            1318
+          ],
+          "partially_covered_branch_lines": [
+            1280,
+            1281,
+            1288,
+            1289,
+            1314
+          ]
+        },
+        {
+          "function": "keccak_kmac_xof_compute",
+          "status": "executed",
+          "execution_count": 924,
+          "lines_hit": 26,
+          "lines_total": 26,
+          "branches_hit": 15,
+          "branches_total": 24,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4724,
+            4725,
+            4726,
+            4734,
+            4735
+          ]
+        },
+        {
+          "function": "keccak_right_encode",
+          "status": "executed",
+          "execution_count": 13862,
+          "lines_hit": 8,
+          "lines_total": 8,
+          "branches_hit": 7,
+          "branches_total": 8,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            159
+          ]
+        }
+      ],
+      "other_functions": [
+        {
+          "name": "keccak_parameters_valid",
+          "execution_count": 225128
+        },
+        {
+          "name": "keccak_fast_absorb",
+          "execution_count": 181380
+        },
+        {
+          "name": "keccak_load64",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_store64",
+          "execution_count": 0
+        },
+        {
+          "name": "keccak_rotl64",
+          "execution_count": 132164832
+        },
+        {
+          "name": "keccak_left_encode",
+          "execution_count": 73930
+        },
+        {
+          "name": "qsc_keccak_absorb",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_absorb_custom",
+          "execution_count": 14786
+        },
+        {
+          "name": "qsc_keccak_dispose",
+          "execution_count": 14786
+        },
+        {
+          "name": "qsc_keccak_incremental_absorb",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_incremental_finalize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_incremental_squeeze",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_permute",
+          "execution_count": 189892
+        },
+        {
+          "name": "qsc_keccak_permute_p1600c",
+          "execution_count": 189892
+        },
+        {
+          "name": "qsc_keccak_permute_p1600u",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_keccak_squeezeblocks",
+          "execution_count": 22934
+        },
+        {
+          "name": "qsc_keccak_initialize_state",
+          "execution_count": 14786
+        },
+        {
+          "name": "qsc_keccak_update",
+          "execution_count": 143974
+        },
+        {
+          "name": "keccak_oneshot",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_sha3_compute128",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_sha3_compute256",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_sha3_compute512",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_sha3_finalize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_sha3_initialize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_sha3_update",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake128_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake256_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake512_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_initialize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_squeezeblocks",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake128_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake256_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake512_compute",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake_initialize",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake_squeezeblocks",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_cshake_update",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_128x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_256x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_512x4",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_128x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_256x8",
+          "execution_count": 0
+        },
+        {
+          "name": "qsc_shake_512x8",
+          "execution_count": 0
+        }
+      ],
+      "scope": "Measured coverage, no aggregate completeness claim; gaps require disposition"
+    },
+    "QSC-KMAC-BINARY-001": {
+      "status": "extracted_review_pending",
+      "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+      "binary_sha256": "83c078c6f6500694f77b5212ac946872a9722120442f9bbbf2852bf30f76910d",
+      "cases": [
+        {
+          "id": "QSC-KMAC-FUNC-001",
+          "name": "KMAC128 NIST known-answer vector",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-002",
+          "name": "KMAC256 NIST known-answer vector",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-003",
+          "name": "KMAC128 fixed-output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-004",
+          "name": "KMAC128 full incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-005",
+          "name": "KMAC128 fragmented incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-006",
+          "name": "KMAC128 KMACXOF output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-007",
+          "name": "KMAC128 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-008",
+          "name": "KMAC128 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-009",
+          "name": "KMAC256 fixed-output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-010",
+          "name": "KMAC256 full incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-011",
+          "name": "KMAC256 fragmented incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-012",
+          "name": "KMAC256 KMACXOF output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-013",
+          "name": "KMAC256 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-014",
+          "name": "KMAC256 eight-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-015",
+          "name": "KMAC512 fixed-output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-016",
+          "name": "KMAC512 full incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-017",
+          "name": "KMAC512 fragmented incremental update",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-018",
+          "name": "KMAC512 KMACXOF output matrix",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-019",
+          "name": "KMAC512 four-lane scalar fallback",
+          "result": "pass"
+        },
+        {
+          "id": "QSC-KMAC-FUNC-020",
+          "name": "KMAC512 eight-lane scalar fallback",
+          "result": "pass"
+        }
+      ],
+      "symbols": [
+        {
+          "symbol": "qsc_kmac128_compute",
+          "status": "disassembled",
+          "instruction_count": 23,
+          "log": "binary-qsc_kmac128_compute.log"
+        },
+        {
+          "symbol": "qsc_kmac_xof128_compute",
+          "status": "disassembled",
+          "instruction_count": 8,
+          "log": "binary-qsc_kmac_xof128_compute.log"
+        },
+        {
+          "symbol": "qsc_kmac_128x4",
+          "status": "disassembled",
+          "instruction_count": 164,
+          "log": "binary-qsc_kmac_128x4.log"
+        },
+        {
+          "symbol": "qsc_kmac_128x8",
+          "status": "disassembled",
+          "instruction_count": 231,
+          "log": "binary-qsc_kmac_128x8.log"
+        },
+        {
+          "symbol": "qsc_kmac256_compute",
+          "status": "disassembled",
+          "instruction_count": 23,
+          "log": "binary-qsc_kmac256_compute.log"
+        },
+        {
+          "symbol": "qsc_kmac_xof256_compute",
+          "status": "disassembled",
+          "instruction_count": 8,
+          "log": "binary-qsc_kmac_xof256_compute.log"
+        },
+        {
+          "symbol": "qsc_kmac_256x4",
+          "status": "disassembled",
+          "instruction_count": 164,
+          "log": "binary-qsc_kmac_256x4.log"
+        },
+        {
+          "symbol": "qsc_kmac_256x8",
+          "status": "disassembled",
+          "instruction_count": 231,
+          "log": "binary-qsc_kmac_256x8.log"
+        },
+        {
+          "symbol": "qsc_kmac512_compute",
+          "status": "disassembled",
+          "instruction_count": 23,
+          "log": "binary-qsc_kmac512_compute.log"
+        },
+        {
+          "symbol": "qsc_kmac_xof512_compute",
+          "status": "disassembled",
+          "instruction_count": 8,
+          "log": "binary-qsc_kmac_xof512_compute.log"
+        },
+        {
+          "symbol": "qsc_kmac_512x4",
+          "status": "disassembled",
+          "instruction_count": 164,
+          "log": "binary-qsc_kmac_512x4.log"
+        },
+        {
+          "symbol": "qsc_kmac_512x8",
+          "status": "disassembled",
+          "instruction_count": 231,
+          "log": "binary-qsc_kmac_512x8.log"
+        },
+        {
+          "symbol": "qsc_kmac_initialize",
+          "status": "disassembled",
+          "instruction_count": 62,
+          "log": "binary-qsc_kmac_initialize.log"
+        },
+        {
+          "symbol": "qsc_kmac_update",
+          "status": "disassembled",
+          "instruction_count": 9,
+          "log": "binary-qsc_kmac_update.log"
+        },
+        {
+          "symbol": "qsc_kmac_finalize",
+          "status": "disassembled",
+          "instruction_count": 4,
+          "log": "binary-qsc_kmac_finalize.log"
+        },
+        {
+          "symbol": "qsc_keccak_absorb_key_custom",
+          "status": "disassembled",
+          "instruction_count": 165,
+          "log": "binary-qsc_keccak_absorb_key_custom.log"
+        },
+        {
+          "symbol": "qsc_keccak_finalize",
+          "status": "disassembled",
+          "instruction_count": 258,
+          "log": "binary-qsc_keccak_finalize.log"
+        }
+      ],
+      "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+    }
+  },
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ],
+  "status": "executed_review_pending",
+  "inherited_static": {
+    "source": "sha3.c",
+    "run_id": 48189843907,
+    "artifact_id": 16232081253,
+    "scope": "unchanged GCC scalar translation unit"
+  },
+  "artifacts": {
+    "binary-qsc_keccak_absorb_key_custom.log": "44942eb738323d9233c5ecda634ec81753a79ea62b1087505fc847c817918a39",
+    "binary-qsc_keccak_finalize.log": "19a0ccad0f495f3616551adb193c8abc46a913b95471205efb14fe40c2d4bb79",
+    "binary-qsc_kmac128_compute.log": "0fa264fb1ab162ca4b3a04c3831d14d8268c279898620bc19b41fdf0f00e0e02",
+    "binary-qsc_kmac256_compute.log": "5b964965287286a2b7887994ca3d2bb5e8d790a88427783f128d107f85f11bb1",
+    "binary-qsc_kmac512_compute.log": "08bc0fcf4826991750de7c71812d9809f92d7e367b0fc4e28106ba3084bdc33e",
+    "binary-qsc_kmac_128x4.log": "211c76a83001568d5f1063989dcc2bf6eedd50c1880ac97b772e00cf762ac8d1",
+    "binary-qsc_kmac_128x8.log": "be4c257b7ae1cf568d4cb42483242b031cdd71db72d2803778167ec92bca6d13",
+    "binary-qsc_kmac_256x4.log": "e07014d2cdd1b2382ed25be912891e04930a4fb06acbffca8f0f9fbdf2b42cfa",
+    "binary-qsc_kmac_256x8.log": "075d532512acd186c3ca6b9c8b76b51e6a6678b91060734d3cca6495961c2fd3",
+    "binary-qsc_kmac_512x4.log": "96e61a6801b3f7717aa593919989e0f3f550fbd4c974c18f7dd4f8a1a7da1264",
+    "binary-qsc_kmac_512x8.log": "3afbc078ecd0cddc77ea9ad2a1bf380611f7e621c76f96f5c2f705eb23d6ba90",
+    "binary-qsc_kmac_finalize.log": "e63d64fcf66fd26340a36916aabf012ef5d6b37fd02394f8567bc17602bf8e33",
+    "binary-qsc_kmac_initialize.log": "a65d1864af33f7efc75d4e2cd8d224b2941155a33ad73d38c00171381405063c",
+    "binary-qsc_kmac_update.log": "3f1f8166816f69f302a64d02868efad469cb78281418fdc01481cc1ade471825",
+    "binary-qsc_kmac_xof128_compute.log": "881475c862d61a8c627257d0f71621abc719b46f08a7db5183de057c270230cb",
+    "binary-qsc_kmac_xof256_compute.log": "2d8b1efaacd39f32a17d1224106ca82b81e219cef549f955a1554a8341b39d83",
+    "binary-qsc_kmac_xof512_compute.log": "8582db1b7658dfb6b2c5c86ca042bc2f177257d1d88e4b8e89a31243bbd9c859",
+    "coverage": "b7348e460e7392c7748cdcb231ce293e5fc18de541a3e15b5a702c2aa1fb44dd",
+    "coverage-harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-harness.gcda": "8ba0a57d544cc0f6454ba03f5a798b58dfab811e4cbe88f1ab0fc6c6fe08e1ab",
+    "coverage-harness.gcno": "a9510d47fd7d6df87b2308ebf8e4f3c5a3a93fb04a77826b9eb1e83996f27920",
+    "coverage-harness.o": "ca988acd1ae03a0af436f13c7ff094566a550f314b418e6f889e642d5dd999e8",
+    "coverage-intutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-intutils.gcda": "513965428754aedc97743f1daadf1f2b1953b976201e4720f7ba3a5b7c2594eb",
+    "coverage-intutils.gcno": "36888e1283164a83bdbcd51402d91fb1c5968c61c02655659455751713118c42",
+    "coverage-intutils.o": "d81c156a7f8430325223a54215f715bc533d49e891200e6caa1e4912906bda22",
+    "coverage-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-memutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-memutils.gcda": "fd6e846fc403ed425c5ea11824eff6ff1207c79701063296181734f77f73ff3d",
+    "coverage-memutils.gcno": "9a7f7e1f7e90750f5b10f55920a0f65fcfbf9b95da9da779b99f003b131aaf91",
+    "coverage-memutils.o": "77b8e84dbf381775d56bc5661a9f20406ac0c3f094fb59018e54ff4d4243aaa6",
+    "coverage-run.log": "e14da4543954657be52ed236bdb8a44ee4aa4a0e455f49e89888fc4bf1d9e910",
+    "coverage-sha3-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coverage-sha3.gcda": "bfcb654aa0d5a5c6ad44bf1032db3ab12e3d2fd7a6dc48c3e4a7a367d2f83ab8",
+    "coverage-sha3.gcno": "acf0b90cdc4d29539770af3e0b2958d302202cda41948a33a05c4252366b535f",
+    "coverage-sha3.gcov.json.gz": "b9b0989d7e464b27a122a3ea1c41ff9797363cf0a23ebfdbeefe2498ffc79d1f",
+    "coverage-sha3.o": "cd12d87d4e8e7c2094dc70d3a5e3ab0d7a58fcd3a4e48d882bae080eb83ab275",
+    "gcc-14-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcov-14-version.log": "c55114a54615bfc5256c51a426fe6954e49078977a87ed4c6c3943e7a20490de",
+    "gcov.log": "a069d5a92bc9c6b4b330ec5eaee587fe7040c7d524916fb488ac77deb8e18890",
+    "kmac128.bin": "6eae3922ca50fd212741c33a5ed7672599a5aadbfb42625483c285b4433e6a02",
+    "kmac256.bin": "793dcd23aedc651f26db3249f455c1bfa3950df5a18d24544bbaeeba0a62c820",
+    "kmac512.bin": "e4f7b92a71130898e0b30093c7ae6586ea324d41c5dbfb2be0185a6d943b2d01",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reference.log": "236225dac52e89ac70c1f57132716f59f150249bffa517280cefbd3b17504f7b",
+    "release": "83c078c6f6500694f77b5212ac946872a9722120442f9bbbf2852bf30f76910d",
+    "release-disassembly.log": "e9576db009ce233a52d62b96a328d7656cff2f0a38b79dea5f68051208fff03a",
+    "release-harness-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-harness.o": "29e09cae429773f9f994010d7cf7c5bf1851466c7f367bf3846f372e5f3affd5",
+    "release-intutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-intutils.o": "8f245998ac1900113f9882e98d7b732bed126098ce04c5710cc695ef116f20ca",
+    "release-link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-memutils-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-memutils.o": "5d4f20bcdcbdff980f3e54aa93acfd031002f8242dfad94d1288e258c38f4c78",
+    "release-run.log": "e14da4543954657be52ed236bdb8a44ee4aa4a0e455f49e89888fc4bf1d9e910",
+    "release-sha3-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release-sha3.o": "3031ef26e7e8817e3a27de585eaa118332925a0c2ac5584f56ec27aa66643a2b"
+  }
+}

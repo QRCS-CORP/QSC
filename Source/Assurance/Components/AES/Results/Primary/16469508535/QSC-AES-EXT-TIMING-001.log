@@ -1,0 +1,21 @@
+meas:    0.03 M, max t:   +1.82, max tau: 1.15e-02, (5/tau)^2: 1.89e+05. For the moment, maybe constant time.
+meas:    0.05 M, max t:   +2.25, max tau: 1.02e-02, (5/tau)^2: 2.40e+05. For the moment, maybe constant time.
+meas:    0.11 M, max t:   +1.88, max tau: 5.58e-03, (5/tau)^2: 8.03e+05. For the moment, maybe constant time.
+meas:    0.11 M, max t:   +3.09, max tau: 9.51e-03, (5/tau)^2: 2.76e+05. For the moment, maybe constant time.
+meas:    0.13 M, max t:   +2.85, max tau: 8.01e-03, (5/tau)^2: 3.90e+05. For the moment, maybe constant time.
+meas:    0.15 M, max t:   +2.86, max tau: 7.31e-03, (5/tau)^2: 4.68e+05. For the moment, maybe constant time.
+meas:    0.18 M, max t:   +2.64, max tau: 6.21e-03, (5/tau)^2: 6.49e+05. For the moment, maybe constant time.
+meas:    0.21 M, max t:   +2.73, max tau: 6.03e-03, (5/tau)^2: 6.88e+05. For the moment, maybe constant time.
+meas:    0.23 M, max t:   +2.45, max tau: 5.09e-03, (5/tau)^2: 9.63e+05. For the moment, maybe constant time.
+meas:    0.26 M, max t:   +2.04, max tau: 4.04e-03, (5/tau)^2: 1.53e+06. For the moment, maybe constant time.
+meas:    0.28 M, max t:   +2.05, max tau: 3.89e-03, (5/tau)^2: 1.65e+06. For the moment, maybe constant time.
+meas:    0.30 M, max t:   +1.76, max tau: 3.21e-03, (5/tau)^2: 2.43e+06. For the moment, maybe constant time.
+meas:    0.33 M, max t:   +1.51, max tau: 2.64e-03, (5/tau)^2: 3.59e+06. For the moment, maybe constant time.
+meas:    0.68 M, max t:   +1.01, max tau: 1.23e-03, (5/tau)^2: 1.66e+07. For the moment, maybe constant time.
+meas:    0.75 M, max t:   +1.12, max tau: 1.30e-03, (5/tau)^2: 1.49e+07. For the moment, maybe constant time.
+meas:    0.80 M, max t:   +1.10, max tau: 1.23e-03, (5/tau)^2: 1.66e+07. For the moment, maybe constant time.
+meas:    0.85 M, max t:   +1.44, max tau: 1.56e-03, (5/tau)^2: 1.03e+07. For the moment, maybe constant time.
+meas:    0.90 M, max t:   +1.59, max tau: 1.67e-03, (5/tau)^2: 8.92e+06. For the moment, maybe constant time.
+meas:    0.95 M, max t:   +1.64, max tau: 1.68e-03, (5/tau)^2: 8.86e+06. For the moment, maybe constant time.
+meas:    1.00 M, max t:   +1.37, max tau: 1.37e-03, (5/tau)^2: 1.32e+07. For the moment, maybe constant time.
+QSA_RESULT 2 21 499329 500451 499329 500451 1.3742078189333766 0

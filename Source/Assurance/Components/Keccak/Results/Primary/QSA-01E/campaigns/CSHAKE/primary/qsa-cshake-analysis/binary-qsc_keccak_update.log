@@ -1,0 +1,25 @@
+
+/home/runner/work/_temp/qsa-cshake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000009330 <qsc_keccak_update>:
+    9330:	f3 0f 1e fa          	endbr64
+    9334:	48 85 ff             	test   %rdi,%rdi
+    9337:	74 0f                	je     9348 <qsc_keccak_update+0x18>
+    9339:	48 85 d2             	test   %rdx,%rdx
+    933c:	74 0a                	je     9348 <qsc_keccak_update+0x18>
+    933e:	e9 cd a3 ff ff       	jmp    3710 <qsc_keccak_update.part.0>
+    9343:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    9348:	c3                   	ret
+
+Disassembly of section .fini:

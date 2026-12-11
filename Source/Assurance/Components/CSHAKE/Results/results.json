@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "CSHAKE",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "publication_status": "archive_accepted_publication_approval_pending",
+  "path_base": "Assurance/",
+  "raw_campaigns": [
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/results.json",
+      "status": "executed_review_pending",
+      "artifact_id": 16252837627,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+      "workflow_run_id": "48238516033",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-09T05:46:56.570130+00:00",
+      "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "backend": "scalar"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/results.json",
+      "status": "pass",
+      "artifact_id": 16252837627,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+      "workflow_run_id": "48238516033",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-09T05:46:44.238576+00:00",
+      "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "backend": "scalar",
+      "source_sha256": {
+        "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+      },
+      "harness_sha256": "3a82d48a6c12e94e2fdaba76c03bbc4356016e5fb7c0bdbaebca9d6a78fef773"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/results.json",
+      "status": "screening_completed",
+      "artifact_id": 16256486346,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68",
+      "workflow_run_id": "48245814717",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-09T06:42:53.950164+00:00",
+      "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "backend": "scalar",
+      "measurement_policy": {
+        "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+        "seed": "0x243f6a8885a308d3",
+        "measurements_per_batch": 50000,
+        "maximum_batches": 21,
+        "warmup_batches": 1,
+        "tool_threshold": 10,
+        "repetitions": 1
+      },
+      "controls_qualified": true,
+      "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+      "harness_sha256": "01e4f424fe71d8e740619b4a9acc308c4379ed6f1a2a255bc597977b121f436b"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/cbmc/qsa-cbmc/results.json",
+      "status": "verified",
+      "artifact_id": 16255189205,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68",
+      "workflow_run_id": "48245814801",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-09T06:42:56.772534+00:00",
+      "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "backend": "scalar",
+      "engine": "cbmc",
+      "engine_version_requested": "6.8.0",
+      "verification_scope": "CBMC exact allocated input/output buffers, arbitrary message, name, customization and update bytes at fixed public lengths; six cSHAKE and prefix/update targets; bytepad position and cleared-buffer checks, direct-state position contracts; bounds, pointer, signed arithmetic, shift and unwinding assertions",
+      "controls_qualified": true,
+      "source_sha256": {
+        "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+      },
+      "harness_sha256": "9a726d74d55c401b42336a44f7eea23517f8d34b160981e6eaab0e30848358d2"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/results.json",
+      "status": "verified",
+      "artifact_id": 16334271240,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "5a6ce148662299df3cdeedb37d847bc0d6f647f9",
+      "workflow_run_id": "48390004826",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-09T20:52:50.901983+00:00",
+      "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "backend": "scalar",
+      "engine": "binsec",
+      "engine_version_requested": "0.11.3",
+      "verification_scope": "Dedicated GCC scalar executable, actual initialized static glibc dispatch and public runtime scalars, disjoint TLS and shared public stack guard, SysV direction flag clear; symbolic 392-byte field buffer, fixed public lengths and addresses; six cSHAKE operation paths including exact-rate bytepad and direct-state update; complete relational exploration required for each selected target; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+      "controls_qualified": true,
+      "binary_sha256": "dd39ef4f944665e1b23123af667698c9ad6decb7126770b657c1c894fd633795",
+      "source_sha256": {
+        "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+      },
+      "harness_sha256": "7f9471ee91c3aa2e2fe3b931989a3ad65629b24a6774d98de6a9a42c60cbb739"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "QSC-CSHAKE-BINARY-001",
+      "description": "binary qualification",
+      "discipline": "binary",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-BINARY-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "extracted_review_pending": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-001",
+      "description": "qsa_cbmc_short128",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-002",
+      "description": "qsa_cbmc_short256",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-003",
+      "description": "qsa_cbmc_short512",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-003.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-004",
+      "description": "qsa_cbmc_long256",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-004.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-005",
+      "description": "qsa_cbmc_prefix256",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-005.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-006",
+      "description": "qsa_cbmc_update256",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-006.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-CONTROL-001",
+      "description": "qsa_cbmc_positive",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-CONTROL-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CBMC-CONTROL-002",
+      "description": "qsa_cbmc_negative",
+      "discipline": "cbmc",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-CONTROL-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-COV-001",
+      "description": "coverage qualification",
+      "discipline": "coverage",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-COV-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "executed": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-001",
+      "description": "qsa_ct_short128",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-002",
+      "description": "qsa_ct_short256",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-003",
+      "description": "qsa_ct_short512",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-003.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-004",
+      "description": "qsa_ct_long256",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-004.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-005",
+      "description": "qsa_ct_prefix256",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-005.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-006",
+      "description": "qsa_ct_update256",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-006.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-CONTROL-001",
+      "description": "qsa_ct_positive",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-CONTROL-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-CT-CONTROL-002",
+      "description": "qsa_ct_negative",
+      "discipline": "binsec",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-CONTROL-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-001",
+      "description": "cSHAKE128 one-shot message/domain/output matrix",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-001.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-002",
+      "description": "cSHAKE128 block continuation",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-002.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-003",
+      "description": "cSHAKE128 direct-state update",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-003.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-004",
+      "description": "cSHAKE256 one-shot message/domain/output matrix",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-004.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-005",
+      "description": "cSHAKE256 block continuation",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-005.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-006",
+      "description": "cSHAKE256 direct-state update",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-006.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-007",
+      "description": "cSHAKE512 one-shot message/domain/output matrix",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-007.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-008",
+      "description": "cSHAKE512 block continuation",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-008.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-FUNC-009",
+      "description": "cSHAKE512 direct-state update",
+      "discipline": "functional",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-009.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-001",
+      "description": "cSHAKE128 customized short",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-002",
+      "description": "cSHAKE256 customized short",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-003",
+      "description": "cSHAKE512 customized short",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-003.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-004",
+      "description": "cSHAKE256 multi-block with exact bytepad prefix",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-004.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-005",
+      "description": "cSHAKE256 exact-rate customization prefix",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-005.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-006",
+      "description": "cSHAKE256 direct-state full-plus-partial update",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-006.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-CONTROL-001",
+      "description": "Class-dependent workload",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-CONTROL-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-CSHAKE-TIMING-CONTROL-002",
+      "description": "Fixed workload",
+      "discipline": "timing",
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-CONTROL-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    }
+  ],
+  "evidence_gaps": [],
+  "derived_metrics": {
+    "stable_test_ids": 35,
+    "indexed_execution_records": 44,
+    "timing_target_profile_executions": 6,
+    "timing_raw_observations": 5998680,
+    "maximum_target_absolute_t": 3.730847732700301,
+    "cbmc_verified_target_executions": 6,
+    "cbmc_successful_property_check_outcomes": 30066,
+    "binsec_target_executions": 6,
+    "named_functional_group_executions_by_build": {
+      "release": 9,
+      "asan-ubsan": 9
+    }
+  }
+}

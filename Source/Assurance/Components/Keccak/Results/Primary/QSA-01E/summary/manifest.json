@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "qualification": "QSA-01E",
+  "subject": "QSC Keccak family",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "configuration": {
+    "compiler": "GCC 14.2.0",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "backend": "scalar"
+  },
+  "publication_status": "approval_pending",
+  "acceptance": "all registered campaigns passed; independent archive integrity gate required",
+  "components": [
+    {
+      "component": "SHA3",
+      "qualification": "QSA-01A",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "groups_per_build": 12,
+      "cases_per_build": 267,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 14,
+        "functions_total": 14,
+        "lines_hit": 2477,
+        "lines_total": 2480,
+        "branches_hit": 76,
+        "branches_total": 130
+      },
+      "registered_timing_targets": 4,
+      "registered_cbmc_targets": 4,
+      "registered_binsec_targets": 2,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48189843907,
+          "artifact_id": 16232081253,
+          "artifact_sha256": "bdff30d61edade424bb5c0ac4e4931383fb423ed16343c18d351eda899b42ac2"
+        },
+        {
+          "discipline": "static",
+          "run_id": 48152572844,
+          "artifact_id": 16211017859,
+          "artifact_sha256": "a8931dce50a0d3204530e214cb4e2af2876ca79687baf49992626482dc27d96a"
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48154865281,
+          "artifact_id": 16210709607,
+          "artifact_sha256": "9b7114b1e3cf3d9450670cdc35194901f986cb1d0e69488ecd243467568e0ecf"
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48189395819,
+          "artifact_id": 16230492043,
+          "artifact_sha256": "c5f1c8678a247d528d6dab486fc1620f881249f0848fa0cbffcdaaa2eb7574e8"
+        },
+        {
+          "discipline": "binsec",
+          "run_id": 48189395819,
+          "artifact_id": 16231803361,
+          "artifact_sha256": "7369ce778cb7c6514affdacf0615e41133d124affc6bb05011df94035974315f",
+          "targets": [
+            "QSC-SHA3-CT-001",
+            "QSC-SHA3-CT-002"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "SHAKE",
+      "qualification": "QSA-01B",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "groups_per_build": 18,
+      "cases_per_build": 2352,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 14,
+        "functions_total": 14,
+        "lines_hit": 285,
+        "lines_total": 286,
+        "branches_hit": 246,
+        "branches_total": 428
+      },
+      "registered_timing_targets": 7,
+      "registered_cbmc_targets": 7,
+      "registered_binsec_targets": 7,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48213855678,
+          "artifact_id": 16240094863,
+          "artifact_sha256": "57775137d0a7b058eefc34e423c49b77bf41ce2abf4c743a0a6171f192b51e99"
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48217035010,
+          "artifact_id": 16243433255,
+          "artifact_sha256": "dfd7f14b089093a02897a48f22830ded5218c84505ce978cb6837d44f2ef444c"
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48217034889,
+          "artifact_id": 16242169735,
+          "artifact_sha256": "4aac29f6f2de4e308ac4e5a1e906f9a9ce35c4a8929c701a8cb81af61568c8b2"
+        },
+        {
+          "discipline": "binsec-initial",
+          "run_id": 48233239644,
+          "artifact_id": 16252340850,
+          "artifact_sha256": "69cc35fa7aca1c0ce94ad884c8596d7c94aa90e2090155d393a59a76660a1f9c",
+          "targets": [
+            "QSC-SHAKE-CT-003",
+            "QSC-SHAKE-CT-007"
+          ]
+        },
+        {
+          "discipline": "binsec-final",
+          "run_id": 48390102440,
+          "artifact_id": 16327832766,
+          "artifact_sha256": "2c0291dd5389cc78c3ddba0088bdf59abd3f045619aff6284d306fc347c0b3be",
+          "targets": [
+            "QSC-SHAKE-CT-001",
+            "QSC-SHAKE-CT-002",
+            "QSC-SHAKE-CT-004",
+            "QSC-SHAKE-CT-005",
+            "QSC-SHAKE-CT-006"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "CSHAKE",
+      "qualification": "QSA-01C",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "groups_per_build": 9,
+      "cases_per_build": 9114,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 8,
+        "functions_total": 8,
+        "lines_hit": 132,
+        "lines_total": 132,
+        "branches_hit": 119,
+        "branches_total": 174
+      },
+      "registered_timing_targets": 6,
+      "registered_cbmc_targets": 6,
+      "registered_binsec_targets": 6,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48238516033,
+          "artifact_id": 16252837627,
+          "artifact_sha256": "38d07b1c39a96f3abcd33b3e3054280d93f883a4c9964d1f0873e1f33c030db0"
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48245814717,
+          "artifact_id": 16256486346,
+          "artifact_sha256": "5b4883528c9a72ea0daf440264bd65cf81e7f9b2748f997f41e766baeb1e9ae4"
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48245814801,
+          "artifact_id": 16255189205,
+          "artifact_sha256": "c0d1b0dcda8e3f461c16e097616bf1713e3284340416e7d3cf631ad8b3143bef"
+        },
+        {
+          "discipline": "binsec",
+          "run_id": 48390004826,
+          "artifact_id": 16334271240,
+          "artifact_sha256": "542a7cc65d1169b1983630e04f33af0983a441d5a1848aa10af6dc10b6025021",
+          "targets": [
+            "QSC-CSHAKE-CT-001",
+            "QSC-CSHAKE-CT-002",
+            "QSC-CSHAKE-CT-003",
+            "QSC-CSHAKE-CT-004",
+            "QSC-CSHAKE-CT-005",
+            "QSC-CSHAKE-CT-006"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "KMAC",
+      "qualification": "QSA-01D",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "groups_per_build": 20,
+      "cases_per_build": 5546,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 19,
+        "functions_total": 19,
+        "lines_hit": 336,
+        "lines_total": 339,
+        "branches_hit": 385,
+        "branches_total": 732
+      },
+      "registered_timing_targets": 8,
+      "registered_cbmc_targets": 8,
+      "registered_binsec_targets": 8,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48250534775,
+          "artifact_id": 16258364340,
+          "artifact_sha256": "7bbbd6d517c4ecafd5ce93d7c3dd096f6b9fc11a1b6dd54cd3fa74d40428f9b6"
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48359785477,
+          "artifact_id": 16310539393,
+          "artifact_sha256": "085ca1dd99c397ed1e5786895be3b4b034c93f58227bbc223b75c00121abc8c4"
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48359784872,
+          "artifact_id": 16310573957,
+          "artifact_sha256": "c4159834d2e0813ae600005161c76b37afd239e5e41eac196e0919f9632e479c"
+        },
+        {
+          "discipline": "binsec-initial",
+          "run_id": 48359993737,
+          "artifact_id": 16312526391,
+          "artifact_sha256": "d75c5f19f1fc53b9a5ee60038a18c8f764b80c969cc2ddcab56696f396e37e1e",
+          "targets": [
+            "QSC-KMAC-CT-002",
+            "QSC-KMAC-CT-008"
+          ]
+        },
+        {
+          "discipline": "binsec-final",
+          "run_id": 48389969906,
+          "artifact_id": 16329042188,
+          "artifact_sha256": "4a0a4f08367232e4def0c41b4e7684febd7e8152d48c4c60df9924b2e5dc65d9",
+          "targets": [
+            "QSC-KMAC-CT-001",
+            "QSC-KMAC-CT-003",
+            "QSC-KMAC-CT-004",
+            "QSC-KMAC-CT-005",
+            "QSC-KMAC-CT-006",
+            "QSC-KMAC-CT-007"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope_extensions": [
+    "Clang, MSVC and accelerated backend profiles",
+    "controlled hardware timing repetitions",
+    "full transitive toolchain and immutable runner-image locking"
+  ]
+}

@@ -1,0 +1,32 @@
+["CT report"."Insecurity models".0x4018b1.public]
+rax = ["0x0000000029b0b49c"]
+["CT report"."Insecurity models".0x4018b1.secret1]
+qsa_input = ["0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000164664"]
+["CT report"."Insecurity models".0x4018b1.secret2]
+qsa_input = ["0x665177caa739315691557118b3449630a49e309d6fc6ca9c0ea3bcb6578bd90309caae3d922de9d57f4e5639bb4ccfb86cc574a565c0c5253eeabc690d6ae9404ad44a9f296e807c3ca8a326b764d035a001d1fee9b7bf4dca3b2a1b7aa0d3671d8008c354fb746b282937f5995e25a7"]
+["CT report"."Instructions status"]
+insecure = ["0x4018b1"]
+unknown = []
+[Exploration]
+instructions = 14
+max_depth = 10
+time = 0.029364824295
+unique_insts = 12
+[Exploration.paths]
+pending = 0
+total = 2
+[Exploration.paths.completed]
+assertion_failure = 0
+cut = 0
+halt = 2
+unsatisfiable_assumption = 0
+[Exploration.paths.discontinued]
+enumeration_limit = 0
+error = 0
+max_depth = 0
+non_executable_code = 0
+unresolved_formula = 0
+[Exploration.topology]
+assertions = 0
+branches = 1
+jumps = 0

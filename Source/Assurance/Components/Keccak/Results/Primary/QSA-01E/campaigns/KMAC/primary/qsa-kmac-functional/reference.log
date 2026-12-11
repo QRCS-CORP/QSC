@@ -1,0 +1,3 @@
+KMAC128: 28 fixture rows; 11 output lengths
+KMAC256: 28 fixture rows; 11 output lengths
+KMAC512: 28 fixture rows; 11 output lengths

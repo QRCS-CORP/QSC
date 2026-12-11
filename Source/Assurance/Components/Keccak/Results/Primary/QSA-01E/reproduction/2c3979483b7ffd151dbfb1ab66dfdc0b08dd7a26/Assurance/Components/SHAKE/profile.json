@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "compiler": "gcc-14",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "sources": [
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Components/SHAKE/Harness/shake_qualification.c",
+  "reference": "Assurance/Components/SHAKE/References/generate.py",
+  "tests": [
+    "QSC-SHAKE-FUNC-001",
+    "QSC-SHAKE-FUNC-002",
+    "QSC-SHAKE-FUNC-003",
+    "QSC-SHAKE-FUNC-004",
+    "QSC-SHAKE-FUNC-005",
+    "QSC-SHAKE-FUNC-006",
+    "QSC-SHAKE-FUNC-007",
+    "QSC-SHAKE-FUNC-008",
+    "QSC-SHAKE-FUNC-009",
+    "QSC-SHAKE-FUNC-010",
+    "QSC-SHAKE-FUNC-011",
+    "QSC-SHAKE-FUNC-012",
+    "QSC-SHAKE-FUNC-013",
+    "QSC-SHAKE-FUNC-014",
+    "QSC-SHAKE-FUNC-015",
+    "QSC-SHAKE-FUNC-016",
+    "QSC-SHAKE-FUNC-017",
+    "QSC-SHAKE-FUNC-018"
+  ],
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ]
+}

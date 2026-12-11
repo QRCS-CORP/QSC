@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "SHA3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "publication_status": "archive_accepted_publication_approval_pending",
+  "path_base": "Assurance/",
+  "raw_campaigns": [
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/results.json",
+      "status": "executed_review_pending",
+      "artifact_id": 16232081253,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+      "workflow_run_id": "48189843907",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-08T23:47:08.973938+00:00",
+      "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "backend": "scalar"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/results.json",
+      "status": "pass",
+      "artifact_id": 16232081253,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+      "workflow_run_id": "48189843907",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-08T23:47:03.293147+00:00",
+      "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "backend": "scalar",
+      "source_sha256": {
+        "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+      },
+      "harness_sha256": "9b36d06aeae2f4285af15e8fdbeb62e81cbc49febaee6908167a0d04e07dce1c"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/results.json",
+      "status": "executed_review_pending",
+      "artifact_id": 16211017859,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "4bf0f919422567b00723f112a40f6997ddc10e67",
+      "workflow_run_id": "48152572844",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-08T20:20:50.612444+00:00",
+      "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "backend": "scalar"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/results.json",
+      "status": "screening_completed",
+      "artifact_id": 16210709607,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee",
+      "workflow_run_id": "48154865281",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-08T20:32:52.778839+00:00",
+      "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "backend": "scalar",
+      "measurement_policy": {
+        "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+        "seed": "0x243f6a8885a308d3",
+        "measurements_per_batch": 50000,
+        "maximum_batches": 21,
+        "warmup_batches": 1,
+        "tool_threshold": 10,
+        "repetitions": 1
+      },
+      "controls_qualified": true,
+      "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+      "harness_sha256": "73e3d3413e228a5194ebe5441b0f47e28df74d7afc05748f1e8318eaaefe65f5"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/cbmc/qsa-cbmc/results.json",
+      "status": "verified",
+      "artifact_id": 16230492043,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "workflow_run_id": "48189395819",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-08T23:44:25.221591+00:00",
+      "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "backend": "scalar",
+      "engine": "cbmc",
+      "engine_version_requested": "6.8.0",
+      "verification_scope": "C model: arbitrary 1600-bit states, valid allocated buffers, fixed 24 rounds; initialize/dispose all documented fields; standard and explicit bounds, pointer, signed arithmetic and shift checks",
+      "controls_qualified": true,
+      "source_sha256": {
+        "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+      },
+      "harness_sha256": "f5b4c1a8a86506bf612af3428bba71b4afe0c7d481262a1563507aba2c80e269"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/binsec/qsa-binsec/results.json",
+      "status": "verified",
+      "artifact_id": 16231803361,
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+      "workflow_run_id": "48189395819",
+      "workflow_run_attempt": "1",
+      "timestamp": "2026-12-08T23:50:39.825308+00:00",
+      "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "backend": "scalar",
+      "engine": "binsec",
+      "engine_version_requested": "0.11.3",
+      "verification_scope": "Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point",
+      "controls_qualified": true,
+      "binary_sha256": "efee529fed71341fe11019fc971b5cfe972c5bfdbb4b2339e9ba104ced0bd2d1",
+      "source_sha256": {
+        "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+      },
+      "harness_sha256": "9178eb9ecfa421f507e76b8ba1e424ffb84b8a3169bccb5825a9116b3b4cd7ec"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "QSC-SHA3-BINARY-001",
+      "description": "binary qualification",
+      "discipline": "binary",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-BINARY-001.json",
+      "execution_count": 2,
+      "outcomes": {
+        "extracted_review_pending": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CBMC-001",
+      "description": "qsa_cbmc_initialize",
+      "discipline": "cbmc",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CBMC-002",
+      "description": "qsa_cbmc_dispose",
+      "discipline": "cbmc",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CBMC-003",
+      "description": "qsa_cbmc_compact",
+      "discipline": "cbmc",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-003.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CBMC-004",
+      "description": "qsa_cbmc_unrolled",
+      "discipline": "cbmc",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-004.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CBMC-CONTROL-001",
+      "description": "qsa_cbmc_positive",
+      "discipline": "cbmc",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-CONTROL-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CBMC-CONTROL-002",
+      "description": "qsa_cbmc_negative",
+      "discipline": "cbmc",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-CONTROL-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-COV-001",
+      "description": "coverage qualification",
+      "discipline": "coverage",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-COV-001.json",
+      "execution_count": 2,
+      "outcomes": {
+        "executed": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CT-001",
+      "description": "qsa_ct_compact",
+      "discipline": "binsec",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CT-002",
+      "description": "qsa_ct_unrolled",
+      "discipline": "binsec",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "verified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CT-CONTROL-001",
+      "description": "qsa_ct_positive",
+      "discipline": "binsec",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-CONTROL-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-CT-CONTROL-002",
+      "description": "qsa_ct_negative",
+      "discipline": "binsec",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-CONTROL-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "control_qualified": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-001",
+      "description": "Compact permutation reference equivalence",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-001.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-002",
+      "description": "Unrolled permutation reference equivalence",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-002.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-003",
+      "description": "SHA3-256 independent digest vectors",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-003.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-004",
+      "description": "SHA3-512 independent digest vectors",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-004.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-005",
+      "description": "QSC SHA3-128 extension vectors",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-005.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-006",
+      "description": "SHA3-256 incremental boundaries",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-006.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-007",
+      "description": "SHA3-512 incremental boundaries",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-007.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-008",
+      "description": "QSC SHA3-128 incremental boundaries",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-008.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-009",
+      "description": "Keccak context disposal",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-009.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-010",
+      "description": "SHA3-256 direct full-block updates",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-010.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-011",
+      "description": "SHA3-512 direct full-block updates",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-011.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-FUNC-012",
+      "description": "QSC SHA3-128 direct full-block updates",
+      "discipline": "functional",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-012.json",
+      "execution_count": 2,
+      "outcomes": {
+        "pass": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-STATIC-001",
+      "description": "static qualification",
+      "discipline": "static",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-STATIC-001.json",
+      "execution_count": 2,
+      "outcomes": {
+        "executed_no_diagnostics": 2
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-TIMING-001",
+      "description": "Compact Keccak-f[1600]",
+      "discipline": "timing",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-TIMING-002",
+      "description": "Unrolled Keccak-f[1600]",
+      "discipline": "timing",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-TIMING-003",
+      "description": "SHA3-256 32-byte input",
+      "discipline": "timing",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-003.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-TIMING-004",
+      "description": "SHA3-256 257-byte input",
+      "discipline": "timing",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-004.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-TIMING-CONTROL-001",
+      "description": "Class-dependent workload positive control",
+      "discipline": "timing",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-CONTROL-001.json",
+      "execution_count": 1,
+      "outcomes": {
+        "timing_difference_detected": 1
+      }
+    },
+    {
+      "test_id": "QSC-SHA3-TIMING-CONTROL-002",
+      "description": "Fixed-workload negative control",
+      "discipline": "timing",
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-CONTROL-002.json",
+      "execution_count": 1,
+      "outcomes": {
+        "no_timing_difference_detected": 1
+      }
+    }
+  ],
+  "evidence_gaps": [],
+  "derived_metrics": {
+    "stable_test_ids": 31,
+    "indexed_execution_records": 46,
+    "timing_target_profile_executions": 4,
+    "timing_raw_observations": 3999120,
+    "maximum_target_absolute_t": 3.3720749229653433,
+    "cbmc_verified_target_executions": 4,
+    "cbmc_successful_property_check_outcomes": 19080,
+    "binsec_target_executions": 2,
+    "named_functional_group_executions_by_build": {
+      "release": 12,
+      "asan-ubsan": 12
+    }
+  }
+}

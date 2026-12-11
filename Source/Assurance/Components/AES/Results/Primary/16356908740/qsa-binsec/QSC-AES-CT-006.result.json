@@ -1,0 +1,11 @@
+{
+  "id": "QSC-AES-CT-006",
+  "entry": "qsa_ct_hba256",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-AES-CT-006.ini",
+  "log": "QSC-AES-CT-006.log",
+  "stats": "QSC-AES-CT-006.toml"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-KMAC-CBMC-005",
+  "subject_id": "KMAC",
+  "description": "qsa_cbmc_xof256",
+  "discipline": "cbmc",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_cbmc_xof256",
+      "discipline": "cbmc",
+      "profile": "cbmc/scalar",
+      "result": "verified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+        "workflow_run_id": "48359784872",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T17:18:50.047013+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "backend": "scalar",
+        "engine": "cbmc",
+        "engine_version_requested": "6.8.0",
+        "verification_scope": "Exact allocated buffers, arbitrary key/message/customization bytes at fixed public lengths; KMAC and KMACXOF across three rates, exact key and customization bytepad, fragmented update and right-encoding crossing; bounds, arithmetic, pointer, state-position and unwinding assertions",
+        "controls_qualified": true,
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "28d4b82b0cb7d37787735bc39e00f668a87fd9c3178f79a16cb5b143a3d2a270"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/cbmc/qsa-cbmc/results.json",
+      "artifact_id": 16310573957,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/cbmc/qsa-cbmc/QSC-KMAC-CBMC-005.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Common/Runners/formal.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/formal.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/.github/workflows/assurance-kmac-formal.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/Harness/kmac_formal.c"
+      },
+      "observation": {
+        "id": "QSC-KMAC-CBMC-005",
+        "entry": "qsa_cbmc_xof256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-KMAC-CBMC-005.log",
+        "unwind": 520,
+        "property_count": 5025,
+        "successful_properties": 5025,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Common/Runners/formal.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/formal.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/.github/workflows/assurance-kmac-formal.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851/Assurance/Components/KMAC/Harness/kmac_formal.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

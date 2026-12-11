@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-CSHAKE-CT-CONTROL-001",
+  "subject_id": "CSHAKE",
+  "description": "qsa_ct_positive",
+  "discipline": "binsec",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_ct_positive",
+      "discipline": "binsec",
+      "profile": "binsec/scalar",
+      "result": "control_qualified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "5a6ce148662299df3cdeedb37d847bc0d6f647f9",
+        "workflow_run_id": "48390004826",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T20:52:50.901983+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "backend": "scalar",
+        "engine": "binsec",
+        "engine_version_requested": "0.11.3",
+        "verification_scope": "Dedicated GCC scalar executable, actual initialized static glibc dispatch and public runtime scalars, disjoint TLS and shared public stack guard, SysV direction flag clear; symbolic 392-byte field buffer, fixed public lengths and addresses; six cSHAKE operation paths including exact-rate bytepad and direct-state update; complete relational exploration required for each selected target; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+        "controls_qualified": true,
+        "binary_sha256": "dd39ef4f944665e1b23123af667698c9ad6decb7126770b657c1c894fd633795",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "7f9471ee91c3aa2e2fe3b931989a3ad65629b24a6774d98de6a9a42c60cbb739"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/results.json",
+      "artifact_id": 16334271240,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/QSC-CSHAKE-CT-CONTROL-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/5a6ce148662299df3cdeedb37d847bc0d6f647f9/Assurance/Common/Runners/formal.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/5a6ce148662299df3cdeedb37d847bc0d6f647f9/Assurance/Components/CSHAKE/formal.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/5a6ce148662299df3cdeedb37d847bc0d6f647f9/.github/workflows/assurance-cshake-binsec.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/5a6ce148662299df3cdeedb37d847bc0d6f647f9/Assurance/Components/CSHAKE/Harness/cshake_ct.c"
+      },
+      "observation": {
+        "id": "QSC-CSHAKE-CT-CONTROL-001",
+        "entry": "qsa_ct_positive",
+        "expected": "insecure",
+        "tool_status": "insecure",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "script": "QSC-CSHAKE-CT-CONTROL-001.ini",
+        "log": "QSC-CSHAKE-CT-CONTROL-001.log",
+        "stats": "QSC-CSHAKE-CT-CONTROL-001.toml"
+      },
+      "script": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/QSC-CSHAKE-CT-CONTROL-001.ini",
+      "stats": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/QSC-CSHAKE-CT-CONTROL-001.toml",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/5a6ce148662299df3cdeedb37d847bc0d6f647f9/Assurance/Common/Runners/formal.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/5a6ce148662299df3cdeedb37d847bc0d6f647f9/Assurance/Components/CSHAKE/formal.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/5a6ce148662299df3cdeedb37d847bc0d6f647f9/.github/workflows/assurance-cshake-binsec.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/5a6ce148662299df3cdeedb37d847bc0d6f647f9/Assurance/Components/CSHAKE/Harness/cshake_ct.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

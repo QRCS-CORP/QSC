@@ -1,0 +1,555 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "AES",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "profiles": [
+    {
+      "profile": "core/scalar",
+      "type": "selected_functions",
+      "record": "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/results.json",
+      "functions": [
+        {
+          "function": "qsc_aes_initialize",
+          "status": "executed",
+          "execution_count": 8877,
+          "lines_hit": 20,
+          "lines_total": 22,
+          "branches_hit": 17,
+          "branches_total": 28,
+          "unexecuted_lines": [
+            1892,
+            1893
+          ],
+          "partially_covered_branch_lines": [
+            1857,
+            1858,
+            1862,
+            1867,
+            1868,
+            1869,
+            1871,
+            1884
+          ]
+        },
+        {
+          "function": "qsc_aes_dispose",
+          "status": "executed",
+          "execution_count": 16761,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 1,
+          "branches_total": 2,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2323
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_encrypt_block",
+          "status": "executed",
+          "execution_count": 3716,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 7,
+          "branches_total": 14,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2309,
+            2310,
+            2311,
+            2313
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_decrypt_block",
+          "status": "executed",
+          "execution_count": 2672,
+          "lines_hit": 7,
+          "lines_total": 7,
+          "branches_hit": 7,
+          "branches_total": 14,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2297,
+            2298,
+            2299,
+            2301
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_encrypt_blocks",
+          "status": "executed",
+          "execution_count": 1362,
+          "lines_hit": 5,
+          "lines_total": 5,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3293,
+            3294
+          ]
+        },
+        {
+          "function": "qsc_aes_ecb_decrypt_blocks",
+          "status": "executed",
+          "execution_count": 1362,
+          "lines_hit": 5,
+          "lines_total": 5,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3302,
+            3303
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_encrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 29,
+          "lines_total": 29,
+          "branches_hit": 19,
+          "branches_total": 32,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2026,
+            2027,
+            2028,
+            2030,
+            2031
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_decrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 31,
+          "lines_total": 32,
+          "branches_hit": 22,
+          "branches_total": 36,
+          "unexecuted_lines": [
+            2017
+          ],
+          "partially_covered_branch_lines": [
+            1935,
+            1936,
+            1937,
+            1938,
+            1940,
+            1945,
+            1946,
+            1947,
+            2006
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_encrypt_block",
+          "status": "executed",
+          "execution_count": 1848,
+          "lines_hit": 10,
+          "lines_total": 10,
+          "branches_hit": 10,
+          "branches_total": 18,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2108,
+            2109,
+            2110,
+            2112
+          ]
+        },
+        {
+          "function": "qsc_aes_cbc_decrypt_block",
+          "status": "executed",
+          "execution_count": 1926,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 10,
+          "branches_total": 18,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2086,
+            2087,
+            2088,
+            2090
+          ]
+        },
+        {
+          "function": "qsc_pkcs7_add_padding",
+          "status": "executed",
+          "execution_count": 112,
+          "lines_hit": 11,
+          "lines_total": 11,
+          "branches_hit": 7,
+          "branches_total": 12,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3312,
+            3313,
+            3315
+          ]
+        },
+        {
+          "function": "qsc_pkcs7_padding_length",
+          "status": "executed",
+          "execution_count": 114,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 4,
+          "branches_total": 6,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3339,
+            3343
+          ]
+        },
+        {
+          "function": "qsc_aes_ctrbe_transform",
+          "status": "executed",
+          "execution_count": 180,
+          "lines_hit": 30,
+          "lines_total": 30,
+          "branches_hit": 24,
+          "branches_total": 36,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2163,
+            2164,
+            2165,
+            2166,
+            2167,
+            2172
+          ]
+        },
+        {
+          "function": "qsc_aes_ctrle_transform",
+          "status": "executed",
+          "execution_count": 186,
+          "lines_hit": 31,
+          "lines_total": 31,
+          "branches_hit": 22,
+          "branches_total": 32,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            2228,
+            2229,
+            2230,
+            2231,
+            2236
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_initialize",
+          "status": "executed",
+          "execution_count": 144,
+          "lines_hit": 34,
+          "lines_total": 34,
+          "branches_hit": 17,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4804,
+            4805,
+            4807,
+            4812,
+            4813,
+            4814,
+            4841
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_set_associated",
+          "status": "executed",
+          "execution_count": 192,
+          "lines_hit": 9,
+          "lines_total": 10,
+          "branches_hit": 9,
+          "branches_total": 20,
+          "unexecuted_lines": [
+            4893
+          ],
+          "partially_covered_branch_lines": [
+            4877,
+            4878,
+            4880,
+            4882
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_encrypt",
+          "status": "executed",
+          "execution_count": 48,
+          "lines_hit": 41,
+          "lines_total": 41,
+          "branches_hit": 26,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4710,
+            4711,
+            4712,
+            4714,
+            4715,
+            4716
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_decrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 48,
+          "lines_total": 48,
+          "branches_hit": 28,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4581,
+            4582,
+            4583,
+            4589,
+            4590,
+            4591
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_transform",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 15,
+          "lines_total": 15,
+          "branches_hit": 15,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4899,
+            4900,
+            4901,
+            4907,
+            4908,
+            4913,
+            4921
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm128_dispose",
+          "status": "executed",
+          "execution_count": 288,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4693,
+            4695
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_initialize",
+          "status": "executed",
+          "execution_count": 144,
+          "lines_hit": 34,
+          "lines_total": 34,
+          "branches_hit": 17,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5175,
+            5176,
+            5178,
+            5183,
+            5184,
+            5185,
+            5210
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_set_associated",
+          "status": "executed",
+          "execution_count": 192,
+          "lines_hit": 9,
+          "lines_total": 10,
+          "branches_hit": 9,
+          "branches_total": 20,
+          "unexecuted_lines": [
+            5263
+          ],
+          "partially_covered_branch_lines": [
+            5247,
+            5248,
+            5250,
+            5252
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_encrypt",
+          "status": "executed",
+          "execution_count": 48,
+          "lines_hit": 41,
+          "lines_total": 41,
+          "branches_hit": 26,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5081,
+            5082,
+            5083,
+            5085,
+            5086,
+            5087
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_decrypt",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 48,
+          "lines_total": 48,
+          "branches_hit": 28,
+          "branches_total": 38,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4954,
+            4955,
+            4956,
+            4962,
+            4963,
+            4964
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_transform",
+          "status": "executed",
+          "execution_count": 96,
+          "lines_hit": 15,
+          "lines_total": 15,
+          "branches_hit": 15,
+          "branches_total": 28,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5269,
+            5270,
+            5271,
+            5277,
+            5278,
+            5283,
+            5291
+          ]
+        },
+        {
+          "function": "qsc_aes_gcm256_dispose",
+          "status": "executed",
+          "execution_count": 288,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            5064,
+            5066
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_initialize",
+          "status": "executed",
+          "execution_count": 9,
+          "lines_hit": 22,
+          "lines_total": 24,
+          "branches_hit": 12,
+          "branches_total": 24,
+          "unexecuted_lines": [
+            3526,
+            3527
+          ],
+          "partially_covered_branch_lines": [
+            3507,
+            3508,
+            3510,
+            3515,
+            3516,
+            3517,
+            3518,
+            3524
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_set_associated",
+          "status": "executed",
+          "execution_count": 9,
+          "lines_hit": 14,
+          "lines_total": 15,
+          "branches_hit": 9,
+          "branches_total": 22,
+          "unexecuted_lines": [
+            3583
+          ],
+          "partially_covered_branch_lines": [
+            3559,
+            3560,
+            3562,
+            3564,
+            3565,
+            3566,
+            3569
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_transform",
+          "status": "executed",
+          "execution_count": 9,
+          "lines_hit": 29,
+          "lines_total": 29,
+          "branches_hit": 20,
+          "branches_total": 34,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3590,
+            3591,
+            3592,
+            3593,
+            3599,
+            3600,
+            3602,
+            3603
+          ]
+        },
+        {
+          "function": "qsc_aes_hba256_dispose",
+          "status": "executed",
+          "execution_count": 18,
+          "lines_hit": 12,
+          "lines_total": 12,
+          "branches_hit": 2,
+          "branches_total": 4,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            3484,
+            3486
+          ]
+        }
+      ],
+      "totals": {
+        "lines_hit": 612,
+        "lines_total": 620,
+        "branches_hit": 391,
+        "branches_total": 652
+      }
+    },
+    {
+      "profile": "gcc/scalar/kmac",
+      "type": "translation_unit",
+      "log": "Components/AES/Results/Primary/16470532694/kmac/coverage-report.log",
+      "summary": "File '/home/runner/work/QSC/QSC/Source/QSC/aes.c'\nLines executed:99.75% of 2040\nBranches executed:100.00% of 584\nTaken at least once:74.14% of 584\nCalls executed:99.23% of 390\nCreating 'aes.c.gcov'\n\nLines executed:99.75% of 2040\n"
+    },
+    {
+      "profile": "gcc/scalar/hkdf",
+      "type": "translation_unit",
+      "log": "Components/AES/Results/Primary/16470532694/hkdf/coverage-report.log",
+      "summary": "File '/home/runner/work/QSC/QSC/Source/QSC/aes.c'\nLines executed:99.75% of 2038\nBranches executed:100.00% of 584\nTaken at least once:74.32% of 584\nCalls executed:99.23% of 388\nCreating 'aes.c.gcov'\n\nLines executed:99.75% of 2038\n"
+    }
+  ],
+  "note": "Do not aggregate overlapping component coverage or different denominators."
+}

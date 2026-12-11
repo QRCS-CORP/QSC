@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1",
+  "component": "CSHAKE",
+  "profile": "Assurance/Components/CSHAKE/profile.json",
+  "harness": "Assurance/Components/CSHAKE/Harness/cshake_timing.c",
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48238516033,
+  "prior_artifact": "qsa01c-gcc-scalar-48238516033-1",
+  "prior_artifact_id": 16252837627,
+  "binary_symbols": [
+    "qsc_cshake128_compute",
+    "qsc_cshake256_compute",
+    "qsc_cshake512_compute",
+    "qsc_cshake_initialize",
+    "qsc_cshake_squeezeblocks",
+    "qsc_cshake_update",
+    "qsc_keccak_absorb_custom",
+    "qsc_keccak_update"
+  ],
+  "optional_binary_prefixes": [
+    "keccak_left_encode",
+    "keccak_fast_absorb",
+    "keccak_parameters_valid",
+    "qsc_keccak_absorb",
+    "qsc_keccak_squeezeblocks",
+    "qsc_keccak_initialize_state",
+    "qsc_keccak_dispose",
+    "qsc_memutils_copy",
+    "qsc_memutils_xor",
+    "qsc_memutils_clear",
+    "qsc_memutils_secure_erase"
+  ],
+  "tests": [
+    {
+      "id": "QSC-CSHAKE-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-001",
+      "target": 2,
+      "name": "cSHAKE128 customized short"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-002",
+      "target": 3,
+      "name": "cSHAKE256 customized short"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-003",
+      "target": 4,
+      "name": "cSHAKE512 customized short"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-004",
+      "target": 5,
+      "name": "cSHAKE256 multi-block with exact bytepad prefix"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-005",
+      "target": 6,
+      "name": "cSHAKE256 exact-rate customization prefix"
+    },
+    {
+      "id": "QSC-CSHAKE-TIMING-006",
+      "target": 7,
+      "name": "cSHAKE256 direct-state full-plus-partial update"
+    }
+  ],
+  "raw_batch_size": 49999,
+  "maximum_batches": 21,
+  "threshold": 10,
+  "pending": [
+    "binary_review",
+    "publication"
+  ]
+}

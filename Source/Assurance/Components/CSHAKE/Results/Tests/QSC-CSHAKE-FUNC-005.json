@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-CSHAKE-FUNC-005",
+  "subject_id": "CSHAKE",
+  "description": "cSHAKE256 block continuation",
+  "discipline": "functional",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 2,
+  "executions": [
+    {
+      "description": "cSHAKE256 block continuation",
+      "discipline": "functional",
+      "profile": "primary/scalar/release",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+        "workflow_run_id": "48238516033",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T05:46:44.238576+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "3a82d48a6c12e94e2fdaba76c03bbc4356016e5fb7c0bdbaebca9d6a78fef773"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/results.json",
+      "artifact_id": 16252837627,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/release-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/.github/workflows/assurance-cshake.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/Harness/cshake_qualification.c"
+      },
+      "observation": {
+        "id": "QSC-CSHAKE-FUNC-005",
+        "name": "cSHAKE256 block continuation",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSHAKE/Harness/cshake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-cshake-functional/release"
+      ],
+      "binary_sha256": "5c4b8262765c56a9e336d63593dda01f8847917689a97fb5fc169d03d67b97c1",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/.github/workflows/assurance-cshake.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/Harness/cshake_qualification.c"
+      }
+    },
+    {
+      "description": "cSHAKE256 block continuation",
+      "discipline": "functional",
+      "profile": "primary/scalar/asan-ubsan",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+        "workflow_run_id": "48238516033",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T05:46:44.238576+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "3a82d48a6c12e94e2fdaba76c03bbc4356016e5fb7c0bdbaebca9d6a78fef773"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/results.json",
+      "artifact_id": 16252837627,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/asan-ubsan-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/.github/workflows/assurance-cshake.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/Harness/cshake_qualification.c"
+      },
+      "observation": {
+        "id": "QSC-CSHAKE-FUNC-005",
+        "name": "cSHAKE256 block continuation",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSHAKE/Harness/cshake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-cshake-functional/asan-ubsan"
+      ],
+      "binary_sha256": "17ae4928df688d055c87c1f5478eae06d4338e030d00f4a1e638dafde66de5b7",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/.github/workflows/assurance-cshake.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/Harness/cshake_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

@@ -131,7 +131,7 @@ static bool qsctest_tls_stage2_certificate_request_roundtrip(void)
 {
 	uint8_t extblk[64U] = { 0U };
 	uint8_t buf[128U] = { 0U };
-	const qsc_tls_signature_scheme schemes[2U] = { qsc_tls_sig_ed25519, qsc_tls_sig_mldsa65 };
+	const qsc_tls_signature_scheme schemes[2U] = { qsc_tls_sig_ed25519, qsc_tls_sig_dilithium65 };
 	const uint8_t ctx[3U] = { 0x01U, 0x02U, 0x03U };
 	const uint8_t* extspan;
 	const uint8_t* rctx;

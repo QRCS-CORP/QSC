@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-TIMING-CONTROL-001",
+  "subject_id": "AES",
+  "description": "Class-dependent workload",
+  "discipline": "timing",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "Class-dependent workload",
+      "discipline": "timing",
+      "profile": "core/scalar",
+      "result": "timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "07312b8e481356c3232349b3548f0f115d3c03b9",
+        "workflow_run_id": "48452823546",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T01:59:58.583616+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "harness_sha256": "65e21477c10fe5f969560743b2d145fa56ed0586cf3195f74244558517efc331"
+      },
+      "raw_result": "Components/AES/Results/Primary/16356253432/results.json",
+      "artifact_id": 16356253432,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16356253432/QSC-AES-TIMING-CONTROL-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Common/Runners/gcc_timing.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/.github/workflows/assurance-aes-timing.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/Harness/aes_timing.c"
+      },
+      "observation": {
+        "id": "QSC-AES-TIMING-CONTROL-001",
+        "target": 0,
+        "name": "Class-dependent workload",
+        "batches": 2,
+        "raw_class_counts": [
+          25123,
+          24866
+        ],
+        "selected_test_class_counts": [
+          25120,
+          24535
+        ],
+        "maximum_test_absolute_t": 2114.641583004348,
+        "leakage_detected": true,
+        "raw_trace": "QSC-AES-TIMING-CONTROL-001.bin",
+        "raw_trace_sha256": "d5929dca731e98fbc7eca18c7731ab49998d6ea0bab1d39ad4875a77cc0c3ba6",
+        "status": "timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16356253432.zip",
+        "member": "QSC-AES-TIMING-CONTROL-001.bin",
+        "sha256": "d5929dca731e98fbc7eca18c7731ab49998d6ea0bab1d39ad4875a77cc0c3ba6"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

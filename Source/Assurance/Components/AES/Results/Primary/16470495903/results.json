@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.0",
+  "component": "AES",
+  "campaign": "QSA-03B",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+  "workflow_run_id": "48677226796",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-10T23:58:37.430972+00:00",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "architecture": "AMD64",
+  "compiler": "msvc",
+  "backend": "scalar",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "D:\\a\\QSC\\QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/Bv"
+      ],
+      "log": "compiler-version.log",
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "D:\\a\\QSC\\QSC\\Assurance\\Extensions\\AES\\generate_extended.py",
+        "kmac"
+      ],
+      "log": "kmac\\reference.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/DQSA_EXPECT_SCALAR",
+        "D:\\a\\QSC\\QSC\\Assurance\\Extensions\\AES\\aes_extended.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "/Fe:D:\\a\\_temp\\qsa03b\\kmac\\release.exe",
+        "/link",
+        "/INCREMENTAL:NO"
+      ],
+      "log": "kmac\\release-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa03b\\kmac\\release.exe"
+      ],
+      "log": "kmac\\release-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "dumpbin",
+        "/DISASM",
+        "D:\\a\\_temp\\qsa03b\\kmac\\release.exe"
+      ],
+      "log": "kmac\\release-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/DQSA_EXPECT_SCALAR",
+        "/fsanitize=address",
+        "/Zi",
+        "D:\\a\\QSC\\QSC\\Assurance\\Extensions\\AES\\aes_extended.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "/Fe:D:\\a\\_temp\\qsa03b\\kmac\\sanitizer.exe",
+        "/link",
+        "/INCREMENTAL:NO"
+      ],
+      "log": "kmac\\sanitizer-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa03b\\kmac\\sanitizer.exe"
+      ],
+      "log": "kmac\\sanitizer-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "D:\\a\\QSC\\QSC\\Assurance\\Extensions\\AES\\generate_extended.py",
+        "hkdf"
+      ],
+      "log": "hkdf\\reference.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/DQSA_EXPECT_SCALAR",
+        "/DQSC_HBA_HKDF_EXTENSION",
+        "/DQSA_EXPECT_HKDF",
+        "D:\\a\\QSC\\QSC\\Assurance\\Extensions\\AES\\aes_extended.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha2.c",
+        "/Fe:D:\\a\\_temp\\qsa03b\\hkdf\\release.exe",
+        "/link",
+        "/INCREMENTAL:NO"
+      ],
+      "log": "hkdf\\release-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa03b\\hkdf\\release.exe"
+      ],
+      "log": "hkdf\\release-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "dumpbin",
+        "/DISASM",
+        "D:\\a\\_temp\\qsa03b\\hkdf\\release.exe"
+      ],
+      "log": "hkdf\\release-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/DQSA_EXPECT_SCALAR",
+        "/DQSC_HBA_HKDF_EXTENSION",
+        "/DQSA_EXPECT_HKDF",
+        "/fsanitize=address",
+        "/Zi",
+        "D:\\a\\QSC\\QSC\\Assurance\\Extensions\\AES\\aes_extended.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha2.c",
+        "/Fe:D:\\a\\_temp\\qsa03b\\hkdf\\sanitizer.exe",
+        "/link",
+        "/INCREMENTAL:NO"
+      ],
+      "log": "hkdf\\sanitizer-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa03b\\hkdf\\sanitizer.exe"
+      ],
+      "log": "hkdf\\sanitizer-run.log",
+      "exit_code": 0
+    }
+  ],
+  "variants": [
+    {
+      "variant": "kmac",
+      "status": "pass",
+      "tests": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "binary_sha256": "51fba9f46daf99a148aa791b345c182fc0e43be643135dbe2efcc22027fcd3ab",
+          "cases": [
+            {
+              "id": "QSC-AES-FUNC-001",
+              "name": "AES-128 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-002",
+              "name": "AES-128 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-003",
+              "name": "AES-128 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-004",
+              "name": "AES-128 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-005",
+              "name": "AES-128 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-006",
+              "name": "AES-128 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-007",
+              "name": "AES-256 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-008",
+              "name": "AES-256 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-009",
+              "name": "AES-256 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-010",
+              "name": "AES-256 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-011",
+              "name": "AES-256 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-012",
+              "name": "AES-256 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-013",
+              "name": "HBA-256 reference and authentication",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-014",
+              "name": "PKCS#7 valid and invalid padding",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-001",
+              "name": "HBA cumulative associated-data boundary",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-002",
+              "name": "GCM truncated-tag boundary",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "mode": "sanitizer",
+          "status": "pass",
+          "binary_sha256": "ba08d92671f99b0c2a5c23757e4d87eff4ac3c85f861352e5aa2a1437a2fcbdd",
+          "cases": [
+            {
+              "id": "QSC-AES-FUNC-001",
+              "name": "AES-128 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-002",
+              "name": "AES-128 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-003",
+              "name": "AES-128 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-004",
+              "name": "AES-128 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-005",
+              "name": "AES-128 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-006",
+              "name": "AES-128 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-007",
+              "name": "AES-256 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-008",
+              "name": "AES-256 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-009",
+              "name": "AES-256 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-010",
+              "name": "AES-256 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-011",
+              "name": "AES-256 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-012",
+              "name": "AES-256 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-013",
+              "name": "HBA-256 reference and authentication",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-014",
+              "name": "PKCS#7 valid and invalid padding",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-001",
+              "name": "HBA cumulative associated-data boundary",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-002",
+              "name": "GCM truncated-tag boundary",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "binary_review": "disassembly_retained_review_pending"
+    },
+    {
+      "variant": "hkdf",
+      "status": "pass",
+      "tests": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "binary_sha256": "e35d4a6d77b0f71950d2e5d9476bc0f067268c5dea40449b6ba73b3e55765525",
+          "cases": [
+            {
+              "id": "QSC-AES-FUNC-001",
+              "name": "AES-128 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-002",
+              "name": "AES-128 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-003",
+              "name": "AES-128 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-004",
+              "name": "AES-128 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-005",
+              "name": "AES-128 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-006",
+              "name": "AES-128 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-007",
+              "name": "AES-256 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-008",
+              "name": "AES-256 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-009",
+              "name": "AES-256 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-010",
+              "name": "AES-256 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-011",
+              "name": "AES-256 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-012",
+              "name": "AES-256 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-013",
+              "name": "HBA-256 reference and authentication",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-014",
+              "name": "PKCS#7 valid and invalid padding",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-001",
+              "name": "HBA cumulative associated-data boundary",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-002",
+              "name": "GCM truncated-tag boundary",
+              "result": "pass"
+            }
+          ]
+        },
+        {
+          "mode": "sanitizer",
+          "status": "pass",
+          "binary_sha256": "d6b2f6630011abecc9ffd19ef3f1ae26d7287eb56a1cb29cd2dba8338ea0a1f2",
+          "cases": [
+            {
+              "id": "QSC-AES-FUNC-001",
+              "name": "AES-128 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-002",
+              "name": "AES-128 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-003",
+              "name": "AES-128 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-004",
+              "name": "AES-128 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-005",
+              "name": "AES-128 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-006",
+              "name": "AES-128 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-007",
+              "name": "AES-256 ecb independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-008",
+              "name": "AES-256 cbcblock independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-009",
+              "name": "AES-256 cbc independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-010",
+              "name": "AES-256 ctrbe independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-011",
+              "name": "AES-256 ctrle independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-012",
+              "name": "AES-256 gcm independent reference",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-013",
+              "name": "HBA-256 reference and authentication",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-FUNC-014",
+              "name": "PKCS#7 valid and invalid padding",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-001",
+              "name": "HBA cumulative associated-data boundary",
+              "result": "pass"
+            },
+            {
+              "id": "QSC-AES-EXT-002",
+              "name": "GCM truncated-tag boundary",
+              "result": "pass"
+            }
+          ]
+        }
+      ],
+      "binary_review": "disassembly_retained_review_pending"
+    }
+  ],
+  "pending_review": [
+    "compiled-code semantic review"
+  ],
+  "source_sha256": {
+    "acp.h": "cefaa98e4cd830343f1a2c7eda49fbf14cd6094a0a6fd8d165730a748482f14d",
+    "aes.h": "5c713b667443825335f86ea7446432fa68afec92b31ac75397e2fc4be7bc7152",
+    "arrayutils.h": "b592fe6861d7d34737f30c68870f4bc244040e66d6b855de0d5ff456105182e5",
+    "asn1.h": "58bbf52fb7293c12909e44026396839398e33f1e7193bd92f1c90de0e33cd9ae",
+    "async.h": "be348db97752605d1c883b72ba8aedea63d3592db4962431baa3272cb933e3c6",
+    "chacha.h": "6cf448556815b11a7b95c9316060578bf402030592f585586432cf3baf8fb24b",
+    "cjp.h": "9c4f655fbac4d5ce09df2724e4aec173222660151cc5108f638f269617e23902",
+    "collection.h": "db79d9a7b0c0e554f78fa28b571339ca7f95b443e340e796ffc9669ba5852e15",
+    "consoleutils.h": "29a7713324b9e2be17cedd03eb953deaf180ed0814f5d8486f7f2d46506950c6",
+    "cpuidex.h": "4e0fbedab51e68aea17b5a321f12ee1a2b929b6d167f204631ef3e2f379e5d29",
+    "csg.h": "638f83a2a62dcc5159136c1531a1bf3353fda5f2d1693da5adc5422c20622dd8",
+    "csp.h": "37df2282f3684a8e0d02d7ef2d3981c71e12e63b3a82a53e5835a69d9f23fd48",
+    "csx.h": "81ed450250703d38687999336455f09d4cb1b35496b1f097bdb2bb90a65d32ba",
+    "dilithium.h": "f46ca2c8fc9a8ded30c8ae0b33555577a092ac051ea1fa04f7b909e1870b426a",
+    "dilithiumbase.h": "d0f2005cdf5aa01905b69e6560b3ee6da71920fd3046ef035ab6574bbfb9f9fc",
+    "dilithiumbase_avx2.h": "d3eba007a3d534ebf8f7126240648872199b96981866bd7070a6702903e55f28",
+    "donna128.h": "b4aeb2a11b14bbbb00e0165fbbc0be3e6190c8d9a5554e01687fcf0354e05122",
+    "doxymain.h": "2a7792a36bb2cb2deb6ddba5baba3e600f61884b47e9295d30e8fc964a020b39",
+    "ecdh.h": "a50d6c09605d5d5ccab9d87ba33547167adde1789be40e90d598313e3e56c754",
+    "ecdhp256.h": "376e43134c40fecaa303bf11e23f38888620ddffb242497cb7523948a6dbaed1",
+    "ecdhp384.h": "6c42fedfed1efaed26c995bc2573684591c45dd5b2a8c53f76aad4b46f96af50",
+    "ecdhp521.h": "1d69700c9a670abeb68e318914bc2c7b7421901b48ef98259f1db7dec1371354",
+    "ecdsa.h": "06d36aa0d1f0d03b85d70d8fc53ae4e6220572d263c7b525399804c71d33afaa",
+    "ecdsap256.h": "a170974be071da089b36b999638ca6404ae04cc5d7c0293818de7a28de42c095",
+    "ecdsap384.h": "ce12439e083e59524f3a27bd86a36072d9cf45be7ea8e4a06a483c3527d85396",
+    "ecdsap521.h": "8c6a800603046b9df491282251c2af474126fdb4784f939fbec9330d997d696c",
+    "ed25519.h": "db1a2bcb243a26eb90a72f764450e52f1e5bcde1b3c86c99c20fe2199cc8fb03",
+    "ed448.h": "6181131b137f66dc8cc2fe83fd7944d97d661a16e499ccd84da26eabe6f0af17",
+    "ed448base.h": "62fe608ea7ebb97ea4417c8f95bc9cb5f97d2d0dceb8d577247c0fad3158d89f",
+    "eddh.h": "21e3bb2a30f05a6b6dbb2d304bba5c4de4aea2af9c59ba43ad9df40f1b0886f0",
+    "eddh25519.h": "715ee0677db164798844e64f4ee7899144c6524188fcbb8d2c3eea41f644a4ab",
+    "eddh448.h": "f1672c66adba396ea42d8149797039df4e5c61a80f9d12c505bb3a92986f6c11",
+    "eddsa.h": "a690b9665eb1f3ff298a6b6058c630716b61fda1de58c1ca09ff3874176f2200",
+    "eddsa25519.h": "a4d7408262bbe0a0e374a4531c1ba6f2e03b0d840cf5bd838b42283d1878a222",
+    "eddsa448.h": "34a6437db7718de407721b901a17ab40e5a283ddae4cbe2b88f0c6bb23409cf9",
+    "encoding.h": "cbedf0baf3e38c04997b9ca41b962b8c0ba777c14e1c6fdb511f2ecd6e6a19d5",
+    "etr.h": "f2d7a359580401b48893e581a23399981b530a922af6fd4b2b511816559013b3",
+    "event.h": "87093e939e2100c0303e72d61edc0b0ac8de9b2857eda99351743f1eae630261",
+    "falcon.h": "8d50a2e8424ace2eabb9340f86fade7e901b8c09f9433b4b84097df33a7f5e4f",
+    "falcon1024.h": "ddea992793ffd512645daf5b29a7a839b5a1835db3da76f88243840c5a0f1f19",
+    "falcon512.h": "f5734fa905fa4ea33801621a1efb2feae5bb83fec4d2af09e57b097dc698c945",
+    "falconbase.h": "9019eb5742b81382502cfc6e0226f2b7882ae217be1a54ca580e4be1f3e334e5",
+    "falconbase_avx2.h": "b0945c1edc511f2c3fa088f1b734b227623127d5f434bc131f10aed6adbb4b58",
+    "fileutils.h": "78966a83418424b7ccab90d799dba89549f70718df834243fcf93cc2e12b8f98",
+    "folderutils.h": "1d4a6c9fae034d82b4b91f647787b190a915159b09ddb70d086733d35fefcdc3",
+    "hcg.h": "9d538d054e81b8ac2b23967de882021d7090fe897976af0b073733837301cf74",
+    "hqc.h": "f3f03da54fa4680cb1df8caaf007b595ba5fd3ee45b8e192919f43ccf031721e",
+    "hqc_multi.h": "55333f744a03b90707a5cdd4ed19ded057c18aa97a74e33f9f6483938cf1aedc",
+    "hqcbase.h": "c2fdda411309158fbc7397d8458798c3a9d387c8293380249afad8f13b45bb1b",
+    "hqcbase_avx2.h": "73b1f224ab197dc03707a3a076f6c9c4bd82ed12d3bea768e92d8edda6dfc353",
+    "hwatecc.h": "90a758003e2e3d222cf08d80047c54d997a31bce6e53193c2ead082e527fc3a4",
+    "hwncrypt.h": "dc9894b742ff2c16ed51c634b354f87251cfd5b0bc50649ddd5f1e4cd43aff6d",
+    "hwncrypttls.h": "2c3386f31b76d05cefc88c78698706a052b5c49121df68faeb9aa31970183a4a",
+    "hwpkcs11.h": "35120081d13a28dba92d6fe91c1d5eadf03e6faa5c32f3dfaf76ae9bb80640eb",
+    "hwpkcs11tls.h": "f7608bd393c305f45450c472b430ee3dbea8a3af5fd7622f65a6433e0101ef1b",
+    "hwplatform.h": "a29bd428ef11254b587f2c1810ad23c692002cab4eae95d034bf7050885320f8",
+    "hwprovider.h": "3ea9bc45b386b6288145db099366245ba7b02c593738c96d7c4d0dad045cd8fc",
+    "hwpsa.h": "691e01495909b457a53076ce5762e787faa14409dc98fa889187f48b913a76e9",
+    "hwpsanative.h": "0c39d113360a94767c1a357f4cd67e2f168703eaa8104d3e568a74b80e027356",
+    "hwse050.h": "ca2a1d61727cfc017aa80e1d02ca562b4330810b475ee34000ae190e9ceaa4cc",
+    "hwtpm.h": "25db0e9849abe437fb395f9da9fe9f2058e32352da84ccbcc1e896e4bf67cf64",
+    "hwtpmquote.h": "8172dd1ed3223f4eeb31a6935790b9b4fbcb7a45d2676a04d83a62688aa310e3",
+    "hwtypes.h": "9110cac7b7fa0b7563d7d4875613456ddbba8e8a48b984041bf01fbcb731f5b7",
+    "intrinsics.h": "19f8ea9ef480dc6b2c584d4e1248e131c4793f6f907d788b8dcfec169d1c3594",
+    "intutils.h": "31cad5cb75fd0e9026649249dabb24f7c6ddba15700542d1a58ccc3acbbf0f7d",
+    "ipinfo.h": "1194974c03a4a6fcce1afca68a39fd8e1a0a83619f2e8260fc949365ec76911b",
+    "kyber.h": "18986a189d34bf4ea72f7afe0c737ce2a4880c9d671d24466c9c06d9c939280e",
+    "kyber1024.h": "76725ad24e2b65054123d56dd82bcbfb62268e9085576ee4d1722204f82d7faa",
+    "kyber1280.h": "016a69a0c3b0ba2e8a077aeb0727adb8efaeefe14ce5c8cac19294dac116a627",
+    "kyber512.h": "5a1a413077e640e06a06c45cb9118efca3db914fe4f50bc4471a499fee8bb243",
+    "kyber768.h": "5d6b43ff202bd0b68df6443e031e4269aa5dbe5624590c8cde0d0d2be1f2ed42",
+    "kyber_parameter_impl.h": "01058492e2f8ccf3f941d127ca02ee2a5e7fd1b3d2c5584bc403cb9ceab3b15b",
+    "kyberbase.h": "e1bfe8496a3a95bfa23102d318404b2843adc72d50788f3d62db4f2fa9b4b36f",
+    "kyberbase_avx2.h": "e0c5904a3b033f09b547d20274e0ae2d891857e0a9fa8f40cb1b1cc4087d4455",
+    "list.h": "16a993c7bae63546899a694531353432b41ce32cce23c92612d718aca59ca41e",
+    "mceliece.h": "1d7bef31170d9caa59a4499ef84bc2f90c00f2b14f5d7ae3ddd13f09606d4723",
+    "mceliece_multi.h": "c8888d5b450d5da04f8563493cac3a2c79b11377b5e60305ea39382b2e2d495a",
+    "mceliecebase.h": "754d9b75cdbd11fda1da89aa1f3b37cc8314bf16cc1ea71c0ab0665b97f15ec1",
+    "mceliecebase_avx2.h": "bac330793ee666526ce816ec9ecba4e643b17a7b804a2587209951a34b8716f0",
+    "memutils.h": "4a7e74b8a43fecb7495bbc0706c1a557d6bc4797910b66bce541154c88163482",
+    "mldsa.h": "b64a9bf017f80e40cbe59c06bcb2e8f8c238f2f0116eb2f716f45cedbfc2cfc2",
+    "mldsa_parameter_impl.h": "be476b872ff6eb9a949f7552cdfa446d4b773d7458815a59738ad1bb20b417c6",
+    "netutils.h": "66242dbe51487949011dbafce2419ad3a5341914211b42f5fde779c2be413633",
+    "oid.h": "0783f7dcdf496decf8ca81f1191601d9a1cf287a8827f60b8e43d79095cc9b1f",
+    "p11internal.h": "b9203b260eca1cd72c3d9cabcaab6240626d7fb47fe6f627e80a610985509839",
+    "pbmac1.h": "2042e38a07f70cfad454e6f3b64817c90e6f55e729ad9500eb6837fe3d3c67ee",
+    "pkcs11.h": "6b599cd5a2f78f66daab0b0a128c8f831a008a9a5b9c18a94ea902d2eda3b2b2",
+    "poly1305.h": "106b5ae32cbc495fb7ea4579df909f3a16f2e7d082d5474eced419ebb952fffc",
+    "qmac.h": "f2da9aeb071c90b3e75dbf5cc1b92d8bd191d58f6cd43d6480863a2fe07fbf19",
+    "qsccommon.h": "2f6af1b5b73306842d3443b8e526aa3ddd9391f520e2cc6e50a8a22d1de2ce61",
+    "qsort.h": "8208773482bf6f01d895da84581e5f92c09ca274ace7bb5d9fb8ac34224fa888",
+    "queue.h": "d5d5c9ce4c731cbed998e255675183d137a41010c945d389d2509182de2d3964",
+    "rcs.h": "b63072c35d00ab38d19f5980ef4beb230eb87dee340661a2bcc5e4c70b2ac34f",
+    "rdp.h": "d3f24e454b8039af59e62fee62341fc2a6190c4739b454d193c81a97e08c290d",
+    "scb.h": "932f3a655421db5e14774a299659e9acfb3d63452bbbc1378a9b19d6cb82b4de",
+    "secrand.h": "4ea7816a7bddeca18ac2ed7287f5c71287c1f834e9e984c2c1db0b0dc04e75cf",
+    "selftest.h": "f5ef4b23eda4880640f8dcbd4787f64e7bc54a6da2a66ca8fa591384b5f1cf45",
+    "sha2.h": "d425f9361693516dbc273c702aeecfab8ffb8dc535d201e1dfb15a93de57db71",
+    "sha3.h": "c2830e122ceb0d513d210496a5b16d2dfdd244aed00f1499c86cd70c0c96163b",
+    "slhdsa.h": "58b54b794d8cc25e4b59d579995d44bb968f93851dc167275b9facc0286e62a6",
+    "socket.h": "6b114acec596ee3a8f70d9448dc65a7bfca9d34b903b788266f0afafe1e2c889",
+    "socketbase.h": "b3b6ce7488d3529be26a72a6c14b27dfa1d4e4cb89853f01890c18c14f9eaae9",
+    "socketclient.h": "c964efe1b325e48f7e79147f152eabc912c4c744c6d193277de5407810d25de5",
+    "socketflags.h": "715087a95e95afc309c537d87072548b9e5fd2232af77e5b9661ce64a3488c12",
+    "socketserver.h": "f2ba3e7095415d2e03248b84a2e7dffb484b2cbed80c78b7373b485c73570f8d",
+    "sphincsplus.h": "ee99b748d08038eb296ab7d9b93fe50a0114be640b62b1bb01dd27a0523edabf",
+    "sphincsplusbase.h": "581b9d0899cccc14d2659c22e7bff2e9424f84a5745f1f7ad813751953cbaed7",
+    "sphincsplusbase_avx2.h": "4bebc39f779ca13c0d135da61cc8255d6c9c9ab51826ccef9c63b1288e349cad",
+    "stringutils.h": "85cb0752bf65b36f229254d7301d23c363db8062858e0af1af4cd6346ba10e87",
+    "sysutils.h": "888593c3e4cfed7888c64f7a4ab96be8648d3063070a15ab134825c5ae439110",
+    "threadpool.h": "41e27066551d2bd242a2c6df75cd2d13d892f7c13d335873a37b6409e7691f65",
+    "timerex.h": "838ea84ccd7a696f1682ea524dd6bf1105ccbb30b062a7a2feabd7993c2cef2b",
+    "timestamp.h": "e55433b2f0b8ba0fa6121cb27640ffeb8f59174a9badd48e2853b658ea765877",
+    "tlsalert.h": "372a4adefb5369782ccf010aef5c3245a8521e6f785035d59a6f8a943d4c6b3c",
+    "tlscert.h": "c5d670a808a658d1df4ff81b5ba62920d79d42f98a15acdc779bc5bc04514858",
+    "tlscertx509.h": "513068cb03678444e03e8c35eba95cc2a30d844ee0cf7d0961d517fa255bc2c2",
+    "tlsclient.h": "70e9a2fb19dfef11fcac4873159ca1fde96a77b48968d4640bf7393f1764fc3b",
+    "tlscodec.h": "9a001afce54ac928ac7f274498e59c1671e00cd4dbd0e05acfd979afe685f8bf",
+    "tlsdefs.h": "a8b414b5705ae395e7dab138d44e1e303e895790dfd75a90cdcdfaf9447eb190",
+    "tlsecdsader.h": "d9352ebbaae91b28646a344bbad02b98c803d2949dd56e6d0672469f538a8d2b",
+    "tlsengine.h": "3ba871159aa445bef9db15edc0261317bfc0ee6f79fd362717db475845ee6049",
+    "tlserrors.h": "dbcaab928b92aa356a42c3df0ed5ad5718c086de3e181e0dff1a0b7276b45d71",
+    "tlsextensions.h": "ff45ebc51f0f95af3a68fcb2c4ab00909c0d536bdf03953ecc88f549fc57275f",
+    "tlsgroups.h": "f1112f798f7a96a0c12b27611ddcdfe17fa47adc97076d562e12fd4beb18ebf4",
+    "tlshandshake.h": "ba1d6989f1e8bd478b65a38ded5b81ff1aba13d351a83f4745270bb02e76d5b5",
+    "tlsio.h": "750b16b005d416fce80f57efcf709ddae7d6a26cb59474c1c03eeb100970339d",
+    "tlskeyschedule.h": "949c9ea144765fc3ef6761c376f6cc9549fe5d0b02cacd810f3fce081e6537f0",
+    "tlslimits.h": "2eb11ae40661e517bbc8587d5152da36a9d7a3b6c4ad8e0b8437ebdf78e01174",
+    "tlsrecord.h": "df703e1b0061275080865e5fa551c61f808c64f47a093a25a7506a9e295e5808",
+    "tlsserver.h": "a6601ac1c8597aae937deb408ddb57766cffdb92bde81888bb969220e670a843",
+    "tlssession.h": "aa8488d393cf0f1f25d50cee620819aba921759b45652a6c0d965295e86aa24d",
+    "tlssigalgs.h": "549e97f1170db7988f66077c66d8399b8fa0f1e799f2f6390dc5ea144f75a5e5",
+    "tlssignerdefault.h": "dea3dca12050c6b92b7ac03c718a922fb96fed493ecc9ed8dd259c77788d42aa",
+    "tlssocket.h": "acb70295ce8d70dae050d5e8e92a1cfd97301c4229e63b3f6b372210701ebe8c",
+    "tlsstate.h": "e1df18514679693ec401dc5145c7870f86234b42178f1bab8ace789b4895a537",
+    "tlstranscript.h": "8bafbcf961d06c295afa8581d233f3f1b90787295c578fab4839e952cc16ce51",
+    "tlstypes.h": "67eea3f6b77f2d70d3e0fd8a2cab8d9bb9066d18ef96b4b542d17e68e72dc4e8",
+    "transpose.h": "66dd1e3a50c1a70a5d4cbc078cf57f94baffb62864afbf7b28d77cbf4161305c",
+    "winutils.h": "684150ae23cd584bb6d7ea6ac58611f5c092853aea2b69290f1b7c693276c696",
+    "x509aia.h": "d80f608eaafa589ea736666b7a121cb0e7679eff2ff52d36bb797fc06144c2dd",
+    "x509cert.h": "0dd670b6d49980be4323f494c4cbaf364c2791c55039f1bbcd5ea6e9163f60d3",
+    "x509certwrite.h": "3866bb4c7d206919e2abe848cc144edb150dea38b496a6a21e7031f34bb4d82e",
+    "x509crl.h": "537b3e154235cbb310e738a3db68fa0af58608a7bf0b026630a959522445de1e",
+    "x509crlwrite.h": "97e530c0706d079683129bf5b0ff803e739058fdc9d6f5fcc53c968d048deb2a",
+    "x509csr.h": "a15a02202dfc48ce76aabcdad5d3d87b31e027a2c098b1d2f0bb2726d598d8c6",
+    "x509ext.h": "79914c8209a1417e6a033d1b722b9bd8be6fb2c63da0d9cf8716ee5bc270df7d",
+    "x509host.h": "964be2b584aadf7e2ae288459e41ca5dfba705b8799bf7acaff7b7ac078bcf2f",
+    "x509key.h": "e18917175d9b8c1fb564444155b0c28c4455688131f2f4f5d6a89905c5242a5d",
+    "x509keywrite.h": "fbe985efabec3ec89b625b93cc08d4d870c4631243c57ab7f830768093a2037f",
+    "x509name.h": "0433f948d9fa5ca6f213e3fcbc8a5e4a8b009354567d7697e5f63b6aca608fcd",
+    "x509ocsp.h": "dea66ffc8aa612321568ef3d90c8e1483156fb9eed8b4006c75b12a44a02501e",
+    "x509ocspinternal.h": "720795049c3a9ad9515e95a2ce047fe09377c5c69a2d64054ca0cf0e585daf3a",
+    "x509pem.h": "231e5489c92b01519132b9c15dad0c1e51879fd47d294b069fc790c8f75b826c",
+    "x509pkcs12.h": "50956afaac0a89845d35f85b8223bcf2976c0deaf76122aa9eb8914e5684c8b4",
+    "x509rev.h": "c539f9f39a8e7cf4ceeb1e04a077be6e2282ab912685021b73cab9898871cf05",
+    "x509revext.h": "81923d9bae69d96e50d6cf6c022e30a08e3d2c18369b4ed3ed4e281b58c92ada",
+    "x509sig.h": "c98868edd4352227eb8e2fd38bcb95a5a520affd8651d80d4116b34dbba252e2",
+    "x509sigver.h": "b9a3c0b40c5b60347cd2c82e59a61ea0da52aaef19f38a5adfa04772e8abc925",
+    "x509spki.h": "89d162116715b270da6ea0cada9bf55aae647dcc7f8554aa3d77b9aa407687b6",
+    "x509store.h": "c7e5698c7308c003d8ba7e4b329332bfdf04c0011050cc5f07a722720c0007f7",
+    "x509time.h": "b76b81653e6d39cf0b8373c86eeecdd4e6ad8bb0e7117a250b705fd90269d9d2",
+    "x509types.h": "d7054d00fa5621c981d494b3ef0452ac0248c895345fa2f613f2f8aa9e9379eb",
+    "x509verify.h": "536a4adc3bb666ee7d31a1505672c9dc446c6dbb3439ffc69fd882d0dd0ed987",
+    "x509wrap.h": "4b794f65e7642e93fb7595c68652cb51adc29cad28f6751521125eb37e29d8d5",
+    "x509write.h": "9d18f71ee4df777520f655de7e7ca4d1c930f7af73d216026471f00fba383f09",
+    "aes.c": "18fc660da3dde9406f0e6b5fc3c3b13ada72e16bfdd44fe6e589c052a7842adb",
+    "sha3.c": "12ea33ae5f45b668a6ba37f2c2c222821432a7f0f45f04703d3ac1d299b36edc",
+    "intutils.c": "ab8b24194b2307d08af6401b8cf3b31675d56c7ac6b62b937e57687534a31e7b",
+    "memutils.c": "b79ce8735039e068d3d38bd19e756d5c382d9c18ec255855ca91a35d1a885157",
+    "sha2.c": "6f99857137a7d4a31d8356d0b83888c95f18c44567623ed82c9c08deddd5d17e"
+  },
+  "harness_sha256": {
+    "aes_extended.c": "03ebd5f76f0b11a7ef8b76ccd39e863b40436321f3874ca24fe6979ac5e8cc32",
+    "aes_fuzz.c": "c19180541eb35e39d8ba777c8f81b3b845d6d94110ffb22abd4285f0a1276070",
+    "aes_hkdf_cbmc.c": "cde0dd2c7f4aee8a2708f6e99cb52db91c8c8a056959d784621ca8a64a5177aa",
+    "aes_timing_extended.c": "a4ca76242a6e79b433d771716a5acdc830b83acf74e283a9beb96f18b64a89b3"
+  },
+  "runner_sha256": {
+    "cbmc_retry.py": "7a6245550ef37ad838e10c6962f69375f4fa178a9e1e58b98a2e861dd136e6ba",
+    "formal_extended.py": "70917913749598dbe5cb9dae27e78d61c378ac86d553c5ce2e5339a47d36f938",
+    "generate_extended.py": "c7332cda790a859e6d02bd3f772a3a1d42f66241cbf38be41d3fdd55812f2fa6",
+    "qualify.py": "b1ec5feeff08158e35447cf9a8cef6dc44510c9b53a2569db970dfd8b96a5573",
+    "timing_extended.py": "f765bcba7ad434d35444673485b4237115f7f8e5a52ec495f366e536d6f78fa6"
+  },
+  "artifacts": {
+    "compiler-version.log": "4c2953daf52392ef002206136f9c6e64fd77adcfdb745a980a305f1e470e5840",
+    "hkdf/aes.obj": "a8a67c0ab42866fa8218c34c391fddca0cb887028e91231877fe4ef50797529b",
+    "hkdf/aes_extended.obj": "30a4bf701cb474d37dcaed5685ed5abe1978a79c9896c9720ec52ae95685c0bd",
+    "hkdf/cbc128.bin": "c19ab5367c8e4e2e3f9c8b50629871b701d671c701ef9ddf1ddb3681e15ad2a5",
+    "hkdf/cbc256.bin": "2b3a9485b6f201c9b5ff68ae1e256ceb3dff348cb82473e35d0938d4ecc0a7be",
+    "hkdf/cbcblock128.bin": "19b6dca26e899db7506350ef9aa3d406ff346d5fc3c3c26b8b56c58908973792",
+    "hkdf/cbcblock256.bin": "579401de59ec7f606cae7b3cee1dee023c2faf660b08fcce35fe8f6f6045793e",
+    "hkdf/ctrbe128.bin": "b0f9dd1ab7b3e1e00ca45bb7e8bc88aed7f0f76e56c07c5e6d8e0ee3feb7e306",
+    "hkdf/ctrbe256.bin": "34dce9b2e060d70d86c6447a06d2d5edd998bfc9d644732a68c1850c254bb7c7",
+    "hkdf/ctrle128.bin": "e85f7a6d931d77a11904377e80825f0f4a4385a31e754b3f37ba74e04dc3db3d",
+    "hkdf/ctrle256.bin": "7eb0a36ca10d48ba45f82d170315fbc4e9221dc54eab21a727fbbc3e40a7dc90",
+    "hkdf/ecb128.bin": "531af1e613dfcdbc28e19aaffe9607bec7b3a787d6886fb2f64c6aa9d3ab87ac",
+    "hkdf/ecb256.bin": "b8b340e1d62d36245a4cba9204491f79806a4e9b87587c612df229b36e4c15f4",
+    "hkdf/gcm128.bin": "9b4860673048e20ac021beea4175d5dc9e2b9d5f5b1cb12656e0bd32adc769ca",
+    "hkdf/gcm256.bin": "73ae91beafc0ace0384c0718b2f2905d0aa1ab88b00ec630649ba0432ab6cf5e",
+    "hkdf/hba256.bin": "2bc9b787ce2aac8dbcd3a1c55b2504ee3530c40bbcc5a7da88e571048952059a",
+    "hkdf/intutils.obj": "85e5dc6eceae1162929e24f8ac2071c848bcf8b8f1b808b835c8cc588428dce2",
+    "hkdf/memutils.obj": "15a098539915899f8a370ffd7b2c1625da0c3c59e0015e7b15c1d953f16cfd04",
+    "hkdf/reference.log": "f6c6d870855cfe3f54cea865dd0eac09ce7764d2de125dfa4a152c2dbee94a54",
+    "hkdf/release-build.log": "50d4aa92160b1ed45d2178415215206ba3a09eea36e023ea42192f7dfb2ba9ba",
+    "hkdf/release-disassembly.log": "94072222dc61e715e5c724c94e281fbc4d11c53faa13c74068fa31e14d792c1d",
+    "hkdf/release-run.log": "61854cf390479c5769af8895bffe56b6271251985133335fd79a7b51e41e4330",
+    "hkdf/release.exe": "e35d4a6d77b0f71950d2e5d9476bc0f067268c5dea40449b6ba73b3e55765525",
+    "hkdf/sanitizer-build.log": "50d4aa92160b1ed45d2178415215206ba3a09eea36e023ea42192f7dfb2ba9ba",
+    "hkdf/sanitizer-run.log": "61854cf390479c5769af8895bffe56b6271251985133335fd79a7b51e41e4330",
+    "hkdf/sanitizer.exe": "d6b2f6630011abecc9ffd19ef3f1ae26d7287eb56a1cb29cd2dba8338ea0a1f2",
+    "hkdf/sanitizer.pdb": "8f106d005d02c1378768512b0615223a2bbb9c391281fb7d96158d6b98b1cf85",
+    "hkdf/sha2.obj": "706bac28ab7885caf6cc18805689d768ef887d11cd5b1574f13eb25b708af3d1",
+    "hkdf/vc140.pdb": "48a189904b4c83d862a448f5c37f451b3b299d3c39f9a5f7feb4994ff86856b6",
+    "kmac/aes.obj": "419844fe6f1943843351d67e6dbb260f1f8df2912c8496c328af03218b276af2",
+    "kmac/aes_extended.obj": "0dd2f625d48e7a00a830b984bf528ad320c9b74687f9cdc671170353f804f530",
+    "kmac/cbc128.bin": "c19ab5367c8e4e2e3f9c8b50629871b701d671c701ef9ddf1ddb3681e15ad2a5",
+    "kmac/cbc256.bin": "2b3a9485b6f201c9b5ff68ae1e256ceb3dff348cb82473e35d0938d4ecc0a7be",
+    "kmac/cbcblock128.bin": "19b6dca26e899db7506350ef9aa3d406ff346d5fc3c3c26b8b56c58908973792",
+    "kmac/cbcblock256.bin": "579401de59ec7f606cae7b3cee1dee023c2faf660b08fcce35fe8f6f6045793e",
+    "kmac/ctrbe128.bin": "b0f9dd1ab7b3e1e00ca45bb7e8bc88aed7f0f76e56c07c5e6d8e0ee3feb7e306",
+    "kmac/ctrbe256.bin": "34dce9b2e060d70d86c6447a06d2d5edd998bfc9d644732a68c1850c254bb7c7",
+    "kmac/ctrle128.bin": "e85f7a6d931d77a11904377e80825f0f4a4385a31e754b3f37ba74e04dc3db3d",
+    "kmac/ctrle256.bin": "7eb0a36ca10d48ba45f82d170315fbc4e9221dc54eab21a727fbbc3e40a7dc90",
+    "kmac/ecb128.bin": "531af1e613dfcdbc28e19aaffe9607bec7b3a787d6886fb2f64c6aa9d3ab87ac",
+    "kmac/ecb256.bin": "b8b340e1d62d36245a4cba9204491f79806a4e9b87587c612df229b36e4c15f4",
+    "kmac/gcm128.bin": "9b4860673048e20ac021beea4175d5dc9e2b9d5f5b1cb12656e0bd32adc769ca",
+    "kmac/gcm256.bin": "73ae91beafc0ace0384c0718b2f2905d0aa1ab88b00ec630649ba0432ab6cf5e",
+    "kmac/hba256.bin": "8180073328fe4438c59843c56ea32614741a66f92e6f6216abc7e6a42905933e",
+    "kmac/intutils.obj": "e640436681468298a86953afcde21deb63ea8875afd4a63f361b4adabc33d751",
+    "kmac/memutils.obj": "74a7bfd8076b3a15d9cae4b25a790c6d9f1438b0cf7cc54242f960d6f64fa19c",
+    "kmac/reference.log": "fe84a7de7523a26ddd077cb10f5402136aaf3cad6402dc5676483a6a615a36c1",
+    "kmac/release-build.log": "685094872273f1b0ece3add6643aac0e26e97c235464467c669dfac3a93efb26",
+    "kmac/release-disassembly.log": "a1ba2754a35274f56077e3b895ce2a6d77b70dfc12ce4f025cfaad5f5f860518",
+    "kmac/release-run.log": "f1950321247f249a845330eea873d022c81b0ce1f95532cc16fb5333bd660a68",
+    "kmac/release.exe": "51fba9f46daf99a148aa791b345c182fc0e43be643135dbe2efcc22027fcd3ab",
+    "kmac/sanitizer-build.log": "685094872273f1b0ece3add6643aac0e26e97c235464467c669dfac3a93efb26",
+    "kmac/sanitizer-run.log": "f1950321247f249a845330eea873d022c81b0ce1f95532cc16fb5333bd660a68",
+    "kmac/sanitizer.exe": "ba08d92671f99b0c2a5c23757e4d87eff4ac3c85f861352e5aa2a1437a2fcbdd",
+    "kmac/sanitizer.pdb": "fc644a0bf0e5c86f5050aba0815ccab2a79df200ad00f271c17c117d7e8dd511",
+    "kmac/sha3.obj": "bae079e9f90fe9a57c48eacecac421a7be078578f920462054dffa3d112562b6",
+    "kmac/vc140.pdb": "7243c37731122776798b21004262e6f304575bfae58d2cde13d17a635ea0ea4c",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

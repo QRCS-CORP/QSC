@@ -1,0 +1,34 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000007bf0 <qsc_aes_gcm128_encrypt>:
+    7bf0:	f3 0f 1e fa          	endbr64
+    7bf4:	48 85 ff             	test   %rdi,%rdi
+    7bf7:	74 2d                	je     7c26 <qsc_aes_gcm128_encrypt+0x36>
+    7bf9:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    7c01:	74 23                	je     7c26 <qsc_aes_gcm128_encrypt+0x36>
+    7c03:	48 85 f6             	test   %rsi,%rsi
+    7c06:	74 1e                	je     7c26 <qsc_aes_gcm128_encrypt+0x36>
+    7c08:	48 85 d2             	test   %rdx,%rdx
+    7c0b:	74 19                	je     7c26 <qsc_aes_gcm128_encrypt+0x36>
+    7c0d:	48 83 bf 50 02 00 00 00 	cmpq   $0x0,0x250(%rdi)
+    7c15:	75 0f                	jne    7c26 <qsc_aes_gcm128_encrypt+0x36>
+    7c17:	48 b8 e0 ff ff ff 0f 00 00 00 	movabs $0xfffffffe0,%rax
+    7c21:	48 39 c8             	cmp    %rcx,%rax
+    7c24:	73 0a                	jae    7c30 <qsc_aes_gcm128_encrypt+0x40>
+    7c26:	c3                   	ret
+    7c27:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+    7c30:	e9 7b dc ff ff       	jmp    58b0 <qsc_aes_gcm128_encrypt.part.0>
+
+Disassembly of section .fini:

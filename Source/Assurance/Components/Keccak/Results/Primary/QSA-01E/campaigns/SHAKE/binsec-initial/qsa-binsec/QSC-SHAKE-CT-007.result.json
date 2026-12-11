@@ -1,0 +1,11 @@
+{
+  "id": "QSC-SHAKE-CT-007",
+  "entry": "qsa_ct_incremental",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-SHAKE-CT-007.ini",
+  "log": "QSC-SHAKE-CT-007.log",
+  "stats": "QSC-SHAKE-CT-007.toml"
+}

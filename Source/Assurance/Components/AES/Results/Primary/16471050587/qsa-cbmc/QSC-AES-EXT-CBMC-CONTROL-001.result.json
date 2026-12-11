@@ -1,0 +1,44 @@
+{
+  "id": "QSC-AES-EXT-CBMC-CONTROL-001",
+  "entry": "qsa_cbmc_positive",
+  "expected": "counterexample",
+  "status": "control_qualified",
+  "exit_code": 10,
+  "execution_status": "exited",
+  "log": "QSC-AES-EXT-CBMC-CONTROL-001.log",
+  "stderr": "QSC-AES-EXT-CBMC-CONTROL-001.stderr",
+  "unwind": 520,
+  "unwindset": {},
+  "property_count": 13967,
+  "successful_properties": 13966,
+  "failed_properties": 1,
+  "other_properties": 0,
+  "tool_status": [
+    "FAILURE"
+  ],
+  "missing_required_properties": [],
+  "failed_property_details": [
+    {
+      "property": "qsa_cbmc_positive.assertion.1",
+      "description": "positive control must fail",
+      "sourceLocation": {
+        "comment": "positive control must fail",
+        "file": "/home/runner/work/QSC/QSC/Assurance/Extensions/AES/aes_hkdf_cbmc.c",
+        "function": "qsa_cbmc_positive",
+        "line": "69",
+        "pragma": [
+          "checked:bounds-check",
+          "checked:pointer-check",
+          "checked:div-by-zero-check",
+          "checked:signed-overflow-check",
+          "checked:pointer-overflow-check",
+          "checked:undefined-shift-check",
+          "checked:pointer-primitive-check"
+        ],
+        "propertyClass": "assertion",
+        "propertyId": "qsa_cbmc_positive.assertion.1",
+        "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "baseline_workflow_run": 48143058050,
+  "baseline_artifact": 16207651304,
+  "profile": "Assurance/Components/SHA3/profile.json",
+  "static_sources": [
+    "sha3.c"
+  ],
+  "coverage_source": "sha3.c",
+  "coverage_symbols": [
+    "qsc_keccak_permute_p1600c",
+    "qsc_keccak_permute_p1600u",
+    "qsc_keccak_permute",
+    "qsc_keccak_initialize_state",
+    "qsc_keccak_dispose",
+    "qsc_keccak_absorb",
+    "qsc_keccak_squeezeblocks",
+    "qsc_keccak_update",
+    "qsc_sha3_compute128",
+    "qsc_sha3_compute256",
+    "qsc_sha3_compute512",
+    "qsc_sha3_initialize",
+    "qsc_sha3_update",
+    "qsc_sha3_finalize"
+  ],
+  "binary_symbols": [
+    "qsc_keccak_permute_p1600c",
+    "qsc_keccak_permute_p1600u",
+    "qsc_keccak_permute",
+    "qsc_sha3_compute128",
+    "qsc_sha3_compute256",
+    "qsc_sha3_compute512",
+    "qsc_sha3_update",
+    "qsc_sha3_finalize",
+    "qsc_keccak_dispose",
+    "qsc_memutils_secure_erase"
+  ],
+  "pending": []
+}

@@ -1,0 +1,105 @@
+
+/home/runner/work/_temp/qsa-extended-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000097e0 <qsc_sha3_compute512>:
+    97e0:	f3 0f 1e fa          	endbr64
+    97e4:	41 56                	push   %r14
+    97e6:	41 55                	push   %r13
+    97e8:	41 54                	push   %r12
+    97ea:	55                   	push   %rbp
+    97eb:	53                   	push   %rbx
+    97ec:	48 81 ec f0 01 00 00 	sub    $0x1f0,%rsp
+    97f3:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    97fc:	48 89 84 24 e8 01 00 00 	mov    %rax,0x1e8(%rsp)
+    9804:	31 c0                	xor    %eax,%eax
+    9806:	48 85 ff             	test   %rdi,%rdi
+    9809:	0f 84 3a 01 00 00    	je     9949 <qsc_sha3_compute512+0x169>
+    980f:	48 89 f5             	mov    %rsi,%rbp
+    9812:	48 85 f6             	test   %rsi,%rsi
+    9815:	0f 84 2e 01 00 00    	je     9949 <qsc_sha3_compute512+0x169>
+    981b:	48 89 fb             	mov    %rdi,%rbx
+    981e:	49 89 d4             	mov    %rdx,%r12
+    9821:	48 81 fa 00 01 00 00 	cmp    $0x100,%rdx
+    9828:	77 46                	ja     9870 <qsc_sha3_compute512+0x90>
+    982a:	48 8b 84 24 e8 01 00 00 	mov    0x1e8(%rsp),%rax
+    9832:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    983b:	0f 85 2b 01 00 00    	jne    996c <qsc_sha3_compute512+0x18c>
+    9841:	48 81 c4 f0 01 00 00 	add    $0x1f0,%rsp
+    9848:	48 89 d1             	mov    %rdx,%rcx
+    984b:	48 89 f2             	mov    %rsi,%rdx
+    984e:	41 b9 06 00 00 00    	mov    $0x6,%r9d
+    9854:	5b                   	pop    %rbx
+    9855:	41 b8 48 00 00 00    	mov    $0x48,%r8d
+    985b:	5d                   	pop    %rbp
+    985c:	be 40 00 00 00       	mov    $0x40,%esi
+    9861:	41 5c                	pop    %r12
+    9863:	41 5d                	pop    %r13
+    9865:	41 5e                	pop    %r14
+    9867:	e9 24 8a ff ff       	jmp    2290 <keccak_oneshot>
+    986c:	0f 1f 40 00          	nopl   0x0(%rax)
+    9870:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    9874:	be c8 00 00 00       	mov    $0xc8,%esi
+    9879:	48 89 e7             	mov    %rsp,%rdi
+    987c:	48 c7 84 24 e0 01 00 00 00 00 00 00 	movq   $0x0,0x1e0(%rsp)
+    9888:	4c 8d b4 24 c8 00 00 00 	lea    0xc8(%rsp),%r14
+    9890:	0f 29 84 24 a0 01 00 00 	movaps %xmm0,0x1a0(%rsp)
+    9898:	0f 29 84 24 b0 01 00 00 	movaps %xmm0,0x1b0(%rsp)
+    98a0:	0f 29 84 24 c0 01 00 00 	movaps %xmm0,0x1c0(%rsp)
+    98a8:	0f 29 84 24 d0 01 00 00 	movaps %xmm0,0x1d0(%rsp)
+    98b0:	e8 ab 4f 00 00       	call   e860 <qsc_memutils_secure_erase>
+    98b5:	be c8 00 00 00       	mov    $0xc8,%esi
+    98ba:	4c 89 f7             	mov    %r14,%rdi
+    98bd:	e8 9e 4f 00 00       	call   e860 <qsc_memutils_secure_erase>
+    98c2:	4c 89 e1             	mov    %r12,%rcx
+    98c5:	48 89 ea             	mov    %rbp,%rdx
+    98c8:	be 48 00 00 00       	mov    $0x48,%esi
+    98cd:	41 b9 18 00 00 00    	mov    $0x18,%r9d
+    98d3:	41 b8 06 00 00 00    	mov    $0x6,%r8d
+    98d9:	48 89 e7             	mov    %rsp,%rdi
+    98dc:	48 c7 84 24 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rsp)
+    98e8:	e8 e3 92 ff ff       	call   2bd0 <qsc_keccak_absorb>
+    98ed:	48 8d ac 24 a0 01 00 00 	lea    0x1a0(%rsp),%rbp
+    98f5:	be 18 00 00 00       	mov    $0x18,%esi
+    98fa:	48 89 e7             	mov    %rsp,%rdi
+    98fd:	e8 3e 80 ff ff       	call   1940 <qsc_keccak_permute_p1600c.part.0>
+    9902:	ba 48 00 00 00       	mov    $0x48,%edx
+    9907:	48 89 e6             	mov    %rsp,%rsi
+    990a:	48 89 ef             	mov    %rbp,%rdi
+    990d:	e8 0e 45 00 00       	call   de20 <qsc_memutils_copy>
+    9912:	ba 40 00 00 00       	mov    $0x40,%edx
+    9917:	48 89 ee             	mov    %rbp,%rsi
+    991a:	48 89 df             	mov    %rbx,%rdi
+    991d:	e8 fe 44 00 00       	call   de20 <qsc_memutils_copy>
+    9922:	be 48 00 00 00       	mov    $0x48,%esi
+    9927:	48 89 ef             	mov    %rbp,%rdi
+    992a:	e8 31 4f 00 00       	call   e860 <qsc_memutils_secure_erase>
+    992f:	be c8 00 00 00       	mov    $0xc8,%esi
+    9934:	48 89 e7             	mov    %rsp,%rdi
+    9937:	e8 24 4f 00 00       	call   e860 <qsc_memutils_secure_erase>
+    993c:	be c8 00 00 00       	mov    $0xc8,%esi
+    9941:	4c 89 f7             	mov    %r14,%rdi
+    9944:	e8 17 4f 00 00       	call   e860 <qsc_memutils_secure_erase>
+    9949:	48 8b 84 24 e8 01 00 00 	mov    0x1e8(%rsp),%rax
+    9951:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    995a:	75 10                	jne    996c <qsc_sha3_compute512+0x18c>
+    995c:	48 81 c4 f0 01 00 00 	add    $0x1f0,%rsp
+    9963:	5b                   	pop    %rbx
+    9964:	5d                   	pop    %rbp
+    9965:	41 5c                	pop    %r12
+    9967:	41 5d                	pop    %r13
+    9969:	41 5e                	pop    %r14
+    996b:	c3                   	ret
+    996c:	e8 af 78 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

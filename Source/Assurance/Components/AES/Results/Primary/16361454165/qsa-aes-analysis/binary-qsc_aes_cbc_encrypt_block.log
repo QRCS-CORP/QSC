@@ -1,0 +1,50 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000006930 <qsc_aes_cbc_encrypt_block>:
+    6930:	f3 0f 1e fa          	endbr64
+    6934:	48 85 ff             	test   %rdi,%rdi
+    6937:	74 77                	je     69b0 <qsc_aes_cbc_encrypt_block+0x80>
+    6939:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    6941:	74 6d                	je     69b0 <qsc_aes_cbc_encrypt_block+0x80>
+    6943:	48 8b 8f 00 02 00 00 	mov    0x200(%rdi),%rcx
+    694a:	48 85 c9             	test   %rcx,%rcx
+    694d:	74 61                	je     69b0 <qsc_aes_cbc_encrypt_block+0x80>
+    694f:	48 85 d2             	test   %rdx,%rdx
+    6952:	74 5c                	je     69b0 <qsc_aes_cbc_encrypt_block+0x80>
+    6954:	48 85 f6             	test   %rsi,%rsi
+    6957:	74 57                	je     69b0 <qsc_aes_cbc_encrypt_block+0x80>
+    6959:	48 83 ec 18          	sub    $0x18,%rsp
+    695d:	31 c0                	xor    %eax,%eax
+    695f:	90                   	nop
+    6960:	44 0f b6 04 02       	movzbl (%rdx,%rax,1),%r8d
+    6965:	44 30 04 01          	xor    %r8b,(%rcx,%rax,1)
+    6969:	48 83 c0 01          	add    $0x1,%rax
+    696d:	48 8b 8f 00 02 00 00 	mov    0x200(%rdi),%rcx
+    6974:	48 83 f8 10          	cmp    $0x10,%rax
+    6978:	75 e6                	jne    6960 <qsc_aes_cbc_encrypt_block+0x30>
+    697a:	48 89 ca             	mov    %rcx,%rdx
+    697d:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    6982:	48 89 3c 24          	mov    %rdi,(%rsp)
+    6986:	e8 d5 cb ff ff       	call   3560 <aes_encrypt_block>
+    698b:	48 8b 3c 24          	mov    (%rsp),%rdi
+    698f:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    6994:	ba 10 00 00 00       	mov    $0x10,%edx
+    6999:	48 8b bf 00 02 00 00 	mov    0x200(%rdi),%rdi
+    69a0:	48 83 c4 18          	add    $0x18,%rsp
+    69a4:	e9 f7 de 00 00       	jmp    148a0 <qsc_memutils_copy>
+    69a9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    69b0:	c3                   	ret
+
+Disassembly of section .fini:

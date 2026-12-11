@@ -1,0 +1,11 @@
+{
+  "id": "QSC-SHAKE-CT-CONTROL-002",
+  "entry": "qsa_ct_negative",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "script": "QSC-SHAKE-CT-CONTROL-002.ini",
+  "log": "QSC-SHAKE-CT-CONTROL-002.log",
+  "stats": "QSC-SHAKE-CT-CONTROL-002.toml"
+}

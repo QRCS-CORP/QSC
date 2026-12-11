@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "profile": "Assurance/Components/SHAKE/profile.json",
+  "harness": "Assurance/Components/SHAKE/Harness/shake_timing.c",
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48213855678,
+  "prior_artifact": "qsa01b-gcc-scalar-48213855678-1",
+  "prior_artifact_id": 16240094863,
+  "binary_symbols": [
+    "qsc_shake128_compute",
+    "qsc_shake256_compute",
+    "qsc_shake512_compute",
+    "qsc_shake_initialize",
+    "qsc_shake_squeezeblocks",
+    "qsc_keccak_incremental_absorb",
+    "qsc_keccak_incremental_finalize",
+    "qsc_keccak_incremental_squeeze",
+    "qsc_shake_128x4",
+    "qsc_shake_128x8",
+    "qsc_shake_256x4",
+    "qsc_shake_256x8",
+    "qsc_shake_512x4",
+    "qsc_shake_512x8"
+  ],
+  "optional_binary_prefixes": [
+    "keccak_oneshot",
+    "keccak_fast_absorb",
+    "keccak_parameters_valid",
+    "qsc_keccak_absorb",
+    "qsc_keccak_squeezeblocks",
+    "qsc_memutils_copy",
+    "qsc_memutils_secure_erase"
+  ],
+  "tests": [
+    {
+      "id": "QSC-SHAKE-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-001",
+      "target": 2,
+      "name": "SHAKE128, input 32, output 32"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-002",
+      "target": 3,
+      "name": "SHAKE128, input 257, output 337"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-003",
+      "target": 4,
+      "name": "SHAKE256, input 32, output 32"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-004",
+      "target": 5,
+      "name": "SHAKE256, input 257, output 273"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-005",
+      "target": 6,
+      "name": "SHAKE512, input 32, output 32"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-006",
+      "target": 7,
+      "name": "SHAKE512, input 257, output 145"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-007",
+      "target": 8,
+      "name": "Fragmented SHAKE256, input 17, output 137"
+    }
+  ],
+  "raw_batch_size": 49999,
+  "maximum_batches": 21,
+  "threshold": 10,
+  "pending": [
+    "binary_review",
+    "publication"
+  ]
+}

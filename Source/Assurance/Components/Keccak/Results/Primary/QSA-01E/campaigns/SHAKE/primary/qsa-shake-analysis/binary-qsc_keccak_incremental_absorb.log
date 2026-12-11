@@ -1,0 +1,213 @@
+
+/home/runner/work/_temp/qsa-shake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000026a0 <qsc_keccak_incremental_absorb>:
+    26a0:	f3 0f 1e fa          	endbr64
+    26a4:	41 57                	push   %r15
+    26a6:	41 56                	push   %r14
+    26a8:	41 55                	push   %r13
+    26aa:	41 54                	push   %r12
+    26ac:	55                   	push   %rbp
+    26ad:	53                   	push   %rbx
+    26ae:	48 83 ec 18          	sub    $0x18,%rsp
+    26b2:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    26bb:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    26c0:	31 c0                	xor    %eax,%eax
+    26c2:	49 89 e6             	mov    %rsp,%r14
+    26c5:	48 c7 04 24 00 00 00 00 	movq   $0x0,(%rsp)
+    26cd:	48 85 ff             	test   %rdi,%rdi
+    26d0:	74 1a                	je     26ec <qsc_keccak_incremental_absorb+0x4c>
+    26d2:	48 89 d5             	mov    %rdx,%rbp
+    26d5:	48 85 d2             	test   %rdx,%rdx
+    26d8:	74 12                	je     26ec <qsc_keccak_incremental_absorb+0x4c>
+    26da:	41 89 f5             	mov    %esi,%r13d
+    26dd:	41 89 f4             	mov    %esi,%r12d
+    26e0:	49 8d 45 ff          	lea    -0x1(%r13),%rax
+    26e4:	48 3d c7 00 00 00    	cmp    $0xc7,%rax
+    26ea:	76 34                	jbe    2720 <qsc_keccak_incremental_absorb+0x80>
+    26ec:	be 08 00 00 00       	mov    $0x8,%esi
+    26f1:	4c 89 f7             	mov    %r14,%rdi
+    26f4:	e8 a7 c3 00 00       	call   eaa0 <qsc_memutils_secure_erase>
+    26f9:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    26fe:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    2707:	0f 85 b7 02 00 00    	jne    29c4 <qsc_keccak_incremental_absorb+0x324>
+    270d:	48 83 c4 18          	add    $0x18,%rsp
+    2711:	5b                   	pop    %rbx
+    2712:	5d                   	pop    %rbp
+    2713:	41 5c                	pop    %r12
+    2715:	41 5d                	pop    %r13
+    2717:	41 5e                	pop    %r14
+    2719:	41 5f                	pop    %r15
+    271b:	c3                   	ret
+    271c:	0f 1f 40 00          	nopl   0x0(%rax)
+    2720:	40 f6 c6 07          	test   $0x7,%sil
+    2724:	75 c6                	jne    26ec <qsc_keccak_incremental_absorb+0x4c>
+    2726:	4c 8b 87 90 01 00 00 	mov    0x190(%rdi),%r8
+    272d:	48 89 fb             	mov    %rdi,%rbx
+    2730:	4c 89 c2             	mov    %r8,%rdx
+    2733:	4d 39 e8             	cmp    %r13,%r8
+    2736:	73 b4                	jae    26ec <qsc_keccak_incremental_absorb+0x4c>
+    2738:	4c 89 c0             	mov    %r8,%rax
+    273b:	49 89 cf             	mov    %rcx,%r15
+    273e:	83 e0 07             	and    $0x7,%eax
+    2741:	0f 84 bc 00 00 00    	je     2803 <qsc_keccak_incremental_absorb+0x163>
+    2747:	48 85 c9             	test   %rcx,%rcx
+    274a:	0f 84 21 01 00 00    	je     2871 <qsc_keccak_incremental_absorb+0x1d1>
+    2750:	49 29 c0             	sub    %rax,%r8
+    2753:	eb 30                	jmp    2785 <qsc_keccak_incremental_absorb+0xe5>
+    2755:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2760:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    276b:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2776:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+    2780:	4d 85 ff             	test   %r15,%r15
+    2783:	74 25                	je     27aa <qsc_keccak_incremental_absorb+0x10a>
+    2785:	0f b6 55 00          	movzbl 0x0(%rbp),%edx
+    2789:	49 83 ef 01          	sub    $0x1,%r15
+    278d:	48 83 c5 01          	add    $0x1,%rbp
+    2791:	41 88 14 06          	mov    %dl,(%r14,%rax,1)
+    2795:	48 83 c0 01          	add    $0x1,%rax
+    2799:	4a 8d 14 00          	lea    (%rax,%r8,1),%rdx
+    279d:	48 89 93 90 01 00 00 	mov    %rdx,0x190(%rbx)
+    27a4:	48 83 f8 08          	cmp    $0x8,%rax
+    27a8:	75 d6                	jne    2780 <qsc_keccak_incremental_absorb+0xe0>
+    27aa:	0f b6 44 24 01       	movzbl 0x1(%rsp),%eax
+    27af:	0f b6 4c 24 02       	movzbl 0x2(%rsp),%ecx
+    27b4:	49 c1 e8 03          	shr    $0x3,%r8
+    27b8:	48 c1 e1 10          	shl    $0x10,%rcx
+    27bc:	48 c1 e0 08          	shl    $0x8,%rax
+    27c0:	48 09 c8             	or     %rcx,%rax
+    27c3:	0f b6 4c 24 03       	movzbl 0x3(%rsp),%ecx
+    27c8:	48 c1 e1 18          	shl    $0x18,%rcx
+    27cc:	48 09 c8             	or     %rcx,%rax
+    27cf:	0f b6 4c 24 04       	movzbl 0x4(%rsp),%ecx
+    27d4:	48 c1 e1 20          	shl    $0x20,%rcx
+    27d8:	48 09 c8             	or     %rcx,%rax
+    27db:	0f b6 4c 24 05       	movzbl 0x5(%rsp),%ecx
+    27e0:	48 c1 e1 28          	shl    $0x28,%rcx
+    27e4:	48 09 c8             	or     %rcx,%rax
+    27e7:	0f b6 4c 24 06       	movzbl 0x6(%rsp),%ecx
+    27ec:	48 c1 e1 30          	shl    $0x30,%rcx
+    27f0:	48 09 c8             	or     %rcx,%rax
+    27f3:	0f b6 4c 24 07       	movzbl 0x7(%rsp),%ecx
+    27f8:	48 c1 e1 38          	shl    $0x38,%rcx
+    27fc:	48 09 c8             	or     %rcx,%rax
+    27ff:	4a 31 04 c3          	xor    %rax,(%rbx,%r8,8)
+    2803:	48 85 d2             	test   %rdx,%rdx
+    2806:	0f 85 10 01 00 00    	jne    291c <qsc_keccak_incremental_absorb+0x27c>
+    280c:	41 c1 ec 03          	shr    $0x3,%r12d
+    2810:	4d 39 ef             	cmp    %r13,%r15
+    2813:	72 55                	jb     286a <qsc_keccak_incremental_absorb+0x1ca>
+    2815:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2820:	31 c0                	xor    %eax,%eax
+    2822:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    282d:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2838:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    2840:	48 8b 54 c5 00       	mov    0x0(%rbp,%rax,8),%rdx
+    2845:	48 31 14 c3          	xor    %rdx,(%rbx,%rax,8)
+    2849:	48 83 c0 01          	add    $0x1,%rax
+    284d:	4c 39 e0             	cmp    %r12,%rax
+    2850:	75 ee                	jne    2840 <qsc_keccak_incremental_absorb+0x1a0>
+    2852:	4d 29 ef             	sub    %r13,%r15
+    2855:	be 18 00 00 00       	mov    $0x18,%esi
+    285a:	48 89 df             	mov    %rbx,%rdi
+    285d:	4c 01 ed             	add    %r13,%rbp
+    2860:	e8 1b f3 ff ff       	call   1b80 <qsc_keccak_permute_p1600c.part.0>
+    2865:	4d 39 ef             	cmp    %r13,%r15
+    2868:	73 b6                	jae    2820 <qsc_keccak_incremental_absorb+0x180>
+    286a:	4c 8b 83 90 01 00 00 	mov    0x190(%rbx),%r8
+    2871:	4c 89 fe             	mov    %r15,%rsi
+    2874:	48 c1 ee 03          	shr    $0x3,%rsi
+    2878:	0f 84 1a 01 00 00    	je     2998 <qsc_keccak_incremental_absorb+0x2f8>
+    287e:	4c 89 c0             	mov    %r8,%rax
+    2881:	31 d2                	xor    %edx,%edx
+    2883:	48 83 e0 f8          	and    $0xfffffffffffffff8,%rax
+    2887:	48 01 d8             	add    %rbx,%rax
+    288a:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    2895:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    28a0:	48 8b 4c d5 00       	mov    0x0(%rbp,%rdx,8),%rcx
+    28a5:	48 31 0c d0          	xor    %rcx,(%rax,%rdx,8)
+    28a9:	48 83 c2 01          	add    $0x1,%rdx
+    28ad:	48 39 f2             	cmp    %rsi,%rdx
+    28b0:	75 ee                	jne    28a0 <qsc_keccak_incremental_absorb+0x200>
+    28b2:	48 c1 e6 03          	shl    $0x3,%rsi
+    28b6:	4c 89 f8             	mov    %r15,%rax
+    28b9:	4a 8d 14 06          	lea    (%rsi,%r8,1),%rdx
+    28bd:	48 29 f0             	sub    %rsi,%rax
+    28c0:	48 89 93 90 01 00 00 	mov    %rdx,0x190(%rbx)
+    28c7:	48 85 c0             	test   %rax,%rax
+    28ca:	0f 84 1c fe ff ff    	je     26ec <qsc_keccak_incremental_absorb+0x4c>
+    28d0:	48 c7 04 24 00 00 00 00 	movq   $0x0,(%rsp)
+    28d8:	48 01 ee             	add    %rbp,%rsi
+    28db:	48 83 f8 08          	cmp    $0x8,%rax
+    28df:	0f 83 96 00 00 00    	jae    297b <qsc_keccak_incremental_absorb+0x2db>
+    28e5:	a8 04                	test   $0x4,%al
+    28e7:	0f 85 b6 00 00 00    	jne    29a3 <qsc_keccak_incremental_absorb+0x303>
+    28ed:	48 85 c0             	test   %rax,%rax
+    28f0:	74 0e                	je     2900 <qsc_keccak_incremental_absorb+0x260>
+    28f2:	0f b6 0e             	movzbl (%rsi),%ecx
+    28f5:	88 0c 24             	mov    %cl,(%rsp)
+    28f8:	a8 02                	test   $0x2,%al
+    28fa:	0f 85 b5 00 00 00    	jne    29b5 <qsc_keccak_incremental_absorb+0x315>
+    2900:	48 c1 ea 03          	shr    $0x3,%rdx
+    2904:	48 8b 04 24          	mov    (%rsp),%rax
+    2908:	48 31 04 d3          	xor    %rax,(%rbx,%rdx,8)
+    290c:	4b 8d 04 07          	lea    (%r15,%r8,1),%rax
+    2910:	48 89 83 90 01 00 00 	mov    %rax,0x190(%rbx)
+    2917:	e9 d0 fd ff ff       	jmp    26ec <qsc_keccak_incremental_absorb+0x4c>
+    291c:	4d 89 e8             	mov    %r13,%r8
+    291f:	49 29 d0             	sub    %rdx,%r8
+    2922:	4d 39 c7             	cmp    %r8,%r15
+    2925:	0f 82 e1 fe ff ff    	jb     280c <qsc_keccak_incremental_absorb+0x16c>
+    292b:	4c 89 c7             	mov    %r8,%rdi
+    292e:	48 c1 ef 03          	shr    $0x3,%rdi
+    2932:	74 1e                	je     2952 <qsc_keccak_incremental_absorb+0x2b2>
+    2934:	48 89 d1             	mov    %rdx,%rcx
+    2937:	31 c0                	xor    %eax,%eax
+    2939:	48 83 e1 f8          	and    $0xfffffffffffffff8,%rcx
+    293d:	48 01 d9             	add    %rbx,%rcx
+    2940:	48 8b 74 c5 00       	mov    0x0(%rbp,%rax,8),%rsi
+    2945:	48 31 34 c1          	xor    %rsi,(%rcx,%rax,8)
+    2949:	48 83 c0 01          	add    $0x1,%rax
+    294d:	48 39 f8             	cmp    %rdi,%rax
+    2950:	75 ee                	jne    2940 <qsc_keccak_incremental_absorb+0x2a0>
+    2952:	4c 01 fa             	add    %r15,%rdx
+    2955:	be 18 00 00 00       	mov    $0x18,%esi
+    295a:	48 89 df             	mov    %rbx,%rdi
+    295d:	4c 01 c5             	add    %r8,%rbp
+    2960:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    296b:	4c 29 ea             	sub    %r13,%rdx
+    296e:	49 89 d7             	mov    %rdx,%r15
+    2971:	e8 0a f2 ff ff       	call   1b80 <qsc_keccak_permute_p1600c.part.0>
+    2976:	e9 91 fe ff ff       	jmp    280c <qsc_keccak_incremental_absorb+0x16c>
+    297b:	48 8b 4c 06 f8       	mov    -0x8(%rsi,%rax,1),%rcx
+    2980:	4c 89 f7             	mov    %r14,%rdi
+    2983:	48 89 4c 04 f8       	mov    %rcx,-0x8(%rsp,%rax,1)
+    2988:	48 8d 48 ff          	lea    -0x1(%rax),%rcx
+    298c:	48 c1 e9 03          	shr    $0x3,%rcx
+    2990:	f3 48 a5             	rep movsq %ds:(%rsi),%es:(%rdi)
+    2993:	e9 68 ff ff ff       	jmp    2900 <qsc_keccak_incremental_absorb+0x260>
+    2998:	4c 89 f8             	mov    %r15,%rax
+    299b:	4c 89 c2             	mov    %r8,%rdx
+    299e:	e9 1d ff ff ff       	jmp    28c0 <qsc_keccak_incremental_absorb+0x220>
+    29a3:	8b 0e                	mov    (%rsi),%ecx
+    29a5:	89 0c 24             	mov    %ecx,(%rsp)
+    29a8:	8b 4c 06 fc          	mov    -0x4(%rsi,%rax,1),%ecx
+    29ac:	89 4c 04 fc          	mov    %ecx,-0x4(%rsp,%rax,1)
+    29b0:	e9 4b ff ff ff       	jmp    2900 <qsc_keccak_incremental_absorb+0x260>
+    29b5:	0f b7 4c 06 fe       	movzwl -0x2(%rsi,%rax,1),%ecx
+    29ba:	66 89 4c 04 fe       	mov    %cx,-0x2(%rsp,%rax,1)
+    29bf:	e9 3c ff ff ff       	jmp    2900 <qsc_keccak_incremental_absorb+0x260>
+    29c4:	e8 57 e8 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "SHA3-QSC-SHA3-BINARY-001",
+      "subject_id": "SHA3",
+      "statement": "binary qualification: extracted_review_pending: 2.",
+      "property": "binary",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-BINARY-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-001",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_initialize: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-002",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_dispose: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-003",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_compact: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-003"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-004",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_unrolled: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-004"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-COV-001",
+      "subject_id": "SHA3",
+      "statement": "coverage qualification: executed: 2.",
+      "property": "coverage",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-COV-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CT-001",
+      "subject_id": "SHA3",
+      "statement": "qsa_ct_compact: verified: 1.",
+      "property": "binsec",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CT-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CT-002",
+      "subject_id": "SHA3",
+      "statement": "qsa_ct_unrolled: verified: 1.",
+      "property": "binsec",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CT-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-001",
+      "subject_id": "SHA3",
+      "statement": "Compact permutation reference equivalence: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-002",
+      "subject_id": "SHA3",
+      "statement": "Unrolled permutation reference equivalence: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-003",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 independent digest vectors: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-003"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-004",
+      "subject_id": "SHA3",
+      "statement": "SHA3-512 independent digest vectors: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-004"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-005",
+      "subject_id": "SHA3",
+      "statement": "QSC SHA3-128 extension vectors: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-005"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-006",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 incremental boundaries: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-006"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-007",
+      "subject_id": "SHA3",
+      "statement": "SHA3-512 incremental boundaries: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-007"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-008",
+      "subject_id": "SHA3",
+      "statement": "QSC SHA3-128 incremental boundaries: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-008"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-009",
+      "subject_id": "SHA3",
+      "statement": "Keccak context disposal: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-009"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-010",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 direct full-block updates: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-010"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-010.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-011",
+      "subject_id": "SHA3",
+      "statement": "SHA3-512 direct full-block updates: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-011"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-011.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-012",
+      "subject_id": "SHA3",
+      "statement": "QSC SHA3-128 direct full-block updates: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-012"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-012.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-STATIC-001",
+      "subject_id": "SHA3",
+      "statement": "static qualification: executed_no_diagnostics: 2.",
+      "property": "static",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-STATIC-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-STATIC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-001",
+      "subject_id": "SHA3",
+      "statement": "Compact Keccak-f[1600]: no_timing_difference_detected: 1; max absolute t=1.296.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-002",
+      "subject_id": "SHA3",
+      "statement": "Unrolled Keccak-f[1600]: no_timing_difference_detected: 1; max absolute t=1.889.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-003",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 32-byte input: no_timing_difference_detected: 1; max absolute t=2.363.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-003"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-004",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 257-byte input: no_timing_difference_detected: 1; max absolute t=3.372.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-004"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-004.json",
+      "review_status": "archive_accepted"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHAKE-FUNC-004",
+  "subject_id": "SHAKE",
+  "description": "SHAKE128 full-call incremental",
+  "discipline": "functional",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 2,
+  "executions": [
+    {
+      "description": "SHAKE128 full-call incremental",
+      "discipline": "functional",
+      "profile": "primary/scalar/release",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+        "workflow_run_id": "48213855678",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T02:32:38.209891+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "161ad6b7ac5613b89c38b5253aac9fe47a4a72fe5c5683123620a4bb81bba7fb"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/results.json",
+      "artifact_id": 16240094863,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/release-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      },
+      "observation": {
+        "id": "QSC-SHAKE-FUNC-004",
+        "name": "SHAKE128 full-call incremental",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHAKE/Harness/shake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-shake-functional/release"
+      ],
+      "binary_sha256": "ff6d148971caa20ced8caf39bcdce08227dc7d7a374e2b8fd4982412ce4376c9",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      }
+    },
+    {
+      "description": "SHAKE128 full-call incremental",
+      "discipline": "functional",
+      "profile": "primary/scalar/asan-ubsan",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+        "workflow_run_id": "48213855678",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T02:32:38.209891+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "161ad6b7ac5613b89c38b5253aac9fe47a4a72fe5c5683123620a4bb81bba7fb"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/results.json",
+      "artifact_id": 16240094863,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/asan-ubsan-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      },
+      "observation": {
+        "id": "QSC-SHAKE-FUNC-004",
+        "name": "SHAKE128 full-call incremental",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHAKE/Harness/shake_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-shake-functional/asan-ubsan"
+      ],
+      "binary_sha256": "fa7068ea6f78ecff334f531f01ebafe85f518694f36c5ba9f1c0c032ee9a7260",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

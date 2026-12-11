@@ -980,7 +980,7 @@ qsc_asn1_status qsc_x509_csr_set_ml_dsa_signature_algorithm(qsc_x509_csr* csr, u
         if (status != QSC_ASN1_STATUS_OUT_OF_RANGE)
         {
             x509_csr_release_preserved_der(csr);
-            status = qsc_x509_algorithm_identifier_initialize_mldsa(&csr->signaturealgorithm, parameterset);
+            status = qsc_x509_algorithm_identifier_initialize_dilithium(&csr->signaturealgorithm, parameterset);
         }
     }
 

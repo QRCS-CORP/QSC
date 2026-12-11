@@ -1,0 +1,25 @@
+
+/home/runner/work/_temp/qsa-kmac-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000b370 <qsc_kmac_xof256_compute>:
+    b370:	f3 0f 1e fa          	endbr64
+    b374:	48 83 ec 10          	sub    $0x10,%rsp
+    b378:	68 88 00 00 00       	push   $0x88
+    b37d:	ff 74 24 28          	push   0x28(%rsp)
+    b381:	ff 74 24 28          	push   0x28(%rsp)
+    b385:	e8 d6 fc ff ff       	call   b060 <keccak_kmac_xof_compute>
+    b38a:	48 83 c4 28          	add    $0x28,%rsp
+    b38e:	c3                   	ret
+
+Disassembly of section .fini:

@@ -1,0 +1,44 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000007510 <qsc_aes_hba256_dispose>:
+    7510:	f3 0f 1e fa          	endbr64
+    7514:	48 85 ff             	test   %rdi,%rdi
+    7517:	0f 84 8b 00 00 00    	je     75a8 <qsc_aes_hba256_dispose+0x98>
+    751d:	53                   	push   %rbx
+    751e:	48 89 fb             	mov    %rdi,%rbx
+    7521:	e8 7a 19 00 00       	call   8ea0 <qsc_keccak_dispose>
+    7526:	48 8d bb 98 01 00 00 	lea    0x198(%rbx),%rdi
+    752d:	be f0 01 00 00       	mov    $0x1f0,%esi
+    7532:	e8 a9 dd 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7537:	48 8d bb c8 03 00 00 	lea    0x3c8(%rbx),%rdi
+    753e:	be 00 01 00 00       	mov    $0x100,%esi
+    7543:	48 c7 83 88 03 00 00 00 00 00 00 	movq   $0x0,0x388(%rbx)
+    754e:	48 c7 83 90 03 00 00 00 00 00 00 	movq   $0x0,0x390(%rbx)
+    7559:	48 c7 83 98 03 00 00 00 00 00 00 	movq   $0x0,0x398(%rbx)
+    7564:	e8 77 dd 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7569:	48 8d bb a8 03 00 00 	lea    0x3a8(%rbx),%rdi
+    7570:	be 20 00 00 00       	mov    $0x20,%esi
+    7575:	e8 66 dd 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    757a:	31 c0                	xor    %eax,%eax
+    757c:	c6 83 d0 04 00 00 00 	movb   $0x0,0x4d0(%rbx)
+    7583:	48 c7 83 a0 03 00 00 00 00 00 00 	movq   $0x0,0x3a0(%rbx)
+    758e:	48 c7 83 c8 04 00 00 00 00 00 00 	movq   $0x0,0x4c8(%rbx)
+    7599:	66 89 83 d2 04 00 00 	mov    %ax,0x4d2(%rbx)
+    75a0:	5b                   	pop    %rbx
+    75a1:	c3                   	ret
+    75a2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    75a8:	c3                   	ret
+
+Disassembly of section .fini:

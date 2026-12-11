@@ -1,0 +1,618 @@
+/home/runner/work/QSC/QSC/Source/QSC/aes.c: In function ‘aes_ecb_scalar_four_precomputed’:
+/home/runner/work/QSC/QSC/Source/QSC/aes.c:2905:64: warning: use of uninitialized value ‘*<unknown>[round]’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+ 2905 |                 q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  ‘qsc_aes_gcm256_encrypt.part.0’: events 1-3
+    |
+    | 5079 | void qsc_aes_gcm256_encrypt(qsc_aes_gcm256_state* ctx, uint8_t* output, const uint8_t* input, size_t length)
+    |      |      ^~~~~~~~~~~~~~~~~~~~~~
+    |      |      |
+    |      |      (1) entry to ‘qsc_aes_gcm256_encrypt.part.0’
+    |......
+    | 5087 |         gcm_public_aad_length_valid(ctx->aadlen, 0U) == true &&
+    |      |         ~
+    |      |         |
+    |      |         (3) inlined call to ‘gcm_public_aad_length_valid’ from ‘qsc_aes_gcm256_encrypt.part.0’
+    |......
+    | 5111 |                         uint64_t keys[15U][8U];
+    |      |                                  ~~~~
+    |      |                                  |
+    |      |                                  (2) region created on stack here
+    |
+    +--> ‘gcm_public_aad_length_valid’: events 4-6
+           |
+           | 4437 |         result = (previous_bits % 8U) == 0U &&
+           |      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                       
+           |      |                                             |
+           |      |                                             (5) ...to here
+           |      |                                             (6) following ‘true’ branch...
+           | 4438 |                 previous_bits <= (uint64_t)QSC_GCM_MAXAAD_SIZE * 8U &&
+           |      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+           |      |                                                                     |
+           |      |                                                                     (4) following ‘true’ branch...
+           | 4439 |                 (uint64_t)new_bytes <= (uint64_t)QSC_GCM_MAXAAD_SIZE - (previous_bits / 8U);
+           |      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm256_encrypt.part.0’: events 7-10
+    |
+    | 5090 |                 uint8_t keystream[QSC_AES_BLOCK_SIZE] = { 0U };
+    |      |                         ^~~~~~~~~
+    |      |                         |
+    |      |                         (7) ...to here
+    |......
+    | 5109 |                 if ((length - i) >= 64U)
+    |      |                    ~     
+    |      |                    |
+    |      |                    (8) following ‘true’ branch (when ‘length > 63’)...
+    |......
+    | 5115 |                         aes_bitslice_prepare_keys(&ctx->cstate, keys);
+    |      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |                         |
+    |      |                         |                         (9) ...to here
+    |      |                         (10) calling ‘aes_bitslice_prepare_keys’ from ‘qsc_aes_gcm256_encrypt.part.0’
+    |
+    +--> ‘aes_bitslice_prepare_keys’: events 11-13
+           |
+           | 2883 | static void aes_bitslice_prepare_keys(const qsc_aes_state* ctx, uint64_t keys[15U][8U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (11) entry to ‘aes_bitslice_prepare_keys’
+           |......
+           | 2888 |         for (round = 0U; round <= ctx->rounds; ++round)
+           |      |                          ~~~~~~~~~~~~~~~~~~~~
+           |      |                                |
+           |      |                                (12) following ‘false’ branch...
+           |......
+           | 2893 | }
+           |      | ~            
+           |      | |
+           |      | (13) ...to here
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm256_encrypt.part.0’: events 14-15
+    |
+    | 5115 |                         aes_bitslice_prepare_keys(&ctx->cstate, keys);
+    |      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (14) returning to ‘qsc_aes_gcm256_encrypt.part.0’ from ‘aes_bitslice_prepare_keys’
+    | 5116 |                         gcm_prepare_multiples(ctx->H, hhigh, hlow);
+    |      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (15) calling ‘gcm_prepare_multiples’ from ‘qsc_aes_gcm256_encrypt.part.0’
+    |
+    +--> ‘gcm_prepare_multiples’: events 16-18
+           |
+           | 4274 | static void gcm_prepare_multiples(const uint8_t y[16U], uint64_t hhigh[4U], uint64_t hlow[4U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (16) entry to ‘gcm_prepare_multiples’
+           |......
+           | 4283 |         for (i = 1U; i < 4U; ++i)
+           |      |                      ~~~~~~
+           |      |                        |
+           |      |                        (17) following ‘true’ branch (when ‘i != 4’)...
+           | 4284 |         {
+           | 4285 |                 mask = UINT64_C(0) - (hlow[i - 1U] & UINT64_C(1));
+           |      |                                           ~
+           |      |                                           |
+           |      |                                           (18) ...to here
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm256_encrypt.part.0’: events 19-22
+    |
+    | 5116 |                         gcm_prepare_multiples(ctx->H, hhigh, hlow);
+    |      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (19) returning to ‘qsc_aes_gcm256_encrypt.part.0’ from ‘gcm_prepare_multiples’
+    | 5117 | 
+    | 5118 |                         while ((length - i) >= 64U)
+    |      |                                ~~~~~~~~~~~~~~~~~~~
+    |      |                                             |
+    |      |                                             (20) following ‘true’ branch...
+    | 5119 |                         {
+    | 5120 |                                 gcm_public_scalar_four(&ctx->cstate, ctx->C, ctx->S, hhigh, hlow, output + i, input + i, false, keys);
+    |      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                                 |
+    |      |                                 (21) ...to here
+    |      |                                 (22) calling ‘gcm_public_scalar_four’ from ‘qsc_aes_gcm256_encrypt.part.0’
+    |
+    +--> ‘gcm_public_scalar_four’: events 23-26
+           |
+           | 4545 | static void gcm_public_scalar_four(const qsc_aes_state* aes, uint8_t counter[16U], uint8_t hash[16U], const uint64_t hhigh[4U], const uint64_t hlow[4U], uint8_t* output, const uint8_t* input, bool decrypt, uint64_t keys[15U][8U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (23) entry to ‘gcm_public_scalar_four’
+           |......
+           | 4553 |         for (i = 0U; i < 4U; ++i)
+           |      |                      ~~~~~~
+           |      |                        |
+           |      |                        (24) following ‘true’ branch (when ‘i != 4’)...
+           | 4554 |         {
+           | 4555 |                 qsc_memutils_copy(counters + (i * QSC_AES_BLOCK_SIZE), counter, QSC_AES_BLOCK_SIZE);
+           |      |                                              ~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                                                 |
+           |      |                                                 (25) ...to here
+           |......
+           | 4558 |         aes_ecb_scalar_four_precomputed(aes, stream, counters, true, keys);
+           |      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |         |
+           |      |         (26) calling ‘aes_ecb_scalar_four_precomputed’ from ‘gcm_public_scalar_four’
+           |
+           +--> ‘aes_ecb_scalar_four_precomputed’: events 27-28
+                  |
+                  | 2895 | static void aes_ecb_scalar_four_precomputed(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool encryption, uint64_t keys[15U][8U])
+                  |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |             |
+                  |      |             (27) entry to ‘aes_ecb_scalar_four_precomputed’
+                  |......
+                  | 2902 |         aes_bitslice_pack(q, input);
+                  |      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |         |
+                  |      |         (28) calling ‘aes_bitslice_pack’ from ‘aes_ecb_scalar_four_precomputed’
+                  |
+                  +--> ‘aes_bitslice_pack’: events 29-33
+                         |
+                         | 2818 | static void aes_bitslice_pack(uint64_t q[8U], const uint8_t input[64U])
+                         |      |             ^~~~~~~~~~~~~~~~~
+                         |      |             |
+                         |      |             (29) entry to ‘aes_bitslice_pack’
+                         |......
+                         | 2824 |         for (i = 0U; i < 8U; ++i)
+                         |      |                      ~~~~~~
+                         |      |                        |
+                         |      |                        (30) following ‘true’ branch (when ‘i != 8’)...
+                         | 2825 |         {
+                         | 2826 |                 q[i] = 0U;
+                         |      |                  ~
+                         |      |                  |
+                         |      |                  (31) ...to here
+                         | 2827 |                 for (j = 0U; j < 8U; ++j)
+                         |      |                              ~~~~~~
+                         |      |                                |
+                         |      |                                (32) following ‘true’ branch (when ‘j != 8’)...
+                         | 2828 |                 {
+                         | 2829 |                         q[i] |= (uint64_t)input[i + (j * 8U)] << (j * 8U);
+                         |      |                         ~~~~
+                         |      |                          |
+                         |      |                          (33) ...to here
+                         |
+                  <------+
+                  |
+                ‘aes_ecb_scalar_four_precomputed’: events 34-39
+                  |
+                  | 2902 |         aes_bitslice_pack(q, input);
+                  |      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |         |
+                  |      |         (34) returning to ‘aes_ecb_scalar_four_precomputed’ from ‘aes_bitslice_pack’
+                  | 2903 |         for (round = 0U; round < 8U; ++round)
+                  |      |                          ~~~~~~~~~~
+                  |      |                                |
+                  |      |                                (35) following ‘true’ branch (when ‘round != 8’)...
+                  | 2904 |         {
+                  | 2905 |                 q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
+                  |      |                 ~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |                  |              |                              |
+                  |      |                  |              |                              (39) use of uninitialized value ‘*<unknown>[round]’ here
+                  |      |                  |              (37) following ‘true’ branch (when ‘encryption != 0’)...
+                  |      |                  |              (38) ...to here
+                  |      |                  (36) ...to here
+                  |
+/home/runner/work/QSC/QSC/Source/QSC/aes.c:2905:64: warning: use of uninitialized value ‘*<unknown>[round]’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+ 2905 |                 q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  ‘qsc_aes_gcm128_encrypt.part.0’: events 1-3
+    |
+    | 4708 | void qsc_aes_gcm128_encrypt(qsc_aes_gcm128_state* ctx, uint8_t* output, const uint8_t* input, size_t length)
+    |      |      ^~~~~~~~~~~~~~~~~~~~~~
+    |      |      |
+    |      |      (1) entry to ‘qsc_aes_gcm128_encrypt.part.0’
+    |......
+    | 4716 |         gcm_public_aad_length_valid(ctx->aadlen, 0U) == true &&
+    |      |         ~
+    |      |         |
+    |      |         (3) inlined call to ‘gcm_public_aad_length_valid’ from ‘qsc_aes_gcm128_encrypt.part.0’
+    |......
+    | 4741 |                         uint64_t keys[15U][8U];
+    |      |                                  ~~~~
+    |      |                                  |
+    |      |                                  (2) region created on stack here
+    |
+    +--> ‘gcm_public_aad_length_valid’: events 4-6
+           |
+           | 4437 |         result = (previous_bits % 8U) == 0U &&
+           |      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                       
+           |      |                                             |
+           |      |                                             (5) ...to here
+           |      |                                             (6) following ‘true’ branch...
+           | 4438 |                 previous_bits <= (uint64_t)QSC_GCM_MAXAAD_SIZE * 8U &&
+           |      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+           |      |                                                                     |
+           |      |                                                                     (4) following ‘true’ branch...
+           | 4439 |                 (uint64_t)new_bytes <= (uint64_t)QSC_GCM_MAXAAD_SIZE - (previous_bits / 8U);
+           |      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm128_encrypt.part.0’: events 7-10
+    |
+    | 4719 |                 uint8_t keystream[QSC_AES_BLOCK_SIZE] = { 0U };
+    |      |                         ^~~~~~~~~
+    |      |                         |
+    |      |                         (7) ...to here
+    |......
+    | 4739 |                 if ((length - i) >= 64U)
+    |      |                    ~     
+    |      |                    |
+    |      |                    (8) following ‘true’ branch (when ‘length > 63’)...
+    |......
+    | 4745 |                         aes_bitslice_prepare_keys(&ctx->cstate, keys);
+    |      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |                         |
+    |      |                         |                         (9) ...to here
+    |      |                         (10) calling ‘aes_bitslice_prepare_keys’ from ‘qsc_aes_gcm128_encrypt.part.0’
+    |
+    +--> ‘aes_bitslice_prepare_keys’: events 11-13
+           |
+           | 2883 | static void aes_bitslice_prepare_keys(const qsc_aes_state* ctx, uint64_t keys[15U][8U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (11) entry to ‘aes_bitslice_prepare_keys’
+           |......
+           | 2888 |         for (round = 0U; round <= ctx->rounds; ++round)
+           |      |                          ~~~~~~~~~~~~~~~~~~~~
+           |      |                                |
+           |      |                                (12) following ‘false’ branch...
+           |......
+           | 2893 | }
+           |      | ~            
+           |      | |
+           |      | (13) ...to here
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm128_encrypt.part.0’: events 14-15
+    |
+    | 4745 |                         aes_bitslice_prepare_keys(&ctx->cstate, keys);
+    |      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (14) returning to ‘qsc_aes_gcm128_encrypt.part.0’ from ‘aes_bitslice_prepare_keys’
+    | 4746 |                         gcm_prepare_multiples(ctx->H, hhigh, hlow);
+    |      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (15) calling ‘gcm_prepare_multiples’ from ‘qsc_aes_gcm128_encrypt.part.0’
+    |
+    +--> ‘gcm_prepare_multiples’: events 16-18
+           |
+           | 4274 | static void gcm_prepare_multiples(const uint8_t y[16U], uint64_t hhigh[4U], uint64_t hlow[4U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (16) entry to ‘gcm_prepare_multiples’
+           |......
+           | 4283 |         for (i = 1U; i < 4U; ++i)
+           |      |                      ~~~~~~
+           |      |                        |
+           |      |                        (17) following ‘true’ branch (when ‘i != 4’)...
+           | 4284 |         {
+           | 4285 |                 mask = UINT64_C(0) - (hlow[i - 1U] & UINT64_C(1));
+           |      |                                           ~
+           |      |                                           |
+           |      |                                           (18) ...to here
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm128_encrypt.part.0’: events 19-22
+    |
+    | 4746 |                         gcm_prepare_multiples(ctx->H, hhigh, hlow);
+    |      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (19) returning to ‘qsc_aes_gcm128_encrypt.part.0’ from ‘gcm_prepare_multiples’
+    | 4747 |                         while ((length - i) >= 64U)
+    |      |                                ~~~~~~~~~~~~~~~~~~~
+    |      |                                             |
+    |      |                                             (20) following ‘true’ branch...
+    | 4748 |                         {
+    | 4749 |                                 gcm_public_scalar_four(&ctx->cstate, ctx->C, ctx->S, hhigh, hlow, output + i, input + i, false, keys);
+    |      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                                 |
+    |      |                                 (21) ...to here
+    |      |                                 (22) calling ‘gcm_public_scalar_four’ from ‘qsc_aes_gcm128_encrypt.part.0’
+    |
+    +--> ‘gcm_public_scalar_four’: events 23-26
+           |
+           | 4545 | static void gcm_public_scalar_four(const qsc_aes_state* aes, uint8_t counter[16U], uint8_t hash[16U], const uint64_t hhigh[4U], const uint64_t hlow[4U], uint8_t* output, const uint8_t* input, bool decrypt, uint64_t keys[15U][8U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (23) entry to ‘gcm_public_scalar_four’
+           |......
+           | 4553 |         for (i = 0U; i < 4U; ++i)
+           |      |                      ~~~~~~
+           |      |                        |
+           |      |                        (24) following ‘true’ branch (when ‘i != 4’)...
+           | 4554 |         {
+           | 4555 |                 qsc_memutils_copy(counters + (i * QSC_AES_BLOCK_SIZE), counter, QSC_AES_BLOCK_SIZE);
+           |      |                                              ~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                                                 |
+           |      |                                                 (25) ...to here
+           |......
+           | 4558 |         aes_ecb_scalar_four_precomputed(aes, stream, counters, true, keys);
+           |      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |         |
+           |      |         (26) calling ‘aes_ecb_scalar_four_precomputed’ from ‘gcm_public_scalar_four’
+           |
+           +--> ‘aes_ecb_scalar_four_precomputed’: events 27-28
+                  |
+                  | 2895 | static void aes_ecb_scalar_four_precomputed(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool encryption, uint64_t keys[15U][8U])
+                  |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |             |
+                  |      |             (27) entry to ‘aes_ecb_scalar_four_precomputed’
+                  |......
+                  | 2902 |         aes_bitslice_pack(q, input);
+                  |      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |         |
+                  |      |         (28) calling ‘aes_bitslice_pack’ from ‘aes_ecb_scalar_four_precomputed’
+                  |
+                  +--> ‘aes_bitslice_pack’: events 29-33
+                         |
+                         | 2818 | static void aes_bitslice_pack(uint64_t q[8U], const uint8_t input[64U])
+                         |      |             ^~~~~~~~~~~~~~~~~
+                         |      |             |
+                         |      |             (29) entry to ‘aes_bitslice_pack’
+                         |......
+                         | 2824 |         for (i = 0U; i < 8U; ++i)
+                         |      |                      ~~~~~~
+                         |      |                        |
+                         |      |                        (30) following ‘true’ branch (when ‘i != 8’)...
+                         | 2825 |         {
+                         | 2826 |                 q[i] = 0U;
+                         |      |                  ~
+                         |      |                  |
+                         |      |                  (31) ...to here
+                         | 2827 |                 for (j = 0U; j < 8U; ++j)
+                         |      |                              ~~~~~~
+                         |      |                                |
+                         |      |                                (32) following ‘true’ branch (when ‘j != 8’)...
+                         | 2828 |                 {
+                         | 2829 |                         q[i] |= (uint64_t)input[i + (j * 8U)] << (j * 8U);
+                         |      |                         ~~~~
+                         |      |                          |
+                         |      |                          (33) ...to here
+                         |
+                  <------+
+                  |
+                ‘aes_ecb_scalar_four_precomputed’: events 34-39
+                  |
+                  | 2902 |         aes_bitslice_pack(q, input);
+                  |      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |         |
+                  |      |         (34) returning to ‘aes_ecb_scalar_four_precomputed’ from ‘aes_bitslice_pack’
+                  | 2903 |         for (round = 0U; round < 8U; ++round)
+                  |      |                          ~~~~~~~~~~
+                  |      |                                |
+                  |      |                                (35) following ‘true’ branch (when ‘round != 8’)...
+                  | 2904 |         {
+                  | 2905 |                 q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
+                  |      |                 ~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |                  |              |                              |
+                  |      |                  |              |                              (39) use of uninitialized value ‘*<unknown>[round]’ here
+                  |      |                  |              (37) following ‘true’ branch (when ‘encryption != 0’)...
+                  |      |                  |              (38) ...to here
+                  |      |                  (36) ...to here
+                  |
+/home/runner/work/QSC/QSC/Source/QSC/aes.c:2905:64: warning: use of uninitialized value ‘*<unknown>[round]’ [CWE-457] [-Wanalyzer-use-of-uninitialized-value]
+ 2905 |                 q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
+      |                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+  ‘qsc_aes_gcm256_decrypt.part.0’: events 1-3
+    |
+    | 4952 | bool qsc_aes_gcm256_decrypt(qsc_aes_gcm256_state* ctx, uint8_t* output, const uint8_t* input, size_t length)
+    |      |      ^~~~~~~~~~~~~~~~~~~~~~
+    |      |      |
+    |      |      (1) entry to ‘qsc_aes_gcm256_decrypt.part.0’
+    |......
+    | 4964 |         gcm_public_aad_length_valid(ctx->aadlen, 0U) == true &&
+    |      |         ~
+    |      |         |
+    |      |         (3) inlined call to ‘gcm_public_aad_length_valid’ from ‘qsc_aes_gcm256_decrypt.part.0’
+    |......
+    | 4991 |                         uint64_t keys[15U][8U];
+    |      |                                  ~~~~
+    |      |                                  |
+    |      |                                  (2) region created on stack here
+    |
+    +--> ‘gcm_public_aad_length_valid’: events 4-6
+           |
+           | 4437 |         result = (previous_bits % 8U) == 0U &&
+           |      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                       
+           |      |                                             |
+           |      |                                             (5) ...to here
+           |      |                                             (6) following ‘true’ branch...
+           | 4438 |                 previous_bits <= (uint64_t)QSC_GCM_MAXAAD_SIZE * 8U &&
+           |      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+           |      |                                                                     |
+           |      |                                                                     (4) following ‘true’ branch...
+           | 4439 |                 (uint64_t)new_bytes <= (uint64_t)QSC_GCM_MAXAAD_SIZE - (previous_bits / 8U);
+           |      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm256_decrypt.part.0’: event 7
+    |
+    | 4965 |         gcm_public_length_valid(ctx->ctlen, length - QSC_GCM256_MAC_SIZE) == true)
+    |      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |         |
+    |      |         (7) ...to here
+    |
+  ‘qsc_aes_gcm256_decrypt.part.0’: events 8-12
+    |
+    | 4964 |         gcm_public_aad_length_valid(ctx->aadlen, 0U) == true &&
+    |      |                                                              ^
+    |      |                                                              |
+    |      |                                                              (8) following ‘true’ branch...
+    |......
+    | 4967 |                 uint8_t ctag[QSC_AES_BLOCK_SIZE] = { 0U };
+    |      |                         ~~~~                                  
+    |      |                         |
+    |      |                         (9) ...to here
+    |......
+    | 4989 |                 if ((clen - i) >= 64U)
+    |      |                    ~                                          
+    |      |                    |
+    |      |                    (10) following ‘true’ branch...
+    |......
+    | 4995 |                         aes_bitslice_prepare_keys(&ctx->cstate, keys);
+    |      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |                         |
+    |      |                         |                         (11) ...to here
+    |      |                         (12) calling ‘aes_bitslice_prepare_keys’ from ‘qsc_aes_gcm256_decrypt.part.0’
+    |
+    +--> ‘aes_bitslice_prepare_keys’: events 13-15
+           |
+           | 2883 | static void aes_bitslice_prepare_keys(const qsc_aes_state* ctx, uint64_t keys[15U][8U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (13) entry to ‘aes_bitslice_prepare_keys’
+           |......
+           | 2888 |         for (round = 0U; round <= ctx->rounds; ++round)
+           |      |                          ~~~~~~~~~~~~~~~~~~~~
+           |      |                                |
+           |      |                                (14) following ‘false’ branch...
+           |......
+           | 2893 | }
+           |      | ~            
+           |      | |
+           |      | (15) ...to here
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm256_decrypt.part.0’: events 16-17
+    |
+    | 4995 |                         aes_bitslice_prepare_keys(&ctx->cstate, keys);
+    |      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (16) returning to ‘qsc_aes_gcm256_decrypt.part.0’ from ‘aes_bitslice_prepare_keys’
+    | 4996 |                         gcm_prepare_multiples(ctx->H, hhigh, hlow);
+    |      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (17) calling ‘gcm_prepare_multiples’ from ‘qsc_aes_gcm256_decrypt.part.0’
+    |
+    +--> ‘gcm_prepare_multiples’: events 18-20
+           |
+           | 4274 | static void gcm_prepare_multiples(const uint8_t y[16U], uint64_t hhigh[4U], uint64_t hlow[4U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (18) entry to ‘gcm_prepare_multiples’
+           |......
+           | 4283 |         for (i = 1U; i < 4U; ++i)
+           |      |                      ~~~~~~
+           |      |                        |
+           |      |                        (19) following ‘true’ branch (when ‘i != 4’)...
+           | 4284 |         {
+           | 4285 |                 mask = UINT64_C(0) - (hlow[i - 1U] & UINT64_C(1));
+           |      |                                           ~
+           |      |                                           |
+           |      |                                           (20) ...to here
+           |
+    <------+
+    |
+  ‘qsc_aes_gcm256_decrypt.part.0’: events 21-24
+    |
+    | 4996 |                         gcm_prepare_multiples(ctx->H, hhigh, hlow);
+    |      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (21) returning to ‘qsc_aes_gcm256_decrypt.part.0’ from ‘gcm_prepare_multiples’
+    | 4997 | 
+    | 4998 |                         while ((clen - i) >= 64U)
+    |      |                                ~~~~~~~~~~~~~~~~~
+    |      |                                           |
+    |      |                                           (22) following ‘true’ branch...
+    | 4999 |                         {
+    | 5000 |                                 gcm_public_scalar_four(&ctx->cstate, ctx->C, ctx->S, hhigh, hlow, output + i, input + i, true, keys);
+    |      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                                 |
+    |      |                                 (23) ...to here
+    |      |                                 (24) calling ‘gcm_public_scalar_four’ from ‘qsc_aes_gcm256_decrypt.part.0’
+    |
+    +--> ‘gcm_public_scalar_four’: events 25-28
+           |
+           | 4545 | static void gcm_public_scalar_four(const qsc_aes_state* aes, uint8_t counter[16U], uint8_t hash[16U], const uint64_t hhigh[4U], const uint64_t hlow[4U], uint8_t* output, const uint8_t* input, bool decrypt, uint64_t keys[15U][8U])
+           |      |             ^~~~~~~~~~~~~~~~~~~~~~
+           |      |             |
+           |      |             (25) entry to ‘gcm_public_scalar_four’
+           |......
+           | 4553 |         for (i = 0U; i < 4U; ++i)
+           |      |                      ~~~~~~
+           |      |                        |
+           |      |                        (26) following ‘true’ branch (when ‘i != 4’)...
+           | 4554 |         {
+           | 4555 |                 qsc_memutils_copy(counters + (i * QSC_AES_BLOCK_SIZE), counter, QSC_AES_BLOCK_SIZE);
+           |      |                                              ~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                                                 |
+           |      |                                                 (27) ...to here
+           |......
+           | 4558 |         aes_ecb_scalar_four_precomputed(aes, stream, counters, true, keys);
+           |      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |         |
+           |      |         (28) calling ‘aes_ecb_scalar_four_precomputed’ from ‘gcm_public_scalar_four’
+           |
+           +--> ‘aes_ecb_scalar_four_precomputed’: events 29-30
+                  |
+                  | 2895 | static void aes_ecb_scalar_four_precomputed(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool encryption, uint64_t keys[15U][8U])
+                  |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |             |
+                  |      |             (29) entry to ‘aes_ecb_scalar_four_precomputed’
+                  |......
+                  | 2902 |         aes_bitslice_pack(q, input);
+                  |      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |         |
+                  |      |         (30) calling ‘aes_bitslice_pack’ from ‘aes_ecb_scalar_four_precomputed’
+                  |
+                  +--> ‘aes_bitslice_pack’: events 31-35
+                         |
+                         | 2818 | static void aes_bitslice_pack(uint64_t q[8U], const uint8_t input[64U])
+                         |      |             ^~~~~~~~~~~~~~~~~
+                         |      |             |
+                         |      |             (31) entry to ‘aes_bitslice_pack’
+                         |......
+                         | 2824 |         for (i = 0U; i < 8U; ++i)
+                         |      |                      ~~~~~~
+                         |      |                        |
+                         |      |                        (32) following ‘true’ branch (when ‘i != 8’)...
+                         | 2825 |         {
+                         | 2826 |                 q[i] = 0U;
+                         |      |                  ~
+                         |      |                  |
+                         |      |                  (33) ...to here
+                         | 2827 |                 for (j = 0U; j < 8U; ++j)
+                         |      |                              ~~~~~~
+                         |      |                                |
+                         |      |                                (34) following ‘true’ branch (when ‘j != 8’)...
+                         | 2828 |                 {
+                         | 2829 |                         q[i] |= (uint64_t)input[i + (j * 8U)] << (j * 8U);
+                         |      |                         ~~~~
+                         |      |                          |
+                         |      |                          (35) ...to here
+                         |
+                  <------+
+                  |
+                ‘aes_ecb_scalar_four_precomputed’: events 36-41
+                  |
+                  | 2902 |         aes_bitslice_pack(q, input);
+                  |      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |         |
+                  |      |         (36) returning to ‘aes_ecb_scalar_four_precomputed’ from ‘aes_bitslice_pack’
+                  | 2903 |         for (round = 0U; round < 8U; ++round)
+                  |      |                          ~~~~~~~~~~
+                  |      |                                |
+                  |      |                                (37) following ‘true’ branch (when ‘round != 8’)...
+                  | 2904 |         {
+                  | 2905 |                 q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
+                  |      |                 ~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                  |      |                  |              |                              |
+                  |      |                  |              |                              (41) use of uninitialized value ‘*<unknown>[round]’ here
+                  |      |                  |              (39) following ‘true’ branch (when ‘encryption != 0’)...
+                  |      |                  |              (40) ...to here
+                  |      |                  (38) ...to here
+                  |

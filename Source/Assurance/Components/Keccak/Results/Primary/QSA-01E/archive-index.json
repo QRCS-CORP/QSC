@@ -1,0 +1,4443 @@
+{
+  "schema_version": "1.0",
+  "qualification": "QSA-01E",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "08ba10e8c00f0ce320487d3dbc7f37e3c3f2ac1b",
+  "workflow_run_id": "48411110312",
+  "status": "accepted",
+  "publication_status": "approval_pending",
+  "configuration": {
+    "compiler": "GCC 14.2.0",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "backend": "scalar"
+  },
+  "totals": {
+    "functional_case_executions": 34558,
+    "named_groups_per_build": 59,
+    "timing_targets": 25,
+    "cbmc_targets": 25,
+    "binsec_targets": 23
+  },
+  "components": [
+    {
+      "component": "SHA3",
+      "qualification": "QSA-01A",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "groups_per_build": 12,
+      "cases_per_build": 267,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 14,
+        "functions_total": 14,
+        "lines_hit": 2477,
+        "lines_total": 2480,
+        "branches_hit": 76,
+        "branches_total": 130
+      },
+      "registered_timing_targets": 4,
+      "registered_cbmc_targets": 4,
+      "registered_binsec_targets": 2,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48189843907,
+          "artifact_id": 16232081253,
+          "artifact_sha256": "bdff30d61edade424bb5c0ac4e4931383fb423ed16343c18d351eda899b42ac2",
+          "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+          "workflow_path": ".github/workflows/assurance-sha3-closeout.yml",
+          "result_records": [
+            "campaigns/SHA3/primary/qsa-extended-analysis/results.json",
+            "campaigns/SHA3/primary/qsa-extended-functional/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "functional_ids": [
+              "QSC-SHA3-FUNC-001",
+              "QSC-SHA3-FUNC-002",
+              "QSC-SHA3-FUNC-003",
+              "QSC-SHA3-FUNC-004",
+              "QSC-SHA3-FUNC-005",
+              "QSC-SHA3-FUNC-006",
+              "QSC-SHA3-FUNC-007",
+              "QSC-SHA3-FUNC-008",
+              "QSC-SHA3-FUNC-009",
+              "QSC-SHA3-FUNC-010",
+              "QSC-SHA3-FUNC-011",
+              "QSC-SHA3-FUNC-012"
+            ],
+            "coverage": {
+              "functions_hit": 14,
+              "functions_total": 14,
+              "lines_hit": 2477,
+              "lines_total": 2480,
+              "branches_hit": 76,
+              "branches_total": 130
+            },
+            "coverage_functions": [
+              {
+                "function": "qsc_keccak_permute_p1600c",
+                "status": "executed",
+                "execution_count": 811,
+                "lines_hit": 228,
+                "lines_total": 228,
+                "branches_hit": 7,
+                "branches_total": 12,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1551,
+                  1552,
+                  1640
+                ]
+              },
+              {
+                "function": "qsc_keccak_permute_p1600u",
+                "status": "executed",
+                "execution_count": 34,
+                "lines_hit": 2118,
+                "lines_total": 2118,
+                "branches_hit": 2,
+                "branches_total": 4,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1894,
+                  1957
+                ]
+              },
+              {
+                "function": "qsc_keccak_permute",
+                "status": "executed",
+                "execution_count": 701,
+                "lines_hit": 5,
+                "lines_total": 5,
+                "branches_hit": 4,
+                "branches_total": 8,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1530,
+                  1532
+                ]
+              },
+              {
+                "function": "qsc_keccak_initialize_state",
+                "status": "executed",
+                "execution_count": 150,
+                "lines_hit": 7,
+                "lines_total": 7,
+                "branches_hit": 2,
+                "branches_total": 4,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4129,
+                  4131
+                ]
+              },
+              {
+                "function": "qsc_keccak_dispose",
+                "status": "executed",
+                "execution_count": 151,
+                "lines_hit": 7,
+                "lines_total": 7,
+                "branches_hit": 2,
+                "branches_total": 4,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1268,
+                  1270
+                ]
+              },
+              {
+                "function": "qsc_keccak_absorb",
+                "status": "executed",
+                "execution_count": 18,
+                "lines_hit": 18,
+                "lines_total": 21,
+                "branches_hit": 11,
+                "branches_total": 20,
+                "unexecuted_lines": [
+                  1163,
+                  1164,
+                  1165
+                ],
+                "partially_covered_branch_lines": [
+                  1131,
+                  1132,
+                  1134,
+                  1161
+                ]
+              },
+              {
+                "function": "qsc_keccak_squeezeblocks",
+                "status": "executed",
+                "execution_count": 18,
+                "lines_hit": 10,
+                "lines_total": 10,
+                "branches_hit": 7,
+                "branches_total": 12,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4104,
+                  4105,
+                  4107
+                ]
+              },
+              {
+                "function": "qsc_keccak_update",
+                "status": "executed",
+                "execution_count": 1638,
+                "lines_hit": 22,
+                "lines_total": 22,
+                "branches_hit": 17,
+                "branches_total": 24,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4141,
+                  4142,
+                  4144,
+                  4150
+                ]
+              },
+              {
+                "function": "qsc_sha3_compute128",
+                "status": "executed",
+                "execution_count": 22,
+                "lines_hit": 14,
+                "lines_total": 14,
+                "branches_hit": 6,
+                "branches_total": 10,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4224,
+                  4225,
+                  4227
+                ]
+              },
+              {
+                "function": "qsc_sha3_compute256",
+                "status": "executed",
+                "execution_count": 22,
+                "lines_hit": 14,
+                "lines_total": 14,
+                "branches_hit": 6,
+                "branches_total": 10,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4252,
+                  4253,
+                  4255
+                ]
+              },
+              {
+                "function": "qsc_sha3_compute512",
+                "status": "executed",
+                "execution_count": 22,
+                "lines_hit": 14,
+                "lines_total": 14,
+                "branches_hit": 6,
+                "branches_total": 10,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4280,
+                  4281,
+                  4283
+                ]
+              },
+              {
+                "function": "qsc_sha3_initialize",
+                "status": "executed",
+                "execution_count": 150,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_sha3_update",
+                "status": "executed",
+                "execution_count": 1638,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_sha3_finalize",
+                "status": "executed",
+                "execution_count": 132,
+                "lines_hit": 14,
+                "lines_total": 14,
+                "branches_hit": 6,
+                "branches_total": 12,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4308,
+                  4309,
+                  4313,
+                  4314
+                ]
+              }
+            ],
+            "builds": [
+              {
+                "mode": "release",
+                "binary_sha256": "80d5d85da8e909f1a724da2ab1109a8109ff9e11aaa3a602d0ee4ec9c1ead396"
+              },
+              {
+                "mode": "asan-ubsan",
+                "binary_sha256": "739e32d345d4c3a2eb0ff36356baa6c2b7d4ad1b804105a9c681a0a0032c8809"
+              }
+            ]
+          }
+        },
+        {
+          "discipline": "static",
+          "run_id": 48152572844,
+          "artifact_id": 16211017859,
+          "artifact_sha256": "a8931dce50a0d3204530e214cb4e2af2876ca79687baf49992626482dc27d96a",
+          "assurance_commit": "4bf0f919422567b00723f112a40f6997ddc10e67",
+          "workflow_path": ".github/workflows/assurance-sha3-analysis.yml",
+          "result_records": [
+            "campaigns/SHA3/static/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "static_status": "executed_no_diagnostics",
+            "stages": [
+              {
+                "QSC-SHA3-STATIC-001": {
+                  "status": "executed_no_diagnostics",
+                  "positive_control": "detected",
+                  "negative_control": "clean",
+                  "sources": [
+                    {
+                      "source": "sha3.c",
+                      "diagnostic_count": 0,
+                      "warning_count": 0,
+                      "error_count": 0,
+                      "log": "static-sha3.log"
+                    }
+                  ],
+                  "scope": "GCC analyzer diagnostic search, not an exhaustive safety proof"
+                },
+                "QSC-SHA3-COV-001": {
+                  "status": "executed",
+                  "configuration": "GCC scalar -O0 --coverage (instrumented, not production)",
+                  "binary_sha256": "d296dee4e12657d9e0307ed6550cf854fce8fc8ab34aadaa09b09dd68db1748b",
+                  "cases": [
+                    {
+                      "id": "QSC-SHA3-FUNC-001",
+                      "name": "Compact permutation reference equivalence",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-002",
+                      "name": "Unrolled permutation reference equivalence",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-003",
+                      "name": "SHA3-256 independent digest vectors",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-004",
+                      "name": "SHA3-512 independent digest vectors",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-005",
+                      "name": "QSC SHA3-128 extension vectors",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-006",
+                      "name": "SHA3-256 incremental boundaries",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-007",
+                      "name": "SHA3-512 incremental boundaries",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-008",
+                      "name": "QSC SHA3-128 incremental boundaries",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-009",
+                      "name": "Keccak context disposal",
+                      "result": "pass"
+                    }
+                  ],
+                  "functions": [
+                    {
+                      "function": "qsc_keccak_permute_p1600c",
+                      "status": "executed",
+                      "execution_count": 552,
+                      "lines_hit": 228,
+                      "lines_total": 228,
+                      "branches_hit": 7,
+                      "branches_total": 12,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        1551,
+                        1552,
+                        1640
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_permute_p1600u",
+                      "status": "executed",
+                      "execution_count": 34,
+                      "lines_hit": 2118,
+                      "lines_total": 2118,
+                      "branches_hit": 2,
+                      "branches_total": 4,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        1894,
+                        1957
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_permute",
+                      "status": "executed",
+                      "execution_count": 442,
+                      "lines_hit": 5,
+                      "lines_total": 5,
+                      "branches_hit": 4,
+                      "branches_total": 8,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        1530,
+                        1532
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_initialize_state",
+                      "status": "executed",
+                      "execution_count": 84,
+                      "lines_hit": 7,
+                      "lines_total": 7,
+                      "branches_hit": 2,
+                      "branches_total": 4,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        4129,
+                        4131
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_dispose",
+                      "status": "executed",
+                      "execution_count": 85,
+                      "lines_hit": 7,
+                      "lines_total": 7,
+                      "branches_hit": 2,
+                      "branches_total": 4,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        1268,
+                        1270
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_absorb",
+                      "status": "executed",
+                      "execution_count": 18,
+                      "lines_hit": 18,
+                      "lines_total": 21,
+                      "branches_hit": 11,
+                      "branches_total": 20,
+                      "unexecuted_lines": [
+                        1163,
+                        1164,
+                        1165
+                      ],
+                      "partially_covered_branch_lines": [
+                        1131,
+                        1132,
+                        1134,
+                        1161
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_squeezeblocks",
+                      "status": "executed",
+                      "execution_count": 18,
+                      "lines_hit": 10,
+                      "lines_total": 10,
+                      "branches_hit": 7,
+                      "branches_total": 12,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        4104,
+                        4105,
+                        4107
+                      ]
+                    },
+                    {
+                      "function": "qsc_keccak_update",
+                      "status": "executed",
+                      "execution_count": 1425,
+                      "lines_hit": 18,
+                      "lines_total": 22,
+                      "branches_hit": 16,
+                      "branches_total": 24,
+                      "unexecuted_lines": [
+                        4165,
+                        4166,
+                        4167,
+                        4168
+                      ],
+                      "partially_covered_branch_lines": [
+                        4141,
+                        4142,
+                        4144,
+                        4150,
+                        4163
+                      ]
+                    },
+                    {
+                      "function": "qsc_sha3_compute128",
+                      "status": "executed",
+                      "execution_count": 22,
+                      "lines_hit": 14,
+                      "lines_total": 14,
+                      "branches_hit": 6,
+                      "branches_total": 10,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        4224,
+                        4225,
+                        4227
+                      ]
+                    },
+                    {
+                      "function": "qsc_sha3_compute256",
+                      "status": "executed",
+                      "execution_count": 22,
+                      "lines_hit": 14,
+                      "lines_total": 14,
+                      "branches_hit": 6,
+                      "branches_total": 10,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        4252,
+                        4253,
+                        4255
+                      ]
+                    },
+                    {
+                      "function": "qsc_sha3_compute512",
+                      "status": "executed",
+                      "execution_count": 22,
+                      "lines_hit": 14,
+                      "lines_total": 14,
+                      "branches_hit": 6,
+                      "branches_total": 10,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        4280,
+                        4281,
+                        4283
+                      ]
+                    },
+                    {
+                      "function": "qsc_sha3_initialize",
+                      "status": "executed",
+                      "execution_count": 84,
+                      "lines_hit": 3,
+                      "lines_total": 3,
+                      "branches_hit": 0,
+                      "branches_total": 0,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": []
+                    },
+                    {
+                      "function": "qsc_sha3_update",
+                      "status": "executed",
+                      "execution_count": 1425,
+                      "lines_hit": 3,
+                      "lines_total": 3,
+                      "branches_hit": 0,
+                      "branches_total": 0,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": []
+                    },
+                    {
+                      "function": "qsc_sha3_finalize",
+                      "status": "executed",
+                      "execution_count": 66,
+                      "lines_hit": 14,
+                      "lines_total": 14,
+                      "branches_hit": 6,
+                      "branches_total": 12,
+                      "unexecuted_lines": [],
+                      "partially_covered_branch_lines": [
+                        4308,
+                        4309,
+                        4313,
+                        4314
+                      ]
+                    }
+                  ],
+                  "other_functions": [
+                    {
+                      "name": "keccak_parameters_valid",
+                      "execution_count": 1527
+                    },
+                    {
+                      "name": "keccak_fast_absorb",
+                      "execution_count": 259
+                    },
+                    {
+                      "name": "keccak_load64",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "keccak_store64",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "keccak_rotl64",
+                      "execution_count": 407856
+                    },
+                    {
+                      "name": "keccak_left_encode",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "keccak_right_encode",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_keccak_absorb_custom",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_keccak_absorb_key_custom",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_keccak_finalize",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_keccak_incremental_absorb",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_keccak_incremental_finalize",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_keccak_incremental_squeeze",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "keccak_oneshot",
+                      "execution_count": 48
+                    },
+                    {
+                      "name": "qsc_shake128_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake256_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake512_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_initialize",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_squeezeblocks",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_cshake128_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_cshake256_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_cshake512_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_cshake_initialize",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_cshake_squeezeblocks",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_cshake_update",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac128_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac256_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac512_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_finalize",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_initialize",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_update",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "keccak_kmac_xof_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_xof128_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_xof256_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_xof512_compute",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_128x4",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_256x4",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_512x4",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_128x8",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_256x8",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_shake_512x8",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_128x4",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_256x4",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_512x4",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_128x8",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_256x8",
+                      "execution_count": 0
+                    },
+                    {
+                      "name": "qsc_kmac_512x8",
+                      "execution_count": 0
+                    }
+                  ],
+                  "scope": "Measured coverage, no aggregate completeness claim; gaps require disposition"
+                },
+                "QSC-SHA3-BINARY-001": {
+                  "status": "extracted_review_pending",
+                  "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+                  "binary_sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012",
+                  "cases": [
+                    {
+                      "id": "QSC-SHA3-FUNC-001",
+                      "name": "Compact permutation reference equivalence",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-002",
+                      "name": "Unrolled permutation reference equivalence",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-003",
+                      "name": "SHA3-256 independent digest vectors",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-004",
+                      "name": "SHA3-512 independent digest vectors",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-005",
+                      "name": "QSC SHA3-128 extension vectors",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-006",
+                      "name": "SHA3-256 incremental boundaries",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-007",
+                      "name": "SHA3-512 incremental boundaries",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-008",
+                      "name": "QSC SHA3-128 incremental boundaries",
+                      "result": "pass"
+                    },
+                    {
+                      "id": "QSC-SHA3-FUNC-009",
+                      "name": "Keccak context disposal",
+                      "result": "pass"
+                    }
+                  ],
+                  "symbols": [
+                    {
+                      "symbol": "qsc_keccak_permute_p1600c",
+                      "status": "disassembled",
+                      "instruction_count": 10,
+                      "log": "binary-qsc_keccak_permute_p1600c.log"
+                    },
+                    {
+                      "symbol": "qsc_keccak_permute_p1600u",
+                      "status": "disassembled",
+                      "instruction_count": 6060,
+                      "log": "binary-qsc_keccak_permute_p1600u.log"
+                    },
+                    {
+                      "symbol": "qsc_keccak_permute",
+                      "status": "disassembled",
+                      "instruction_count": 10,
+                      "log": "binary-qsc_keccak_permute.log"
+                    },
+                    {
+                      "symbol": "qsc_sha3_compute128",
+                      "status": "disassembled",
+                      "instruction_count": 94,
+                      "log": "binary-qsc_sha3_compute128.log"
+                    },
+                    {
+                      "symbol": "qsc_sha3_compute256",
+                      "status": "disassembled",
+                      "instruction_count": 92,
+                      "log": "binary-qsc_sha3_compute256.log"
+                    },
+                    {
+                      "symbol": "qsc_sha3_compute512",
+                      "status": "disassembled",
+                      "instruction_count": 88,
+                      "log": "binary-qsc_sha3_compute512.log"
+                    },
+                    {
+                      "symbol": "qsc_sha3_update",
+                      "status": "disassembled",
+                      "instruction_count": 9,
+                      "log": "binary-qsc_sha3_update.log"
+                    },
+                    {
+                      "symbol": "qsc_sha3_finalize",
+                      "status": "disassembled",
+                      "instruction_count": 64,
+                      "log": "binary-qsc_sha3_finalize.log"
+                    },
+                    {
+                      "symbol": "qsc_keccak_dispose",
+                      "status": "disassembled",
+                      "instruction_count": 15,
+                      "log": "binary-qsc_keccak_dispose.log"
+                    },
+                    {
+                      "symbol": "qsc_memutils_secure_erase",
+                      "status": "disassembled",
+                      "instruction_count": 14,
+                      "log": "binary-qsc_memutils_secure_erase.log"
+                    }
+                  ],
+                  "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48154865281,
+          "artifact_id": 16210709607,
+          "artifact_sha256": "9b7114b1e3cf3d9450670cdc35194901f986cb1d0e69488ecd243467568e0ecf",
+          "assurance_commit": "ae14bf8f2f746e3bffe8b3f5c5ddeb813615a1ee",
+          "workflow_path": ".github/workflows/assurance-sha3-timing.yml",
+          "result_records": [
+            "campaigns/SHA3/timing/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "tests": [
+              {
+                "id": "QSC-SHA3-TIMING-CONTROL-001",
+                "target": 0,
+                "name": "Class-dependent workload positive control",
+                "batches": 2,
+                "raw_class_counts": [
+                  24980,
+                  25009
+                ],
+                "selected_test_class_counts": [
+                  23548,
+                  22597
+                ],
+                "maximum_test_absolute_t": 225.2789447006249,
+                "leakage_detected": true,
+                "raw_trace": "QSC-SHA3-TIMING-CONTROL-001.bin",
+                "raw_trace_sha256": "e62770a3707031bfcc458e60ea57cc1dc6f3c0f711ffc36a623cb0b07641f205",
+                "status": "timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHA3-TIMING-CONTROL-002",
+                "target": 1,
+                "name": "Fixed-workload negative control",
+                "batches": 21,
+                "raw_class_counts": [
+                  499931,
+                  499849
+                ],
+                "selected_test_class_counts": [
+                  491511,
+                  491389
+                ],
+                "maximum_test_absolute_t": 1.591996540496603,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHA3-TIMING-CONTROL-002.bin",
+                "raw_trace_sha256": "b3bb0b284a3314d735e70dab872432a6188f4f673f2be8433a13333e4f386201",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHA3-TIMING-001",
+                "target": 2,
+                "name": "Compact Keccak-f[1600]",
+                "batches": 21,
+                "raw_class_counts": [
+                  499931,
+                  499849
+                ],
+                "selected_test_class_counts": [
+                  499671,
+                  499592
+                ],
+                "maximum_test_absolute_t": 1.296026329199137,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHA3-TIMING-001.bin",
+                "raw_trace_sha256": "ce461fe54c44b9e973d729fdf95208fe7d8c800f0a51eeae9b1de66a4a95504c",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHA3-TIMING-002",
+                "target": 3,
+                "name": "Unrolled Keccak-f[1600]",
+                "batches": 21,
+                "raw_class_counts": [
+                  499931,
+                  499849
+                ],
+                "selected_test_class_counts": [
+                  499931,
+                  499849
+                ],
+                "maximum_test_absolute_t": 1.8890586822797168,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHA3-TIMING-002.bin",
+                "raw_trace_sha256": "a258f6b65e763749c55f8a089d7d3dfb6b04f5fecde9585cac96618acab287cf",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHA3-TIMING-003",
+                "target": 4,
+                "name": "SHA3-256 32-byte input",
+                "batches": 21,
+                "raw_class_counts": [
+                  499931,
+                  499849
+                ],
+                "selected_test_class_counts": [
+                  499931,
+                  499849
+                ],
+                "maximum_test_absolute_t": 2.363352421862739,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHA3-TIMING-003.bin",
+                "raw_trace_sha256": "574496c0b8af3cc182ea2399d8fc8c3a1bee9cf77b582f62311a58f909fb7382",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHA3-TIMING-004",
+                "target": 5,
+                "name": "SHA3-256 257-byte input",
+                "batches": 21,
+                "raw_class_counts": [
+                  499986,
+                  499794
+                ],
+                "selected_test_class_counts": [
+                  494523,
+                  494266
+                ],
+                "maximum_test_absolute_t": 3.3720749229653433,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHA3-TIMING-004.bin",
+                "raw_trace_sha256": "dbdcfd3102545fc510a8c51e2187547b7e8cafeb82f1cdb9cc973554fb155ded",
+                "status": "no_timing_difference_detected"
+              }
+            ],
+            "binary_inventory": {
+              "status": "extracted_review_pending",
+              "binary_sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012",
+              "symbols": [
+                {
+                  "symbol": "qsc_keccak_permute_p1600c.part.0",
+                  "instruction_count": 639,
+                  "transfer_count": 4,
+                  "address_expression_count": 84
+                },
+                {
+                  "symbol": "qsc_keccak_dispose",
+                  "instruction_count": 16,
+                  "transfer_count": 5,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_keccak_permute",
+                  "instruction_count": 11,
+                  "transfer_count": 5,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_keccak_permute_p1600c",
+                  "instruction_count": 11,
+                  "transfer_count": 5,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_keccak_permute_p1600u",
+                  "instruction_count": 6062,
+                  "transfer_count": 3,
+                  "address_expression_count": 75
+                },
+                {
+                  "symbol": "qsc_memutils_secure_erase",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 3
+                }
+              ]
+            },
+            "measurement_policy": {
+              "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+              "seed": "0x243f6a8885a308d3",
+              "measurements_per_batch": 50000,
+              "maximum_batches": 21,
+              "warmup_batches": 1,
+              "tool_threshold": 10,
+              "repetitions": 1
+            },
+            "timing_binary_sha256": "cfa613059d54839aa25696ee1a85d33aa09e4b9a9df32015dd374acea4980470"
+          }
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48189395819,
+          "artifact_id": 16230492043,
+          "artifact_sha256": "c5f1c8678a247d528d6dab486fc1620f881249f0848fa0cbffcdaaa2eb7574e8",
+          "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+          "workflow_path": ".github/workflows/assurance-sha3-formal.yml",
+          "result_records": [
+            "campaigns/SHA3/cbmc/qsa-cbmc/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "cbmc",
+            "tests": [
+              {
+                "id": "QSC-SHA3-CBMC-CONTROL-001",
+                "entry": "qsa_cbmc_positive",
+                "expected": "counterexample",
+                "status": "control_qualified",
+                "exit_code": 10,
+                "log": "QSC-SHA3-CBMC-CONTROL-001.log",
+                "unwind": 202,
+                "property_count": 4770,
+                "successful_properties": 4769,
+                "failed_properties": 1,
+                "other_properties": 0,
+                "tool_status": [
+                  "FAILURE"
+                ]
+              },
+              {
+                "id": "QSC-SHA3-CBMC-CONTROL-002",
+                "entry": "qsa_cbmc_negative",
+                "expected": "verified",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "log": "QSC-SHA3-CBMC-CONTROL-002.log",
+                "unwind": 202,
+                "property_count": 4770,
+                "successful_properties": 4770,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHA3-CBMC-001",
+                "entry": "qsa_cbmc_initialize",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHA3-CBMC-001.log",
+                "unwind": 202,
+                "property_count": 4770,
+                "successful_properties": 4770,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHA3-CBMC-002",
+                "entry": "qsa_cbmc_dispose",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHA3-CBMC-002.log",
+                "unwind": 202,
+                "property_count": 4770,
+                "successful_properties": 4770,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHA3-CBMC-003",
+                "entry": "qsa_cbmc_compact",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHA3-CBMC-003.log",
+                "unwind": 202,
+                "property_count": 4770,
+                "successful_properties": 4770,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHA3-CBMC-004",
+                "entry": "qsa_cbmc_unrolled",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHA3-CBMC-004.log",
+                "unwind": 202,
+                "property_count": 4770,
+                "successful_properties": 4770,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              }
+            ],
+            "verified_ids": [
+              "QSC-SHA3-CBMC-001",
+              "QSC-SHA3-CBMC-002",
+              "QSC-SHA3-CBMC-003",
+              "QSC-SHA3-CBMC-004"
+            ],
+            "verification_scope": "C model: arbitrary 1600-bit states, valid allocated buffers, fixed 24 rounds; initialize/dispose all documented fields; standard and explicit bounds, pointer, signed arithmetic and shift checks",
+            "binary_sha256": null,
+            "runtime_dispatch": null,
+            "x86_64_abi": null
+          }
+        },
+        {
+          "discipline": "binsec",
+          "run_id": 48189395819,
+          "artifact_id": 16231803361,
+          "artifact_sha256": "7369ce778cb7c6514affdacf0615e41133d124affc6bb05011df94035974315f",
+          "targets": [
+            "QSC-SHA3-CT-001",
+            "QSC-SHA3-CT-002"
+          ],
+          "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+          "workflow_path": ".github/workflows/assurance-sha3-formal.yml",
+          "result_records": [
+            "campaigns/SHA3/binsec/qsa-binsec/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "binsec",
+            "tests": [
+              {
+                "id": "QSC-SHA3-CT-CONTROL-001",
+                "entry": "qsa_ct_positive",
+                "expected": "insecure",
+                "tool_status": "insecure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-SHA3-CT-CONTROL-001.ini",
+                "log": "QSC-SHA3-CT-CONTROL-001.log",
+                "stats": "QSC-SHA3-CT-CONTROL-001.toml"
+              },
+              {
+                "id": "QSC-SHA3-CT-CONTROL-002",
+                "entry": "qsa_ct_negative",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-SHA3-CT-CONTROL-002.ini",
+                "log": "QSC-SHA3-CT-CONTROL-002.log",
+                "stats": "QSC-SHA3-CT-CONTROL-002.toml"
+              },
+              {
+                "id": "QSC-SHA3-CT-001",
+                "entry": "qsa_ct_compact",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHA3-CT-001.ini",
+                "log": "QSC-SHA3-CT-001.log",
+                "stats": "QSC-SHA3-CT-001.toml"
+              },
+              {
+                "id": "QSC-SHA3-CT-002",
+                "entry": "qsa_ct_unrolled",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHA3-CT-002.ini",
+                "log": "QSC-SHA3-CT-002.log",
+                "stats": "QSC-SHA3-CT-002.toml"
+              }
+            ],
+            "verified_ids": [
+              "QSC-SHA3-CT-001",
+              "QSC-SHA3-CT-002"
+            ],
+            "verification_scope": "Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point",
+            "binary_sha256": "efee529fed71341fe11019fc971b5cfe972c5bfdbb4b2339e9ba104ced0bd2d1",
+            "runtime_dispatch": null,
+            "x86_64_abi": null
+          }
+        }
+      ],
+      "status": "accepted"
+    },
+    {
+      "component": "SHAKE",
+      "qualification": "QSA-01B",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "groups_per_build": 18,
+      "cases_per_build": 2352,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 14,
+        "functions_total": 14,
+        "lines_hit": 285,
+        "lines_total": 286,
+        "branches_hit": 246,
+        "branches_total": 428
+      },
+      "registered_timing_targets": 7,
+      "registered_cbmc_targets": 7,
+      "registered_binsec_targets": 7,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48213855678,
+          "artifact_id": 16240094863,
+          "artifact_sha256": "57775137d0a7b058eefc34e423c49b77bf41ce2abf4c743a0a6171f192b51e99",
+          "assurance_commit": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+          "workflow_path": ".github/workflows/assurance-shake.yml",
+          "result_records": [
+            "campaigns/SHAKE/primary/qsa-shake-analysis/results.json",
+            "campaigns/SHAKE/primary/qsa-shake-functional/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "functional_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "coverage": {
+              "functions_hit": 14,
+              "functions_total": 14,
+              "lines_hit": 285,
+              "lines_total": 286,
+              "branches_hit": 246,
+              "branches_total": 428
+            },
+            "coverage_functions": [
+              {
+                "function": "qsc_shake128_compute",
+                "status": "executed",
+                "execution_count": 2002,
+                "lines_hit": 18,
+                "lines_total": 18,
+                "branches_hit": 10,
+                "branches_total": 14,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4351,
+                  4352,
+                  4354
+                ]
+              },
+              {
+                "function": "qsc_shake256_compute",
+                "status": "executed",
+                "execution_count": 2002,
+                "lines_hit": 18,
+                "lines_total": 18,
+                "branches_hit": 10,
+                "branches_total": 14,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4387,
+                  4388,
+                  4390
+                ]
+              },
+              {
+                "function": "qsc_shake512_compute",
+                "status": "executed",
+                "execution_count": 2002,
+                "lines_hit": 18,
+                "lines_total": 18,
+                "branches_hit": 10,
+                "branches_total": 14,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4423,
+                  4424,
+                  4426
+                ]
+              },
+              {
+                "function": "qsc_shake_initialize",
+                "status": "executed",
+                "execution_count": 3708,
+                "lines_hit": 7,
+                "lines_total": 7,
+                "branches_hit": 5,
+                "branches_total": 10,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4459,
+                  4460,
+                  4462
+                ]
+              },
+              {
+                "function": "qsc_shake_squeezeblocks",
+                "status": "executed",
+                "execution_count": 6600,
+                "lines_hit": 5,
+                "lines_total": 5,
+                "branches_hit": 2,
+                "branches_total": 4,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4471,
+                  4472
+                ]
+              },
+              {
+                "function": "qsc_keccak_incremental_absorb",
+                "status": "executed",
+                "execution_count": 11517,
+                "lines_hit": 41,
+                "lines_total": 41,
+                "branches_hit": 30,
+                "branches_total": 36,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1348,
+                  1349,
+                  1354
+                ]
+              },
+              {
+                "function": "qsc_keccak_incremental_finalize",
+                "status": "executed",
+                "execution_count": 924,
+                "lines_hit": 10,
+                "lines_total": 11,
+                "branches_hit": 5,
+                "branches_total": 12,
+                "unexecuted_lines": [
+                  1440
+                ],
+                "partially_covered_branch_lines": [
+                  1428,
+                  1433,
+                  1438
+                ]
+              },
+              {
+                "function": "qsc_keccak_incremental_squeeze",
+                "status": "executed",
+                "execution_count": 9730,
+                "lines_hit": 39,
+                "lines_total": 39,
+                "branches_hit": 30,
+                "branches_total": 36,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1450,
+                  1451,
+                  1456
+                ]
+              },
+              {
+                "function": "qsc_shake_128x4",
+                "status": "executed",
+                "execution_count": 154,
+                "lines_hit": 15,
+                "lines_total": 15,
+                "branches_hit": 16,
+                "branches_total": 32,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  5358,
+                  5359,
+                  5360,
+                  5361,
+                  5362,
+                  5363,
+                  5364,
+                  5365,
+                  5367
+                ]
+              },
+              {
+                "function": "qsc_shake_128x8",
+                "status": "executed",
+                "execution_count": 154,
+                "lines_hit": 28,
+                "lines_total": 28,
+                "branches_hit": 32,
+                "branches_total": 64,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  5579,
+                  5580,
+                  5581,
+                  5582,
+                  5583,
+                  5584,
+                  5585,
+                  5586,
+                  5587,
+                  5588,
+                  5589,
+                  5590,
+                  5591,
+                  5592,
+                  5593,
+                  5594,
+                  5596,
+                  5597
+                ]
+              },
+              {
+                "function": "qsc_shake_256x4",
+                "status": "executed",
+                "execution_count": 154,
+                "lines_hit": 15,
+                "lines_total": 15,
+                "branches_hit": 16,
+                "branches_total": 32,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  5431,
+                  5432,
+                  5433,
+                  5434,
+                  5435,
+                  5436,
+                  5437,
+                  5438,
+                  5440
+                ]
+              },
+              {
+                "function": "qsc_shake_256x8",
+                "status": "executed",
+                "execution_count": 154,
+                "lines_hit": 28,
+                "lines_total": 28,
+                "branches_hit": 32,
+                "branches_total": 64,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  5674,
+                  5675,
+                  5676,
+                  5677,
+                  5678,
+                  5679,
+                  5680,
+                  5681,
+                  5682,
+                  5683,
+                  5684,
+                  5685,
+                  5686,
+                  5687,
+                  5688,
+                  5689,
+                  5691,
+                  5692
+                ]
+              },
+              {
+                "function": "qsc_shake_512x4",
+                "status": "executed",
+                "execution_count": 154,
+                "lines_hit": 15,
+                "lines_total": 15,
+                "branches_hit": 16,
+                "branches_total": 32,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  5503,
+                  5504,
+                  5505,
+                  5506,
+                  5507,
+                  5508,
+                  5509,
+                  5510,
+                  5512
+                ]
+              },
+              {
+                "function": "qsc_shake_512x8",
+                "status": "executed",
+                "execution_count": 154,
+                "lines_hit": 28,
+                "lines_total": 28,
+                "branches_hit": 32,
+                "branches_total": 64,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  5769,
+                  5770,
+                  5771,
+                  5772,
+                  5773,
+                  5774,
+                  5775,
+                  5776,
+                  5777,
+                  5778,
+                  5779,
+                  5780,
+                  5781,
+                  5782,
+                  5783,
+                  5784,
+                  5786,
+                  5787
+                ]
+              }
+            ],
+            "builds": [
+              {
+                "mode": "release",
+                "binary_sha256": "ff6d148971caa20ced8caf39bcdce08227dc7d7a374e2b8fd4982412ce4376c9"
+              },
+              {
+                "mode": "asan-ubsan",
+                "binary_sha256": "fa7068ea6f78ecff334f531f01ebafe85f518694f36c5ba9f1c0c032ee9a7260"
+              }
+            ]
+          }
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48217035010,
+          "artifact_id": 16243433255,
+          "artifact_sha256": "dfd7f14b089093a02897a48f22830ded5218c84505ce978cb6837d44f2ef444c",
+          "assurance_commit": "a64b01aa5d9345c72de6c855dd2238a728ff7c65",
+          "workflow_path": ".github/workflows/assurance-shake-timing.yml",
+          "result_records": [
+            "campaigns/SHAKE/timing/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "tests": [
+              {
+                "id": "QSC-SHAKE-TIMING-CONTROL-001",
+                "target": 0,
+                "name": "Class-dependent workload",
+                "batches": 2,
+                "raw_class_counts": [
+                  24893,
+                  25096
+                ],
+                "selected_test_class_counts": [
+                  24890,
+                  25011
+                ],
+                "maximum_test_absolute_t": 2398.566904442925,
+                "leakage_detected": true,
+                "raw_trace": "QSC-SHAKE-TIMING-CONTROL-001.bin",
+                "raw_trace_sha256": "cfd511277e9ade1110dc4bfd789dccc59742525888b51ac54218ea8c70c2a5bc",
+                "status": "timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-CONTROL-002",
+                "target": 1,
+                "name": "Fixed workload",
+                "batches": 21,
+                "raw_class_counts": [
+                  500546,
+                  499234
+                ],
+                "selected_test_class_counts": [
+                  500488,
+                  499170
+                ],
+                "maximum_test_absolute_t": 1.6561122644134405,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-CONTROL-002.bin",
+                "raw_trace_sha256": "2b379094204ed099a5516525fcc1cef766087541ace75c568232c2b7d51d55c7",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-001",
+                "target": 2,
+                "name": "SHAKE128, input 32, output 32",
+                "batches": 21,
+                "raw_class_counts": [
+                  500546,
+                  499234
+                ],
+                "selected_test_class_counts": [
+                  16033,
+                  15873
+                ],
+                "maximum_test_absolute_t": 1.9211477085698605,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-001.bin",
+                "raw_trace_sha256": "d650ffc6c8d4702c0d3449d313b5a8360d973e7a0e02cec00c37bb14a8c0e1f5",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-002",
+                "target": 3,
+                "name": "SHAKE128, input 257, output 337",
+                "batches": 21,
+                "raw_class_counts": [
+                  499986,
+                  499794
+                ],
+                "selected_test_class_counts": [
+                  319826,
+                  319167
+                ],
+                "maximum_test_absolute_t": 1.5008353064371707,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-002.bin",
+                "raw_trace_sha256": "b5a59d13bb638600da5cccd045624f24f02a4a81e61e4753dd4aae04d8d1545f",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-003",
+                "target": 4,
+                "name": "SHAKE256, input 32, output 32",
+                "batches": 21,
+                "raw_class_counts": [
+                  500546,
+                  499234
+                ],
+                "selected_test_class_counts": [
+                  370211,
+                  368884
+                ],
+                "maximum_test_absolute_t": 1.5941046114824782,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-003.bin",
+                "raw_trace_sha256": "859eeb2f36cd66ad2ed8b56b48f793526d3ae654eb46af3b351b8220d8f0c8eb",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-004",
+                "target": 5,
+                "name": "SHAKE256, input 257, output 273",
+                "batches": 21,
+                "raw_class_counts": [
+                  499986,
+                  499794
+                ],
+                "selected_test_class_counts": [
+                  281071,
+                  281415
+                ],
+                "maximum_test_absolute_t": 2.145702211841103,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-004.bin",
+                "raw_trace_sha256": "d3cf4a8d044a07c5d0742cb8e3676c9932698b608faf1345e9489b83d5414104",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-005",
+                "target": 6,
+                "name": "SHAKE512, input 32, output 32",
+                "batches": 21,
+                "raw_class_counts": [
+                  500546,
+                  499234
+                ],
+                "selected_test_class_counts": [
+                  500546,
+                  499234
+                ],
+                "maximum_test_absolute_t": 1.9685446606851515,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-005.bin",
+                "raw_trace_sha256": "f4dfdb9fc0a11627a5a0e0cb35d13cacfbe070ccdc42c63938ba06f609aae842",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-006",
+                "target": 7,
+                "name": "SHAKE512, input 257, output 145",
+                "batches": 21,
+                "raw_class_counts": [
+                  499986,
+                  499794
+                ],
+                "selected_test_class_counts": [
+                  288219,
+                  287632
+                ],
+                "maximum_test_absolute_t": 1.7598288026075706,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-006.bin",
+                "raw_trace_sha256": "cba3599a3d7a58b4c08bbef0f71a4758bca3078cefbdbb19fb0ca66ceb1620b9",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-SHAKE-TIMING-007",
+                "target": 8,
+                "name": "Fragmented SHAKE256, input 17, output 137",
+                "batches": 21,
+                "raw_class_counts": [
+                  500546,
+                  499234
+                ],
+                "selected_test_class_counts": [
+                  500546,
+                  499234
+                ],
+                "maximum_test_absolute_t": 1.8262384818991197,
+                "leakage_detected": false,
+                "raw_trace": "QSC-SHAKE-TIMING-007.bin",
+                "raw_trace_sha256": "1e92ba219b8fdbf18f64dc28fe946700dd62445335c83950c6af74ccc4eb4165",
+                "status": "no_timing_difference_detected"
+              }
+            ],
+            "binary_inventory": {
+              "status": "extracted_review_pending",
+              "binary_sha256": "3cd984669e34d9537c3c3becd62cff989026c2903f1d3b83627ce8ed95fc9565",
+              "symbols": [
+                {
+                  "symbol": "keccak_oneshot",
+                  "instruction_count": 77,
+                  "transfer_count": 16,
+                  "address_expression_count": 8
+                },
+                {
+                  "symbol": "qsc_keccak_squeezeblocks.part.0",
+                  "instruction_count": 48,
+                  "transfer_count": 11,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_keccak_incremental_absorb",
+                  "instruction_count": 197,
+                  "transfer_count": 36,
+                  "address_expression_count": 35
+                },
+                {
+                  "symbol": "qsc_keccak_incremental_finalize",
+                  "instruction_count": 42,
+                  "transfer_count": 9,
+                  "address_expression_count": 7
+                },
+                {
+                  "symbol": "qsc_keccak_incremental_squeeze",
+                  "instruction_count": 226,
+                  "transfer_count": 34,
+                  "address_expression_count": 26
+                },
+                {
+                  "symbol": "qsc_keccak_absorb",
+                  "instruction_count": 102,
+                  "transfer_count": 26,
+                  "address_expression_count": 11
+                },
+                {
+                  "symbol": "qsc_shake128_compute.part.0",
+                  "instruction_count": 119,
+                  "transfer_count": 21,
+                  "address_expression_count": 24
+                },
+                {
+                  "symbol": "qsc_shake256_compute.part.0",
+                  "instruction_count": 116,
+                  "transfer_count": 21,
+                  "address_expression_count": 17
+                },
+                {
+                  "symbol": "qsc_shake512_compute.part.0",
+                  "instruction_count": 109,
+                  "transfer_count": 21,
+                  "address_expression_count": 14
+                },
+                {
+                  "symbol": "qsc_keccak_squeezeblocks",
+                  "instruction_count": 9,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_shake128_compute",
+                  "instruction_count": 17,
+                  "transfer_count": 7,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_shake256_compute",
+                  "instruction_count": 17,
+                  "transfer_count": 7,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_shake512_compute",
+                  "instruction_count": 17,
+                  "transfer_count": 7,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_shake_initialize",
+                  "instruction_count": 40,
+                  "transfer_count": 8,
+                  "address_expression_count": 5
+                },
+                {
+                  "symbol": "qsc_shake_squeezeblocks",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_shake_128x4",
+                  "instruction_count": 69,
+                  "transfer_count": 13,
+                  "address_expression_count": 7
+                },
+                {
+                  "symbol": "qsc_shake_256x4",
+                  "instruction_count": 69,
+                  "transfer_count": 13,
+                  "address_expression_count": 7
+                },
+                {
+                  "symbol": "qsc_shake_512x4",
+                  "instruction_count": 69,
+                  "transfer_count": 13,
+                  "address_expression_count": 7
+                },
+                {
+                  "symbol": "qsc_shake_128x8",
+                  "instruction_count": 122,
+                  "transfer_count": 25,
+                  "address_expression_count": 23
+                },
+                {
+                  "symbol": "qsc_shake_256x8",
+                  "instruction_count": 122,
+                  "transfer_count": 25,
+                  "address_expression_count": 23
+                },
+                {
+                  "symbol": "qsc_shake_512x8",
+                  "instruction_count": 122,
+                  "transfer_count": 25,
+                  "address_expression_count": 23
+                },
+                {
+                  "symbol": "qsc_memutils_copy",
+                  "instruction_count": 13,
+                  "transfer_count": 4,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_memutils_secure_erase",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 3
+                }
+              ]
+            },
+            "measurement_policy": {
+              "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+              "seed": "0x243f6a8885a308d3",
+              "measurements_per_batch": 50000,
+              "maximum_batches": 21,
+              "warmup_batches": 1,
+              "tool_threshold": 10,
+              "repetitions": 1
+            },
+            "timing_binary_sha256": "ddd4a9012c28505daa088ad1906905e40ef733e98912b14b3787ebed8847fa42"
+          }
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48217034889,
+          "artifact_id": 16242169735,
+          "artifact_sha256": "4aac29f6f2de4e308ac4e5a1e906f9a9ce35c4a8929c701a8cb81af61568c8b2",
+          "assurance_commit": "a64b01aa5d9345c72de6c855dd2238a728ff7c65",
+          "workflow_path": ".github/workflows/assurance-shake-formal.yml",
+          "result_records": [
+            "campaigns/SHAKE/cbmc/qsa-cbmc/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "cbmc",
+            "tests": [
+              {
+                "id": "QSC-SHAKE-CBMC-CONTROL-001",
+                "entry": "qsa_cbmc_positive",
+                "expected": "counterexample",
+                "status": "control_qualified",
+                "exit_code": 10,
+                "log": "QSC-SHAKE-CBMC-CONTROL-001.log",
+                "unwind": 520,
+                "property_count": 4758,
+                "successful_properties": 4757,
+                "failed_properties": 1,
+                "other_properties": 0,
+                "tool_status": [
+                  "FAILURE"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-CONTROL-002",
+                "entry": "qsa_cbmc_negative",
+                "expected": "verified",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-CONTROL-002.log",
+                "unwind": 520,
+                "property_count": 4758,
+                "successful_properties": 4758,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-001",
+                "entry": "qsa_cbmc_shake128_short",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-001.log",
+                "unwind": 520,
+                "property_count": 4981,
+                "successful_properties": 4981,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-002",
+                "entry": "qsa_cbmc_shake128_long",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-002.log",
+                "unwind": 520,
+                "property_count": 4981,
+                "successful_properties": 4981,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-003",
+                "entry": "qsa_cbmc_shake256_short",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-003.log",
+                "unwind": 520,
+                "property_count": 4981,
+                "successful_properties": 4981,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-004",
+                "entry": "qsa_cbmc_shake256_long",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-004.log",
+                "unwind": 520,
+                "property_count": 4981,
+                "successful_properties": 4981,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-005",
+                "entry": "qsa_cbmc_shake512_short",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-005.log",
+                "unwind": 520,
+                "property_count": 4981,
+                "successful_properties": 4981,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-006",
+                "entry": "qsa_cbmc_shake512_long",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-006.log",
+                "unwind": 520,
+                "property_count": 4981,
+                "successful_properties": 4981,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-SHAKE-CBMC-007",
+                "entry": "qsa_cbmc_incremental",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-SHAKE-CBMC-007.log",
+                "unwind": 520,
+                "property_count": 4758,
+                "successful_properties": 4758,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              }
+            ],
+            "verified_ids": [
+              "QSC-SHAKE-CBMC-001",
+              "QSC-SHAKE-CBMC-002",
+              "QSC-SHAKE-CBMC-003",
+              "QSC-SHAKE-CBMC-004",
+              "QSC-SHAKE-CBMC-005",
+              "QSC-SHAKE-CBMC-006",
+              "QSC-SHAKE-CBMC-007"
+            ],
+            "verification_scope": "CBMC exact allocated buffers, arbitrary message bytes, six fixed public one-shot length pairs and fragmented SHAKE256 state-position contracts; bounds, pointer, signed arithmetic, shift and unwinding checks",
+            "binary_sha256": null,
+            "runtime_dispatch": null,
+            "x86_64_abi": null
+          }
+        },
+        {
+          "discipline": "binsec-initial",
+          "run_id": 48233239644,
+          "artifact_id": 16252340850,
+          "artifact_sha256": "69cc35fa7aca1c0ce94ad884c8596d7c94aa90e2090155d393a59a76660a1f9c",
+          "targets": [
+            "QSC-SHAKE-CT-003",
+            "QSC-SHAKE-CT-007"
+          ],
+          "assurance_commit": "38f887c9d1714520007dc3acc3ab711e50e3c4aa",
+          "workflow_path": ".github/workflows/assurance-shake-formal.yml",
+          "result_records": [
+            "campaigns/SHAKE/binsec-initial/qsa-binsec/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "binsec",
+            "tests": [
+              {
+                "id": "QSC-SHAKE-CT-CONTROL-001",
+                "entry": "qsa_ct_positive",
+                "expected": "insecure",
+                "tool_status": "insecure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-CONTROL-001.ini",
+                "log": "QSC-SHAKE-CT-CONTROL-001.log",
+                "stats": "QSC-SHAKE-CT-CONTROL-001.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-CONTROL-002",
+                "entry": "qsa_ct_negative",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-CONTROL-002.ini",
+                "log": "QSC-SHAKE-CT-CONTROL-002.log",
+                "stats": "QSC-SHAKE-CT-CONTROL-002.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-003",
+                "entry": "qsa_ct_shake256_short",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-003.ini",
+                "log": "QSC-SHAKE-CT-003.log",
+                "stats": "QSC-SHAKE-CT-003.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-007",
+                "entry": "qsa_ct_incremental",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-007.ini",
+                "log": "QSC-SHAKE-CT-007.log",
+                "stats": "QSC-SHAKE-CT-007.toml"
+              }
+            ],
+            "verified_ids": [
+              "QSC-SHAKE-CT-003",
+              "QSC-SHAKE-CT-007"
+            ],
+            "verification_scope": "Dedicated GCC scalar executable with actual initialized static glibc dispatch slots and public x86 runtime scalars captured at main; restricted CPU feature profile; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational execution from named entry to halt; concrete disjoint TLS region and shared initialized public stack guard; SysV direction flag clear",
+            "binary_sha256": "9f565603818fdc117affe37da7f681196f4aa2342a7d91761315e34f23f12092",
+            "runtime_dispatch": {
+              "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM",
+              "capture": "runtime-dispatch.json",
+              "captured_dispatch_slots": 22,
+              "captured_public_scalars": 9
+            },
+            "x86_64_abi": {
+              "fs_base": "0x0000600000000000",
+              "stack_guard_offset": "0x28",
+              "public_stack_guard": "0x7bd24f369ac81500",
+              "direction_flag": 0,
+              "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+            }
+          }
+        },
+        {
+          "discipline": "binsec-final",
+          "run_id": 48390102440,
+          "artifact_id": 16327832766,
+          "artifact_sha256": "2c0291dd5389cc78c3ddba0088bdf59abd3f045619aff6284d306fc347c0b3be",
+          "targets": [
+            "QSC-SHAKE-CT-001",
+            "QSC-SHAKE-CT-002",
+            "QSC-SHAKE-CT-004",
+            "QSC-SHAKE-CT-005",
+            "QSC-SHAKE-CT-006"
+          ],
+          "assurance_commit": "64ab3584835dcc98be6668bca88056305e079153",
+          "workflow_path": ".github/workflows/assurance-shake-binsec.yml",
+          "result_records": [
+            "campaigns/SHAKE/binsec-final/qsa-binsec/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "binsec",
+            "tests": [
+              {
+                "id": "QSC-SHAKE-CT-CONTROL-001",
+                "entry": "qsa_ct_positive",
+                "expected": "insecure",
+                "tool_status": "insecure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-CONTROL-001.ini",
+                "log": "QSC-SHAKE-CT-CONTROL-001.log",
+                "stats": "QSC-SHAKE-CT-CONTROL-001.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-CONTROL-002",
+                "entry": "qsa_ct_negative",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-CONTROL-002.ini",
+                "log": "QSC-SHAKE-CT-CONTROL-002.log",
+                "stats": "QSC-SHAKE-CT-CONTROL-002.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-001",
+                "entry": "qsa_ct_shake128_short",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-001.ini",
+                "log": "QSC-SHAKE-CT-001.log",
+                "stats": "QSC-SHAKE-CT-001.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-002",
+                "entry": "qsa_ct_shake128_long",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-002.ini",
+                "log": "QSC-SHAKE-CT-002.log",
+                "stats": "QSC-SHAKE-CT-002.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-004",
+                "entry": "qsa_ct_shake256_long",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-004.ini",
+                "log": "QSC-SHAKE-CT-004.log",
+                "stats": "QSC-SHAKE-CT-004.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-005",
+                "entry": "qsa_ct_shake512_short",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-005.ini",
+                "log": "QSC-SHAKE-CT-005.log",
+                "stats": "QSC-SHAKE-CT-005.toml"
+              },
+              {
+                "id": "QSC-SHAKE-CT-006",
+                "entry": "qsa_ct_shake512_long",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-SHAKE-CT-006.ini",
+                "log": "QSC-SHAKE-CT-006.log",
+                "stats": "QSC-SHAKE-CT-006.toml"
+              }
+            ],
+            "verified_ids": [
+              "QSC-SHAKE-CT-001",
+              "QSC-SHAKE-CT-002",
+              "QSC-SHAKE-CT-004",
+              "QSC-SHAKE-CT-005",
+              "QSC-SHAKE-CT-006"
+            ],
+            "verification_scope": "Dedicated GCC scalar executable with actual initialized static glibc dispatch slots and public x86 runtime scalars captured at main; restricted CPU feature profile; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational execution from named entry to halt; concrete disjoint TLS region and shared initialized public stack guard; SysV direction flag clear; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+            "binary_sha256": "9f565603818fdc117affe37da7f681196f4aa2342a7d91761315e34f23f12092",
+            "runtime_dispatch": {
+              "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+              "capture": "runtime-dispatch.json",
+              "captured_dispatch_slots": 22,
+              "captured_public_scalars": 9
+            },
+            "x86_64_abi": {
+              "fs_base": "0x0000600000000000",
+              "stack_guard_offset": "0x28",
+              "public_stack_guard": "0x7bd24f369ac81500",
+              "direction_flag": 0,
+              "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+            }
+          }
+        }
+      ],
+      "status": "accepted"
+    },
+    {
+      "component": "CSHAKE",
+      "qualification": "QSA-01C",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "groups_per_build": 9,
+      "cases_per_build": 9114,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 8,
+        "functions_total": 8,
+        "lines_hit": 132,
+        "lines_total": 132,
+        "branches_hit": 119,
+        "branches_total": 174
+      },
+      "registered_timing_targets": 6,
+      "registered_cbmc_targets": 6,
+      "registered_binsec_targets": 6,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48238516033,
+          "artifact_id": 16252837627,
+          "artifact_sha256": "38d07b1c39a96f3abcd33b3e3054280d93f883a4c9964d1f0873e1f33c030db0",
+          "assurance_commit": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+          "workflow_path": ".github/workflows/assurance-cshake.yml",
+          "result_records": [
+            "campaigns/CSHAKE/primary/qsa-cshake-analysis/results.json",
+            "campaigns/CSHAKE/primary/qsa-cshake-functional/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "functional_ids": [
+              "QSC-CSHAKE-FUNC-001",
+              "QSC-CSHAKE-FUNC-002",
+              "QSC-CSHAKE-FUNC-003",
+              "QSC-CSHAKE-FUNC-004",
+              "QSC-CSHAKE-FUNC-005",
+              "QSC-CSHAKE-FUNC-006",
+              "QSC-CSHAKE-FUNC-007",
+              "QSC-CSHAKE-FUNC-008",
+              "QSC-CSHAKE-FUNC-009"
+            ],
+            "coverage": {
+              "functions_hit": 8,
+              "functions_total": 8,
+              "lines_hit": 132,
+              "lines_total": 132,
+              "branches_hit": 119,
+              "branches_total": 174
+            },
+            "coverage_functions": [
+              {
+                "function": "qsc_cshake128_compute",
+                "status": "executed",
+                "execution_count": 2772,
+                "lines_hit": 19,
+                "lines_total": 19,
+                "branches_hit": 18,
+                "branches_total": 26,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4481,
+                  4482,
+                  4488,
+                  4489
+                ]
+              },
+              {
+                "function": "qsc_cshake256_compute",
+                "status": "executed",
+                "execution_count": 2772,
+                "lines_hit": 19,
+                "lines_total": 19,
+                "branches_hit": 18,
+                "branches_total": 26,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4517,
+                  4518,
+                  4524,
+                  4525
+                ]
+              },
+              {
+                "function": "qsc_cshake512_compute",
+                "status": "executed",
+                "execution_count": 2772,
+                "lines_hit": 19,
+                "lines_total": 19,
+                "branches_hit": 18,
+                "branches_total": 26,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4554,
+                  4555,
+                  4561,
+                  4562
+                ]
+              },
+              {
+                "function": "qsc_cshake_initialize",
+                "status": "executed",
+                "execution_count": 8652,
+                "lines_hit": 11,
+                "lines_total": 11,
+                "branches_hit": 17,
+                "branches_total": 26,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4590,
+                  4591,
+                  4593,
+                  4594
+                ]
+              },
+              {
+                "function": "qsc_cshake_squeezeblocks",
+                "status": "executed",
+                "execution_count": 16674,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_cshake_update",
+                "status": "executed",
+                "execution_count": 42,
+                "lines_hit": 13,
+                "lines_total": 13,
+                "branches_hit": 9,
+                "branches_total": 14,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4616,
+                  4617,
+                  4619
+                ]
+              },
+              {
+                "function": "qsc_keccak_absorb_custom",
+                "status": "executed",
+                "execution_count": 8610,
+                "lines_hit": 26,
+                "lines_total": 26,
+                "branches_hit": 23,
+                "branches_total": 32,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1184,
+                  1185,
+                  1186,
+                  1191,
+                  1192
+                ]
+              },
+              {
+                "function": "qsc_keccak_update",
+                "status": "executed",
+                "execution_count": 39018,
+                "lines_hit": 22,
+                "lines_total": 22,
+                "branches_hit": 16,
+                "branches_total": 24,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4141,
+                  4142,
+                  4144,
+                  4150
+                ]
+              }
+            ],
+            "builds": [
+              {
+                "mode": "release",
+                "binary_sha256": "5c4b8262765c56a9e336d63593dda01f8847917689a97fb5fc169d03d67b97c1"
+              },
+              {
+                "mode": "asan-ubsan",
+                "binary_sha256": "17ae4928df688d055c87c1f5478eae06d4338e030d00f4a1e638dafde66de5b7"
+              }
+            ]
+          }
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48245814717,
+          "artifact_id": 16256486346,
+          "artifact_sha256": "5b4883528c9a72ea0daf440264bd65cf81e7f9b2748f997f41e766baeb1e9ae4",
+          "assurance_commit": "29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68",
+          "workflow_path": ".github/workflows/assurance-cshake-timing.yml",
+          "result_records": [
+            "campaigns/CSHAKE/timing/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "tests": [
+              {
+                "id": "QSC-CSHAKE-TIMING-CONTROL-001",
+                "target": 0,
+                "name": "Class-dependent workload",
+                "batches": 2,
+                "raw_class_counts": [
+                  24927,
+                  25062
+                ],
+                "selected_test_class_counts": [
+                  24926,
+                  24973
+                ],
+                "maximum_test_absolute_t": 2221.855933632144,
+                "leakage_detected": true,
+                "raw_trace": "QSC-CSHAKE-TIMING-CONTROL-001.bin",
+                "raw_trace_sha256": "50d363402f4aadcf7014440cbfcb9bd1a3bcb613bca03fb160b7e189429a0b01",
+                "status": "timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-CONTROL-002",
+                "target": 1,
+                "name": "Fixed workload",
+                "batches": 21,
+                "raw_class_counts": [
+                  500197,
+                  499583
+                ],
+                "selected_test_class_counts": [
+                  499989,
+                  499380
+                ],
+                "maximum_test_absolute_t": 1.098601033140297,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-CONTROL-002.bin",
+                "raw_trace_sha256": "838570611749ce395a2d0b6b8d5a407be6360cdd3b5fff73e96fe8b34be61723",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-001",
+                "target": 2,
+                "name": "cSHAKE128 customized short",
+                "batches": 21,
+                "raw_class_counts": [
+                  500197,
+                  499583
+                ],
+                "selected_test_class_counts": [
+                  403707,
+                  403082
+                ],
+                "maximum_test_absolute_t": 2.004061818869101,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-001.bin",
+                "raw_trace_sha256": "3db5cb4f9151742c83a38c548c13787272c3848a810c60e84a702bc40fef91f1",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-002",
+                "target": 3,
+                "name": "cSHAKE256 customized short",
+                "batches": 21,
+                "raw_class_counts": [
+                  500197,
+                  499583
+                ],
+                "selected_test_class_counts": [
+                  499058,
+                  498475
+                ],
+                "maximum_test_absolute_t": 1.860549071545441,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-002.bin",
+                "raw_trace_sha256": "583b00e2999176378ad2ea4e95293acefdd4d4abc140eabceb8147b3e9584cb2",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-003",
+                "target": 4,
+                "name": "cSHAKE512 customized short",
+                "batches": 21,
+                "raw_class_counts": [
+                  500197,
+                  499583
+                ],
+                "selected_test_class_counts": [
+                  499865,
+                  499224
+                ],
+                "maximum_test_absolute_t": 2.468022182724232,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-003.bin",
+                "raw_trace_sha256": "99c970c07f5d6f2bf0abdbb372a1dbf8eb7e1e6636d50a2ae01254e22182c9ba",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-004",
+                "target": 5,
+                "name": "cSHAKE256 multi-block with exact bytepad prefix",
+                "batches": 21,
+                "raw_class_counts": [
+                  499717,
+                  500063
+                ],
+                "selected_test_class_counts": [
+                  390490,
+                  390473
+                ],
+                "maximum_test_absolute_t": 3.730847732700301,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-004.bin",
+                "raw_trace_sha256": "1ccca20cfb2212d845cc2117070365ee4e296de04fa0cff8b7d392f7a382b449",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-005",
+                "target": 6,
+                "name": "cSHAKE256 exact-rate customization prefix",
+                "batches": 21,
+                "raw_class_counts": [
+                  500378,
+                  499402
+                ],
+                "selected_test_class_counts": [
+                  499866,
+                  498852
+                ],
+                "maximum_test_absolute_t": 2.577548867514171,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-005.bin",
+                "raw_trace_sha256": "c25912537f77cc85c02d469cad954d89980fad248bdc4f4ffe7507299a4d4d8a",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-CSHAKE-TIMING-006",
+                "target": 7,
+                "name": "cSHAKE256 direct-state full-plus-partial update",
+                "batches": 21,
+                "raw_class_counts": [
+                  499918,
+                  499862
+                ],
+                "selected_test_class_counts": [
+                  215458,
+                  215247
+                ],
+                "maximum_test_absolute_t": 1.481908861545445,
+                "leakage_detected": false,
+                "raw_trace": "QSC-CSHAKE-TIMING-006.bin",
+                "raw_trace_sha256": "69c2ccbdb90eb8c418dc3c86a476c5c1baf49598827fd0d3931bfa3782a4ede7",
+                "status": "no_timing_difference_detected"
+              }
+            ],
+            "binary_inventory": {
+              "status": "extracted_review_pending",
+              "binary_sha256": "09609514ff6a0d50ee09f717b59ef231788fea98278151783b4cde79aa18f733",
+              "symbols": [
+                {
+                  "symbol": "qsc_keccak_squeezeblocks.part.0",
+                  "instruction_count": 48,
+                  "transfer_count": 11,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_keccak_dispose",
+                  "instruction_count": 16,
+                  "transfer_count": 5,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_keccak_absorb",
+                  "instruction_count": 102,
+                  "transfer_count": 26,
+                  "address_expression_count": 11
+                },
+                {
+                  "symbol": "qsc_keccak_update.part.0",
+                  "instruction_count": 92,
+                  "transfer_count": 22,
+                  "address_expression_count": 11
+                },
+                {
+                  "symbol": "qsc_keccak_absorb_custom",
+                  "instruction_count": 221,
+                  "transfer_count": 42,
+                  "address_expression_count": 22
+                },
+                {
+                  "symbol": "qsc_keccak_squeezeblocks",
+                  "instruction_count": 9,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_keccak_initialize_state",
+                  "instruction_count": 16,
+                  "transfer_count": 5,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_keccak_update",
+                  "instruction_count": 9,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_cshake_initialize",
+                  "instruction_count": 91,
+                  "transfer_count": 16,
+                  "address_expression_count": 10
+                },
+                {
+                  "symbol": "qsc_cshake128_compute",
+                  "instruction_count": 146,
+                  "transfer_count": 29,
+                  "address_expression_count": 26
+                },
+                {
+                  "symbol": "qsc_cshake256_compute",
+                  "instruction_count": 144,
+                  "transfer_count": 29,
+                  "address_expression_count": 20
+                },
+                {
+                  "symbol": "qsc_cshake512_compute",
+                  "instruction_count": 135,
+                  "transfer_count": 29,
+                  "address_expression_count": 18
+                },
+                {
+                  "symbol": "qsc_cshake_squeezeblocks",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_cshake_update",
+                  "instruction_count": 57,
+                  "transfer_count": 13,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_memutils_clear",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_memutils_copy",
+                  "instruction_count": 13,
+                  "transfer_count": 4,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_memutils_xor",
+                  "instruction_count": 22,
+                  "transfer_count": 5,
+                  "address_expression_count": 5
+                },
+                {
+                  "symbol": "qsc_memutils_secure_erase",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 3
+                }
+              ]
+            },
+            "measurement_policy": {
+              "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+              "seed": "0x243f6a8885a308d3",
+              "measurements_per_batch": 50000,
+              "maximum_batches": 21,
+              "warmup_batches": 1,
+              "tool_threshold": 10,
+              "repetitions": 1
+            },
+            "timing_binary_sha256": "8b8a6d6b1dafd4581b9d93e630e9b9a2a34dd0658e10e0bd67fb6ef3324e0a2f"
+          }
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48245814801,
+          "artifact_id": 16255189205,
+          "artifact_sha256": "c0d1b0dcda8e3f461c16e097616bf1713e3284340416e7d3cf631ad8b3143bef",
+          "assurance_commit": "29fb3a3864f9ec8a0e9c44cc228a1d7abb188e68",
+          "workflow_path": ".github/workflows/assurance-cshake-formal.yml",
+          "result_records": [
+            "campaigns/CSHAKE/cbmc/qsa-cbmc/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "cbmc",
+            "tests": [
+              {
+                "id": "QSC-CSHAKE-CBMC-CONTROL-001",
+                "entry": "qsa_cbmc_positive",
+                "expected": "counterexample",
+                "status": "control_qualified",
+                "exit_code": 10,
+                "log": "QSC-CSHAKE-CBMC-CONTROL-001.log",
+                "unwind": 520,
+                "property_count": 4788,
+                "successful_properties": 4787,
+                "failed_properties": 1,
+                "other_properties": 0,
+                "tool_status": [
+                  "FAILURE"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-CONTROL-002",
+                "entry": "qsa_cbmc_negative",
+                "expected": "verified",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-CONTROL-002.log",
+                "unwind": 520,
+                "property_count": 4788,
+                "successful_properties": 4788,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-001",
+                "entry": "qsa_cbmc_short128",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-001.log",
+                "unwind": 520,
+                "property_count": 5011,
+                "successful_properties": 5011,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-002",
+                "entry": "qsa_cbmc_short256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-002.log",
+                "unwind": 520,
+                "property_count": 5011,
+                "successful_properties": 5011,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-003",
+                "entry": "qsa_cbmc_short512",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-003.log",
+                "unwind": 520,
+                "property_count": 5011,
+                "successful_properties": 5011,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-004",
+                "entry": "qsa_cbmc_long256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-004.log",
+                "unwind": 520,
+                "property_count": 5011,
+                "successful_properties": 5011,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-005",
+                "entry": "qsa_cbmc_prefix256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-005.log",
+                "unwind": 520,
+                "property_count": 5011,
+                "successful_properties": 5011,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-CSHAKE-CBMC-006",
+                "entry": "qsa_cbmc_update256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-CSHAKE-CBMC-006.log",
+                "unwind": 520,
+                "property_count": 5011,
+                "successful_properties": 5011,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              }
+            ],
+            "verified_ids": [
+              "QSC-CSHAKE-CBMC-001",
+              "QSC-CSHAKE-CBMC-002",
+              "QSC-CSHAKE-CBMC-003",
+              "QSC-CSHAKE-CBMC-004",
+              "QSC-CSHAKE-CBMC-005",
+              "QSC-CSHAKE-CBMC-006"
+            ],
+            "verification_scope": "CBMC exact allocated input/output buffers, arbitrary message, name, customization and update bytes at fixed public lengths; six cSHAKE and prefix/update targets; bytepad position and cleared-buffer checks, direct-state position contracts; bounds, pointer, signed arithmetic, shift and unwinding assertions",
+            "binary_sha256": null,
+            "runtime_dispatch": null,
+            "x86_64_abi": null
+          }
+        },
+        {
+          "discipline": "binsec",
+          "run_id": 48390004826,
+          "artifact_id": 16334271240,
+          "artifact_sha256": "542a7cc65d1169b1983630e04f33af0983a441d5a1848aa10af6dc10b6025021",
+          "targets": [
+            "QSC-CSHAKE-CT-001",
+            "QSC-CSHAKE-CT-002",
+            "QSC-CSHAKE-CT-003",
+            "QSC-CSHAKE-CT-004",
+            "QSC-CSHAKE-CT-005",
+            "QSC-CSHAKE-CT-006"
+          ],
+          "assurance_commit": "5a6ce148662299df3cdeedb37d847bc0d6f647f9",
+          "workflow_path": ".github/workflows/assurance-cshake-binsec.yml",
+          "result_records": [
+            "campaigns/CSHAKE/binsec/qsa-binsec/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "binsec",
+            "tests": [
+              {
+                "id": "QSC-CSHAKE-CT-CONTROL-001",
+                "entry": "qsa_ct_positive",
+                "expected": "insecure",
+                "tool_status": "insecure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-CONTROL-001.ini",
+                "log": "QSC-CSHAKE-CT-CONTROL-001.log",
+                "stats": "QSC-CSHAKE-CT-CONTROL-001.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-CONTROL-002",
+                "entry": "qsa_ct_negative",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-CONTROL-002.ini",
+                "log": "QSC-CSHAKE-CT-CONTROL-002.log",
+                "stats": "QSC-CSHAKE-CT-CONTROL-002.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-001",
+                "entry": "qsa_ct_short128",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-001.ini",
+                "log": "QSC-CSHAKE-CT-001.log",
+                "stats": "QSC-CSHAKE-CT-001.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-002",
+                "entry": "qsa_ct_short256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-002.ini",
+                "log": "QSC-CSHAKE-CT-002.log",
+                "stats": "QSC-CSHAKE-CT-002.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-003",
+                "entry": "qsa_ct_short512",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-003.ini",
+                "log": "QSC-CSHAKE-CT-003.log",
+                "stats": "QSC-CSHAKE-CT-003.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-004",
+                "entry": "qsa_ct_long256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-004.ini",
+                "log": "QSC-CSHAKE-CT-004.log",
+                "stats": "QSC-CSHAKE-CT-004.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-005",
+                "entry": "qsa_ct_prefix256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-005.ini",
+                "log": "QSC-CSHAKE-CT-005.log",
+                "stats": "QSC-CSHAKE-CT-005.toml"
+              },
+              {
+                "id": "QSC-CSHAKE-CT-006",
+                "entry": "qsa_ct_update256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-CSHAKE-CT-006.ini",
+                "log": "QSC-CSHAKE-CT-006.log",
+                "stats": "QSC-CSHAKE-CT-006.toml"
+              }
+            ],
+            "verified_ids": [
+              "QSC-CSHAKE-CT-001",
+              "QSC-CSHAKE-CT-002",
+              "QSC-CSHAKE-CT-003",
+              "QSC-CSHAKE-CT-004",
+              "QSC-CSHAKE-CT-005",
+              "QSC-CSHAKE-CT-006"
+            ],
+            "verification_scope": "Dedicated GCC scalar executable, actual initialized static glibc dispatch and public runtime scalars, disjoint TLS and shared public stack guard, SysV direction flag clear; symbolic 392-byte field buffer, fixed public lengths and addresses; six cSHAKE operation paths including exact-rate bytepad and direct-state update; complete relational exploration required for each selected target; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+            "binary_sha256": "dd39ef4f944665e1b23123af667698c9ad6decb7126770b657c1c894fd633795",
+            "runtime_dispatch": {
+              "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+              "capture": "runtime-dispatch.json",
+              "captured_dispatch_slots": 22,
+              "captured_public_scalars": 9
+            },
+            "x86_64_abi": {
+              "fs_base": "0x0000600000000000",
+              "stack_guard_offset": "0x28",
+              "public_stack_guard": "0x7bd24f369ac81500",
+              "direction_flag": 0,
+              "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+            }
+          }
+        }
+      ],
+      "status": "accepted"
+    },
+    {
+      "component": "KMAC",
+      "qualification": "QSA-01D",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "groups_per_build": 20,
+      "cases_per_build": 5546,
+      "builds": 2,
+      "coverage": {
+        "functions_hit": 19,
+        "functions_total": 19,
+        "lines_hit": 336,
+        "lines_total": 339,
+        "branches_hit": 385,
+        "branches_total": 732
+      },
+      "registered_timing_targets": 8,
+      "registered_cbmc_targets": 8,
+      "registered_binsec_targets": 8,
+      "campaigns": [
+        {
+          "discipline": "primary",
+          "run_id": 48250534775,
+          "artifact_id": 16258364340,
+          "artifact_sha256": "7bbbd6d517c4ecafd5ce93d7c3dd096f6b9fc11a1b6dd54cd3fa74d40428f9b6",
+          "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+          "workflow_path": ".github/workflows/assurance-kmac.yml",
+          "result_records": [
+            "campaigns/KMAC/primary/qsa-kmac-analysis/results.json",
+            "campaigns/KMAC/primary/qsa-kmac-functional/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "functional_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "coverage": {
+              "functions_hit": 19,
+              "functions_total": 19,
+              "lines_hit": 336,
+              "lines_total": 339,
+              "branches_hit": 385,
+              "branches_total": 732
+            },
+            "coverage_functions": [
+              {
+                "function": "qsc_kmac128_compute",
+                "status": "executed",
+                "execution_count": 4005,
+                "lines_hit": 11,
+                "lines_total": 11,
+                "branches_hit": 12,
+                "branches_total": 22,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4641,
+                  4642,
+                  4643,
+                  4647,
+                  4648
+                ]
+              },
+              {
+                "function": "qsc_kmac_xof128_compute",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_kmac_128x4",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 22,
+                "lines_total": 22,
+                "branches_hit": 33,
+                "branches_total": 64,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  6082,
+                  6083,
+                  6084,
+                  6085,
+                  6086,
+                  6087,
+                  6088,
+                  6089,
+                  6090,
+                  6091,
+                  6092,
+                  6093,
+                  6095,
+                  6096,
+                  6097,
+                  6098
+                ]
+              },
+              {
+                "function": "qsc_kmac_128x8",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 39,
+                "lines_total": 39,
+                "branches_hit": 61,
+                "branches_total": 120,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  6512,
+                  6513,
+                  6514,
+                  6515,
+                  6516,
+                  6517,
+                  6518,
+                  6519,
+                  6520,
+                  6521,
+                  6522,
+                  6523,
+                  6524,
+                  6525,
+                  6526,
+                  6527,
+                  6528,
+                  6529,
+                  6530,
+                  6531,
+                  6532,
+                  6533,
+                  6534,
+                  6535,
+                  6537,
+                  6538,
+                  6539,
+                  6540,
+                  6541
+                ]
+              },
+              {
+                "function": "qsc_kmac256_compute",
+                "status": "executed",
+                "execution_count": 4005,
+                "lines_hit": 11,
+                "lines_total": 11,
+                "branches_hit": 12,
+                "branches_total": 22,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4659,
+                  4660,
+                  4661,
+                  4665,
+                  4666
+                ]
+              },
+              {
+                "function": "qsc_kmac_xof256_compute",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_kmac_256x4",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 22,
+                "lines_total": 22,
+                "branches_hit": 33,
+                "branches_total": 64,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  6131,
+                  6132,
+                  6133,
+                  6134,
+                  6135,
+                  6136,
+                  6137,
+                  6138,
+                  6139,
+                  6140,
+                  6141,
+                  6142,
+                  6144,
+                  6145,
+                  6146,
+                  6147
+                ]
+              },
+              {
+                "function": "qsc_kmac_256x8",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 39,
+                "lines_total": 39,
+                "branches_hit": 61,
+                "branches_total": 120,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  6586,
+                  6587,
+                  6588,
+                  6589,
+                  6590,
+                  6591,
+                  6592,
+                  6593,
+                  6594,
+                  6595,
+                  6596,
+                  6597,
+                  6598,
+                  6599,
+                  6600,
+                  6601,
+                  6602,
+                  6603,
+                  6604,
+                  6605,
+                  6606,
+                  6607,
+                  6608,
+                  6609,
+                  6611,
+                  6612,
+                  6613,
+                  6614,
+                  6615
+                ]
+              },
+              {
+                "function": "qsc_kmac512_compute",
+                "status": "executed",
+                "execution_count": 4004,
+                "lines_hit": 11,
+                "lines_total": 11,
+                "branches_hit": 12,
+                "branches_total": 22,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4677,
+                  4678,
+                  4679,
+                  4683,
+                  4684
+                ]
+              },
+              {
+                "function": "qsc_kmac_xof512_compute",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_kmac_512x4",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 22,
+                "lines_total": 22,
+                "branches_hit": 33,
+                "branches_total": 64,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  6180,
+                  6181,
+                  6182,
+                  6183,
+                  6184,
+                  6185,
+                  6186,
+                  6187,
+                  6188,
+                  6189,
+                  6190,
+                  6191,
+                  6193,
+                  6194,
+                  6195,
+                  6196
+                ]
+              },
+              {
+                "function": "qsc_kmac_512x8",
+                "status": "executed",
+                "execution_count": 308,
+                "lines_hit": 39,
+                "lines_total": 39,
+                "branches_hit": 61,
+                "branches_total": 120,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  6660,
+                  6661,
+                  6662,
+                  6663,
+                  6664,
+                  6665,
+                  6666,
+                  6667,
+                  6668,
+                  6669,
+                  6670,
+                  6671,
+                  6672,
+                  6673,
+                  6674,
+                  6675,
+                  6676,
+                  6677,
+                  6678,
+                  6679,
+                  6680,
+                  6681,
+                  6682,
+                  6683,
+                  6685,
+                  6686,
+                  6687,
+                  6688,
+                  6689
+                ]
+              },
+              {
+                "function": "qsc_kmac_initialize",
+                "status": "executed",
+                "execution_count": 14786,
+                "lines_hit": 9,
+                "lines_total": 9,
+                "branches_hit": 10,
+                "branches_total": 18,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4700,
+                  4701,
+                  4705,
+                  4706
+                ]
+              },
+              {
+                "function": "qsc_kmac_update",
+                "status": "executed",
+                "execution_count": 32023,
+                "lines_hit": 5,
+                "lines_total": 5,
+                "branches_hit": 2,
+                "branches_total": 4,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4715,
+                  4716
+                ]
+              },
+              {
+                "function": "qsc_kmac_finalize",
+                "status": "executed",
+                "execution_count": 13862,
+                "lines_hit": 3,
+                "lines_total": 3,
+                "branches_hit": 0,
+                "branches_total": 0,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": []
+              },
+              {
+                "function": "qsc_keccak_absorb_key_custom",
+                "status": "executed",
+                "execution_count": 14786,
+                "lines_hit": 24,
+                "lines_total": 24,
+                "branches_hit": 19,
+                "branches_total": 36,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  1229,
+                  1230,
+                  1231,
+                  1236,
+                  1237,
+                  1238
+                ]
+              },
+              {
+                "function": "qsc_keccak_finalize",
+                "status": "executed",
+                "execution_count": 13862,
+                "lines_hit": 36,
+                "lines_total": 39,
+                "branches_hit": 14,
+                "branches_total": 24,
+                "unexecuted_lines": [
+                  1316,
+                  1317,
+                  1318
+                ],
+                "partially_covered_branch_lines": [
+                  1280,
+                  1281,
+                  1288,
+                  1289,
+                  1314
+                ]
+              },
+              {
+                "function": "keccak_kmac_xof_compute",
+                "status": "executed",
+                "execution_count": 924,
+                "lines_hit": 26,
+                "lines_total": 26,
+                "branches_hit": 15,
+                "branches_total": 24,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  4724,
+                  4725,
+                  4726,
+                  4734,
+                  4735
+                ]
+              },
+              {
+                "function": "keccak_right_encode",
+                "status": "executed",
+                "execution_count": 13862,
+                "lines_hit": 8,
+                "lines_total": 8,
+                "branches_hit": 7,
+                "branches_total": 8,
+                "unexecuted_lines": [],
+                "partially_covered_branch_lines": [
+                  159
+                ]
+              }
+            ],
+            "builds": [
+              {
+                "mode": "release",
+                "binary_sha256": "1033af3fa8cc654700a62475953455bd3c84a14bfb44d57925da282db9d2836c"
+              },
+              {
+                "mode": "asan-ubsan",
+                "binary_sha256": "17676f5e066671c934332016260fe470d0b1df76c2aa12b044e29c8a603e4d73"
+              }
+            ]
+          }
+        },
+        {
+          "discipline": "timing",
+          "run_id": 48359785477,
+          "artifact_id": 16310539393,
+          "artifact_sha256": "085ca1dd99c397ed1e5786895be3b4b034c93f58227bbc223b75c00121abc8c4",
+          "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+          "workflow_path": ".github/workflows/assurance-kmac-timing.yml",
+          "result_records": [
+            "campaigns/KMAC/timing/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "tests": [
+              {
+                "id": "QSC-KMAC-TIMING-CONTROL-001",
+                "target": 0,
+                "name": "Class-dependent workload",
+                "batches": 2,
+                "raw_class_counts": [
+                  25123,
+                  24866
+                ],
+                "selected_test_class_counts": [
+                  25123,
+                  24628
+                ],
+                "maximum_test_absolute_t": 2204.8082897136233,
+                "leakage_detected": true,
+                "raw_trace": "QSC-KMAC-TIMING-CONTROL-001.bin",
+                "raw_trace_sha256": "5943ab26612e859c0a469ca1b4376b1c7dd85781d0f0f14b9d7b848973cf553c",
+                "status": "timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-CONTROL-002",
+                "target": 1,
+                "name": "Fixed workload",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  12111,
+                  12021
+                ],
+                "maximum_test_absolute_t": 1.4991468212529344,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-CONTROL-002.bin",
+                "raw_trace_sha256": "dc6010738ec1c4ff7316d8264abe5cac6fb19d6890616a7715218b2f52c5b903",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-001",
+                "target": 2,
+                "name": "KMAC128 fixed-output",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  382336,
+                  381815
+                ],
+                "maximum_test_absolute_t": 1.4937509167233816,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-001.bin",
+                "raw_trace_sha256": "9740b10574987c3adcb9aa954ddf6d2a4cd0b8e42eb0f467c19228e93d1cb1a8",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-002",
+                "target": 3,
+                "name": "KMAC256 fixed-output",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  499246,
+                  498680
+                ],
+                "maximum_test_absolute_t": 1.3725381935675791,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-002.bin",
+                "raw_trace_sha256": "8b927522e4452bbfac3d5dac6f415ca62a971644f8f3175e0f2f9acbaab6be4a",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-003",
+                "target": 4,
+                "name": "KMAC512 fixed-output",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  498664,
+                  498162
+                ],
+                "maximum_test_absolute_t": 1.9017669636385646,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-003.bin",
+                "raw_trace_sha256": "c176093aacf4a59f8f2610da36931370f91eaaa141fb3e84cc1011012135711b",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-004",
+                "target": 5,
+                "name": "KMACXOF128 rate-boundary suffix",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  113091,
+                  113272
+                ],
+                "maximum_test_absolute_t": 2.416719113685474,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-004.bin",
+                "raw_trace_sha256": "65013d6aef7d3d4ac0cd625acc94321c65f9d0fc3114549e9d0b3b0ff8837a26",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-005",
+                "target": 6,
+                "name": "KMACXOF256 rate-boundary suffix",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  143025,
+                  143310
+                ],
+                "maximum_test_absolute_t": 1.8406734507341311,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-005.bin",
+                "raw_trace_sha256": "53e8d066464b5c7e598540d7d236d7a01861d5c44dc43ef6c067e440d62f8e77",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-006",
+                "target": 7,
+                "name": "KMACXOF512 rate-boundary suffix",
+                "batches": 21,
+                "raw_class_counts": [
+                  500163,
+                  499617
+                ],
+                "selected_test_class_counts": [
+                  498843,
+                  498266
+                ],
+                "maximum_test_absolute_t": 1.9620451773676686,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-006.bin",
+                "raw_trace_sha256": "53e877cdabaef3f4d2c9e95e33316f6c7617cbee4f31c0c51eb12961fade6477",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-007",
+                "target": 8,
+                "name": "KMAC256 fragmented, exact bytepads and right-encoding crossing",
+                "batches": 21,
+                "raw_class_counts": [
+                  499618,
+                  500162
+                ],
+                "selected_test_class_counts": [
+                  121315,
+                  120722
+                ],
+                "maximum_test_absolute_t": 1.8926559717495663,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-007.bin",
+                "raw_trace_sha256": "1ce900ebcf282017b74eb81c65eef617ba041cad1fe44b6f4f3e69efd9e8c45f",
+                "status": "no_timing_difference_detected"
+              },
+              {
+                "id": "QSC-KMAC-TIMING-008",
+                "target": 9,
+                "name": "KMAC256 exact-rate key and customization bytepads",
+                "batches": 21,
+                "raw_class_counts": [
+                  499618,
+                  500162
+                ],
+                "selected_test_class_counts": [
+                  254585,
+                  254229
+                ],
+                "maximum_test_absolute_t": 1.4281101243807872,
+                "leakage_detected": false,
+                "raw_trace": "QSC-KMAC-TIMING-008.bin",
+                "raw_trace_sha256": "b71bca150f0ad0bbcde593937b47037977f864d02f15eee3e2eba54f4df421e8",
+                "status": "no_timing_difference_detected"
+              }
+            ],
+            "binary_inventory": {
+              "status": "extracted_review_pending",
+              "binary_sha256": "83c078c6f6500694f77b5212ac946872a9722120442f9bbbf2852bf30f76910d",
+              "symbols": [
+                {
+                  "symbol": "qsc_keccak_squeezeblocks.part.0",
+                  "instruction_count": 48,
+                  "transfer_count": 11,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_keccak_dispose",
+                  "instruction_count": 16,
+                  "transfer_count": 5,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_keccak_absorb",
+                  "instruction_count": 102,
+                  "transfer_count": 26,
+                  "address_expression_count": 11
+                },
+                {
+                  "symbol": "qsc_keccak_finalize",
+                  "instruction_count": 259,
+                  "transfer_count": 44,
+                  "address_expression_count": 39
+                },
+                {
+                  "symbol": "qsc_keccak_update.part.0",
+                  "instruction_count": 92,
+                  "transfer_count": 22,
+                  "address_expression_count": 11
+                },
+                {
+                  "symbol": "qsc_keccak_absorb_custom",
+                  "instruction_count": 221,
+                  "transfer_count": 42,
+                  "address_expression_count": 22
+                },
+                {
+                  "symbol": "qsc_keccak_absorb_key_custom",
+                  "instruction_count": 166,
+                  "transfer_count": 35,
+                  "address_expression_count": 23
+                },
+                {
+                  "symbol": "qsc_keccak_squeezeblocks",
+                  "instruction_count": 9,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_keccak_initialize_state",
+                  "instruction_count": 16,
+                  "transfer_count": 5,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_keccak_update",
+                  "instruction_count": 9,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_kmac_finalize",
+                  "instruction_count": 5,
+                  "transfer_count": 1,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_kmac_initialize",
+                  "instruction_count": 63,
+                  "transfer_count": 14,
+                  "address_expression_count": 13
+                },
+                {
+                  "symbol": "qsc_kmac128_compute.part.0",
+                  "instruction_count": 60,
+                  "transfer_count": 11,
+                  "address_expression_count": 6
+                },
+                {
+                  "symbol": "qsc_kmac128_compute",
+                  "instruction_count": 24,
+                  "transfer_count": 6,
+                  "address_expression_count": 3
+                },
+                {
+                  "symbol": "qsc_kmac256_compute.part.0",
+                  "instruction_count": 60,
+                  "transfer_count": 11,
+                  "address_expression_count": 6
+                },
+                {
+                  "symbol": "qsc_kmac256_compute",
+                  "instruction_count": 24,
+                  "transfer_count": 6,
+                  "address_expression_count": 3
+                },
+                {
+                  "symbol": "qsc_kmac512_compute.part.0",
+                  "instruction_count": 60,
+                  "transfer_count": 11,
+                  "address_expression_count": 6
+                },
+                {
+                  "symbol": "qsc_kmac512_compute",
+                  "instruction_count": 24,
+                  "transfer_count": 6,
+                  "address_expression_count": 3
+                },
+                {
+                  "symbol": "keccak_kmac_xof_compute",
+                  "instruction_count": 149,
+                  "transfer_count": 27,
+                  "address_expression_count": 28
+                },
+                {
+                  "symbol": "qsc_kmac_update",
+                  "instruction_count": 11,
+                  "transfer_count": 4,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_kmac_xof128_compute",
+                  "instruction_count": 9,
+                  "transfer_count": 2,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_kmac_xof256_compute",
+                  "instruction_count": 9,
+                  "transfer_count": 2,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_kmac_xof512_compute",
+                  "instruction_count": 9,
+                  "transfer_count": 2,
+                  "address_expression_count": 2
+                },
+                {
+                  "symbol": "qsc_kmac_128x4",
+                  "instruction_count": 166,
+                  "transfer_count": 35,
+                  "address_expression_count": 28
+                },
+                {
+                  "symbol": "qsc_kmac_256x4",
+                  "instruction_count": 166,
+                  "transfer_count": 35,
+                  "address_expression_count": 28
+                },
+                {
+                  "symbol": "qsc_kmac_512x4",
+                  "instruction_count": 166,
+                  "transfer_count": 35,
+                  "address_expression_count": 28
+                },
+                {
+                  "symbol": "qsc_kmac_128x8",
+                  "instruction_count": 232,
+                  "transfer_count": 44,
+                  "address_expression_count": 61
+                },
+                {
+                  "symbol": "qsc_kmac_256x8",
+                  "instruction_count": 232,
+                  "transfer_count": 44,
+                  "address_expression_count": 61
+                },
+                {
+                  "symbol": "qsc_kmac_512x8",
+                  "instruction_count": 234,
+                  "transfer_count": 44,
+                  "address_expression_count": 62
+                },
+                {
+                  "symbol": "qsc_memutils_clear",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 4
+                },
+                {
+                  "symbol": "qsc_memutils_copy",
+                  "instruction_count": 13,
+                  "transfer_count": 4,
+                  "address_expression_count": 1
+                },
+                {
+                  "symbol": "qsc_memutils_xor",
+                  "instruction_count": 22,
+                  "transfer_count": 5,
+                  "address_expression_count": 5
+                },
+                {
+                  "symbol": "qsc_memutils_secure_erase",
+                  "instruction_count": 14,
+                  "transfer_count": 4,
+                  "address_expression_count": 3
+                }
+              ]
+            },
+            "measurement_policy": {
+              "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+              "seed": "0x243f6a8885a308d3",
+              "measurements_per_batch": 50000,
+              "maximum_batches": 21,
+              "warmup_batches": 1,
+              "tool_threshold": 10,
+              "repetitions": 1
+            },
+            "timing_binary_sha256": "5a8d3e0f5f2a0c716dead859d11938aa322639a0d73f7cc76e1626797474d19e"
+          }
+        },
+        {
+          "discipline": "cbmc",
+          "run_id": 48359784872,
+          "artifact_id": 16310573957,
+          "artifact_sha256": "c4159834d2e0813ae600005161c76b37afd239e5e41eac196e0919f9632e479c",
+          "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+          "workflow_path": ".github/workflows/assurance-kmac-formal.yml",
+          "result_records": [
+            "campaigns/KMAC/cbmc/qsa-cbmc/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "cbmc",
+            "tests": [
+              {
+                "id": "QSC-KMAC-CBMC-CONTROL-001",
+                "entry": "qsa_cbmc_positive",
+                "expected": "counterexample",
+                "status": "control_qualified",
+                "exit_code": 10,
+                "log": "QSC-KMAC-CBMC-CONTROL-001.log",
+                "unwind": 520,
+                "property_count": 4802,
+                "successful_properties": 4801,
+                "failed_properties": 1,
+                "other_properties": 0,
+                "tool_status": [
+                  "FAILURE"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-CONTROL-002",
+                "entry": "qsa_cbmc_negative",
+                "expected": "verified",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-CONTROL-002.log",
+                "unwind": 520,
+                "property_count": 4802,
+                "successful_properties": 4802,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-001",
+                "entry": "qsa_cbmc_fixed128",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-001.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-002",
+                "entry": "qsa_cbmc_fixed256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-002.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-003",
+                "entry": "qsa_cbmc_fixed512",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-003.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-004",
+                "entry": "qsa_cbmc_xof128",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-004.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-005",
+                "entry": "qsa_cbmc_xof256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-005.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-006",
+                "entry": "qsa_cbmc_xof512",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-006.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-007",
+                "entry": "qsa_cbmc_fragmented256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-007.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              },
+              {
+                "id": "QSC-KMAC-CBMC-008",
+                "entry": "qsa_cbmc_prefix256",
+                "expected": "verified",
+                "status": "verified",
+                "exit_code": 0,
+                "log": "QSC-KMAC-CBMC-008.log",
+                "unwind": 520,
+                "property_count": 5025,
+                "successful_properties": 5025,
+                "failed_properties": 0,
+                "other_properties": 0,
+                "tool_status": [
+                  "SUCCESS"
+                ]
+              }
+            ],
+            "verified_ids": [
+              "QSC-KMAC-CBMC-001",
+              "QSC-KMAC-CBMC-002",
+              "QSC-KMAC-CBMC-003",
+              "QSC-KMAC-CBMC-004",
+              "QSC-KMAC-CBMC-005",
+              "QSC-KMAC-CBMC-006",
+              "QSC-KMAC-CBMC-007",
+              "QSC-KMAC-CBMC-008"
+            ],
+            "verification_scope": "Exact allocated buffers, arbitrary key/message/customization bytes at fixed public lengths; KMAC and KMACXOF across three rates, exact key and customization bytepad, fragmented update and right-encoding crossing; bounds, arithmetic, pointer, state-position and unwinding assertions",
+            "binary_sha256": null,
+            "runtime_dispatch": null,
+            "x86_64_abi": null
+          }
+        },
+        {
+          "discipline": "binsec-initial",
+          "run_id": 48359993737,
+          "artifact_id": 16312526391,
+          "artifact_sha256": "d75c5f19f1fc53b9a5ee60038a18c8f764b80c969cc2ddcab56696f396e37e1e",
+          "targets": [
+            "QSC-KMAC-CT-002",
+            "QSC-KMAC-CT-008"
+          ],
+          "assurance_commit": "2c3979483b7ffd151dbfb1ab66dfdc0b08dd7a26",
+          "workflow_path": ".github/workflows/assurance-kmac-binsec.yml",
+          "result_records": [
+            "campaigns/KMAC/binsec-initial/qsa-binsec/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "binsec",
+            "tests": [
+              {
+                "id": "QSC-KMAC-CT-CONTROL-001",
+                "entry": "qsa_ct_positive",
+                "expected": "insecure",
+                "tool_status": "insecure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-CONTROL-001.ini",
+                "log": "QSC-KMAC-CT-CONTROL-001.log",
+                "stats": "QSC-KMAC-CT-CONTROL-001.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-CONTROL-002",
+                "entry": "qsa_ct_negative",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-CONTROL-002.ini",
+                "log": "QSC-KMAC-CT-CONTROL-002.log",
+                "stats": "QSC-KMAC-CT-CONTROL-002.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-002",
+                "entry": "qsa_ct_fixed256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-002.ini",
+                "log": "QSC-KMAC-CT-002.log",
+                "stats": "QSC-KMAC-CT-002.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-008",
+                "entry": "qsa_ct_prefix256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-008.ini",
+                "log": "QSC-KMAC-CT-008.log",
+                "stats": "QSC-KMAC-CT-008.toml"
+              }
+            ],
+            "verified_ids": [
+              "QSC-KMAC-CT-002",
+              "QSC-KMAC-CT-008"
+            ],
+            "verification_scope": "Dedicated GCC scalar executable with captured initialized static libc runtime dispatch and public x86 scalars, disjoint TLS guard and clear DF; symbolic key/message/customization bytes at fixed public lengths and addresses; eight operation-specific targets, complete relational exploration required; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+            "binary_sha256": "48a7ba644f65723b6c1f14505af63eb8b8e9b84fd14707bc93bbcf7895a5b439",
+            "runtime_dispatch": {
+              "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+              "capture": "runtime-dispatch.json",
+              "captured_dispatch_slots": 22,
+              "captured_public_scalars": 9
+            },
+            "x86_64_abi": {
+              "fs_base": "0x0000600000000000",
+              "stack_guard_offset": "0x28",
+              "public_stack_guard": "0x7bd24f369ac81500",
+              "direction_flag": 0,
+              "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+            }
+          }
+        },
+        {
+          "discipline": "binsec-final",
+          "run_id": 48389969906,
+          "artifact_id": 16329042188,
+          "artifact_sha256": "4a0a4f08367232e4def0c41b4e7684febd7e8152d48c4c60df9924b2e5dc65d9",
+          "targets": [
+            "QSC-KMAC-CT-001",
+            "QSC-KMAC-CT-003",
+            "QSC-KMAC-CT-004",
+            "QSC-KMAC-CT-005",
+            "QSC-KMAC-CT-006",
+            "QSC-KMAC-CT-007"
+          ],
+          "assurance_commit": "9dd258b27ab51295efcd1e78e0c69276f7c6b89f",
+          "workflow_path": ".github/workflows/assurance-kmac-binsec.yml",
+          "result_records": [
+            "campaigns/KMAC/binsec-final/qsa-binsec/results.json"
+          ],
+          "integrity": "verified",
+          "result": {
+            "engine": "binsec",
+            "tests": [
+              {
+                "id": "QSC-KMAC-CT-CONTROL-001",
+                "entry": "qsa_ct_positive",
+                "expected": "insecure",
+                "tool_status": "insecure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-CONTROL-001.ini",
+                "log": "QSC-KMAC-CT-CONTROL-001.log",
+                "stats": "QSC-KMAC-CT-CONTROL-001.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-CONTROL-002",
+                "entry": "qsa_ct_negative",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "control_qualified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-CONTROL-002.ini",
+                "log": "QSC-KMAC-CT-CONTROL-002.log",
+                "stats": "QSC-KMAC-CT-CONTROL-002.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-001",
+                "entry": "qsa_ct_fixed128",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-001.ini",
+                "log": "QSC-KMAC-CT-001.log",
+                "stats": "QSC-KMAC-CT-001.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-003",
+                "entry": "qsa_ct_fixed512",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-003.ini",
+                "log": "QSC-KMAC-CT-003.log",
+                "stats": "QSC-KMAC-CT-003.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-004",
+                "entry": "qsa_ct_xof128",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-004.ini",
+                "log": "QSC-KMAC-CT-004.log",
+                "stats": "QSC-KMAC-CT-004.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-005",
+                "entry": "qsa_ct_xof256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-005.ini",
+                "log": "QSC-KMAC-CT-005.log",
+                "stats": "QSC-KMAC-CT-005.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-006",
+                "entry": "qsa_ct_xof512",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-006.ini",
+                "log": "QSC-KMAC-CT-006.log",
+                "stats": "QSC-KMAC-CT-006.toml"
+              },
+              {
+                "id": "QSC-KMAC-CT-007",
+                "entry": "qsa_ct_fragmented256",
+                "expected": "secure",
+                "tool_status": "secure",
+                "status": "verified",
+                "exit_code": 0,
+                "script": "QSC-KMAC-CT-007.ini",
+                "log": "QSC-KMAC-CT-007.log",
+                "stats": "QSC-KMAC-CT-007.toml"
+              }
+            ],
+            "verified_ids": [
+              "QSC-KMAC-CT-001",
+              "QSC-KMAC-CT-003",
+              "QSC-KMAC-CT-004",
+              "QSC-KMAC-CT-005",
+              "QSC-KMAC-CT-006",
+              "QSC-KMAC-CT-007"
+            ],
+            "verification_scope": "Dedicated GCC scalar executable with captured initialized static libc runtime dispatch and public x86 scalars, disjoint TLS guard and clear DF; symbolic key/message/customization bytes at fixed public lengths and addresses; eight operation-specific targets, complete relational exploration required; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+            "binary_sha256": "48a7ba644f65723b6c1f14505af63eb8b8e9b84fd14707bc93bbcf7895a5b439",
+            "runtime_dispatch": {
+              "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+              "capture": "runtime-dispatch.json",
+              "captured_dispatch_slots": 22,
+              "captured_public_scalars": 9
+            },
+            "x86_64_abi": {
+              "fs_base": "0x0000600000000000",
+              "stack_guard_offset": "0x28",
+              "public_stack_guard": "0x7bd24f369ac81500",
+              "direction_flag": 0,
+              "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+            }
+          }
+        }
+      ],
+      "status": "accepted"
+    }
+  ]
+}

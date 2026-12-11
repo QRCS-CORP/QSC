@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-TIMING-008",
+  "subject_id": "AES",
+  "description": "HBA256 KMAC-mode encryption",
+  "discipline": "timing",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "HBA256 KMAC-mode encryption",
+      "discipline": "timing",
+      "profile": "core/scalar",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "07312b8e481356c3232349b3548f0f115d3c03b9",
+        "workflow_run_id": "48452823546",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T01:59:58.583616+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "harness_sha256": "65e21477c10fe5f969560743b2d145fa56ed0586cf3195f74244558517efc331"
+      },
+      "raw_result": "Components/AES/Results/Primary/16356253432/results.json",
+      "artifact_id": 16356253432,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16356253432/QSC-AES-TIMING-008.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Common/Runners/gcc_timing.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/.github/workflows/assurance-aes-timing.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/Harness/aes_timing.c"
+      },
+      "observation": {
+        "id": "QSC-AES-TIMING-008",
+        "target": 9,
+        "name": "HBA256 KMAC-mode encryption",
+        "batches": 21,
+        "raw_class_counts": [
+          500163,
+          499617
+        ],
+        "selected_test_class_counts": [
+          498771,
+          498278
+        ],
+        "maximum_test_absolute_t": 2.1428080813975283,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-TIMING-008.bin",
+        "raw_trace_sha256": "c580e44760f2b04302e44adb9b15c5289673f3a0445d96368c4bd4094dfff590",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16356253432.zip",
+        "member": "QSC-AES-TIMING-008.bin",
+        "sha256": "c580e44760f2b04302e44adb9b15c5289673f3a0445d96368c4bd4094dfff590"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

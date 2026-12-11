@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "id": "QSA-01A-PRIMARY",
+      "component": "SHA3",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "primary",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "result": "accepted",
+      "run_id": 48189843907,
+      "artifact_id": 16232081253,
+      "records": [
+        "campaigns/SHA3/primary/qsa-extended-analysis/results.json",
+        "campaigns/SHA3/primary/qsa-extended-functional/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01A-STATIC",
+      "component": "SHA3",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "static",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "result": "accepted",
+      "run_id": 48152572844,
+      "artifact_id": 16211017859,
+      "records": [
+        "campaigns/SHA3/static/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01A-TIMING",
+      "component": "SHA3",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "result": "accepted",
+      "run_id": 48154865281,
+      "artifact_id": 16210709607,
+      "records": [
+        "campaigns/SHA3/timing/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01A-CBMC",
+      "component": "SHA3",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "result": "accepted",
+      "run_id": 48189395819,
+      "artifact_id": 16230492043,
+      "records": [
+        "campaigns/SHA3/cbmc/qsa-cbmc/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01A-BINSEC",
+      "component": "SHA3",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "binsec",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "result": "accepted",
+      "run_id": 48189395819,
+      "artifact_id": 16231803361,
+      "records": [
+        "campaigns/SHA3/binsec/qsa-binsec/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01B-PRIMARY",
+      "component": "SHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "primary",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48213855678,
+      "artifact_id": 16240094863,
+      "records": [
+        "campaigns/SHAKE/primary/qsa-shake-analysis/results.json",
+        "campaigns/SHAKE/primary/qsa-shake-functional/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01B-TIMING",
+      "component": "SHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48217035010,
+      "artifact_id": 16243433255,
+      "records": [
+        "campaigns/SHAKE/timing/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01B-CBMC",
+      "component": "SHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48217034889,
+      "artifact_id": 16242169735,
+      "records": [
+        "campaigns/SHAKE/cbmc/qsa-cbmc/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01B-BINSEC-INITIAL",
+      "component": "SHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "binsec-initial",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48233239644,
+      "artifact_id": 16252340850,
+      "records": [
+        "campaigns/SHAKE/binsec-initial/qsa-binsec/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01B-BINSEC-FINAL",
+      "component": "SHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "binsec-final",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48390102440,
+      "artifact_id": 16327832766,
+      "records": [
+        "campaigns/SHAKE/binsec-final/qsa-binsec/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01C-PRIMARY",
+      "component": "CSHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "primary",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "result": "accepted",
+      "run_id": 48238516033,
+      "artifact_id": 16252837627,
+      "records": [
+        "campaigns/CSHAKE/primary/qsa-cshake-analysis/results.json",
+        "campaigns/CSHAKE/primary/qsa-cshake-functional/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01C-TIMING",
+      "component": "CSHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "result": "accepted",
+      "run_id": 48245814717,
+      "artifact_id": 16256486346,
+      "records": [
+        "campaigns/CSHAKE/timing/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01C-CBMC",
+      "component": "CSHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "result": "accepted",
+      "run_id": 48245814801,
+      "artifact_id": 16255189205,
+      "records": [
+        "campaigns/CSHAKE/cbmc/qsa-cbmc/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01C-BINSEC",
+      "component": "CSHAKE",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "result": "accepted",
+      "run_id": 48390004826,
+      "artifact_id": 16334271240,
+      "records": [
+        "campaigns/CSHAKE/binsec/qsa-binsec/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01D-PRIMARY",
+      "component": "KMAC",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "primary",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48250534775,
+      "artifact_id": 16258364340,
+      "records": [
+        "campaigns/KMAC/primary/qsa-kmac-analysis/results.json",
+        "campaigns/KMAC/primary/qsa-kmac-functional/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01D-TIMING",
+      "component": "KMAC",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48359785477,
+      "artifact_id": 16310539393,
+      "records": [
+        "campaigns/KMAC/timing/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01D-CBMC",
+      "component": "KMAC",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48359784872,
+      "artifact_id": 16310573957,
+      "records": [
+        "campaigns/KMAC/cbmc/qsa-cbmc/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01D-BINSEC-INITIAL",
+      "component": "KMAC",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "binsec-initial",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48359993737,
+      "artifact_id": 16312526391,
+      "records": [
+        "campaigns/KMAC/binsec-initial/qsa-binsec/results.json"
+      ]
+    },
+    {
+      "id": "QSA-01D-BINSEC-FINAL",
+      "component": "KMAC",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "property": "binsec-final",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "result": "accepted",
+      "run_id": 48389969906,
+      "artifact_id": 16329042188,
+      "records": [
+        "campaigns/KMAC/binsec-final/qsa-binsec/results.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+
+/home/runner/work/_temp/qsa-extended-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000009980 <qsc_sha3_finalize>:
+    9980:	f3 0f 1e fa          	endbr64
+    9984:	48 85 ff             	test   %rdi,%rdi
+    9987:	74 4f                	je     99d8 <qsc_sha3_finalize+0x58>
+    9989:	41 57                	push   %r15
+    998b:	41 56                	push   %r14
+    998d:	41 55                	push   %r13
+    998f:	41 54                	push   %r12
+    9991:	55                   	push   %rbp
+    9992:	48 89 d5             	mov    %rdx,%rbp
+    9995:	53                   	push   %rbx
+    9996:	48 83 ec 08          	sub    $0x8,%rsp
+    999a:	48 85 d2             	test   %rdx,%rdx
+    999d:	74 25                	je     99c4 <qsc_sha3_finalize+0x44>
+    999f:	41 89 f4             	mov    %esi,%r12d
+    99a2:	4d 8d 6c 24 ff       	lea    -0x1(%r12),%r13
+    99a7:	49 81 fd c7 00 00 00 	cmp    $0xc7,%r13
+    99ae:	77 14                	ja     99c4 <qsc_sha3_finalize+0x44>
+    99b0:	83 e6 07             	and    $0x7,%esi
+    99b3:	75 0f                	jne    99c4 <qsc_sha3_finalize+0x44>
+    99b5:	48 89 fb             	mov    %rdi,%rbx
+    99b8:	48 8b bf 90 01 00 00 	mov    0x190(%rdi),%rdi
+    99bf:	4c 39 e7             	cmp    %r12,%rdi
+    99c2:	72 1c                	jb     99e0 <qsc_sha3_finalize+0x60>
+    99c4:	48 83 c4 08          	add    $0x8,%rsp
+    99c8:	5b                   	pop    %rbx
+    99c9:	5d                   	pop    %rbp
+    99ca:	41 5c                	pop    %r12
+    99cc:	41 5d                	pop    %r13
+    99ce:	41 5e                	pop    %r14
+    99d0:	41 5f                	pop    %r15
+    99d2:	c3                   	ret
+    99d3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    99d8:	c3                   	ret
+    99d9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    99e0:	41 bf c8 00 00 00    	mov    $0xc8,%r15d
+    99e6:	4c 8d b3 c8 00 00 00 	lea    0xc8(%rbx),%r14
+    99ed:	4c 89 fe             	mov    %r15,%rsi
+    99f0:	48 29 fe             	sub    %rdi,%rsi
+    99f3:	4c 01 f7             	add    %r14,%rdi
+    99f6:	e8 65 4e 00 00       	call   e860 <qsc_memutils_secure_erase>
+    99fb:	4c 89 e2             	mov    %r12,%rdx
+    99fe:	4c 89 f6             	mov    %r14,%rsi
+    9a01:	48 89 df             	mov    %rbx,%rdi
+    9a04:	48 8b 83 90 01 00 00 	mov    0x190(%rbx),%rax
+    9a0b:	c6 84 03 c8 00 00 00 06 	movb   $0x6,0xc8(%rbx,%rax,1)
+    9a13:	42 80 8c 2b c8 00 00 00 80 	orb    $0x80,0xc8(%rbx,%r13,1)
+    9a1c:	e8 7f 4d 00 00       	call   e7a0 <qsc_memutils_xor>
+    9a21:	be 18 00 00 00       	mov    $0x18,%esi
+    9a26:	48 89 df             	mov    %rbx,%rdi
+    9a29:	e8 12 7f ff ff       	call   1940 <qsc_keccak_permute_p1600c.part.0>
+    9a2e:	4c 89 fa             	mov    %r15,%rdx
+    9a31:	48 89 de             	mov    %rbx,%rsi
+    9a34:	48 89 ef             	mov    %rbp,%rdi
+    9a37:	4c 29 e2             	sub    %r12,%rdx
+    9a3a:	48 d1 ea             	shr    $1,%rdx
+    9a3d:	e8 de 43 00 00       	call   de20 <qsc_memutils_copy>
+    9a42:	be c8 00 00 00       	mov    $0xc8,%esi
+    9a47:	48 89 df             	mov    %rbx,%rdi
+    9a4a:	e8 11 4e 00 00       	call   e860 <qsc_memutils_secure_erase>
+    9a4f:	be c8 00 00 00       	mov    $0xc8,%esi
+    9a54:	4c 89 f7             	mov    %r14,%rdi
+    9a57:	e8 04 4e 00 00       	call   e860 <qsc_memutils_secure_erase>
+    9a5c:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    9a67:	e9 58 ff ff ff       	jmp    99c4 <qsc_sha3_finalize+0x44>
+
+Disassembly of section .fini:

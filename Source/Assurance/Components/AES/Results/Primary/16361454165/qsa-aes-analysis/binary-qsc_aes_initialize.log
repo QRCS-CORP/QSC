@@ -1,0 +1,82 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000006750 <qsc_aes_initialize>:
+    6750:	f3 0f 1e fa          	endbr64
+    6754:	48 85 ff             	test   %rdi,%rdi
+    6757:	74 57                	je     67b0 <qsc_aes_initialize+0x60>
+    6759:	41 54                	push   %r12
+    675b:	41 89 cc             	mov    %ecx,%r12d
+    675e:	55                   	push   %rbp
+    675f:	48 89 f5             	mov    %rsi,%rbp
+    6762:	be f0 01 00 00       	mov    $0x1f0,%esi
+    6767:	53                   	push   %rbx
+    6768:	48 89 fb             	mov    %rdi,%rbx
+    676b:	e8 70 eb 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    6770:	48 c7 83 f0 01 00 00 00 00 00 00 	movq   $0x0,0x1f0(%rbx)
+    677b:	48 c7 83 f8 01 00 00 00 00 00 00 	movq   $0x0,0x1f8(%rbx)
+    6786:	48 c7 83 00 02 00 00 00 00 00 00 	movq   $0x0,0x200(%rbx)
+    6791:	48 85 ed             	test   %rbp,%rbp
+    6794:	74 13                	je     67a9 <qsc_aes_initialize+0x59>
+    6796:	48 83 7d 00 00       	cmpq   $0x0,0x0(%rbp)
+    679b:	74 0c                	je     67a9 <qsc_aes_initialize+0x59>
+    679d:	41 83 fc 01          	cmp    $0x1,%r12d
+    67a1:	74 55                	je     67f8 <qsc_aes_initialize+0xa8>
+    67a3:	41 83 fc 02          	cmp    $0x2,%r12d
+    67a7:	74 0f                	je     67b8 <qsc_aes_initialize+0x68>
+    67a9:	5b                   	pop    %rbx
+    67aa:	5d                   	pop    %rbp
+    67ab:	41 5c                	pop    %r12
+    67ad:	c3                   	ret
+    67ae:	66 90                	xchg   %ax,%ax
+    67b0:	c3                   	ret
+    67b1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    67b8:	48 83 7d 08 20       	cmpq   $0x20,0x8(%rbp)
+    67bd:	75 ea                	jne    67a9 <qsc_aes_initialize+0x59>
+    67bf:	48 8b 45 10          	mov    0x10(%rbp),%rax
+    67c3:	48 85 c0             	test   %rax,%rax
+    67c6:	74 07                	je     67cf <qsc_aes_initialize+0x7f>
+    67c8:	48 83 7d 18 10       	cmpq   $0x10,0x18(%rbp)
+    67cd:	74 7b                	je     684a <qsc_aes_initialize+0xfa>
+    67cf:	be f0 01 00 00       	mov    $0x1f0,%esi
+    67d4:	48 89 df             	mov    %rbx,%rdi
+    67d7:	e8 04 eb 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    67dc:	48 c7 83 f0 01 00 00 3c 00 00 00 	movq   $0x3c,0x1f0(%rbx)
+    67e7:	48 c7 83 f8 01 00 00 0e 00 00 00 	movq   $0xe,0x1f8(%rbx)
+    67f2:	eb 3e                	jmp    6832 <qsc_aes_initialize+0xe2>
+    67f4:	0f 1f 40 00          	nopl   0x0(%rax)
+    67f8:	48 83 7d 08 10       	cmpq   $0x10,0x8(%rbp)
+    67fd:	75 aa                	jne    67a9 <qsc_aes_initialize+0x59>
+    67ff:	48 8b 45 10          	mov    0x10(%rbp),%rax
+    6803:	48 85 c0             	test   %rax,%rax
+    6806:	74 07                	je     680f <qsc_aes_initialize+0xbf>
+    6808:	48 83 7d 18 10       	cmpq   $0x10,0x18(%rbp)
+    680d:	74 32                	je     6841 <qsc_aes_initialize+0xf1>
+    680f:	be f0 01 00 00       	mov    $0x1f0,%esi
+    6814:	48 89 df             	mov    %rbx,%rdi
+    6817:	e8 c4 ea 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    681c:	48 c7 83 f0 01 00 00 2c 00 00 00 	movq   $0x2c,0x1f0(%rbx)
+    6827:	48 c7 83 f8 01 00 00 0a 00 00 00 	movq   $0xa,0x1f8(%rbx)
+    6832:	48 89 ee             	mov    %rbp,%rsi
+    6835:	48 89 df             	mov    %rbx,%rdi
+    6838:	5b                   	pop    %rbx
+    6839:	5d                   	pop    %rbp
+    683a:	41 5c                	pop    %r12
+    683c:	e9 5f d5 ff ff       	jmp    3da0 <aes_standard_expand>
+    6841:	48 89 83 00 02 00 00 	mov    %rax,0x200(%rbx)
+    6848:	eb c5                	jmp    680f <qsc_aes_initialize+0xbf>
+    684a:	48 89 83 00 02 00 00 	mov    %rax,0x200(%rbx)
+    6851:	e9 79 ff ff ff       	jmp    67cf <qsc_aes_initialize+0x7f>
+
+Disassembly of section .fini:

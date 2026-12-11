@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "profile": "Assurance/Components/KMAC/profile.json",
+  "baseline_workflow_run": 48189843907,
+  "baseline_artifact": 16232081253,
+  "static_sources": [],
+  "inherited_static": {
+    "source": "sha3.c",
+    "run_id": 48189843907,
+    "artifact_id": 16232081253,
+    "scope": "unchanged GCC scalar translation unit"
+  },
+  "coverage_source": "sha3.c",
+  "coverage_symbols": [
+    "qsc_kmac128_compute",
+    "qsc_kmac_xof128_compute",
+    "qsc_kmac_128x4",
+    "qsc_kmac_128x8",
+    "qsc_kmac256_compute",
+    "qsc_kmac_xof256_compute",
+    "qsc_kmac_256x4",
+    "qsc_kmac_256x8",
+    "qsc_kmac512_compute",
+    "qsc_kmac_xof512_compute",
+    "qsc_kmac_512x4",
+    "qsc_kmac_512x8",
+    "qsc_kmac_initialize",
+    "qsc_kmac_update",
+    "qsc_kmac_finalize",
+    "qsc_keccak_absorb_key_custom",
+    "qsc_keccak_finalize",
+    "keccak_kmac_xof_compute",
+    "keccak_right_encode"
+  ],
+  "binary_symbols": [
+    "qsc_kmac128_compute",
+    "qsc_kmac_xof128_compute",
+    "qsc_kmac_128x4",
+    "qsc_kmac_128x8",
+    "qsc_kmac256_compute",
+    "qsc_kmac_xof256_compute",
+    "qsc_kmac_256x4",
+    "qsc_kmac_256x8",
+    "qsc_kmac512_compute",
+    "qsc_kmac_xof512_compute",
+    "qsc_kmac_512x4",
+    "qsc_kmac_512x8",
+    "qsc_kmac_initialize",
+    "qsc_kmac_update",
+    "qsc_kmac_finalize",
+    "qsc_keccak_absorb_key_custom",
+    "qsc_keccak_finalize"
+  ],
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ]
+}

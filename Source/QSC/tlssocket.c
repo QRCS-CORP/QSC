@@ -131,9 +131,9 @@ static const qsc_tls_named_group TLS_SOCKET_EXPERIMENTAL_PQC_GROUPS[] =
 
 static const qsc_tls_signature_scheme TLS_SOCKET_EXPERIMENTAL_PQC_SIGSCHEMES[] =
 {
-    qsc_tls_sig_mldsa44,
-    qsc_tls_sig_mldsa65,
-    qsc_tls_sig_mldsa87,
+    qsc_tls_sig_dilithium44,
+    qsc_tls_sig_dilithium65,
+    qsc_tls_sig_dilithium87,
     qsc_tls_sig_ecdsa_secp256r1_sha256,
     qsc_tls_sig_ecdsa_secp384r1_sha384,
     qsc_tls_sig_ecdsa_secp521r1_sha512,

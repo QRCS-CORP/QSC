@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "profile": "Assurance/Components/KMAC/profile.json",
+  "harness": "Assurance/Components/KMAC/Harness/kmac_timing.c",
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48250534775,
+  "prior_artifact": "qsa01d-gcc-scalar-48250534775-1",
+  "prior_artifact_id": 16258364340,
+  "binary_symbols": [
+    "qsc_kmac128_compute",
+    "qsc_kmac_xof128_compute",
+    "qsc_kmac_128x4",
+    "qsc_kmac_128x8",
+    "qsc_kmac256_compute",
+    "qsc_kmac_xof256_compute",
+    "qsc_kmac_256x4",
+    "qsc_kmac_256x8",
+    "qsc_kmac512_compute",
+    "qsc_kmac_xof512_compute",
+    "qsc_kmac_512x4",
+    "qsc_kmac_512x8",
+    "qsc_kmac_initialize",
+    "qsc_kmac_update",
+    "qsc_kmac_finalize",
+    "qsc_keccak_absorb_key_custom",
+    "qsc_keccak_finalize"
+  ],
+  "optional_binary_prefixes": [
+    "keccak_left_encode",
+    "keccak_fast_absorb",
+    "keccak_parameters_valid",
+    "qsc_keccak_absorb",
+    "qsc_keccak_squeezeblocks",
+    "qsc_keccak_initialize_state",
+    "qsc_keccak_dispose",
+    "qsc_memutils_copy",
+    "qsc_memutils_xor",
+    "qsc_memutils_clear",
+    "qsc_memutils_secure_erase",
+    "keccak_kmac_xof_compute",
+    "keccak_right_encode",
+    "qsc_keccak_absorb_custom",
+    "qsc_keccak_update"
+  ],
+  "tests": [
+    {
+      "id": "QSC-KMAC-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-001",
+      "target": 2,
+      "name": "KMAC128 fixed-output"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-002",
+      "target": 3,
+      "name": "KMAC256 fixed-output"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-003",
+      "target": 4,
+      "name": "KMAC512 fixed-output"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-004",
+      "target": 5,
+      "name": "KMACXOF128 rate-boundary suffix"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-005",
+      "target": 6,
+      "name": "KMACXOF256 rate-boundary suffix"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-006",
+      "target": 7,
+      "name": "KMACXOF512 rate-boundary suffix"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-007",
+      "target": 8,
+      "name": "KMAC256 fragmented, exact bytepads and right-encoding crossing"
+    },
+    {
+      "id": "QSC-KMAC-TIMING-008",
+      "target": 9,
+      "name": "KMAC256 exact-rate key and customization bytepads"
+    }
+  ],
+  "raw_batch_size": 49999,
+  "maximum_batches": 21,
+  "threshold": 10,
+  "pending": [
+    "binary_review",
+    "publication"
+  ]
+}

@@ -1,0 +1,8 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/sha3.c'
+Lines executed:76.47% of 3273
+Branches executed:9.84% of 1464
+Taken at least once:5.87% of 1464
+Calls executed:62.87% of 1290
+
+Creating 'coverage-sha3.gcov.json.gz'
+Lines executed:76.47% of 3273

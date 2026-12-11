@@ -1,0 +1,154 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000006cf0 <qsc_aes_ctrbe_transform>:
+    6cf0:	f3 0f 1e fa          	endbr64
+    6cf4:	41 57                	push   %r15
+    6cf6:	41 56                	push   %r14
+    6cf8:	41 55                	push   %r13
+    6cfa:	41 54                	push   %r12
+    6cfc:	55                   	push   %rbp
+    6cfd:	53                   	push   %rbx
+    6cfe:	48 81 ec f8 03 00 00 	sub    $0x3f8,%rsp
+    6d05:	64 48 8b 2c 25 28 00 00 00 	mov    %fs:0x28,%rbp
+    6d0e:	48 89 ac 24 e8 03 00 00 	mov    %rbp,0x3e8(%rsp)
+    6d16:	48 89 d5             	mov    %rdx,%rbp
+    6d19:	48 85 ff             	test   %rdi,%rdi
+    6d1c:	0f 84 5e 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d22:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    6d2a:	49 89 fc             	mov    %rdi,%r12
+    6d2d:	0f 84 4d 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d33:	48 8b 97 00 02 00 00 	mov    0x200(%rdi),%rdx
+    6d3a:	48 85 d2             	test   %rdx,%rdx
+    6d3d:	0f 84 3d 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d43:	48 85 ed             	test   %rbp,%rbp
+    6d46:	0f 84 34 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d4c:	48 89 f3             	mov    %rsi,%rbx
+    6d4f:	48 85 f6             	test   %rsi,%rsi
+    6d52:	0f 84 28 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d58:	48 39 f5             	cmp    %rsi,%rbp
+    6d5b:	0f 84 1f 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d61:	49 89 ce             	mov    %rcx,%r14
+    6d64:	48 85 c9             	test   %rcx,%rcx
+    6d67:	0f 84 13 01 00 00    	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6d6d:	48 83 f9 3f          	cmp    $0x3f,%rcx
+    6d71:	0f 87 32 01 00 00    	ja     6ea9 <qsc_aes_ctrbe_transform+0x1b9>
+    6d77:	48 c7 04 24 00 00 00 00 	movq   $0x0,(%rsp)
+    6d7f:	48 83 f9 0f          	cmp    $0xf,%rcx
+    6d83:	0f 86 88 00 00 00    	jbe    6e11 <qsc_aes_ctrbe_transform+0x121>
+    6d89:	4c 8b 2c 24          	mov    (%rsp),%r13
+    6d8d:	49 8d 46 f0          	lea    -0x10(%r14),%rax
+    6d91:	48 83 e0 f0          	and    $0xfffffffffffffff0,%rax
+    6d95:	49 83 c5 10          	add    $0x10,%r13
+    6d99:	4c 01 e8             	add    %r13,%rax
+    6d9c:	48 89 04 24          	mov    %rax,(%rsp)
+    6da0:	48 8d 43 f0          	lea    -0x10(%rbx),%rax
+    6da4:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    6da9:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    6dae:	4c 89 e7             	mov    %r12,%rdi
+    6db1:	4d 8d 7d f0          	lea    -0x10(%r13),%r15
+    6db5:	4a 8d 34 28          	lea    (%rax,%r13,1),%rsi
+    6db9:	e8 a2 c7 ff ff       	call   3560 <aes_encrypt_block>
+    6dbe:	66 90                	xchg   %ax,%ax
+    6dc0:	42 0f b6 54 3d 00    	movzbl 0x0(%rbp,%r15,1),%edx
+    6dc6:	42 30 14 3b          	xor    %dl,(%rbx,%r15,1)
+    6dca:	49 83 c7 01          	add    $0x1,%r15
+    6dce:	4d 39 fd             	cmp    %r15,%r13
+    6dd1:	75 ed                	jne    6dc0 <qsc_aes_ctrbe_transform+0xd0>
+    6dd3:	49 8b bc 24 00 02 00 00 	mov    0x200(%r12),%rdi
+    6ddb:	be 10 00 00 00       	mov    $0x10,%esi
+    6de0:	e8 2b ca 00 00       	call   13810 <qsc_intutils_be8increment>
+    6de5:	48 8b 04 24          	mov    (%rsp),%rax
+    6de9:	49 39 c5             	cmp    %rax,%r13
+    6dec:	74 12                	je     6e00 <qsc_aes_ctrbe_transform+0x110>
+    6dee:	49 8b 94 24 00 02 00 00 	mov    0x200(%r12),%rdx
+    6df6:	49 83 c5 10          	add    $0x10,%r13
+    6dfa:	eb ad                	jmp    6da9 <qsc_aes_ctrbe_transform+0xb9>
+    6dfc:	0f 1f 40 00          	nopl   0x0(%rax)
+    6e00:	41 83 e6 0f          	and    $0xf,%r14d
+    6e04:	4d 85 f6             	test   %r14,%r14
+    6e07:	74 77                	je     6e80 <qsc_aes_ctrbe_transform+0x190>
+    6e09:	49 8b 94 24 00 02 00 00 	mov    0x200(%r12),%rdx
+    6e11:	4c 8d bc 24 d0 03 00 00 	lea    0x3d0(%rsp),%r15
+    6e19:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    6e1d:	4c 89 e7             	mov    %r12,%rdi
+    6e20:	4c 89 fe             	mov    %r15,%rsi
+    6e23:	0f 29 84 24 d0 03 00 00 	movaps %xmm0,0x3d0(%rsp)
+    6e2b:	e8 30 c7 ff ff       	call   3560 <aes_encrypt_block>
+    6e30:	4c 8b 2c 24          	mov    (%rsp),%r13
+    6e34:	4c 89 f9             	mov    %r15,%rcx
+    6e37:	4b 8d 44 35 00       	lea    0x0(%r13,%r14,1),%rax
+    6e3c:	4c 29 e9             	sub    %r13,%rcx
+    6e3f:	90                   	nop
+    6e40:	42 0f b6 14 29       	movzbl (%rcx,%r13,1),%edx
+    6e45:	42 32 54 2d 00       	xor    0x0(%rbp,%r13,1),%dl
+    6e4a:	42 88 14 2b          	mov    %dl,(%rbx,%r13,1)
+    6e4e:	49 83 c5 01          	add    $0x1,%r13
+    6e52:	4c 39 e8             	cmp    %r13,%rax
+    6e55:	75 e9                	jne    6e40 <qsc_aes_ctrbe_transform+0x150>
+    6e57:	49 8b bc 24 00 02 00 00 	mov    0x200(%r12),%rdi
+    6e5f:	be 10 00 00 00       	mov    $0x10,%esi
+    6e64:	e8 a7 c9 00 00       	call   13810 <qsc_intutils_be8increment>
+    6e69:	be 10 00 00 00       	mov    $0x10,%esi
+    6e6e:	4c 89 ff             	mov    %r15,%rdi
+    6e71:	e8 6a e4 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    6e76:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+    6e80:	48 8b 84 24 e8 03 00 00 	mov    0x3e8(%rsp),%rax
+    6e88:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    6e91:	0f 85 a4 00 00 00    	jne    6f3b <qsc_aes_ctrbe_transform+0x24b>
+    6e97:	48 81 c4 f8 03 00 00 	add    $0x3f8,%rsp
+    6e9e:	5b                   	pop    %rbx
+    6e9f:	5d                   	pop    %rbp
+    6ea0:	41 5c                	pop    %r12
+    6ea2:	41 5d                	pop    %r13
+    6ea4:	41 5e                	pop    %r14
+    6ea6:	41 5f                	pop    %r15
+    6ea8:	c3                   	ret
+    6ea9:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
+    6eae:	4d 89 f5             	mov    %r14,%r13
+    6eb1:	4e 8d 7c 35 00       	lea    0x0(%rbp,%r14,1),%r15
+    6eb6:	48 89 74 24 08       	mov    %rsi,0x8(%rsp)
+    6ebb:	e8 80 b6 ff ff       	call   2540 <aes_bitslice_prepare_keys>
+    6ec0:	4a 8d 04 33          	lea    (%rbx,%r14,1),%rax
+    6ec4:	48 89 04 24          	mov    %rax,(%rsp)
+    6ec8:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    6ed0:	48 8b 34 24          	mov    (%rsp),%rsi
+    6ed4:	4c 8b 44 24 08       	mov    0x8(%rsp),%r8
+    6ed9:	4c 89 fa             	mov    %r15,%rdx
+    6edc:	4c 89 e7             	mov    %r12,%rdi
+    6edf:	4c 29 ea             	sub    %r13,%rdx
+    6ee2:	b9 01 00 00 00       	mov    $0x1,%ecx
+    6ee7:	4c 29 ee             	sub    %r13,%rsi
+    6eea:	49 83 ed 40          	sub    $0x40,%r13
+    6eee:	e8 7d dd ff ff       	call   4c70 <aes_ctr_scalar_four>
+    6ef3:	49 83 fd 3f          	cmp    $0x3f,%r13
+    6ef7:	77 d7                	ja     6ed0 <qsc_aes_ctrbe_transform+0x1e0>
+    6ef9:	4d 8d 6e c0          	lea    -0x40(%r14),%r13
+    6efd:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+    6f02:	be c0 03 00 00       	mov    $0x3c0,%esi
+    6f07:	4d 89 f7             	mov    %r14,%r15
+    6f0a:	49 83 e5 c0          	and    $0xffffffffffffffc0,%r13
+    6f0e:	41 83 e7 3f          	and    $0x3f,%r15d
+    6f12:	49 8d 45 40          	lea    0x40(%r13),%rax
+    6f16:	48 89 04 24          	mov    %rax,(%rsp)
+    6f1a:	e8 c1 e3 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    6f1f:	4c 89 f2             	mov    %r14,%rdx
+    6f22:	4d 89 fe             	mov    %r15,%r14
+    6f25:	83 e2 30             	and    $0x30,%edx
+    6f28:	0f 84 d6 fe ff ff    	je     6e04 <qsc_aes_ctrbe_transform+0x114>
+    6f2e:	49 8b 94 24 00 02 00 00 	mov    0x200(%r12),%rdx
+    6f36:	e9 4e fe ff ff       	jmp    6d89 <qsc_aes_ctrbe_transform+0x99>
+    6f3b:	e8 e0 a2 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

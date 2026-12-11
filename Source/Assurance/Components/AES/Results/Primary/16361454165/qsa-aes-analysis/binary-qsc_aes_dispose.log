@@ -1,0 +1,31 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000006ff0 <qsc_aes_dispose>:
+    6ff0:	f3 0f 1e fa          	endbr64
+    6ff4:	48 85 ff             	test   %rdi,%rdi
+    6ff7:	74 37                	je     7030 <qsc_aes_dispose+0x40>
+    6ff9:	53                   	push   %rbx
+    6ffa:	be f0 01 00 00       	mov    $0x1f0,%esi
+    6fff:	48 89 fb             	mov    %rdi,%rbx
+    7002:	e8 d9 e2 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    7007:	48 c7 83 f0 01 00 00 00 00 00 00 	movq   $0x0,0x1f0(%rbx)
+    7012:	48 c7 83 f8 01 00 00 00 00 00 00 	movq   $0x0,0x1f8(%rbx)
+    701d:	48 c7 83 00 02 00 00 00 00 00 00 	movq   $0x0,0x200(%rbx)
+    7028:	5b                   	pop    %rbx
+    7029:	c3                   	ret
+    702a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    7030:	c3                   	ret
+
+Disassembly of section .fini:

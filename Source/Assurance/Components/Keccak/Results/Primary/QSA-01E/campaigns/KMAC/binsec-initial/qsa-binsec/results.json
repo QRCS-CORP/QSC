@@ -1,0 +1,392 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "engine": "binsec",
+  "engine_version_requested": "0.11.3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "2c3979483b7ffd151dbfb1ab66dfdc0b08dd7a26",
+  "workflow_run_id": "48359993737",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-09T17:26:07.005872+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "harness_sha256": "2ac219b648954499a1b65f77a89cf8369ac5d063e17cdba9dd95217096cc931a",
+  "status": "selected_verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "binsec",
+        "-version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binsec-version.log",
+      "stderr": "binsec-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008
+    },
+    {
+      "argv": [
+        "z3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "z3-version.log",
+      "stderr": "z3-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gcc-version.log",
+      "stderr": "gcc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.15
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-fno-pie",
+        "-no-pie",
+        "-static",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/Harness/kmac_ct.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-build.log",
+      "stderr": "binary-build.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 3.073
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-disassembly.log",
+      "stderr": "binary-disassembly.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "argv": [
+        "readelf",
+        "-rW",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-relocations.log",
+      "stderr": "runtime-relocations.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.102
+    },
+    {
+      "argv": [
+        "nm",
+        "-S",
+        "--defined-only",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-symbols.log",
+      "stderr": "runtime-symbols.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032
+    },
+    {
+      "argv": [
+        "gdb",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gdb-version.log",
+      "stderr": "gdb-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.515
+    },
+    {
+      "argv": [
+        "gdb",
+        "--batch",
+        "--nx",
+        "--quiet",
+        "-ex",
+        "set disable-randomization off",
+        "-ex",
+        "set environment GLIBC_TUNABLES glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+        "-ex",
+        "start",
+        "-ex",
+        "source /home/runner/work/_temp/qsa-binsec/runtime-capture.py",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-capture.log",
+      "stderr": "runtime-capture.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.114
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-CONTROL-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-CONTROL-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-KMAC-CT-CONTROL-001.log",
+      "stderr": "QSC-KMAC-CT-CONTROL-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-CONTROL-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-CONTROL-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-KMAC-CT-CONTROL-002.log",
+      "stderr": "QSC-KMAC-CT-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-KMAC-CT-002.log",
+      "stderr": "QSC-KMAC-CT-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.465
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "300000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-008.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-KMAC-CT-008.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-KMAC-CT-008.log",
+      "stderr": "QSC-KMAC-CT-008.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.415
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-KMAC-CT-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-KMAC-CT-CONTROL-001.ini",
+      "log": "QSC-KMAC-CT-CONTROL-001.log",
+      "stats": "QSC-KMAC-CT-CONTROL-001.toml"
+    },
+    {
+      "id": "QSC-KMAC-CT-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-KMAC-CT-CONTROL-002.ini",
+      "log": "QSC-KMAC-CT-CONTROL-002.log",
+      "stats": "QSC-KMAC-CT-CONTROL-002.toml"
+    },
+    {
+      "id": "QSC-KMAC-CT-002",
+      "entry": "qsa_ct_fixed256",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-KMAC-CT-002.ini",
+      "log": "QSC-KMAC-CT-002.log",
+      "stats": "QSC-KMAC-CT-002.toml"
+    },
+    {
+      "id": "QSC-KMAC-CT-008",
+      "entry": "qsa_ct_prefix256",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-KMAC-CT-008.ini",
+      "log": "QSC-KMAC-CT-008.log",
+      "stats": "QSC-KMAC-CT-008.toml"
+    }
+  ],
+  "registered_targets": [
+    "QSC-KMAC-CT-001",
+    "QSC-KMAC-CT-002",
+    "QSC-KMAC-CT-003",
+    "QSC-KMAC-CT-004",
+    "QSC-KMAC-CT-005",
+    "QSC-KMAC-CT-006",
+    "QSC-KMAC-CT-007",
+    "QSC-KMAC-CT-008"
+  ],
+  "selected_targets": [
+    "QSC-KMAC-CT-002",
+    "QSC-KMAC-CT-008"
+  ],
+  "selection_scope": "subset",
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "48a7ba644f65723b6c1f14505af63eb8b8e9b84fd14707bc93bbcf7895a5b439",
+  "verification_scope": "Dedicated GCC scalar executable with captured initialized static libc runtime dispatch and public x86 scalars, disjoint TLS guard and clear DF; symbolic key/message/customization bytes at fixed public lengths and addresses; eight operation-specific targets, complete relational exploration required; RTM disabled in native glibc feature selection; captured dispatch targets checked for transactional-memory variants before verification",
+  "runtime_dispatch": {
+    "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "capture": "runtime-dispatch.json",
+    "captured_dispatch_slots": 22,
+    "captured_public_scalars": 9
+  },
+  "x86_64_abi": {
+    "fs_base": "0x0000600000000000",
+    "stack_guard_offset": "0x28",
+    "public_stack_guard": "0x7bd24f369ac81500",
+    "direction_flag": 0,
+    "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+  },
+  "target_workers": 2,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-KMAC-CT-002.ini": "b2f36112d581b8616b101d485cd0a764385f965ce43bd5ef0ca18b2e918c3bb6",
+    "QSC-KMAC-CT-002.log": "28625e11db853b1fd981a5abe9202f6358ecef02600596d75186906ceef8d322",
+    "QSC-KMAC-CT-002.result.json": "c25990451d8e954a57796f51488d1a3fd4a125b57848b4d0f5e409d45963c79e",
+    "QSC-KMAC-CT-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-KMAC-CT-002.toml": "a2e96d0043515c8268a4315227c5a2671191c1fbfd2429335cc4ac739264e5a2",
+    "QSC-KMAC-CT-008.ini": "e561f98596e592989b1588c6627dc53816c1c694a1697033cd83dc50fedd8e6e",
+    "QSC-KMAC-CT-008.log": "9d865c7654b27821b5d08929ecdb34285a7094fb60b41ddbb2ff141baa274849",
+    "QSC-KMAC-CT-008.result.json": "fbd784b24fd1819d7413617352a81d07ef39e9b185805e0926118f37d8549b9d",
+    "QSC-KMAC-CT-008.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-KMAC-CT-008.toml": "d19c01356f28164a038323f43a4619f7156af21a7e8a62438765c4ccfa94e5f0",
+    "QSC-KMAC-CT-CONTROL-001.ini": "683f604fa2048d9479cc6de401b00d60bc6e785f1618466b37bf84fafb79fd56",
+    "QSC-KMAC-CT-CONTROL-001.log": "c3b18c4d920fb3e4ee068e03f6682eb7f1ff846e5ce7beade7a13d468ed19341",
+    "QSC-KMAC-CT-CONTROL-001.result.json": "4c240acc6b6bd89afd659e874e95d498c31c8fd36afe316a8e99ad0e4581cbcf",
+    "QSC-KMAC-CT-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-KMAC-CT-CONTROL-001.toml": "f28f8cf0f7bf148bd5cc362d09f0d73d9d08ccf16b8196431e940ecb168fcd4f",
+    "QSC-KMAC-CT-CONTROL-002.ini": "f1a212421cff25c259942b77d51cbc300ae8253972ee51948021bf9887d16577",
+    "QSC-KMAC-CT-CONTROL-002.log": "796b1193fce94177bbdd3becb20c9d0b8b58c9403fe7854fa7b69f51278c067a",
+    "QSC-KMAC-CT-CONTROL-002.result.json": "3890eae5c2c5205146baef72a264caad15bd634ab57da6d3114673578959f98b",
+    "QSC-KMAC-CT-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-KMAC-CT-CONTROL-002.toml": "a64a729149506acf11499b2ba5d0adde2bd81c5f3fec09b0a83319edc3fb3893",
+    "binary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-disassembly.log": "dc2bc7dfb7205e91caf5ac504523880ba407f75e35f4eb306dad32810a23f4b1",
+    "binary-disassembly.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binsec-version.log": "273c9ad1a47c7dac068b49cb62d30efff13ef5a7a7412f3c3ddb102d4c269b93",
+    "binsec-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ct-verification": "48a7ba644f65723b6c1f14505af63eb8b8e9b84fd14707bc93bbcf7895a5b439",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gdb-version.log": "ba629d43b60066f7f75fa61fd28746eabedfd1527ba5f40516d4057243583846",
+    "gdb-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-capture.log": "8de5957567a8c9d096ef6412eb1a23f2250cfc43fee913db1c225119fe853a7b",
+    "runtime-capture.py": "0052fdf080a3a7ec1faeb9fac12f01571c8f7bd932bacc2395e721ba7e31586e",
+    "runtime-capture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-dispatch.json": "cb899a2fc379279fa20782bdf4851ca55a1c97b23dd26febaac76c41519c40b5",
+    "runtime-relocations.log": "334c43961d9b20a6b4cff85f9595db8e4c7ed9b08c51736dc41fa9f646c77fcd",
+    "runtime-relocations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-symbols.log": "5b8cf00a57dfef523c46b33c952e8c760b917b3881abf9aa134062aaac9bff91",
+    "runtime-symbols.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "z3-version.log": "703d116fa674f2212151f3253e1325e3f94564d83e39b1870430a4df254bf5bd",
+    "z3-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

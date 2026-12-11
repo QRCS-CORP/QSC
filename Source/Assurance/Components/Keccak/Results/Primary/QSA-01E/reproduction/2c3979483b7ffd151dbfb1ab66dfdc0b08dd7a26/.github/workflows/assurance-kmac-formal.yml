@@ -1,0 +1,57 @@
+name: QSA-01D CBMC verification
+on:
+  push:
+    branches: ['assurance/qsa-01d-kmac']
+    paths:
+      - 'Assurance/Components/KMAC/Harness/kmac_formal.c'
+      - '.github/workflows/assurance-kmac-formal.yml'
+  workflow_dispatch:
+    inputs:
+      target_ids:
+        description: "Space-separated BINSEC target IDs; empty selects all"
+        required: false
+        default: ""
+        type: string
+      workers:
+        description: "Maximum concurrent BINSEC target processes"
+        required: false
+        default: "2"
+        type: choice
+        options: ["1", "2"]
+permissions:
+  contents: read
+jobs:
+  cbmc:
+    if: github.ref == 'refs/heads/assurance/qsa-01d-kmac' && (github.event_name != 'workflow_dispatch' || inputs.target_ids == '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC 6.8.0 and GCC 14 preprocessor
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute C-model verification
+        run: python3 Assurance/Common/Runners/formal.py Assurance/Components/KMAC/formal.json cbmc "$RUNNER_TEMP/qsa-cbmc"
+      - name: Retain CBMC evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01d-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: warn

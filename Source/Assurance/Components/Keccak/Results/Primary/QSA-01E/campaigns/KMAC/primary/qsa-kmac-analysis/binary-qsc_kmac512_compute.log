@@ -1,0 +1,40 @@
+
+/home/runner/work/_temp/qsa-kmac-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000b010 <qsc_kmac512_compute>:
+    b010:	f3 0f 1e fa          	endbr64
+    b014:	48 85 ff             	test   %rdi,%rdi
+    b017:	53                   	push   %rbx
+    b018:	4c 8b 5c 24 10       	mov    0x10(%rsp),%r11
+    b01d:	41 0f 95 c2          	setne  %r10b
+    b021:	48 85 d2             	test   %rdx,%rdx
+    b024:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+    b029:	0f 95 c0             	setne  %al
+    b02c:	41 84 c2             	test   %al,%r10b
+    b02f:	74 0f                	je     b040 <qsc_kmac512_compute+0x30>
+    b031:	4d 85 c0             	test   %r8,%r8
+    b034:	74 0a                	je     b040 <qsc_kmac512_compute+0x30>
+    b036:	4d 85 db             	test   %r11,%r11
+    b039:	75 0d                	jne    b048 <qsc_kmac512_compute+0x38>
+    b03b:	48 85 db             	test   %rbx,%rbx
+    b03e:	74 08                	je     b048 <qsc_kmac512_compute+0x38>
+    b040:	5b                   	pop    %rbx
+    b041:	c3                   	ret
+    b042:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    b048:	48 89 5c 24 18       	mov    %rbx,0x18(%rsp)
+    b04d:	4c 89 5c 24 10       	mov    %r11,0x10(%rsp)
+    b052:	5b                   	pop    %rbx
+    b053:	e9 b8 fe ff ff       	jmp    af10 <qsc_kmac512_compute.part.0>
+
+Disassembly of section .fini:

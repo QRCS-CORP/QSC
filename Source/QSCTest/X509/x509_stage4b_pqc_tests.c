@@ -53,7 +53,7 @@ static bool stage4_chain_certs_result(qsc_x509_certificate* certs, bool result)
 	return result;
 }
 
-static qsc_x509_pqc_parameter_set stage4_mldsa_parameter(void)
+static qsc_x509_pqc_parameter_set stage4_dilithium_parameter(void)
 {
 #if defined(QSC_DILITHIUM_S1P44)
 	return QSC_X509_PQC_PARAMETER_SET_ML_DSA_44;
@@ -64,7 +64,7 @@ static qsc_x509_pqc_parameter_set stage4_mldsa_parameter(void)
 #endif
 }
 
-static uint32_t stage4_mldsa_level(void)
+static uint32_t stage4_dilithium_level(void)
 {
 #if defined(QSC_DILITHIUM_S1P44)
 	return 44U;
@@ -75,7 +75,7 @@ static uint32_t stage4_mldsa_level(void)
 #endif
 }
 
-static qsc_x509_signature_algorithm stage4_mldsa_signature_algorithm(void)
+static qsc_x509_signature_algorithm stage4_dilithium_signature_algorithm(void)
 {
 #if defined(QSC_DILITHIUM_S1P44)
 	return QSC_X509_SIGNATURE_ALGORITHM_ML_DSA_44;
@@ -174,7 +174,7 @@ static void stage4_fill_serial(uint8_t* serial, size_t* seriallen, uint8_t tag)
 }
 
 
-static bool stage4_build_mldsa_pkcs8_choice(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* seed, const uint8_t* privatekey, bool both, uint8_t* der, size_t* derlen)
+static bool stage4_build_dilithium_pkcs8_choice(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* seed, const uint8_t* privatekey, bool both, uint8_t* der, size_t* derlen)
 {
 	uint8_t algorithmder[64U] = { 0U };
 	uint8_t choice[QSC_X509_KEY_WRITE_MAX] = { 0U };
@@ -341,7 +341,7 @@ static bool stage4_build_mlkem_pkcs8_choice(const qsc_x509_algorithm_identifier*
 	return res;
 }
 
-static qsc_asn1_status stage4_mldsa_sign_callback(qsc_x509_signature_algorithm signaturealgorithm, const uint8_t* tbsdata, size_t tbsdatalen, uint8_t* signature, size_t* signaturelen, void* context)
+static qsc_asn1_status stage4_dilithium_sign_callback(qsc_x509_signature_algorithm signaturealgorithm, const uint8_t* tbsdata, size_t tbsdatalen, uint8_t* signature, size_t* signaturelen, void* context)
 {
 	stage4_sign_context* sctx;
 	uint8_t signedmsg[QSC_DILITHIUM_SIGNATURE_SIZE + DERBUF] = { 0U };
@@ -352,7 +352,7 @@ static qsc_asn1_status stage4_mldsa_sign_callback(qsc_x509_signature_algorithm s
 		return QSC_ASN1_STATUS_INVALID_INPUT;
 	}
 
-	if (signaturealgorithm != stage4_mldsa_signature_algorithm())
+	if (signaturealgorithm != stage4_dilithium_signature_algorithm())
 	{
 		return QSC_ASN1_STATUS_UNSUPPORTED;
 	}
@@ -407,7 +407,7 @@ static bool stage4_decode_spki_der(const uint8_t* der, size_t derlen, qsc_x509_s
 	return res;
 }
 
-static bool stage4_build_mldsa_csr(uint8_t* der, size_t* derlen, uint8_t* publickey, uint8_t* privatekey)
+static bool stage4_build_dilithium_csr(uint8_t* der, size_t* derlen, uint8_t* publickey, uint8_t* privatekey)
 {
 	qsc_x509_csr csr = { 0 };
 	qsc_x509_name subject = { 0 };
@@ -425,12 +425,12 @@ static bool stage4_build_mldsa_csr(uint8_t* der, size_t* derlen, uint8_t* public
 		return false;
 	}
 
-	if (qsc_x509_csr_set_ml_dsa_spki(&csr, stage4_mldsa_level(), publickey, QSC_DILITHIUM_PUBLICKEY_SIZE) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_csr_set_ml_dsa_spki(&csr, stage4_dilithium_level(), publickey, QSC_DILITHIUM_PUBLICKEY_SIZE) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
 
-	if (qsc_x509_csr_set_ml_dsa_signature_algorithm(&csr, stage4_mldsa_level()) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_csr_set_ml_dsa_signature_algorithm(&csr, stage4_dilithium_level()) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
@@ -446,7 +446,7 @@ static bool stage4_build_mldsa_csr(uint8_t* der, size_t* derlen, uint8_t* public
 		return false;
 	}
 
-	return (qsc_x509_csr_sign(&csr, stage4_mldsa_sign_callback, &signctx, der, derlen) == QSC_ASN1_STATUS_SUCCESS);
+	return (qsc_x509_csr_sign(&csr, stage4_dilithium_sign_callback, &signctx, der, derlen) == QSC_ASN1_STATUS_SUCCESS);
 }
 
 static bool stage4_build_root_certificate(uint8_t* der, size_t* derlen, uint8_t* publickey, uint8_t* privatekey)
@@ -470,12 +470,12 @@ static bool stage4_build_root_certificate(uint8_t* der, size_t* derlen, uint8_t*
 	stage4_make_validity(&validity);
 	stage4_fill_serial(serial, &seriallen, 0x11U);
 
-	if (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_mldsa_parameter(), publickey, QSC_DILITHIUM_PUBLICKEY_SIZE) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_dilithium_parameter(), publickey, QSC_DILITHIUM_PUBLICKEY_SIZE) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
 
-	if (qsc_x509_algorithm_identifier_initialize_mldsa(&sigalg, stage4_mldsa_parameter()) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_algorithm_identifier_initialize_dilithium(&sigalg, stage4_dilithium_parameter()) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
@@ -493,7 +493,7 @@ static bool stage4_build_root_certificate(uint8_t* der, size_t* derlen, uint8_t*
 		return false;
 	}
 
-	return (qsc_x509_certificate_builder_sign(&builder, stage4_mldsa_sign_callback, &signctx, der, derlen) == QSC_ASN1_STATUS_SUCCESS);
+	return (qsc_x509_certificate_builder_sign(&builder, stage4_dilithium_sign_callback, &signctx, der, derlen) == QSC_ASN1_STATUS_SUCCESS);
 }
 
 static bool stage4_build_leaf_certificate(uint8_t* der, size_t* derlen, const qsc_x509_certificate* issuer, uint8_t* leafpublickey, uint8_t* issuerprivatekey)
@@ -516,12 +516,12 @@ static bool stage4_build_leaf_certificate(uint8_t* der, size_t* derlen, const qs
 	stage4_make_validity(&validity);
 	stage4_fill_serial(serial, &seriallen, 0x22U);
 
-	if (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_mldsa_parameter(), leafpublickey, QSC_DILITHIUM_PUBLICKEY_SIZE) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_dilithium_parameter(), leafpublickey, QSC_DILITHIUM_PUBLICKEY_SIZE) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
 
-	if (qsc_x509_algorithm_identifier_initialize_mldsa(&sigalg, stage4_mldsa_parameter()) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_algorithm_identifier_initialize_dilithium(&sigalg, stage4_dilithium_parameter()) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
@@ -548,10 +548,10 @@ static bool stage4_build_leaf_certificate(uint8_t* der, size_t* derlen, const qs
 		return false;
 	}
 
-	return (qsc_x509_certificate_builder_sign(&builder, stage4_mldsa_sign_callback, &signctx, der, derlen) == QSC_ASN1_STATUS_SUCCESS);
+	return (qsc_x509_certificate_builder_sign(&builder, stage4_dilithium_sign_callback, &signctx, der, derlen) == QSC_ASN1_STATUS_SUCCESS);
 }
 
-bool x509_stage4b_mldsa_csr_roundtrip(void)
+bool x509_stage4b_dilithium_csr_roundtrip(void)
 {
 	qsc_x509_csr* csr1;
 	qsc_x509_csr csr2 = { 0 };
@@ -579,7 +579,7 @@ bool x509_stage4b_mldsa_csr_roundtrip(void)
 
 	qsc_dilithium_seeded_generate_keypair(publickey, privatekey, seed);
 	derlen = sizeof(der);
-	res = stage4_build_mldsa_csr(der, &derlen, publickey, privatekey);
+	res = stage4_build_dilithium_csr(der, &derlen, publickey, privatekey);
 
 	if (res == true)
 	{
@@ -614,7 +614,7 @@ bool x509_stage4b_mldsa_csr_roundtrip(void)
 	return res;
 }
 
-bool x509_stage4b_mldsa_spki_roundtrip(void)
+bool x509_stage4b_dilithium_spki_roundtrip(void)
 {
 	qsc_x509_subject_public_key_info spki = { 0 };
 	qsc_x509_subject_public_key_info decoded = { 0 };
@@ -635,14 +635,14 @@ bool x509_stage4b_mldsa_spki_roundtrip(void)
 	qsc_x509_subject_public_key_info_initialize(&spki);
 	qsc_x509_subject_public_key_info_initialize(&decoded);
 
-	if (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_mldsa_parameter(), publickey, sizeof(publickey)) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_dilithium_parameter(), publickey, sizeof(publickey)) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
 
 	derlen = sizeof(der);
 
-	if (qsc_x509_write_spki_ml_dsa(stage4_mldsa_parameter(), publickey, sizeof(publickey), der, &derlen) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_write_spki_ml_dsa(stage4_dilithium_parameter(), publickey, sizeof(publickey), der, &derlen) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
@@ -653,12 +653,12 @@ bool x509_stage4b_mldsa_spki_roundtrip(void)
 	}
 
 	return (decoded.algorithm.publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA) &&
-		(decoded.algorithm.pqcparameter == stage4_mldsa_parameter()) &&
+		(decoded.algorithm.pqcparameter == stage4_dilithium_parameter()) &&
 		(decoded.publickeylen == sizeof(publickey)) &&
 		(qsc_memutils_are_equal(decoded.publickey, publickey, sizeof(publickey)) == true);
 }
 
-bool x509_stage4b_mldsa_csr_tamper_reject(void)
+bool x509_stage4b_dilithium_csr_tamper_reject(void)
 {
 	qsc_x509_csr csr = { 0 };
 	uint8_t publickey[QSC_DILITHIUM_PUBLICKEY_SIZE] = { 0U };
@@ -677,7 +677,7 @@ bool x509_stage4b_mldsa_csr_tamper_reject(void)
 	qsc_dilithium_seeded_generate_keypair(publickey, privatekey, seed);
 	derlen = sizeof(der);
 
-	if (stage4_build_mldsa_csr(der, &derlen, publickey, privatekey) != true)
+	if (stage4_build_dilithium_csr(der, &derlen, publickey, privatekey) != true)
 	{
 		return false;
 	}
@@ -701,7 +701,7 @@ bool x509_stage4b_mldsa_csr_tamper_reject(void)
 	return res;
 }
 
-bool x509_stage4b_mldsa_chain_verify(void)
+bool x509_stage4b_dilithium_chain_verify(void)
 {
 	qsc_x509_certificate* certs;
 	qsc_x509_trust_anchor anchors[1U] = { 0 };
@@ -814,7 +814,7 @@ bool x509_stage4b_mlkem_ca_reject(void)
 		return false;
 	}
 
-	if (qsc_x509_algorithm_identifier_initialize_mldsa(&sigalg, stage4_mldsa_parameter()) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_algorithm_identifier_initialize_dilithium(&sigalg, stage4_dilithium_parameter()) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
@@ -971,7 +971,7 @@ bool x509_stage4b_pqc_key_usage_profiles(void)
 
 	if (res == true)
 	{
-		res = (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_mldsa_parameter(), leafpublic, sizeof(leafpublic)) == QSC_ASN1_STATUS_SUCCESS);
+		res = (qsc_x509_spki_initialize_ml_dsa(&spki, stage4_dilithium_parameter(), leafpublic, sizeof(leafpublic)) == QSC_ASN1_STATUS_SUCCESS);
 	}
 
 	if (res == true)
@@ -1003,7 +1003,7 @@ bool x509_stage4b_pqc_key_usage_profiles(void)
 	return res;
 }
 
-bool x509_stage4b_mldsa_pkcs8_roundtrip_and_match(void)
+bool x509_stage4b_dilithium_pkcs8_roundtrip_and_match(void)
 {
 	qsc_x509_private_key key = { 0 };
 	qsc_x509_private_key decoded = { 0 };
@@ -1025,7 +1025,7 @@ bool x509_stage4b_mldsa_pkcs8_roundtrip_and_match(void)
 	qsc_x509_private_key_initialize(&key);
 	qsc_x509_private_key_initialize(&decoded);
 
-	if (qsc_x509_algorithm_identifier_initialize_mldsa(&key.algorithm, stage4_mldsa_parameter()) != QSC_ASN1_STATUS_SUCCESS)
+	if (qsc_x509_algorithm_identifier_initialize_dilithium(&key.algorithm, stage4_dilithium_parameter()) != QSC_ASN1_STATUS_SUCCESS)
 	{
 		return false;
 	}
@@ -1048,7 +1048,7 @@ bool x509_stage4b_mldsa_pkcs8_roundtrip_and_match(void)
 	}
 
 	if ((decoded.algorithm.publickey != QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA) ||
-		(decoded.algorithm.pqcparameter != stage4_mldsa_parameter()) ||
+		(decoded.algorithm.pqcparameter != stage4_dilithium_parameter()) ||
 		(decoded.privatekeylen != sizeof(privatekey)) ||
 		(decoded.publickeylen != sizeof(publickey)) ||
 		(decoded.publickey_present != true) ||
@@ -1074,7 +1074,7 @@ bool x509_stage4b_mldsa_pkcs8_roundtrip_and_match(void)
 }
 
 
-bool x509_stage4b_mldsa_rfc9881_private_key_formats(void)
+bool x509_stage4b_dilithium_rfc9881_private_key_formats(void)
 {
 	qsc_x509_private_key key = { 0 };
 	qsc_x509_private_key decoded = { 0 };
@@ -1099,7 +1099,7 @@ bool x509_stage4b_mldsa_rfc9881_private_key_formats(void)
 	qsc_dilithium_seeded_generate_keypair(publickey, privatekey, seed);
 	qsc_x509_private_key_initialize(&key);
 	qsc_x509_private_key_initialize(&decoded);
-	res = (qsc_x509_algorithm_identifier_initialize_mldsa(&key.algorithm, stage4_mldsa_parameter()) == QSC_ASN1_STATUS_SUCCESS);
+	res = (qsc_x509_algorithm_identifier_initialize_dilithium(&key.algorithm, stage4_dilithium_parameter()) == QSC_ASN1_STATUS_SUCCESS);
 
 	if (res == true)
 	{
@@ -1146,7 +1146,7 @@ bool x509_stage4b_mldsa_rfc9881_private_key_formats(void)
 	if (res == true)
 	{
 		derlen = sizeof(der);
-		res = stage4_build_mldsa_pkcs8_choice(&key.algorithm, seed, privatekey, false, der, &derlen);
+		res = stage4_build_dilithium_pkcs8_choice(&key.algorithm, seed, privatekey, false, der, &derlen);
 	}
 
 	if (res == true)
@@ -1167,7 +1167,7 @@ bool x509_stage4b_mldsa_rfc9881_private_key_formats(void)
 	if (res == true)
 	{
 		derlen = sizeof(der);
-		res = stage4_build_mldsa_pkcs8_choice(&key.algorithm, seed, privatekey, true, der, &derlen);
+		res = stage4_build_dilithium_pkcs8_choice(&key.algorithm, seed, privatekey, true, der, &derlen);
 	}
 
 	if (res == true)
@@ -1186,7 +1186,7 @@ bool x509_stage4b_mldsa_rfc9881_private_key_formats(void)
 		qsc_memutils_copy(badprivate, privatekey, sizeof(badprivate));
 		badprivate[sizeof(badprivate) - 1U] ^= 0x01U;
 		derlen = sizeof(der);
-		res = stage4_build_mldsa_pkcs8_choice(&key.algorithm, seed, badprivate, true, der, &derlen);
+		res = stage4_build_dilithium_pkcs8_choice(&key.algorithm, seed, badprivate, true, der, &derlen);
 	}
 
 	if (res == true)
@@ -1369,7 +1369,7 @@ bool qsctest_x509_stage4b_pqc_tests(void)
 
 	res = true;
 
-	if (x509_stage4b_mldsa_spki_roundtrip() == true)
+	if (x509_stage4b_dilithium_spki_roundtrip() == true)
 	{
 		qsctest_print_line("[PASS] ML-DSA SPKI round-trip test.");
 	}
@@ -1379,7 +1379,7 @@ bool qsctest_x509_stage4b_pqc_tests(void)
 		res = false;
 	}
 
-	if (x509_stage4b_mldsa_csr_roundtrip() == true)
+	if (x509_stage4b_dilithium_csr_roundtrip() == true)
 	{
 		qsctest_print_line("[PASS] ML-DSA CSR DER/PEM round-trip test.");
 	}
@@ -1389,7 +1389,7 @@ bool qsctest_x509_stage4b_pqc_tests(void)
 		res = false;
 	}
 
-	if (x509_stage4b_mldsa_csr_tamper_reject() == true)
+	if (x509_stage4b_dilithium_csr_tamper_reject() == true)
 	{
 		qsctest_print_line("[PASS] Tampered ML-DSA CSR rejection test.");
 	}
@@ -1399,7 +1399,7 @@ bool qsctest_x509_stage4b_pqc_tests(void)
 		res = false;
 	}
 
-	if (x509_stage4b_mldsa_chain_verify() == true)
+	if (x509_stage4b_dilithium_chain_verify() == true)
 	{
 		qsctest_print_line("[PASS] ML-DSA root/leaf chain verification test.");
 	}
@@ -1439,7 +1439,7 @@ bool qsctest_x509_stage4b_pqc_tests(void)
 		res = false;
 	}
 
-	if (x509_stage4b_mldsa_pkcs8_roundtrip_and_match() == true)
+	if (x509_stage4b_dilithium_pkcs8_roundtrip_and_match() == true)
 	{
 		qsctest_print_line("[PASS] ML-DSA PKCS#8 and certificate match test.");
 	}
@@ -1449,7 +1449,7 @@ bool qsctest_x509_stage4b_pqc_tests(void)
 		res = false;
 	}
 
-	if (x509_stage4b_mldsa_rfc9881_private_key_formats() == true)
+	if (x509_stage4b_dilithium_rfc9881_private_key_formats() == true)
 	{
 		qsctest_print_line("[PASS] RFC 9881 ML-DSA private-key format test.");
 	}

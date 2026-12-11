@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-KMAC-BINARY-001",
+  "subject_id": "KMAC",
+  "description": "binary qualification",
+  "discipline": "binary",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "binary qualification",
+      "discipline": "binary",
+      "profile": "primary/scalar",
+      "result": "extracted_review_pending",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+        "workflow_run_id": "48250534775",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T07:16:52.444189+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/results.json",
+      "artifact_id": 16258364340,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac128_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_xof128_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_128x4.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_128x8.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac256_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_xof256_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_256x4.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_256x8.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac512_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_xof512_compute.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_512x4.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_512x8.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_initialize.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_update.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_kmac_finalize.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_keccak_absorb_key_custom.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/binary-qsc_keccak_finalize.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      },
+      "observation": {
+        "status": "extracted_review_pending",
+        "configuration": "GCC scalar -O2, isolated component executable (not full production library)",
+        "binary_sha256": "83c078c6f6500694f77b5212ac946872a9722120442f9bbbf2852bf30f76910d",
+        "cases": [
+          {
+            "id": "QSC-KMAC-FUNC-001",
+            "name": "KMAC128 NIST known-answer vector",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-002",
+            "name": "KMAC256 NIST known-answer vector",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-003",
+            "name": "KMAC128 fixed-output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-004",
+            "name": "KMAC128 full incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-005",
+            "name": "KMAC128 fragmented incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-006",
+            "name": "KMAC128 KMACXOF output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-007",
+            "name": "KMAC128 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-008",
+            "name": "KMAC128 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-009",
+            "name": "KMAC256 fixed-output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-010",
+            "name": "KMAC256 full incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-011",
+            "name": "KMAC256 fragmented incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-012",
+            "name": "KMAC256 KMACXOF output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-013",
+            "name": "KMAC256 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-014",
+            "name": "KMAC256 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-015",
+            "name": "KMAC512 fixed-output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-016",
+            "name": "KMAC512 full incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-017",
+            "name": "KMAC512 fragmented incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-018",
+            "name": "KMAC512 KMACXOF output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-019",
+            "name": "KMAC512 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-020",
+            "name": "KMAC512 eight-lane scalar fallback",
+            "result": "pass"
+          }
+        ],
+        "symbols": [
+          {
+            "symbol": "qsc_kmac128_compute",
+            "status": "disassembled",
+            "instruction_count": 23,
+            "log": "binary-qsc_kmac128_compute.log"
+          },
+          {
+            "symbol": "qsc_kmac_xof128_compute",
+            "status": "disassembled",
+            "instruction_count": 8,
+            "log": "binary-qsc_kmac_xof128_compute.log"
+          },
+          {
+            "symbol": "qsc_kmac_128x4",
+            "status": "disassembled",
+            "instruction_count": 164,
+            "log": "binary-qsc_kmac_128x4.log"
+          },
+          {
+            "symbol": "qsc_kmac_128x8",
+            "status": "disassembled",
+            "instruction_count": 231,
+            "log": "binary-qsc_kmac_128x8.log"
+          },
+          {
+            "symbol": "qsc_kmac256_compute",
+            "status": "disassembled",
+            "instruction_count": 23,
+            "log": "binary-qsc_kmac256_compute.log"
+          },
+          {
+            "symbol": "qsc_kmac_xof256_compute",
+            "status": "disassembled",
+            "instruction_count": 8,
+            "log": "binary-qsc_kmac_xof256_compute.log"
+          },
+          {
+            "symbol": "qsc_kmac_256x4",
+            "status": "disassembled",
+            "instruction_count": 164,
+            "log": "binary-qsc_kmac_256x4.log"
+          },
+          {
+            "symbol": "qsc_kmac_256x8",
+            "status": "disassembled",
+            "instruction_count": 231,
+            "log": "binary-qsc_kmac_256x8.log"
+          },
+          {
+            "symbol": "qsc_kmac512_compute",
+            "status": "disassembled",
+            "instruction_count": 23,
+            "log": "binary-qsc_kmac512_compute.log"
+          },
+          {
+            "symbol": "qsc_kmac_xof512_compute",
+            "status": "disassembled",
+            "instruction_count": 8,
+            "log": "binary-qsc_kmac_xof512_compute.log"
+          },
+          {
+            "symbol": "qsc_kmac_512x4",
+            "status": "disassembled",
+            "instruction_count": 164,
+            "log": "binary-qsc_kmac_512x4.log"
+          },
+          {
+            "symbol": "qsc_kmac_512x8",
+            "status": "disassembled",
+            "instruction_count": 231,
+            "log": "binary-qsc_kmac_512x8.log"
+          },
+          {
+            "symbol": "qsc_kmac_initialize",
+            "status": "disassembled",
+            "instruction_count": 62,
+            "log": "binary-qsc_kmac_initialize.log"
+          },
+          {
+            "symbol": "qsc_kmac_update",
+            "status": "disassembled",
+            "instruction_count": 9,
+            "log": "binary-qsc_kmac_update.log"
+          },
+          {
+            "symbol": "qsc_kmac_finalize",
+            "status": "disassembled",
+            "instruction_count": 4,
+            "log": "binary-qsc_kmac_finalize.log"
+          },
+          {
+            "symbol": "qsc_keccak_absorb_key_custom",
+            "status": "disassembled",
+            "instruction_count": 165,
+            "log": "binary-qsc_keccak_absorb_key_custom.log"
+          },
+          {
+            "symbol": "qsc_keccak_finalize",
+            "status": "disassembled",
+            "instruction_count": 258,
+            "log": "binary-qsc_keccak_finalize.log"
+          }
+        ],
+        "scope": "Instruction extraction only; no secret-independence or erasure proof inferred"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

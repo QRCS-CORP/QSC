@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-CSHAKE-FUNC-001",
+        "QSC-CSHAKE-FUNC-002",
+        "QSC-CSHAKE-FUNC-003",
+        "QSC-CSHAKE-FUNC-004",
+        "QSC-CSHAKE-FUNC-005",
+        "QSC-CSHAKE-FUNC-006",
+        "QSC-CSHAKE-FUNC-007",
+        "QSC-CSHAKE-FUNC-008",
+        "QSC-CSHAKE-FUNC-009"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "memory",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "Instrumented functional executions are distinguished by build profile.",
+      "test_ids": [
+        "QSC-CSHAKE-FUNC-001",
+        "QSC-CSHAKE-FUNC-002",
+        "QSC-CSHAKE-FUNC-003",
+        "QSC-CSHAKE-FUNC-004",
+        "QSC-CSHAKE-FUNC-005",
+        "QSC-CSHAKE-FUNC-006",
+        "QSC-CSHAKE-FUNC-007",
+        "QSC-CSHAKE-FUNC-008",
+        "QSC-CSHAKE-FUNC-009"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "static",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-CSHAKE-COV-001"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-CSHAKE-TIMING-001",
+        "QSC-CSHAKE-TIMING-002",
+        "QSC-CSHAKE-TIMING-003",
+        "QSC-CSHAKE-TIMING-004",
+        "QSC-CSHAKE-TIMING-005",
+        "QSC-CSHAKE-TIMING-006"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-CSHAKE-CBMC-001",
+        "QSC-CSHAKE-CBMC-002",
+        "QSC-CSHAKE-CBMC-003",
+        "QSC-CSHAKE-CBMC-004",
+        "QSC-CSHAKE-CBMC-005",
+        "QSC-CSHAKE-CBMC-006"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-CSHAKE-CT-001",
+        "QSC-CSHAKE-CT-002",
+        "QSC-CSHAKE-CT-003",
+        "QSC-CSHAKE-CT-004",
+        "QSC-CSHAKE-CT-005",
+        "QSC-CSHAKE-CT-006"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "binary",
+      "classification": "required_or_selected",
+      "evidence_status": "recorded",
+      "reason": "See actual configuration and recorded outcome.",
+      "test_ids": [
+        "QSC-CSHAKE-BINARY-001"
+      ]
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "fuzz",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "Selective discipline; only actual executed targets are recorded.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "threading",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "Registered harnesses use local or disjoint contexts; no shared-state concurrency claim.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "CSHAKE",
+      "discipline": "design",
+      "classification": "selective_or_outside_campaign",
+      "evidence_status": "not_evaluated_in_this_campaign",
+      "reason": "Standard reference basis is distinct from a new formal design proof.",
+      "test_ids": []
+    }
+  ]
+}

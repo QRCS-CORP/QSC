@@ -1,0 +1,45 @@
+name: QSA-01C GCC scalar cSHAKE qualification
+on:
+  push:
+    branches: ['assurance/qsa-01c-cshake']
+    paths:
+      - 'Assurance/Components/CSHAKE/**'
+      - 'Assurance/Common/Runners/gcc_functional.py'
+      - 'Assurance/Common/Runners/gcc_analysis.py'
+      - '.github/workflows/assurance-cshake.yml'
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-01c-cshake'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify selected GCC toolchain
+        run: |
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14=14.2.0-4ubuntu2~24.04.1
+          fi
+          test "$(gcc-14 -dumpfullversion)" = 14.2.0
+          test "$(dpkg-query -W -f='${Version}' gcc-14)" = 14.2.0-4ubuntu2~24.04.1
+          test "$(gcov-14 --version | head -n1 | awk '{print $NF}')" = 14.2.0
+          test "$(objdump --version | head -n1 | awk '{print $NF}')" = 2.42
+      - name: Execute cSHAKE reference and sanitizer qualification
+        run: python3 Assurance/Common/Runners/gcc_functional.py Assurance/Components/CSHAKE/profile.json "$RUNNER_TEMP/qsa-cshake-functional"
+      - name: Measure cSHAKE coverage and retain compiled code
+        if: ${{ !cancelled() }}
+        run: python3 Assurance/Common/Runners/gcc_analysis.py Assurance/Components/CSHAKE/analysis.json "$RUNNER_TEMP/qsa-cshake-analysis"
+      - name: Retain primary evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01c-gcc-scalar-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cshake-functional/
+            ${{ runner.temp }}/qsa-cshake-analysis/
+          if-no-files-found: error

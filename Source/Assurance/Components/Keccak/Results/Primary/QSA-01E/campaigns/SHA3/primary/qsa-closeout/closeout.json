@@ -1,0 +1,227 @@
+{
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+  "workflow_run_id": "48189843907",
+  "original_coverage": {
+    "lines_hit": 2473,
+    "lines_total": 2480,
+    "branches_hit": 75,
+    "branches_total": 130
+  },
+  "extended_coverage": {
+    "lines_hit": 2477,
+    "lines_total": 2480,
+    "branches_hit": 76,
+    "branches_total": 130
+  },
+  "extended_functions": [
+    {
+      "function": "qsc_keccak_permute_p1600c",
+      "status": "executed",
+      "execution_count": 811,
+      "lines_hit": 228,
+      "lines_total": 228,
+      "branches_hit": 7,
+      "branches_total": 12,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        1551,
+        1552,
+        1640
+      ]
+    },
+    {
+      "function": "qsc_keccak_permute_p1600u",
+      "status": "executed",
+      "execution_count": 34,
+      "lines_hit": 2118,
+      "lines_total": 2118,
+      "branches_hit": 2,
+      "branches_total": 4,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        1894,
+        1957
+      ]
+    },
+    {
+      "function": "qsc_keccak_permute",
+      "status": "executed",
+      "execution_count": 701,
+      "lines_hit": 5,
+      "lines_total": 5,
+      "branches_hit": 4,
+      "branches_total": 8,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        1530,
+        1532
+      ]
+    },
+    {
+      "function": "qsc_keccak_initialize_state",
+      "status": "executed",
+      "execution_count": 150,
+      "lines_hit": 7,
+      "lines_total": 7,
+      "branches_hit": 2,
+      "branches_total": 4,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4129,
+        4131
+      ]
+    },
+    {
+      "function": "qsc_keccak_dispose",
+      "status": "executed",
+      "execution_count": 151,
+      "lines_hit": 7,
+      "lines_total": 7,
+      "branches_hit": 2,
+      "branches_total": 4,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        1268,
+        1270
+      ]
+    },
+    {
+      "function": "qsc_keccak_absorb",
+      "status": "executed",
+      "execution_count": 18,
+      "lines_hit": 18,
+      "lines_total": 21,
+      "branches_hit": 11,
+      "branches_total": 20,
+      "unexecuted_lines": [
+        1163,
+        1164,
+        1165
+      ],
+      "partially_covered_branch_lines": [
+        1131,
+        1132,
+        1134,
+        1161
+      ]
+    },
+    {
+      "function": "qsc_keccak_squeezeblocks",
+      "status": "executed",
+      "execution_count": 18,
+      "lines_hit": 10,
+      "lines_total": 10,
+      "branches_hit": 7,
+      "branches_total": 12,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4104,
+        4105,
+        4107
+      ]
+    },
+    {
+      "function": "qsc_keccak_update",
+      "status": "executed",
+      "execution_count": 1638,
+      "lines_hit": 22,
+      "lines_total": 22,
+      "branches_hit": 17,
+      "branches_total": 24,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4141,
+        4142,
+        4144,
+        4150
+      ]
+    },
+    {
+      "function": "qsc_sha3_compute128",
+      "status": "executed",
+      "execution_count": 22,
+      "lines_hit": 14,
+      "lines_total": 14,
+      "branches_hit": 6,
+      "branches_total": 10,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4224,
+        4225,
+        4227
+      ]
+    },
+    {
+      "function": "qsc_sha3_compute256",
+      "status": "executed",
+      "execution_count": 22,
+      "lines_hit": 14,
+      "lines_total": 14,
+      "branches_hit": 6,
+      "branches_total": 10,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4252,
+        4253,
+        4255
+      ]
+    },
+    {
+      "function": "qsc_sha3_compute512",
+      "status": "executed",
+      "execution_count": 22,
+      "lines_hit": 14,
+      "lines_total": 14,
+      "branches_hit": 6,
+      "branches_total": 10,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4280,
+        4281,
+        4283
+      ]
+    },
+    {
+      "function": "qsc_sha3_initialize",
+      "status": "executed",
+      "execution_count": 150,
+      "lines_hit": 3,
+      "lines_total": 3,
+      "branches_hit": 0,
+      "branches_total": 0,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": []
+    },
+    {
+      "function": "qsc_sha3_update",
+      "status": "executed",
+      "execution_count": 1638,
+      "lines_hit": 3,
+      "lines_total": 3,
+      "branches_hit": 0,
+      "branches_total": 0,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": []
+    },
+    {
+      "function": "qsc_sha3_finalize",
+      "status": "executed",
+      "execution_count": 132,
+      "lines_hit": 14,
+      "lines_total": 14,
+      "branches_hit": 6,
+      "branches_total": 12,
+      "unexecuted_lines": [],
+      "partially_covered_branch_lines": [
+        4308,
+        4309,
+        4313,
+        4314
+      ]
+    }
+  ],
+  "status": "verified_evidence_collected",
+  "formal_binary_status": "separate_campaign",
+  "prior_evidence_integrity": "verified"
+}

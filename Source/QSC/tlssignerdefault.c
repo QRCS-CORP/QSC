@@ -239,7 +239,7 @@ static bool tls_signer_default_verify_eddsa(qsc_tls_signature_scheme scheme, con
  * \return True only if the output signature was generated within bounds.
  * \note RNG callback must be thread safe; the temporary signed message is erased.
  */
-static bool tls_signer_default_sign_mldsa(qsc_tls_signature_scheme scheme, const uint8_t* input, size_t inputlen, uint8_t* signature, size_t* signaturelen, const uint8_t* privatekey)
+static bool tls_signer_default_sign_dilithium(qsc_tls_signature_scheme scheme, const uint8_t* input, size_t inputlen, uint8_t* signature, size_t* signaturelen, const uint8_t* privatekey)
 {
     uint8_t* signedmsg;
     size_t siglen;
@@ -261,17 +261,17 @@ static bool tls_signer_default_sign_mldsa(qsc_tls_signature_scheme scheme, const
         {
             switch (scheme)
             {
-                case qsc_tls_sig_mldsa44:
+                case qsc_tls_sig_dilithium44:
                 {
                     res = qsc_dilithium44_sign_ex(signedmsg, &smsglen, input, inputlen, NULL, 0U, privatekey, qsc_csp_generate);
                     break;
                 }
-                case qsc_tls_sig_mldsa65:
+                case qsc_tls_sig_dilithium65:
                 {
                     res = qsc_dilithium65_sign_ex(signedmsg, &smsglen, input, inputlen, NULL, 0U, privatekey, qsc_csp_generate);
                     break;
                 }
-                case qsc_tls_sig_mldsa87:
+                case qsc_tls_sig_dilithium87:
                 {
                     res = qsc_dilithium87_sign_ex(signedmsg, &smsglen, input, inputlen, NULL, 0U, privatekey, qsc_csp_generate);
                     break;
@@ -311,7 +311,7 @@ static bool tls_signer_default_sign_mldsa(qsc_tls_signature_scheme scheme, const
  * \return True if the signed message verifies and matches input.
  * \note Temporary buffers are erased and freed before return.
  */
-static bool tls_signer_default_verify_mldsa(qsc_tls_signature_scheme scheme, const uint8_t* input, size_t inputlen, const uint8_t* signature, size_t signaturelen, const uint8_t* publickey)
+static bool tls_signer_default_verify_dilithium(qsc_tls_signature_scheme scheme, const uint8_t* input, size_t inputlen, const uint8_t* signature, size_t signaturelen, const uint8_t* publickey)
 {
     uint8_t* signedmsg;
     uint8_t* recovered;
@@ -338,17 +338,17 @@ static bool tls_signer_default_verify_mldsa(qsc_tls_signature_scheme scheme, con
 
             switch (scheme)
             {
-                case qsc_tls_sig_mldsa44:
+                case qsc_tls_sig_dilithium44:
                 {
                     res = qsc_dilithium44_verify_ex(recovered, &recoveredlen, NULL, 0U, signedmsg, smsglen, publickey);
                     break;
                 }
-                case qsc_tls_sig_mldsa65:
+                case qsc_tls_sig_dilithium65:
                 {
                     res = qsc_dilithium65_verify_ex(recovered, &recoveredlen, NULL, 0U, signedmsg, smsglen, publickey);
                     break;
                 }
-                case qsc_tls_sig_mldsa87:
+                case qsc_tls_sig_dilithium87:
                 {
                     res = qsc_dilithium87_verify_ex(recovered, &recoveredlen, NULL, 0U, signedmsg, smsglen, publickey);
                     break;
@@ -616,15 +616,15 @@ bool qsc_tls_signer_default_sign(qsc_tls_signature_scheme scheme, const uint8_t*
 
                     break;
                 }
-                case qsc_tls_sig_mldsa44:
-                case qsc_tls_sig_mldsa65:
-                case qsc_tls_sig_mldsa87:
+                case qsc_tls_sig_dilithium44:
+                case qsc_tls_sig_dilithium65:
+                case qsc_tls_sig_dilithium87:
                 {
                     keylen = qsc_tls_signature_scheme_private_key_size(scheme);
 
                     if (ctx->privatekeylen == keylen)
                     {
-                        res = tls_signer_default_sign_mldsa(scheme, input, inputlen, signature, signaturelen, ctx->privatekey);
+                        res = tls_signer_default_sign_dilithium(scheme, input, inputlen, signature, signaturelen, ctx->privatekey);
                     }
 
                     break;
@@ -674,11 +674,11 @@ bool qsc_tls_signer_default_verify(qsc_tls_signature_scheme scheme, const uint8_
                     res = tls_signer_default_verify_ecdsa(scheme, input, inputlen, signature, signaturelen, publickey);
                     break;
                 }
-                case qsc_tls_sig_mldsa44:
-                case qsc_tls_sig_mldsa65:
-                case qsc_tls_sig_mldsa87:
+                case qsc_tls_sig_dilithium44:
+                case qsc_tls_sig_dilithium65:
+                case qsc_tls_sig_dilithium87:
                 {
-                    res = tls_signer_default_verify_mldsa(scheme, input, inputlen, signature, signaturelen, publickey);
+                    res = tls_signer_default_verify_dilithium(scheme, input, inputlen, signature, signaturelen, publickey);
                     break;
                 }
                 default:

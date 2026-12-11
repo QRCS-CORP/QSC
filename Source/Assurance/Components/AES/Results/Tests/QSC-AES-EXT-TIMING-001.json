@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-EXT-TIMING-001",
+  "subject_id": "AES",
+  "description": "AES128 key expansion and encrypt block",
+  "discipline": "timing",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 6,
+  "executions": [
+    {
+      "description": "AES128 key expansion and encrypt block",
+      "discipline": "timing",
+      "profile": "gcc/vaes256/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:30.419669+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "vaes256",
+        "compiler_profile": "gcc",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470705615/results.json",
+      "artifact_id": 16470705615,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470705615/QSC-AES-EXT-TIMING-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-001",
+        "target": 2,
+        "name": "AES128 key expansion and encrypt block",
+        "batches": 21,
+        "raw_class_counts": [
+          499329,
+          500451
+        ],
+        "selected_test_class_counts": [
+          498839,
+          499979
+        ],
+        "maximum_test_absolute_t": 1.9931098306990305,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+        "raw_trace_sha256": "cc3311664609d6a3f6d1abe3365a0394db3603b001e08765fdd35287c6cf8186",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16470705615.zip",
+        "member": "QSC-AES-EXT-TIMING-001.bin",
+        "sha256": "cc3311664609d6a3f6d1abe3365a0394db3603b001e08765fdd35287c6cf8186"
+      }
+    },
+    {
+      "description": "AES128 key expansion and encrypt block",
+      "discipline": "timing",
+      "profile": "clang/vaes256/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:31.387159+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "vaes256",
+        "compiler_profile": "clang",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470517414/results.json",
+      "artifact_id": 16470517414,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470517414/QSC-AES-EXT-TIMING-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-001",
+        "target": 2,
+        "name": "AES128 key expansion and encrypt block",
+        "batches": 21,
+        "raw_class_counts": [
+          499329,
+          500451
+        ],
+        "selected_test_class_counts": [
+          499166,
+          500268
+        ],
+        "maximum_test_absolute_t": 1.6999033385340903,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+        "raw_trace_sha256": "e4653e494da177c4dd0aa5a6ff657454aff1ebd633f76c7b40016fbaab91b8e1",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16470517414.zip",
+        "member": "QSC-AES-EXT-TIMING-001.bin",
+        "sha256": "e4653e494da177c4dd0aa5a6ff657454aff1ebd633f76c7b40016fbaab91b8e1"
+      }
+    },
+    {
+      "description": "AES128 key expansion and encrypt block",
+      "discipline": "timing",
+      "profile": "gcc/vaes512/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:41.490721+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "vaes512",
+        "compiler_profile": "gcc",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16470097979/results.json",
+      "artifact_id": 16470097979,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16470097979/QSC-AES-EXT-TIMING-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-001",
+        "target": 2,
+        "name": "AES128 key expansion and encrypt block",
+        "batches": 21,
+        "raw_class_counts": [
+          499329,
+          500451
+        ],
+        "selected_test_class_counts": [
+          300414,
+          301706
+        ],
+        "maximum_test_absolute_t": 2.39870700357835,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+        "raw_trace_sha256": "cc38334e0bbe31599d5f0ff14f6d28cb4abb9dab6a982e00c24601b9f12e0285",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16470097979.zip",
+        "member": "QSC-AES-EXT-TIMING-001.bin",
+        "sha256": "cc38334e0bbe31599d5f0ff14f6d28cb4abb9dab6a982e00c24601b9f12e0285"
+      }
+    },
+    {
+      "description": "AES128 key expansion and encrypt block",
+      "discipline": "timing",
+      "profile": "clang/vaes512/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:40.319671+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "vaes512",
+        "compiler_profile": "clang",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469722621/results.json",
+      "artifact_id": 16469722621,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469722621/QSC-AES-EXT-TIMING-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-001",
+        "target": 2,
+        "name": "AES128 key expansion and encrypt block",
+        "batches": 21,
+        "raw_class_counts": [
+          499329,
+          500451
+        ],
+        "selected_test_class_counts": [
+          308262,
+          308656
+        ],
+        "maximum_test_absolute_t": 1.97285279723603,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+        "raw_trace_sha256": "dff2a41a0db30cae92b98f7ee8ba0abba8e668c591227196937ec400ed49f057",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469722621.zip",
+        "member": "QSC-AES-EXT-TIMING-001.bin",
+        "sha256": "dff2a41a0db30cae92b98f7ee8ba0abba8e668c591227196937ec400ed49f057"
+      }
+    },
+    {
+      "description": "AES128 key expansion and encrypt block",
+      "discipline": "timing",
+      "profile": "clang/aesni/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:39.811923+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "aesni",
+        "compiler_profile": "clang",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469508535/results.json",
+      "artifact_id": 16469508535,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469508535/QSC-AES-EXT-TIMING-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-001",
+        "target": 2,
+        "name": "AES128 key expansion and encrypt block",
+        "batches": 21,
+        "raw_class_counts": [
+          499329,
+          500451
+        ],
+        "selected_test_class_counts": [
+          499329,
+          500451
+        ],
+        "maximum_test_absolute_t": 1.3742078189333766,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+        "raw_trace_sha256": "0b0dae53a65ea04722b4e5b27700213b0c915f21f3269689dacb3479e24f23ca",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469508535.zip",
+        "member": "QSC-AES-EXT-TIMING-001.bin",
+        "sha256": "0b0dae53a65ea04722b4e5b27700213b0c915f21f3269689dacb3479e24f23ca"
+      }
+    },
+    {
+      "description": "AES128 key expansion and encrypt block",
+      "discipline": "timing",
+      "profile": "gcc/aesni/kmac",
+      "result": "no_timing_difference_detected",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "8fd43e166cb4a6ff32d53c8c39f008cb73429c40",
+        "workflow_run_id": "48677226796",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-10T23:58:43.535812+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "aesni",
+        "compiler_profile": "gcc",
+        "hba_profile": "kmac",
+        "measurement_policy": {
+          "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+          "seed": "0x243f6a8885a308d3",
+          "measurements_per_batch": 50000,
+          "maximum_batches": 21,
+          "warmup_batches": 1,
+          "tool_threshold": 10,
+          "repetitions": 1
+        },
+        "controls_qualified": true,
+        "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+        "source_sha256": {
+          "aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385"
+        },
+        "harness_sha256": "c43791bde03ec1963866bcdec972f24d5e3e11bb1ba5dab934d34184ee48824c"
+      },
+      "raw_result": "Components/AES/Results/Primary/16469253759/results.json",
+      "artifact_id": 16469253759,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/16469253759/QSC-AES-EXT-TIMING-001.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/timing_extended.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Components/AES/timing.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/aes_timing_extended.c"
+      },
+      "observation": {
+        "id": "QSC-AES-EXT-TIMING-001",
+        "target": 2,
+        "name": "AES128 key expansion and encrypt block",
+        "batches": 21,
+        "raw_class_counts": [
+          499329,
+          500451
+        ],
+        "selected_test_class_counts": [
+          471157,
+          472626
+        ],
+        "maximum_test_absolute_t": 1.7763808449454912,
+        "leakage_detected": false,
+        "raw_trace": "QSC-AES-EXT-TIMING-001.bin",
+        "raw_trace_sha256": "6450c10b4609d8ee3bdca001e4d7292f76d8b77b74c2463efabb92c35ec29b78",
+        "status": "no_timing_difference_detected"
+      },
+      "trace": {
+        "archive": "Components/AES/Results/Archives/16469253759.zip",
+        "member": "QSC-AES-EXT-TIMING-001.bin",
+        "sha256": "6450c10b4609d8ee3bdca001e4d7292f76d8b77b74c2463efabb92c35ec29b78"
+      }
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

@@ -1,0 +1,11 @@
+QRCS QSA-01A: Keccak and SHA-3 scalar qualification
+[PASS] QSC-SHA3-FUNC-001 Compact permutation reference equivalence
+[PASS] QSC-SHA3-FUNC-002 Unrolled permutation reference equivalence
+[PASS] QSC-SHA3-FUNC-003 SHA3-256 independent digest vectors
+[PASS] QSC-SHA3-FUNC-004 SHA3-512 independent digest vectors
+[PASS] QSC-SHA3-FUNC-005 QSC SHA3-128 extension vectors
+[PASS] QSC-SHA3-FUNC-006 SHA3-256 incremental boundaries
+[PASS] QSC-SHA3-FUNC-007 SHA3-512 incremental boundaries
+[PASS] QSC-SHA3-FUNC-008 QSC SHA3-128 incremental boundaries
+[PASS] QSC-SHA3-FUNC-009 Keccak context disposal
+Summary: PASS

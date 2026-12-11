@@ -1,0 +1,59 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000008310 <qsc_aes_gcm256_transform>:
+    8310:	f3 0f 1e fa          	endbr64
+    8314:	48 85 ff             	test   %rdi,%rdi
+    8317:	74 47                	je     8360 <qsc_aes_gcm256_transform+0x50>
+    8319:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    8321:	74 3d                	je     8360 <qsc_aes_gcm256_transform+0x50>
+    8323:	48 85 d2             	test   %rdx,%rdx
+    8326:	0f 95 c0             	setne  %al
+    8329:	48 85 f6             	test   %rsi,%rsi
+    832c:	41 0f 95 c0          	setne  %r8b
+    8330:	44 20 c0             	and    %r8b,%al
+    8333:	74 21                	je     8356 <qsc_aes_gcm256_transform+0x46>
+    8335:	48 83 bf 50 02 00 00 00 	cmpq   $0x0,0x250(%rdi)
+    833d:	49 b8 e0 ff ff ff 0f 00 00 00 	movabs $0xfffffffe0,%r8
+    8347:	0f 94 c0             	sete   %al
+    834a:	49 39 c8             	cmp    %rcx,%r8
+    834d:	41 0f 93 c0          	setae  %r8b
+    8351:	44 20 c0             	and    %r8b,%al
+    8354:	75 12                	jne    8368 <qsc_aes_gcm256_transform+0x58>
+    8356:	c3                   	ret
+    8357:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+    8360:	31 c0                	xor    %eax,%eax
+    8362:	c3                   	ret
+    8363:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    8368:	4c 8b 87 48 02 00 00 	mov    0x248(%rdi),%r8
+    836f:	41 f6 c0 07          	test   $0x7,%r8b
+    8373:	0f 94 c0             	sete   %al
+    8376:	49 81 f8 00 00 08 00 	cmp    $0x80000,%r8
+    837d:	41 0f 96 c0          	setbe  %r8b
+    8381:	44 20 c0             	and    %r8b,%al
+    8384:	74 d0                	je     8356 <qsc_aes_gcm256_transform+0x46>
+    8386:	48 83 ec 18          	sub    $0x18,%rsp
+    838a:	0f b6 87 58 02 00 00 	movzbl 0x258(%rdi),%eax
+    8391:	84 c0                	test   %al,%al
+    8393:	88 44 24 0f          	mov    %al,0xf(%rsp)
+    8397:	74 0f                	je     83a8 <qsc_aes_gcm256_transform+0x98>
+    8399:	e8 82 d0 ff ff       	call   5420 <qsc_aes_gcm256_encrypt.part.0>
+    839e:	0f b6 44 24 0f       	movzbl 0xf(%rsp),%eax
+    83a3:	48 83 c4 18          	add    $0x18,%rsp
+    83a7:	c3                   	ret
+    83a8:	48 83 c1 10          	add    $0x10,%rcx
+    83ac:	48 83 c4 18          	add    $0x18,%rsp
+    83b0:	e9 9b de ff ff       	jmp    6250 <qsc_aes_gcm256_decrypt.part.0>
+
+Disassembly of section .fini:

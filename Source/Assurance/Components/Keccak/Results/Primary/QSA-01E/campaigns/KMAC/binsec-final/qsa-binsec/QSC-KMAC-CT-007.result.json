@@ -1,0 +1,11 @@
+{
+  "id": "QSC-KMAC-CT-007",
+  "entry": "qsa_ct_fragmented256",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-KMAC-CT-007.ini",
+  "log": "QSC-KMAC-CT-007.log",
+  "stats": "QSC-KMAC-CT-007.toml"
+}

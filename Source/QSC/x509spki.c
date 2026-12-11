@@ -283,7 +283,7 @@ static qsc_x509_pqc_parameter_set x509_map_pqc_parameter_set(qsc_oid_id oid)
     }
 }
 
-static qsc_oid_id x509_mldsa_parameter_set_to_oid_id(qsc_x509_pqc_parameter_set parameterset)
+static qsc_oid_id x509_dilithium_parameter_set_to_oid_id(qsc_x509_pqc_parameter_set parameterset)
 {
     switch (parameterset)
     {
@@ -330,7 +330,7 @@ static bool x509_is_digest_oid(qsc_oid_id oid)
            (oid == QSC_OID_ID_SHA512);
 }
 
-static bool x509_is_mldsa_parameter_set(qsc_x509_pqc_parameter_set parameterset)
+static bool x509_is_dilithium_parameter_set(qsc_x509_pqc_parameter_set parameterset)
 {
     return (parameterset == QSC_X509_PQC_PARAMETER_SET_ML_DSA_44) ||
            (parameterset == QSC_X509_PQC_PARAMETER_SET_ML_DSA_65) ||
@@ -395,7 +395,7 @@ qsc_asn1_status qsc_x509_algorithm_identifier_validate(const qsc_x509_algorithm_
 
         if ((algorithm->curve != QSC_X509_NAMED_CURVE_NONE) ||
             (algorithm->hash != QSC_X509_HASH_ALGORITHM_NONE) ||
-            (x509_is_mldsa_parameter_set(algorithm->pqcparameter) == false) ||
+            (x509_is_dilithium_parameter_set(algorithm->pqcparameter) == false) ||
             (algorithm->parameters_present == true))
         {
             return QSC_ASN1_STATUS_INVALID_ENCODING;
@@ -527,7 +527,7 @@ size_t qsc_x509_pqc_public_key_size(qsc_x509_pqc_parameter_set parameterset)
     }
 }
 
-bool qsc_x509_algorithm_identifier_is_mldsa(const qsc_x509_algorithm_identifier* algorithm)
+bool qsc_x509_algorithm_identifier_is_dilithium(const qsc_x509_algorithm_identifier* algorithm)
 {
     QSC_ASSERT(algorithm != NULL);
 
@@ -562,7 +562,7 @@ bool qsc_x509_algorithm_identifier_is_mlkem(const qsc_x509_algorithm_identifier*
     return res;
 }
 
-qsc_asn1_status qsc_x509_algorithm_identifier_initialize_mldsa(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset)
+qsc_asn1_status qsc_x509_algorithm_identifier_initialize_dilithium(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset)
 {
     QSC_ASSERT(algorithm != NULL);
 
@@ -574,7 +574,7 @@ qsc_asn1_status qsc_x509_algorithm_identifier_initialize_mldsa(qsc_x509_algorith
 
     if (algorithm != NULL)
     {
-        oid = x509_mldsa_parameter_set_to_oid_id(parameterset);
+        oid = x509_dilithium_parameter_set_to_oid_id(parameterset);
 
         if (oid == QSC_OID_ID_NONE)
         {
@@ -607,7 +607,7 @@ qsc_asn1_status qsc_x509_algorithm_identifier_initialize_mldsa(qsc_x509_algorith
  * \param parameterset: Supported SHAKE SLH-DSA parameter set.
  * \return Success, invalid input, or unsupported parameter set.
  */
-qsc_asn1_status qsc_x509_algorithm_identifier_initialize_slhdsa(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset)
+qsc_asn1_status qsc_x509_algorithm_identifier_initialize_sphincsplus(qsc_x509_algorithm_identifier* algorithm, qsc_x509_pqc_parameter_set parameterset)
 {
 	qsc_oid_id oid;
 	qsc_asn1_status status;
@@ -1160,7 +1160,7 @@ qsc_asn1_status qsc_x509_spki_initialize_ml_dsa(qsc_x509_subject_public_key_info
 else
         {
             qsc_x509_subject_public_key_info_initialize(spki);
-            status = qsc_x509_algorithm_identifier_initialize_mldsa(&spki->algorithm, parameterset);
+            status = qsc_x509_algorithm_identifier_initialize_dilithium(&spki->algorithm, parameterset);
 
             if (status == QSC_ASN1_STATUS_SUCCESS)
             {
@@ -1192,7 +1192,7 @@ qsc_asn1_status qsc_x509_spki_initialize_slh_dsa(qsc_x509_subject_public_key_inf
 	if (spki != NULL && publickey != NULL)
 	{
 		qsc_x509_subject_public_key_info_initialize(spki);
-		status = qsc_x509_algorithm_identifier_initialize_slhdsa(&spki->algorithm, parameterset);
+		status = qsc_x509_algorithm_identifier_initialize_sphincsplus(&spki->algorithm, parameterset);
 
 		if (status == QSC_ASN1_STATUS_SUCCESS)
 		{

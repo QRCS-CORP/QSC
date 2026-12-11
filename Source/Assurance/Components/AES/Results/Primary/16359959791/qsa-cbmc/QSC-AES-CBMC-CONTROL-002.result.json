@@ -1,0 +1,17 @@
+{
+  "id": "QSC-AES-CBMC-CONTROL-002",
+  "entry": "qsa_cbmc_negative",
+  "expected": "verified",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "log": "QSC-AES-CBMC-CONTROL-002.log",
+  "unwind": 520,
+  "unwindset": {},
+  "property_count": 12189,
+  "successful_properties": 12189,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ]
+}

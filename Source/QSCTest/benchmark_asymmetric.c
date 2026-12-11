@@ -622,7 +622,7 @@ void qsctest_benchmark_eddsa_run(void)
  * \param ctx: Workspace receiving keys.
  * \return True on successful key generation.
  */
-static bool qsctest_asym_mldsa_keygen(qsctest_benchmark_asymmetric_context* ctx)
+static bool qsctest_asym_dilithium_keygen(qsctest_benchmark_asymmetric_context* ctx)
 {
 	return qsc_dilithium_generate_keypair(ctx->publickey, ctx->privatekey, qsc_csp_generate);
 }
@@ -631,7 +631,7 @@ static bool qsctest_asym_mldsa_keygen(qsctest_benchmark_asymmetric_context* ctx)
  * \param ctx: Workspace with valid private key.
  * \return True when a valid signed-message length is produced.
  */
-static bool qsctest_asym_mldsa_sign(qsctest_benchmark_asymmetric_context* ctx)
+static bool qsctest_asym_dilithium_sign(qsctest_benchmark_asymmetric_context* ctx)
 {
 	return qsc_dilithium_sign(ctx->signedmsg, &ctx->signedlen, ctx->message, sizeof(ctx->message), ctx->privatekey, qsc_csp_generate);
 }
@@ -640,13 +640,13 @@ static bool qsctest_asym_mldsa_sign(qsctest_benchmark_asymmetric_context* ctx)
  * \param ctx: Workspace with valid signed message and public key.
  * \return True when signature verification succeeds.
  */
-static bool qsctest_asym_mldsa_verify(qsctest_benchmark_asymmetric_context* ctx)
+static bool qsctest_asym_dilithium_verify(qsctest_benchmark_asymmetric_context* ctx)
 {
 	return qsc_dilithium_verify(ctx->recovered, &ctx->recoveredlen, ctx->signedmsg, ctx->signedlen, ctx->publickey);
 }
 
 /*! \brief Benchmark selected ML-DSA parameter set key generation, sign and verify. */
-void qsctest_benchmark_mldsa_run(void)
+void qsctest_benchmark_dilithium_run(void)
 {
 	qsctest_benchmark_asymmetric_context* ctx;
 	bool valid;
@@ -667,22 +667,22 @@ void qsctest_benchmark_mldsa_run(void)
 	else
 	{
 		reason = "key-generation or RNG failure";
-		valid = qsctest_asym_mldsa_keygen(ctx);
+		valid = qsctest_asym_dilithium_keygen(ctx);
 		if (valid == true)
 		{
 			reason = "signing failure";
-			valid = qsctest_asym_mldsa_sign(ctx);
+			valid = qsctest_asym_dilithium_sign(ctx);
 		}
 		if (valid == true)
 		{
 			reason = "signature verification or recovered message mismatch";
-			valid = qsctest_asym_mldsa_verify(ctx) && qsctest_asym_recovered_valid(ctx);
+			valid = qsctest_asym_dilithium_verify(ctx) && qsctest_asym_recovered_valid(ctx);
 		}
 		if (valid == true)
 		{
-			(void)qsctest_asym_measure("ML-DSA KeyGen", qsctest_asym_mldsa_keygen, ctx);
-			(void)qsctest_asym_measure("ML-DSA Sign", qsctest_asym_mldsa_sign, ctx);
-			(void)qsctest_asym_measure("ML-DSA Verify", qsctest_asym_mldsa_verify, ctx);
+			(void)qsctest_asym_measure("ML-DSA KeyGen", qsctest_asym_dilithium_keygen, ctx);
+			(void)qsctest_asym_measure("ML-DSA Sign", qsctest_asym_dilithium_sign, ctx);
+			(void)qsctest_asym_measure("ML-DSA Verify", qsctest_asym_dilithium_verify, ctx);
 		}
 		else
 		{
@@ -696,7 +696,7 @@ void qsctest_benchmark_mldsa_run(void)
  * \param ctx: Workspace receiving keys.
  * \return True on successful generation.
  */
-static bool qsctest_asym_slhdsa_keygen(qsctest_benchmark_asymmetric_context* ctx)
+static bool qsctest_asym_sphincsplus_keygen(qsctest_benchmark_asymmetric_context* ctx)
 {
 	return qsc_sphincsplus_generate_keypair(ctx->publickey, ctx->privatekey, qsc_csp_generate);
 }
@@ -705,7 +705,7 @@ static bool qsctest_asym_slhdsa_keygen(qsctest_benchmark_asymmetric_context* ctx
  * \param ctx: Workspace with signing key.
  * \return True when signing succeeds.
  */
-static bool qsctest_asym_slhdsa_sign(qsctest_benchmark_asymmetric_context* ctx)
+static bool qsctest_asym_sphincsplus_sign(qsctest_benchmark_asymmetric_context* ctx)
 {
 	return qsc_sphincsplus_sign(ctx->signedmsg, &ctx->signedlen, ctx->message, sizeof(ctx->message), ctx->privatekey, qsc_csp_generate);
 }
@@ -714,13 +714,13 @@ static bool qsctest_asym_slhdsa_sign(qsctest_benchmark_asymmetric_context* ctx)
  * \param ctx: Workspace with signed message and public key.
  * \return True when verification succeeds.
  */
-static bool qsctest_asym_slhdsa_verify(qsctest_benchmark_asymmetric_context* ctx)
+static bool qsctest_asym_sphincsplus_verify(qsctest_benchmark_asymmetric_context* ctx)
 {
 	return qsc_sphincsplus_verify(ctx->recovered, &ctx->recoveredlen, ctx->signedmsg, ctx->signedlen, ctx->publickey);
 }
 
 /*! \brief Benchmark compiled SLH-DSA key generation, sign, and verify. */
-void qsctest_benchmark_slhdsa_run(void)
+void qsctest_benchmark_sphincsplus_run(void)
 {
 	qsctest_benchmark_asymmetric_context* ctx;
 	bool valid;
@@ -735,22 +735,22 @@ void qsctest_benchmark_slhdsa_run(void)
 	else
 	{
 		reason = "key-generation or RNG failure";
-		valid = qsctest_asym_slhdsa_keygen(ctx);
+		valid = qsctest_asym_sphincsplus_keygen(ctx);
 		if (valid == true)
 		{
 			reason = "signing failure";
-			valid = qsctest_asym_slhdsa_sign(ctx);
+			valid = qsctest_asym_sphincsplus_sign(ctx);
 		}
 		if (valid == true)
 		{
 			reason = "signature verification or recovered message mismatch";
-			valid = qsctest_asym_slhdsa_verify(ctx) && qsctest_asym_recovered_valid(ctx);
+			valid = qsctest_asym_sphincsplus_verify(ctx) && qsctest_asym_recovered_valid(ctx);
 		}
 		if (valid == true)
 		{
-			(void)qsctest_asym_measure("SLH-DSA KeyGen", qsctest_asym_slhdsa_keygen, ctx);
-			(void)qsctest_asym_measure("SLH-DSA Sign", qsctest_asym_slhdsa_sign, ctx);
-			(void)qsctest_asym_measure("SLH-DSA Verify", qsctest_asym_slhdsa_verify, ctx);
+			(void)qsctest_asym_measure("SLH-DSA KeyGen", qsctest_asym_sphincsplus_keygen, ctx);
+			(void)qsctest_asym_measure("SLH-DSA Sign", qsctest_asym_sphincsplus_sign, ctx);
+			(void)qsctest_asym_measure("SLH-DSA Verify", qsctest_asym_sphincsplus_verify, ctx);
 		}
 		else
 		{

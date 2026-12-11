@@ -142,11 +142,11 @@ static bool stage23_server_negotiated_parameter_test(void)
     connection->handshaked = true;
     connection->engine.state.server.negotiatedsuite = qsc_tls_cipher_suite_tls_chacha20_poly1305_sha256;
     connection->engine.state.server.negotiatedgroup = qsc_tls_group_secp256r1_mlkem768;
-    connection->engine.state.server.negotiatedsigscheme = qsc_tls_sig_mldsa65;
+    connection->engine.state.server.negotiatedsigscheme = qsc_tls_sig_dilithium65;
 
     if ((qsc_tls_socket_negotiated_cipher_suite(connection) == qsc_tls_cipher_suite_tls_chacha20_poly1305_sha256) &&
         (qsc_tls_socket_negotiated_group(connection) == qsc_tls_group_secp256r1_mlkem768) &&
-        (qsc_tls_socket_negotiated_signature_scheme(connection) == qsc_tls_sig_mldsa65))
+        (qsc_tls_socket_negotiated_signature_scheme(connection) == qsc_tls_sig_dilithium65))
     {
         res = true;
     }

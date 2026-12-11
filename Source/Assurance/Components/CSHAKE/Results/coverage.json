@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "CSHAKE",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "profiles": [
+    {
+      "profile": "primary/scalar",
+      "type": "selected_functions",
+      "record": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/results.json",
+      "functions": [
+        {
+          "function": "qsc_cshake128_compute",
+          "status": "executed",
+          "execution_count": 2772,
+          "lines_hit": 19,
+          "lines_total": 19,
+          "branches_hit": 18,
+          "branches_total": 26,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4481,
+            4482,
+            4488,
+            4489
+          ]
+        },
+        {
+          "function": "qsc_cshake256_compute",
+          "status": "executed",
+          "execution_count": 2772,
+          "lines_hit": 19,
+          "lines_total": 19,
+          "branches_hit": 18,
+          "branches_total": 26,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4517,
+            4518,
+            4524,
+            4525
+          ]
+        },
+        {
+          "function": "qsc_cshake512_compute",
+          "status": "executed",
+          "execution_count": 2772,
+          "lines_hit": 19,
+          "lines_total": 19,
+          "branches_hit": 18,
+          "branches_total": 26,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4554,
+            4555,
+            4561,
+            4562
+          ]
+        },
+        {
+          "function": "qsc_cshake_initialize",
+          "status": "executed",
+          "execution_count": 8652,
+          "lines_hit": 11,
+          "lines_total": 11,
+          "branches_hit": 17,
+          "branches_total": 26,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4590,
+            4591,
+            4593,
+            4594
+          ]
+        },
+        {
+          "function": "qsc_cshake_squeezeblocks",
+          "status": "executed",
+          "execution_count": 16674,
+          "lines_hit": 3,
+          "lines_total": 3,
+          "branches_hit": 0,
+          "branches_total": 0,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": []
+        },
+        {
+          "function": "qsc_cshake_update",
+          "status": "executed",
+          "execution_count": 42,
+          "lines_hit": 13,
+          "lines_total": 13,
+          "branches_hit": 9,
+          "branches_total": 14,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4616,
+            4617,
+            4619
+          ]
+        },
+        {
+          "function": "qsc_keccak_absorb_custom",
+          "status": "executed",
+          "execution_count": 8610,
+          "lines_hit": 26,
+          "lines_total": 26,
+          "branches_hit": 23,
+          "branches_total": 32,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            1184,
+            1185,
+            1186,
+            1191,
+            1192
+          ]
+        },
+        {
+          "function": "qsc_keccak_update",
+          "status": "executed",
+          "execution_count": 39018,
+          "lines_hit": 22,
+          "lines_total": 22,
+          "branches_hit": 16,
+          "branches_total": 24,
+          "unexecuted_lines": [],
+          "partially_covered_branch_lines": [
+            4141,
+            4142,
+            4144,
+            4150
+          ]
+        }
+      ],
+      "totals": {
+        "lines_hit": 132,
+        "lines_total": 132,
+        "branches_hit": 119,
+        "branches_total": 174
+      }
+    }
+  ],
+  "note": "Do not aggregate overlapping component coverage or different denominators."
+}

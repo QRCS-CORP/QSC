@@ -1,0 +1,2749 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "AES-QSA-03B-BINARY",
+      "subject_id": "AES",
+      "statement": "binary qualification: disassembly_retained_review_pending: 22.",
+      "property": "binary",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-BINARY"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-BINARY.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSA-03B-COVERAGE",
+      "subject_id": "AES",
+      "statement": "coverage qualification: executed: 2.",
+      "property": "coverage",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-COVERAGE"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-COVERAGE.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSA-03B-FUZZ",
+      "subject_id": "AES",
+      "statement": "fuzz qualification: completed_bounded_campaign: 2.",
+      "property": "fuzz",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-FUZZ"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-FUZZ.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSA-03B-STATIC",
+      "subject_id": "AES",
+      "statement": "static qualification: review_required: 2.",
+      "property": "static",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-STATIC"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-STATIC.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-BINARY-001",
+      "subject_id": "AES",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-BINARY-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-001",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_enc128: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-002",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_enc256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-003",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_ctr256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-004",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_cbc256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-005",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_gcm256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-006",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_hba256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-007",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_padding: verified: 1; 12189 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-COV-001",
+      "subject_id": "AES",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-COV-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-COV-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-001",
+      "subject_id": "AES",
+      "statement": "qsa_ct_enc128: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-002",
+      "subject_id": "AES",
+      "statement": "qsa_ct_enc256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-003",
+      "subject_id": "AES",
+      "statement": "qsa_ct_dec256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-004",
+      "subject_id": "AES",
+      "statement": "qsa_ct_bulk256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-005",
+      "subject_id": "AES",
+      "statement": "qsa_ct_gcm256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-006",
+      "subject_id": "AES",
+      "statement": "qsa_ct_hba256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-007",
+      "subject_id": "AES",
+      "statement": "qsa_ct_padding: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-001",
+      "subject_id": "AES",
+      "statement": "HBA cumulative associated-data boundary: pass: 46.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-002",
+      "subject_id": "AES",
+      "statement": "GCM truncated-tag boundary: pass: 46.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-CBMC-006",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_hba256: verified: 1; 9803 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-CBMC-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-CBMC-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-CT-006",
+      "subject_id": "AES",
+      "statement": "qsa_ct_hba256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-CT-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-CT-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-001",
+      "subject_id": "AES",
+      "statement": "AES128 key expansion and encrypt block: no_timing_difference_detected: 6; max absolute t=2.399.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-002",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and encrypt block: no_timing_difference_detected: 6; max absolute t=2.787.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-003",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and decrypt block: no_timing_difference_detected: 6; max absolute t=2.566.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-004",
+      "subject_id": "AES",
+      "statement": "AES256 four-block bitsliced encryption: no_timing_difference_detected: 6; max absolute t=2.812.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-005",
+      "subject_id": "AES",
+      "statement": "AES256 CTR-LE bulk and partial block: no_timing_difference_detected: 6; max absolute t=2.553.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-006",
+      "subject_id": "AES",
+      "statement": "AES256 CBC padded encryption: no_timing_difference_detected: 6; max absolute t=3.074.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-007",
+      "subject_id": "AES",
+      "statement": "AES256 GCM/GHASH encryption, 4097-byte public message: no_timing_difference_detected: 6; max absolute t=2.565.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-008",
+      "subject_id": "AES",
+      "statement": "HBA256 KMAC encryption: no_timing_difference_detected: 8; max absolute t=4.583.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-008"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-008.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-001",
+      "subject_id": "AES",
+      "statement": "AES-128 ecb independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-002",
+      "subject_id": "AES",
+      "statement": "AES-128 cbcblock independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-003",
+      "subject_id": "AES",
+      "statement": "AES-128 cbc independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-004",
+      "subject_id": "AES",
+      "statement": "AES-128 ctrbe independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-005",
+      "subject_id": "AES",
+      "statement": "AES-128 ctrle independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-006",
+      "subject_id": "AES",
+      "statement": "AES-128 gcm independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-007",
+      "subject_id": "AES",
+      "statement": "AES-256 ecb independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-008",
+      "subject_id": "AES",
+      "statement": "AES-256 cbcblock independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-008"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-008.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-009",
+      "subject_id": "AES",
+      "statement": "AES-256 cbc independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-009"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-009.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-010",
+      "subject_id": "AES",
+      "statement": "AES-256 ctrbe independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-010"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-010.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-011",
+      "subject_id": "AES",
+      "statement": "AES-256 ctrle independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-011"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-011.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-012",
+      "subject_id": "AES",
+      "statement": "AES-256 gcm independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-012"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-012.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-013",
+      "subject_id": "AES",
+      "statement": "HBA-256 CEX known-answer and authentication: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-013"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-013.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-014",
+      "subject_id": "AES",
+      "statement": "PKCS#7 valid and invalid padding: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-014"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-014.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-STATIC-001",
+      "subject_id": "AES",
+      "statement": "static qualification: review_required: 1.",
+      "property": "static",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-STATIC-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-STATIC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-001",
+      "subject_id": "AES",
+      "statement": "AES128 key expansion and encrypt block: no_timing_difference_detected: 1; max absolute t=2.124.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-002",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and encrypt block: no_timing_difference_detected: 1; max absolute t=2.293.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-003",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and decrypt block: no_timing_difference_detected: 1; max absolute t=2.594.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-004",
+      "subject_id": "AES",
+      "statement": "AES256 four-block bitsliced encryption: no_timing_difference_detected: 1; max absolute t=3.005.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-005",
+      "subject_id": "AES",
+      "statement": "AES256 CTR-LE bulk and partial block: no_timing_difference_detected: 1; max absolute t=2.932.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-006",
+      "subject_id": "AES",
+      "statement": "AES256 CBC padded encryption: no_timing_difference_detected: 1; max absolute t=2.215.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-007",
+      "subject_id": "AES",
+      "statement": "AES256 GCM encryption and GHASH: no_timing_difference_detected: 1; max absolute t=2.651.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-008",
+      "subject_id": "AES",
+      "statement": "HBA256 KMAC-mode encryption: no_timing_difference_detected: 1; max absolute t=2.143.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-008"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-008.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-BINARY-001",
+      "subject_id": "SHA3",
+      "statement": "binary qualification: extracted_review_pending: 2.",
+      "property": "binary",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-BINARY-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-001",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_initialize: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-002",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_dispose: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-003",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_compact: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-003"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CBMC-004",
+      "subject_id": "SHA3",
+      "statement": "qsa_cbmc_unrolled: verified: 1; 4770 successful properties.",
+      "property": "cbmc",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CBMC-004"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-COV-001",
+      "subject_id": "SHA3",
+      "statement": "coverage qualification: executed: 2.",
+      "property": "coverage",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-COV-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CT-001",
+      "subject_id": "SHA3",
+      "statement": "qsa_ct_compact: verified: 1.",
+      "property": "binsec",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CT-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-CT-002",
+      "subject_id": "SHA3",
+      "statement": "qsa_ct_unrolled: verified: 1.",
+      "property": "binsec",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-CT-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-001",
+      "subject_id": "SHA3",
+      "statement": "Compact permutation reference equivalence: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-002",
+      "subject_id": "SHA3",
+      "statement": "Unrolled permutation reference equivalence: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-003",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 independent digest vectors: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-003"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-004",
+      "subject_id": "SHA3",
+      "statement": "SHA3-512 independent digest vectors: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-004"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-005",
+      "subject_id": "SHA3",
+      "statement": "QSC SHA3-128 extension vectors: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-005"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-006",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 incremental boundaries: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-006"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-007",
+      "subject_id": "SHA3",
+      "statement": "SHA3-512 incremental boundaries: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-007"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-008",
+      "subject_id": "SHA3",
+      "statement": "QSC SHA3-128 incremental boundaries: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-008"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-009",
+      "subject_id": "SHA3",
+      "statement": "Keccak context disposal: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-009"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-010",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 direct full-block updates: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-010"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-010.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-011",
+      "subject_id": "SHA3",
+      "statement": "SHA3-512 direct full-block updates: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-011"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-011.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-FUNC-012",
+      "subject_id": "SHA3",
+      "statement": "QSC SHA3-128 direct full-block updates: pass: 2.",
+      "property": "functional",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-FUNC-012"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-FUNC-012.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-STATIC-001",
+      "subject_id": "SHA3",
+      "statement": "static qualification: executed_no_diagnostics: 2.",
+      "property": "static",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-STATIC-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-STATIC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-001",
+      "subject_id": "SHA3",
+      "statement": "Compact Keccak-f[1600]: no_timing_difference_detected: 1; max absolute t=1.296.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-001"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-002",
+      "subject_id": "SHA3",
+      "statement": "Unrolled Keccak-f[1600]: no_timing_difference_detected: 1; max absolute t=1.889.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-002"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-003",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 32-byte input: no_timing_difference_detected: 1; max absolute t=2.363.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-003"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHA3-QSC-SHA3-TIMING-004",
+      "subject_id": "SHA3",
+      "statement": "SHA3-256 257-byte input: no_timing_difference_detected: 1; max absolute t=3.372.",
+      "property": "timing",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHA3-TIMING-004"
+      ],
+      "record": "Components/SHA3/Results/Tests/QSC-SHA3-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-BINARY-001",
+      "subject_id": "SHAKE",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-BINARY-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-001",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake128_short: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-002",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake128_long: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-003",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake256_short: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-004",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake256_long: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-005",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake512_short: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-006",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_shake512_long: verified: 1; 4981 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CBMC-007",
+      "subject_id": "SHAKE",
+      "statement": "qsa_cbmc_incremental: verified: 1; 4758 successful properties.",
+      "property": "cbmc",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CBMC-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-COV-001",
+      "subject_id": "SHAKE",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-COV-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-001",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake128_short: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-002",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake128_long: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-003",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake256_short: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-004",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake256_long: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-005",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake512_short: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-006",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_shake512_long: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-CT-007",
+      "subject_id": "SHAKE",
+      "statement": "qsa_ct_incremental: verified: 1.",
+      "property": "binsec",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-CT-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-CT-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-001",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 one-shot length matrix: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-002",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 full-block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-003",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 fragmented absorb/squeeze: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-004",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 full-call incremental: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-005",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-006",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-007",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 one-shot length matrix: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-008",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 full-block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-008"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-009",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 fragmented absorb/squeeze: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-009"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-010",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 full-call incremental: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-010"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-010.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-011",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-011"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-011.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-012",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-012"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-012.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-013",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 one-shot length matrix: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-013"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-013.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-014",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 full-block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-014"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-014.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-015",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 fragmented absorb/squeeze: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-015"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-015.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-016",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 full-call incremental: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-016"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-016.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-017",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-017"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-017.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-FUNC-018",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-FUNC-018"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-018.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-001",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128, input 32, output 32: no_timing_difference_detected: 1; max absolute t=1.921.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-001"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-002",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE128, input 257, output 337: no_timing_difference_detected: 1; max absolute t=1.501.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-002"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-003",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256, input 32, output 32: no_timing_difference_detected: 1; max absolute t=1.594.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-003"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-004",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE256, input 257, output 273: no_timing_difference_detected: 1; max absolute t=2.146.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-004"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-005",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512, input 32, output 32: no_timing_difference_detected: 1; max absolute t=1.969.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-005"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-006",
+      "subject_id": "SHAKE",
+      "statement": "SHAKE512, input 257, output 145: no_timing_difference_detected: 1; max absolute t=1.760.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-006"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "SHAKE-QSC-SHAKE-TIMING-007",
+      "subject_id": "SHAKE",
+      "statement": "Fragmented SHAKE256, input 17, output 137: no_timing_difference_detected: 1; max absolute t=1.826.",
+      "property": "timing",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-SHAKE-TIMING-007"
+      ],
+      "record": "Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-BINARY-001",
+      "subject_id": "CSHAKE",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-BINARY-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-001",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_short128: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-002",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_short256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-003",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_short512: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-004",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_long256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-005",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_prefix256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-006",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_update256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-COV-001",
+      "subject_id": "CSHAKE",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-COV-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-001",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_short128: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-002",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_short256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-003",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_short512: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-004",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_long256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-005",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_prefix256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-006",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_update256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-001",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 one-shot message/domain/output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-002",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-003",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 direct-state update: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-004",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 one-shot message/domain/output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-005",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-006",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 direct-state update: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-007",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 one-shot message/domain/output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-007"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-008",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-008"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-009",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 direct-state update: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-009"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-001",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 customized short: no_timing_difference_detected: 1; max absolute t=2.004.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-002",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 customized short: no_timing_difference_detected: 1; max absolute t=1.861.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-003",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 customized short: no_timing_difference_detected: 1; max absolute t=2.468.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-004",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 multi-block with exact bytepad prefix: no_timing_difference_detected: 1; max absolute t=3.731.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-005",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 exact-rate customization prefix: no_timing_difference_detected: 1; max absolute t=2.578.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-006",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 direct-state full-plus-partial update: no_timing_difference_detected: 1; max absolute t=1.482.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-BINARY-001",
+      "subject_id": "KMAC",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-BINARY-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-001",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fixed128: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-002",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fixed256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-003",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fixed512: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-004",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_xof128: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-005",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_xof256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-006",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_xof512: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-007",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_fragmented256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CBMC-008",
+      "subject_id": "KMAC",
+      "statement": "qsa_cbmc_prefix256: verified: 1; 5025 successful properties.",
+      "property": "cbmc",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CBMC-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CBMC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-COV-001",
+      "subject_id": "KMAC",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-COV-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-001",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fixed128: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-002",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fixed256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-003",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fixed512: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-004",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_xof128: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-005",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_xof256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-006",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_xof512: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-007",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_fragmented256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-CT-008",
+      "subject_id": "KMAC",
+      "statement": "qsa_ct_prefix256: verified: 1.",
+      "property": "binsec",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-CT-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-CT-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-001",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 NIST known-answer vector: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-002",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 NIST known-answer vector: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-003",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 fixed-output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-004",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 full incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-005",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 fragmented incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-006",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 KMACXOF output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-007",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-008",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-009",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fixed-output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-009"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-010",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 full incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-010"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-010.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-011",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fragmented incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-011"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-011.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-012",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 KMACXOF output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-012"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-012.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-013",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-013"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-013.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-014",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-014"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-014.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-015",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 fixed-output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-015"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-015.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-016",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 full incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-016"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-016.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-017",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 fragmented incremental update: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-017"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-017.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-018",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 KMACXOF output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-018"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-018.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-019",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 four-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-019"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-019.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-FUNC-020",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 eight-lane scalar fallback: pass: 2.",
+      "property": "functional",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-020"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-FUNC-020.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-001",
+      "subject_id": "KMAC",
+      "statement": "KMAC128 fixed-output: no_timing_difference_detected: 1; max absolute t=1.494.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-001"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-002",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fixed-output: no_timing_difference_detected: 1; max absolute t=1.373.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-002"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-003",
+      "subject_id": "KMAC",
+      "statement": "KMAC512 fixed-output: no_timing_difference_detected: 1; max absolute t=1.902.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-003"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-004",
+      "subject_id": "KMAC",
+      "statement": "KMACXOF128 rate-boundary suffix: no_timing_difference_detected: 1; max absolute t=2.417.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-004"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-005",
+      "subject_id": "KMAC",
+      "statement": "KMACXOF256 rate-boundary suffix: no_timing_difference_detected: 1; max absolute t=1.841.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-005"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-006",
+      "subject_id": "KMAC",
+      "statement": "KMACXOF512 rate-boundary suffix: no_timing_difference_detected: 1; max absolute t=1.962.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-006"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-007",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 fragmented, exact bytepads and right-encoding crossing: no_timing_difference_detected: 1; max absolute t=1.893.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-007"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-QSC-KMAC-TIMING-008",
+      "subject_id": "KMAC",
+      "statement": "KMAC256 exact-rate key and customization bytepads: no_timing_difference_detected: 1; max absolute t=1.428.",
+      "property": "timing",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-KMAC-TIMING-008"
+      ],
+      "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-008.json",
+      "review_status": "archive_accepted"
+    }
+  ]
+}

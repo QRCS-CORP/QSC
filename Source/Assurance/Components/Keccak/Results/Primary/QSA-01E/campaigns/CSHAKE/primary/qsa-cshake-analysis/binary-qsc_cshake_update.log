@@ -1,0 +1,73 @@
+
+/home/runner/work/_temp/qsa-cshake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000a460 <qsc_cshake_update>:
+    a460:	f3 0f 1e fa          	endbr64
+    a464:	48 85 ff             	test   %rdi,%rdi
+    a467:	74 77                	je     a4e0 <qsc_cshake_update+0x80>
+    a469:	41 55                	push   %r13
+    a46b:	41 54                	push   %r12
+    a46d:	55                   	push   %rbp
+    a46e:	53                   	push   %rbx
+    a46f:	48 89 d3             	mov    %rdx,%rbx
+    a472:	48 83 ec 08          	sub    $0x8,%rsp
+    a476:	48 85 d2             	test   %rdx,%rdx
+    a479:	74 50                	je     a4cb <qsc_cshake_update+0x6b>
+    a47b:	41 89 f5             	mov    %esi,%r13d
+    a47e:	49 8d 45 ff          	lea    -0x1(%r13),%rax
+    a482:	48 3d c7 00 00 00    	cmp    $0xc7,%rax
+    a488:	77 41                	ja     a4cb <qsc_cshake_update+0x6b>
+    a48a:	83 e6 07             	and    $0x7,%esi
+    a48d:	75 3c                	jne    a4cb <qsc_cshake_update+0x6b>
+    a48f:	49 89 fc             	mov    %rdi,%r12
+    a492:	48 89 cd             	mov    %rcx,%rbp
+    a495:	4c 39 e9             	cmp    %r13,%rcx
+    a498:	72 2c                	jb     a4c6 <qsc_cshake_update+0x66>
+    a49a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    a4a0:	48 89 de             	mov    %rbx,%rsi
+    a4a3:	4c 89 ea             	mov    %r13,%rdx
+    a4a6:	4c 89 e7             	mov    %r12,%rdi
+    a4a9:	4c 29 ed             	sub    %r13,%rbp
+    a4ac:	e8 ef 41 00 00       	call   e6a0 <qsc_memutils_xor>
+    a4b1:	be 18 00 00 00       	mov    $0x18,%esi
+    a4b6:	4c 89 e7             	mov    %r12,%rdi
+    a4b9:	4c 01 eb             	add    %r13,%rbx
+    a4bc:	e8 7f 73 ff ff       	call   1840 <qsc_keccak_permute_p1600c.part.0>
+    a4c1:	4c 39 ed             	cmp    %r13,%rbp
+    a4c4:	73 da                	jae    a4a0 <qsc_cshake_update+0x40>
+    a4c6:	48 85 ed             	test   %rbp,%rbp
+    a4c9:	75 1d                	jne    a4e8 <qsc_cshake_update+0x88>
+    a4cb:	48 83 c4 08          	add    $0x8,%rsp
+    a4cf:	5b                   	pop    %rbx
+    a4d0:	5d                   	pop    %rbp
+    a4d1:	41 5c                	pop    %r12
+    a4d3:	41 5d                	pop    %r13
+    a4d5:	c3                   	ret
+    a4d6:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+    a4e0:	c3                   	ret
+    a4e1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    a4e8:	48 89 de             	mov    %rbx,%rsi
+    a4eb:	4c 89 e7             	mov    %r12,%rdi
+    a4ee:	48 89 ea             	mov    %rbp,%rdx
+    a4f1:	e8 aa 41 00 00       	call   e6a0 <qsc_memutils_xor>
+    a4f6:	48 83 c4 08          	add    $0x8,%rsp
+    a4fa:	4c 89 e7             	mov    %r12,%rdi
+    a4fd:	be 18 00 00 00       	mov    $0x18,%esi
+    a502:	5b                   	pop    %rbx
+    a503:	5d                   	pop    %rbp
+    a504:	41 5c                	pop    %r12
+    a506:	41 5d                	pop    %r13
+    a508:	e9 33 73 ff ff       	jmp    1840 <qsc_keccak_permute_p1600c.part.0>
+
+Disassembly of section .fini:

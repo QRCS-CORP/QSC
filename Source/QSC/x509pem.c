@@ -68,8 +68,8 @@
 #define QSC_X509_PEM_CRL_END "-----END X509 CRL-----"
 #define QSC_X509_PEM_PKCS8_BEGIN "-----BEGIN PRIVATE KEY-----"
 #define QSC_X509_PEM_PKCS8_END "-----END PRIVATE KEY-----"
-#define QSC_X509_PEM_MLDSA_PKCS8_BEGIN "-----BEGIN ML-DSA PRIVATE KEY-----"
-#define QSC_X509_PEM_MLDSA_PKCS8_END "-----END ML-DSA PRIVATE KEY-----"
+#define QSC_X509_PEM_SPHINCSPLUS_PKCS8_BEGIN "-----BEGIN ML-DSA PRIVATE KEY-----"
+#define QSC_X509_PEM_SPHINCSPLUS_PKCS8_END "-----END ML-DSA PRIVATE KEY-----"
 #define QSC_X509_PEM_MLKEM_PKCS8_BEGIN "-----BEGIN ML-KEM PRIVATE KEY-----"
 #define QSC_X509_PEM_MLKEM_PKCS8_END "-----END ML-KEM PRIVATE KEY-----"
 #define QSC_X509_PEM_SEC1_BEGIN "-----BEGIN EC PRIVATE KEY-----"
@@ -202,7 +202,7 @@ static qsc_asn1_status x509_find_private_key_region(const char* pem, size_t peml
 
     if (status != QSC_ASN1_STATUS_SUCCESS)
     {
-        status = x509_find_pem_region(pem, pemlen, QSC_X509_PEM_MLDSA_PKCS8_BEGIN, QSC_X509_PEM_MLDSA_PKCS8_END, begin, regionlen);
+        status = x509_find_pem_region(pem, pemlen, QSC_X509_PEM_SPHINCSPLUS_PKCS8_BEGIN, QSC_X509_PEM_SPHINCSPLUS_PKCS8_END, begin, regionlen);
     }
 
     if (status != QSC_ASN1_STATUS_SUCCESS)

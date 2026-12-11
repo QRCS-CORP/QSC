@@ -1,0 +1,32 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000007040 <qsc_aes_ecb_encrypt_blocks>:
+    7040:	f3 0f 1e fa          	endbr64
+    7044:	48 85 ff             	test   %rdi,%rdi
+    7047:	74 27                	je     7070 <qsc_aes_ecb_encrypt_blocks+0x30>
+    7049:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    7051:	74 1d                	je     7070 <qsc_aes_ecb_encrypt_blocks+0x30>
+    7053:	48 85 d2             	test   %rdx,%rdx
+    7056:	74 18                	je     7070 <qsc_aes_ecb_encrypt_blocks+0x30>
+    7058:	48 85 f6             	test   %rsi,%rsi
+    705b:	74 13                	je     7070 <qsc_aes_ecb_encrypt_blocks+0x30>
+    705d:	f6 c1 0f             	test   $0xf,%cl
+    7060:	75 0e                	jne    7070 <qsc_aes_ecb_encrypt_blocks+0x30>
+    7062:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+    7068:	e9 23 e1 ff ff       	jmp    5190 <aes_ecb_transform_blocks.part.0>
+    706d:	0f 1f 00             	nopl   (%rax)
+    7070:	c3                   	ret
+
+Disassembly of section .fini:

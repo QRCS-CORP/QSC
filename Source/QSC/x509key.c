@@ -80,7 +80,7 @@
  * \return True if the parameter set is recognized; false otherwise.
  * \note Buffers must not overlap and must be securely cleared by the caller.
  */
-static bool x509_generate_mldsa_seeded(qsc_x509_pqc_parameter_set parameter, uint8_t* publickey, uint8_t* privatekey, const uint8_t* seed)
+static bool x509_generate_dilithium_seeded(qsc_x509_pqc_parameter_set parameter, uint8_t* publickey, uint8_t* privatekey, const uint8_t* seed)
 {
     bool res;
 
@@ -178,7 +178,7 @@ static qsc_asn1_status x509_validate_mlkem_expanded_private(const uint8_t* priva
     return status;
 }
 
-static qsc_asn1_status x509_decode_pkcs8_mldsa_private(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* octets, size_t octetlen, uint8_t* privatekey,
+static qsc_asn1_status x509_decode_pkcs8_dilithium_private(const qsc_x509_algorithm_identifier* algorithm, const uint8_t* octets, size_t octetlen, uint8_t* privatekey,
     size_t privatekeycapacity, size_t* privatekeylen, uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent)
 {
     uint8_t generatedprivate[QSC_X509_ML_DSA_87_PRIVATEKEY_SIZE] = { 0U };
@@ -231,7 +231,7 @@ static qsc_asn1_status x509_decode_pkcs8_mldsa_private(const qsc_x509_algorithm_
             else
             {
                 qsc_memutils_copy(seed, inner->value, sizeof(seed));
-                if (x509_generate_mldsa_seeded(algorithm->pqcparameter, generatedpublic, generatedprivate, seed) == false)
+                if (x509_generate_dilithium_seeded(algorithm->pqcparameter, generatedpublic, generatedprivate, seed) == false)
                 {
                     status = QSC_ASN1_STATUS_UNSUPPORTED;
                 }
@@ -310,7 +310,7 @@ static qsc_asn1_status x509_decode_pkcs8_mldsa_private(const qsc_x509_algorithm_
 
             if (status == QSC_ASN1_STATUS_SUCCESS)
             {
-                if (x509_generate_mldsa_seeded(algorithm->pqcparameter, generatedpublic, generatedprivate, seed) == false)
+                if (x509_generate_dilithium_seeded(algorithm->pqcparameter, generatedpublic, generatedprivate, seed) == false)
                 {
                     status = QSC_ASN1_STATUS_UNSUPPORTED;
                 }
@@ -1065,7 +1065,7 @@ static qsc_asn1_status x509_decode_pkcs8_eddsa_seed_octets(const uint8_t* octets
  * \param encodedpublicpresent: Receives whether an optional public-key field was encoded.
  * \return Success or a key-length, encoding or output-capacity error.
  */
-static qsc_asn1_status x509_decode_pkcs8_slhdsa_private(const qsc_encoding_ber_element* root, const qsc_x509_algorithm_identifier* algorithm,
+static qsc_asn1_status x509_decode_pkcs8_sphincsplus_private(const qsc_encoding_ber_element* root, const qsc_x509_algorithm_identifier* algorithm,
 	const uint8_t* octets, size_t octetlen, uint8_t* privatekey, size_t privatekeycapacity, size_t* privatekeylen,
 	uint8_t* publickey, size_t publickeycapacity, size_t* publickeylen, bool* publickeypresent, bool* encodedpublicpresent)
 {
@@ -1244,12 +1244,12 @@ static qsc_asn1_status x509_private_key_decode_pkcs8_root_ex(const qsc_encoding_
         }
 		else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_SLH_DSA)
 		{
-			status = x509_decode_pkcs8_slhdsa_private(root, algorithm, octets, octetlen, privatekey, privatekeycapacity, privatekeylen,
+			status = x509_decode_pkcs8_sphincsplus_private(root, algorithm, octets, octetlen, privatekey, privatekeycapacity, privatekeylen,
 				publickey, publickeycapacity, publickeylen, publickeypresent, &encodedpublicpresent);
 		}
         else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_DSA)
         {
-            status = x509_decode_pkcs8_mldsa_private(algorithm, octets, octetlen, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
+            status = x509_decode_pkcs8_dilithium_private(algorithm, octets, octetlen, privatekey, privatekeycapacity, privatekeylen, publickey, publickeycapacity, publickeylen, publickeypresent);
         }
         else if (algorithm->publickey == QSC_X509_PUBLIC_KEY_ALGORITHM_ML_KEM)
         {

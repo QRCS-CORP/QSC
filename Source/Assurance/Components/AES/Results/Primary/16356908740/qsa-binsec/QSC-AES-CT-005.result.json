@@ -1,0 +1,11 @@
+{
+  "id": "QSC-AES-CT-005",
+  "entry": "qsa_ct_gcm256",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSC-AES-CT-005.ini",
+  "log": "QSC-AES-CT-005.log",
+  "stats": "QSC-AES-CT-005.toml"
+}

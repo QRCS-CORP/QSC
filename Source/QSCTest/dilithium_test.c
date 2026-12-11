@@ -171,7 +171,7 @@ bool qsctest_dilithium_kat_test()
  * \note The QSCTest NIST RNG has process-global state. Do not call concurrently.
  *       Vector format is older PQC competition format, not final FIPS 204 ACVP evidence.
  */
-static bool qsctest_mldsa_kat_verify(const char* path, size_t pkbytes, size_t skbytes, size_t sigbytes, bool (*keygen)(uint8_t*, uint8_t*, bool (*)(uint8_t*, size_t)), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*))
+static bool qsctest_dilithium_kat_verify(const char* path, size_t pkbytes, size_t skbytes, size_t sigbytes, bool (*keygen)(uint8_t*, uint8_t*, bool (*)(uint8_t*, size_t)), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*))
 {
     uint8_t msg[TEST_MESSAGE_LEN] = { 0U };
     uint8_t knownmsg[TEST_MESSAGE_LEN] = { 0U };
@@ -251,11 +251,11 @@ static bool qsctest_mldsa_kat_verify(const char* path, size_t pkbytes, size_t sk
  * \return True when vector keys, signature and recovered message all match.
  * \note Deterministic signing only; older PQC KATs are not FIPS 204 ACVP proof.
  */
-bool qsctest_mldsa44_kat_test(void)
+bool qsctest_dilithium44_kat_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_kat_verify("NPQC/dilithium-2544.rsp", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_verify);
+    res = qsctest_dilithium_kat_verify("NPQC/dilithium-2544.rsp", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_verify);
     return res;
 }
 
@@ -263,11 +263,11 @@ bool qsctest_mldsa44_kat_test(void)
  * \return True when vector keys, signature and recovered message all match.
  * \note Deterministic signing only; older PQC KATs are not FIPS 204 ACVP proof.
  */
-bool qsctest_mldsa65_kat_test(void)
+bool qsctest_dilithium65_kat_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_kat_verify("NPQC/dilithium-4016.rsp", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_verify);
+    res = qsctest_dilithium_kat_verify("NPQC/dilithium-4016.rsp", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_verify);
     return res;
 }
 
@@ -275,11 +275,11 @@ bool qsctest_mldsa65_kat_test(void)
  * \return True when vector keys, signature and recovered message all match.
  * \note Deterministic signing only; older PQC KATs are not FIPS 204 ACVP proof.
  */
-bool qsctest_mldsa87_kat_test(void)
+bool qsctest_dilithium87_kat_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_kat_verify("NPQC/dilithium-4880.rsp", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_verify);
+    res = qsctest_dilithium_kat_verify("NPQC/dilithium-4880.rsp", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_verify);
     return res;
 }
 
@@ -480,7 +480,7 @@ bool qsctest_dilithium_stress_test()
  */
 void qsctest_dilithium_run(void)
 {
-	if (qsctest_mldsa44_kat_test() == true)
+	if (qsctest_dilithium44_kat_test() == true)
 	{
 		qsctest_print_safe("Success! Passed the ML-DSA-44 competition-format known-answer test\n");
 	}
@@ -488,7 +488,7 @@ void qsctest_dilithium_run(void)
 	{
 		qsctest_print_safe("Failure! Failed the ML-DSA-44 competition-format known-answer test\n");
 	}
-	if (qsctest_mldsa65_kat_test() == true)
+	if (qsctest_dilithium65_kat_test() == true)
 	{
 		qsctest_print_safe("Success! Passed the ML-DSA-65 competition-format known-answer test\n");
 	}
@@ -496,7 +496,7 @@ void qsctest_dilithium_run(void)
 	{
 		qsctest_print_safe("Failure! Failed the ML-DSA-65 competition-format known-answer test\n");
 	}
-	if (qsctest_mldsa87_kat_test() == true)
+	if (qsctest_dilithium87_kat_test() == true)
 	{
 		qsctest_print_safe("Success! Passed the ML-DSA-87 competition-format known-answer test\n");
 	}
@@ -547,7 +547,7 @@ void qsctest_dilithium_run(void)
  * \param length Number of bytes to initialize.
  * \return True when the requested bytes have been initialized.
  */
-static bool qsctest_mldsa_boundary_rng(uint8_t* output, size_t length)
+static bool qsctest_dilithium_boundary_rng(uint8_t* output, size_t length)
 {
     size_t i;
 
@@ -569,7 +569,7 @@ static bool qsctest_mldsa_boundary_rng(uint8_t* output, size_t length)
  * \return True only if input rejection resets lengths and maximum-context signing succeeds.
  * \note Uses locally owned buffers; does not require an external NIST KAT file.
  */
-static bool qsctest_mldsa_boundary_verify(size_t sigbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*signer_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*), bool (*verifier_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*))
+static bool qsctest_dilithium_boundary_verify(size_t sigbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*signer_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*), bool (*verifier_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*))
 {
     uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
     uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
@@ -586,15 +586,15 @@ static bool qsctest_mldsa_boundary_verify(size_t sigbytes, void (*keygen)(uint8_
     keygen(pk, sk, seed);
 
     outlen = 123U;
-    res = (signer(NULL, &outlen, msg, sizeof(msg), sk, qsctest_mldsa_boundary_rng) == false && outlen == 0U) && res;
+    res = (signer(NULL, &outlen, msg, sizeof(msg), sk, qsctest_dilithium_boundary_rng) == false && outlen == 0U) && res;
     outlen = 123U;
-    res = (signer(signedmsg, &outlen, msg, sizeof(msg), NULL, qsctest_mldsa_boundary_rng) == false && outlen == 0U) && res;
+    res = (signer(signedmsg, &outlen, msg, sizeof(msg), NULL, qsctest_dilithium_boundary_rng) == false && outlen == 0U) && res;
     outlen = 123U;
-    res = (signer(signedmsg, &outlen, msg, SIZE_MAX, sk, qsctest_mldsa_boundary_rng) == false && outlen == 0U) && res;
+    res = (signer(signedmsg, &outlen, msg, SIZE_MAX, sk, qsctest_dilithium_boundary_rng) == false && outlen == 0U) && res;
     outlen = 123U;
-    res = (signer_ex(signedmsg, &outlen, msg, sizeof(msg), NULL, 1U, sk, qsctest_mldsa_boundary_rng) == false && outlen == 0U) && res;
+    res = (signer_ex(signedmsg, &outlen, msg, sizeof(msg), NULL, 1U, sk, qsctest_dilithium_boundary_rng) == false && outlen == 0U) && res;
     outlen = 123U;
-    res = (signer_ex(signedmsg, &outlen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_mldsa_boundary_rng) == false && outlen == 0U) && res;
+    res = (signer_ex(signedmsg, &outlen, msg, sizeof(msg), ctx, sizeof(ctx), sk, qsctest_dilithium_boundary_rng) == false && outlen == 0U) && res;
 
     recoveredlen = 123U;
     res = (verifier(recovered, &recoveredlen, NULL, 0U, pk) == false && recoveredlen == 0U) && res;
@@ -608,12 +608,12 @@ static bool qsctest_mldsa_boundary_verify(size_t sigbytes, void (*keygen)(uint8_
     res = (verifier(recovered, &recoveredlen, signedmsg, sigbytes - 1U, pk) == false && recoveredlen == 0U) && res;
 
     outlen = 123U;
-    res = (signer_ex(signedmsg, &outlen, msg, 0U, ctx, 255U, sk, qsctest_mldsa_boundary_rng) == true && outlen == sigbytes) && res;
+    res = (signer_ex(signedmsg, &outlen, msg, 0U, ctx, 255U, sk, qsctest_dilithium_boundary_rng) == true && outlen == sigbytes) && res;
     recoveredlen = 123U;
     res = (verifier_ex(recovered, &recoveredlen, ctx, 255U, signedmsg, outlen, pk) == true && recoveredlen == 0U) && res;
 
     outlen = 123U;
-    res = (signer_ex(signedmsg, &outlen, msg, sizeof(msg), ctx, 255U, sk, qsctest_mldsa_boundary_rng) == true && outlen == sigbytes + sizeof(msg)) && res;
+    res = (signer_ex(signedmsg, &outlen, msg, sizeof(msg), ctx, 255U, sk, qsctest_dilithium_boundary_rng) == true && outlen == sigbytes + sizeof(msg)) && res;
     recoveredlen = 123U;
     res = (verifier_ex(recovered, &recoveredlen, ctx, 255U, signedmsg, outlen, pk) == true && recoveredlen == sizeof(msg) && qsc_memutils_are_equal(recovered, msg, sizeof(msg)) == true) && res;
 
@@ -629,33 +629,33 @@ static bool qsctest_mldsa_boundary_verify(size_t sigbytes, void (*keygen)(uint8_
 /** \brief Validate ML-DSA-44 pointer, length, maximum context and tamper behavior.
  * \return True only if all parameter-specific boundary cases pass.
  */
-bool qsctest_mldsa44_boundary_test(void)
+bool qsctest_dilithium44_boundary_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_boundary_verify(QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_seeded_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_sign_ex, qsc_dilithium44_verify, qsc_dilithium44_verify_ex);
+    res = qsctest_dilithium_boundary_verify(QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_seeded_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_sign_ex, qsc_dilithium44_verify, qsc_dilithium44_verify_ex);
     return res;
 }
 
 /** \brief Validate ML-DSA-65 pointer, length, maximum context and tamper behavior.
  * \return True only if all parameter-specific boundary cases pass.
  */
-bool qsctest_mldsa65_boundary_test(void)
+bool qsctest_dilithium65_boundary_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_boundary_verify(QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_seeded_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_sign_ex, qsc_dilithium65_verify, qsc_dilithium65_verify_ex);
+    res = qsctest_dilithium_boundary_verify(QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_seeded_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_sign_ex, qsc_dilithium65_verify, qsc_dilithium65_verify_ex);
     return res;
 }
 
 /** \brief Validate ML-DSA-87 pointer, length, maximum context and tamper behavior.
  * \return True only if all parameter-specific boundary cases pass.
  */
-bool qsctest_mldsa87_boundary_test(void)
+bool qsctest_dilithium87_boundary_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_boundary_verify(QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_seeded_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_sign_ex, qsc_dilithium87_verify, qsc_dilithium87_verify_ex);
+    res = qsctest_dilithium_boundary_verify(QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_seeded_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_sign_ex, qsc_dilithium87_verify, qsc_dilithium87_verify_ex);
     return res;
 }
 
@@ -672,7 +672,7 @@ bool qsctest_mldsa87_boundary_test(void)
  *       ML-DSA-keyGen-FIPS204/expectedResults.json, via SHA-256; compare
  *       full keys through their independent 256-bit SHA-256 digests.
  */
-static bool qsctest_mldsa_acvp_keygen_check(const char* seedhex, const char* pkhashhex, const char* skhashhex, size_t pkbytes, size_t skbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*))
+static bool qsctest_dilithium_acvp_keygen_check(const char* seedhex, const char* pkhashhex, const char* skhashhex, size_t pkbytes, size_t skbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*))
 {
     uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
     uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
@@ -698,99 +698,99 @@ static bool qsctest_mldsa_acvp_keygen_check(const char* seedhex, const char* pkh
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-44 keyGen test case tcId=1.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa44_acvp_tc1_test(void)
+bool qsctest_dilithium44_acvp_tc1_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("7194B13C95231010AFD2C909992BD2003BA6F437C3886BDBE3F6B867A14BA161", "838b88b6ac41e2c60698173e08ca173d0b0d2839205806e56a8a3d53195f3a03", "1c911d163cd0a5563e06f22403f7e16334fee17c2abb66f11ddf39ca6307ec58", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("7194B13C95231010AFD2C909992BD2003BA6F437C3886BDBE3F6B867A14BA161", "838b88b6ac41e2c60698173e08ca173d0b0d2839205806e56a8a3d53195f3a03", "1c911d163cd0a5563e06f22403f7e16334fee17c2abb66f11ddf39ca6307ec58", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-44 keyGen test case tcId=2.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa44_acvp_tc2_test(void)
+bool qsctest_dilithium44_acvp_tc2_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("2EBE5A4123398DFBCD5BDF0A42EBDD03112BE3BC88A6E9B78D93120AB8D0120E", "366cdfa62052438e03a4bb70e8aaa2c31c535584ef83a926b4efa1796605dacb", "67c5410e10424bdb0a7a17755b9a08f86f52b3ebe372bb03caefd6bbfefd28a5", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("2EBE5A4123398DFBCD5BDF0A42EBDD03112BE3BC88A6E9B78D93120AB8D0120E", "366cdfa62052438e03a4bb70e8aaa2c31c535584ef83a926b4efa1796605dacb", "67c5410e10424bdb0a7a17755b9a08f86f52b3ebe372bb03caefd6bbfefd28a5", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-44 keyGen test case tcId=3.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa44_acvp_tc3_test(void)
+bool qsctest_dilithium44_acvp_tc3_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("2AA7609556919CCE9893561BB4120CDD9CFF12734267A8CCB4B2D2CA93066E1E", "075ff22d7358e8548b4c2b59681b86e790f1ef2ef4a651d977d91264b06cfcc3", "99fc3c56f5d64075d1e0d3fc71a7c1a7f29ce42e3b16ff93421ebfd1c71d9e57", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("2AA7609556919CCE9893561BB4120CDD9CFF12734267A8CCB4B2D2CA93066E1E", "075ff22d7358e8548b4c2b59681b86e790f1ef2ef4a651d977d91264b06cfcc3", "99fc3c56f5d64075d1e0d3fc71a7c1a7f29ce42e3b16ff93421ebfd1c71d9e57", QSC_DILITHIUM44_PUBLICKEY_SIZE, QSC_DILITHIUM44_PRIVATEKEY_SIZE, qsc_dilithium44_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-65 keyGen test case tcId=26.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa65_acvp_tc26_test(void)
+bool qsctest_dilithium65_acvp_tc26_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("A991FD42B071D49C48AE3E75C647459E0DAAD1E1BA356A04801912D3294BCFF8", "b1a7d0d2f0d7a04b9d5ffccd9bd578864dab4a01cdd7f70a05cd1f4f0672e43a", "56c53ac82fbff7d81b7a8cfbbc73011ceccad677e16dc53f2ece66d49aa11edd", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("A991FD42B071D49C48AE3E75C647459E0DAAD1E1BA356A04801912D3294BCFF8", "b1a7d0d2f0d7a04b9d5ffccd9bd578864dab4a01cdd7f70a05cd1f4f0672e43a", "56c53ac82fbff7d81b7a8cfbbc73011ceccad677e16dc53f2ece66d49aa11edd", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-65 keyGen test case tcId=27.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa65_acvp_tc27_test(void)
+bool qsctest_dilithium65_acvp_tc27_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("494F29AD1C93ABB2B9545BD14CC575A98ECD3062137B439B49EB1A8CC6652FC6", "4f2a21f2bee92fc15c91ce7dc7d96f5dac1ee1f0f7eb7325823ea96dd12ecc84", "bd37a2499543695d6d31afe6c5188fe18fa16f3980d2941edae7b5dbe5c71c14", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("494F29AD1C93ABB2B9545BD14CC575A98ECD3062137B439B49EB1A8CC6652FC6", "4f2a21f2bee92fc15c91ce7dc7d96f5dac1ee1f0f7eb7325823ea96dd12ecc84", "bd37a2499543695d6d31afe6c5188fe18fa16f3980d2941edae7b5dbe5c71c14", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-65 keyGen test case tcId=28.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa65_acvp_tc28_test(void)
+bool qsctest_dilithium65_acvp_tc28_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("C4EC434D7FEDDCBFF68B77A80E45935F3E363289A493E49ACBAE366E5C6B3D01", "01d5cc69a363d4b47fffa5a042edf4293cd5290c3f4a1b5c2f11260b6446eace", "81f88ffe05449f6ac5370d632d6e969be6028023fb81570e62d7e0e0ee963269", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("C4EC434D7FEDDCBFF68B77A80E45935F3E363289A493E49ACBAE366E5C6B3D01", "01d5cc69a363d4b47fffa5a042edf4293cd5290c3f4a1b5c2f11260b6446eace", "81f88ffe05449f6ac5370d632d6e969be6028023fb81570e62d7e0e0ee963269", QSC_DILITHIUM65_PUBLICKEY_SIZE, QSC_DILITHIUM65_PRIVATEKEY_SIZE, qsc_dilithium65_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-87 keyGen test case tcId=51.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa87_acvp_tc51_test(void)
+bool qsctest_dilithium87_acvp_tc51_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("A16F5B0796703E2D1A0140A35CBF36EFABE70E752BA59B6A9A0E9C4B05302F73", "33f49649f05ec2fc3b050007b18ade043bbc8d1c0ded03a269d540486daaa5f4", "c64e15742f27d7d8e2832f7d55a5c014f2c9536082f3a3181cfc6246908dd649", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("A16F5B0796703E2D1A0140A35CBF36EFABE70E752BA59B6A9A0E9C4B05302F73", "33f49649f05ec2fc3b050007b18ade043bbc8d1c0ded03a269d540486daaa5f4", "c64e15742f27d7d8e2832f7d55a5c014f2c9536082f3a3181cfc6246908dd649", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-87 keyGen test case tcId=52.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa87_acvp_tc52_test(void)
+bool qsctest_dilithium87_acvp_tc52_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("E46D458A660285930D9656A88D14E751730CAE7A4975B6E4FBE69E80E3F01E7F", "f445cbb034fba125d17a8ac1be6ff617ddaca04a3e6b76ccf44e3dbc94cc7946", "d679b094bb35dfba907e45fc449b5879353d7f32c65c6fe4430f55b2cef7a2f0", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("E46D458A660285930D9656A88D14E751730CAE7A4975B6E4FBE69E80E3F01E7F", "f445cbb034fba125d17a8ac1be6ff617ddaca04a3e6b76ccf44e3dbc94cc7946", "d679b094bb35dfba907e45fc449b5879353d7f32c65c6fe4430f55b2cef7a2f0", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
     return res;
 }
 
 /** \brief Verify NIST ACVP FIPS 204 ML-DSA-87 keyGen test case tcId=53.
  * \return True when the complete public and private key fingerprints match NIST.
  */
-bool qsctest_mldsa87_acvp_tc53_test(void)
+bool qsctest_dilithium87_acvp_tc53_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_acvp_keygen_check("719BCE87E014ABDB6A0F77EA1C84EAC7DD674D5B03B27ECE154BA7FDDE8A0458", "e0e816ae6f6cd0180674efd3191400694ab9a713e2b319de7f54ce9de45cf6ca", "5c661320f32bed1bc5fe7f732d3e8305c164584a08c04da73b6008682b150387", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
+    res = qsctest_dilithium_acvp_keygen_check("719BCE87E014ABDB6A0F77EA1C84EAC7DD674D5B03B27ECE154BA7FDDE8A0458", "e0e816ae6f6cd0180674efd3191400694ab9a713e2b319de7f54ce9de45cf6ca", "5c661320f32bed1bc5fe7f732d3e8305c164584a08c04da73b6008682b150387", QSC_DILITHIUM87_PUBLICKEY_SIZE, QSC_DILITHIUM87_PRIVATEKEY_SIZE, qsc_dilithium87_seeded_generate_keypair);
     return res;
 }
 
@@ -805,7 +805,7 @@ bool qsctest_mldsa87_acvp_tc53_test(void)
  * \note This test does not link to private scalar/AVX2 ML-DSA backends.
  * \note The caller-owned test vectors and callbacks are used sequentially.
  */
-static bool qsctest_mldsa_signature_format_verify(size_t sigbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*), bool (*verifier_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*))
+static bool qsctest_dilithium_signature_format_verify(size_t sigbytes, void (*keygen)(uint8_t*, uint8_t*, const uint8_t*), bool (*signer)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, bool (*)(uint8_t*, size_t)), bool (*verifier)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*), bool (*verifier_ex)(uint8_t*, size_t*, const uint8_t*, size_t, const uint8_t*, size_t, const uint8_t*))
 {
     uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
     uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
@@ -827,7 +827,7 @@ static bool qsctest_mldsa_signature_format_verify(size_t sigbytes, void (*keygen
     msg[sizeof(msg) - 1U] = 0xA3U;
     keygen(pk, sk, seed);
 
-    res = (signer(signedmsg, &signedlen, msg, sizeof(msg), sk, qsctest_mldsa_boundary_rng) == true && signedlen == sigbytes + sizeof(msg)) && res;
+    res = (signer(signedmsg, &signedlen, msg, sizeof(msg), sk, qsctest_dilithium_boundary_rng) == true && signedlen == sigbytes + sizeof(msg)) && res;
 
     if (res == true)
     {
@@ -873,32 +873,32 @@ static bool qsctest_mldsa_signature_format_verify(size_t sigbytes, void (*keygen
 /** \brief Qualify ML-DSA-44 strict signature framing and malformed verification inputs.
  * \return True if every signature format and negative verification case passes.
  */
-bool qsctest_mldsa44_signature_format_test(void)
+bool qsctest_dilithium44_signature_format_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_signature_format_verify(QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_seeded_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_verify, qsc_dilithium44_verify_ex);
+    res = qsctest_dilithium_signature_format_verify(QSC_DILITHIUM44_SIGNATURE_SIZE, qsc_dilithium44_seeded_generate_keypair, qsc_dilithium44_sign, qsc_dilithium44_verify, qsc_dilithium44_verify_ex);
     return res;
 }
 
 /** \brief Qualify ML-DSA-65 strict signature framing and malformed verification inputs.
  * \return True if every signature format and negative verification case passes.
  */
-bool qsctest_mldsa65_signature_format_test(void)
+bool qsctest_dilithium65_signature_format_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_signature_format_verify(QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_seeded_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_verify, qsc_dilithium65_verify_ex);
+    res = qsctest_dilithium_signature_format_verify(QSC_DILITHIUM65_SIGNATURE_SIZE, qsc_dilithium65_seeded_generate_keypair, qsc_dilithium65_sign, qsc_dilithium65_verify, qsc_dilithium65_verify_ex);
     return res;
 }
 
 /** \brief Qualify ML-DSA-87 strict signature framing and malformed verification inputs.
  * \return True if every signature format and negative verification case passes.
  */
-bool qsctest_mldsa87_signature_format_test(void)
+bool qsctest_dilithium87_signature_format_test(void)
 {
     bool res;
 
-    res = qsctest_mldsa_signature_format_verify(QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_seeded_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_verify, qsc_dilithium87_verify_ex);
+    res = qsctest_dilithium_signature_format_verify(QSC_DILITHIUM87_SIGNATURE_SIZE, qsc_dilithium87_seeded_generate_keypair, qsc_dilithium87_sign, qsc_dilithium87_verify, qsc_dilithium87_verify_ex);
     return res;
 }

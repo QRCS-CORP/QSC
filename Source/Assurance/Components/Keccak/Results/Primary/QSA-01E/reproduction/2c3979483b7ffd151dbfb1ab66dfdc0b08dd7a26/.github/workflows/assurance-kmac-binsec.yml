@@ -1,0 +1,57 @@
+name: QSA-01D BINSEC verification
+on:
+  push:
+    branches: ['assurance/qsa-01d-kmac']
+    paths:
+      - '.github/workflows/assurance-kmac-binsec.yml'
+  workflow_dispatch:
+    inputs:
+      target_ids:
+        description: "Space-separated BINSEC target IDs; empty selects all"
+        required: false
+        default: ""
+        type: string
+      workers:
+        description: "Maximum concurrent BINSEC target processes"
+        required: false
+        default: "2"
+        type: choice
+        options: ["1", "2"]
+permissions:
+  contents: read
+jobs:
+  binsec:
+    if: github.ref == 'refs/heads/assurance/qsa-01d-kmac' 
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: ${{ github.event_name == 'push' && 'QSC-KMAC-CT-002 QSC-KMAC-CT-008' || inputs.target_ids || '' }}
+          QSA_BINSEC_WORKERS: ${{ inputs.workers || '2' }}
+        run: opam exec --switch=qsa -- python3 Assurance/Common/Runners/formal.py Assurance/Components/KMAC/formal.json binsec "$RUNNER_TEMP/qsa-binsec"
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01d-binsec-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: warn
+

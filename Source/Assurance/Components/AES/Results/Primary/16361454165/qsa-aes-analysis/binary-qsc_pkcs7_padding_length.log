@@ -1,0 +1,54 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000070f0 <qsc_pkcs7_padding_length>:
+    70f0:	f3 0f 1e fa          	endbr64
+    70f4:	31 c0                	xor    %eax,%eax
+    70f6:	48 85 ff             	test   %rdi,%rdi
+    70f9:	74 75                	je     7170 <qsc_pkcs7_padding_length+0x80>
+    70fb:	44 0f b6 57 0f       	movzbl 0xf(%rdi),%r10d
+    7100:	b8 10 00 00 00       	mov    $0x10,%eax
+    7105:	48 8d 57 0f          	lea    0xf(%rdi),%rdx
+    7109:	41 89 d1             	mov    %edx,%r9d
+    710c:	41 8d 72 ff          	lea    -0x1(%r10),%esi
+    7110:	44 29 d0             	sub    %r10d,%eax
+    7113:	45 89 d0             	mov    %r10d,%r8d
+    7116:	45 29 d1             	sub    %r10d,%r9d
+    7119:	09 c6                	or     %eax,%esi
+    711b:	c1 ee 1f             	shr    $0x1f,%esi
+    711e:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    7129:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    7134:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    713f:	90                   	nop
+    7140:	0f b6 0a             	movzbl (%rdx),%ecx
+    7143:	44 89 c8             	mov    %r9d,%eax
+    7146:	29 d0                	sub    %edx,%eax
+    7148:	44 31 c1             	xor    %r8d,%ecx
+    714b:	c1 f8 1f             	sar    $0x1f,%eax
+    714e:	0f b6 c9             	movzbl %cl,%ecx
+    7151:	21 c8                	and    %ecx,%eax
+    7153:	09 c6                	or     %eax,%esi
+    7155:	48 89 d0             	mov    %rdx,%rax
+    7158:	48 83 ea 01          	sub    $0x1,%rdx
+    715c:	48 39 c7             	cmp    %rax,%rdi
+    715f:	75 df                	jne    7140 <qsc_pkcs7_padding_length+0x50>
+    7161:	89 f0                	mov    %esi,%eax
+    7163:	f7 d8                	neg    %eax
+    7165:	09 f0                	or     %esi,%eax
+    7167:	c1 e8 1f             	shr    $0x1f,%eax
+    716a:	83 e8 01             	sub    $0x1,%eax
+    716d:	44 21 d0             	and    %r10d,%eax
+    7170:	c3                   	ret
+
+Disassembly of section .fini:

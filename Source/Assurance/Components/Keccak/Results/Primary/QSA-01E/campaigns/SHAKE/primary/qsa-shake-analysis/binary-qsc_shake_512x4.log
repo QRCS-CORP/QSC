@@ -1,0 +1,85 @@
+
+/home/runner/work/_temp/qsa-shake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+000000000000b250 <qsc_shake_512x4>:
+    b250:	f3 0f 1e fa          	endbr64
+    b254:	41 57                	push   %r15
+    b256:	41 56                	push   %r14
+    b258:	41 55                	push   %r13
+    b25a:	41 54                	push   %r12
+    b25c:	55                   	push   %rbp
+    b25d:	53                   	push   %rbx
+    b25e:	48 83 ec 18          	sub    $0x18,%rsp
+    b262:	4c 8b 6c 24 50       	mov    0x50(%rsp),%r13
+    b267:	4c 8b 74 24 58       	mov    0x58(%rsp),%r14
+    b26c:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+    b271:	4c 8b 7c 24 68       	mov    0x68(%rsp),%r15
+    b276:	48 85 ff             	test   %rdi,%rdi
+    b279:	74 30                	je     b2ab <qsc_shake_512x4+0x5b>
+    b27b:	48 89 f3             	mov    %rsi,%rbx
+    b27e:	48 85 f6             	test   %rsi,%rsi
+    b281:	74 28                	je     b2ab <qsc_shake_512x4+0x5b>
+    b283:	49 89 d4             	mov    %rdx,%r12
+    b286:	48 85 d2             	test   %rdx,%rdx
+    b289:	74 20                	je     b2ab <qsc_shake_512x4+0x5b>
+    b28b:	48 89 cd             	mov    %rcx,%rbp
+    b28e:	48 85 c9             	test   %rcx,%rcx
+    b291:	74 18                	je     b2ab <qsc_shake_512x4+0x5b>
+    b293:	4d 85 c9             	test   %r9,%r9
+    b296:	74 13                	je     b2ab <qsc_shake_512x4+0x5b>
+    b298:	4d 85 ed             	test   %r13,%r13
+    b29b:	74 0e                	je     b2ab <qsc_shake_512x4+0x5b>
+    b29d:	4d 85 f6             	test   %r14,%r14
+    b2a0:	74 09                	je     b2ab <qsc_shake_512x4+0x5b>
+    b2a2:	48 85 c0             	test   %rax,%rax
+    b2a5:	48 89 04 24          	mov    %rax,(%rsp)
+    b2a9:	75 15                	jne    b2c0 <qsc_shake_512x4+0x70>
+    b2ab:	48 83 c4 18          	add    $0x18,%rsp
+    b2af:	5b                   	pop    %rbx
+    b2b0:	5d                   	pop    %rbp
+    b2b1:	41 5c                	pop    %r12
+    b2b3:	41 5d                	pop    %r13
+    b2b5:	41 5e                	pop    %r14
+    b2b7:	41 5f                	pop    %r15
+    b2b9:	c3                   	ret
+    b2ba:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    b2c0:	4c 89 ca             	mov    %r9,%rdx
+    b2c3:	4c 89 c6             	mov    %r8,%rsi
+    b2c6:	4c 89 f9             	mov    %r15,%rcx
+    b2c9:	4c 89 44 24 08       	mov    %r8,0x8(%rsp)
+    b2ce:	e8 ed ea ff ff       	call   9dc0 <qsc_shake512_compute>
+    b2d3:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    b2d8:	4c 89 f9             	mov    %r15,%rcx
+    b2db:	4c 89 ea             	mov    %r13,%rdx
+    b2de:	48 89 df             	mov    %rbx,%rdi
+    b2e1:	e8 da ea ff ff       	call   9dc0 <qsc_shake512_compute>
+    b2e6:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    b2eb:	4c 89 f9             	mov    %r15,%rcx
+    b2ee:	4c 89 f2             	mov    %r14,%rdx
+    b2f1:	4c 89 e7             	mov    %r12,%rdi
+    b2f4:	e8 c7 ea ff ff       	call   9dc0 <qsc_shake512_compute>
+    b2f9:	48 8b 14 24          	mov    (%rsp),%rdx
+    b2fd:	4c 89 f9             	mov    %r15,%rcx
+    b300:	48 89 ef             	mov    %rbp,%rdi
+    b303:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+    b308:	48 83 c4 18          	add    $0x18,%rsp
+    b30c:	5b                   	pop    %rbx
+    b30d:	5d                   	pop    %rbp
+    b30e:	41 5c                	pop    %r12
+    b310:	41 5d                	pop    %r13
+    b312:	41 5e                	pop    %r14
+    b314:	41 5f                	pop    %r15
+    b316:	e9 a5 ea ff ff       	jmp    9dc0 <qsc_shake512_compute>
+
+Disassembly of section .fini:

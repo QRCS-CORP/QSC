@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "profile": "Assurance/Components/SHA3/profile.json",
+  "harness": "Assurance/Components/SHA3/Harness/sha3_timing.c",
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48152572844,
+  "prior_artifact": "qsa01a-gcc-analysis-48152572844-1",
+  "prior_artifact_id": 16211017859,
+  "tests": [
+    {
+      "id": "QSC-SHA3-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload positive control"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed-workload negative control"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-001",
+      "target": 2,
+      "name": "Compact Keccak-f[1600]"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-002",
+      "target": 3,
+      "name": "Unrolled Keccak-f[1600]"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-003",
+      "target": 4,
+      "name": "SHA3-256 32-byte input"
+    },
+    {
+      "id": "QSC-SHA3-TIMING-004",
+      "target": 5,
+      "name": "SHA3-256 257-byte input"
+    }
+  ],
+  "raw_batch_size": 49999,
+  "maximum_batches": 21,
+  "threshold": 10
+}

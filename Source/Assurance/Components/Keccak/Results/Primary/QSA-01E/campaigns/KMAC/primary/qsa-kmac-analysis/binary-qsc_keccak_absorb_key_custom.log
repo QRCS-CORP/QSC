@@ -1,0 +1,182 @@
+
+/home/runner/work/_temp/qsa-kmac-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000004250 <qsc_keccak_absorb_key_custom>:
+    4250:	f3 0f 1e fa          	endbr64
+    4254:	41 57                	push   %r15
+    4256:	41 56                	push   %r14
+    4258:	41 55                	push   %r13
+    425a:	49 89 d5             	mov    %rdx,%r13
+    425d:	4c 89 c2             	mov    %r8,%rdx
+    4260:	41 54                	push   %r12
+    4262:	55                   	push   %rbp
+    4263:	53                   	push   %rbx
+    4264:	48 83 ec 38          	sub    $0x38,%rsp
+    4268:	64 4c 8b 04 25 28 00 00 00 	mov    %fs:0x28,%r8
+    4271:	4c 89 44 24 28       	mov    %r8,0x28(%rsp)
+    4276:	4c 8b 44 24 70       	mov    0x70(%rsp),%r8
+    427b:	4c 8d 74 24 1f       	lea    0x1f(%rsp),%r14
+    4280:	c6 44 24 27 00       	movb   $0x0,0x27(%rsp)
+    4285:	48 c7 44 24 1f 00 00 00 00 	movq   $0x0,0x1f(%rsp)
+    428e:	48 85 ff             	test   %rdi,%rdi
+    4291:	74 15                	je     42a8 <qsc_keccak_absorb_key_custom+0x58>
+    4293:	49 89 cc             	mov    %rcx,%r12
+    4296:	48 89 fb             	mov    %rdi,%rbx
+    4299:	89 f5                	mov    %esi,%ebp
+    429b:	4c 89 c9             	mov    %r9,%rcx
+    429e:	48 85 d2             	test   %rdx,%rdx
+    42a1:	75 3d                	jne    42e0 <qsc_keccak_absorb_key_custom+0x90>
+    42a3:	4d 85 c9             	test   %r9,%r9
+    42a6:	74 38                	je     42e0 <qsc_keccak_absorb_key_custom+0x90>
+    42a8:	be 09 00 00 00       	mov    $0x9,%esi
+    42ad:	4c 89 f7             	mov    %r14,%rdi
+    42b0:	e8 eb aa 00 00       	call   eda0 <qsc_memutils_secure_erase>
+    42b5:	48 8b 44 24 28       	mov    0x28(%rsp),%rax
+    42ba:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    42c3:	0f 85 2e 02 00 00    	jne    44f7 <qsc_keccak_absorb_key_custom+0x2a7>
+    42c9:	48 83 c4 38          	add    $0x38,%rsp
+    42cd:	5b                   	pop    %rbx
+    42ce:	5d                   	pop    %rbp
+    42cf:	41 5c                	pop    %r12
+    42d1:	41 5d                	pop    %r13
+    42d3:	41 5e                	pop    %r14
+    42d5:	41 5f                	pop    %r15
+    42d7:	c3                   	ret
+    42d8:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+    42e0:	4d 85 c0             	test   %r8,%r8
+    42e3:	75 0d                	jne    42f2 <qsc_keccak_absorb_key_custom+0xa2>
+    42e5:	48 83 7c 24 78 00    	cmpq   $0x0,0x78(%rsp)
+    42eb:	4c 8d 74 24 1f       	lea    0x1f(%rsp),%r14
+    42f0:	75 b6                	jne    42a8 <qsc_keccak_absorb_key_custom+0x58>
+    42f2:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+    42f7:	4c 8d 74 24 1f       	lea    0x1f(%rsp),%r14
+    42fc:	48 be ff ff ff ff ff ff ff 1f 	movabs $0x1fffffffffffffff,%rsi
+    4306:	48 09 c8             	or     %rcx,%rax
+    4309:	48 39 c6             	cmp    %rax,%rsi
+    430c:	72 9a                	jb     42a8 <qsc_keccak_absorb_key_custom+0x58>
+    430e:	89 e8                	mov    %ebp,%eax
+    4310:	48 8d 78 ff          	lea    -0x1(%rax),%rdi
+    4314:	48 81 ff c7 00 00 00 	cmp    $0xc7,%rdi
+    431b:	77 8b                	ja     42a8 <qsc_keccak_absorb_key_custom+0x58>
+    431d:	40 f6 c5 07          	test   $0x7,%bpl
+    4321:	75 85                	jne    42a8 <qsc_keccak_absorb_key_custom+0x58>
+    4323:	48 83 bc 24 80 00 00 00 30 	cmpq   $0x30,0x80(%rsp)
+    432c:	0f 87 76 ff ff ff    	ja     42a8 <qsc_keccak_absorb_key_custom+0x58>
+    4332:	4c 8b bc 24 80 00 00 00 	mov    0x80(%rsp),%r15
+    433a:	41 83 e7 01          	and    $0x1,%r15d
+    433e:	0f 85 64 ff ff ff    	jne    42a8 <qsc_keccak_absorb_key_custom+0x58>
+    4344:	4d 85 ed             	test   %r13,%r13
+    4347:	41 0f 95 c2          	setne  %r10b
+    434b:	4d 85 e4             	test   %r12,%r12
+    434e:	40 0f 94 c7          	sete   %dil
+    4352:	44 08 d7             	or     %r10b,%dil
+    4355:	0f 84 4d ff ff ff    	je     42a8 <qsc_keccak_absorb_key_custom+0x58>
+    435b:	4c 39 e6             	cmp    %r12,%rsi
+    435e:	0f 82 44 ff ff ff    	jb     42a8 <qsc_keccak_absorb_key_custom+0x58>
+    4364:	44 88 54 24 0f       	mov    %r10b,0xf(%rsp)
+    4369:	48 83 ec 08          	sub    $0x8,%rsp
+    436d:	89 ee                	mov    %ebp,%esi
+    436f:	48 89 df             	mov    %rbx,%rdi
+    4372:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    4377:	ff b4 24 88 00 00 00 	push   0x88(%rsp)
+    437e:	4c 8b 8c 24 88 00 00 00 	mov    0x88(%rsp),%r9
+    4386:	e8 15 fb ff ff       	call   3ea0 <qsc_keccak_absorb_custom>
+    438b:	4c 89 f2             	mov    %r14,%rdx
+    438e:	48 89 df             	mov    %rbx,%rdi
+    4391:	b9 02 00 00 00       	mov    $0x2,%ecx
+    4396:	4c 8b 84 24 90 00 00 00 	mov    0x90(%rsp),%r8
+    439e:	89 ee                	mov    %ebp,%esi
+    43a0:	40 88 6c 24 30       	mov    %bpl,0x30(%rsp)
+    43a5:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    43b0:	c6 44 24 2f 01       	movb   $0x1,0x2f(%rsp)
+    43b5:	e8 96 f9 ff ff       	call   3d50 <qsc_keccak_update.part.0>
+    43ba:	4c 89 e7             	mov    %r12,%rdi
+    43bd:	58                   	pop    %rax
+    43be:	5a                   	pop    %rdx
+    43bf:	48 c1 e7 03          	shl    $0x3,%rdi
+    43c3:	48 8b 04 24          	mov    (%rsp),%rax
+    43c7:	44 0f b6 54 24 0f    	movzbl 0xf(%rsp),%r10d
+    43cd:	74 21                	je     43f0 <qsc_keccak_absorb_key_custom+0x1a0>
+    43cf:	48 89 fa             	mov    %rdi,%rdx
+    43d2:	eb 12                	jmp    43e6 <qsc_keccak_absorb_key_custom+0x196>
+    43d4:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    43df:	90                   	nop
+    43e0:	49 83 ff 08          	cmp    $0x8,%r15
+    43e4:	74 0a                	je     43f0 <qsc_keccak_absorb_key_custom+0x1a0>
+    43e6:	49 83 c7 01          	add    $0x1,%r15
+    43ea:	48 c1 ea 08          	shr    $0x8,%rdx
+    43ee:	75 f0                	jne    43e0 <qsc_keccak_absorb_key_custom+0x190>
+    43f0:	ba 01 00 00 00       	mov    $0x1,%edx
+    43f5:	4d 85 ff             	test   %r15,%r15
+    43f8:	4c 0f 44 fa          	cmove  %rdx,%r15
+    43fc:	48 8d 54 24 20       	lea    0x20(%rsp),%rdx
+    4401:	42 8d 0c fd f8 ff ff ff 	lea    -0x8(,%r15,8),%ecx
+    4409:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    4414:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    441f:	90                   	nop
+    4420:	48 89 fe             	mov    %rdi,%rsi
+    4423:	48 83 c2 01          	add    $0x1,%rdx
+    4427:	48 d3 ee             	shr    %cl,%rsi
+    442a:	83 e9 08             	sub    $0x8,%ecx
+    442d:	40 88 72 ff          	mov    %sil,-0x1(%rdx)
+    4431:	83 f9 f8             	cmp    $0xfffffff8,%ecx
+    4434:	75 ea                	jne    4420 <qsc_keccak_absorb_key_custom+0x1d0>
+    4436:	4c 8b 84 24 80 00 00 00 	mov    0x80(%rsp),%r8
+    443e:	4c 89 f2             	mov    %r14,%rdx
+    4441:	89 ee                	mov    %ebp,%esi
+    4443:	48 89 df             	mov    %rbx,%rdi
+    4446:	49 8d 4f 01          	lea    0x1(%r15),%rcx
+    444a:	48 89 04 24          	mov    %rax,(%rsp)
+    444e:	44 88 54 24 0f       	mov    %r10b,0xf(%rsp)
+    4453:	44 88 7c 24 1f       	mov    %r15b,0x1f(%rsp)
+    4458:	e8 f3 f8 ff ff       	call   3d50 <qsc_keccak_update.part.0>
+    445d:	4d 85 e4             	test   %r12,%r12
+    4460:	48 8b 04 24          	mov    (%rsp),%rax
+    4464:	74 0b                	je     4471 <qsc_keccak_absorb_key_custom+0x221>
+    4466:	44 0f b6 54 24 0f    	movzbl 0xf(%rsp),%r10d
+    446c:	45 84 d2             	test   %r10b,%r10b
+    446f:	75 65                	jne    44d6 <qsc_keccak_absorb_key_custom+0x286>
+    4471:	48 8b 93 90 01 00 00 	mov    0x190(%rbx),%rdx
+    4478:	48 8d ab c8 00 00 00 	lea    0xc8(%rbx),%rbp
+    447f:	48 85 d2             	test   %rdx,%rdx
+    4482:	75 12                	jne    4496 <qsc_keccak_absorb_key_custom+0x246>
+    4484:	be c8 00 00 00       	mov    $0xc8,%esi
+    4489:	48 89 ef             	mov    %rbp,%rdi
+    448c:	e8 0f a9 00 00       	call   eda0 <qsc_memutils_secure_erase>
+    4491:	e9 12 fe ff ff       	jmp    42a8 <qsc_keccak_absorb_key_custom+0x58>
+    4496:	48 89 c6             	mov    %rax,%rsi
+    4499:	48 8d 7c 15 00       	lea    0x0(%rbp,%rdx,1),%rdi
+    449e:	48 89 04 24          	mov    %rax,(%rsp)
+    44a2:	48 29 d6             	sub    %rdx,%rsi
+    44a5:	e8 06 9d 00 00       	call   e1b0 <qsc_memutils_clear>
+    44aa:	48 8b 14 24          	mov    (%rsp),%rdx
+    44ae:	48 89 ee             	mov    %rbp,%rsi
+    44b1:	48 89 df             	mov    %rbx,%rdi
+    44b4:	e8 27 a8 00 00       	call   ece0 <qsc_memutils_xor>
+    44b9:	48 8b b4 24 80 00 00 00 	mov    0x80(%rsp),%rsi
+    44c1:	48 89 df             	mov    %rbx,%rdi
+    44c4:	e8 17 ec ff ff       	call   30e0 <qsc_keccak_permute>
+    44c9:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    44d4:	eb ae                	jmp    4484 <qsc_keccak_absorb_key_custom+0x234>
+    44d6:	4c 8b 84 24 80 00 00 00 	mov    0x80(%rsp),%r8
+    44de:	4c 89 e1             	mov    %r12,%rcx
+    44e1:	4c 89 ea             	mov    %r13,%rdx
+    44e4:	89 ee                	mov    %ebp,%esi
+    44e6:	48 89 df             	mov    %rbx,%rdi
+    44e9:	e8 62 f8 ff ff       	call   3d50 <qsc_keccak_update.part.0>
+    44ee:	48 8b 04 24          	mov    (%rsp),%rax
+    44f2:	e9 7a ff ff ff       	jmp    4471 <qsc_keccak_absorb_key_custom+0x221>
+    44f7:	e8 34 cd ff ff       	call   1230 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

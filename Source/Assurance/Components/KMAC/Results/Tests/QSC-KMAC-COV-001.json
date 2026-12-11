@@ -1,0 +1,730 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-KMAC-COV-001",
+  "subject_id": "KMAC",
+  "description": "coverage qualification",
+  "discipline": "coverage",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "coverage qualification",
+      "discipline": "coverage",
+      "profile": "primary/scalar",
+      "result": "executed",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+        "workflow_run_id": "48250534775",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T07:16:52.444189+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/results.json",
+      "artifact_id": 16258364340,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-run.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-link.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      },
+      "observation": {
+        "status": "executed",
+        "configuration": "GCC scalar -O0 --coverage (instrumented, not production)",
+        "binary_sha256": "b7348e460e7392c7748cdcb231ce293e5fc18de541a3e15b5a702c2aa1fb44dd",
+        "cases": [
+          {
+            "id": "QSC-KMAC-FUNC-001",
+            "name": "KMAC128 NIST known-answer vector",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-002",
+            "name": "KMAC256 NIST known-answer vector",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-003",
+            "name": "KMAC128 fixed-output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-004",
+            "name": "KMAC128 full incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-005",
+            "name": "KMAC128 fragmented incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-006",
+            "name": "KMAC128 KMACXOF output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-007",
+            "name": "KMAC128 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-008",
+            "name": "KMAC128 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-009",
+            "name": "KMAC256 fixed-output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-010",
+            "name": "KMAC256 full incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-011",
+            "name": "KMAC256 fragmented incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-012",
+            "name": "KMAC256 KMACXOF output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-013",
+            "name": "KMAC256 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-014",
+            "name": "KMAC256 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-015",
+            "name": "KMAC512 fixed-output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-016",
+            "name": "KMAC512 full incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-017",
+            "name": "KMAC512 fragmented incremental update",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-018",
+            "name": "KMAC512 KMACXOF output matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-019",
+            "name": "KMAC512 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-KMAC-FUNC-020",
+            "name": "KMAC512 eight-lane scalar fallback",
+            "result": "pass"
+          }
+        ],
+        "functions": [
+          {
+            "function": "qsc_kmac128_compute",
+            "status": "executed",
+            "execution_count": 4005,
+            "lines_hit": 11,
+            "lines_total": 11,
+            "branches_hit": 12,
+            "branches_total": 22,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4641,
+              4642,
+              4643,
+              4647,
+              4648
+            ]
+          },
+          {
+            "function": "qsc_kmac_xof128_compute",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 3,
+            "lines_total": 3,
+            "branches_hit": 0,
+            "branches_total": 0,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": []
+          },
+          {
+            "function": "qsc_kmac_128x4",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 22,
+            "lines_total": 22,
+            "branches_hit": 33,
+            "branches_total": 64,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              6082,
+              6083,
+              6084,
+              6085,
+              6086,
+              6087,
+              6088,
+              6089,
+              6090,
+              6091,
+              6092,
+              6093,
+              6095,
+              6096,
+              6097,
+              6098
+            ]
+          },
+          {
+            "function": "qsc_kmac_128x8",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 39,
+            "lines_total": 39,
+            "branches_hit": 61,
+            "branches_total": 120,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              6512,
+              6513,
+              6514,
+              6515,
+              6516,
+              6517,
+              6518,
+              6519,
+              6520,
+              6521,
+              6522,
+              6523,
+              6524,
+              6525,
+              6526,
+              6527,
+              6528,
+              6529,
+              6530,
+              6531,
+              6532,
+              6533,
+              6534,
+              6535,
+              6537,
+              6538,
+              6539,
+              6540,
+              6541
+            ]
+          },
+          {
+            "function": "qsc_kmac256_compute",
+            "status": "executed",
+            "execution_count": 4005,
+            "lines_hit": 11,
+            "lines_total": 11,
+            "branches_hit": 12,
+            "branches_total": 22,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4659,
+              4660,
+              4661,
+              4665,
+              4666
+            ]
+          },
+          {
+            "function": "qsc_kmac_xof256_compute",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 3,
+            "lines_total": 3,
+            "branches_hit": 0,
+            "branches_total": 0,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": []
+          },
+          {
+            "function": "qsc_kmac_256x4",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 22,
+            "lines_total": 22,
+            "branches_hit": 33,
+            "branches_total": 64,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              6131,
+              6132,
+              6133,
+              6134,
+              6135,
+              6136,
+              6137,
+              6138,
+              6139,
+              6140,
+              6141,
+              6142,
+              6144,
+              6145,
+              6146,
+              6147
+            ]
+          },
+          {
+            "function": "qsc_kmac_256x8",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 39,
+            "lines_total": 39,
+            "branches_hit": 61,
+            "branches_total": 120,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              6586,
+              6587,
+              6588,
+              6589,
+              6590,
+              6591,
+              6592,
+              6593,
+              6594,
+              6595,
+              6596,
+              6597,
+              6598,
+              6599,
+              6600,
+              6601,
+              6602,
+              6603,
+              6604,
+              6605,
+              6606,
+              6607,
+              6608,
+              6609,
+              6611,
+              6612,
+              6613,
+              6614,
+              6615
+            ]
+          },
+          {
+            "function": "qsc_kmac512_compute",
+            "status": "executed",
+            "execution_count": 4004,
+            "lines_hit": 11,
+            "lines_total": 11,
+            "branches_hit": 12,
+            "branches_total": 22,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4677,
+              4678,
+              4679,
+              4683,
+              4684
+            ]
+          },
+          {
+            "function": "qsc_kmac_xof512_compute",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 3,
+            "lines_total": 3,
+            "branches_hit": 0,
+            "branches_total": 0,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": []
+          },
+          {
+            "function": "qsc_kmac_512x4",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 22,
+            "lines_total": 22,
+            "branches_hit": 33,
+            "branches_total": 64,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              6180,
+              6181,
+              6182,
+              6183,
+              6184,
+              6185,
+              6186,
+              6187,
+              6188,
+              6189,
+              6190,
+              6191,
+              6193,
+              6194,
+              6195,
+              6196
+            ]
+          },
+          {
+            "function": "qsc_kmac_512x8",
+            "status": "executed",
+            "execution_count": 308,
+            "lines_hit": 39,
+            "lines_total": 39,
+            "branches_hit": 61,
+            "branches_total": 120,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              6660,
+              6661,
+              6662,
+              6663,
+              6664,
+              6665,
+              6666,
+              6667,
+              6668,
+              6669,
+              6670,
+              6671,
+              6672,
+              6673,
+              6674,
+              6675,
+              6676,
+              6677,
+              6678,
+              6679,
+              6680,
+              6681,
+              6682,
+              6683,
+              6685,
+              6686,
+              6687,
+              6688,
+              6689
+            ]
+          },
+          {
+            "function": "qsc_kmac_initialize",
+            "status": "executed",
+            "execution_count": 14786,
+            "lines_hit": 9,
+            "lines_total": 9,
+            "branches_hit": 10,
+            "branches_total": 18,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4700,
+              4701,
+              4705,
+              4706
+            ]
+          },
+          {
+            "function": "qsc_kmac_update",
+            "status": "executed",
+            "execution_count": 32023,
+            "lines_hit": 5,
+            "lines_total": 5,
+            "branches_hit": 2,
+            "branches_total": 4,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4715,
+              4716
+            ]
+          },
+          {
+            "function": "qsc_kmac_finalize",
+            "status": "executed",
+            "execution_count": 13862,
+            "lines_hit": 3,
+            "lines_total": 3,
+            "branches_hit": 0,
+            "branches_total": 0,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": []
+          },
+          {
+            "function": "qsc_keccak_absorb_key_custom",
+            "status": "executed",
+            "execution_count": 14786,
+            "lines_hit": 24,
+            "lines_total": 24,
+            "branches_hit": 19,
+            "branches_total": 36,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              1229,
+              1230,
+              1231,
+              1236,
+              1237,
+              1238
+            ]
+          },
+          {
+            "function": "qsc_keccak_finalize",
+            "status": "executed",
+            "execution_count": 13862,
+            "lines_hit": 36,
+            "lines_total": 39,
+            "branches_hit": 14,
+            "branches_total": 24,
+            "unexecuted_lines": [
+              1316,
+              1317,
+              1318
+            ],
+            "partially_covered_branch_lines": [
+              1280,
+              1281,
+              1288,
+              1289,
+              1314
+            ]
+          },
+          {
+            "function": "keccak_kmac_xof_compute",
+            "status": "executed",
+            "execution_count": 924,
+            "lines_hit": 26,
+            "lines_total": 26,
+            "branches_hit": 15,
+            "branches_total": 24,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4724,
+              4725,
+              4726,
+              4734,
+              4735
+            ]
+          },
+          {
+            "function": "keccak_right_encode",
+            "status": "executed",
+            "execution_count": 13862,
+            "lines_hit": 8,
+            "lines_total": 8,
+            "branches_hit": 7,
+            "branches_total": 8,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              159
+            ]
+          }
+        ],
+        "other_functions": [
+          {
+            "name": "keccak_parameters_valid",
+            "execution_count": 225128
+          },
+          {
+            "name": "keccak_fast_absorb",
+            "execution_count": 181380
+          },
+          {
+            "name": "keccak_load64",
+            "execution_count": 0
+          },
+          {
+            "name": "keccak_store64",
+            "execution_count": 0
+          },
+          {
+            "name": "keccak_rotl64",
+            "execution_count": 132164832
+          },
+          {
+            "name": "keccak_left_encode",
+            "execution_count": 73930
+          },
+          {
+            "name": "qsc_keccak_absorb",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_absorb_custom",
+            "execution_count": 14786
+          },
+          {
+            "name": "qsc_keccak_dispose",
+            "execution_count": 14786
+          },
+          {
+            "name": "qsc_keccak_incremental_absorb",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_incremental_finalize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_incremental_squeeze",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_permute",
+            "execution_count": 189892
+          },
+          {
+            "name": "qsc_keccak_permute_p1600c",
+            "execution_count": 189892
+          },
+          {
+            "name": "qsc_keccak_permute_p1600u",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_squeezeblocks",
+            "execution_count": 22934
+          },
+          {
+            "name": "qsc_keccak_initialize_state",
+            "execution_count": 14786
+          },
+          {
+            "name": "qsc_keccak_update",
+            "execution_count": 143974
+          },
+          {
+            "name": "keccak_oneshot",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_compute128",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_compute256",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_compute512",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_finalize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_initialize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_update",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake128_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake256_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake512_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_initialize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_squeezeblocks",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake128_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake256_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake512_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake_initialize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake_squeezeblocks",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake_update",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_128x4",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_256x4",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_512x4",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_128x8",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_256x8",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_shake_512x8",
+            "execution_count": 0
+          }
+        ],
+        "scope": "Measured coverage, no aggregate completeness claim; gaps require disposition"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

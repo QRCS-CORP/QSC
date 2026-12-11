@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-BINARY-001",
+      "subject_id": "CSHAKE",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-BINARY-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-001",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_short128: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-002",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_short256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-003",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_short512: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-004",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_long256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-005",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_prefix256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CBMC-006",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_cbmc_update256: verified: 1; 5011 successful properties.",
+      "property": "cbmc",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CBMC-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-COV-001",
+      "subject_id": "CSHAKE",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-COV-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-COV-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-001",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_short128: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-002",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_short256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-003",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_short512: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-004",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_long256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-005",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_prefix256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-CT-006",
+      "subject_id": "CSHAKE",
+      "statement": "qsa_ct_update256: verified: 1.",
+      "property": "binsec",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-CT-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-001",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 one-shot message/domain/output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-002",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-003",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 direct-state update: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-004",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 one-shot message/domain/output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-005",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-006",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 direct-state update: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-006.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-007",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 one-shot message/domain/output matrix: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-007"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-007.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-008",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 block continuation: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-008"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-008.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-FUNC-009",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 direct-state update: pass: 2.",
+      "property": "functional",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-FUNC-009"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-009.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-001",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE128 customized short: no_timing_difference_detected: 1; max absolute t=2.004.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-001"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-001.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-002",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 customized short: no_timing_difference_detected: 1; max absolute t=1.861.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-002"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-002.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-003",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE512 customized short: no_timing_difference_detected: 1; max absolute t=2.468.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-003"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-003.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-004",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 multi-block with exact bytepad prefix: no_timing_difference_detected: 1; max absolute t=3.731.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-004"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-004.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-005",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 exact-rate customization prefix: no_timing_difference_detected: 1; max absolute t=2.578.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-005"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-005.json",
+      "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "CSHAKE-QSC-CSHAKE-TIMING-006",
+      "subject_id": "CSHAKE",
+      "statement": "cSHAKE256 direct-state full-plus-partial update: no_timing_difference_detected: 1; max absolute t=1.482.",
+      "property": "timing",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-CSHAKE-TIMING-006"
+      ],
+      "record": "Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-006.json",
+      "review_status": "archive_accepted"
+    }
+  ]
+}

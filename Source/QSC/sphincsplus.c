@@ -181,7 +181,6 @@ bool qsc_sphincsplus_verify(uint8_t* message, size_t* msglen, const uint8_t* sig
 	return res;
 }
 
-
 bool qsc_sphincsplus_verify_ex(uint8_t* message, size_t* msglen, const uint8_t* context, size_t cxtlen, const uint8_t* signedmsg, size_t smsglen, const uint8_t* publickey)
 {
 	QSC_ASSERT(message != NULL);

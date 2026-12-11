@@ -1,0 +1,39 @@
+name: QSA-01A GCC scalar qualification
+on:
+  push:
+    branches: ['assurance/qsa-01a-sha3']
+    paths:
+      - 'Assurance/Common/Runners/gcc_functional.py'
+      - 'Assurance/Components/SHA3/Harness/sha3_qualification.c'
+      - 'Assurance/Components/SHA3/References/generate.py'
+      - 'Assurance/Components/SHA3/profile.json'
+      - '.github/workflows/assurance-sha3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-01a-sha3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision GCC 14
+        run: |
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          gcc-14 --version
+      - name: Execute isolated qualification
+        run: python3 Assurance/Common/Runners/gcc_functional.py Assurance/Components/SHA3/profile.json "$RUNNER_TEMP/qsa01a"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qsa01a-gcc-scalar-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa01a/
+          if-no-files-found: error

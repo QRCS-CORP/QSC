@@ -1,0 +1,576 @@
+{
+  "schema_version": "0.1",
+  "component": "SHAKE",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "a64b01aa5d9345c72de6c855dd2238a728ff7c65",
+  "workflow_run_id": "48217035010",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-09T02:57:23.879655+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "backend": "scalar",
+  "hosted_runner": true,
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "gcc-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "--version"
+      ],
+      "log": "objdump-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lscpu"
+      ],
+      "log": "processor.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/dudect",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "dudect-revision.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "-M",
+        "intel",
+        "--no-show-raw-insn",
+        "/home/runner/work/_temp/qsa01b-prior/qsa-shake-analysis/release"
+      ],
+      "log": "retained-binary-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHAKE/Harness/shake_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-lm",
+        "-o",
+        "/home/runner/work/_temp/qsa01b-timing/timing"
+      ],
+      "log": "timing-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-CONTROL-001.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-CONTROL-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-CONTROL-002.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-CONTROL-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-001.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-001.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-002.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-002.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "4",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-003.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-003.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "5",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-004.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-004.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "6",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-005.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-005.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "7",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-006.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-006.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa01b-timing/timing",
+        "8",
+        "/home/runner/work/_temp/qsa01b-timing/QSC-SHAKE-TIMING-007.bin"
+      ],
+      "log": "QSC-SHAKE-TIMING-007.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-SHAKE-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload",
+      "batches": 2,
+      "raw_class_counts": [
+        24893,
+        25096
+      ],
+      "selected_test_class_counts": [
+        24890,
+        25011
+      ],
+      "maximum_test_absolute_t": 2398.566904442925,
+      "leakage_detected": true,
+      "raw_trace": "QSC-SHAKE-TIMING-CONTROL-001.bin",
+      "raw_trace_sha256": "cfd511277e9ade1110dc4bfd789dccc59742525888b51ac54218ea8c70c2a5bc",
+      "status": "timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload",
+      "batches": 21,
+      "raw_class_counts": [
+        500546,
+        499234
+      ],
+      "selected_test_class_counts": [
+        500488,
+        499170
+      ],
+      "maximum_test_absolute_t": 1.6561122644134405,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-CONTROL-002.bin",
+      "raw_trace_sha256": "2b379094204ed099a5516525fcc1cef766087541ace75c568232c2b7d51d55c7",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-001",
+      "target": 2,
+      "name": "SHAKE128, input 32, output 32",
+      "batches": 21,
+      "raw_class_counts": [
+        500546,
+        499234
+      ],
+      "selected_test_class_counts": [
+        16033,
+        15873
+      ],
+      "maximum_test_absolute_t": 1.9211477085698605,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-001.bin",
+      "raw_trace_sha256": "d650ffc6c8d4702c0d3449d313b5a8360d973e7a0e02cec00c37bb14a8c0e1f5",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-002",
+      "target": 3,
+      "name": "SHAKE128, input 257, output 337",
+      "batches": 21,
+      "raw_class_counts": [
+        499986,
+        499794
+      ],
+      "selected_test_class_counts": [
+        319826,
+        319167
+      ],
+      "maximum_test_absolute_t": 1.5008353064371707,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-002.bin",
+      "raw_trace_sha256": "b5a59d13bb638600da5cccd045624f24f02a4a81e61e4753dd4aae04d8d1545f",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-003",
+      "target": 4,
+      "name": "SHAKE256, input 32, output 32",
+      "batches": 21,
+      "raw_class_counts": [
+        500546,
+        499234
+      ],
+      "selected_test_class_counts": [
+        370211,
+        368884
+      ],
+      "maximum_test_absolute_t": 1.5941046114824782,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-003.bin",
+      "raw_trace_sha256": "859eeb2f36cd66ad2ed8b56b48f793526d3ae654eb46af3b351b8220d8f0c8eb",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-004",
+      "target": 5,
+      "name": "SHAKE256, input 257, output 273",
+      "batches": 21,
+      "raw_class_counts": [
+        499986,
+        499794
+      ],
+      "selected_test_class_counts": [
+        281071,
+        281415
+      ],
+      "maximum_test_absolute_t": 2.145702211841103,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-004.bin",
+      "raw_trace_sha256": "d3cf4a8d044a07c5d0742cb8e3676c9932698b608faf1345e9489b83d5414104",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-005",
+      "target": 6,
+      "name": "SHAKE512, input 32, output 32",
+      "batches": 21,
+      "raw_class_counts": [
+        500546,
+        499234
+      ],
+      "selected_test_class_counts": [
+        500546,
+        499234
+      ],
+      "maximum_test_absolute_t": 1.9685446606851515,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-005.bin",
+      "raw_trace_sha256": "f4dfdb9fc0a11627a5a0e0cb35d13cacfbe070ccdc42c63938ba06f609aae842",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-006",
+      "target": 7,
+      "name": "SHAKE512, input 257, output 145",
+      "batches": 21,
+      "raw_class_counts": [
+        499986,
+        499794
+      ],
+      "selected_test_class_counts": [
+        288219,
+        287632
+      ],
+      "maximum_test_absolute_t": 1.7598288026075706,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-006.bin",
+      "raw_trace_sha256": "cba3599a3d7a58b4c08bbef0f71a4758bca3078cefbdbb19fb0ca66ceb1620b9",
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSC-SHAKE-TIMING-007",
+      "target": 8,
+      "name": "Fragmented SHAKE256, input 17, output 137",
+      "batches": 21,
+      "raw_class_counts": [
+        500546,
+        499234
+      ],
+      "selected_test_class_counts": [
+        500546,
+        499234
+      ],
+      "maximum_test_absolute_t": 1.8262384818991197,
+      "leakage_detected": false,
+      "raw_trace": "QSC-SHAKE-TIMING-007.bin",
+      "raw_trace_sha256": "1e92ba219b8fdbf18f64dc28fe946700dd62445335c83950c6af74ccc4eb4165",
+      "status": "no_timing_difference_detected"
+    }
+  ],
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": 48213855678,
+  "prior_artifact_id": 16240094863,
+  "measurement_policy": {
+    "classes": "fixed zero versus deterministic pseudorandom; identical public length",
+    "seed": "0x243f6a8885a308d3",
+    "measurements_per_batch": 50000,
+    "maximum_batches": 21,
+    "warmup_batches": 1,
+    "tool_threshold": 10,
+    "repetitions": 1
+  },
+  "dudect_header_sha256": "3fb3b2bd7f9e17ae34b7c92518c1311c67342c56facc80da925d85f121b649da",
+  "harness_sha256": "27fd0a424158ea76b8946c6888d41f6bd14f59bb2cbf4594d099d92a19984e48",
+  "binary_inventory": {
+    "status": "extracted_review_pending",
+    "binary_sha256": "3cd984669e34d9537c3c3becd62cff989026c2903f1d3b83627ce8ed95fc9565",
+    "symbols": [
+      {
+        "symbol": "keccak_oneshot",
+        "instruction_count": 77,
+        "transfer_count": 16,
+        "address_expression_count": 8
+      },
+      {
+        "symbol": "qsc_keccak_squeezeblocks.part.0",
+        "instruction_count": 48,
+        "transfer_count": 11,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_keccak_incremental_absorb",
+        "instruction_count": 197,
+        "transfer_count": 36,
+        "address_expression_count": 35
+      },
+      {
+        "symbol": "qsc_keccak_incremental_finalize",
+        "instruction_count": 42,
+        "transfer_count": 9,
+        "address_expression_count": 7
+      },
+      {
+        "symbol": "qsc_keccak_incremental_squeeze",
+        "instruction_count": 226,
+        "transfer_count": 34,
+        "address_expression_count": 26
+      },
+      {
+        "symbol": "qsc_keccak_absorb",
+        "instruction_count": 102,
+        "transfer_count": 26,
+        "address_expression_count": 11
+      },
+      {
+        "symbol": "qsc_shake128_compute.part.0",
+        "instruction_count": 119,
+        "transfer_count": 21,
+        "address_expression_count": 24
+      },
+      {
+        "symbol": "qsc_shake256_compute.part.0",
+        "instruction_count": 116,
+        "transfer_count": 21,
+        "address_expression_count": 17
+      },
+      {
+        "symbol": "qsc_shake512_compute.part.0",
+        "instruction_count": 109,
+        "transfer_count": 21,
+        "address_expression_count": 14
+      },
+      {
+        "symbol": "qsc_keccak_squeezeblocks",
+        "instruction_count": 9,
+        "transfer_count": 4,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_shake128_compute",
+        "instruction_count": 17,
+        "transfer_count": 7,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_shake256_compute",
+        "instruction_count": 17,
+        "transfer_count": 7,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_shake512_compute",
+        "instruction_count": 17,
+        "transfer_count": 7,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_shake_initialize",
+        "instruction_count": 40,
+        "transfer_count": 8,
+        "address_expression_count": 5
+      },
+      {
+        "symbol": "qsc_shake_squeezeblocks",
+        "instruction_count": 14,
+        "transfer_count": 4,
+        "address_expression_count": 2
+      },
+      {
+        "symbol": "qsc_shake_128x4",
+        "instruction_count": 69,
+        "transfer_count": 13,
+        "address_expression_count": 7
+      },
+      {
+        "symbol": "qsc_shake_256x4",
+        "instruction_count": 69,
+        "transfer_count": 13,
+        "address_expression_count": 7
+      },
+      {
+        "symbol": "qsc_shake_512x4",
+        "instruction_count": 69,
+        "transfer_count": 13,
+        "address_expression_count": 7
+      },
+      {
+        "symbol": "qsc_shake_128x8",
+        "instruction_count": 122,
+        "transfer_count": 25,
+        "address_expression_count": 23
+      },
+      {
+        "symbol": "qsc_shake_256x8",
+        "instruction_count": 122,
+        "transfer_count": 25,
+        "address_expression_count": 23
+      },
+      {
+        "symbol": "qsc_shake_512x8",
+        "instruction_count": 122,
+        "transfer_count": 25,
+        "address_expression_count": 23
+      },
+      {
+        "symbol": "qsc_memutils_copy",
+        "instruction_count": 13,
+        "transfer_count": 4,
+        "address_expression_count": 1
+      },
+      {
+        "symbol": "qsc_memutils_secure_erase",
+        "instruction_count": 14,
+        "transfer_count": 4,
+        "address_expression_count": 3
+      }
+    ]
+  },
+  "timing_binary_sha256": "ddd4a9012c28505daa088ad1906905e40ef733e98912b14b3787ebed8847fa42",
+  "logical_cpu": 0,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-SHAKE-TIMING-001.bin": "d650ffc6c8d4702c0d3449d313b5a8360d973e7a0e02cec00c37bb14a8c0e1f5",
+    "QSC-SHAKE-TIMING-001.log": "0cef21a2634fc4a53f82dda4efb1a1e0ffecbba491825b74251d68efa970a594",
+    "QSC-SHAKE-TIMING-002.bin": "b5a59d13bb638600da5cccd045624f24f02a4a81e61e4753dd4aae04d8d1545f",
+    "QSC-SHAKE-TIMING-002.log": "6363b18fd4a7f85adb7477b2c68e145bfd7574fc5680e6b76ef4fcb7bad02b77",
+    "QSC-SHAKE-TIMING-003.bin": "859eeb2f36cd66ad2ed8b56b48f793526d3ae654eb46af3b351b8220d8f0c8eb",
+    "QSC-SHAKE-TIMING-003.log": "bbffe7971783b948d9bfbd7f0d664c9ddaa89b540e83bfa726a80079e41ddf59",
+    "QSC-SHAKE-TIMING-004.bin": "d3cf4a8d044a07c5d0742cb8e3676c9932698b608faf1345e9489b83d5414104",
+    "QSC-SHAKE-TIMING-004.log": "ef627789e07dd86c1de3dccb3c6929143608720ee0cd148b6be5330f757edb0a",
+    "QSC-SHAKE-TIMING-005.bin": "f4dfdb9fc0a11627a5a0e0cb35d13cacfbe070ccdc42c63938ba06f609aae842",
+    "QSC-SHAKE-TIMING-005.log": "d153ef177079d7bc37a0c80f19fb13339a63e3595c81ce2f5bec4f21d5a45d37",
+    "QSC-SHAKE-TIMING-006.bin": "cba3599a3d7a58b4c08bbef0f71a4758bca3078cefbdbb19fb0ca66ceb1620b9",
+    "QSC-SHAKE-TIMING-006.log": "de7ba4f25b21bad3c8ca1f65f7bd65ec51d4f66b18acc3190140b02c74e18633",
+    "QSC-SHAKE-TIMING-007.bin": "1e92ba219b8fdbf18f64dc28fe946700dd62445335c83950c6af74ccc4eb4165",
+    "QSC-SHAKE-TIMING-007.log": "d6d2d75f4da725b184dfaff87960a39f2a04e88c43c876b4bb523cbcdbf4b0e0",
+    "QSC-SHAKE-TIMING-CONTROL-001.bin": "cfd511277e9ade1110dc4bfd789dccc59742525888b51ac54218ea8c70c2a5bc",
+    "QSC-SHAKE-TIMING-CONTROL-001.log": "124cbc78649092a611201cb13dd722012087e8a817ffe45543c5d84cfebd3d15",
+    "QSC-SHAKE-TIMING-CONTROL-002.bin": "2b379094204ed099a5516525fcc1cef766087541ace75c568232c2b7d51d55c7",
+    "QSC-SHAKE-TIMING-CONTROL-002.log": "21e2797948329ef39a21c587c9b6b74b7e9b50a6a521d7fb2888288a3b5eca9b",
+    "binary-inventory.json": "b34ad57b22f1a302065dfd176ff919ec384e5463823f4e06ee37f9580420935c",
+    "dudect-revision.log": "edc2c8b8d9f5601960e7dcc3ef8e9c91247bd3905dcb7e5bf1f038309bb1d64e",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "objdump-version.log": "8feb2cb2830955a0c282e6abca2b512dcf52cb9380e6b0263a481bf1c6349d8d",
+    "processor.log": "3d9601a374bc3faf0c92865c7dfdd07f45e654ae6742304cea818ce3e5a7bdb4",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retained-binary-disassembly.log": "b3c5be2b462821092c1ca0684177d55ad281786cedf87582e5355cedd182e070",
+    "timing": "ddd4a9012c28505daa088ad1906905e40ef733e98912b14b3787ebed8847fa42",
+    "timing-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

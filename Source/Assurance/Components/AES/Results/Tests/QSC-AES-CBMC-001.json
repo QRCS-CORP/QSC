@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-AES-CBMC-001",
+  "subject_id": "AES",
+  "description": "qsa_cbmc_enc128",
+  "discipline": "cbmc",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "qsa_cbmc_enc128",
+      "discipline": "cbmc",
+      "profile": "core/scalar/transcript",
+      "result": "verified",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "07312b8e481356c3232349b3548f0f115d3c03b9",
+        "workflow_run_id": "48452823573",
+        "engine": "cbmc",
+        "controls_qualified": true
+      },
+      "raw_result": "Components/AES/Results/Primary/core-cbmc-transcript/extracted-summary.json",
+      "artifact_id": null,
+      "primary_evidence": [
+        "Components/AES/Results/Primary/core-cbmc-transcript/job.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Common/Runners/formal.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/formal.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/.github/workflows/assurance-aes-formal.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/07312b8e481356c3232349b3548f0f115d3c03b9/Assurance/Components/AES/Harness/aes_formal.c"
+      },
+      "observation": {
+        "id": "QSC-AES-CBMC-001",
+        "entry": "qsa_cbmc_enc128",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSC-AES-CBMC-001.log",
+        "unwind": 520,
+        "property_count": 12412,
+        "successful_properties": 12412,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      "evidence_gap": "Original solver output unavailable; CI transcript retained."
+    }
+  ],
+  "review": {
+    "status": "review_pending",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

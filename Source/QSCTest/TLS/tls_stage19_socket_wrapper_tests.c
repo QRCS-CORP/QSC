@@ -131,9 +131,9 @@ res = ((ctx->groupcount == 8U) &&
                                     (ctx->groups[4U] == qsc_tls_group_mlkem768) &&
                                     (ctx->groups[5U] == qsc_tls_group_mlkem1024) &&
                                     (ctx->sigschemecount == 8U) &&
-                                    (ctx->sigschemes[0U] == qsc_tls_sig_mldsa44) &&
-                                    (ctx->sigschemes[1U] == qsc_tls_sig_mldsa65) &&
-                                    (ctx->sigschemes[2U] == qsc_tls_sig_mldsa87));
+                                    (ctx->sigschemes[0U] == qsc_tls_sig_dilithium44) &&
+                                    (ctx->sigschemes[1U] == qsc_tls_sig_dilithium65) &&
+                                    (ctx->sigschemes[2U] == qsc_tls_sig_dilithium87));
 
                                 if (res == true)
                                 {

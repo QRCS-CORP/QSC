@@ -1,0 +1,281 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA3",
+  "engine": "binsec",
+  "engine_version_requested": "0.11.3",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "assurance_commit": "93a28cc1fddcf2e26d8c02e223bfa9cc63a3712d",
+  "workflow_run_id": "48189395819",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-08T23:50:39.825308+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "harness_sha256": "9178eb9ecfa421f507e76b8ba1e424ffb84b8a3169bccb5825a9116b3b4cd7ec",
+  "status": "verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "9f152147ba5cec62b443753dad9df3e1886da880",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "binsec",
+        "-version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binsec-version.log",
+      "stderr": "binsec-version.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "z3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "z3-version.log",
+      "stderr": "z3-version.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gcc-version.log",
+      "stderr": "gcc-version.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-fno-pie",
+        "-no-pie",
+        "-static",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA3/Harness/sha3_ct.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-build.log",
+      "stderr": "binary-build.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-disassembly.log",
+      "stderr": "binary-disassembly.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "z3",
+        "-sse-depth",
+        "100000",
+        "-sse-timeout",
+        "300",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-CONTROL-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-CONTROL-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHA3-CT-CONTROL-001.log",
+      "stderr": "QSC-SHA3-CT-CONTROL-001.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "z3",
+        "-sse-depth",
+        "100000",
+        "-sse-timeout",
+        "300",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-CONTROL-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-CONTROL-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHA3-CT-CONTROL-002.log",
+      "stderr": "QSC-SHA3-CT-CONTROL-002.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "z3",
+        "-sse-depth",
+        "100000",
+        "-sse-timeout",
+        "300",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHA3-CT-001.log",
+      "stderr": "QSC-SHA3-CT-001.stderr",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "z3",
+        "-sse-depth",
+        "100000",
+        "-sse-timeout",
+        "300",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSC-SHA3-CT-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSC-SHA3-CT-002.log",
+      "stderr": "QSC-SHA3-CT-002.stderr",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSC-SHA3-CT-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-SHA3-CT-CONTROL-001.ini",
+      "log": "QSC-SHA3-CT-CONTROL-001.log",
+      "stats": "QSC-SHA3-CT-CONTROL-001.toml"
+    },
+    {
+      "id": "QSC-SHA3-CT-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSC-SHA3-CT-CONTROL-002.ini",
+      "log": "QSC-SHA3-CT-CONTROL-002.log",
+      "stats": "QSC-SHA3-CT-CONTROL-002.toml"
+    },
+    {
+      "id": "QSC-SHA3-CT-001",
+      "entry": "qsa_ct_compact",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHA3-CT-001.ini",
+      "log": "QSC-SHA3-CT-001.log",
+      "stats": "QSC-SHA3-CT-001.toml"
+    },
+    {
+      "id": "QSC-SHA3-CT-002",
+      "entry": "qsa_ct_unrolled",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSC-SHA3-CT-002.ini",
+      "log": "QSC-SHA3-CT-002.log",
+      "stats": "QSC-SHA3-CT-002.toml"
+    }
+  ],
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "efee529fed71341fe11019fc971b5cfe972c5bfdbb4b2339e9ba104ced0bd2d1",
+  "verification_scope": "Dedicated GCC scalar binary; all 25 state lanes symbolic secret, fixed public 24 rounds, fixed buffer/stack addresses; BINSEC relational execution from named entry to halt point",
+  "controls_qualified": true,
+  "artifacts": {
+    "QSC-SHA3-CT-001.ini": "f02d0a51d2be6ae07a7e199b6c28104073e82741b090974b4176f049fa2d545b",
+    "QSC-SHA3-CT-001.log": "3506a1700c76ea9c80a87fc8a7a2ecad3c13a2052ea20dfcf2bda60a9c1c8a1b",
+    "QSC-SHA3-CT-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHA3-CT-001.toml": "5b3560ef82c48fc65276504eeae4cf1e60be1f79987c773d0eb0e23bbcccf3f1",
+    "QSC-SHA3-CT-002.ini": "29d9c852c794948b3d61765824ec7d33e174033011c2d2d66101863e678cd628",
+    "QSC-SHA3-CT-002.log": "faa4e7191bc94cd84c73fdcb4b63c51c32f90b666bdcd10eb2e6d25a2cb60d65",
+    "QSC-SHA3-CT-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHA3-CT-002.toml": "7498ae6d6d5a0831302064b8c564409eafa82fe98de5a5aadf961e2b1f46d968",
+    "QSC-SHA3-CT-CONTROL-001.ini": "cf5af4156f2b3254716ebb0041cf5ce3211f3d3dc01d9e8dad9402a0268d1a4b",
+    "QSC-SHA3-CT-CONTROL-001.log": "359190d4c2f6ef58086723feaff5b6ad7083a213ef0a5b544cc7f9395591d092",
+    "QSC-SHA3-CT-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHA3-CT-CONTROL-001.toml": "fe8e083861fad8880e7d004e461cfb14b2d4b1f3abac16e6c05d69821422ec81",
+    "QSC-SHA3-CT-CONTROL-002.ini": "8fd1a5ae50b300f52ad24a3b7fd28dfeccd4dbfc2580cedb2a8ddd0cc93a9c98",
+    "QSC-SHA3-CT-CONTROL-002.log": "019ce06babbdaa9383ff8dadf798717e2195e3db34978e2a6839cce36a89d17f",
+    "QSC-SHA3-CT-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSC-SHA3-CT-CONTROL-002.toml": "b91f5561b01ebc8c5c75611d5563a080e922d705be9fcb036ec37344696f983d",
+    "binary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-disassembly.log": "78f61a7e5565f417f5a391421b148c373454a50826e9f8252df2828cc67e6667",
+    "binary-disassembly.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binsec-version.log": "273c9ad1a47c7dac068b49cb62d30efff13ef5a7a7412f3c3ddb102d4c269b93",
+    "binsec-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ct-verification": "efee529fed71341fe11019fc971b5cfe972c5bfdbb4b2339e9ba104ced0bd2d1",
+    "gcc-version.log": "4e26705702c3c00d307474389eb2fd8c889bf7ed6ffffa42752451273708c1f9",
+    "gcc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "z3-version.log": "703d116fa674f2212151f3253e1325e3f94564d83e39b1870430a4df254bf5bd",
+    "z3-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

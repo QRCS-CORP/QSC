@@ -1,0 +1,148 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000008050 <qsc_aes_gcm256_initialize>:
+    8050:	f3 0f 1e fa          	endbr64
+    8054:	41 57                	push   %r15
+    8056:	41 56                	push   %r14
+    8058:	41 55                	push   %r13
+    805a:	41 54                	push   %r12
+    805c:	55                   	push   %rbp
+    805d:	53                   	push   %rbx
+    805e:	48 83 ec 58          	sub    $0x58,%rsp
+    8062:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    806b:	48 89 44 24 48       	mov    %rax,0x48(%rsp)
+    8070:	31 c0                	xor    %eax,%eax
+    8072:	48 85 ff             	test   %rdi,%rdi
+    8075:	74 21                	je     8098 <qsc_aes_gcm256_initialize+0x48>
+    8077:	48 89 f5             	mov    %rsi,%rbp
+    807a:	48 89 fb             	mov    %rdi,%rbx
+    807d:	41 89 d4             	mov    %edx,%r12d
+    8080:	e8 ab ab ff ff       	call   2c30 <qsc_aes_gcm256_dispose.part.0>
+    8085:	48 85 ed             	test   %rbp,%rbp
+    8088:	74 0e                	je     8098 <qsc_aes_gcm256_initialize+0x48>
+    808a:	48 83 7d 00 00       	cmpq   $0x0,0x0(%rbp)
+    808f:	74 07                	je     8098 <qsc_aes_gcm256_initialize+0x48>
+    8091:	48 83 7d 08 20       	cmpq   $0x20,0x8(%rbp)
+    8096:	74 28                	je     80c0 <qsc_aes_gcm256_initialize+0x70>
+    8098:	48 8b 44 24 48       	mov    0x48(%rsp),%rax
+    809d:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    80a6:	0f 85 c2 01 00 00    	jne    826e <qsc_aes_gcm256_initialize+0x21e>
+    80ac:	48 83 c4 58          	add    $0x58,%rsp
+    80b0:	5b                   	pop    %rbx
+    80b1:	5d                   	pop    %rbp
+    80b2:	41 5c                	pop    %r12
+    80b4:	41 5d                	pop    %r13
+    80b6:	41 5e                	pop    %r14
+    80b8:	41 5f                	pop    %r15
+    80ba:	c3                   	ret
+    80bb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    80c0:	48 83 7d 10 00       	cmpq   $0x0,0x10(%rbp)
+    80c5:	74 d1                	je     8098 <qsc_aes_gcm256_initialize+0x48>
+    80c7:	48 8b 45 18          	mov    0x18(%rbp),%rax
+    80cb:	48 83 e8 01          	sub    $0x1,%rax
+    80cf:	48 83 f8 1f          	cmp    $0x1f,%rax
+    80d3:	77 c3                	ja     8098 <qsc_aes_gcm256_initialize+0x48>
+    80d5:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    80d9:	b9 02 00 00 00       	mov    $0x2,%ecx
+    80de:	48 89 ee             	mov    %rbp,%rsi
+    80e1:	48 89 df             	mov    %rbx,%rdi
+    80e4:	ba 01 00 00 00       	mov    $0x1,%edx
+    80e9:	44 88 a3 58 02 00 00 	mov    %r12b,0x258(%rbx)
+    80f0:	4c 8d ab 18 02 00 00 	lea    0x218(%rbx),%r13
+    80f7:	0f 29 04 24          	movaps %xmm0,(%rsp)
+    80fb:	e8 50 e6 ff ff       	call   6750 <qsc_aes_initialize>
+    8100:	48 83 bb f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rbx)
+    8108:	74 0e                	je     8118 <qsc_aes_gcm256_initialize+0xc8>
+    810a:	48 89 e2             	mov    %rsp,%rdx
+    810d:	4c 89 ee             	mov    %r13,%rsi
+    8110:	48 89 df             	mov    %rbx,%rdi
+    8113:	e8 48 b4 ff ff       	call   3560 <aes_encrypt_block>
+    8118:	48 8b 55 18          	mov    0x18(%rbp),%rdx
+    811c:	48 83 fa 0c          	cmp    $0xc,%rdx
+    8120:	0f 84 14 01 00 00    	je     823a <qsc_aes_gcm256_initialize+0x1ea>
+    8126:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    812a:	4c 8d a3 28 02 00 00 	lea    0x228(%rbx),%r12
+    8131:	0f 29 44 24 10       	movaps %xmm0,0x10(%rsp)
+    8136:	0f 29 44 24 20       	movaps %xmm0,0x20(%rsp)
+    813b:	0f 29 44 24 30       	movaps %xmm0,0x30(%rsp)
+    8140:	48 83 fa 20          	cmp    $0x20,%rdx
+    8144:	76 5a                	jbe    81a0 <qsc_aes_gcm256_initialize+0x150>
+    8146:	48 8d bb 38 02 00 00 	lea    0x238(%rbx),%rdi
+    814d:	be 10 00 00 00       	mov    $0x10,%esi
+    8152:	e8 89 d1 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    8157:	4c 89 e6             	mov    %r12,%rsi
+    815a:	ba 10 00 00 00       	mov    $0x10,%edx
+    815f:	48 c7 83 48 02 00 00 00 00 00 00 	movq   $0x0,0x248(%rbx)
+    816a:	48 c7 83 50 02 00 00 00 00 00 00 	movq   $0x0,0x250(%rbx)
+    8175:	48 8d bb 08 02 00 00 	lea    0x208(%rbx),%rdi
+    817c:	48 81 c3 14 02 00 00 	add    $0x214,%rbx
+    8183:	e8 18 c7 00 00       	call   148a0 <qsc_memutils_copy>
+    8188:	48 89 df             	mov    %rbx,%rdi
+    818b:	e8 d0 b6 00 00       	call   13860 <qsc_intutils_be8to32>
+    8190:	48 89 df             	mov    %rbx,%rdi
+    8193:	8d 70 01             	lea    0x1(%rax),%esi
+    8196:	e8 f5 b6 00 00       	call   13890 <qsc_intutils_be32to8>
+    819b:	e9 f8 fe ff ff       	jmp    8098 <qsc_aes_gcm256_initialize+0x48>
+    81a0:	48 8b 75 10          	mov    0x10(%rbp),%rsi
+    81a4:	48 8d 42 0f          	lea    0xf(%rdx),%rax
+    81a8:	4c 8d 74 24 10       	lea    0x10(%rsp),%r14
+    81ad:	48 83 e0 f0          	and    $0xfffffffffffffff0,%rax
+    81b1:	4c 89 f7             	mov    %r14,%rdi
+    81b4:	4c 8d 78 10          	lea    0x10(%rax),%r15
+    81b8:	e8 e3 c6 00 00       	call   148a0 <qsc_memutils_copy>
+    81bd:	48 8b 75 18          	mov    0x18(%rbp),%rsi
+    81c1:	4b 8d 44 3e f8       	lea    -0x8(%r14,%r15,1),%rax
+    81c6:	b9 38 00 00 00       	mov    $0x38,%ecx
+    81cb:	48 c1 e6 03          	shl    $0x3,%rsi
+    81cf:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    81da:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    81e0:	48 89 f2             	mov    %rsi,%rdx
+    81e3:	48 83 c0 01          	add    $0x1,%rax
+    81e7:	48 d3 ea             	shr    %cl,%rdx
+    81ea:	83 e9 08             	sub    $0x8,%ecx
+    81ed:	88 50 ff             	mov    %dl,-0x1(%rax)
+    81f0:	83 f9 f8             	cmp    $0xfffffff8,%ecx
+    81f3:	75 eb                	jne    81e0 <qsc_aes_gcm256_initialize+0x190>
+    81f5:	4c 8d a3 28 02 00 00 	lea    0x228(%rbx),%r12
+    81fc:	be 10 00 00 00       	mov    $0x10,%esi
+    8201:	31 ed                	xor    %ebp,%ebp
+    8203:	4c 89 e7             	mov    %r12,%rdi
+    8206:	e8 d5 d0 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    820b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    8210:	49 8d 34 2e          	lea    (%r14,%rbp,1),%rsi
+    8214:	4c 89 ea             	mov    %r13,%rdx
+    8217:	4c 89 e7             	mov    %r12,%rdi
+    821a:	48 83 c5 10          	add    $0x10,%rbp
+    821e:	e8 9d a7 ff ff       	call   29c0 <ghash_update>
+    8223:	4c 39 fd             	cmp    %r15,%rbp
+    8226:	72 e8                	jb     8210 <qsc_aes_gcm256_initialize+0x1c0>
+    8228:	be 30 00 00 00       	mov    $0x30,%esi
+    822d:	4c 89 f7             	mov    %r14,%rdi
+    8230:	e8 ab d0 00 00       	call   152e0 <qsc_memutils_secure_erase>
+    8235:	e9 0c ff ff ff       	jmp    8146 <qsc_aes_gcm256_initialize+0xf6>
+    823a:	48 8b 75 10          	mov    0x10(%rbp),%rsi
+    823e:	4c 8d a3 28 02 00 00 	lea    0x228(%rbx),%r12
+    8245:	4c 89 e7             	mov    %r12,%rdi
+    8248:	e8 53 c6 00 00       	call   148a0 <qsc_memutils_copy>
+    824d:	48 8b 45 18          	mov    0x18(%rbp),%rax
+    8251:	be 10 00 00 00       	mov    $0x10,%esi
+    8256:	48 29 c6             	sub    %rax,%rsi
+    8259:	49 8d 3c 04          	lea    (%r12,%rax,1),%rdi
+    825d:	e8 8e c4 00 00       	call   146f0 <qsc_memutils_clear>
+    8262:	c6 83 37 02 00 00 01 	movb   $0x1,0x237(%rbx)
+    8269:	e9 d8 fe ff ff       	jmp    8146 <qsc_aes_gcm256_initialize+0xf6>
+    826e:	e8 ad 8f ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

@@ -1,0 +1,32 @@
+
+/home/runner/work/_temp/qsa01a-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000022e0 <qsc_keccak_dispose>:
+    22e0:	f3 0f 1e fa          	endbr64
+    22e4:	48 85 ff             	test   %rdi,%rdi
+    22e7:	74 2f                	je     2318 <qsc_keccak_dispose+0x38>
+    22e9:	53                   	push   %rbx
+    22ea:	be c8 00 00 00       	mov    $0xc8,%esi
+    22ef:	48 89 fb             	mov    %rdi,%rbx
+    22f2:	e8 29 c4 00 00       	call   e720 <qsc_memutils_secure_erase>
+    22f7:	48 8d bb c8 00 00 00 	lea    0xc8(%rbx),%rdi
+    22fe:	be c8 00 00 00       	mov    $0xc8,%esi
+    2303:	e8 18 c4 00 00       	call   e720 <qsc_memutils_secure_erase>
+    2308:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    2313:	5b                   	pop    %rbx
+    2314:	c3                   	ret
+    2315:	0f 1f 00             	nopl   (%rax)
+    2318:	c3                   	ret
+
+Disassembly of section .fini:

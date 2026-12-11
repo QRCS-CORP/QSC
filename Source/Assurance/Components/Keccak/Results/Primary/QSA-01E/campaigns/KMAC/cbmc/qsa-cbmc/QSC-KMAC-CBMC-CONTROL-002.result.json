@@ -1,0 +1,16 @@
+{
+  "id": "QSC-KMAC-CBMC-CONTROL-002",
+  "entry": "qsa_cbmc_negative",
+  "expected": "verified",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "log": "QSC-KMAC-CBMC-CONTROL-002.log",
+  "unwind": 520,
+  "property_count": 4802,
+  "successful_properties": 4802,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ]
+}

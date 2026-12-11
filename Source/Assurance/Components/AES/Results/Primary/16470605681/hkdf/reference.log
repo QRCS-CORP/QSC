@@ -1,0 +1,15 @@
+cryptography 41.0.7 OpenSSL OpenSSL 3.0.13 30 Jan 2024
+ecb 128 553
+cbcblock 128 553
+cbc 128 48
+ctrbe 128 45
+ctrle 128 45
+gcm 128 48
+ecb 256 809
+cbcblock 256 809
+cbc 256 48
+ctrbe 256 45
+ctrle 256 45
+gcm 256 48
+HBA: three retained CEX known-answer vectors
+QSA-03B: 1650 extended records; seed=0x51534103b; HBA=hkdf

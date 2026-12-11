@@ -185,9 +185,9 @@ typedef enum qsc_tls_signature_scheme
 	qsc_tls_sig_ecdsa_secp521r1_sha512 = 0x0603,	/*!< ecdsa_secp521r1_sha512 signature scheme. */
 	qsc_tls_sig_ed25519 = 0x0807,					/*!< ed25519 signature scheme. */
 	qsc_tls_sig_ed448 = 0x0808,					/*!< ed448 signature scheme. */
-	qsc_tls_sig_mldsa44 = 0x0904,					/*!< ML-DSA-44 signature scheme. */
-	qsc_tls_sig_mldsa65 = 0x0905,					/*!< ML-DSA-65 signature scheme. */
-	qsc_tls_sig_mldsa87 = 0x0906					/*!< ML-DSA-87 signature scheme. */
+	qsc_tls_sig_dilithium44 = 0x0904,					/*!< ML-DSA-44 signature scheme. */
+	qsc_tls_sig_dilithium65 = 0x0905,					/*!< ML-DSA-65 signature scheme. */
+	qsc_tls_sig_dilithium87 = 0x0906					/*!< ML-DSA-87 signature scheme. */
 } qsc_tls_signature_scheme; /*!< Public typedef alias for the preceding documented structure or enumeration. */
 
 /**

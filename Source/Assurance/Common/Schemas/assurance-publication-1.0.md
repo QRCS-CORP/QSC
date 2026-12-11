@@ -1,0 +1,3 @@
+# Assurance publication records 1.0
+
+All relative JSON paths resolve from `Assurance/`. `index.json` maps subjects and stable test IDs to individual records. `observation` preserves the original tool result. `provenance` and `raw_result` identify the source result, configuration and execution. `primary_evidence` identifies retained logs; `trace` identifies a file or original archive/member pair. `links` identifies immutable historical runner and configuration revisions. `evidence_gap` identifies missing output. Review and publication acceptance are separate from execution outcomes. Original tool schemas and counts are preserved; no universal security inference is encoded.

@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "component": "KMAC",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "compiler": "gcc-14",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "sources": [
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Components/KMAC/Harness/kmac_qualification.c",
+  "reference": "Assurance/Components/KMAC/References/generate.py",
+  "tests": [
+    "QSC-KMAC-FUNC-001",
+    "QSC-KMAC-FUNC-002",
+    "QSC-KMAC-FUNC-003",
+    "QSC-KMAC-FUNC-004",
+    "QSC-KMAC-FUNC-005",
+    "QSC-KMAC-FUNC-006",
+    "QSC-KMAC-FUNC-007",
+    "QSC-KMAC-FUNC-008",
+    "QSC-KMAC-FUNC-009",
+    "QSC-KMAC-FUNC-010",
+    "QSC-KMAC-FUNC-011",
+    "QSC-KMAC-FUNC-012",
+    "QSC-KMAC-FUNC-013",
+    "QSC-KMAC-FUNC-014",
+    "QSC-KMAC-FUNC-015",
+    "QSC-KMAC-FUNC-016",
+    "QSC-KMAC-FUNC-017",
+    "QSC-KMAC-FUNC-018",
+    "QSC-KMAC-FUNC-019",
+    "QSC-KMAC-FUNC-020"
+  ],
+  "pending": [
+    "operation_specific_binary_review",
+    "timing",
+    "formal_c",
+    "formal_binary",
+    "publication"
+  ]
+}

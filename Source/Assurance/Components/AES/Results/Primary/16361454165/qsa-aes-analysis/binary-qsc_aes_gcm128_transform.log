@@ -1,0 +1,59 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000007ef0 <qsc_aes_gcm128_transform>:
+    7ef0:	f3 0f 1e fa          	endbr64
+    7ef4:	48 85 ff             	test   %rdi,%rdi
+    7ef7:	74 47                	je     7f40 <qsc_aes_gcm128_transform+0x50>
+    7ef9:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    7f01:	74 3d                	je     7f40 <qsc_aes_gcm128_transform+0x50>
+    7f03:	48 85 d2             	test   %rdx,%rdx
+    7f06:	0f 95 c0             	setne  %al
+    7f09:	48 85 f6             	test   %rsi,%rsi
+    7f0c:	41 0f 95 c0          	setne  %r8b
+    7f10:	44 20 c0             	and    %r8b,%al
+    7f13:	74 21                	je     7f36 <qsc_aes_gcm128_transform+0x46>
+    7f15:	48 83 bf 50 02 00 00 00 	cmpq   $0x0,0x250(%rdi)
+    7f1d:	49 b8 e0 ff ff ff 0f 00 00 00 	movabs $0xfffffffe0,%r8
+    7f27:	0f 94 c0             	sete   %al
+    7f2a:	49 39 c8             	cmp    %rcx,%r8
+    7f2d:	41 0f 93 c0          	setae  %r8b
+    7f31:	44 20 c0             	and    %r8b,%al
+    7f34:	75 12                	jne    7f48 <qsc_aes_gcm128_transform+0x58>
+    7f36:	c3                   	ret
+    7f37:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+    7f40:	31 c0                	xor    %eax,%eax
+    7f42:	c3                   	ret
+    7f43:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    7f48:	4c 8b 87 48 02 00 00 	mov    0x248(%rdi),%r8
+    7f4f:	41 f6 c0 07          	test   $0x7,%r8b
+    7f53:	0f 94 c0             	sete   %al
+    7f56:	49 81 f8 00 00 08 00 	cmp    $0x80000,%r8
+    7f5d:	41 0f 96 c0          	setbe  %r8b
+    7f61:	44 20 c0             	and    %r8b,%al
+    7f64:	74 d0                	je     7f36 <qsc_aes_gcm128_transform+0x46>
+    7f66:	48 83 ec 18          	sub    $0x18,%rsp
+    7f6a:	0f b6 87 58 02 00 00 	movzbl 0x258(%rdi),%eax
+    7f71:	84 c0                	test   %al,%al
+    7f73:	88 44 24 0f          	mov    %al,0xf(%rsp)
+    7f77:	74 0f                	je     7f88 <qsc_aes_gcm128_transform+0x98>
+    7f79:	e8 32 d9 ff ff       	call   58b0 <qsc_aes_gcm128_encrypt.part.0>
+    7f7e:	0f b6 44 24 0f       	movzbl 0xf(%rsp),%eax
+    7f83:	48 83 c4 18          	add    $0x18,%rsp
+    7f87:	c3                   	ret
+    7f88:	48 83 c1 10          	add    $0x10,%rcx
+    7f8c:	48 83 c4 18          	add    $0x18,%rsp
+    7f90:	e9 bb dd ff ff       	jmp    5d50 <qsc_aes_gcm128_decrypt.part.0>
+
+Disassembly of section .fini:

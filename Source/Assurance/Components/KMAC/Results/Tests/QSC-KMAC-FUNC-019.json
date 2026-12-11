@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-KMAC-FUNC-019",
+  "subject_id": "KMAC",
+  "description": "KMAC512 four-lane scalar fallback",
+  "discipline": "functional",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 2,
+  "executions": [
+    {
+      "description": "KMAC512 four-lane scalar fallback",
+      "discipline": "functional",
+      "profile": "primary/scalar/release",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+        "workflow_run_id": "48250534775",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T07:16:39.239692+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "8eb42e0c91dc177574b5b58a8b2163042f8ac859ab7ca20802ff982c37bdfc2f"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/results.json",
+      "artifact_id": 16258364340,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/release-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      },
+      "observation": {
+        "id": "QSC-KMAC-FUNC-019",
+        "name": "KMAC512 four-lane scalar fallback",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/Harness/kmac_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-kmac-functional/release"
+      ],
+      "binary_sha256": "1033af3fa8cc654700a62475953455bd3c84a14bfb44d57925da282db9d2836c",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      }
+    },
+    {
+      "description": "KMAC512 four-lane scalar fallback",
+      "discipline": "functional",
+      "profile": "primary/scalar/asan-ubsan",
+      "result": "pass",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+        "workflow_run_id": "48250534775",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T07:16:39.239692+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "compiler": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.1) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "backend": "scalar",
+        "source_sha256": {
+          "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+          "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+          "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+        },
+        "harness_sha256": "8eb42e0c91dc177574b5b58a8b2163042f8ac859ab7ca20802ff982c37bdfc2f"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/results.json",
+      "artifact_id": 16258364340,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/asan-ubsan-run.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/profile.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      },
+      "observation": {
+        "id": "QSC-KMAC-FUNC-019",
+        "name": "KMAC512 four-lane scalar fallback",
+        "result": "pass"
+      },
+      "build_command": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/KMAC/Harness/kmac_qualification.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-kmac-functional/asan-ubsan"
+      ],
+      "binary_sha256": "17676f5e066671c934332016260fe470d0b1df76c2aa12b044e29c8a603e4d73",
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Common/Runners/gcc_functional.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/profile.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/.github/workflows/assurance-kmac.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

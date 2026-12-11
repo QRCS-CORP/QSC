@@ -1,0 +1,8 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/aes.c'
+Lines executed:99.51% of 1640
+Branches executed:98.02% of 810
+Taken at least once:66.42% of 810
+Calls executed:84.78% of 506
+
+Creating 'coverage-aes.gcov.json.gz'
+Lines executed:99.51% of 1640

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHA3-STATIC-001",
+  "subject_id": "SHA3",
+  "description": "static qualification",
+  "discipline": "static",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 2,
+  "executions": [
+    {
+      "description": "static qualification",
+      "discipline": "static",
+      "profile": "primary/scalar",
+      "result": "executed_no_diagnostics",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+        "workflow_run_id": "48189843907",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T23:47:08.973938+00:00",
+        "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/results.json",
+      "artifact_id": 16232081253,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/static-sha3.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      },
+      "observation": {
+        "status": "executed_no_diagnostics",
+        "positive_control": "detected",
+        "negative_control": "clean",
+        "sources": [
+          {
+            "source": "sha3.c",
+            "diagnostic_count": 0,
+            "warning_count": 0,
+            "error_count": 0,
+            "log": "static-sha3.log"
+          }
+        ],
+        "scope": "GCC analyzer diagnostic search, not an exhaustive safety proof"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/.github/workflows/assurance-sha3-closeout.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c"
+      }
+    },
+    {
+      "description": "static qualification",
+      "discipline": "static",
+      "profile": "static/scalar",
+      "result": "executed_no_diagnostics",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "4bf0f919422567b00723f112a40f6997ddc10e67",
+        "workflow_run_id": "48152572844",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-08T20:20:50.612444+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/results.json",
+      "artifact_id": 16211017859,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/static-sha3.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/.github/workflows/assurance-sha3-analysis.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/Harness/sha3_qualification.c"
+      },
+      "observation": {
+        "status": "executed_no_diagnostics",
+        "positive_control": "detected",
+        "negative_control": "clean",
+        "sources": [
+          {
+            "source": "sha3.c",
+            "diagnostic_count": 0,
+            "warning_count": 0,
+            "error_count": 0,
+            "log": "static-sha3.log"
+          }
+        ],
+        "scope": "GCC analyzer diagnostic search, not an exhaustive safety proof"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/.github/workflows/assurance-sha3-analysis.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/4bf0f919422567b00723f112a40f6997ddc10e67/Assurance/Components/SHA3/Harness/sha3_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}

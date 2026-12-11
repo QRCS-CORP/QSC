@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "current_master_reconciliation": "pending",
+  "dependencies": [
+    {
+      "subject": "SHAKE",
+      "upstream": "SHA3",
+      "property": "Shared Keccak-f[1600] permutation",
+      "record": "Components/SHA3/Results/claims.json",
+      "condition": "Matching source, compile configuration and relevant binary/model assumptions."
+    },
+    {
+      "subject": "CSHAKE",
+      "upstream": "SHA3",
+      "property": "Shared Keccak-f[1600] permutation",
+      "record": "Components/SHA3/Results/claims.json",
+      "condition": "Matching source, compile configuration and relevant binary/model assumptions."
+    },
+    {
+      "subject": "KMAC",
+      "upstream": "SHA3",
+      "property": "Shared Keccak-f[1600] permutation",
+      "record": "Components/SHA3/Results/claims.json",
+      "condition": "Matching source, compile configuration and relevant binary/model assumptions."
+    },
+    {
+      "subject": "AES/HBA-KMAC",
+      "upstream": "KMAC",
+      "property": "Shared KMAC implementation",
+      "record": "Components/KMAC/Results/claims.json",
+      "condition": "Matching source and configuration; HBA integration separately tested."
+    },
+    {
+      "subject": "AES/HBA-HKDF",
+      "upstream": "SHA2/HMAC/HKDF",
+      "property": "Underlying KDF/MAC implementation",
+      "record": null,
+      "condition": "HBA-specific verification retained; standalone SHA2/HMAC/HKDF campaign not accepted in this package."
+    }
+  ]
+}

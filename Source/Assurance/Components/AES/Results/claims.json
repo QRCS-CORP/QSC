@@ -1,0 +1,775 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "AES-QSA-03B-BINARY",
+      "subject_id": "AES",
+      "statement": "binary qualification: disassembly_retained_review_pending: 22.",
+      "property": "binary",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-BINARY"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-BINARY.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSA-03B-COVERAGE",
+      "subject_id": "AES",
+      "statement": "coverage qualification: executed: 2.",
+      "property": "coverage",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-COVERAGE"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-COVERAGE.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSA-03B-FUZZ",
+      "subject_id": "AES",
+      "statement": "fuzz qualification: completed_bounded_campaign: 2.",
+      "property": "fuzz",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-FUZZ"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-FUZZ.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSA-03B-STATIC",
+      "subject_id": "AES",
+      "statement": "static qualification: review_required: 2.",
+      "property": "static",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-03B-STATIC"
+      ],
+      "record": "Components/AES/Results/Tests/QSA-03B-STATIC.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-BINARY-001",
+      "subject_id": "AES",
+      "statement": "binary qualification: extracted_review_pending: 1.",
+      "property": "binary",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-BINARY-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-BINARY-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-001",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_enc128: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-002",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_enc256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-003",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_ctr256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-004",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_cbc256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-005",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_gcm256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-006",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_hba256: verified: 1; 12412 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CBMC-007",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_padding: verified: 1; 12189 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CBMC-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CBMC-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-COV-001",
+      "subject_id": "AES",
+      "statement": "coverage qualification: executed: 1.",
+      "property": "coverage",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-COV-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-COV-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-001",
+      "subject_id": "AES",
+      "statement": "qsa_ct_enc128: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-002",
+      "subject_id": "AES",
+      "statement": "qsa_ct_enc256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-003",
+      "subject_id": "AES",
+      "statement": "qsa_ct_dec256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-004",
+      "subject_id": "AES",
+      "statement": "qsa_ct_bulk256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-005",
+      "subject_id": "AES",
+      "statement": "qsa_ct_gcm256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-006",
+      "subject_id": "AES",
+      "statement": "qsa_ct_hba256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-CT-007",
+      "subject_id": "AES",
+      "statement": "qsa_ct_padding: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-CT-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-CT-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-001",
+      "subject_id": "AES",
+      "statement": "HBA cumulative associated-data boundary: pass: 46.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-002",
+      "subject_id": "AES",
+      "statement": "GCM truncated-tag boundary: pass: 46.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-CBMC-006",
+      "subject_id": "AES",
+      "statement": "qsa_cbmc_hba256: verified: 1; 9803 successful properties.",
+      "property": "cbmc",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-CBMC-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-CBMC-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-CT-006",
+      "subject_id": "AES",
+      "statement": "qsa_ct_hba256: verified: 1.",
+      "property": "binsec",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-CT-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-CT-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-001",
+      "subject_id": "AES",
+      "statement": "AES128 key expansion and encrypt block: no_timing_difference_detected: 6; max absolute t=2.399.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-002",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and encrypt block: no_timing_difference_detected: 6; max absolute t=2.787.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-003",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and decrypt block: no_timing_difference_detected: 6; max absolute t=2.566.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-004",
+      "subject_id": "AES",
+      "statement": "AES256 four-block bitsliced encryption: no_timing_difference_detected: 6; max absolute t=2.812.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-005",
+      "subject_id": "AES",
+      "statement": "AES256 CTR-LE bulk and partial block: no_timing_difference_detected: 6; max absolute t=2.553.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-006",
+      "subject_id": "AES",
+      "statement": "AES256 CBC padded encryption: no_timing_difference_detected: 6; max absolute t=3.074.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-007",
+      "subject_id": "AES",
+      "statement": "AES256 GCM/GHASH encryption, 4097-byte public message: no_timing_difference_detected: 6; max absolute t=2.565.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-EXT-TIMING-008",
+      "subject_id": "AES",
+      "statement": "HBA256 KMAC encryption: no_timing_difference_detected: 8; max absolute t=4.583.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-EXT-TIMING-008"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-EXT-TIMING-008.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-001",
+      "subject_id": "AES",
+      "statement": "AES-128 ecb independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-002",
+      "subject_id": "AES",
+      "statement": "AES-128 cbcblock independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-003",
+      "subject_id": "AES",
+      "statement": "AES-128 cbc independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-004",
+      "subject_id": "AES",
+      "statement": "AES-128 ctrbe independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-005",
+      "subject_id": "AES",
+      "statement": "AES-128 ctrle independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-006",
+      "subject_id": "AES",
+      "statement": "AES-128 gcm independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-007",
+      "subject_id": "AES",
+      "statement": "AES-256 ecb independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-008",
+      "subject_id": "AES",
+      "statement": "AES-256 cbcblock independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-008"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-008.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-009",
+      "subject_id": "AES",
+      "statement": "AES-256 cbc independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-009"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-009.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-010",
+      "subject_id": "AES",
+      "statement": "AES-256 ctrbe independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-010"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-010.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-011",
+      "subject_id": "AES",
+      "statement": "AES-256 ctrle independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-011"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-011.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-012",
+      "subject_id": "AES",
+      "statement": "AES-256 gcm independent reference: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-012"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-012.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-013",
+      "subject_id": "AES",
+      "statement": "HBA-256 CEX known-answer and authentication: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-013"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-013.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-FUNC-014",
+      "subject_id": "AES",
+      "statement": "PKCS#7 valid and invalid padding: pass: 48.",
+      "property": "functional",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-FUNC-014"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-FUNC-014.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-STATIC-001",
+      "subject_id": "AES",
+      "statement": "static qualification: review_required: 1.",
+      "property": "static",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-STATIC-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-STATIC-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-001",
+      "subject_id": "AES",
+      "statement": "AES128 key expansion and encrypt block: no_timing_difference_detected: 1; max absolute t=2.124.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-001"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-001.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-002",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and encrypt block: no_timing_difference_detected: 1; max absolute t=2.293.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-002"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-002.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-003",
+      "subject_id": "AES",
+      "statement": "AES256 key expansion and decrypt block: no_timing_difference_detected: 1; max absolute t=2.594.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-003"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-003.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-004",
+      "subject_id": "AES",
+      "statement": "AES256 four-block bitsliced encryption: no_timing_difference_detected: 1; max absolute t=3.005.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-004"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-004.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-005",
+      "subject_id": "AES",
+      "statement": "AES256 CTR-LE bulk and partial block: no_timing_difference_detected: 1; max absolute t=2.932.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-005"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-005.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-006",
+      "subject_id": "AES",
+      "statement": "AES256 CBC padded encryption: no_timing_difference_detected: 1; max absolute t=2.215.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-006"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-006.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-007",
+      "subject_id": "AES",
+      "statement": "AES256 GCM encryption and GHASH: no_timing_difference_detected: 1; max absolute t=2.651.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-007"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-007.json",
+      "review_status": "pending"
+    },
+    {
+      "claim_id": "AES-QSC-AES-TIMING-008",
+      "subject_id": "AES",
+      "statement": "HBA256 KMAC-mode encryption: no_timing_difference_detected: 1; max absolute t=2.143.",
+      "property": "timing",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSC-AES-TIMING-008"
+      ],
+      "record": "Components/AES/Results/Tests/QSC-AES-TIMING-008.json",
+      "review_status": "pending"
+    }
+  ]
+}

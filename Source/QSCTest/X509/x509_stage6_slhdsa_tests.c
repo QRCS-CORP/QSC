@@ -49,7 +49,7 @@
  * Contact: contact@qrcscorp.ca
  */
 
-/*! \file x509_stage6_slhdsa_tests.c
+/*! \file x509_stage6_sphincsplus_tests.c
  * \brief SLH-DSA X.509 interoperability, ownership and capacity qualification.
  */
 
@@ -1031,7 +1031,7 @@ static bool stage6_shake256f(void)
  * \note Sequential test runner; requires the bundled test-only fixtures under
  * X509/Vectors/Stage6, relative to the QSCTest working directory.
  */
-bool qsctest_x509_stage6_slhdsa_tests(void)
+bool qsctest_x509_stage6_sphincsplus_tests(void)
 {
 	bool res;
 

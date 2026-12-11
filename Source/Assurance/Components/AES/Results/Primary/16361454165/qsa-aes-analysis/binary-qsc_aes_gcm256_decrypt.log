@@ -1,0 +1,35 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000007fa0 <qsc_aes_gcm256_decrypt>:
+    7fa0:	f3 0f 1e fa          	endbr64
+    7fa4:	48 85 ff             	test   %rdi,%rdi
+    7fa7:	74 27                	je     7fd0 <qsc_aes_gcm256_decrypt+0x30>
+    7fa9:	48 83 bf f0 01 00 00 00 	cmpq   $0x0,0x1f0(%rdi)
+    7fb1:	74 1d                	je     7fd0 <qsc_aes_gcm256_decrypt+0x30>
+    7fb3:	48 85 d2             	test   %rdx,%rdx
+    7fb6:	0f 95 c0             	setne  %al
+    7fb9:	48 85 f6             	test   %rsi,%rsi
+    7fbc:	41 0f 95 c0          	setne  %r8b
+    7fc0:	44 21 c0             	and    %r8d,%eax
+    7fc3:	48 83 f9 0f          	cmp    $0xf,%rcx
+    7fc7:	41 0f 97 c0          	seta   %r8b
+    7fcb:	44 84 c0             	test   %r8b,%al
+    7fce:	75 08                	jne    7fd8 <qsc_aes_gcm256_decrypt+0x38>
+    7fd0:	31 c0                	xor    %eax,%eax
+    7fd2:	c3                   	ret
+    7fd3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+    7fd8:	e9 73 e2 ff ff       	jmp    6250 <qsc_aes_gcm256_decrypt.part.0>
+
+Disassembly of section .fini:

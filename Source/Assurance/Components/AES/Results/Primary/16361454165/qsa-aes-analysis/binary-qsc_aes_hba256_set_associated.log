@@ -1,0 +1,72 @@
+
+/home/runner/work/_temp/qsa-aes-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000078f0 <qsc_aes_hba256_set_associated>:
+    78f0:	f3 0f 1e fa          	endbr64
+    78f4:	41 54                	push   %r12
+    78f6:	55                   	push   %rbp
+    78f7:	53                   	push   %rbx
+    78f8:	48 83 ec 10          	sub    $0x10,%rsp
+    78fc:	64 48 8b 04 25 28 00 00 00 	mov    %fs:0x28,%rax
+    7905:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+    790a:	31 c0                	xor    %eax,%eax
+    790c:	48 85 ff             	test   %rdi,%rdi
+    790f:	74 26                	je     7937 <qsc_aes_hba256_set_associated+0x47>
+    7911:	48 83 bf 88 03 00 00 00 	cmpq   $0x0,0x388(%rdi)
+    7919:	48 89 fb             	mov    %rdi,%rbx
+    791c:	74 19                	je     7937 <qsc_aes_hba256_set_associated+0x47>
+    791e:	48 89 d5             	mov    %rdx,%rbp
+    7921:	48 85 f6             	test   %rsi,%rsi
+    7924:	75 2a                	jne    7950 <qsc_aes_hba256_set_associated+0x60>
+    7926:	48 85 d2             	test   %rdx,%rdx
+    7929:	74 25                	je     7950 <qsc_aes_hba256_set_associated+0x60>
+    792b:	b8 01 01 00 00       	mov    $0x101,%eax
+    7930:	66 89 83 d2 04 00 00 	mov    %ax,0x4d2(%rbx)
+    7937:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+    793c:	64 48 2b 04 25 28 00 00 00 	sub    %fs:0x28,%rax
+    7945:	75 6f                	jne    79b6 <qsc_aes_hba256_set_associated+0xc6>
+    7947:	48 83 c4 10          	add    $0x10,%rsp
+    794b:	5b                   	pop    %rbx
+    794c:	5d                   	pop    %rbp
+    794d:	41 5c                	pop    %r12
+    794f:	c3                   	ret
+    7950:	0f b7 83 d2 04 00 00 	movzwl 0x4d2(%rbx),%eax
+    7957:	66 3d 00 01          	cmp    $0x100,%ax
+    795b:	77 ce                	ja     792b <qsc_aes_hba256_set_associated+0x3b>
+    795d:	ba 00 01 00 00       	mov    $0x100,%edx
+    7962:	29 c2                	sub    %eax,%edx
+    7964:	48 39 ea             	cmp    %rbp,%rdx
+    7967:	72 c2                	jb     792b <qsc_aes_hba256_set_associated+0x3b>
+    7969:	48 85 ed             	test   %rbp,%rbp
+    796c:	74 c9                	je     7937 <qsc_aes_hba256_set_associated+0x47>
+    796e:	48 89 f2             	mov    %rsi,%rdx
+    7971:	48 89 e9             	mov    %rbp,%rcx
+    7974:	be 88 00 00 00       	mov    $0x88,%esi
+    7979:	48 89 df             	mov    %rbx,%rdi
+    797c:	4c 8d 64 24 04       	lea    0x4(%rsp),%r12
+    7981:	c7 44 24 04 00 00 00 00 	movl   $0x0,0x4(%rsp)
+    7989:	e8 d2 9e 00 00       	call   11860 <qsc_kmac_update>
+    798e:	89 ee                	mov    %ebp,%esi
+    7990:	4c 89 e7             	mov    %r12,%rdi
+    7993:	e8 08 c8 00 00       	call   141a0 <qsc_intutils_le32to8>
+    7998:	b9 04 00 00 00       	mov    $0x4,%ecx
+    799d:	4c 89 e2             	mov    %r12,%rdx
+    79a0:	48 89 df             	mov    %rbx,%rdi
+    79a3:	be 88 00 00 00       	mov    $0x88,%esi
+    79a8:	e8 b3 9e 00 00       	call   11860 <qsc_kmac_update>
+    79ad:	66 01 ab d2 04 00 00 	add    %bp,0x4d2(%rbx)
+    79b4:	eb 81                	jmp    7937 <qsc_aes_hba256_set_associated+0x47>
+    79b6:	e8 65 98 ff ff       	call   1220 <__stack_chk_fail@plt>
+
+Disassembly of section .fini:

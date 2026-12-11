@@ -88,7 +88,7 @@
   *   ML-DSA-44, ML-DSA-65, and ML-DSA-87. AVX2-accelerated implementations available.
   * - \b SLH-DSA (SPHINCS+): Stateless hash-based signatures, NIST FIPS-205;
   *   dedicated SHAKE-128/192/256 small- and fast-signature parameter set APIs
-  *   with pure and prehash signing (slhdsa.h).
+  *   with pure and prehash signing (sphincsplus.h).
   * - \b Falcon: NTRU lattice-based compact signatures, NIST PQC Round 3.
   *   AVX2-accelerated implementations available.
   * - \b ECDSA \b (P-256 / P-384 / P-521): Elliptic curve signatures over NIST P-256 (secp256r1),

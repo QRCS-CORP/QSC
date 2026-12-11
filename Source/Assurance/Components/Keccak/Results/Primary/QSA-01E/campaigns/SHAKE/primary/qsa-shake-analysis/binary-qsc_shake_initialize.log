@@ -1,0 +1,56 @@
+
+/home/runner/work/_temp/qsa-shake-analysis/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+0000000000009e00 <qsc_shake_initialize>:
+    9e00:	f3 0f 1e fa          	endbr64
+    9e04:	55                   	push   %rbp
+    9e05:	53                   	push   %rbx
+    9e06:	48 83 ec 18          	sub    $0x18,%rsp
+    9e0a:	48 89 0c 24          	mov    %rcx,(%rsp)
+    9e0e:	48 85 ff             	test   %rdi,%rdi
+    9e11:	74 75                	je     9e88 <qsc_shake_initialize+0x88>
+    9e13:	48 85 d2             	test   %rdx,%rdx
+    9e16:	48 89 54 24 08       	mov    %rdx,0x8(%rsp)
+    9e1b:	74 6b                	je     9e88 <qsc_shake_initialize+0x88>
+    9e1d:	89 f0                	mov    %esi,%eax
+    9e1f:	89 f5                	mov    %esi,%ebp
+    9e21:	48 83 e8 01          	sub    $0x1,%rax
+    9e25:	48 3d c7 00 00 00    	cmp    $0xc7,%rax
+    9e2b:	77 5b                	ja     9e88 <qsc_shake_initialize+0x88>
+    9e2d:	40 f6 c6 07          	test   $0x7,%sil
+    9e31:	75 55                	jne    9e88 <qsc_shake_initialize+0x88>
+    9e33:	48 89 fb             	mov    %rdi,%rbx
+    9e36:	be c8 00 00 00       	mov    $0xc8,%esi
+    9e3b:	e8 60 4c 00 00       	call   eaa0 <qsc_memutils_secure_erase>
+    9e40:	48 8d bb c8 00 00 00 	lea    0xc8(%rbx),%rdi
+    9e47:	be c8 00 00 00       	mov    $0xc8,%esi
+    9e4c:	e8 4f 4c 00 00       	call   eaa0 <qsc_memutils_secure_erase>
+    9e51:	48 8b 0c 24          	mov    (%rsp),%rcx
+    9e55:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+    9e5a:	89 ee                	mov    %ebp,%esi
+    9e5c:	48 89 df             	mov    %rbx,%rdi
+    9e5f:	41 b9 18 00 00 00    	mov    $0x18,%r9d
+    9e65:	48 c7 83 90 01 00 00 00 00 00 00 	movq   $0x0,0x190(%rbx)
+    9e70:	48 83 c4 18          	add    $0x18,%rsp
+    9e74:	5b                   	pop    %rbx
+    9e75:	41 b8 1f 00 00 00    	mov    $0x1f,%r8d
+    9e7b:	5d                   	pop    %rbp
+    9e7c:	e9 8f 8f ff ff       	jmp    2e10 <qsc_keccak_absorb>
+    9e81:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    9e88:	48 83 c4 18          	add    $0x18,%rsp
+    9e8c:	5b                   	pop    %rbx
+    9e8d:	5d                   	pop    %rbp
+    9e8e:	c3                   	ret
+
+Disassembly of section .fini:

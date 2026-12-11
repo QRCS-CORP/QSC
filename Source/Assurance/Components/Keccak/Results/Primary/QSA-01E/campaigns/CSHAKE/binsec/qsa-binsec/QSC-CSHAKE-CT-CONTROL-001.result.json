@@ -1,0 +1,11 @@
+{
+  "id": "QSC-CSHAKE-CT-CONTROL-001",
+  "entry": "qsa_ct_positive",
+  "expected": "insecure",
+  "tool_status": "insecure",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "script": "QSC-CSHAKE-CT-CONTROL-001.ini",
+  "log": "QSC-CSHAKE-CT-CONTROL-001.log",
+  "stats": "QSC-CSHAKE-CT-CONTROL-001.toml"
+}

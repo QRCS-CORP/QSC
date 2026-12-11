@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "KMAC",
+  "path_base": "Assurance/",
+  "artifacts": [
+    {
+      "artifact_id": 16258364340,
+      "workflow_run_id": 48250534775,
+      "assurance_commit": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+      "sha256": "7bbbd6d517c4ecafd5ce93d7c3dd096f6b9fc11a1b6dd54cd3fa74d40428f9b6",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/original-artifact.zip",
+      "bytes": 3008964,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/results.json",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16310539393,
+      "workflow_run_id": 48359785477,
+      "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+      "sha256": "085ca1dd99c397ed1e5786895be3b4b034c93f58227bbc223b75c00121abc8c4",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/original-artifact.zip",
+      "bytes": 11784729,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16310573957,
+      "workflow_run_id": 48359784872,
+      "assurance_commit": "04157ad18eb85fb6ef3e1b6a2178d8e0ccb9c851",
+      "sha256": "c4159834d2e0813ae600005161c76b37afd239e5e41eac196e0919f9632e479c",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/cbmc/original-artifact.zip",
+      "bytes": 1134128,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/cbmc/qsa-cbmc/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16312526391,
+      "workflow_run_id": 48359993737,
+      "assurance_commit": "2c3979483b7ffd151dbfb1ab66dfdc0b08dd7a26",
+      "sha256": "d75c5f19f1fc53b9a5ee60038a18c8f764b80c969cc2ddcab56696f396e37e1e",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-initial/original-artifact.zip",
+      "bytes": 1914674,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-initial/qsa-binsec/results.json"
+      ]
+    },
+    {
+      "artifact_id": 16329042188,
+      "workflow_run_id": 48389969906,
+      "assurance_commit": "9dd258b27ab51295efcd1e78e0c69276f7c6b89f",
+      "sha256": "4a0a4f08367232e4def0c41b4e7684febd7e8152d48c4c60df9924b2e5dc65d9",
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-final/original-artifact.zip",
+      "bytes": 1923923,
+      "result_records": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-final/qsa-binsec/results.json"
+      ]
+    }
+  ]
+}

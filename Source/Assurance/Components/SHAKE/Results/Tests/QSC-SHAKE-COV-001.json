@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSC-SHAKE-COV-001",
+  "subject_id": "SHAKE",
+  "description": "coverage qualification",
+  "discipline": "coverage",
+  "path_base": "Assurance/",
+  "evidence_class": "executed",
+  "execution_count": 1,
+  "executions": [
+    {
+      "description": "coverage qualification",
+      "discipline": "coverage",
+      "profile": "primary/scalar",
+      "result": "executed",
+      "provenance": {
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "assurance_commit": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+        "workflow_run_id": "48213855678",
+        "workflow_run_attempt": "1",
+        "timestamp": "2026-12-09T02:32:44.651040+00:00",
+        "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "backend": "scalar"
+      },
+      "raw_result": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/results.json",
+      "artifact_id": 16240094863,
+      "primary_evidence": [
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-run.log",
+        "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-link.log"
+      ],
+      "links": {
+        "runner": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/analysis.json",
+        "workflow": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      },
+      "observation": {
+        "status": "executed",
+        "configuration": "GCC scalar -O0 --coverage (instrumented, not production)",
+        "binary_sha256": "ba3ca62b8ccee87faba1744578a2c5a3d18ab05dbb1f70c3d49073b1eeebcd1f",
+        "cases": [
+          {
+            "id": "QSC-SHAKE-FUNC-001",
+            "name": "SHAKE128 one-shot length matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-002",
+            "name": "SHAKE128 full-block continuation",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-003",
+            "name": "SHAKE128 fragmented absorb/squeeze",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-004",
+            "name": "SHAKE128 full-call incremental",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-005",
+            "name": "SHAKE128 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-006",
+            "name": "SHAKE128 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-007",
+            "name": "SHAKE256 one-shot length matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-008",
+            "name": "SHAKE256 full-block continuation",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-009",
+            "name": "SHAKE256 fragmented absorb/squeeze",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-010",
+            "name": "SHAKE256 full-call incremental",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-011",
+            "name": "SHAKE256 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-012",
+            "name": "SHAKE256 eight-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-013",
+            "name": "SHAKE512 one-shot length matrix",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-014",
+            "name": "SHAKE512 full-block continuation",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-015",
+            "name": "SHAKE512 fragmented absorb/squeeze",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-016",
+            "name": "SHAKE512 full-call incremental",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-017",
+            "name": "SHAKE512 four-lane scalar fallback",
+            "result": "pass"
+          },
+          {
+            "id": "QSC-SHAKE-FUNC-018",
+            "name": "SHAKE512 eight-lane scalar fallback",
+            "result": "pass"
+          }
+        ],
+        "functions": [
+          {
+            "function": "qsc_shake128_compute",
+            "status": "executed",
+            "execution_count": 2002,
+            "lines_hit": 18,
+            "lines_total": 18,
+            "branches_hit": 10,
+            "branches_total": 14,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4351,
+              4352,
+              4354
+            ]
+          },
+          {
+            "function": "qsc_shake256_compute",
+            "status": "executed",
+            "execution_count": 2002,
+            "lines_hit": 18,
+            "lines_total": 18,
+            "branches_hit": 10,
+            "branches_total": 14,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4387,
+              4388,
+              4390
+            ]
+          },
+          {
+            "function": "qsc_shake512_compute",
+            "status": "executed",
+            "execution_count": 2002,
+            "lines_hit": 18,
+            "lines_total": 18,
+            "branches_hit": 10,
+            "branches_total": 14,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4423,
+              4424,
+              4426
+            ]
+          },
+          {
+            "function": "qsc_shake_initialize",
+            "status": "executed",
+            "execution_count": 3708,
+            "lines_hit": 7,
+            "lines_total": 7,
+            "branches_hit": 5,
+            "branches_total": 10,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4459,
+              4460,
+              4462
+            ]
+          },
+          {
+            "function": "qsc_shake_squeezeblocks",
+            "status": "executed",
+            "execution_count": 6600,
+            "lines_hit": 5,
+            "lines_total": 5,
+            "branches_hit": 2,
+            "branches_total": 4,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              4471,
+              4472
+            ]
+          },
+          {
+            "function": "qsc_keccak_incremental_absorb",
+            "status": "executed",
+            "execution_count": 11517,
+            "lines_hit": 41,
+            "lines_total": 41,
+            "branches_hit": 30,
+            "branches_total": 36,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              1348,
+              1349,
+              1354
+            ]
+          },
+          {
+            "function": "qsc_keccak_incremental_finalize",
+            "status": "executed",
+            "execution_count": 924,
+            "lines_hit": 10,
+            "lines_total": 11,
+            "branches_hit": 5,
+            "branches_total": 12,
+            "unexecuted_lines": [
+              1440
+            ],
+            "partially_covered_branch_lines": [
+              1428,
+              1433,
+              1438
+            ]
+          },
+          {
+            "function": "qsc_keccak_incremental_squeeze",
+            "status": "executed",
+            "execution_count": 9730,
+            "lines_hit": 39,
+            "lines_total": 39,
+            "branches_hit": 30,
+            "branches_total": 36,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              1450,
+              1451,
+              1456
+            ]
+          },
+          {
+            "function": "qsc_shake_128x4",
+            "status": "executed",
+            "execution_count": 154,
+            "lines_hit": 15,
+            "lines_total": 15,
+            "branches_hit": 16,
+            "branches_total": 32,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              5358,
+              5359,
+              5360,
+              5361,
+              5362,
+              5363,
+              5364,
+              5365,
+              5367
+            ]
+          },
+          {
+            "function": "qsc_shake_128x8",
+            "status": "executed",
+            "execution_count": 154,
+            "lines_hit": 28,
+            "lines_total": 28,
+            "branches_hit": 32,
+            "branches_total": 64,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              5579,
+              5580,
+              5581,
+              5582,
+              5583,
+              5584,
+              5585,
+              5586,
+              5587,
+              5588,
+              5589,
+              5590,
+              5591,
+              5592,
+              5593,
+              5594,
+              5596,
+              5597
+            ]
+          },
+          {
+            "function": "qsc_shake_256x4",
+            "status": "executed",
+            "execution_count": 154,
+            "lines_hit": 15,
+            "lines_total": 15,
+            "branches_hit": 16,
+            "branches_total": 32,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              5431,
+              5432,
+              5433,
+              5434,
+              5435,
+              5436,
+              5437,
+              5438,
+              5440
+            ]
+          },
+          {
+            "function": "qsc_shake_256x8",
+            "status": "executed",
+            "execution_count": 154,
+            "lines_hit": 28,
+            "lines_total": 28,
+            "branches_hit": 32,
+            "branches_total": 64,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              5674,
+              5675,
+              5676,
+              5677,
+              5678,
+              5679,
+              5680,
+              5681,
+              5682,
+              5683,
+              5684,
+              5685,
+              5686,
+              5687,
+              5688,
+              5689,
+              5691,
+              5692
+            ]
+          },
+          {
+            "function": "qsc_shake_512x4",
+            "status": "executed",
+            "execution_count": 154,
+            "lines_hit": 15,
+            "lines_total": 15,
+            "branches_hit": 16,
+            "branches_total": 32,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              5503,
+              5504,
+              5505,
+              5506,
+              5507,
+              5508,
+              5509,
+              5510,
+              5512
+            ]
+          },
+          {
+            "function": "qsc_shake_512x8",
+            "status": "executed",
+            "execution_count": 154,
+            "lines_hit": 28,
+            "lines_total": 28,
+            "branches_hit": 32,
+            "branches_total": 64,
+            "unexecuted_lines": [],
+            "partially_covered_branch_lines": [
+              5769,
+              5770,
+              5771,
+              5772,
+              5773,
+              5774,
+              5775,
+              5776,
+              5777,
+              5778,
+              5779,
+              5780,
+              5781,
+              5782,
+              5783,
+              5784,
+              5786,
+              5787
+            ]
+          }
+        ],
+        "other_functions": [
+          {
+            "name": "keccak_parameters_valid",
+            "execution_count": 36187
+          },
+          {
+            "name": "keccak_fast_absorb",
+            "execution_count": 0
+          },
+          {
+            "name": "keccak_load64",
+            "execution_count": 33913
+          },
+          {
+            "name": "keccak_store64",
+            "execution_count": 25718
+          },
+          {
+            "name": "keccak_rotl64",
+            "execution_count": 15843744
+          },
+          {
+            "name": "keccak_left_encode",
+            "execution_count": 0
+          },
+          {
+            "name": "keccak_right_encode",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_absorb",
+            "execution_count": 3708
+          },
+          {
+            "name": "qsc_keccak_absorb_custom",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_absorb_key_custom",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_dispose",
+            "execution_count": 4632
+          },
+          {
+            "name": "qsc_keccak_finalize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_permute",
+            "execution_count": 19176
+          },
+          {
+            "name": "qsc_keccak_permute_p1600c",
+            "execution_count": 22764
+          },
+          {
+            "name": "qsc_keccak_permute_p1600u",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_keccak_squeezeblocks",
+            "execution_count": 6600
+          },
+          {
+            "name": "qsc_keccak_initialize_state",
+            "execution_count": 4632
+          },
+          {
+            "name": "qsc_keccak_update",
+            "execution_count": 0
+          },
+          {
+            "name": "keccak_oneshot",
+            "execution_count": 2340
+          },
+          {
+            "name": "qsc_sha3_compute128",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_compute256",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_compute512",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_finalize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_initialize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_sha3_update",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake128_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake256_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake512_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake_initialize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake_squeezeblocks",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_cshake_update",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac128_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac256_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac512_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_finalize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_initialize",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_update",
+            "execution_count": 0
+          },
+          {
+            "name": "keccak_kmac_xof_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_xof128_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_xof256_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_xof512_compute",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_128x4",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_256x4",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_512x4",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_128x8",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_256x8",
+            "execution_count": 0
+          },
+          {
+            "name": "qsc_kmac_512x8",
+            "execution_count": 0
+          }
+        ],
+        "scope": "Measured coverage, no aggregate completeness claim; gaps require disposition"
+      },
+      "retained_reproduction": {
+        "runner": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_analysis.py",
+        "configuration": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/analysis.json",
+        "workflow": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/.github/workflows/assurance-shake.yml",
+        "harness": "Components/Keccak/Results/Primary/QSA-01E/reproduction/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c"
+      }
+    }
+  ],
+  "review": {
+    "status": "archive_accepted",
+    "scope": "Recorded source, model and configuration only."
+  }
+}
