@@ -1,0 +1,131 @@
+name: QSA-04A RCS implementation and mathematical qualification
+on:
+  push:
+    branches: ['assurance/qsa-04-rcs']
+    paths:
+      - '.github/workflows/assurance-rcs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: scalar, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: aesni, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: aesni, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: vaes256, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: vaes256, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: vaes512, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: vaes512, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm-preconvert, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm-preconvert, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: scalar, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: aesni, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: aesni, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes256, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes256, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes512, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes512, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: arm, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm-preconvert, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm-preconvert, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: msvc, backend: scalar, profile: default, os: windows-2022}
+          - {compiler: msvc, backend: scalar, profile: extended, os: windows-2022}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Linux compiler and tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute Linux qualification
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 Assurance/Components/RCS/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa04"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/RCS/Runners/qualify.py msvc scalar '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa04"
+          exit $LASTEXITCODE
+      - name: Retain primary qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04/
+          if-no-files-found: warn
+  timing:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: 'Timing ${{ matrix.compiler }}-scalar-${{ matrix.profile }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+        profile: [default, extended]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned Dudect
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Execute timing screen
+        run: /usr/bin/python3 Assurance/Components/RCS/Runners/timing.py '${{ matrix.compiler }}' '${{ matrix.profile }}' "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa04-timing"
+      - name: Retain timing traces
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-timing-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04-timing/
+          if-no-files-found: warn
+  algebra:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: Round algebra and finite-field diffusion
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recompute reference round properties
+        run: |
+          git diff --exit-code 6b9f223b84b0614557d4051892786a0fcdbaa914 HEAD -- Source CMakeLists.txt
+          mkdir -p "$RUNNER_TEMP/qsa04-algebra"
+          set -o pipefail
+          python3 Assurance/Components/RCS/Design/Proofs/round_algebra.py "$RUNNER_TEMP/qsa04-algebra" | tee "$RUNNER_TEMP/qsa04-algebra/algebra.log"
+          (cd "$RUNNER_TEMP/qsa04-algebra" && sha256sum results.json algebra.log > SHA256SUMS)
+      - name: Retain mathematical results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-algebra-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04-algebra/
+          if-no-files-found: warn
