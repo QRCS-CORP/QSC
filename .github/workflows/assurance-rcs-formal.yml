@@ -1,0 +1,147 @@
+name: QSA-04A RCS formal and extended qualification
+on:
+  push:
+    branches: ['assurance/qsa-04-rcs']
+    paths:
+      - '.github/workflows/assurance-rcs-formal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cbmc:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: 'CBMC ${{ matrix.profile }} ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, extended]
+        target: [erasure, rcs256, rcs512]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC 6.8.0 and GCC 14 preprocessor
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute C-model verification
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python3 Assurance/Components/RCS/Runners/cbmc.py Assurance/Components/RCS/Configurations/cbmc.json "$RUNNER_TEMP/qsa-cbmc" '${{ matrix.profile }}' '${{ matrix.target }}'
+      - name: Retain CBMC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-cbmc-${{ matrix.profile }}-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: warn
+  binsec:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs' 
+    name: 'BINSEC ${{ matrix.profile }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, extended]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: ''
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/RCS/Runners/binsec.py Assurance/Components/RCS/Configurations/binsec.json binsec "$RUNNER_TEMP/qsa-binsec" '${{ matrix.profile }}'
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-binsec-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: warn
+  dynamic:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: '${{ matrix.mode }} ${{ matrix.profile }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fuzz, thread]
+        profile: [default, extended]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18
+      - name: Execute selected bounded qualification
+        run: /usr/bin/python3 Assurance/Components/RCS/Runners/dynamic.py '${{ matrix.mode }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa04-dynamic"
+      - name: Retain dynamic qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-${{ matrix.mode }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04-dynamic/
+          if-no-files-found: warn
+  counter_model:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: RCS arithmetic and key-slice model
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-z3
+      - name: Verify arithmetic obligations
+        run: |
+          git diff --exit-code 6b9f223b84b0614557d4051892786a0fcdbaa914 HEAD -- Source CMakeLists.txt
+          mkdir -p "$RUNNER_TEMP/qsa04-model"
+          set -o pipefail
+          /usr/bin/python3 Assurance/Components/RCS/Design/Proofs/counter_model.py "$RUNNER_TEMP/qsa04-model" | tee "$RUNNER_TEMP/qsa04-model/model.log"
+          (cd "$RUNNER_TEMP/qsa04-model" && sha256sum *.smt2 results.json model.log > SHA256SUMS)
+      - name: Retain arithmetic models and results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-counter-model-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04-model/
+          if-no-files-found: warn
