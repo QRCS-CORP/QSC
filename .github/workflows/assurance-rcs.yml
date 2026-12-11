@@ -1,4 +1,4 @@
-name: QSA-04A RCS implementation and mathematical qualification
+name: QSA-04A RCS consolidated implementation and mathematical qualification
 on:
   push:
     branches: ['assurance/qsa-04-rcs']
