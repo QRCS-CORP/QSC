@@ -25,6 +25,13 @@ def main():
         print(id,r,flush=True)
     valid=[n>=0,n<=max256,b>=0,b<=max256-n]
     prove("RCS-P12-01","Accepted counter advancement stays within 256 bits",valid,n+b<=max256)
+    a0,a1,a2,a3=z3.Ints("low limb1 limb2 limb3")
+    base=2**64
+    limbs=[z3.And(a>=0,a<=max64) for a in (a0,a1,a2,a3)]
+    guard=z3.Or(a1!=max64,a2!=max64,a3!=max64,b<=max64-a0)
+    prove("RCS-P12-05","Four-limb guard matches full-width counter advancement for uint64 block counts",
+          limbs+[b>=0,b<=max64,n==a0+base*a1+base**2*a2+base**3*a3],
+          guard==(n+b<=max256))
     i,j=z3.Ints("i j")
     prove("RCS-P12-02","Distinct consumed block positions have distinct integer counter values",valid+[i>=0,j>=0,i<b,j<b,i!=j],n+i!=n+j)
     prove("RCS-P12-03","Ceiling block count covers a public byte length",[l>=0,l<=max64,b==l/32+z3.If(l%32!=0,1,0)],z3.And(32*b>=l,32*b-l<32))
