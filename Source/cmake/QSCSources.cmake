@@ -260,10 +260,27 @@ set(QSC_PQC5_SOURCES kyber1024.c dilithium87.c)
 
 # The source inventory deliberately does not enumerate source code under the
 # repository root: only the QSC library directory is scanned.
+# Superseded pre-consolidation signature translation units may remain in an
+# overlay checkout. They are not part of the current native project.
+set(QSC_RETIRED_SIGNATURE_SOURCES
+    mldsa44.c
+    mldsa65.c
+    mldsa87.c
+    slhdsa_shake128f.c
+    slhdsa_shake128s.c
+    slhdsa_shake192f.c
+    slhdsa_shake192s.c
+    slhdsa_shake256f.c
+    slhdsa_shake256s.c
+    slhdsa_shake512s.c
+)
+
 function(qsc_validate_source_inventory)
     file(GLOB _all_c RELATIVE "${QSC_LIBRARY_DIR}" "${QSC_LIBRARY_DIR}/*.c")
     foreach(_c IN LISTS _all_c)
-        if(NOT _c IN_LIST QSC_ALL_SOURCES)
+        if(_c IN_LIST QSC_RETIRED_SIGNATURE_SOURCES)
+            message(STATUS "Ignoring retired QSC signature source: ${_c}")
+        elseif(NOT _c IN_LIST QSC_ALL_SOURCES)
             message(FATAL_ERROR "Unclassified QSC library source: ${_c}")
         endif()
     endforeach()

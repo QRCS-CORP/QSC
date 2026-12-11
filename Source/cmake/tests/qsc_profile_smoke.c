@@ -55,7 +55,7 @@
 #include "sha3.h"
 #include "kyber768.h"
 #include "kyber1024.h"
-#include "mldsa.h"
+#include "dilithium.h"
 #include "eddh25519.h"
 
 #include <stdbool.h>
@@ -223,11 +223,11 @@ static bool qsc_cmake_test_rng(uint8_t* output, size_t length)
 static bool qsc_cmake_mldsa65_sign_verify(void)
 {
 	static const uint8_t msg[3U] = { 0x61U, 0x62U, 0x63U };
-	uint8_t pk[QSC_MLDSA65_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_MLDSA65_PRIVATEKEY_SIZE] = { 0U };
-	uint8_t signed_message[QSC_MLDSA65_SIGNATURE_SIZE + sizeof(msg)] = { 0U };
+	uint8_t pk[QSC_DILITHIUM65_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_DILITHIUM65_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t signed_message[QSC_DILITHIUM65_SIGNATURE_SIZE + sizeof(msg)] = { 0U };
 	uint8_t recovered[sizeof(msg)] = { 0U };
-	uint8_t seed[QSC_MLDSA_SEED_SIZE] = { 0U };
+	uint8_t seed[QSC_DILITHIUM_SEED_SIZE] = { 0U };
 	size_t slen;
 	size_t mlen;
 	bool passed;
@@ -235,11 +235,11 @@ static bool qsc_cmake_mldsa65_sign_verify(void)
 	seed[0U] = 0x77U;
 	slen = 0U;
 	mlen = 0U;
-	qsc_mldsa65_seeded_generate_keypair(pk, sk, seed);
-	passed = qsc_mldsa65_sign(signed_message, &slen, msg, sizeof(msg), sk, qsc_cmake_test_rng);
+	qsc_dilithium65_seeded_generate_keypair(pk, sk, seed);
+	passed = qsc_dilithium65_sign(signed_message, &slen, msg, sizeof(msg), sk, qsc_cmake_test_rng);
 	if (passed == true)
 	{
-		passed = qsc_mldsa65_verify(recovered, &mlen, signed_message, slen, pk);
+		passed = qsc_dilithium65_verify(recovered, &mlen, signed_message, slen, pk);
 	}
 	if (passed == true)
 	{
@@ -260,11 +260,11 @@ static bool qsc_cmake_mldsa65_sign_verify(void)
 static bool qsc_cmake_mldsa87_sign_verify(void)
 {
 	static const uint8_t msg[3U] = { 0x61U, 0x62U, 0x63U };
-	uint8_t pk[QSC_MLDSA87_PUBLICKEY_SIZE] = { 0U };
-	uint8_t sk[QSC_MLDSA87_PRIVATEKEY_SIZE] = { 0U };
-	uint8_t signed_message[QSC_MLDSA87_SIGNATURE_SIZE + sizeof(msg)] = { 0U };
+	uint8_t pk[QSC_DILITHIUM87_PUBLICKEY_SIZE] = { 0U };
+	uint8_t sk[QSC_DILITHIUM87_PRIVATEKEY_SIZE] = { 0U };
+	uint8_t signed_message[QSC_DILITHIUM87_SIGNATURE_SIZE + sizeof(msg)] = { 0U };
 	uint8_t recovered[sizeof(msg)] = { 0U };
-	uint8_t seed[QSC_MLDSA_SEED_SIZE] = { 0U };
+	uint8_t seed[QSC_DILITHIUM_SEED_SIZE] = { 0U };
 	size_t slen;
 	size_t mlen;
 	bool passed;
@@ -272,11 +272,11 @@ static bool qsc_cmake_mldsa87_sign_verify(void)
 	seed[0U] = 0x88U;
 	slen = 0U;
 	mlen = 0U;
-	qsc_mldsa87_seeded_generate_keypair(pk, sk, seed);
-	passed = qsc_mldsa87_sign(signed_message, &slen, msg, sizeof(msg), sk, qsc_cmake_test_rng);
+	qsc_dilithium87_seeded_generate_keypair(pk, sk, seed);
+	passed = qsc_dilithium87_sign(signed_message, &slen, msg, sizeof(msg), sk, qsc_cmake_test_rng);
 	if (passed == true)
 	{
-		passed = qsc_mldsa87_verify(recovered, &mlen, signed_message, slen, pk);
+		passed = qsc_dilithium87_verify(recovered, &mlen, signed_message, slen, pk);
 	}
 	if (passed == true)
 	{
