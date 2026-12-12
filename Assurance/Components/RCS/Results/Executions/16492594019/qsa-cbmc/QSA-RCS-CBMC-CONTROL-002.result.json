@@ -1,0 +1,21 @@
+{
+  "id": "QSA-RCS-CBMC-CONTROL-002",
+  "entry": "qsa_cbmc_negative",
+  "expected": "verified",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "execution_status": "exited",
+  "log": "QSA-RCS-CBMC-CONTROL-002.log",
+  "stderr": "QSA-RCS-CBMC-CONTROL-002.stderr",
+  "unwind": 520,
+  "unwindset": {},
+  "property_count": 7304,
+  "successful_properties": 7304,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ],
+  "missing_required_properties": [],
+  "failed_property_details": []
+}
