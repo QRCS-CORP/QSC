@@ -1,0 +1,11 @@
+{
+  "id": "QSA-RCS-BINSEC-002",
+  "entry": "qsa_ct_rcs512",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSA-RCS-BINSEC-002.ini",
+  "log": "QSA-RCS-BINSEC-002.log",
+  "stats": "QSA-RCS-BINSEC-002.toml"
+}

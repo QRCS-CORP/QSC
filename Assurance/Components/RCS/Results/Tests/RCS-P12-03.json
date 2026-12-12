@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "test_id": "RCS-P12-03",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16492598947,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "RCS-P12-03",
+        "property": "Ceiling block count covers a public byte length",
+        "negated_obligation": "unsat",
+        "status": "verified_model"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Design/",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16492598947/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16492598947.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    }
+  ]
+}

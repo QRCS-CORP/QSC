@@ -1,0 +1,6 @@
+QRCS QSA-04 supplemental negative-path qualification
+[PASS] QSA-RCS-NEG-001 invalid initialization
+[PASS] QSA-RCS-NEG-002 invalid associated data
+[PASS] QSA-RCS-NEG-003 RCS-256 incremental rejection
+[PASS] QSA-RCS-NEG-004 RCS-512 incremental rejection
+Summary: PASS

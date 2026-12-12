@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "evidence_class": "recomputed",
+  "scope": "Reference round algebra only; implementation equivalence and security reductions require separate evidence.",
+  "tests": [
+    {
+      "id": "RCS-P01-SBOX",
+      "property": "S-box bijection over all 256 bytes",
+      "passed": true
+    },
+    {
+      "id": "RCS-P01-SHIFT",
+      "property": "ShiftRows permutation over 32 positions",
+      "passed": true
+    },
+    {
+      "id": "RCS-P03-MDS",
+      "property": "Every square minor of the 4x4 MixColumns matrix is nonzero over GF(2^8); MDS branch number 5",
+      "minors_checked": 69,
+      "nonzero_minors": 69,
+      "passed": true
+    },
+    {
+      "id": "RCS-P01-ROUND",
+      "property": "Reference round is a permutation for each fixed round key; composition of bijections",
+      "passed": true
+    }
+  ]
+}

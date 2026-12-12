@@ -1,0 +1,27 @@
+PASS: extended 22/30 profile RCS256-01 original-source KAT (1 bytes).
+PASS: extended 22/30 profile RCS256-02 original-source KAT (15 bytes).
+PASS: extended 22/30 profile RCS256-03 original-source KAT (31 bytes).
+PASS: extended 22/30 profile RCS256-04 original-source KAT (32 bytes).
+PASS: extended 22/30 profile RCS256-05 original-source KAT (33 bytes).
+PASS: extended 22/30 profile RCS256-06 original-source KAT (63 bytes).
+PASS: extended 22/30 profile RCS256-07 original-source KAT (64 bytes).
+PASS: extended 22/30 profile RCS256-08 original-source KAT (127 bytes).
+PASS: extended 22/30 profile RCS256-09 original-source KAT (128 bytes).
+PASS: extended 22/30 profile RCS256-10 original-source KAT (4096 bytes).
+[PASS] QSA-RCS-FUNC-001 frozen RCS256 KATs
+PASS: extended 22/30 profile RCS512-01 original-source KAT (1 bytes).
+PASS: extended 22/30 profile RCS512-02 original-source KAT (15 bytes).
+PASS: extended 22/30 profile RCS512-03 original-source KAT (31 bytes).
+PASS: extended 22/30 profile RCS512-04 original-source KAT (32 bytes).
+PASS: extended 22/30 profile RCS512-05 original-source KAT (33 bytes).
+PASS: extended 22/30 profile RCS512-06 original-source KAT (63 bytes).
+PASS: extended 22/30 profile RCS512-07 original-source KAT (64 bytes).
+PASS: extended 22/30 profile RCS512-08 original-source KAT (127 bytes).
+PASS: extended 22/30 profile RCS512-09 original-source KAT (128 bytes).
+PASS: extended 22/30 profile RCS512-10 original-source KAT (4096 bytes).
+[PASS] QSA-RCS-FUNC-002 frozen RCS512 KATs
+Reference records passed: 56
+[PASS] QSA-RCS-FUNC-003 independent reference records
+[PASS] QSA-RCS-STATE-001 RCS256 streaming and in-place
+[PASS] QSA-RCS-STATE-002 RCS512 streaming and in-place
+Summary: PASS

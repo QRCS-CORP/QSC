@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "compiler": "gcc-14",
+  "sources": [
+    "rcs.c",
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ]
+}

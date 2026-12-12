@@ -1,0 +1,289 @@
+CBMC version 6.8.0 (cbmc-6.8.0) 64-bit x86_64 linux
+Type-checking intutils
+Type-checking memutils
+Type-checking rcs
+Type-checking rcs_contract
+Type-checking sha3
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Loop qsc_keccak_absorb.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1138 function qsc_keccak_absorb
+
+Loop qsc_keccak_finalize.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1324 function qsc_keccak_finalize
+
+Loop qsc_keccak_incremental_absorb.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1360 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_absorb.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1374 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_absorb.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1387 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_absorb.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1385 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_absorb.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1397 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_absorb.5:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1408 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_absorb.6:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1413 function qsc_keccak_incremental_absorb
+
+Loop qsc_keccak_incremental_squeeze.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1463 function qsc_keccak_incremental_squeeze
+
+Loop qsc_keccak_incremental_squeeze.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1475 function qsc_keccak_incremental_squeeze
+
+Loop qsc_keccak_incremental_squeeze.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1489 function qsc_keccak_incremental_squeeze
+
+Loop qsc_keccak_incremental_squeeze.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1485 function qsc_keccak_incremental_squeeze
+
+Loop qsc_keccak_incremental_squeeze.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1505 function qsc_keccak_incremental_squeeze
+
+Loop qsc_keccak_incremental_squeeze.5:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1516 function qsc_keccak_incremental_squeeze
+
+Loop qsc_keccak_permute_p1600c.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 1669 function qsc_keccak_permute_p1600c
+
+Loop qsc_keccak_squeezeblocks.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 4109 function qsc_keccak_squeezeblocks
+
+Loop qsc_keccak_update.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 4163 function qsc_keccak_update
+
+Loop qsc_cshake_update.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 4621 function qsc_cshake_update
+
+Loop cleared.0:
+  file /home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c line 88 function cleared
+
+Loop qsc_intutils_are_equal8.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 21 function qsc_intutils_are_equal8
+
+Loop qsc_intutils_be8increment.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 42 function qsc_intutils_be8increment
+
+Loop qsc_intutils_be8increment_rfc3686.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 61 function qsc_intutils_be8increment_rfc3686
+
+Loop qsc_intutils_bit_reverse.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 165 function qsc_intutils_bit_reverse
+
+Loop qsc_intutils_calculate_exp.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 252 function qsc_intutils_calculate_exp
+
+Loop qsc_intutils_calculate_log.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 331 function qsc_intutils_calculate_log
+
+Loop qsc_intutils_calculate_log.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 337 function qsc_intutils_calculate_log
+
+Loop qsc_intutils_calculate_log.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 351 function qsc_intutils_calculate_log
+
+Loop qsc_intutils_calculate_sqrt.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 401 function qsc_intutils_calculate_sqrt
+
+Loop qsc_intutils_cmov.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 471 function qsc_intutils_cmov
+
+Loop qsc_intutils_expand_mask.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 484 function qsc_intutils_expand_mask
+
+Loop qsc_intutils_next_power_of_2.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 636 function qsc_intutils_next_power_of_2
+
+Loop qsc_intutils_hex_to_bin.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 545 function qsc_intutils_hex_to_bin
+
+Loop qsc_intutils_hex_to_bin_checked.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 599 function qsc_intutils_hex_to_bin_checked
+
+Loop qsc_intutils_hex_to_bin_checked.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 612 function qsc_intutils_hex_to_bin_checked
+
+Loop qsc_intutils_bin_to_hex.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 515 function qsc_intutils_bin_to_hex
+
+Loop qsc_intutils_le8increment.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 657 function qsc_intutils_le8increment
+
+Loop qsc_intutils_verify.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/intutils.c line 850 function qsc_intutils_verify
+
+Loop qsc_memutils_prefetch_l1.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 81 function qsc_memutils_prefetch_l1
+
+Loop qsc_memutils_prefetch_l2.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 117 function qsc_memutils_prefetch_l2
+
+Loop qsc_memutils_prefetch_l3.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 153 function qsc_memutils_prefetch_l3
+
+Loop qsc_memutils_clear.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 515 function qsc_memutils_clear
+
+Loop qsc_memutils_array_uniform.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 633 function qsc_memutils_array_uniform
+
+Loop qsc_memutils_are_equal.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 693 function qsc_memutils_are_equal
+
+Loop qsc_memutils_are_equal_128.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 728 function qsc_memutils_are_equal_128
+
+Loop qsc_memutils_are_equal_256.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 764 function qsc_memutils_are_equal_256
+
+Loop qsc_memutils_are_equal_512.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 805 function qsc_memutils_are_equal_512
+
+Loop qsc_memutils_clmulepi64_si256.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1150 function qsc_memutils_clmulepi64_si256
+
+Loop qsc_memutils_secure_erase.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1901 function qsc_memutils_secure_erase
+
+Loop qsc_memutils_xor.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1751 function qsc_memutils_xor
+
+Loop qsc_memutils_xorv.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1879 function qsc_memutils_xorv
+
+Loop qsc_memutils_zeroed.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 2027 function qsc_memutils_zeroed
+
+Loop rcs_bitslice_prepare_keys.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 944 function rcs_bitslice_prepare_keys
+
+Loop rcs_bitslice_prepare_keys.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 951 function rcs_bitslice_prepare_keys
+
+Loop rcs_bitslice_prepare_keys.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 942 function rcs_bitslice_prepare_keys
+
+Loop rcs_bitslice_shift_rows.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 973 function rcs_bitslice_shift_rows
+
+Loop rcs_bitslice_mix_columns.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1040 function rcs_bitslice_mix_columns
+
+Loop rcs_bitslice_mix_columns.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1047 function rcs_bitslice_mix_columns
+
+Loop rcs_transform_256_bitsliced.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1063 function rcs_transform_256_bitsliced
+
+Loop rcs_transform_256_bitsliced.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1071 function rcs_transform_256_bitsliced
+
+Loop rcs_transform_256_bitsliced.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1082 function rcs_transform_256_bitsliced
+
+Loop rcs_transform_256_bitsliced.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1076 function rcs_transform_256_bitsliced
+
+Loop rcs_transform_256_bitsliced.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1091 function rcs_transform_256_bitsliced
+
+Loop rcs_transform_256_bitsliced.5:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1098 function rcs_transform_256_bitsliced
+
+Loop rcs_ct_ortho64.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1121 function rcs_ct_ortho64
+
+Loop rcs_ct_ortho64.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1130 function rcs_ct_ortho64
+
+Loop rcs_ct_ortho64.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1144 function rcs_ct_ortho64
+
+Loop rcs_bitslice_shift_rows64.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1442 function rcs_bitslice_shift_rows64
+
+Loop rcs_bitslice_mix_columns64.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1493 function rcs_bitslice_mix_columns64
+
+Loop rcs_bitslice_mix_columns64.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1500 function rcs_bitslice_mix_columns64
+
+Loop rcs_transform_512_bitsliced.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1517 function rcs_transform_512_bitsliced
+
+Loop rcs_transform_512_bitsliced.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1527 function rcs_transform_512_bitsliced
+
+Loop rcs_transform_512_bitsliced.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1539 function rcs_transform_512_bitsliced
+
+Loop rcs_transform_512_bitsliced.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1533 function rcs_transform_512_bitsliced
+
+Loop rcs_transform_512_bitsliced.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1549 function rcs_transform_512_bitsliced
+
+Loop rcs_transform_512_bitsliced.5:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1557 function rcs_transform_512_bitsliced
+
+Loop rcs_ctr_transform.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1721 function rcs_ctr_transform
+
+Loop rcs_ctr_transform.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1713 function rcs_ctr_transform
+
+Loop rcs_ctr_transform.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1746 function rcs_ctr_transform
+
+Loop rcs_ctr_transform.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1735 function rcs_ctr_transform
+
+Loop rcs_ctr_transform.4:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1766 function rcs_ctr_transform
+
+Loop rcs_secure_expand.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1841 function rcs_secure_expand
+
+Loop rcs_secure_expand.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1862 function rcs_secure_expand
+
+Loop rcs_secure_expand.2:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1895 function rcs_secure_expand
+
+Loop rcs_secure_expand.3:
+  file /home/runner/work/QSC/QSC/Source/QSC/rcs.c line 1914 function rcs_secure_expand
+
+Loop keccak_left_encode.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 136 function keccak_left_encode
+
+Loop keccak_left_encode.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 143 function keccak_left_encode
+
+Loop keccak_right_encode.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 159 function keccak_right_encode
+
+Loop keccak_right_encode.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 166 function keccak_right_encode
+
+Loop keccak_oneshot.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 4191 function keccak_oneshot
+
+Loop keccak_oneshot.1:
+  file /home/runner/work/QSC/QSC/Source/QSC/sha3.c line 4207 function keccak_oneshot
+
+Loop memutils_clmulepi64.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1029 function memutils_clmulepi64
+
+Loop memutils_greater_bytes.0:
+  file /home/runner/work/QSC/QSC/Source/QSC/memutils.c line 1214 function memutils_greater_bytes
+

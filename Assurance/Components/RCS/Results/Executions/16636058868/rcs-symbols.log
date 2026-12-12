@@ -1,0 +1,512 @@
+Microsoft (R) COFF/PE Dumper Version 14.44.35230.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file rcs.obj
+
+File Type: COFF OBJECT
+
+COFF SYMBOL TABLE
+000 0104899E ABS    notype       Static       | @comp.id
+001 80010190 ABS    notype       Static       | @feat.00
+002 00000003 ABS    notype       Static       | @vol.md
+003 00000000 SECT1  notype       Static       | .drectve
+    Section length   2F, #relocs    0, #linenums    0, checksum        0
+005 00000000 SECT2  notype       Static       | .debug$S
+    Section length 1334, #relocs    4, #linenums    0, checksum        0
+007 00000000 SECT3  notype       Static       | .rdata
+    Section length   29, #relocs    0, #linenums    0, checksum 3D9B10FE
+009 00000000 SECT3  notype       Static       | rcs256_name
+00A 00000018 SECT3  notype       Static       | rcs512_name
+00B 00000000 SECT4  notype       Static       | .text$mn
+    Section length   61, #relocs    3, #linenums    0, checksum E410D284, selection    1 (pick no duplicates)
+00D 00000000 SECT5  notype       Static       | .debug$S
+    Section length  14C, #relocs    A, #linenums    0, checksum        0, selection    5 (pick associative Section 0x4)
+00F 00000000 SECT6  notype       Static       | .text$mn
+    Section length  226, #relocs   13, #linenums    0, checksum 9E3223D7, selection    1 (pick no duplicates)
+011 00000000 SECT7  notype       Static       | .debug$S
+    Section length  3E0, #relocs   1C, #linenums    0, checksum        0, selection    5 (pick associative Section 0x6)
+013 00000000 SECT8  notype       Static       | .text$mn
+    Section length  153, #relocs    6, #linenums    0, checksum A6DC4B26, selection    1 (pick no duplicates)
+015 00000000 SECT9  notype       Static       | .debug$S
+    Section length  260, #relocs   16, #linenums    0, checksum        0, selection    5 (pick associative Section 0x8)
+017 00000000 SECTA  notype       Static       | .text$mn
+    Section length  189, #relocs    6, #linenums    0, checksum 9213A767, selection    1 (pick no duplicates)
+019 00000000 SECTB  notype       Static       | .debug$S
+    Section length  2F0, #relocs   1E, #linenums    0, checksum        0, selection    5 (pick associative Section 0xA)
+01B 00000000 SECTC  notype       Static       | .text$mn
+    Section length   23, #relocs    1, #linenums    0, checksum 19C4506E, selection    1 (pick no duplicates)
+01D 00000000 SECTD  notype       Static       | .debug$S
+    Section length  130, #relocs    A, #linenums    0, checksum        0, selection    5 (pick associative Section 0xC)
+01F 00000000 SECTE  notype       Static       | .text$mn
+    Section length  204, #relocs   11, #linenums    0, checksum 6E40C1E5, selection    1 (pick no duplicates)
+021 00000000 SECTF  notype       Static       | .debug$S
+    Section length  364, #relocs   1A, #linenums    0, checksum        0, selection    5 (pick associative Section 0xE)
+023 00000000 SECT10 notype       Static       | .text$mn
+    Section length  398, #relocs    0, #linenums    0, checksum EA304A99, selection    2 (pick any)
+025 00000000 SECT11 notype       Static       | .debug$S
+    Section length  3C8, #relocs   10, #linenums    0, checksum        0, selection    5 (pick associative Section 0x10)
+027 00000000 SECT12 notype       Static       | .text$mn
+    Section length  38F, #relocs    0, #linenums    0, checksum 5E577FA7, selection    2 (pick any)
+029 00000000 SECT13 notype       Static       | .debug$S
+    Section length  3BC, #relocs   12, #linenums    0, checksum        0, selection    5 (pick associative Section 0x12)
+02B 00000000 SECT14 notype       Static       | .text$mn
+    Section length  3C7, #relocs    4, #linenums    0, checksum 701485B5, selection    1 (pick no duplicates)
+02D 00000000 SECT15 notype       Static       | .debug$S
+    Section length  658, #relocs   10, #linenums    0, checksum        0, selection    5 (pick associative Section 0x14)
+02F 00000000 SECT16 notype       Static       | .text$mn
+    Section length   15, #relocs    0, #linenums    0, checksum 72159993, selection    2 (pick any)
+031 00000000 SECT17 notype       Static       | .debug$S
+    Section length   D4, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x16)
+033 00000000 SECT18 notype       Static       | .text$mn
+    Section length   1F, #relocs    0, #linenums    0, checksum B9E610A2, selection    2 (pick any)
+035 00000000 SECT19 notype       Static       | .debug$S
+    Section length   D4, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x18)
+037 00000000 SECT1A notype       Static       | .text$mn
+    Section length   15, #relocs    0, #linenums    0, checksum 889D3A73, selection    2 (pick any)
+039 00000000 SECT1B notype       Static       | .debug$S
+    Section length   D4, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x1A)
+03B 00000000 SECT1C notype       Static       | .text$mn
+    Section length   22, #relocs    0, #linenums    0, checksum DDB573AC, selection    2 (pick any)
+03D 00000000 SECT1D notype       Static       | .debug$S
+    Section length   D8, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x1C)
+03F 00000000 SECT1E notype       Static       | .text$mn
+    Section length   16, #relocs    0, #linenums    0, checksum B7066FC4, selection    2 (pick any)
+041 00000000 SECT1F notype       Static       | .debug$S
+    Section length   D4, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x1E)
+043 00000000 SECT20 notype       Static       | .text$mn
+    Section length   23, #relocs    0, #linenums    0, checksum 7A5C9E5E, selection    2 (pick any)
+045 00000000 SECT21 notype       Static       | .debug$S
+    Section length   D4, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x20)
+047 00000000 SECT22 notype       Static       | .text$mn
+    Section length  105, #relocs    E, #linenums    0, checksum DFDD003A, selection    2 (pick any)
+049 00000000 SECT23 notype       Static       | .debug$S
+    Section length   DC, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x22)
+04B 00000000 SECT24 notype       Static       | .text$mn
+    Section length  21B, #relocs    7, #linenums    0, checksum 77EFBA4B, selection    2 (pick any)
+04D 00000000 SECT25 notype       Static       | .debug$S
+    Section length   DC, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x24)
+04F 00000000 SECT26 notype       Static       | .text$mn
+    Section length   35, #relocs    0, #linenums    0, checksum 9BD692BE, selection    2 (pick any)
+051 00000000 SECT27 notype       Static       | .debug$S
+    Section length  10C, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x26)
+053 00000000 SECT28 notype       Static       | .text$mn
+    Section length   48, #relocs    0, #linenums    0, checksum FCD471D5, selection    2 (pick any)
+055 00000000 SECT29 notype       Static       | .debug$S
+    Section length  130, #relocs    8, #linenums    0, checksum        0, selection    5 (pick associative Section 0x28)
+057 00000000 SECT2A notype       Static       | .text$mn
+    Section length  227, #relocs    0, #linenums    0, checksum C5E0DEAD, selection    2 (pick any)
+059 00000000 SECT2B notype       Static       | .debug$S
+    Section length  6A4, #relocs    8, #linenums    0, checksum        0, selection    5 (pick associative Section 0x2A)
+05B 00000000 SECT2C notype       Static       | .text$mn
+    Section length  151, #relocs    0, #linenums    0, checksum B66484CB, selection    2 (pick any)
+05D 00000000 SECT2D notype       Static       | .debug$S
+    Section length  200, #relocs   18, #linenums    0, checksum        0, selection    5 (pick associative Section 0x2C)
+05F 00000000 SECT2E notype       Static       | .text$mn
+    Section length  307, #relocs    0, #linenums    0, checksum 5685D2FA, selection    2 (pick any)
+061 00000000 SECT2F notype       Static       | .debug$S
+    Section length  D44, #relocs   C6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x2E)
+063 00000000 SECT30 notype       Static       | .text$mn
+    Section length  353, #relocs    0, #linenums    0, checksum E652E19C, selection    2 (pick any)
+065 00000000 SECT31 notype       Static       | .debug$S
+    Section length  DB4, #relocs   CE, #linenums    0, checksum        0, selection    5 (pick associative Section 0x30)
+067 00000000 SECT32 notype       Static       | .text$mn
+    Section length  582, #relocs   10, #linenums    0, checksum 48047B8A, selection    1 (pick no duplicates)
+069 00000000 SECT33 notype       Static       | .debug$S
+    Section length  50C, #relocs   2A, #linenums    0, checksum        0, selection    5 (pick associative Section 0x32)
+06B 00000000 SECT34 notype       Static       | .text$mn
+    Section length   A6, #relocs    5, #linenums    0, checksum 266552B9, selection    1 (pick no duplicates)
+06D 00000000 SECT35 notype       Static       | .debug$S
+    Section length  1A4, #relocs    E, #linenums    0, checksum        0, selection    5 (pick associative Section 0x34)
+06F 00000000 SECT36 notype       Static       | .text$mn
+    Section length   27, #relocs    1, #linenums    0, checksum EB5D7290, selection    1 (pick no duplicates)
+071 00000000 SECT37 notype       Static       | .debug$S
+    Section length  14C, #relocs    C, #linenums    0, checksum        0, selection    5 (pick associative Section 0x36)
+073 00000000 SECT38 notype       Static       | .text$mn
+    Section length  345, #relocs   1A, #linenums    0, checksum 8D09F82D, selection    1 (pick no duplicates)
+075 00000000 SECT39 notype       Static       | .debug$S
+    Section length  420, #relocs   1C, #linenums    0, checksum        0, selection    5 (pick associative Section 0x38)
+077 00000000 SECT3A notype       Static       | .text$mn
+    Section length   40, #relocs    0, #linenums    0, checksum FD7E5DF4, selection    1 (pick no duplicates)
+079 00000000 SECT3B notype       Static       | .debug$S
+    Section length   F0, #relocs    6, #linenums    0, checksum        0, selection    5 (pick associative Section 0x3A)
+07B 00000000 SECT3C notype       Static       | .text$mn
+    Section length   35, #relocs    0, #linenums    0, checksum 5E1DE992, selection    2 (pick any)
+07D 00000000 SECT3D notype       Static       | .debug$S
+    Section length  118, #relocs    8, #linenums    0, checksum        0, selection    5 (pick associative Section 0x3C)
+07F 00000000 SECT3E notype       Static       | .text$mn
+    Section length   37, #relocs    0, #linenums    0, checksum  70332F5, selection    2 (pick any)
+081 00000000 SECT3F notype       Static       | .debug$S
+    Section length  118, #relocs    8, #linenums    0, checksum        0, selection    5 (pick associative Section 0x3E)
+083 00000000 SECT40 notype       Static       | .text$mn
+    Section length   37, #relocs    0, #linenums    0, checksum  D5A0647, selection    2 (pick any)
+085 00000000 SECT41 notype       Static       | .debug$S
+    Section length  118, #relocs    8, #linenums    0, checksum        0, selection    5 (pick associative Section 0x40)
+087 00000000 SECT42 notype       Static       | .text$mn
+    Section length   4D, #relocs    0, #linenums    0, checksum 32F1FA62, selection    2 (pick any)
+089 00000000 SECT43 notype       Static       | .debug$S
+    Section length  1BC, #relocs   12, #linenums    0, checksum        0, selection    5 (pick associative Section 0x42)
+08B 00000000 SECT44 notype       Static       | .text$mn
+    Section length  590, #relocs   18, #linenums    0, checksum 8463B8EF, selection    1 (pick no duplicates)
+08D 00000000 SECT45 notype       Static       | .debug$S
+    Section length  4E0, #relocs   30, #linenums    0, checksum        0, selection    5 (pick associative Section 0x44)
+08F 00000000 SECT46 notype       Static       | .text$mn
+    Section length  A7D, #relocs   12, #linenums    0, checksum A3D107E4, selection    1 (pick no duplicates)
+091 00000000 SECT47 notype       Static       | .debug$S
+    Section length  4EC, #relocs   2C, #linenums    0, checksum        0, selection    5 (pick associative Section 0x46)
+093 00000000 SECT48 notype       Static       | .text$mn
+    Section length  13D, #relocs    4, #linenums    0, checksum  7A04CAE, selection    1 (pick no duplicates)
+095 00000000 SECT49 notype       Static       | .debug$S
+    Section length  260, #relocs   1A, #linenums    0, checksum        0, selection    5 (pick associative Section 0x48)
+097 00000000 UNDEF  notype ()    External     | qsc_keccak_dispose
+098 00000000 UNDEF  notype ()    External     | qsc_cshake_initialize
+099 00000000 UNDEF  notype ()    External     | qsc_cshake_squeezeblocks
+09A 00000000 UNDEF  notype ()    External     | qsc_kmac_update
+09B 00000000 UNDEF  notype ()    External     | qsc_kmac_finalize
+09C 00000000 UNDEF  notype ()    External     | qsc_kmac_initialize
+09D 00000000 SECT4  notype ()    External     | qsc_rcs_dispose
+09E 00000000 SECT8  notype ()    External     | qsc_rcs_initialize
+09F 00000000 SECTA  notype ()    External     | qsc_rcs_set_associated
+0A0 00000000 SECTC  notype ()    External     | qsc_rcs_store_nonce
+0A1 00000000 SECTE  notype ()    External     | qsc_rcs_transform
+0A2 00000000 SECT6  notype ()    External     | qsc_rcs_extended_transform
+0A3 00000000 UNDEF  notype ()    External     | qsc_intutils_be8to32
+0A4 00000000 UNDEF  notype ()    External     | qsc_intutils_be32to8
+0A5 00000000 UNDEF  notype ()    External     | qsc_intutils_le8increment
+0A6 00000000 UNDEF  notype ()    External     | qsc_intutils_le8to64
+0A7 00000000 UNDEF  notype ()    External     | qsc_intutils_le32to8
+0A8 00000000 UNDEF  notype ()    External     | qsc_intutils_le64to8
+0A9 00000000 UNDEF  notype ()    External     | qsc_intutils_verify
+0AA 00000000 UNDEF  notype ()    External     | qsc_memutils_copy
+0AB 00000000 UNDEF  notype ()    External     | qsc_memutils_secure_erase
+0AC 00000000 SECT42 notype ()    Static       | rcs_swapn
+0AD 00000000 SECT3C notype ()    Static       | rcs_swap2
+0AE 00000000 SECT3E notype ()    Static       | rcs_swap4
+0AF 00000000 SECT40 notype ()    Static       | rcs_swap8
+0B0 00000000 SECT2A notype ()    Static       | rcs_ct_ortho
+0B1 00000000 SECT2E notype ()    Static       | rcs_ct_sbox
+0B2 00000000 SECT14 notype ()    Static       | rcs_bitslice_prepare_keys
+0B3 00000000 SECT22 notype ()    Static       | rcs_bitslice_shift_rows
+0B4 00000000 SECT1A notype ()    Static       | rcs_bitslice_rotate_right
+0B5 00000000 SECT16 notype ()    Static       | rcs_bitslice_rotate_left
+0B6 00000000 SECT1E notype ()    Static       | rcs_bitslice_rotate_two
+0B7 00000000 SECT26 notype ()    Static       | rcs_bitslice_xtime
+0B8 00000000 SECT10 notype ()    Static       | rcs_bitslice_mix_columns
+0B9 00000000 SECT44 notype ()    Static       | rcs_transform_256_bitsliced
+0BA 00000000 SECT2C notype ()    Static       | rcs_ct_ortho64
+0BB 00000000 SECT30 notype ()    Static       | rcs_ct_sbox64
+0BC 00000000 SECT24 notype ()    Static       | rcs_bitslice_shift_rows64
+0BD 00000000 SECT1C notype ()    Static       | rcs_bitslice_rotate_right64
+0BE 00000000 SECT18 notype ()    Static       | rcs_bitslice_rotate_left64
+0BF 00000000 SECT20 notype ()    Static       | rcs_bitslice_rotate_two64
+0C0 00000000 SECT28 notype ()    Static       | rcs_bitslice_xtime64
+0C1 00000000 SECT12 notype ()    Static       | rcs_bitslice_mix_columns64
+0C2 00000000 SECT46 notype ()    Static       | rcs_transform_512_bitsliced
+0C3 00000000 SECT32 notype ()    Static       | rcs_ctr_transform
+0C4 00000000 SECT34 notype ()    Static       | rcs_mac_finalize
+0C5 00000000 SECT36 notype ()    Static       | rcs_mac_update
+0C6 00000000 SECT38 notype ()    Static       | rcs_secure_expand
+0C7 00000000 SECT3A notype ()    Static       | rcs_state_valid
+0C8 00000000 SECT48 notype ()    Static       | rcs_transform_valid
+0C9 00000000 UNDEF  notype ()    External     | __GSHandlerCheck
+0CA 00000000 UNDEF  notype ()    External     | __security_check_cookie
+0CB 00000000 UNDEF  notype ()    External     | memset
+0CC 00000000 SECT4  notype       Label        | $LN7
+0CD 00000000 SECT8  notype       Label        | $LN27
+0CE 00000000 SECTA  notype       Label        | $LN40
+0CF 00000000 SECTE  notype       Label        | $LN41
+0D0 00000000 SECT6  notype       Label        | $LN44
+0D1 00000000 SECT4A notype       Static       | .xdata
+    Section length    8, #relocs    0, #linenums    0, checksum 1DC3B86B, selection    5 (pick associative Section 0x4)
+0D3 00000000 SECT4A notype       Static       | $unwind$qsc_rcs_dispose
+0D4 00000000 SECT4B notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 1C41A025, selection    5 (pick associative Section 0x4)
+0D6 00000000 SECT4B notype       Static       | $pdata$qsc_rcs_dispose
+0D7 00000000 SECT4C notype       Static       | .xdata
+    Section length   10, #relocs    0, #linenums    0, checksum 2E7B8F3F, selection    5 (pick associative Section 0x8)
+0D9 00000000 SECT4C notype       Static       | $unwind$qsc_rcs_initialize
+0DA 00000000 SECT4D notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum AF5E2A9E, selection    5 (pick associative Section 0x8)
+0DC 00000000 SECT4D notype       Static       | $pdata$qsc_rcs_initialize
+0DD 00000000 SECT4E notype       Static       | .xdata
+    Section length   14, #relocs    3, #linenums    0, checksum A14211CA, selection    5 (pick associative Section 0x8)
+0DF 00000000 SECT4E notype       Static       | $chain$0$qsc_rcs_initialize
+0E0 00000000 SECT4F notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum BC18DCAB, selection    5 (pick associative Section 0x8)
+0E2 00000000 SECT4F notype       Static       | $pdata$0$qsc_rcs_initialize
+0E3 00000000 SECT50 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 1609C072, selection    5 (pick associative Section 0x8)
+0E5 00000000 SECT50 notype       Static       | $chain$1$qsc_rcs_initialize
+0E6 00000000 SECT51 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum F382D435, selection    5 (pick associative Section 0x8)
+0E8 00000000 SECT51 notype       Static       | $pdata$1$qsc_rcs_initialize
+0E9 00000000 SECT52 notype       Static       | .xdata
+    Section length   14, #relocs    3, #linenums    0, checksum E5914166, selection    5 (pick associative Section 0x8)
+0EB 00000000 SECT52 notype       Static       | $chain$2$qsc_rcs_initialize
+0EC 00000000 SECT53 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum C141B91E, selection    5 (pick associative Section 0x8)
+0EE 00000000 SECT53 notype       Static       | $pdata$2$qsc_rcs_initialize
+0EF 00000000 SECT54 notype       Static       | .xdata
+    Section length    C, #relocs    0, #linenums    0, checksum 192A3C0C, selection    5 (pick associative Section 0xA)
+0F1 00000000 SECT54 notype       Static       | $unwind$qsc_rcs_set_associated
+0F2 00000000 SECT55 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3E9E3656, selection    5 (pick associative Section 0xA)
+0F4 00000000 SECT55 notype       Static       | $pdata$qsc_rcs_set_associated
+0F5 00000000 SECT56 notype       Static       | .xdata
+    Section length   18, #relocs    3, #linenums    0, checksum ED8F9CDD, selection    5 (pick associative Section 0xA)
+0F7 00000000 SECT56 notype       Static       | $chain$1$qsc_rcs_set_associated
+0F8 00000000 SECT57 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 49602FE1, selection    5 (pick associative Section 0xA)
+0FA 00000000 SECT57 notype       Static       | $pdata$1$qsc_rcs_set_associated
+0FB 00000000 SECT58 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 87C9DCBA, selection    5 (pick associative Section 0xA)
+0FD 00000000 SECT58 notype       Static       | $chain$2$qsc_rcs_set_associated
+0FE 00000000 SECT59 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3341F2F2, selection    5 (pick associative Section 0xA)
+100 00000000 SECT59 notype       Static       | $pdata$2$qsc_rcs_set_associated
+101 00000000 SECT5A notype       Static       | .xdata
+    Section length   1C, #relocs    3, #linenums    0, checksum 4348F38B, selection    5 (pick associative Section 0xA)
+103 00000000 SECT5A notype       Static       | $chain$4$qsc_rcs_set_associated
+104 00000000 SECT5B notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 270E77C4, selection    5 (pick associative Section 0xA)
+106 00000000 SECT5B notype       Static       | $pdata$4$qsc_rcs_set_associated
+107 00000000 SECT5C notype       Static       | .xdata
+    Section length   1C, #relocs    1, #linenums    0, checksum AE5DC706, selection    5 (pick associative Section 0xE)
+109 00000000 SECT5C notype       Static       | $unwind$qsc_rcs_transform
+10A 00000000 SECT5D notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum EE7596ED, selection    5 (pick associative Section 0xE)
+10C 00000000 SECT5D notype       Static       | $pdata$qsc_rcs_transform
+10D 00000000 SECT5E notype       Static       | .xdata
+    Section length   1C, #relocs    3, #linenums    0, checksum 7BE31F88, selection    5 (pick associative Section 0xE)
+10F 00000000 SECT5E notype       Static       | $chain$2$qsc_rcs_transform
+110 00000000 SECT5F notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum D7DC977D, selection    5 (pick associative Section 0xE)
+112 00000000 SECT5F notype       Static       | $pdata$2$qsc_rcs_transform
+113 00000000 SECT60 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 57227C01, selection    5 (pick associative Section 0xE)
+115 00000000 SECT60 notype       Static       | $chain$3$qsc_rcs_transform
+116 00000000 SECT61 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 9A4D2944, selection    5 (pick associative Section 0xE)
+118 00000000 SECT61 notype       Static       | $pdata$3$qsc_rcs_transform
+119 00000000 SECT62 notype       Static       | .xdata
+    Section length   1C, #relocs    3, #linenums    0, checksum C1836081, selection    5 (pick associative Section 0xE)
+11B 00000000 SECT62 notype       Static       | $chain$4$qsc_rcs_transform
+11C 00000000 SECT63 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 348E64E5, selection    5 (pick associative Section 0xE)
+11E 00000000 SECT63 notype       Static       | $pdata$4$qsc_rcs_transform
+11F 00000000 SECT64 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 57227C01, selection    5 (pick associative Section 0xE)
+121 00000000 SECT64 notype       Static       | $chain$5$qsc_rcs_transform
+122 00000000 SECT65 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum E7448A09, selection    5 (pick associative Section 0xE)
+124 00000000 SECT65 notype       Static       | $pdata$5$qsc_rcs_transform
+125 00000000 SECT66 notype       Static       | .xdata
+    Section length   18, #relocs    1, #linenums    0, checksum 161AEABC, selection    5 (pick associative Section 0x6)
+127 00000000 SECT66 notype       Static       | $unwind$qsc_rcs_extended_transform
+128 00000000 SECT67 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 37558441, selection    5 (pick associative Section 0x6)
+12A 00000000 SECT67 notype       Static       | $pdata$qsc_rcs_extended_transform
+12B 00000000 SECT68 notype       Static       | .xdata
+    Section length   18, #relocs    3, #linenums    0, checksum DA08C2EA, selection    5 (pick associative Section 0x6)
+12D 00000000 SECT68 notype       Static       | $chain$1$qsc_rcs_extended_transform
+12E 00000000 SECT69 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 18E48806, selection    5 (pick associative Section 0x6)
+130 00000000 SECT69 notype       Static       | $pdata$1$qsc_rcs_extended_transform
+131 00000000 SECT6A notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 8E026EAD, selection    5 (pick associative Section 0x6)
+133 00000000 SECT6A notype       Static       | $chain$2$qsc_rcs_extended_transform
+134 00000000 SECT6B notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 29BC7902, selection    5 (pick associative Section 0x6)
+136 00000000 SECT6B notype       Static       | $pdata$2$qsc_rcs_extended_transform
+137 00000000 SECT6C notype       Static       | .xdata
+    Section length   18, #relocs    3, #linenums    0, checksum 1A6B2F0D, selection    5 (pick associative Section 0x6)
+139 00000000 SECT6C notype       Static       | $chain$3$qsc_rcs_extended_transform
+13A 00000000 SECT6D notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 528AA20F, selection    5 (pick associative Section 0x6)
+13C 00000000 SECT6D notype       Static       | $pdata$3$qsc_rcs_extended_transform
+13D 00000000 SECT6E notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 8E026EAD, selection    5 (pick associative Section 0x6)
+13F 00000000 SECT6E notype       Static       | $chain$4$qsc_rcs_extended_transform
+140 00000000 SECT6F notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 625D2F2B, selection    5 (pick associative Section 0x6)
+142 00000000 SECT6F notype       Static       | $pdata$4$qsc_rcs_extended_transform
+143 00000000 SECT70 notype       Static       | .xdata
+    Section length   10, #relocs    0, #linenums    0, checksum 7B2C45B3, selection    5 (pick associative Section 0x42)
+145 00000000 SECT70 notype       Static       | $unwind$rcs_swapn
+146 00000000 SECT71 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum B298D73C, selection    5 (pick associative Section 0x42)
+148 00000000 SECT71 notype       Static       | $pdata$rcs_swapn
+149 00000000 SECT72 notype       Static       | .xdata
+    Section length   18, #relocs    0, #linenums    0, checksum  E6ADA97, selection    5 (pick associative Section 0x2A)
+14B 00000000 SECT72 notype       Static       | $unwind$rcs_ct_ortho
+14C 00000000 SECT73 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 642C7A66, selection    5 (pick associative Section 0x2A)
+14E 00000000 SECT73 notype       Static       | $pdata$rcs_ct_ortho
+14F 00000000 SECT74 notype       Static       | .xdata
+    Section length   18, #relocs    0, #linenums    0, checksum B3B26244, selection    5 (pick associative Section 0x2E)
+151 00000000 SECT74 notype       Static       | $unwind$rcs_ct_sbox
+152 00000000 SECT75 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3B2D1384, selection    5 (pick associative Section 0x2E)
+154 00000000 SECT75 notype       Static       | $pdata$rcs_ct_sbox
+155 00000000 SECT76 notype       Static       | .xdata
+    Section length   20, #relocs    1, #linenums    0, checksum  1D5392E, selection    5 (pick associative Section 0x14)
+157 00000000 SECT76 notype       Static       | $unwind$rcs_bitslice_prepare_keys
+158 00000000 SECT77 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 418B54B3, selection    5 (pick associative Section 0x14)
+15A 00000000 SECT77 notype       Static       | $pdata$rcs_bitslice_prepare_keys
+15B 00000000 SECT78 notype       Static       | .xdata
+    Section length   18, #relocs    0, #linenums    0, checksum F8BFD936, selection    5 (pick associative Section 0x10)
+15D 00000000 SECT78 notype       Static       | $unwind$rcs_bitslice_mix_columns
+15E 00000000 SECT79 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum CD8DB5D9, selection    5 (pick associative Section 0x10)
+160 00000000 SECT79 notype       Static       | $pdata$rcs_bitslice_mix_columns
+161 00000000 SECT7A notype       Static       | .xdata
+    Section length   30, #relocs    1, #linenums    0, checksum D1E78415, selection    5 (pick associative Section 0x44)
+163 00000000 SECT7A notype       Static       | $unwind$rcs_transform_256_bitsliced
+164 00000000 SECT7B notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 36304AFB, selection    5 (pick associative Section 0x44)
+166 00000000 SECT7B notype       Static       | $pdata$rcs_transform_256_bitsliced
+167 00000000 SECT7C notype       Static       | .xdata
+    Section length   1C, #relocs    3, #linenums    0, checksum 871B606D, selection    5 (pick associative Section 0x44)
+169 00000000 SECT7C notype       Static       | $chain$2$rcs_transform_256_bitsliced
+16A 00000000 SECT7D notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 9A41D9AE, selection    5 (pick associative Section 0x44)
+16C 00000000 SECT7D notype       Static       | $pdata$2$rcs_transform_256_bitsliced
+16D 00000000 SECT7E notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 8F67A017, selection    5 (pick associative Section 0x44)
+16F 00000000 SECT7E notype       Static       | $chain$3$rcs_transform_256_bitsliced
+170 00000000 SECT7F notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum C38D9761, selection    5 (pick associative Section 0x44)
+172 00000000 SECT7F notype       Static       | $pdata$3$rcs_transform_256_bitsliced
+173 00000000 SECT80 notype       Static       | .xdata
+    Section length    C, #relocs    0, #linenums    0, checksum B9697155, selection    5 (pick associative Section 0x2C)
+175 00000000 SECT80 notype       Static       | $unwind$rcs_ct_ortho64
+176 00000000 SECT81 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3FFBF8EC, selection    5 (pick associative Section 0x2C)
+178 00000000 SECT81 notype       Static       | $pdata$rcs_ct_ortho64
+179 00000000 SECT82 notype       Static       | .xdata
+    Section length   18, #relocs    0, #linenums    0, checksum 521338B5, selection    5 (pick associative Section 0x30)
+17B 00000000 SECT82 notype       Static       | $unwind$rcs_ct_sbox64
+17C 00000000 SECT83 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum EA41EEB8, selection    5 (pick associative Section 0x30)
+17E 00000000 SECT83 notype       Static       | $pdata$rcs_ct_sbox64
+17F 00000000 SECT84 notype       Static       | .xdata
+    Section length   1C, #relocs    0, #linenums    0, checksum B82301CD, selection    5 (pick associative Section 0x24)
+181 00000000 SECT84 notype       Static       | $unwind$rcs_bitslice_shift_rows64
+182 00000000 SECT85 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum B64E3C54, selection    5 (pick associative Section 0x24)
+184 00000000 SECT85 notype       Static       | $pdata$rcs_bitslice_shift_rows64
+185 00000000 SECT86 notype       Static       | .xdata
+    Section length   14, #relocs    0, #linenums    0, checksum 501DDCFF, selection    5 (pick associative Section 0x12)
+187 00000000 SECT86 notype       Static       | $unwind$rcs_bitslice_mix_columns64
+188 00000000 SECT87 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum BBF38DEB, selection    5 (pick associative Section 0x12)
+18A 00000000 SECT87 notype       Static       | $pdata$rcs_bitslice_mix_columns64
+18B 00000000 SECT88 notype       Static       | .xdata
+    Section length   1C, #relocs    1, #linenums    0, checksum 9A3ACCAE, selection    5 (pick associative Section 0x46)
+18D 00000000 SECT88 notype       Static       | $unwind$rcs_transform_512_bitsliced
+18E 00000000 SECT89 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 54014681, selection    5 (pick associative Section 0x46)
+190 00000000 SECT89 notype       Static       | $pdata$rcs_transform_512_bitsliced
+191 00000000 SECT8A notype       Static       | .xdata
+    Section length   30, #relocs    3, #linenums    0, checksum 4DEFEDEB, selection    5 (pick associative Section 0x46)
+193 00000000 SECT8A notype       Static       | $chain$7$rcs_transform_512_bitsliced
+194 00000000 SECT8B notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum D36DBD73, selection    5 (pick associative Section 0x46)
+196 00000000 SECT8B notype       Static       | $pdata$7$rcs_transform_512_bitsliced
+197 00000000 SECT8C notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum ED56AC6D, selection    5 (pick associative Section 0x46)
+199 00000000 SECT8C notype       Static       | $chain$8$rcs_transform_512_bitsliced
+19A 00000000 SECT8D notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 56255013, selection    5 (pick associative Section 0x46)
+19C 00000000 SECT8D notype       Static       | $pdata$8$rcs_transform_512_bitsliced
+19D 00000000 SECT8E notype       Static       | .xdata
+    Section length   14, #relocs    1, #linenums    0, checksum 5ACE0F92, selection    5 (pick associative Section 0x32)
+19F 00000000 SECT8E notype       Static       | $unwind$rcs_ctr_transform
+1A0 00000000 SECT8F notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 77F965B5, selection    5 (pick associative Section 0x32)
+1A2 00000000 SECT8F notype       Static       | $pdata$rcs_ctr_transform
+1A3 00000000 SECT90 notype       Static       | .xdata
+    Section length   28, #relocs    3, #linenums    0, checksum 91AAF563, selection    5 (pick associative Section 0x32)
+1A5 00000000 SECT90 notype       Static       | $chain$5$rcs_ctr_transform
+1A6 00000000 SECT91 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 3C948CD2, selection    5 (pick associative Section 0x32)
+1A8 00000000 SECT91 notype       Static       | $pdata$5$rcs_ctr_transform
+1A9 00000000 SECT92 notype       Static       | .xdata
+    Section length   14, #relocs    3, #linenums    0, checksum 5851F932, selection    5 (pick associative Section 0x32)
+1AB 00000000 SECT92 notype       Static       | $chain$6$rcs_ctr_transform
+1AC 00000000 SECT93 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 53A693F4, selection    5 (pick associative Section 0x32)
+1AE 00000000 SECT93 notype       Static       | $pdata$6$rcs_ctr_transform
+1AF 00000000 SECT94 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum 85C3663E, selection    5 (pick associative Section 0x32)
+1B1 00000000 SECT94 notype       Static       | $chain$7$rcs_ctr_transform
+1B2 00000000 SECT95 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 4AF6800E, selection    5 (pick associative Section 0x32)
+1B4 00000000 SECT95 notype       Static       | $pdata$7$rcs_ctr_transform
+1B5 00000000 SECT96 notype       Static       | .xdata
+    Section length   10, #relocs    3, #linenums    0, checksum CEAE8F59, selection    5 (pick associative Section 0x32)
+1B7 00000000 SECT96 notype       Static       | $chain$8$rcs_ctr_transform
+1B8 00000000 SECT97 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum E8255ED3, selection    5 (pick associative Section 0x32)
+1BA 00000000 SECT97 notype       Static       | $pdata$8$rcs_ctr_transform
+1BB 00000000 SECT98 notype       Static       | .xdata
+    Section length   18, #relocs    1, #linenums    0, checksum  CEBA9E0, selection    5 (pick associative Section 0x34)
+1BD 00000000 SECT98 notype       Static       | $unwind$rcs_mac_finalize
+1BE 00000000 SECT99 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 6C22EE0B, selection    5 (pick associative Section 0x34)
+1C0 00000000 SECT99 notype       Static       | $pdata$rcs_mac_finalize
+1C1 00000000 SECT9A notype       Static       | .xdata
+    Section length   2C, #relocs    1, #linenums    0, checksum E396E069, selection    5 (pick associative Section 0x38)
+1C3 00000000 SECT9A notype       Static       | $unwind$rcs_secure_expand
+1C4 00000000 SECT9B notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 5095D614, selection    5 (pick associative Section 0x38)
+1C6 00000000 SECT9B notype       Static       | $pdata$rcs_secure_expand
+1C7 00000000 SECT9C notype       Static       | .xdata
+    Section length   18, #relocs    0, #linenums    0, checksum 4D92FE4F, selection    5 (pick associative Section 0x48)
+1C9 00000000 SECT9C notype       Static       | $unwind$rcs_transform_valid
+1CA 00000000 SECT9D notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum B8BF4D18, selection    5 (pick associative Section 0x48)
+1CC 00000000 SECT9D notype       Static       | $pdata$rcs_transform_valid
+1CD 00000000 UNDEF  notype       External     | __security_cookie
+1CE 00000000 SECT9E notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum 83B7740A, selection    2 (pick any)
+1D0 00000000 SECT9E notype       External     | __xmm@00000002000000020000000200000002
+1D1 00000000 SECT9F notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum B968AFA1, selection    2 (pick any)
+1D3 00000000 SECT9F notype       External     | __xmm@00000444000004440000044400000444
+1D4 00000000 SECTA0 notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum CB74BA07, selection    2 (pick any)
+1D6 00000000 SECTA0 notype       External     | __xmm@08888000088880000888800008888000
+1D7 00000000 SECTA1 notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum 84727C0D, selection    2 (pick any)
+1D9 00000000 SECTA1 notype       External     | __xmm@11111111111111111111111111111111
+1DA 00000000 SECTA2 notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum 50228A51, selection    2 (pick any)
+1DC 00000000 SECTA2 notype       External     | __xmm@22222220222222202222222022222220
+1DD 00000000 SECTA3 notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum C5325556, selection    2 (pick any)
+1DF 00000000 SECTA3 notype       External     | __xmm@44444000444440004444400044444000
+1E0 00000000 SECTA4 notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum EFCBA4F5, selection    2 (pick any)
+1E2 00000000 SECTA4 notype       External     | __xmm@ffff888800008888ffff888800008888
+1E3 00000000 SECTA5 notype       Static       | .rdata
+    Section length   10, #relocs    0, #linenums    0, checksum C30DAC42, selection    2 (pick any)
+1E5 00000000 SECTA5 notype       External     | __xmm@ffff8888ffff8888ffff8888ffff8888
+1E6 00000000 SECTA6 notype       Static       | .debug$T
+    Section length 1578, #relocs    0, #linenums    0, checksum        0
+1E8 00000000 SECTA7 notype       Static       | .chks64
+    Section length  538, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0xF33 bytes
+
+  Summary
+
+         538 .chks64
+        7AE8 .debug$S
+        1578 .debug$T
+          2F .drectve
+         1F8 .pdata
+          A9 .rdata
+        3C99 .text$mn
+         3CC .xdata

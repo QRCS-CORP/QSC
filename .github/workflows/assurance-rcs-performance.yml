@@ -1,0 +1,85 @@
+name: QSA-04B RCS performance and platform qualification
+on:
+  push:
+    branches: ['assurance/qsa-04-rcs']
+    paths:
+      - '.github/workflows/assurance-rcs-performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: vaes512, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: vaes512, profile: extended, os: ubuntu-24.04}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Linux compiler and tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute Linux qualification
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 Assurance/Components/RCS/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa04"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/RCS/Runners/qualify.py msvc scalar '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa04"
+          exit $LASTEXITCODE
+      - name: Retain primary qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04/
+          if-no-files-found: warn
+  performance:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    name: 'Performance GCC ${{ matrix.backend }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, os: ubuntu-24.04}
+          - {backend: aesni, os: ubuntu-24.04}
+          - {backend: vaes256, os: ubuntu-24.04}
+          - {backend: vaes512, os: ubuntu-24.04}
+          - {backend: arm, os: ubuntu-24.04-arm}
+          - {backend: arm-preconvert, os: ubuntu-24.04-arm}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision GCC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14
+      - name: Record public-fixture performance
+        run: /usr/bin/python3 Assurance/Components/RCS/Runners/performance.py '${{ matrix.backend }}' "$RUNNER_TEMP/qsa04-performance"
+      - name: Retain measurement evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-performance-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa04-performance/
+          if-no-files-found: warn

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "assurance_commit": "c91f29ad7e61e30d02f3ccb7c582ca8357ae656c",
+  "workflow_run_id": "48728017571",
+  "workflow_run_attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "compiler": "gcc-14",
+  "backend": "vaes512",
+  "status": "unsupported_runner_cpu",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "6b9f223b84b0614557d4051892786a0fcdbaa914",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "source-check.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [],
+  "error": "Requested CPU features unavailable",
+  "artifacts": {
+    "cpuinfo.log": "77c66b5db14e04a50c8cd3e295a6fe4fcd3a01fd8b571f27dbdeef7313e5159e",
+    "source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

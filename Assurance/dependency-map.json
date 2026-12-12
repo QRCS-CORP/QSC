@@ -37,6 +37,67 @@
       "property": "Underlying KDF/MAC implementation",
       "record": null,
       "condition": "HBA-specific verification retained; standalone SHA2/HMAC/HKDF campaign not accepted in this package."
+    },
+    {
+      "subject": "RCS",
+      "upstream": "SHA3",
+      "property": "Shared Keccak-f[1600] implementation",
+      "record": "Components/SHA3/Results/claims.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Matching source blobs where inspected; match exact rate, compiler, configuration and relevant binary/model assumptions before inheritance. Stateful composition requires its own proof.",
+      "status": "source_identity_reconciled_claim_inheritance_conditional"
+    },
+    {
+      "subject": "RCS",
+      "upstream": "CSHAKE",
+      "property": "Round-key and MAC-key derivation",
+      "record": "Components/CSHAKE/Results/claims.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Matching source blobs where inspected; match exact rate, compiler, configuration and relevant binary/model assumptions before inheritance. Stateful composition requires its own proof.",
+      "status": "source_identity_reconciled_claim_inheritance_conditional"
+    },
+    {
+      "subject": "RCS",
+      "upstream": "KMAC",
+      "property": "Authentication implementation and state semantics",
+      "record": "Components/KMAC/Results/claims.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Matching source blobs where inspected; match exact rate, compiler, configuration and relevant binary/model assumptions before inheritance. Stateful composition requires its own proof.",
+      "status": "source_identity_reconciled_claim_inheritance_conditional"
+    },
+    {
+      "subject": "RCS",
+      "upstream": "Utilities",
+      "property": "Integer accounting, secure erasure and configuration contracts",
+      "record": null,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "upstream_source_commit": null,
+      "condition": "Matching source blobs where inspected; match exact rate, compiler, configuration and relevant binary/model assumptions before inheritance. Stateful composition requires its own proof.",
+      "status": "upstream_qualification_not_accepted"
     }
-  ]
+  ],
+  "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",
+  "rcs_master_source_reconciliation": {
+    "checked_master": "1a84e4d21b39bca680b08a7ce67c4ed185c7426b",
+    "tested_baseline": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+    "prior_baseline": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "matched_paths": [
+      "Source/QSC/rcs.c",
+      "Source/QSC/rcs.h",
+      "Source/QSC/sha3.c",
+      "Source/QSC/sha3.h",
+      "Source/QSC/intutils.c",
+      "Source/QSC/intutils.h",
+      "Source/QSC/memutils.c",
+      "Source/QSC/memutils.h",
+      "Source/QSC/qsccommon.h",
+      "Source/QSC/intrinsics.h",
+      "Source/QSC/cpuidex.c",
+      "Source/QSC/cpuidex.h"
+    ],
+    "disposition": "12 inspected source/dependency Git blobs identical across all three revisions; complete build and claim inheritance remain configuration-conditional."
+  }
 }

@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "component": "RCS",
+  "profile": "Assurance/Components/RCS/Configurations/formal-profile.json",
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/RCS/Harness/rcs_ct.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 1000000,
+    "timeout": 600,
+    "verification_scope": "Selected scalar fixed-length RCS authenticated encryption and disposal, symbolic key/message/AAD bytes, public zero nonce; concrete public ABI and runtime model. No blanket constant-time claim.",
+    "tests": [
+      [
+        "QSA-RCS-BINSEC-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSA-RCS-BINSEC-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSA-RCS-BINSEC-001",
+        "qsa_ct_rcs256",
+        "secure"
+      ],
+      [
+        "QSA-RCS-BINSEC-002",
+        "qsa_ct_rcs512",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+    },
+    "forbidden_dispatch_substrings": [
+      "_rtm"
+    ]
+  }
+}

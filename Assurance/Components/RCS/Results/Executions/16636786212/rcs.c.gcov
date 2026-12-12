@@ -1,0 +1,2634 @@
+        -:    0:Source:/home/runner/work/QSC/QSC/Source/QSC/rcs.c
+        -:    0:Graph:closeout-rcs.gcno
+        -:    0:Data:closeout-rcs.gcda
+        -:    0:Runs:1
+        -:    1:#include "rcs.h"
+        -:    2:#include "intutils.h"
+        -:    3:#include "memutils.h"
+        -:    4:
+        -:    5:/* \cond DOXYGEN_NO_DOCUMENT */
+        -:    6:
+        -:    7:/* Build profile: 14/21 Rijndael-256 rounds by default, or 22/30 when
+        -:    8: * QSC_RCS_EXTENDED_ROUND_COUNTS is selected in rcs.h. Both profiles use
+        -:    9: * the standard 24-round Keccak/KMAC implementation. */
+        -:   10:#if defined(QSC_RCS_EXTENDED_ROUND_COUNTS)
+        -:   11:#	define RCS256_ROUND_COUNT 22U
+        -:   12:#	define RCS512_ROUND_COUNT 30U
+        -:   13:#else
+        -:   14:#	define RCS256_ROUND_COUNT 14U
+        -:   15:#	define RCS512_ROUND_COUNT 21U
+        -:   16:#endif
+        -:   17:
+        -:   18:/*!
+        -:   19:\def RCS_ROUNDKEY_ELEMENT_SIZE
+        -:   20:* The round key element size in bytes.
+        -:   21:*/
+        -:   22:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+        -:   23:#	define RCS_ROUNDKEY_ELEMENT_SIZE 16U
+        -:   24:#	define RCS_AVX512_BLOCK 64U
+        -:   25:#else
+        -:   26:#	define RCS_ROUNDKEY_ELEMENT_SIZE 4U
+        -:   27:#	define RCS_PREFETCH_TABLES
+        -:   28:#endif
+        -:   29:
+        -:   30:/*!
+        -:   31:\def RCS256_ROUNDKEY_SIZE
+        -:   32:* The size of the RCS-256 internal round-key array in bytes.
+        -:   33:* Use this macro to define the size of the round-key array in an qsc_rcs_state struct.
+        -:   34:*/
+        -:   35:#define RCS256_ROUNDKEY_SIZE ((RCS256_ROUND_COUNT + 1U) * (QSC_RCS_BLOCK_SIZE / RCS_ROUNDKEY_ELEMENT_SIZE))
+        -:   36:
+        -:   37:/*!
+        -:   38:\def RCS512_ROUNDKEY_SIZE
+        -:   39:* The size of the RCS-512 internal round-key array in bytes.
+        -:   40:* Use this macro to define the size of the round-key array in an qsc_rcs_state struct.
+        -:   41:*/
+        -:   42:#define RCS512_ROUNDKEY_SIZE ((RCS512_ROUND_COUNT + 1U) * (QSC_RCS_BLOCK_SIZE / RCS_ROUNDKEY_ELEMENT_SIZE))
+        -:   43:
+        -:   44:/*!
+        -:   45:\def RCS256_MKEY_LENGTH
+        -:   46:* The size of the hba-rhx256 mac key array
+        -:   47:*/
+        -:   48:#define RCS256_MKEY_LENGTH 32U
+        -:   49:
+        -:   50:/*!
+        -:   51:\def RCS512_MKEY_LENGTH
+        -:   52:* The size of the hba-rhx512 mac key array
+        -:   53:*/
+        -:   54:#define RCS512_MKEY_LENGTH 64U
+        -:   55:
+        -:   56:/*!
+        -:   57:\def RCS_NAME_LENGTH
+        -:   58:* The HBA implementation specific name array length.
+        -:   59:*/
+        -:   60:#if defined(QSC_RCS_AUTHENTICATED)
+        -:   61:#define RCS_NAME_LENGTH 17U
+        -:   62:#else
+        -:   63:#define RCS_NAME_LENGTH 13U
+        -:   64:#endif
+        -:   65:
+        -:   66:/*!
+        -:   67:\def RCS_INFO_DEFLEN
+        -:   68:* The size in bytes of the internal default information string.
+        -:   69:*/
+        -:   70:#define RCS_INFO_DEFLEN 9U
+        -:   71:
+        -:   72:#if defined(QSC_RCS_AUTHENTICATED)
+        -:   73:
+        -:   74:static const uint8_t rcs256_name[RCS_NAME_LENGTH] =
+        -:   75:{
+        -:   76:	0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x52U, 0x43U, 0x53U, 0x4BU, 0x32U, 0x35U, 0x36U
+        -:   77:};
+        -:   78:
+        -:   79:static const uint8_t rcs512_name[RCS_NAME_LENGTH] =
+        -:   80:{
+        -:   81:	0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x52U, 0x43U, 0x53U, 0x4BU, 0x35U, 0x31U, 0x32U
+        -:   82:};
+        -:   83:
+        -:   84:
+        -:   85:#else
+        -:   86:
+        -:   87:static const uint8_t rcs256_name[RCS_NAME_LENGTH] =
+        -:   88:{
+        -:   89:	0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x01U, 0x52U, 0x43U, 0x53U
+        -:   90:};
+        -:   91:
+        -:   92:static const uint8_t rcs512_name[RCS_NAME_LENGTH] =
+        -:   93:{
+        -:   94:	0x01U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x00U, 0x02U, 0x52U, 0x43U, 0x53U
+        -:   95:};
+        -:   96:
+        -:   97:#endif
+        -:   98:
+        -:   99:/* aes-ni and table-based fallback functions */
+        -:  100:
+        -:  101:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+        -:  102:
+        -:  103:static void rcs_transform_256(const qsc_rcs_state* ctx, __m128i output[2U], const __m128i input[2U])
+        -:  104:{
+        -:  105:	/* encrypt one 32-byte Rijndael block with the expanded schedule */
+        -:  106:	const __m128i BLEND_MASK = _mm_set_epi32(INT32_MIN, -2139095040, -2139095040, -2139062272);
+        -:  107:	const __m128i SHIFT_MASK = _mm_set_epi8(3, 2, 13, 12, 15, 14, 9, 8, 11, 10, 5, 4, 7, 6, 1, 0);
+        -:  108:	const size_t RNDCNT = ctx->roundkeylen - 3U;
+        -:  109:	size_t kctr;
+        -:  110:
+        -:  111:	__m128i blk1 = _mm_loadu_si128(&input[0U]);
+        -:  112:	__m128i blk2 = _mm_loadu_si128(&input[1U]);
+        -:  113:	__m128i tmp1;
+        -:  114:	__m128i tmp2;
+        -:  115:
+        -:  116:	kctr = 0U;
+        -:  117:	blk1 = _mm_xor_si128(blk1, ctx->roundkeys[kctr]);
+        -:  118:	++kctr;
+        -:  119:	blk2 = _mm_xor_si128(blk2, ctx->roundkeys[kctr]);
+        -:  120:
+        -:  121:	while (kctr != RNDCNT)
+        -:  122:	{
+        -:  123:		/* mix the blocks */
+        -:  124:		tmp1 = _mm_blendv_epi8(blk1, blk2, BLEND_MASK);
+        -:  125:		tmp2 = _mm_blendv_epi8(blk2, blk1, BLEND_MASK);
+        -:  126:		/* shuffle */
+        -:  127:		tmp1 = _mm_shuffle_epi8(tmp1, SHIFT_MASK);
+        -:  128:		tmp2 = _mm_shuffle_epi8(tmp2, SHIFT_MASK);
+        -:  129:		++kctr;
+        -:  130:		/* encrypt the first half-block */
+        -:  131:		blk1 = _mm_aesenc_si128(tmp1, ctx->roundkeys[kctr]);
+        -:  132:		++kctr;
+        -:  133:		/* encrypt the second half-block */
+        -:  134:		blk2 = _mm_aesenc_si128(tmp2, ctx->roundkeys[kctr]);
+        -:  135:	}
+        -:  136:
+        -:  137:	/* final block */
+        -:  138:	tmp1 = _mm_blendv_epi8(blk1, blk2, BLEND_MASK);
+        -:  139:	tmp2 = _mm_blendv_epi8(blk2, blk1, BLEND_MASK);
+        -:  140:	tmp1 = _mm_shuffle_epi8(tmp1, SHIFT_MASK);
+        -:  141:	tmp2 = _mm_shuffle_epi8(tmp2, SHIFT_MASK);
+        -:  142:	++kctr;
+        -:  143:	blk1 = _mm_aesenclast_si128(tmp1, ctx->roundkeys[kctr]);
+        -:  144:	++kctr;
+        -:  145:	blk2 = _mm_aesenclast_si128(tmp2, ctx->roundkeys[kctr]);
+        -:  146:
+        -:  147:	/* store in output */
+        -:  148:	_mm_storeu_si128(&output[0U], blk1);
+        -:  149:	_mm_storeu_si128(&output[1U], blk2);
+        -:  150:}
+        -:  151:
+        -:  152:#if !defined(QSC_SYSTEM_HAS_VAES512) && !(defined(QSC_RCS_ENABLE_VAES256) && defined(__AVX2__) && defined(__VAES__))
+        -:  153:
+        -:  154:static void rcs_transform_256x2(const qsc_rcs_state* ctx, __m128i output[4U], const __m128i input[4U])
+        -:  155:{
+        -:  156:	/* encrypt two independent 256-bit RCS counter blocks through interleaved AES-NI rounds */
+        -:  157:	const __m128i blend = _mm_set_epi32(INT32_MIN, -2139095040, -2139095040, -2139062272);
+        -:  158:	const __m128i shift = _mm_set_epi8(3, 2, 13, 12, 15, 14, 9, 8, 11, 10, 5, 4, 7, 6, 1, 0);
+        -:  159:	const size_t last = ctx->roundkeylen - 3U;
+        -:  160:	__m128i a0;
+        -:  161:	__m128i a1;
+        -:  162:	__m128i b0;
+        -:  163:	__m128i b1;
+        -:  164:	__m128i t0;
+        -:  165:	__m128i t1;
+        -:  166:	__m128i t2;
+        -:  167:	__m128i t3;
+        -:  168:	size_t k;
+        -:  169:
+        -:  170:	a0 = _mm_xor_si128(input[0U], ctx->roundkeys[0U]);
+        -:  171:	a1 = _mm_xor_si128(input[1U], ctx->roundkeys[1U]);
+        -:  172:	b0 = _mm_xor_si128(input[2U], ctx->roundkeys[0U]);
+        -:  173:	b1 = _mm_xor_si128(input[3U], ctx->roundkeys[1U]);
+        -:  174:	k = 1U;
+        -:  175:
+        -:  176:	while (k != last)
+        -:  177:	{
+        -:  178:		t0 = _mm_shuffle_epi8(_mm_blendv_epi8(a0, a1, blend), shift);
+        -:  179:		t1 = _mm_shuffle_epi8(_mm_blendv_epi8(a1, a0, blend), shift);
+        -:  180:		t2 = _mm_shuffle_epi8(_mm_blendv_epi8(b0, b1, blend), shift);
+        -:  181:		t3 = _mm_shuffle_epi8(_mm_blendv_epi8(b1, b0, blend), shift);
+        -:  182:		++k;
+        -:  183:		a0 = _mm_aesenc_si128(t0, ctx->roundkeys[k]);
+        -:  184:		b0 = _mm_aesenc_si128(t2, ctx->roundkeys[k]);
+        -:  185:		++k;
+        -:  186:		a1 = _mm_aesenc_si128(t1, ctx->roundkeys[k]);
+        -:  187:		b1 = _mm_aesenc_si128(t3, ctx->roundkeys[k]);
+        -:  188:	}
+        -:  189:
+        -:  190:	t0 = _mm_shuffle_epi8(_mm_blendv_epi8(a0, a1, blend), shift);
+        -:  191:	t1 = _mm_shuffle_epi8(_mm_blendv_epi8(a1, a0, blend), shift);
+        -:  192:	t2 = _mm_shuffle_epi8(_mm_blendv_epi8(b0, b1, blend), shift);
+        -:  193:	t3 = _mm_shuffle_epi8(_mm_blendv_epi8(b1, b0, blend), shift);
+        -:  194:	++k;
+        -:  195:	output[0U] = _mm_aesenclast_si128(t0, ctx->roundkeys[k]);
+        -:  196:	output[2U] = _mm_aesenclast_si128(t2, ctx->roundkeys[k]);
+        -:  197:	++k;
+        -:  198:	output[1U] = _mm_aesenclast_si128(t1, ctx->roundkeys[k]);
+        -:  199:	output[3U] = _mm_aesenclast_si128(t3, ctx->roundkeys[k]);
+        -:  200:}
+        -:  201:
+        -:  202:#endif
+        -:  203:
+        -:  204:#if defined(QSC_RCS_ENABLE_VAES256) && defined(__AVX2__) && defined(__VAES__) && !defined(QSC_SYSTEM_HAS_VAES512)
+        -:  205:
+        -:  206:static inline __m256i rcs_shuffle256_vaes(const __m256i x)
+        -:  207:{
+        -:  208:	/* implement Rijndael-256's 32-byte ShiftRows correspondence with VAES */
+        -:  209:    const __m256i same = _mm256_setr_epi8(
+        -:  210:		(char)0x00, (char)0x80, (char)0x80, (char)0x80, (char)0x04, (char)0x05, (char)0x80, (char)0x80, (char)0x08, (char)0x09, (char)0x0E, (char)0x80, (char)0x0C, (char)0x0D, (char)0x80, (char)0x80,
+        -:  211:		(char)0x00, (char)0x80, (char)0x80, (char)0x80, (char)0x04, (char)0x05, (char)0x80, (char)0x80, (char)0x08, (char)0x09, (char)0x0E, (char)0x80, (char)0x0C, (char)0x0D, (char)0x80, (char)0x80);
+        -:  212:    const __m256i cross = _mm256_setr_epi8(
+        -:  213:		(char)0x80, (char)0x01, (char)0x06, (char)0x07, (char)0x80, (char)0x80, (char)0x0A, (char)0x0B, (char)0x80, (char)0x80, (char)0x80, (char)0x0F, (char)0x80, (char)0x80, (char)0x02, (char)0x03,
+        -:  214:		(char)0x80, (char)0x01, (char)0x06, (char)0x07, (char)0x80, (char)0x80, (char)0x0A, (char)0x0B, (char)0x80, (char)0x80, (char)0x80, (char)0x0F, (char)0x80, (char)0x80, (char)0x02, (char)0x03);
+        -:  215:    __m256i y;
+        -:  216:    __m256i z;
+        -:  217:
+        -:  218:    y = _mm256_shuffle_epi8(x, same);
+        -:  219:    z = _mm256_permute2x128_si256(x, x, 0x01);
+        -:  220:    z = _mm256_shuffle_epi8(z, cross);
+        -:  221:
+        -:  222:    return _mm256_or_si256(y, z);
+        -:  223:}
+        -:  224:
+        -:  225:static void rcs_transform_vaes256x2(const qsc_rcs_state* ctx, __m256i* output0, __m256i* output1, const __m256i input0, const __m256i input1)
+        -:  226:{
+        -:  227:	/* encrypt two independent Rijndael-256 counter blocks concurrently */
+        -:  228:    const size_t RNDCNT = (ctx->roundkeylen / 2U) - 2U;
+        -:  229:    __m256i a;
+        -:  230:    __m256i b;
+        -:  231:    __m256i key;
+        -:  232:    size_t kctr;
+        -:  233:
+        -:  234:    kctr = 0U;
+        -:  235:    key = _mm256_inserti128_si256(_mm256_castsi128_si256(ctx->roundkeys[0U]), ctx->roundkeys[1U], 1);
+        -:  236:    a = _mm256_xor_si256(input0, key);
+        -:  237:    b = _mm256_xor_si256(input1, key);
+        -:  238:
+        -:  239:    while (kctr < RNDCNT)
+        -:  240:    {
+        -:  241:        ++kctr;
+        -:  242:        key = _mm256_inserti128_si256(_mm256_castsi128_si256(ctx->roundkeys[2U * kctr]), ctx->roundkeys[(2U * kctr) + 1U], 1);
+        -:  243:        a = rcs_shuffle256_vaes(a);
+        -:  244:        b = rcs_shuffle256_vaes(b);
+        -:  245:        a = _mm256_aesenc_epi128(a, key);
+        -:  246:        b = _mm256_aesenc_epi128(b, key);
+        -:  247:    }
+        -:  248:
+        -:  249:    ++kctr;
+        -:  250:    key = _mm256_inserti128_si256(_mm256_castsi128_si256(ctx->roundkeys[2U * kctr]), ctx->roundkeys[(2U * kctr) + 1U], 1);
+        -:  251:    a = rcs_shuffle256_vaes(a);
+        -:  252:    b = rcs_shuffle256_vaes(b);
+        -:  253:    *output0 = _mm256_aesenclast_epi128(a, key);
+        -:  254:    *output1 = _mm256_aesenclast_epi128(b, key);
+        -:  255:}
+        -:  256:#endif
+        -:  257:
+        -:  258:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED) && defined(QSC_SYSTEM_HAS_VAES512)
+        -:  259:
+        -:  260:static void rcs_load2x128to512(const __m128i* k1, const __m128i* k2, __m512i* output)
+        -:  261:{
+        -:  262:	*output = _mm512_setzero_si512();
+        -:  263:	*output = _mm512_inserti32x4(*output, *k1, 0U);
+        -:  264:	*output = _mm512_inserti32x4(*output, *k2, 1U);
+        -:  265:	*output = _mm512_inserti32x4(*output, *k1, 2U);
+        -:  266:	*output = _mm512_inserti32x4(*output, *k2, 3U);
+        -:  267:}
+        -:  268:
+        -:  269:__m512i rcs_shuffle512(const __m512i* value, const __m512i* k0, const __m512i* k1, const __m512i* mask)
+        -:  270:{
+        -:  271:#if defined(__AVX512VBMI__)
+        -:  272:	/* RCS's fixed 32-byte ShiftRows permutation for two adjacent blocks.
+        -:  273:	 * the indices are public, and the permutation remains constant-time. */
+        -:  274:	const __m512i indices = _mm512_set_epi64(
+        -:  275:		0x23223D3C2F3E3938ULL,
+        -:  276:		0x2B2A353427262130ULL,
+        -:  277:		0x33322D2C3F2E2928ULL,
+        -:  278:		0x3B3A252437363120ULL,
+        -:  279:		0x03021D1C0F1E1918ULL,
+        -:  280:		0x0B0A151407060110ULL,
+        -:  281:		0x13120D0C1F0E0908ULL,
+        -:  282:		0x1B1A050417161100ULL);
+        -:  283:
+        -:  284:	(void)k0;
+        -:  285:	(void)k1;
+        -:  286:	(void)mask;
+        -:  287:
+        -:  288:	return _mm512_permutexvar_epi8(indices, *value);
+        -:  289:#else
+        -:  290:	return _mm512_or_si512(_mm512_shuffle_epi8(*value, _mm512_add_epi8(*mask, *k0)), _mm512_shuffle_epi8(_mm512_permutex_epi64(*value, 0x4E), _mm512_add_epi8(*mask, *k1)));
+        -:  291:#endif
+        -:  292:}
+        -:  293:
+        -:  294:static void rcs_transform_512(qsc_rcs_state* ctx, __m512i* output, const __m512i* input)
+        -:  295:{
+        -:  296:	const __m512i NI512K0 = _mm512_set_epi64(-1085102592571150096LL, -1085102592571150096LL, 8102099357864587376ULL, 8102099357864587376ULL,
+        -:  297:		-1085102592571150096LL, -1085102592571150096LL, 8102099357864587376ULL, 8102099357864587376ULL);
+        -:  298:	const __m512i NI512K1 = _mm512_set_epi64(8102099357864587376ULL, 8102099357864587376ULL, -1085102592571150096LL, -1085102592571150096LL,
+        -:  299:		8102099357864587376ULL, 8102099357864587376ULL, -1085102592571150096LL, -1085102592571150096LL);
+        -:  300:	const __m512i SWMASKL = _mm512_set_epi8(3, 2, 29, 28, 15, 30, 25, 24, 11, 10, 21, 20, 7, 6, 1, 16,
+        -:  301:		19, 18, 13, 12, 31, 14, 9, 8, 27, 26, 5, 4, 23, 22, 17, 0,
+        -:  302:		3, 2, 29, 28, 15, 30, 25, 24, 11, 10, 21, 20, 7, 6, 1, 16,
+        -:  303:		19, 18, 13, 12, 31, 14, 9, 8, 27, 26, 5, 4, 23, 22, 17, 0);
+        -:  304:
+        -:  305:	const size_t RNDCNT = (ctx->roundkeylen / 2U) - 2U;
+        -:  306:	size_t kctr;
+        -:  307:	__m512i x;
+        -:  308:
+        -:  309:	kctr = 0U;
+        -:  310:	x = *input;
+        -:  311:	x = _mm512_xor_si512(x, ctx->roundkeysw[kctr]);
+        -:  312:
+        -:  313:	while (kctr < RNDCNT)
+        -:  314:	{
+        -:  315:		++kctr;
+        -:  316:		x = rcs_shuffle512(&x, &NI512K0, &NI512K1, &SWMASKL);
+        -:  317:		x = _mm512_aesenc_epi128(x, ctx->roundkeysw[kctr]);
+        -:  318:	}
+        -:  319:
+        -:  320:	++kctr;
+        -:  321:	x = rcs_shuffle512(&x, &NI512K0, &NI512K1, &SWMASKL);
+        -:  322:	*output = _mm512_aesenclast_epi128(x, ctx->roundkeysw[kctr]);
+        -:  323:}
+        -:  324:
+        -:  325:static void rcs_transform_512x2(const qsc_rcs_state* ctx, __m512i* output0, __m512i* output1, const __m512i* input0, const __m512i* input1)
+        -:  326:{
+        -:  327:	/* encrypt four independent RCS counter blocks as two VAES-512 chains */
+        -:  328:	const __m512i NI512K0 = _mm512_set_epi64(-1085102592571150096LL, -1085102592571150096LL, 8102099357864587376ULL, 8102099357864587376ULL,
+        -:  329:		-1085102592571150096LL, -1085102592571150096LL, 8102099357864587376ULL, 8102099357864587376ULL);
+        -:  330:	const __m512i NI512K1 = _mm512_set_epi64(8102099357864587376ULL, 8102099357864587376ULL, -1085102592571150096LL, -1085102592571150096LL,
+        -:  331:		8102099357864587376ULL, 8102099357864587376ULL, -1085102592571150096LL, -1085102592571150096LL);
+        -:  332:	const __m512i SWMASKL = _mm512_set_epi8(3, 2, 29, 28, 15, 30, 25, 24, 11, 10, 21, 20, 7, 6, 1, 16,
+        -:  333:		19, 18, 13, 12, 31, 14, 9, 8, 27, 26, 5, 4, 23, 22, 17, 0,
+        -:  334:		3, 2, 29, 28, 15, 30, 25, 24, 11, 10, 21, 20, 7, 6, 1, 16,
+        -:  335:		19, 18, 13, 12, 31, 14, 9, 8, 27, 26, 5, 4, 23, 22, 17, 0);
+        -:  336:
+        -:  337:	const size_t RNDCNT = (ctx->roundkeylen / 2U) - 2U;
+        -:  338:	size_t kctr;
+        -:  339:	__m512i a;
+        -:  340:	__m512i b;
+        -:  341:
+        -:  342:	kctr = 0U;
+        -:  343:	a = _mm512_xor_si512(*input0, ctx->roundkeysw[kctr]);
+        -:  344:	b = _mm512_xor_si512(*input1, ctx->roundkeysw[kctr]);
+        -:  345:
+        -:  346:	while (kctr < RNDCNT)
+        -:  347:	{
+        -:  348:		++kctr;
+        -:  349:		a = rcs_shuffle512(&a, &NI512K0, &NI512K1, &SWMASKL);
+        -:  350:		b = rcs_shuffle512(&b, &NI512K0, &NI512K1, &SWMASKL);
+        -:  351:		a = _mm512_aesenc_epi128(a, ctx->roundkeysw[kctr]);
+        -:  352:		b = _mm512_aesenc_epi128(b, ctx->roundkeysw[kctr]);
+        -:  353:	}
+        -:  354:
+        -:  355:	++kctr;
+        -:  356:	a = rcs_shuffle512(&a, &NI512K0, &NI512K1, &SWMASKL);
+        -:  357:	b = rcs_shuffle512(&b, &NI512K0, &NI512K1, &SWMASKL);
+        -:  358:	*output0 = _mm512_aesenclast_epi128(a, ctx->roundkeysw[kctr]);
+        -:  359:	*output1 = _mm512_aesenclast_epi128(b, ctx->roundkeysw[kctr]);
+        -:  360:}
+        -:  361:
+        -:  362:#endif
+        -:  363:
+        -:  364:static void rcs_ctr_transform(qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, size_t length)
+        -:  365:{
+        -:  366:	/* transform bytes with counter mode; exact input/output aliasing is supported */
+        -:  367:	QSC_ASSERT(ctx != NULL);
+        -:  368:	QSC_ASSERT(input != NULL);
+        -:  369:	QSC_ASSERT(output != NULL);
+        -:  370:
+        -:  371:	const size_t HLFBLK = QSC_RCS_BLOCK_SIZE / 2U;
+        -:  372:	__m128i tmpn[2U];
+        -:  373:	__m128i tmpo[2U];
+        -:  374:	__m128i tmpi[2U];
+        -:  375:	uint8_t tmpb[QSC_RCS_BLOCK_SIZE];
+        -:  376:	size_t oft;
+        -:  377:
+        -:  378:	oft = 0U;
+        -:  379:
+        -:  380:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED) && defined(QSC_SYSTEM_HAS_VAES512)
+        -:  381:
+        -:  382:	/* four-block AES-derived pipeline: two independent VAES-512 chains.
+        -:  383:	 * retain the accepted two-block path for smaller remainders. a batch
+        -:  384:	 * is permitted only if the entire request avoids low-64-bit rollover. */
+        -:  385:	if (length >= 4096U &&
+        -:  386:		((uint64_t)(length / QSC_RCS_BLOCK_SIZE) +
+        -:  387:		(uint64_t)((length % QSC_RCS_BLOCK_SIZE) != 0U)) <=
+        -:  388:		(UINT64_MAX - qsc_intutils_le8to64(ctx->nonce)))
+        -:  389:	{
+        -:  390:		QSC_ALIGN(64) uint8_t ctrblk[64U];
+        -:  391:		const __m512i fourstep = _mm512_set_epi64(0, 0, 0, 4, 0, 0, 0, 4);
+        -:  392:		__m512i nce0;
+        -:  393:		__m512i nce1;
+        -:  394:		__m512i out0;
+        -:  395:		__m512i out1;
+        -:  396:		__m512i in0;
+        -:  397:		__m512i in1;
+        -:  398:
+        -:  399:		qsc_memutils_copy(ctrblk, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  400:		qsc_memutils_copy(ctrblk + QSC_RCS_BLOCK_SIZE, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  401:		nce0 = _mm512_load_si512((const void*)ctrblk);
+        -:  402:		nce0 = _mm512_add_epi64(nce0, _mm512_set_epi64(0, 0, 0, 1, 0, 0, 0, 0));
+        -:  403:		nce1 = _mm512_add_epi64(nce0, _mm512_set_epi64(0, 0, 0, 2, 0, 0, 0, 2));
+        -:  404:
+        -:  405:		while (length >= 128U)
+        -:  406:		{
+        -:  407:			rcs_transform_512x2(ctx, &out0, &out1, &nce0, &nce1);
+        -:  408:			in0 = _mm512_loadu_si512((const void*)(input + oft));
+        -:  409:			in1 = _mm512_loadu_si512((const void*)(input + oft + 64U));
+        -:  410:			out0 = _mm512_xor_si512(out0, in0);
+        -:  411:			out1 = _mm512_xor_si512(out1, in1);
+        -:  412:			_mm512_storeu_si512((void*)(output + oft), out0);
+        -:  413:			_mm512_storeu_si512((void*)(output + oft + 64U), out1);
+        -:  414:			nce0 = _mm512_add_epi64(nce0, fourstep);
+        -:  415:			nce1 = _mm512_add_epi64(nce1, fourstep);
+        -:  416:			oft += 128U;
+        -:  417:			length -= 128U;
+        -:  418:		}
+        -:  419:
+        -:  420:		_mm512_store_si512((void*)ctrblk, nce0);
+        -:  421:		qsc_memutils_copy(ctx->nonce, ctrblk, QSC_RCS_BLOCK_SIZE);
+        -:  422:		qsc_memutils_secure_erase(ctrblk, sizeof(ctrblk));
+        -:  423:		qsc_memutils_secure_erase(&out0, sizeof(out0));
+        -:  424:		qsc_memutils_secure_erase(&out1, sizeof(out1));
+        -:  425:		qsc_memutils_secure_erase(&in0, sizeof(in0));
+        -:  426:		qsc_memutils_secure_erase(&in1, sizeof(in1));
+        -:  427:	}
+        -:  428:
+        -:  429:	/* AES-compatible rollover guard: the fast 64-bit lane increment is safe
+        -:  430:	 * only when every processed block and the final nonce remain below wrap.
+        -:  431:	 * the rare rollover case uses the existing full-width scalar increment. */
+        -:  432:	if (length >= RCS_AVX512_BLOCK &&
+        -:  433:		((uint64_t)(length / QSC_RCS_BLOCK_SIZE) +
+        -:  434:		(uint64_t)((length % QSC_RCS_BLOCK_SIZE) != 0U)) <=
+        -:  435:		(UINT64_MAX - qsc_intutils_le8to64(ctx->nonce)))
+        -:  436:	{
+        -:  437:		QSC_ALIGN(64) uint8_t ctrblk[64U];
+        -:  438:		__m512i ctrw;
+        -:  439:		__m512i inpw;
+        -:  440:		__m512i otpw;
+        -:  441:
+        -:  442:		/* initialize and pre-set the nonce */
+        -:  443:		ctrw = _mm512_set1_epi64(0);
+        -:  444:		qsc_memutils_copy(ctrblk, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  445:		qsc_memutils_copy((ctrblk + QSC_RCS_BLOCK_SIZE), ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  446:		ctrw = _mm512_load_si512(ctrblk);
+        -:  447:		ctrw = _mm512_add_epi64(ctrw, _mm512_set_epi64(0, 0, 0, 1, 0, 0, 0, 0));
+        -:  448:
+        -:  449:		/* process 2 blocks in parallel */
+        -:  450:		while (length >= RCS_AVX512_BLOCK)
+        -:  451:		{
+        -:  452:			/* encrypt the nonce */
+        -:  453:			rcs_transform_512(ctx, &otpw, &ctrw);
+        -:  454:			/* load the input */
+        -:  455:			inpw = _mm512_loadu_si512((const __m512i*)((uint8_t*)input + oft));
+        -:  456:			/* xor encrypted encrypted nonce with the input */
+        -:  457:			otpw = _mm512_xor_si512(otpw, inpw);
+        -:  458:			/* increments only the first 64 bits of the nonce; with ulong rollover that is 2^64 output blocks available */
+        -:  459:			ctrw = _mm512_add_epi64(ctrw, _mm512_set_epi64(0, 0, 0, 2, 0, 0, 0, 2));
+        -:  460:			/* store in output */
+        -:  461:			_mm512_storeu_si512((__m512i*)((uint8_t*)output + oft), otpw);
+        -:  462:
+        -:  463:			oft += RCS_AVX512_BLOCK;
+        -:  464:			length -= RCS_AVX512_BLOCK;
+        -:  465:		}
+        -:  466:
+        -:  467:		/* store the last position of the nonce */
+        -:  468:		_mm512_storeu_si512((__m512i*)ctrblk, ctrw);
+        -:  469:		qsc_memutils_copy(ctx->nonce, ctrblk, QSC_RCS_BLOCK_SIZE);
+        -:  470:		qsc_memutils_secure_erase(ctrblk, sizeof(ctrblk));
+        -:  471:		qsc_memutils_secure_erase(&inpw, sizeof(inpw));
+        -:  472:		qsc_memutils_secure_erase(&otpw, sizeof(otpw));
+        -:  473:	}
+        -:  474:
+        -:  475:#endif
+        -:  476:
+        -:  477:#if defined(QSC_RCS_ENABLE_VAES256) && defined(__AVX2__) && defined(__VAES__) && !defined(QSC_SYSTEM_HAS_VAES512)
+        -:  478:    /* two 256-bit Rijndael counter blocks in two independent YMM chains.
+        -:  479:     * the existing AES-NI implementation handles rollover and short tails. */
+        -:  480:    if (length >= 64U &&
+        -:  481:        ((uint64_t)(length / QSC_RCS_BLOCK_SIZE) +
+        -:  482:        (uint64_t)((length % QSC_RCS_BLOCK_SIZE) != 0U)) <=
+        -:  483:        (UINT64_MAX - qsc_intutils_le8to64(ctx->nonce)))
+        -:  484:    {
+        -:  485:        const __m256i increment = _mm256_set_epi64x(0, 0, 0, 2);
+        -:  486:        __m256i counter0;
+        -:  487:        __m256i counter1;
+        -:  488:        __m256i cipher0;
+        -:  489:        __m256i cipher1;
+        -:  490:        __m256i input0;
+        -:  491:        __m256i input1;
+        -:  492:
+        -:  493:        counter0 = _mm256_loadu_si256((const __m256i*)(const void*)ctx->nonce);
+        -:  494:        counter1 = _mm256_add_epi64(counter0, _mm256_set_epi64x(0, 0, 0, 1));
+        -:  495:
+        -:  496:        while (length >= 64U)
+        -:  497:        {
+        -:  498:            rcs_transform_vaes256x2(ctx, &cipher0, &cipher1, counter0, counter1);
+        -:  499:            input0 = _mm256_loadu_si256((const __m256i*)(const void*)(input + oft));
+        -:  500:            input1 = _mm256_loadu_si256((const __m256i*)(const void*)(input + oft + 32U));
+        -:  501:            cipher0 = _mm256_xor_si256(cipher0, input0);
+        -:  502:            cipher1 = _mm256_xor_si256(cipher1, input1);
+        -:  503:            _mm256_storeu_si256((__m256i*)(void*)(output + oft), cipher0);
+        -:  504:            _mm256_storeu_si256((__m256i*)(void*)(output + oft + 32U), cipher1);
+        -:  505:            counter0 = _mm256_add_epi64(counter0, increment);
+        -:  506:            counter1 = _mm256_add_epi64(counter1, increment);
+        -:  507:            oft += 64U;
+        -:  508:            length -= 64U;
+        -:  509:        }
+        -:  510:
+        -:  511:        _mm256_storeu_si256((__m256i*)(void*)ctx->nonce, counter0);
+        -:  512:		qsc_memutils_secure_erase(&cipher0, sizeof(cipher0));
+        -:  513:		qsc_memutils_secure_erase(&cipher1, sizeof(cipher1));
+        -:  514:		qsc_memutils_secure_erase(&input0, sizeof(input0));
+        -:  515:		qsc_memutils_secure_erase(&input1, sizeof(input1));
+        -:  516:    }
+        -:  517:#endif
+        -:  518:
+        -:  519:#if !defined(QSC_SYSTEM_HAS_VAES512) && !(defined(QSC_RCS_ENABLE_VAES256) && defined(__AVX2__) && defined(__VAES__))
+        -:  520:	/* interleave two independent AES-NI Rijndael-256 blocks to hide round latency */
+        -:  521:	if (length >= (2U * QSC_RCS_BLOCK_SIZE))
+        -:  522:	{
+        -:  523:		__m128i counters[4U];
+        -:  524:		__m128i streams[4U];
+        -:  525:		__m128i data[4U];
+        -:  526:
+        -:  527:		while (length >= (2U * QSC_RCS_BLOCK_SIZE))
+        -:  528:		{
+        -:  529:			counters[0U] = _mm_loadu_si128((const __m128i*)(const void*)ctx->nonce);
+        -:  530:			counters[1U] = _mm_loadu_si128((const __m128i*)(const void*)(ctx->nonce + HLFBLK));
+        -:  531:			qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  532:			counters[2U] = _mm_loadu_si128((const __m128i*)(const void*)ctx->nonce);
+        -:  533:			counters[3U] = _mm_loadu_si128((const __m128i*)(const void*)(ctx->nonce + HLFBLK));
+        -:  534:			qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  535:			rcs_transform_256x2(ctx, streams, counters);
+        -:  536:
+        -:  537:			data[0U] = _mm_loadu_si128((const __m128i*)(const void*)(input + oft));
+        -:  538:			data[1U] = _mm_loadu_si128((const __m128i*)(const void*)(input + oft + HLFBLK));
+        -:  539:			data[2U] = _mm_loadu_si128((const __m128i*)(const void*)(input + oft + QSC_RCS_BLOCK_SIZE));
+        -:  540:			data[3U] = _mm_loadu_si128((const __m128i*)(const void*)(input + oft + QSC_RCS_BLOCK_SIZE + HLFBLK));
+        -:  541:			_mm_storeu_si128((__m128i*)(void*)(output + oft), _mm_xor_si128(streams[0U], data[0U]));
+        -:  542:			_mm_storeu_si128((__m128i*)(void*)(output + oft + HLFBLK), _mm_xor_si128(streams[1U], data[1U]));
+        -:  543:			_mm_storeu_si128((__m128i*)(void*)(output + oft + QSC_RCS_BLOCK_SIZE), _mm_xor_si128(streams[2U], data[2U]));
+        -:  544:			_mm_storeu_si128((__m128i*)(void*)(output + oft + QSC_RCS_BLOCK_SIZE + HLFBLK), _mm_xor_si128(streams[3U], data[3U]));
+        -:  545:			oft += (2U * QSC_RCS_BLOCK_SIZE);
+        -:  546:			length -= (2U * QSC_RCS_BLOCK_SIZE);
+        -:  547:		}
+        -:  548:
+        -:  549:		qsc_memutils_secure_erase(counters, sizeof(counters));
+        -:  550:		qsc_memutils_secure_erase(streams, sizeof(streams));
+        -:  551:		qsc_memutils_secure_erase(data, sizeof(data));
+        -:  552:	}
+        -:  553:
+        -:  554:#endif
+        -:  555:
+        -:  556:	while (length >= QSC_RCS_BLOCK_SIZE)
+        -:  557:	{
+        -:  558:		tmpn[0U] = _mm_loadu_si128((const __m128i*)ctx->nonce);
+        -:  559:		tmpn[1U] = _mm_loadu_si128((const __m128i*)(ctx->nonce + HLFBLK));
+        -:  560:
+        -:  561:		rcs_transform_256(ctx, tmpo, tmpn);
+        -:  562:
+        -:  563:		tmpi[0U] = _mm_loadu_si128((const __m128i*)(input + oft));
+        -:  564:		tmpi[1U] = _mm_loadu_si128((const __m128i*)(input + HLFBLK + oft));
+        -:  565:
+        -:  566:		tmpo[0U] = _mm_xor_si128(tmpo[0U], tmpi[0U]);
+        -:  567:		tmpo[1U] = _mm_xor_si128(tmpo[1U], tmpi[1U]);
+        -:  568:
+        -:  569:		qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  570:
+        -:  571:		/* store in output */
+        -:  572:		_mm_storeu_si128((__m128i*)(output + oft), tmpo[0U]);
+        -:  573:		_mm_storeu_si128((__m128i*)(output + HLFBLK + oft), tmpo[1U]);
+        -:  574:
+        -:  575:		length -= QSC_RCS_BLOCK_SIZE;
+        -:  576:		oft += QSC_RCS_BLOCK_SIZE;
+        -:  577:	}
+        -:  578:
+        -:  579:	if (length != 0U)
+        -:  580:	{
+        -:  581:		tmpn[0U] = _mm_loadu_si128((const __m128i*)ctx->nonce);
+        -:  582:		tmpn[1U] = _mm_loadu_si128((const __m128i*)(ctx->nonce + HLFBLK));
+        -:  583:
+        -:  584:		rcs_transform_256(ctx, tmpo, tmpn);
+        -:  585:
+        -:  586:		/* store in tmp */
+        -:  587:		_mm_storeu_si128((__m128i*)tmpb, tmpo[0U]);
+        -:  588:		_mm_storeu_si128((__m128i*)((uint8_t*)tmpb + HLFBLK), tmpo[1U]);
+        -:  589:
+        -:  590:		for (size_t i = 0U; i < length; ++i)
+        -:  591:		{
+        -:  592:			output[oft + i] = tmpb[i] ^ input[oft + i];
+        -:  593:		}
+        -:  594:
+        -:  595:		qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+        -:  596:	}
+        -:  597:
+        -:  598:	qsc_memutils_secure_erase(tmpn, sizeof(tmpn));
+        -:  599:	qsc_memutils_secure_erase(tmpo, sizeof(tmpo));
+        -:  600:	qsc_memutils_secure_erase(tmpi, sizeof(tmpi));
+        -:  601:	qsc_memutils_secure_erase(tmpb, sizeof(tmpb));
+        -:  602:}
+        -:  603:
+        -:  604:#else
+        -:  605:
+        -:  606:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+        -:  607:
+     1476:  608:static inline void rcs_swapn(uint32_t cl, uint32_t ch, uint32_t s, uint32_t* x, uint32_t* y)
+        -:  609:{
+     1476:  610:	uint32_t a = *x;
+     1476:  611:	uint32_t b = *y;
+     1476:  612:	*x = (a & cl) | ((b & cl) << s);
+     1476:  613:	*y = ((a & ch) >> s) | (b & ch);
+        -:  614:}
+        -:  615:
+function rcs_swap2 called 492 returned 100% blocks executed 100%
+      492:  616:static inline void rcs_swap2(uint32_t* x, uint32_t* y)
+        -:  617:{
+        -:  618:	/* 0101... / 1010...  (1-bit lanes) */
+      492:  619:	rcs_swapn(0x55555555U, 0xAAAAAAAAU, 1U, x, y);
+      492:  620:}
+        -:  621:
+function rcs_swap4 called 492 returned 100% blocks executed 100%
+      492:  622:static inline void rcs_swap4(uint32_t* x, uint32_t* y)
+        -:  623:{
+        -:  624:	/* 0011... / 1100...  (2-bit lanes) */
+      492:  625:	rcs_swapn(0x33333333U, 0xCCCCCCCCU, 2U, x, y);
+      492:  626:}
+        -:  627:
+function rcs_swap8 called 492 returned 100% blocks executed 100%
+      492:  628:static inline void rcs_swap8(uint32_t* x, uint32_t* y)
+        -:  629:{
+        -:  630:	/* 0000 1111... / 1111 0000...  (4-bit lanes) */
+      492:  631:	rcs_swapn(0x0F0F0F0FU, 0xF0F0F0F0U, 4U, x, y);
+      492:  632:}
+        -:  633:
+function rcs_ct_ortho called 123 returned 100% blocks executed 100%
+      123:  634:static inline void rcs_ct_ortho(uint32_t* q)
+        -:  635:{
+      123:  636:	rcs_swap2(&q[0U], &q[1U]);
+call    0 returned 123
+      123:  637:	rcs_swap2(&q[2U], &q[3U]);
+call    0 returned 123
+      123:  638:	rcs_swap2(&q[4U], &q[5U]);
+call    0 returned 123
+      123:  639:	rcs_swap2(&q[6U], &q[7U]);
+call    0 returned 123
+        -:  640:
+      123:  641:	rcs_swap4(&q[0U], &q[2U]);
+call    0 returned 123
+      123:  642:	rcs_swap4(&q[1U], &q[3U]);
+call    0 returned 123
+      123:  643:	rcs_swap4(&q[4U], &q[6U]);
+call    0 returned 123
+      123:  644:	rcs_swap4(&q[5U], &q[7U]);
+call    0 returned 123
+        -:  645:
+      123:  646:	rcs_swap8(&q[0U], &q[4U]);
+call    0 returned 123
+      123:  647:	rcs_swap8(&q[1U], &q[5U]);
+call    0 returned 123
+      123:  648:	rcs_swap8(&q[2U], &q[6U]);
+call    0 returned 123
+      123:  649:	rcs_swap8(&q[3U], &q[7U]);
+call    0 returned 123
+      123:  650:}
+        -:  651:
+function rcs_ct_sbox called 105 returned 100% blocks executed 100%
+      105:  652:static inline void rcs_ct_sbox(uint32_t* q)
+        -:  653:{
+        -:  654:	/* adapted from bearssl, author Thomas Pornin.
+        -:  655:	 * This S-box implementation is a straightforward translation of
+        -:  656:	 * the circuit described by Boyar and Peralta in "A new
+        -:  657:	 * combinational logic minimization technique with applications
+        -:  658:	 * to cryptology" (https://eprint.iacr.org/2009/191.pdf).
+        -:  659:	 *
+        -:  660:	 * Note that variables x* (input) and s* (output) are numbered
+        -:  661:	 * in "reverse" order (x0 is the high bit, x7 is the low bit). */
+        -:  662:
+      105:  663:	uint32_t s0;
+      105:  664:	uint32_t s1;
+      105:  665:	uint32_t s2;
+      105:  666:	uint32_t s3;
+      105:  667:	uint32_t s4;
+      105:  668:	uint32_t s5;
+      105:  669:	uint32_t s6;
+      105:  670:	uint32_t s7;
+      105:  671:	uint32_t t0;
+      105:  672:	uint32_t t1;
+      105:  673:	uint32_t t2;
+      105:  674:	uint32_t t3;
+      105:  675:	uint32_t t4;
+      105:  676:	uint32_t t5;
+      105:  677:	uint32_t t6;
+      105:  678:	uint32_t t7;
+      105:  679:	uint32_t t8;
+      105:  680:	uint32_t t9;
+      105:  681:	uint32_t t10;
+      105:  682:	uint32_t t11;
+      105:  683:	uint32_t t12;
+      105:  684:	uint32_t t13;
+      105:  685:	uint32_t t14;
+      105:  686:	uint32_t t15;
+      105:  687:	uint32_t t16;
+      105:  688:	uint32_t t17;
+      105:  689:	uint32_t t18;
+      105:  690:	uint32_t t19;
+      105:  691:	uint32_t t20;
+      105:  692:	uint32_t t21;
+      105:  693:	uint32_t t22;
+      105:  694:	uint32_t t23;
+      105:  695:	uint32_t t24;
+      105:  696:	uint32_t t25;
+      105:  697:	uint32_t t26;
+      105:  698:	uint32_t t27;
+      105:  699:	uint32_t t28;
+      105:  700:	uint32_t t29;
+      105:  701:	uint32_t t30;
+      105:  702:	uint32_t t31;
+      105:  703:	uint32_t t32;
+      105:  704:	uint32_t t33;
+      105:  705:	uint32_t t34;
+      105:  706:	uint32_t t35;
+      105:  707:	uint32_t t36;
+      105:  708:	uint32_t t37;
+      105:  709:	uint32_t t38;
+      105:  710:	uint32_t t39;
+      105:  711:	uint32_t t40;
+      105:  712:	uint32_t t41;
+      105:  713:	uint32_t t42;
+      105:  714:	uint32_t t43;
+      105:  715:	uint32_t t44;
+      105:  716:	uint32_t t45;
+      105:  717:	uint32_t t46;
+      105:  718:	uint32_t t47;
+      105:  719:	uint32_t t48;
+      105:  720:	uint32_t t49;
+      105:  721:	uint32_t t50;
+      105:  722:	uint32_t t51;
+      105:  723:	uint32_t t52;
+      105:  724:	uint32_t t53;
+      105:  725:	uint32_t t54;
+      105:  726:	uint32_t t55;
+      105:  727:	uint32_t t56;
+      105:  728:	uint32_t t57;
+      105:  729:	uint32_t t58;
+      105:  730:	uint32_t t59;
+      105:  731:	uint32_t t60;
+      105:  732:	uint32_t t61;
+      105:  733:	uint32_t t62;
+      105:  734:	uint32_t t63;
+      105:  735:	uint32_t t64;
+      105:  736:	uint32_t t65;
+      105:  737:	uint32_t t66;
+      105:  738:	uint32_t t67;
+      105:  739:	uint32_t x0;
+      105:  740:	uint32_t x1;
+      105:  741:	uint32_t x2;
+      105:  742:	uint32_t x3;
+      105:  743:	uint32_t x4;
+      105:  744:	uint32_t x5;
+      105:  745:	uint32_t x6;
+      105:  746:	uint32_t x7;
+      105:  747:	uint32_t y1;
+      105:  748:	uint32_t y2;
+      105:  749:	uint32_t y3;
+      105:  750:	uint32_t y4;
+      105:  751:	uint32_t y5;
+      105:  752:	uint32_t y6;
+      105:  753:	uint32_t y7;
+      105:  754:	uint32_t y8;
+      105:  755:	uint32_t y9;
+      105:  756:	uint32_t y10;
+      105:  757:	uint32_t y11;
+      105:  758:	uint32_t y12;
+      105:  759:	uint32_t y13;
+      105:  760:	uint32_t y14;
+      105:  761:	uint32_t y15;
+      105:  762:	uint32_t y16;
+      105:  763:	uint32_t y17;
+      105:  764:	uint32_t y18;
+      105:  765:	uint32_t y19;
+      105:  766:	uint32_t y20;
+      105:  767:	uint32_t y21;
+      105:  768:	uint32_t z0;
+      105:  769:	uint32_t z1;
+      105:  770:	uint32_t z2;
+      105:  771:	uint32_t z3;
+      105:  772:	uint32_t z4;
+      105:  773:	uint32_t z5;
+      105:  774:	uint32_t z6;
+      105:  775:	uint32_t z7;
+      105:  776:	uint32_t z8;
+      105:  777:	uint32_t z9;
+      105:  778:	uint32_t z10;
+      105:  779:	uint32_t z11;
+      105:  780:	uint32_t z12;
+      105:  781:	uint32_t z13;
+      105:  782:	uint32_t z14;
+      105:  783:	uint32_t z15;
+      105:  784:	uint32_t z16;
+      105:  785:	uint32_t z17;
+        -:  786:
+      105:  787:	x0 = q[7U];
+      105:  788:	x1 = q[6U];
+      105:  789:	x2 = q[5U];
+      105:  790:	x3 = q[4U];
+      105:  791:	x4 = q[3U];
+      105:  792:	x5 = q[2U];
+      105:  793:	x6 = q[1U];
+      105:  794:	x7 = q[0U];
+        -:  795:
+        -:  796:	/* top linear transformation */
+      105:  797:	y14 = x3 ^ x5;
+      105:  798:	y13 = x0 ^ x6;
+      105:  799:	y9 = x0 ^ x3;
+      105:  800:	y8 = x0 ^ x5;
+      105:  801:	t0 = x1 ^ x2;
+      105:  802:	y1 = t0 ^ x7;
+      105:  803:	y4 = y1 ^ x3;
+      105:  804:	y12 = y13 ^ y14;
+      105:  805:	y2 = y1 ^ x0;
+      105:  806:	y5 = y1 ^ x6;
+      105:  807:	y3 = y5 ^ y8;
+      105:  808:	t1 = x4 ^ y12;
+      105:  809:	y15 = t1 ^ x5;
+      105:  810:	y20 = t1 ^ x1;
+      105:  811:	y6 = y15 ^ x7;
+      105:  812:	y10 = y15 ^ t0;
+      105:  813:	y11 = y20 ^ y9;
+      105:  814:	y7 = x7 ^ y11;
+      105:  815:	y17 = y10 ^ y11;
+      105:  816:	y19 = y10 ^ y8;
+      105:  817:	y16 = t0 ^ y11;
+      105:  818:	y21 = y13 ^ y16;
+      105:  819:	y18 = x0 ^ y16;
+        -:  820:
+        -:  821:	/* non-linear section */
+      105:  822:	t2 = y12 & y15;
+      105:  823:	t3 = y3 & y6;
+      105:  824:	t4 = t3 ^ t2;
+      105:  825:	t5 = y4 & x7;
+      105:  826:	t6 = t5 ^ t2;
+      105:  827:	t7 = y13 & y16;
+      105:  828:	t8 = y5 & y1;
+      105:  829:	t9 = t8 ^ t7;
+      105:  830:	t10 = y2 & y7;
+      105:  831:	t11 = t10 ^ t7;
+      105:  832:	t12 = y9 & y11;
+      105:  833:	t13 = y14 & y17;
+      105:  834:	t14 = t13 ^ t12;
+      105:  835:	t15 = y8 & y10;
+      105:  836:	t16 = t15 ^ t12;
+      105:  837:	t17 = t4 ^ t14;
+      105:  838:	t18 = t6 ^ t16;
+      105:  839:	t19 = t9 ^ t14;
+      105:  840:	t20 = t11 ^ t16;
+      105:  841:	t21 = t17 ^ y20;
+      105:  842:	t22 = t18 ^ y19;
+      105:  843:	t23 = t19 ^ y21;
+      105:  844:	t24 = t20 ^ y18;
+        -:  845:
+      105:  846:	t25 = t21 ^ t22;
+      105:  847:	t26 = t21 & t23;
+      105:  848:	t27 = t24 ^ t26;
+      105:  849:	t28 = t25 & t27;
+      105:  850:	t29 = t28 ^ t22;
+      105:  851:	t30 = t23 ^ t24;
+      105:  852:	t31 = t22 ^ t26;
+      105:  853:	t32 = t31 & t30;
+      105:  854:	t33 = t32 ^ t24;
+      105:  855:	t34 = t23 ^ t33;
+      105:  856:	t35 = t27 ^ t33;
+      105:  857:	t36 = t24 & t35;
+      105:  858:	t37 = t36 ^ t34;
+      105:  859:	t38 = t27 ^ t36;
+      105:  860:	t39 = t29 & t38;
+      105:  861:	t40 = t25 ^ t39;
+        -:  862:
+      105:  863:	t41 = t40 ^ t37;
+      105:  864:	t42 = t29 ^ t33;
+      105:  865:	t43 = t29 ^ t40;
+      105:  866:	t44 = t33 ^ t37;
+      105:  867:	t45 = t42 ^ t41;
+      105:  868:	z0 = t44 & y15;
+      105:  869:	z1 = t37 & y6;
+      105:  870:	z2 = t33 & x7;
+      105:  871:	z3 = t43 & y16;
+      105:  872:	z4 = t40 & y1;
+      105:  873:	z5 = t29 & y7;
+      105:  874:	z6 = t42 & y11;
+      105:  875:	z7 = t45 & y17;
+      105:  876:	z8 = t41 & y10;
+      105:  877:	z9 = t44 & y12;
+      105:  878:	z10 = t37 & y3;
+      105:  879:	z11 = t33 & y4;
+      105:  880:	z12 = t43 & y13;
+      105:  881:	z13 = t40 & y5;
+      105:  882:	z14 = t29 & y2;
+      105:  883:	z15 = t42 & y9;
+      105:  884:	z16 = t45 & y14;
+      105:  885:	z17 = t41 & y8;
+        -:  886:
+        -:  887:	/* bottom linear transformation */
+      105:  888:	t46 = z15 ^ z16;
+      105:  889:	t47 = z10 ^ z11;
+      105:  890:	t48 = z5 ^ z13;
+      105:  891:	t49 = z9 ^ z10;
+      105:  892:	t50 = z2 ^ z12;
+      105:  893:	t51 = z2 ^ z5;
+      105:  894:	t52 = z7 ^ z8;
+      105:  895:	t53 = z0 ^ z3;
+      105:  896:	t54 = z6 ^ z7;
+      105:  897:	t55 = z16 ^ z17;
+      105:  898:	t56 = z12 ^ t48;
+      105:  899:	t57 = t50 ^ t53;
+      105:  900:	t58 = z4 ^ t46;
+      105:  901:	t59 = z3 ^ t54;
+      105:  902:	t60 = t46 ^ t57;
+      105:  903:	t61 = z14 ^ t57;
+      105:  904:	t62 = t52 ^ t58;
+      105:  905:	t63 = t49 ^ t58;
+      105:  906:	t64 = z4 ^ t59;
+      105:  907:	t65 = t61 ^ t62;
+      105:  908:	t66 = z1 ^ t63;
+      105:  909:	s0 = t59 ^ t63;
+      105:  910:	s6 = t56 ^ ~t62;
+      105:  911:	s7 = t48 ^ ~t60;
+      105:  912:	t67 = t64 ^ t65;
+      105:  913:	s3 = t53 ^ t66;
+      105:  914:	s4 = t51 ^ t66;
+      105:  915:	s5 = t47 ^ t65;
+      105:  916:	s1 = t64 ^ ~s3;
+      105:  917:	s2 = t55 ^ ~t67;
+        -:  918:
+      105:  919:	q[7U] = s0;
+      105:  920:	q[6U] = s1;
+      105:  921:	q[5U] = s2;
+      105:  922:	q[4U] = s3;
+      105:  923:	q[3U] = s4;
+      105:  924:	q[2U] = s5;
+      105:  925:	q[1U] = s6;
+      105:  926:	q[0U] = s7;
+      105:  927:}
+        -:  928:
+        -:  929:/*! \brief Prepare a complete Rijndael-256 schedule in a persistent bitsliced representation.
+        -:  930: * \param ctx Borrowed initialized RCS cipher context containing expanded round keys.
+        -:  931: * \param keys Writable schedule of RCS512_ROUND_COUNT + 1 rounds, eight words per round.
+        -:  932: * \note Round-key bytes are unchanged; this is a fixed-work representation conversion.
+        -:  933: *       The caller owns and securely erases the output. Reentrant for independent contexts.
+        -:  934: */
+function rcs_bitslice_prepare_keys called 6 returned 100% blocks executed 100%
+        6:  935:static void rcs_bitslice_prepare_keys(const qsc_rcs_state* ctx, uint32_t keys[RCS512_ROUND_COUNT + 1U][8U])
+        -:  936:{
+        6:  937:	uint8_t block[QSC_RCS_BLOCK_SIZE];
+        6:  938:	uint32_t* q;
+        6:  939:	size_t i;
+        6:  940:	size_t j;
+        -:  941:
+      117:  942:	for (i = 0U; i <= ctx->rounds; ++i)
+branch  0 taken 111 (fallthrough)
+branch  1 taken 6
+        -:  943:	{
+      999:  944:		for (j = 0U; j < 8U; ++j)
+branch  0 taken 888
+branch  1 taken 111 (fallthrough)
+        -:  945:		{
+      888:  946:			qsc_intutils_be32to8(block + (j * sizeof(uint32_t)), ctx->roundkeys[(i * 8U) + j]);
+call    0 returned 888
+        -:  947:		}
+        -:  948:
+      111:  949:		q = keys[i];
+        -:  950:
+      999:  951:		for (j = 0U; j < 8U; ++j)
+branch  0 taken 888
+branch  1 taken 111 (fallthrough)
+        -:  952:		{
+      888:  953:			q[j] = (uint32_t)block[j] | ((uint32_t)block[j + 8U] << 8U) |
+      888:  954:				((uint32_t)block[j + 16U] << 16U) | ((uint32_t)block[j + 24U] << 24U);
+        -:  955:		}
+        -:  956:
+      111:  957:		rcs_ct_ortho(q);
+call    0 returned 111
+        -:  958:	}
+        -:  959:
+        6:  960:	qsc_memutils_secure_erase(block, sizeof(block));
+call    0 returned 6
+        6:  961:}
+        -:  962:
+        -:  963:/*! \brief Apply Rijndael-256 ShiftRows directly to eight 32-bit AES bitplanes.
+        -:  964: * \param q Eight writable bitplanes representing the complete 32-byte block.
+        -:  965: * \note Uses the standard 8-column Rijndael shifts of 0, 1, 3 and 4 columns.
+        -:  966: *       The shifts and masks are fixed, independent of key and data.
+        -:  967: */
+function rcs_bitslice_shift_rows called 105 returned 100% blocks executed 100%
+      105:  968:static inline void rcs_bitslice_shift_rows(uint32_t q[8U])
+        -:  969:{
+      105:  970:	uint32_t x;
+      105:  971:	size_t i;
+        -:  972:
+      945:  973:	for (i = 0U; i < 8U; ++i)
+branch  0 taken 840
+branch  1 taken 105 (fallthrough)
+        -:  974:	{
+      840:  975:		x = q[i];
+      840:  976:		q[i] = (x & UINT32_C(0x11111111)) |
+      840:  977:			((x & UINT32_C(0x22222222)) >> 4U) | ((x & UINT32_C(0x22222222)) << 28U) |
+      840:  978:			((x & UINT32_C(0x44444444)) >> 12U) | ((x & UINT32_C(0x44444444)) << 20U) |
+      840:  979:			((x & UINT32_C(0x88888888)) >> 16U) | ((x & UINT32_C(0x88888888)) << 16U);
+        -:  980:	}
+      105:  981:}
+        -:  982:
+        -:  983:/*! \brief Rotate each four-bit column of a bitslice one row toward the first row.
+        -:  984: * \param x The input 32-bit bitplane.
+        -:  985: * \return The fixed-permutation bitplane, preserving all eight columns.
+        -:  986: */
+      792:  987:static inline uint32_t rcs_bitslice_rotate_right(uint32_t x)
+        -:  988:{
+      792:  989:	return ((x & UINT32_C(0xEEEEEEEE)) >> 1U) | ((x & UINT32_C(0x11111111)) << 3U);
+        -:  990:}
+        -:  991:
+        -:  992:/*! \brief Rotate each four-bit column of a bitslice one row toward the last row.
+        -:  993: * \param x The input 32-bit bitplane.
+        -:  994: * \return The fixed-permutation bitplane, preserving all eight columns.
+        -:  995: */
+      792:  996:static inline uint32_t rcs_bitslice_rotate_left(uint32_t x)
+        -:  997:{
+      792:  998:	return ((x & UINT32_C(0x77777777)) << 1U) | ((x & UINT32_C(0x88888888)) >> 3U);
+        -:  999:}
+        -: 1000:
+        -: 1001:/*! \brief Rotate each four-bit column of a bitslice by two rows.
+        -: 1002: * \param x The input 32-bit bitplane.
+        -: 1003: * \return The fixed-permutation bitplane, preserving all eight columns.
+        -: 1004: */
+      792: 1005:static inline uint32_t rcs_bitslice_rotate_two(uint32_t x)
+        -: 1006:{
+      792: 1007:	return ((x & UINT32_C(0x33333333)) << 2U) | ((x & UINT32_C(0xCCCCCCCC)) >> 2U);
+        -: 1008:}
+        -: 1009:
+        -: 1010:/*! \brief Multiply all 32 lane elements of a bitsliced state by x in GF(2^8).
+        -: 1011: * \param q Eight writable bitplanes, updated in place.
+        -: 1012: * \note Fixed-work AES/Rijndael reduction polynomial 0x11B, no lookup tables.
+        -: 1013: */
+function rcs_bitslice_xtime called 99 returned 100% blocks executed 100%
+       99: 1014:static inline void rcs_bitslice_xtime(uint32_t q[8U])
+        -: 1015:{
+       99: 1016:	uint32_t high;
+        -: 1017:
+       99: 1018:	high = q[7U];
+       99: 1019:	q[7U] = q[6U];
+       99: 1020:	q[6U] = q[5U];
+       99: 1021:	q[5U] = q[4U];
+       99: 1022:	q[4U] = q[3U] ^ high;
+       99: 1023:	q[3U] = q[2U] ^ high;
+       99: 1024:	q[2U] = q[1U];
+       99: 1025:	q[1U] = q[0U] ^ high;
+       99: 1026:	q[0U] = high;
+       99: 1027:}
+        -: 1028:
+        -: 1029:/*! \brief Apply Rijndael-256 MixColumns across all eight bitsliced columns.
+        -: 1030: * \param q Eight writable bitplanes containing the state.
+        -: 1031: * \param scratch Eight borrowed scratch words; the caller securely erases them.
+        -: 1032: * \note All operations are fixed-work and branchless with respect to secret data.
+        -: 1033: */
+function rcs_bitslice_mix_columns called 99 returned 100% blocks executed 100%
+       99: 1034:static inline void rcs_bitslice_mix_columns(uint32_t q[8U], uint32_t scratch[8U])
+        -: 1035:{
+       99: 1036:	uint32_t col;
+       99: 1037:	uint32_t pair;
+       99: 1038:	size_t i;
+        -: 1039:
+      891: 1040:	for (i = 0U; i < 8U; ++i)
+branch  0 taken 792
+branch  1 taken 99 (fallthrough)
+        -: 1041:	{
+      792: 1042:		scratch[i] = q[i] ^ rcs_bitslice_rotate_right(q[i]);
+        -: 1043:	}
+        -: 1044:
+       99: 1045:	rcs_bitslice_xtime(scratch);
+        -: 1046:
+      990: 1047:	for (i = 0U; i < 8U; ++i)
+call    0 returned 99
+branch  1 taken 792
+branch  2 taken 99 (fallthrough)
+        -: 1048:	{
+      792: 1049:		col = q[i];
+      792: 1050:		pair = col ^ rcs_bitslice_rotate_two(col);
+      792: 1051:		q[i] = col ^ pair ^ rcs_bitslice_rotate_left(pair) ^ scratch[i];
+        -: 1052:	}
+       99: 1053:}
+        -: 1054:
+function rcs_transform_256_bitsliced called 6 returned 100% blocks executed 100%
+        6: 1055:static void rcs_transform_256_bitsliced(const qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, uint32_t keys[RCS512_ROUND_COUNT + 1U][8U])
+        -: 1056:{
+        -: 1057:	/* encrypt one 32-byte Rijndael-256 counter block with persistent bitplanes */
+        6: 1058:	uint32_t q[8U];
+        6: 1059:	uint32_t scratch[8U];
+        6: 1060:	size_t i;
+        6: 1061:	size_t round;
+        -: 1062:
+       54: 1063:	for (i = 0U; i < 8U; ++i)
+branch  0 taken 48
+branch  1 taken 6 (fallthrough)
+        -: 1064:	{
+       48: 1065:		q[i] = (uint32_t)input[i] | ((uint32_t)input[i + 8U] << 8U) |
+       48: 1066:			((uint32_t)input[i + 16U] << 16U) | ((uint32_t)input[i + 24U] << 24U);
+        -: 1067:	}
+        -: 1068:
+        6: 1069:	rcs_ct_ortho(q);
+        -: 1070:
+       60: 1071:	for (i = 0U; i < 8U; ++i)
+call    0 returned 6
+branch  1 taken 48
+branch  2 taken 6 (fallthrough)
+        -: 1072:	{
+       48: 1073:		q[i] ^= keys[0U][i];
+        -: 1074:	}
+        -: 1075:
+      105: 1076:	for (round = 1U; round < ctx->rounds; ++round)
+branch  0 taken 99
+branch  1 taken 6 (fallthrough)
+        -: 1077:	{
+       99: 1078:		rcs_ct_sbox(q);
+call    0 returned 99
+       99: 1079:		rcs_bitslice_shift_rows(q);
+call    0 returned 99
+       99: 1080:		rcs_bitslice_mix_columns(q, scratch);
+        -: 1081:
+      990: 1082:		for (i = 0U; i < 8U; ++i)
+call    0 returned 99
+branch  1 taken 792
+branch  2 taken 99 (fallthrough)
+        -: 1083:		{
+      792: 1084:			q[i] ^= keys[round][i];
+        -: 1085:		}
+        -: 1086:	}
+        -: 1087:
+        6: 1088:	rcs_ct_sbox(q);
+call    0 returned 6
+        6: 1089:	rcs_bitslice_shift_rows(q);
+        -: 1090:
+       60: 1091:	for (i = 0U; i < 8U; ++i)
+call    0 returned 6
+branch  1 taken 48
+branch  2 taken 6 (fallthrough)
+        -: 1092:	{
+       48: 1093:		q[i] ^= keys[ctx->rounds][i];
+        -: 1094:	}
+        -: 1095:
+        6: 1096:	rcs_ct_ortho(q);
+        -: 1097:
+       60: 1098:	for (i = 0U; i < 8U; ++i)
+call    0 returned 6
+branch  1 taken 48
+branch  2 taken 6 (fallthrough)
+        -: 1099:	{
+       48: 1100:		output[i] = (uint8_t)q[i];
+       48: 1101:		output[i + 8U] = (uint8_t)(q[i] >> 8U);
+       48: 1102:		output[i + 16U] = (uint8_t)(q[i] >> 16U);
+       48: 1103:		output[i + 24U] = (uint8_t)(q[i] >> 24U);
+        -: 1104:	}
+        -: 1105:
+        6: 1106:	qsc_memutils_secure_erase(scratch, sizeof(scratch));
+call    0 returned 6
+        6: 1107:	qsc_memutils_secure_erase(q, sizeof(q));
+call    0 returned 6
+        6: 1108:}
+        -: 1109:
+        -: 1110:
+        -: 1111:#if UINTPTR_MAX > UINT32_MAX
+        -: 1112:
+function rcs_ct_ortho64 called 0 returned 0% blocks executed 0%
+    #####: 1113:static inline void rcs_ct_ortho64(uint64_t q[8U])
+        -: 1114:{
+        -: 1115:	/* transpose two parallel eight-byte-lane Rijndael states into bitplanes */
+    #####: 1116:	uint64_t a;
+    #####: 1117:	uint64_t b;
+    #####: 1118:	uint64_t t;
+    #####: 1119:	size_t i;
+        -: 1120:
+    #####: 1121:	for (i = 0U; i < 8U; i += 2U)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1122:	{
+    #####: 1123:		a = q[i];
+    #####: 1124:		b = q[i + 1U];
+    #####: 1125:		t = ((a >> 1U) ^ b) & UINT64_C(0x5555555555555555);
+    #####: 1126:		q[i] = a ^ (t << 1U);
+    #####: 1127:		q[i + 1U] = b ^ t;
+        -: 1128:	}
+        -: 1129:
+    #####: 1130:	for (i = 0U; i < 8U; i += 4U)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1131:	{
+    #####: 1132:		a = q[i];
+    #####: 1133:		b = q[i + 2U];
+    #####: 1134:		t = ((a >> 2U) ^ b) & UINT64_C(0x3333333333333333);
+    #####: 1135:		q[i] = a ^ (t << 2U);
+    #####: 1136:		q[i + 2U] = b ^ t;
+    #####: 1137:		a = q[i + 1U];
+    #####: 1138:		b = q[i + 3U];
+    #####: 1139:		t = ((a >> 2U) ^ b) & UINT64_C(0x3333333333333333);
+    #####: 1140:		q[i + 1U] = a ^ (t << 2U);
+    #####: 1141:		q[i + 3U] = b ^ t;
+        -: 1142:	}
+        -: 1143:
+    #####: 1144:	for (i = 0U; i < 4U; ++i)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1145:	{
+    #####: 1146:		a = q[i];
+    #####: 1147:		b = q[i + 4U];
+    #####: 1148:		t = ((a >> 4U) ^ b) & UINT64_C(0x0F0F0F0F0F0F0F0F);
+    #####: 1149:		q[i] = a ^ (t << 4U);
+    #####: 1150:		q[i + 4U] = b ^ t;
+        -: 1151:	}
+    #####: 1152:}
+        -: 1153:
+        -: 1154:/*! \brief Apply the original Boolean Rijndael S-box to two independent 256-bit blocks.
+        -: 1155: * \param q Eight writable 64-bit bitplanes: lower and upper 32-bit lanes are separate blocks.
+        -: 1156: * \note Fixed Boolean circuit with no indexed tables, allocations or shared mutable state.
+        -: 1157: * Each 32-bit half follows the same Boolean operations as rcs_ct_sbox().
+        -: 1158: */
+function rcs_ct_sbox64 called 0 returned 0% blocks executed 0%
+    #####: 1159:static inline void rcs_ct_sbox64(uint64_t* q)
+        -: 1160:{
+        -: 1161:	/* adapted from bearssl, author Thomas Pornin.
+        -: 1162:	 * This S-box implementation is a straightforward translation of
+        -: 1163:	 * the circuit described by Boyar and Peralta in "A new
+        -: 1164:	 * combinational logic minimization technique with applications
+        -: 1165:	 * to cryptology" (https://eprint.iacr.org/2009/191.pdf).
+        -: 1166:	 *
+        -: 1167:	 * Note that variables x* (input) and s* (output) are numbered
+        -: 1168:	 * in "reverse" order (x0 is the high bit, x7 is the low bit). */
+        -: 1169:
+    #####: 1170:	uint64_t s0;
+    #####: 1171:	uint64_t s1;
+    #####: 1172:	uint64_t s2;
+    #####: 1173:	uint64_t s3;
+    #####: 1174:	uint64_t s4;
+    #####: 1175:	uint64_t s5;
+    #####: 1176:	uint64_t s6;
+    #####: 1177:	uint64_t s7;
+    #####: 1178:	uint64_t t0;
+    #####: 1179:	uint64_t t1;
+    #####: 1180:	uint64_t t2;
+    #####: 1181:	uint64_t t3;
+    #####: 1182:	uint64_t t4;
+    #####: 1183:	uint64_t t5;
+    #####: 1184:	uint64_t t6;
+    #####: 1185:	uint64_t t7;
+    #####: 1186:	uint64_t t8;
+    #####: 1187:	uint64_t t9;
+    #####: 1188:	uint64_t t10;
+    #####: 1189:	uint64_t t11;
+    #####: 1190:	uint64_t t12;
+    #####: 1191:	uint64_t t13;
+    #####: 1192:	uint64_t t14;
+    #####: 1193:	uint64_t t15;
+    #####: 1194:	uint64_t t16;
+    #####: 1195:	uint64_t t17;
+    #####: 1196:	uint64_t t18;
+    #####: 1197:	uint64_t t19;
+    #####: 1198:	uint64_t t20;
+    #####: 1199:	uint64_t t21;
+    #####: 1200:	uint64_t t22;
+    #####: 1201:	uint64_t t23;
+    #####: 1202:	uint64_t t24;
+    #####: 1203:	uint64_t t25;
+    #####: 1204:	uint64_t t26;
+    #####: 1205:	uint64_t t27;
+    #####: 1206:	uint64_t t28;
+    #####: 1207:	uint64_t t29;
+    #####: 1208:	uint64_t t30;
+    #####: 1209:	uint64_t t31;
+    #####: 1210:	uint64_t t32;
+    #####: 1211:	uint64_t t33;
+    #####: 1212:	uint64_t t34;
+    #####: 1213:	uint64_t t35;
+    #####: 1214:	uint64_t t36;
+    #####: 1215:	uint64_t t37;
+    #####: 1216:	uint64_t t38;
+    #####: 1217:	uint64_t t39;
+    #####: 1218:	uint64_t t40;
+    #####: 1219:	uint64_t t41;
+    #####: 1220:	uint64_t t42;
+    #####: 1221:	uint64_t t43;
+    #####: 1222:	uint64_t t44;
+    #####: 1223:	uint64_t t45;
+    #####: 1224:	uint64_t t46;
+    #####: 1225:	uint64_t t47;
+    #####: 1226:	uint64_t t48;
+    #####: 1227:	uint64_t t49;
+    #####: 1228:	uint64_t t50;
+    #####: 1229:	uint64_t t51;
+    #####: 1230:	uint64_t t52;
+    #####: 1231:	uint64_t t53;
+    #####: 1232:	uint64_t t54;
+    #####: 1233:	uint64_t t55;
+    #####: 1234:	uint64_t t56;
+    #####: 1235:	uint64_t t57;
+    #####: 1236:	uint64_t t58;
+    #####: 1237:	uint64_t t59;
+    #####: 1238:	uint64_t t60;
+    #####: 1239:	uint64_t t61;
+    #####: 1240:	uint64_t t62;
+    #####: 1241:	uint64_t t63;
+    #####: 1242:	uint64_t t64;
+    #####: 1243:	uint64_t t65;
+    #####: 1244:	uint64_t t66;
+    #####: 1245:	uint64_t t67;
+    #####: 1246:	uint64_t x0;
+    #####: 1247:	uint64_t x1;
+    #####: 1248:	uint64_t x2;
+    #####: 1249:	uint64_t x3;
+    #####: 1250:	uint64_t x4;
+    #####: 1251:	uint64_t x5;
+    #####: 1252:	uint64_t x6;
+    #####: 1253:	uint64_t x7;
+    #####: 1254:	uint64_t y1;
+    #####: 1255:	uint64_t y2;
+    #####: 1256:	uint64_t y3;
+    #####: 1257:	uint64_t y4;
+    #####: 1258:	uint64_t y5;
+    #####: 1259:	uint64_t y6;
+    #####: 1260:	uint64_t y7;
+    #####: 1261:	uint64_t y8;
+    #####: 1262:	uint64_t y9;
+    #####: 1263:	uint64_t y10;
+    #####: 1264:	uint64_t y11;
+    #####: 1265:	uint64_t y12;
+    #####: 1266:	uint64_t y13;
+    #####: 1267:	uint64_t y14;
+    #####: 1268:	uint64_t y15;
+    #####: 1269:	uint64_t y16;
+    #####: 1270:	uint64_t y17;
+    #####: 1271:	uint64_t y18;
+    #####: 1272:	uint64_t y19;
+    #####: 1273:	uint64_t y20;
+    #####: 1274:	uint64_t y21;
+    #####: 1275:	uint64_t z0;
+    #####: 1276:	uint64_t z1;
+    #####: 1277:	uint64_t z2;
+    #####: 1278:	uint64_t z3;
+    #####: 1279:	uint64_t z4;
+    #####: 1280:	uint64_t z5;
+    #####: 1281:	uint64_t z6;
+    #####: 1282:	uint64_t z7;
+    #####: 1283:	uint64_t z8;
+    #####: 1284:	uint64_t z9;
+    #####: 1285:	uint64_t z10;
+    #####: 1286:	uint64_t z11;
+    #####: 1287:	uint64_t z12;
+    #####: 1288:	uint64_t z13;
+    #####: 1289:	uint64_t z14;
+    #####: 1290:	uint64_t z15;
+    #####: 1291:	uint64_t z16;
+    #####: 1292:	uint64_t z17;
+        -: 1293:
+    #####: 1294:	x0 = q[7U];
+    #####: 1295:	x1 = q[6U];
+    #####: 1296:	x2 = q[5U];
+    #####: 1297:	x3 = q[4U];
+    #####: 1298:	x4 = q[3U];
+    #####: 1299:	x5 = q[2U];
+    #####: 1300:	x6 = q[1U];
+    #####: 1301:	x7 = q[0U];
+        -: 1302:
+        -: 1303:	/* top linear transformation */
+    #####: 1304:	y14 = x3 ^ x5;
+    #####: 1305:	y13 = x0 ^ x6;
+    #####: 1306:	y9 = x0 ^ x3;
+    #####: 1307:	y8 = x0 ^ x5;
+    #####: 1308:	t0 = x1 ^ x2;
+    #####: 1309:	y1 = t0 ^ x7;
+    #####: 1310:	y4 = y1 ^ x3;
+    #####: 1311:	y12 = y13 ^ y14;
+    #####: 1312:	y2 = y1 ^ x0;
+    #####: 1313:	y5 = y1 ^ x6;
+    #####: 1314:	y3 = y5 ^ y8;
+    #####: 1315:	t1 = x4 ^ y12;
+    #####: 1316:	y15 = t1 ^ x5;
+    #####: 1317:	y20 = t1 ^ x1;
+    #####: 1318:	y6 = y15 ^ x7;
+    #####: 1319:	y10 = y15 ^ t0;
+    #####: 1320:	y11 = y20 ^ y9;
+    #####: 1321:	y7 = x7 ^ y11;
+    #####: 1322:	y17 = y10 ^ y11;
+    #####: 1323:	y19 = y10 ^ y8;
+    #####: 1324:	y16 = t0 ^ y11;
+    #####: 1325:	y21 = y13 ^ y16;
+    #####: 1326:	y18 = x0 ^ y16;
+        -: 1327:
+        -: 1328:	/* non-linear section */
+    #####: 1329:	t2 = y12 & y15;
+    #####: 1330:	t3 = y3 & y6;
+    #####: 1331:	t4 = t3 ^ t2;
+    #####: 1332:	t5 = y4 & x7;
+    #####: 1333:	t6 = t5 ^ t2;
+    #####: 1334:	t7 = y13 & y16;
+    #####: 1335:	t8 = y5 & y1;
+    #####: 1336:	t9 = t8 ^ t7;
+    #####: 1337:	t10 = y2 & y7;
+    #####: 1338:	t11 = t10 ^ t7;
+    #####: 1339:	t12 = y9 & y11;
+    #####: 1340:	t13 = y14 & y17;
+    #####: 1341:	t14 = t13 ^ t12;
+    #####: 1342:	t15 = y8 & y10;
+    #####: 1343:	t16 = t15 ^ t12;
+    #####: 1344:	t17 = t4 ^ t14;
+    #####: 1345:	t18 = t6 ^ t16;
+    #####: 1346:	t19 = t9 ^ t14;
+    #####: 1347:	t20 = t11 ^ t16;
+    #####: 1348:	t21 = t17 ^ y20;
+    #####: 1349:	t22 = t18 ^ y19;
+    #####: 1350:	t23 = t19 ^ y21;
+    #####: 1351:	t24 = t20 ^ y18;
+        -: 1352:
+    #####: 1353:	t25 = t21 ^ t22;
+    #####: 1354:	t26 = t21 & t23;
+    #####: 1355:	t27 = t24 ^ t26;
+    #####: 1356:	t28 = t25 & t27;
+    #####: 1357:	t29 = t28 ^ t22;
+    #####: 1358:	t30 = t23 ^ t24;
+    #####: 1359:	t31 = t22 ^ t26;
+    #####: 1360:	t32 = t31 & t30;
+    #####: 1361:	t33 = t32 ^ t24;
+    #####: 1362:	t34 = t23 ^ t33;
+    #####: 1363:	t35 = t27 ^ t33;
+    #####: 1364:	t36 = t24 & t35;
+    #####: 1365:	t37 = t36 ^ t34;
+    #####: 1366:	t38 = t27 ^ t36;
+    #####: 1367:	t39 = t29 & t38;
+    #####: 1368:	t40 = t25 ^ t39;
+        -: 1369:
+    #####: 1370:	t41 = t40 ^ t37;
+    #####: 1371:	t42 = t29 ^ t33;
+    #####: 1372:	t43 = t29 ^ t40;
+    #####: 1373:	t44 = t33 ^ t37;
+    #####: 1374:	t45 = t42 ^ t41;
+    #####: 1375:	z0 = t44 & y15;
+    #####: 1376:	z1 = t37 & y6;
+    #####: 1377:	z2 = t33 & x7;
+    #####: 1378:	z3 = t43 & y16;
+    #####: 1379:	z4 = t40 & y1;
+    #####: 1380:	z5 = t29 & y7;
+    #####: 1381:	z6 = t42 & y11;
+    #####: 1382:	z7 = t45 & y17;
+    #####: 1383:	z8 = t41 & y10;
+    #####: 1384:	z9 = t44 & y12;
+    #####: 1385:	z10 = t37 & y3;
+    #####: 1386:	z11 = t33 & y4;
+    #####: 1387:	z12 = t43 & y13;
+    #####: 1388:	z13 = t40 & y5;
+    #####: 1389:	z14 = t29 & y2;
+    #####: 1390:	z15 = t42 & y9;
+    #####: 1391:	z16 = t45 & y14;
+    #####: 1392:	z17 = t41 & y8;
+        -: 1393:
+        -: 1394:	/* bottom linear transformation */
+    #####: 1395:	t46 = z15 ^ z16;
+    #####: 1396:	t47 = z10 ^ z11;
+    #####: 1397:	t48 = z5 ^ z13;
+    #####: 1398:	t49 = z9 ^ z10;
+    #####: 1399:	t50 = z2 ^ z12;
+    #####: 1400:	t51 = z2 ^ z5;
+    #####: 1401:	t52 = z7 ^ z8;
+    #####: 1402:	t53 = z0 ^ z3;
+    #####: 1403:	t54 = z6 ^ z7;
+    #####: 1404:	t55 = z16 ^ z17;
+    #####: 1405:	t56 = z12 ^ t48;
+    #####: 1406:	t57 = t50 ^ t53;
+    #####: 1407:	t58 = z4 ^ t46;
+    #####: 1408:	t59 = z3 ^ t54;
+    #####: 1409:	t60 = t46 ^ t57;
+    #####: 1410:	t61 = z14 ^ t57;
+    #####: 1411:	t62 = t52 ^ t58;
+    #####: 1412:	t63 = t49 ^ t58;
+    #####: 1413:	t64 = z4 ^ t59;
+    #####: 1414:	t65 = t61 ^ t62;
+    #####: 1415:	t66 = z1 ^ t63;
+    #####: 1416:	s0 = t59 ^ t63;
+    #####: 1417:	s6 = t56 ^ ~t62;
+    #####: 1418:	s7 = t48 ^ ~t60;
+    #####: 1419:	t67 = t64 ^ t65;
+    #####: 1420:	s3 = t53 ^ t66;
+    #####: 1421:	s4 = t51 ^ t66;
+    #####: 1422:	s5 = t47 ^ t65;
+    #####: 1423:	s1 = t64 ^ ~s3;
+    #####: 1424:	s2 = t55 ^ ~t67;
+        -: 1425:
+    #####: 1426:	q[7U] = s0;
+    #####: 1427:	q[6U] = s1;
+    #####: 1428:	q[5U] = s2;
+    #####: 1429:	q[4U] = s3;
+    #####: 1430:	q[3U] = s4;
+    #####: 1431:	q[2U] = s5;
+    #####: 1432:	q[1U] = s6;
+    #####: 1433:	q[0U] = s7;
+    #####: 1434:}
+        -: 1435:
+function rcs_bitslice_shift_rows64 called 0 returned 0% blocks executed 0%
+    #####: 1436:static inline void rcs_bitslice_shift_rows64(uint64_t q[8U])
+        -: 1437:{
+        -: 1438:	/* apply Rijndael-256 ShiftRows independently to both 32-bit bitplane halves */
+    #####: 1439:	uint64_t x;
+    #####: 1440:	size_t i;
+        -: 1441:
+    #####: 1442:	for (i = 0U; i < 8U; ++i)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1443:	{
+    #####: 1444:		x = q[i];
+    #####: 1445:		q[i] = (x & UINT64_C(0x1111111111111111)) |
+    #####: 1446:			((x & UINT64_C(0x2222222022222220)) >> 4U) | ((x & UINT64_C(0x0000000200000002)) << 28U) |
+    #####: 1447:			((x & UINT64_C(0x4444400044444000)) >> 12U) | ((x & UINT64_C(0x0000044400000444)) << 20U) |
+    #####: 1448:			((x & UINT64_C(0x8888000088880000)) >> 16U) | ((x & UINT64_C(0x0000888800008888)) << 16U);
+        -: 1449:	}
+    #####: 1450:}
+        -: 1451:
+    #####: 1452:static inline uint64_t rcs_bitslice_rotate_right64(uint64_t x)
+        -: 1453:{
+        -: 1454:	/* rotate each Rijndael column one row toward the first row in both blocks */
+    #####: 1455:	return ((x & UINT64_C(0xEEEEEEEEEEEEEEEE)) >> 1U) | ((x & UINT64_C(0x1111111111111111)) << 3U);
+        -: 1456:}
+        -: 1457:
+    #####: 1458:static inline uint64_t rcs_bitslice_rotate_left64(uint64_t x)
+        -: 1459:{
+        -: 1460:	/* rotate each Rijndael column one row toward the last row in both blocks */
+    #####: 1461:	return ((x & UINT64_C(0x7777777777777777)) << 1U) | ((x & UINT64_C(0x8888888888888888)) >> 3U);
+        -: 1462:}
+        -: 1463:
+    #####: 1464:static inline uint64_t rcs_bitslice_rotate_two64(uint64_t x)
+        -: 1465:{
+        -: 1466:	/* rotate Rijndael columns by two rows in both blocks */
+    #####: 1467:	return ((x & UINT64_C(0x3333333333333333)) << 2U) | ((x & UINT64_C(0xCCCCCCCCCCCCCCCC)) >> 2U);
+        -: 1468:}
+        -: 1469:
+function rcs_bitslice_xtime64 called 0 returned 0% blocks executed 0%
+    #####: 1470:static inline void rcs_bitslice_xtime64(uint64_t q[8U])
+        -: 1471:{
+        -: 1472:	/* multiply 64 byte lanes by x under the Rijndael field polynomial */
+    #####: 1473:	uint64_t high;
+        -: 1474:
+    #####: 1475:	high = q[7U];
+    #####: 1476:	q[7U] = q[6U];
+    #####: 1477:	q[6U] = q[5U];
+    #####: 1478:	q[5U] = q[4U];
+    #####: 1479:	q[4U] = q[3U] ^ high;
+    #####: 1480:	q[3U] = q[2U] ^ high;
+    #####: 1481:	q[2U] = q[1U];
+    #####: 1482:	q[1U] = q[0U] ^ high;
+    #####: 1483:	q[0U] = high;
+    #####: 1484:}
+        -: 1485:
+function rcs_bitslice_mix_columns64 called 0 returned 0% blocks executed 0%
+    #####: 1486:static inline void rcs_bitslice_mix_columns64(uint64_t q[8U], uint64_t scratch[8U])
+        -: 1487:{
+        -: 1488:	/* apply Rijndael MixColumns to two 256-bit blocks simultaneously */
+    #####: 1489:	uint64_t col;
+    #####: 1490:	uint64_t pair;
+    #####: 1491:	size_t i;
+        -: 1492:
+    #####: 1493:	for (i = 0U; i < 8U; ++i)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1494:	{
+    #####: 1495:		scratch[i] = q[i] ^ rcs_bitslice_rotate_right64(q[i]);
+        -: 1496:	}
+        -: 1497:
+    #####: 1498:	rcs_bitslice_xtime64(scratch);
+        -: 1499:
+    #####: 1500:	for (i = 0U; i < 8U; ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1501:	{
+    #####: 1502:		col = q[i];
+    #####: 1503:		pair = col ^ rcs_bitslice_rotate_two64(col);
+    #####: 1504:		q[i] = col ^ pair ^ rcs_bitslice_rotate_left64(pair) ^ scratch[i];
+        -: 1505:	}
+    #####: 1506:}
+        -: 1507:
+function rcs_transform_512_bitsliced called 0 returned 0% blocks executed 0%
+    #####: 1508:static void rcs_transform_512_bitsliced(const qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, uint32_t keys[RCS512_ROUND_COUNT + 1U][8U])
+        -: 1509:{
+        -: 1510:	/* encrypt two independent Rijndael-256 counter blocks with one Boolean circuit */
+    #####: 1511:	uint64_t q[8U];
+    #####: 1512:	uint64_t scratch[8U];
+    #####: 1513:	uint64_t key;
+    #####: 1514:	size_t i;
+    #####: 1515:	size_t round;
+        -: 1516:
+    #####: 1517:	for (i = 0U; i < 8U; ++i)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1518:	{
+    #####: 1519:		q[i] = (uint64_t)input[i] | ((uint64_t)input[i + 8U] << 8U) |
+    #####: 1520:			((uint64_t)input[i + 16U] << 16U) | ((uint64_t)input[i + 24U] << 24U) |
+    #####: 1521:			((uint64_t)input[i + 32U] << 32U) | ((uint64_t)input[i + 40U] << 40U) |
+    #####: 1522:			((uint64_t)input[i + 48U] << 48U) | ((uint64_t)input[i + 56U] << 56U);
+        -: 1523:	}
+        -: 1524:
+    #####: 1525:	rcs_ct_ortho64(q);
+        -: 1526:
+    #####: 1527:	for (i = 0U; i < 8U; ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1528:	{
+    #####: 1529:		key = (uint64_t)keys[0U][i];
+    #####: 1530:		q[i] ^= key | (key << 32U);
+        -: 1531:	}
+        -: 1532:
+    #####: 1533:	for (round = 1U; round < ctx->rounds; ++round)
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1534:	{
+    #####: 1535:		rcs_ct_sbox64(q);
+call    0 never executed
+    #####: 1536:		rcs_bitslice_shift_rows64(q);
+call    0 never executed
+    #####: 1537:		rcs_bitslice_mix_columns64(q, scratch);
+        -: 1538:
+    #####: 1539:		for (i = 0U; i < 8U; ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1540:		{
+    #####: 1541:			key = (uint64_t)keys[round][i];
+    #####: 1542:			q[i] ^= key | (key << 32U);
+        -: 1543:		}
+        -: 1544:	}
+        -: 1545:
+    #####: 1546:	rcs_ct_sbox64(q);
+call    0 never executed
+    #####: 1547:	rcs_bitslice_shift_rows64(q);
+        -: 1548:
+    #####: 1549:	for (i = 0U; i < 8U; ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1550:	{
+    #####: 1551:		key = (uint64_t)keys[ctx->rounds][i];
+    #####: 1552:		q[i] ^= key | (key << 32U);
+        -: 1553:	}
+        -: 1554:
+    #####: 1555:	rcs_ct_ortho64(q);
+        -: 1556:
+    #####: 1557:	for (i = 0U; i < 8U; ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1558:	{
+    #####: 1559:		output[i] = (uint8_t)q[i];
+    #####: 1560:		output[i + 8U] = (uint8_t)(q[i] >> 8U);
+    #####: 1561:		output[i + 16U] = (uint8_t)(q[i] >> 16U);
+    #####: 1562:		output[i + 24U] = (uint8_t)(q[i] >> 24U);
+    #####: 1563:		output[i + 32U] = (uint8_t)(q[i] >> 32U);
+    #####: 1564:		output[i + 40U] = (uint8_t)(q[i] >> 40U);
+    #####: 1565:		output[i + 48U] = (uint8_t)(q[i] >> 48U);
+    #####: 1566:		output[i + 56U] = (uint8_t)(q[i] >> 56U);
+        -: 1567:	}
+        -: 1568:
+    #####: 1569:	qsc_memutils_secure_erase(scratch, sizeof(scratch));
+call    0 never executed
+    #####: 1570:	qsc_memutils_secure_erase(q, sizeof(q));
+call    0 never executed
+    #####: 1571:	qsc_memutils_secure_erase(&key, sizeof(key));
+call    0 never executed
+    #####: 1572:}
+        -: 1573:
+        -: 1574:#endif
+        -: 1575:
+        -: 1576:#else
+        -: 1577:
+        -: 1578:/*! \def QSC_RCS_ARM_PRECONVERT_KEYS
+        -: 1579: * \brief Opt-in preconversion of ARM Rijndael-256 round keys once per CTR call.
+        -: 1580: * \note Experimental: requires native ARM correctness and throughput qualification
+        -: 1581: * before enabling in product builds. Default path is unchanged.
+        -: 1582: */
+        -: 1583:
+        -: 1584:static uint8x16_t rcs_load_roundkey_arm(const uint32_t* key)
+        -: 1585:{
+        -: 1586:	/* convert four big-endian RCS round-key words to a NEON byte vector */
+        -: 1587:	/* load a 16-byte RCS subkey from four big-endian schedule words */
+        -: 1588:	uint8x16_t tmp;
+        -: 1589:
+        -: 1590:	tmp = vreinterpretq_u8_u32(vld1q_u32(key));
+        -: 1591:#if defined(__AARCH64EL__) || defined(_M_ARM64) || (defined(__BYTE_ORDER__) && (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__))
+        -: 1592:	tmp = vrev32q_u8(tmp);
+        -: 1593:#endif
+        -: 1594:
+        -: 1595:	return tmp;
+        -: 1596:}
+        -: 1597:
+        -: 1598:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1599:static void rcs_transform_256(const qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, const uint8x16x2_t keys[RCS512_ROUND_COUNT + 1U])
+        -: 1600:#else
+        -: 1601:static void rcs_transform_256(const qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input)
+        -: 1602:#endif
+        -: 1603:{
+        -: 1604:	/* encrypt a Rijndael-256 counter block using preconverted ARM AES round keys */
+        -: 1605:	/* encrypt one 32-byte Rijndael block with the expanded schedule */
+        -: 1606:	/* transform one Rijndael-256 block using ARM AES rounds */
+        -: 1607:	/* first half's public byte indices before AES ShiftRows */
+        -: 1608:	static const uint8_t indices0[16U] = { 0U, 17U, 22U, 23U, 4U, 5U, 26U, 27U, 8U, 9U, 14U, 31U, 12U, 13U, 18U, 19U };
+        -: 1609:	/* second half's public byte indices before AES ShiftRows */
+        -: 1610:	static const uint8_t indices1[16U] = { 16U, 1U, 6U, 7U, 20U, 21U, 10U, 11U, 24U, 25U, 30U, 15U, 28U, 29U, 2U, 3U };
+        -: 1611:	const uint8x16_t shuffle0 = vld1q_u8(indices0);
+        -: 1612:	const uint8x16_t shuffle1 = vld1q_u8(indices1);
+        -: 1613:	const uint8x16_t zero = vdupq_n_u8(0U);
+        -: 1614:	uint8x16x2_t block;
+        -: 1615:	uint8x16_t first;
+        -: 1616:	uint8x16_t second;
+        -: 1617:
+        -: 1618:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1619:	block.val[0U] = veorq_u8(vld1q_u8(input), keys[0U].val[0U]);
+        -: 1620:#else
+        -: 1621:	block.val[0U] = veorq_u8(vld1q_u8(input), rcs_load_roundkey_arm(ctx->roundkeys));
+        -: 1622:#endif
+        -: 1623:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1624:	block.val[1U] = veorq_u8(vld1q_u8(input + 16U), keys[0U].val[1U]);
+        -: 1625:#else
+        -: 1626:	block.val[1U] = veorq_u8(vld1q_u8(input + 16U), rcs_load_roundkey_arm(ctx->roundkeys + 4U));
+        -: 1627:#endif
+        -: 1628:
+        -: 1629:	for (size_t i = 1U; i < ctx->rounds; ++i)
+        -: 1630:	{
+        -: 1631:		first = vaeseq_u8(vqtbl2q_u8(block, shuffle0), zero);
+        -: 1632:		second = vaeseq_u8(vqtbl2q_u8(block, shuffle1), zero);
+        -: 1633:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1634:		block.val[0U] = veorq_u8(vaesmcq_u8(first), keys[i].val[0U]);
+        -: 1635:#else
+        -: 1636:		block.val[0U] = veorq_u8(vaesmcq_u8(first), rcs_load_roundkey_arm(ctx->roundkeys + (i * 8U)));
+        -: 1637:#endif
+        -: 1638:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1639:		block.val[1U] = veorq_u8(vaesmcq_u8(second), keys[i].val[1U]);
+        -: 1640:#else
+        -: 1641:		block.val[1U] = veorq_u8(vaesmcq_u8(second), rcs_load_roundkey_arm(ctx->roundkeys + (i * 8U) + 4U));
+        -: 1642:#endif
+        -: 1643:	}
+        -: 1644:
+        -: 1645:	first = vaeseq_u8(vqtbl2q_u8(block, shuffle0), zero);
+        -: 1646:	second = vaeseq_u8(vqtbl2q_u8(block, shuffle1), zero);
+        -: 1647:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1648:	first = veorq_u8(first, keys[ctx->rounds].val[0U]);
+        -: 1649:#else
+        -: 1650:	first = veorq_u8(first, rcs_load_roundkey_arm(ctx->roundkeys + (ctx->rounds * 8U)));
+        -: 1651:#endif
+        -: 1652:#if defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1653:	second = veorq_u8(second, keys[ctx->rounds].val[1U]);
+        -: 1654:#else
+        -: 1655:	second = veorq_u8(second, rcs_load_roundkey_arm(ctx->roundkeys + (ctx->rounds * 8U) + 4U));
+        -: 1656:#endif
+        -: 1657:	vst1q_u8(output, first);
+        -: 1658:	vst1q_u8(output + 16U, second);
+        -: 1659:	qsc_memutils_secure_erase(&block, sizeof(block));
+        -: 1660:	qsc_memutils_secure_erase(&first, sizeof(first));
+        -: 1661:	qsc_memutils_secure_erase(&second, sizeof(second));
+        -: 1662:}
+        -: 1663:
+        -: 1664:#endif
+        -: 1665:
+function rcs_ctr_transform called 6 returned 100% blocks executed 43%
+        6: 1666:static void rcs_ctr_transform(qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, size_t length)
+        -: 1667:{
+        -: 1668:	/* transform bytes with counter mode; exact input/output aliasing is supported */
+        6: 1669:	QSC_ASSERT(ctx != NULL);
+        6: 1670:	QSC_ASSERT(input != NULL);
+        6: 1671:	QSC_ASSERT(output != NULL);
+        -: 1672:
+        6: 1673:	uint8_t stream[QSC_RCS_BLOCK_SIZE] = { 0U };
+        -: 1674:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+        6: 1675:	uint32_t keys[RCS512_ROUND_COUNT + 1U][8U];
+        -: 1676:#elif defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1677:	uint8x16x2_t armkeys[RCS512_ROUND_COUNT + 1U];
+        -: 1678:#endif
+        6: 1679:	size_t i;
+        6: 1680:	size_t oft;
+        -: 1681:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+        6: 1682:	bool keys_prepared;
+        -: 1683:#endif
+        -: 1684:
+        6: 1685:	oft = 0U;
+        -: 1686:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+        6: 1687:	keys_prepared = (length != 0U);
+        -: 1688:
+        6: 1689:	if (keys_prepared == true)
+branch  0 taken 6 (fallthrough)
+branch  1 taken 0
+        -: 1690:	{
+        6: 1691:		rcs_bitslice_prepare_keys(ctx, keys);
+call    0 returned 6
+        -: 1692:	}
+        -: 1693:#elif defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1694:	/* convert endian-adjusted Rijndael-256 round keys once per CTR call.
+        -: 1695:	 * each element contains the two independent 128-bit halves of a round.
+        -: 1696:	 * the upper bound comes from the published RCS extended-round profile. */
+        -: 1697:	if (length != 0U)
+        -: 1698:	{
+        -: 1699:		for (i = 0U; i <= ctx->rounds; ++i)
+        -: 1700:		{
+        -: 1701:			armkeys[i].val[0U] = rcs_load_roundkey_arm(ctx->roundkeys + (i * 8U));
+        -: 1702:			armkeys[i].val[1U] = rcs_load_roundkey_arm(ctx->roundkeys + (i * 8U) + 4U);
+        -: 1703:		}
+        -: 1704:	}
+        -: 1705:#endif
+        -: 1706:
+        -: 1707:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED) && UINTPTR_MAX > UINT32_MAX
+        6: 1708:	if (length >= (2U * QSC_RCS_BLOCK_SIZE))
+branch  0 taken 0 (fallthrough)
+branch  1 taken 6
+        -: 1709:	{
+        -: 1710:		uint8_t counterblocks[2U * QSC_RCS_BLOCK_SIZE];
+        -: 1711:		uint8_t streams[2U * QSC_RCS_BLOCK_SIZE];
+        -: 1712:
+    #####: 1713:		while (length >= (2U * QSC_RCS_BLOCK_SIZE))
+branch  0 never executed
+branch  1 never executed (fallthrough)
+        -: 1714:		{
+    #####: 1715:			qsc_memutils_copy(counterblocks, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 never executed
+    #####: 1716:			qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 never executed
+    #####: 1717:			qsc_memutils_copy(counterblocks + QSC_RCS_BLOCK_SIZE, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 never executed
+    #####: 1718:			qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 never executed
+    #####: 1719:			rcs_transform_512_bitsliced(ctx, streams, counterblocks, keys);
+        -: 1720:
+    #####: 1721:			for (i = 0U; i < sizeof(streams); ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1722:			{
+    #####: 1723:				output[oft + i] = input[oft + i] ^ streams[i];
+        -: 1724:			}
+        -: 1725:
+    #####: 1726:			oft += sizeof(streams);
+    #####: 1727:			length -= sizeof(streams);
+        -: 1728:		}
+        -: 1729:
+    #####: 1730:		qsc_memutils_secure_erase(counterblocks, sizeof(counterblocks));
+call    0 never executed
+    #####: 1731:		qsc_memutils_secure_erase(streams, sizeof(streams));
+call    0 never executed
+        -: 1732:	}
+        -: 1733:#endif
+        -: 1734:
+        6: 1735:	while (length >= QSC_RCS_BLOCK_SIZE)
+branch  0 taken 0
+branch  1 taken 6 (fallthrough)
+        -: 1736:	{
+        -: 1737:		/* Keep the input live until the keystream XOR has completed. */
+        -: 1738:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+    #####: 1739:		rcs_transform_256_bitsliced(ctx, stream, ctx->nonce, keys);
+        -: 1740:#elif defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1741:		rcs_transform_256(ctx, stream, ctx->nonce, armkeys);
+        -: 1742:#else
+        -: 1743:		rcs_transform_256(ctx, stream, ctx->nonce);
+        -: 1744:#endif
+        -: 1745:
+    #####: 1746:		for (i = 0U; i < QSC_RCS_BLOCK_SIZE; ++i)
+call    0 never executed
+branch  1 never executed
+branch  2 never executed (fallthrough)
+        -: 1747:		{
+    #####: 1748:			output[oft + i] = input[oft + i] ^ stream[i];
+        -: 1749:		}
+        -: 1750:
+    #####: 1751:		qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 never executed
+    #####: 1752:		oft += QSC_RCS_BLOCK_SIZE;
+    #####: 1753:		length -= QSC_RCS_BLOCK_SIZE;
+        -: 1754:	}
+        -: 1755:
+        6: 1756:	if (length != 0U)
+branch  0 taken 6 (fallthrough)
+branch  1 taken 0
+        -: 1757:	{
+        -: 1758:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+        6: 1759:		rcs_transform_256_bitsliced(ctx, stream, ctx->nonce, keys);
+        -: 1760:#elif defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1761:		rcs_transform_256(ctx, stream, ctx->nonce, armkeys);
+        -: 1762:#else
+        -: 1763:		rcs_transform_256(ctx, stream, ctx->nonce);
+        -: 1764:#endif
+        -: 1765:
+       18: 1766:		for (i = 0U; i < length; ++i)
+call    0 returned 6
+branch  1 taken 6
+branch  2 taken 6 (fallthrough)
+        -: 1767:		{
+        6: 1768:			output[oft + i] = input[oft + i] ^ stream[i];
+        -: 1769:		}
+        -: 1770:
+        6: 1771:		qsc_intutils_le8increment(ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 returned 6
+        -: 1772:	}
+        -: 1773:
+        -: 1774:#if !defined(QSC_SYSTEM_ARM_AES_ENABLED)
+        6: 1775:	if (keys_prepared == true)
+branch  0 taken 6 (fallthrough)
+branch  1 taken 0
+        -: 1776:	{
+        6: 1777:		qsc_memutils_secure_erase(keys, sizeof(keys));
+call    0 returned 6
+        -: 1778:	}
+        -: 1779:#elif defined(QSC_RCS_ARM_PRECONVERT_KEYS)
+        -: 1780:	qsc_memutils_secure_erase(armkeys, sizeof(armkeys));
+        -: 1781:#endif
+        6: 1782:	qsc_memutils_secure_erase(stream, sizeof(stream));
+call    0 returned 6
+        6: 1783:}
+        -: 1784:
+        -: 1785:#endif
+        -: 1786:
+        -: 1787:#if defined(QSC_RCS_AUTHENTICATED)
+function rcs_mac_finalize called 4 returned 100% blocks executed 100%
+        4: 1788:static void rcs_mac_finalize(qsc_rcs_state* ctx, uint8_t* output)
+        -: 1789:{
+        4: 1790:	uint8_t ctr[sizeof(uint64_t)] = { 0U };
+        4: 1791:	uint64_t mctr = QSC_RCS_BLOCK_SIZE + ctx->counter + sizeof(uint64_t);
+        -: 1792:
+        4: 1793:	qsc_intutils_le64to8(ctr, mctr);
+call    0 returned 4
+        -: 1794:
+        4: 1795:	if (ctx->ctype == RCS256)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 2
+        -: 1796:	{
+        -: 1797:		/* update the counter */
+        2: 1798:		qsc_kmac_update(&ctx->kstate, qsc_keccak_rate_256, ctr, sizeof(ctr));
+call    0 returned 2
+        -: 1799:		/* finalize the mac and append code to output */
+        2: 1800:		qsc_kmac_finalize(&ctx->kstate, qsc_keccak_rate_256, output, QSC_RCS256_MAC_SIZE);
+call    0 returned 2
+        -: 1801:	}
+        -: 1802:	else
+        -: 1803:	{
+        2: 1804:		qsc_kmac_update(&ctx->kstate, qsc_keccak_rate_512, ctr, sizeof(ctr));
+call    0 returned 2
+        2: 1805:		qsc_kmac_finalize(&ctx->kstate, qsc_keccak_rate_512, output, QSC_RCS512_MAC_SIZE);
+call    0 returned 2
+        -: 1806:	}
+        4: 1807:}
+        -: 1808:#endif
+        -: 1809:
+function rcs_mac_update called 16 returned 100% blocks executed 100%
+       16: 1810:static void rcs_mac_update(qsc_rcs_state* ctx, const uint8_t* input, size_t length)
+        -: 1811:{
+       16: 1812:	if (ctx->ctype == RCS256)
+branch  0 taken 8 (fallthrough)
+branch  1 taken 8
+        -: 1813:	{
+        8: 1814:		qsc_kmac_update(&ctx->kstate, qsc_keccak_rate_256, input, length);
+call    0 returned 8
+        -: 1815:	}
+        -: 1816:	else
+        -: 1817:	{
+        8: 1818:		qsc_kmac_update(&ctx->kstate, qsc_keccak_rate_512, input, length);
+call    0 returned 8
+        -: 1819:	}
+       16: 1820:}
+        -: 1821:
+function rcs_secure_expand called 6 returned 100% blocks executed 100%
+        6: 1822:static void rcs_secure_expand(qsc_rcs_state* ctx, const qsc_rcs_keyparams* keyparams)
+        -: 1823:{
+        -: 1824:	/* expand the validated key and customization into cipher and MAC state */
+        6: 1825:	uint8_t sbuf[QSC_KECCAK_STATE_SIZE * sizeof(uint64_t)] = { 0U };
+        6: 1826:	qsc_keccak_state kstate;
+        6: 1827:	size_t i;
+        6: 1828:	size_t oft;
+        6: 1829:	size_t rlen;
+        -: 1830:
+        6: 1831:	if (ctx->ctype == RCS256)
+branch  0 taken 4 (fallthrough)
+branch  1 taken 2
+        -: 1832:	{
+        4: 1833:		QSC_ALIGN(64) uint8_t tmpr[RCS256_ROUNDKEY_SIZE * RCS_ROUNDKEY_ELEMENT_SIZE] = { 0U };
+        -: 1834:
+        -: 1835:		/* initialize an instance of cSHAKE */
+        4: 1836:		qsc_cshake_initialize(&kstate, qsc_keccak_rate_256, keyparams->key, keyparams->keylen, rcs256_name, RCS_NAME_LENGTH, keyparams->info, keyparams->infolen);
+        -: 1837:
+        4: 1838:		oft = 0U;
+        4: 1839:		rlen = RCS256_ROUNDKEY_SIZE * RCS_ROUNDKEY_ELEMENT_SIZE;
+        -: 1840:
+       20: 1841:		while (rlen != 0U)
+call    0 returned 4
+branch  1 taken 16
+branch  2 taken 4 (fallthrough)
+        -: 1842:		{
+       16: 1843:			const size_t BLKLEN = (rlen > QSC_KECCAK_256_RATE) ? QSC_KECCAK_256_RATE : rlen;
+       16: 1844:			qsc_cshake_squeezeblocks(&kstate, qsc_keccak_rate_256, sbuf, 1U);
+call    0 returned 16
+       16: 1845:			qsc_memutils_copy(tmpr + oft, sbuf, BLKLEN);
+call    0 returned 16
+        -: 1846:
+       16: 1847:			oft += BLKLEN;
+       16: 1848:			rlen -= BLKLEN;
+        -: 1849:		}
+        -: 1850:
+        -: 1851:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+        -: 1852:		const size_t RNKLEN = (QSC_RCS_BLOCK_SIZE / sizeof(__m128i)) * (ctx->rounds + 1U);
+        -: 1853:
+        -: 1854:		/* copy p-rand bytes to round keys */
+        -: 1855:		for (i = 0U; i < RNKLEN; ++i)
+        -: 1856:		{
+        -: 1857:			ctx->roundkeys[i] = _mm_loadu_si128((const __m128i*)(tmpr + (i * sizeof(__m128i))));
+        -: 1858:		}
+        -: 1859:
+        -: 1860:#else
+        -: 1861:		/* realign in big endian format for ACS test vectors; RCS is the fallback to the AES-NI implementation */
+      484: 1862:		for (i = 0U; i < RCS256_ROUNDKEY_SIZE; ++i)
+branch  0 taken 480
+branch  1 taken 4 (fallthrough)
+        -: 1863:		{
+      480: 1864:			ctx->roundkeys[i] = qsc_intutils_be8to32(tmpr + (i * sizeof(uint32_t)));
+call    0 returned 480
+        -: 1865:		}
+        -: 1866:#endif
+        -: 1867:
+        -: 1868:#if defined(QSC_RCS_AUTHENTICATED)
+        4: 1869:		uint8_t mkey[RCS256_MKEY_LENGTH];
+        -: 1870:
+        -: 1871:		/* use two permutation calls to seperate the cipher/mac key outputs to match the CEX implementation */
+        4: 1872:		qsc_cshake_squeezeblocks(&kstate, qsc_keccak_rate_256, sbuf, 1U);
+call    0 returned 4
+        4: 1873:		qsc_memutils_copy(mkey, sbuf, RCS256_MKEY_LENGTH);
+call    0 returned 4
+        -: 1874:
+        4: 1875:		qsc_kmac_initialize(&ctx->kstate, qsc_keccak_rate_256, mkey, sizeof(mkey), NULL, 0U);
+call    0 returned 4
+        -: 1876:
+        4: 1877:		qsc_memutils_secure_erase(mkey, sizeof(mkey));
+call    0 returned 4
+        -: 1878:#endif
+        -: 1879:
+        4: 1880:		qsc_memutils_secure_erase(tmpr, sizeof(tmpr));
+call    0 returned 4
+        4: 1881:		qsc_memutils_secure_erase(sbuf, sizeof(sbuf));
+call    0 returned 4
+        -: 1882:		/* clear the shake buffer */
+        4: 1883:		qsc_keccak_dispose(&kstate);
+call    0 returned 4
+        -: 1884:	}
+        -: 1885:	else
+        -: 1886:	{
+        2: 1887:		QSC_ALIGN(64) uint8_t tmpr[RCS512_ROUNDKEY_SIZE * RCS_ROUNDKEY_ELEMENT_SIZE] = { 0U };
+        -: 1888:
+        -: 1889:		/* initialize an instance of cSHAKE */
+        2: 1890:		qsc_cshake_initialize(&kstate, qsc_keccak_rate_512, keyparams->key, keyparams->keylen, rcs512_name, RCS_NAME_LENGTH, keyparams->info, keyparams->infolen);
+        -: 1891:
+        2: 1892:		oft = 0U;
+        2: 1893:		rlen = RCS512_ROUNDKEY_SIZE * RCS_ROUNDKEY_ELEMENT_SIZE;
+        -: 1894:
+       22: 1895:		while (rlen != 0U)
+call    0 returned 2
+branch  1 taken 20
+branch  2 taken 2 (fallthrough)
+        -: 1896:		{
+       20: 1897:			const size_t BLKLEN = (rlen > QSC_KECCAK_512_RATE) ? QSC_KECCAK_512_RATE : rlen;
+       20: 1898:			qsc_cshake_squeezeblocks(&kstate, qsc_keccak_rate_512, sbuf, 1U);
+call    0 returned 20
+       20: 1899:			qsc_memutils_copy(tmpr + oft, sbuf, BLKLEN);
+call    0 returned 20
+       20: 1900:			oft += BLKLEN;
+       20: 1901:			rlen -= BLKLEN;
+        -: 1902:		}
+        -: 1903:
+        -: 1904:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+        -: 1905:		const size_t RNKLEN = (QSC_RCS_BLOCK_SIZE / sizeof(__m128i)) * (ctx->rounds + 1U);
+        -: 1906:
+        -: 1907:		/* copy p-rand bytes to round keys */
+        -: 1908:		for (i = 0U; i < RNKLEN; ++i)
+        -: 1909:		{
+        -: 1910:			ctx->roundkeys[i] = _mm_loadu_si128((const __m128i*)(tmpr + (i * sizeof(__m128i))));
+        -: 1911:		}
+        -: 1912:#else
+        -: 1913:		/* realign in big endian format for ACS test vectors; RCS is the fallback to the AES-NI implementation */
+      354: 1914:		for (i = 0U; i < RCS512_ROUNDKEY_SIZE; ++i)
+branch  0 taken 352
+branch  1 taken 2 (fallthrough)
+        -: 1915:		{
+      352: 1916:			ctx->roundkeys[i] = qsc_intutils_be8to32(tmpr + (i * sizeof(uint32_t)));
+call    0 returned 352
+        -: 1917:		}
+        -: 1918:#endif
+        -: 1919:
+        -: 1920:#if defined(QSC_RCS_AUTHENTICATED)
+        2: 1921:		uint8_t mkey[RCS512_MKEY_LENGTH];
+        -: 1922:
+        -: 1923:		/* use two permutation calls (no buffering) to seperate the cipher/mac key outputs to match the CEX implementation */
+        2: 1924:		qsc_cshake_squeezeblocks(&kstate, qsc_keccak_rate_512, sbuf, 1U);
+call    0 returned 2
+        2: 1925:		qsc_memutils_copy(mkey, sbuf, RCS512_MKEY_LENGTH);
+call    0 returned 2
+        -: 1926:
+        2: 1927:		qsc_kmac_initialize(&ctx->kstate, qsc_keccak_rate_512, mkey, sizeof(mkey), NULL, 0U);
+call    0 returned 2
+        -: 1928:
+        2: 1929:		qsc_memutils_secure_erase(mkey, sizeof(mkey));
+call    0 returned 2
+        -: 1930:#endif
+        -: 1931:
+        2: 1932:		qsc_memutils_secure_erase(tmpr, sizeof(tmpr));
+call    0 returned 2
+        2: 1933:		qsc_memutils_secure_erase(sbuf, sizeof(sbuf));
+call    0 returned 2
+        -: 1934:		/* clear the shake buffer */
+        2: 1935:		qsc_keccak_dispose(&kstate);
+call    0 returned 2
+        -: 1936:	}
+        -: 1937:
+        -: 1938:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+        -: 1939:#	if defined(QSC_SYSTEM_RCS_AESNI_ENABLED) && defined(QSC_SYSTEM_HAS_VAES512)
+        -: 1940:	/* store the avx-512 round keys qsc_keccak_initialize_state*/
+        -: 1941:	qsc_memutils_secure_erase(ctx->roundkeysw, sizeof(ctx->roundkeysw));
+        -: 1942:
+        -: 1943:	for (i = 0U; i < ctx->roundkeylen; i += 2U)
+        -: 1944:	{
+        -: 1945:		rcs_load2x128to512(&ctx->roundkeys[i], &ctx->roundkeys[i + 1U], &ctx->roundkeysw[i / 2U]);
+        -: 1946:	}
+        -: 1947:#	endif
+        -: 1948:#endif
+        6: 1949:}
+        -: 1950:
+        -: 1951:/* rcs common */
+        -: 1952:
+function qsc_rcs_dispose called 10 returned 100% blocks executed 100%
+       10: 1953:void qsc_rcs_dispose(qsc_rcs_state* ctx)
+        -: 1954:{
+       10: 1955:	QSC_ASSERT(ctx != NULL);
+        -: 1956:
+       10: 1957:	if (ctx != NULL)
+branch  0 taken 10 (fallthrough)
+branch  1 taken 0
+        -: 1958:	{
+        -: 1959:#if defined(QSC_RCS_AUTHENTICATED)
+       10: 1960:		qsc_keccak_dispose(&ctx->kstate);
+call    0 returned 10
+        -: 1961:#endif
+        -: 1962:
+        -: 1963:#if defined(QSC_SYSTEM_RCS_AESNI_ENABLED)
+        -: 1964:#	if defined(QSC_SYSTEM_RCS_AESNI_ENABLED) && defined(QSC_SYSTEM_HAS_VAES512)
+        -: 1965:		qsc_memutils_secure_erase(ctx->roundkeysw, sizeof(ctx->roundkeysw));
+        -: 1966:#	endif
+        -: 1967:#endif
+        -: 1968:
+       10: 1969:		qsc_memutils_secure_erase(ctx->roundkeys, sizeof(ctx->roundkeys));
+call    0 returned 10
+       10: 1970:		qsc_memutils_secure_erase(ctx->nonce, sizeof(ctx->nonce));
+call    0 returned 10
+       10: 1971:		ctx->counter = 0U;
+       10: 1972:		ctx->ctype = RCS256;
+       10: 1973:		ctx->roundkeylen = 0U;
+       10: 1974:		ctx->rounds = 0U;
+       10: 1975:		ctx->encrypt = false;
+        -: 1976:	}
+       10: 1977:}
+        -: 1978:
+function rcs_state_valid called 11 returned 100% blocks executed 100%
+       11: 1979:static bool rcs_state_valid(const qsc_rcs_state* ctx)
+        -: 1980:{
+        -: 1981:	/* validate the initialized cipher profile without inspecting secret key bytes */
+       11: 1982:	bool res;
+        -: 1983:
+        7: 1984:	res = (ctx->ctype == RCS256 && ctx->rounds == RCS256_ROUND_COUNT &&
+branch  0 taken 5 (fallthrough)
+branch  1 taken 2
+       18: 1985:		ctx->roundkeylen == RCS256_ROUNDKEY_SIZE) ||
+branch  0 taken 7 (fallthrough)
+branch  1 taken 4
+branch  2 taken 0 (fallthrough)
+branch  3 taken 5
+branch  4 taken 4 (fallthrough)
+branch  5 taken 2
+        4: 1986:		(ctx->ctype == RCS512 && ctx->rounds == RCS512_ROUND_COUNT &&
+branch  0 taken 4 (fallthrough)
+branch  1 taken 0
+        4: 1987:		ctx->roundkeylen == RCS512_ROUNDKEY_SIZE);
+branch  0 taken 4 (fallthrough)
+branch  1 taken 0
+        -: 1988:
+       11: 1989:	return res;
+        -: 1990:}
+        -: 1991:
+function rcs_transform_valid called 10 returned 100% blocks executed 90%
+       10: 1992:static bool rcs_transform_valid(const qsc_rcs_state* ctx, size_t length, bool finalize)
+        -: 1993:{
+        -: 1994:	/* check state, encoded length, tag space and full-width nonce exhaustion */
+       10: 1995:	uint64_t blocks;
+       10: 1996:	uint64_t high;
+       10: 1997:	bool res;
+        -: 1998:#if defined(QSC_RCS_AUTHENTICATED)
+       10: 1999:	size_t taglen;
+        -: 2000:#endif
+        -: 2001:
+       10: 2002:	res = rcs_state_valid(ctx);
+        -: 2003:#if defined(QSC_RCS_AUTHENTICATED)
+       10: 2004:	taglen = ctx->ctype == RCS256 ? QSC_RCS256_MAC_SIZE : QSC_RCS512_MAC_SIZE;
+branch  0 taken 4 (fallthrough)
+branch  1 taken 6
+        8: 2005:	res = res && ctx->counter <= UINT64_MAX - QSC_RCS_BLOCK_SIZE - sizeof(uint64_t) &&
+branch  0 taken 8 (fallthrough)
+branch  1 taken 0
+        8: 2006:		length <= UINT64_MAX - QSC_RCS_BLOCK_SIZE - sizeof(uint64_t) - ctx->counter &&
+branch  0 taken 8 (fallthrough)
+branch  1 taken 0
+branch  2 taken 4 (fallthrough)
+branch  3 taken 4
+       22: 2007:		(finalize == false || length <= SIZE_MAX - taglen) &&
+branch  0 taken 8 (fallthrough)
+branch  1 taken 2
+branch  2 taken 4 (fallthrough)
+branch  3 taken 0
+branch  4 taken 0 (fallthrough)
+branch  5 taken 8
+        8: 2008:		ctx->kstate.position < (ctx->ctype == RCS256 ? QSC_KECCAK_256_RATE : QSC_KECCAK_512_RATE);
+branch  0 taken 4 (fallthrough)
+branch  1 taken 4
+        -: 2009:#else
+        -: 2010:	(void)finalize;
+        -: 2011:#endif
+       10: 2012:	blocks = (uint64_t)(length / QSC_RCS_BLOCK_SIZE) + (uint64_t)(length % QSC_RCS_BLOCK_SIZE != 0U);
+       10: 2013:	high = qsc_intutils_le8to64(ctx->nonce + 8U) & qsc_intutils_le8to64(ctx->nonce + 16U) &
+call    0 returned 10
+call    1 returned 10
+       10: 2014:		qsc_intutils_le8to64(ctx->nonce + 24U);
+call    0 returned 10
+      10*: 2015:	res = res && (high != UINT64_MAX || blocks <= UINT64_MAX - qsc_intutils_le8to64(ctx->nonce));
+branch  0 taken 8 (fallthrough)
+branch  1 taken 2
+branch  2 taken 0 (fallthrough)
+branch  3 taken 8
+call    4 never executed
+branch  5 never executed (fallthrough)
+branch  6 never executed
+        -: 2016:
+       10: 2017:	return res;
+        -: 2018:}
+        -: 2019:
+function qsc_rcs_initialize called 7 returned 100% blocks executed 100%
+        7: 2020:void qsc_rcs_initialize(qsc_rcs_state* ctx, const qsc_rcs_keyparams* keyparams, bool encryption)
+        -: 2021:{
+        7: 2022:	QSC_ASSERT(ctx != NULL);
+        7: 2023:	QSC_ASSERT(keyparams != NULL);
+        7: 2024:	QSC_ASSERT(keyparams == NULL || keyparams->nonce != NULL);
+        7: 2025:	QSC_ASSERT(keyparams == NULL || keyparams->key != NULL);
+        7: 2026:	QSC_ASSERT(keyparams == NULL || keyparams->keylen == QSC_RCS256_KEY_SIZE || keyparams->keylen == QSC_RCS512_KEY_SIZE);
+        7: 2027:	QSC_ASSERT(keyparams == NULL || keyparams->info != NULL || keyparams->infolen == 0U);
+        7: 2028:	QSC_ASSERT(keyparams == NULL || keyparams->infolen <= SIZE_MAX / 8U);
+        -: 2029:
+        7: 2030:	if (ctx != NULL && keyparams != NULL && keyparams->key != NULL && keyparams->nonce != NULL &&
+branch  0 taken 7 (fallthrough)
+branch  1 taken 0
+branch  2 taken 7 (fallthrough)
+branch  3 taken 0
+branch  4 taken 7 (fallthrough)
+branch  5 taken 0
+        7: 2031:		(keyparams->keylen == QSC_RCS256_KEY_SIZE || keyparams->keylen == QSC_RCS512_KEY_SIZE) &&
+branch  0 taken 6 (fallthrough)
+branch  1 taken 1
+        6: 2032:		(keyparams->info != NULL || keyparams->infolen == 0U) && keyparams->infolen <= SIZE_MAX / 8U)
+branch  0 taken 6 (fallthrough)
+branch  1 taken 0
+branch  2 taken 6 (fallthrough)
+branch  3 taken 0
+branch  4 taken 6 (fallthrough)
+branch  5 taken 0
+        -: 2033:	{
+        6: 2034:		ctx->ctype = keyparams->keylen == QSC_RCS512_KEY_SIZE ? RCS512 : RCS256;
+branch  0 taken 4 (fallthrough)
+branch  1 taken 2
+        6: 2035:		qsc_memutils_secure_erase(ctx->roundkeys, sizeof(ctx->roundkeys));
+call    0 returned 6
+        6: 2036:		qsc_memutils_copy(ctx->nonce, keyparams->nonce, QSC_RCS_NONCE_SIZE);
+call    0 returned 6
+        6: 2037:		ctx->counter = 1U;
+        6: 2038:		ctx->encrypt = encryption;
+        -: 2039:
+        6: 2040:		if (ctx->ctype == RCS256)
+branch  0 taken 4 (fallthrough)
+branch  1 taken 2
+        -: 2041:		{
+        -: 2042:			/* initialize rcs state */
+        4: 2043:			ctx->roundkeylen = RCS256_ROUNDKEY_SIZE;
+        4: 2044:			ctx->rounds = RCS256_ROUND_COUNT;
+        -: 2045:		}
+        -: 2046:		else
+        -: 2047:		{
+        -: 2048:			/* initialize rcs state */
+        2: 2049:			ctx->roundkeylen = RCS512_ROUNDKEY_SIZE;
+        2: 2050:			ctx->rounds = RCS512_ROUND_COUNT;
+        -: 2051:		}
+        -: 2052:
+        -: 2053:		/* generate the cipher and mac keys */
+        6: 2054:		rcs_secure_expand(ctx, keyparams);
+call    0 returned 6
+        -: 2055:	}
+        1: 2056:	else if (ctx != NULL)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 0
+        -: 2057:	{
+        1: 2058:		qsc_rcs_dispose(ctx);
+call    0 returned 1
+        -: 2059:	}
+        7: 2060:}
+        -: 2061:
+function qsc_rcs_set_associated called 1 returned 100% blocks executed 58%
+        1: 2062:void qsc_rcs_set_associated(qsc_rcs_state* ctx, const uint8_t* data, size_t length)
+        -: 2063:{
+        -: 2064:#if defined(QSC_RCS_AUTHENTICATED)
+        1: 2065:	QSC_ASSERT(ctx != NULL);
+        1: 2066:	QSC_ASSERT(data != NULL || length == 0U);
+        1: 2067:	QSC_ASSERT(length <= UINT32_MAX);
+        -: 2068:
+       1*: 2069:	if (ctx != NULL && rcs_state_valid(ctx) && data != NULL && length != 0U && length <= UINT32_MAX)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 0
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0
+branch  4 taken 0 (fallthrough)
+branch  5 taken 1
+branch  6 never executed (fallthrough)
+branch  7 never executed
+    #####: 2070:	{
+    #####: 2071:		uint8_t code[sizeof(uint32_t)] = { 0U };
+        -: 2072:
+        -: 2073:		/* add the ad data to the hash */
+    #####: 2074:		rcs_mac_update(ctx, data, length);
+call    0 never executed
+        -: 2075:		/* add the length of the ad */
+    #####: 2076:		qsc_intutils_le32to8(code, (uint32_t)length);
+call    0 never executed
+    #####: 2077:		rcs_mac_update(ctx, code, sizeof(code));
+call    0 never executed
+        -: 2078:	}
+        1: 2079:	else if (ctx != NULL && (length > UINT32_MAX || (data == NULL && length != 0U)))
+branch  0 taken 1 (fallthrough)
+branch  1 taken 0
+branch  2 taken 1 (fallthrough)
+branch  3 taken 0
+        -: 2080:	{
+        1: 2081:		qsc_rcs_dispose(ctx);
+call    0 returned 1
+        -: 2082:	}
+        -: 2083:#else
+        -: 2084:	(void)ctx;
+        -: 2085:	(void)data;
+        -: 2086:	(void)length;
+        -: 2087:#endif
+        1: 2088:}
+        -: 2089:
+function qsc_rcs_store_nonce called 0 returned 0% blocks executed 0%
+    #####: 2090:void qsc_rcs_store_nonce(const qsc_rcs_state* ctx, uint8_t nonce[QSC_RCS_NONCE_SIZE])
+        -: 2091:{
+    #####: 2092:	QSC_ASSERT(ctx != NULL);
+    #####: 2093:	QSC_ASSERT(nonce != NULL);
+        -: 2094:
+    #####: 2095:	if (ctx != NULL && nonce != NULL)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -: 2096:	{
+    #####: 2097:		qsc_memutils_copy(nonce, ctx->nonce, QSC_RCS_NONCE_SIZE);
+call    0 never executed
+        -: 2098:	}
+    #####: 2099:}
+        -: 2100:
+function qsc_rcs_transform called 2 returned 100% blocks executed 22%
+        2: 2101:bool qsc_rcs_transform(qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, size_t length)
+        -: 2102:{
+        2: 2103:	QSC_ASSERT(ctx != NULL);
+        2: 2104:	QSC_ASSERT(output != NULL);
+        2: 2105:	QSC_ASSERT(input != NULL);
+        -: 2106:
+        2: 2107:	bool res;
+        -: 2108:
+        2: 2109:	res = false;
+        -: 2110:
+        2: 2111:	if (ctx != NULL && output != NULL && input != NULL && rcs_transform_valid(ctx, length, true))
+branch  0 taken 0 (fallthrough)
+branch  1 taken 2
+branch  2 taken 0
+branch  3 taken 2 (fallthrough)
+call    4 returned 2
+branch  5 taken 2
+branch  6 taken 0 (fallthrough)
+        -: 2112:	{
+        -: 2113:#if defined(QSC_RCS_AUTHENTICATED)
+        -: 2114:
+        -: 2115:		/* update the processed bytes counter */
+    #####: 2116:		ctx->counter += length;
+        -: 2117:
+        -: 2118:		/* update the mac with the current nonce position */
+    #####: 2119:		rcs_mac_update(ctx, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 never executed
+        -: 2120:
+    #####: 2121:		if (ctx->encrypt)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -: 2122:		{
+        -: 2123:			/* transform the plain-text with the counter-mode cipher */
+    #####: 2124:			rcs_ctr_transform(ctx, output, input, length);
+call    0 never executed
+        -: 2125:
+        -: 2126:			/* update the mac with the cipher-text */
+    #####: 2127:			rcs_mac_update(ctx, output, length);
+call    0 never executed
+        -: 2128:
+        -: 2129:			/* mac the cipher-text appending the code to the end of the array */
+    #####: 2130:			rcs_mac_finalize(ctx, output + length);
+    #####: 2131:			res = true;
+call    0 never executed
+        -: 2132:		}
+        -: 2133:		else
+        -: 2134:		{
+        -: 2135:			/* update the mac with the cipher-text */
+    #####: 2136:			rcs_mac_update(ctx, input, length);
+call    0 never executed
+        -: 2137:
+    #####: 2138:			if (ctx->ctype == RCS256)
+branch  0 never executed (fallthrough)
+branch  1 never executed
+        -: 2139:			{
+    #####: 2140:				uint8_t code[QSC_RCS256_MAC_SIZE] = { 0U };
+        -: 2141:
+        -: 2142:				/* mac the cipher-text to a temp array for comparison */
+    #####: 2143:				rcs_mac_finalize(ctx, code);
+call    0 never executed
+        -: 2144:
+        -: 2145:				/* test the mac for equality, bypassing the transform if the mac check fails */
+    #####: 2146:				if (qsc_intutils_verify(code, input + length, QSC_RCS256_MAC_SIZE) == 0)
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+        -: 2147:				{
+        -: 2148:					/* transform the plain-text with the counter-mode cipher */
+    #####: 2149:					rcs_ctr_transform(ctx, output, input, length);
+    #####: 2150:					res = true;
+call    0 never executed
+        -: 2151:				}
+        -: 2152:				else
+        -: 2153:				{
+    #####: 2154:					qsc_rcs_dispose(ctx);
+call    0 never executed
+        -: 2155:				}
+        -: 2156:
+    #####: 2157:				qsc_memutils_secure_erase(code, sizeof(code));
+call    0 never executed
+        -: 2158:			}
+        -: 2159:			else
+        -: 2160:			{
+    #####: 2161:				uint8_t code[QSC_RCS512_MAC_SIZE] = { 0U };
+        -: 2162:
+    #####: 2163:				rcs_mac_finalize(ctx, code);
+call    0 never executed
+        -: 2164:
+    #####: 2165:				if (qsc_intutils_verify(code, input + length, QSC_RCS512_MAC_SIZE) == 0)
+call    0 never executed
+branch  1 never executed (fallthrough)
+branch  2 never executed
+        -: 2166:				{
+    #####: 2167:					rcs_ctr_transform(ctx, output, input, length);
+    #####: 2168:					res = true;
+call    0 never executed
+        -: 2169:				}
+        -: 2170:				else
+        -: 2171:				{
+    #####: 2172:					qsc_rcs_dispose(ctx);
+call    0 never executed
+        -: 2173:				}
+        -: 2174:
+    #####: 2175:				qsc_memutils_secure_erase(code, sizeof(code));
+call    0 never executed
+        -: 2176:			}
+        -: 2177:		}
+        -: 2178:
+        -: 2179:#else
+        -: 2180:
+        -: 2181:		rcs_ctr_transform(ctx, output, input, length);
+        -: 2182:		res = true;
+        -: 2183:
+        -: 2184:#endif
+        -: 2185:	}
+        -: 2186:
+        2: 2187:	return res;
+        -: 2188:}
+        -: 2189:
+function qsc_rcs_extended_transform called 8 returned 100% blocks executed 90%
+        8: 2190:bool qsc_rcs_extended_transform(qsc_rcs_state* ctx, uint8_t* output, const uint8_t* input, size_t length, bool finalize)
+        -: 2191:{
+        8: 2192:	QSC_ASSERT(ctx != NULL);
+        8: 2193:	QSC_ASSERT(output != NULL);
+        8: 2194:	QSC_ASSERT(input != NULL);
+        -: 2195:
+        8: 2196:	bool res;
+        -: 2197:
+        8: 2198:	res = false;
+        -: 2199:
+        8: 2200:	if (ctx != NULL && output != NULL && input != NULL && rcs_transform_valid(ctx, length, finalize))
+branch  0 taken 0 (fallthrough)
+branch  1 taken 8
+branch  2 taken 0
+branch  3 taken 8 (fallthrough)
+call    4 returned 8
+branch  5 taken 0
+branch  6 taken 8 (fallthrough)
+        -: 2201:	{
+        -: 2202:#if defined(QSC_RCS_AUTHENTICATED)
+        -: 2203:
+        -: 2204:		/* update the processed bytes counter */
+        8: 2205:		ctx->counter += length;
+        -: 2206:
+        -: 2207:		/* update the mac with the current nonce position */
+        8: 2208:		rcs_mac_update(ctx, ctx->nonce, QSC_RCS_BLOCK_SIZE);
+call    0 returned 8
+        -: 2209:
+        8: 2210:		if (ctx->encrypt == true)
+branch  0 taken 4 (fallthrough)
+branch  1 taken 4
+        -: 2211:		{
+        -: 2212:			/* transform the plain-text with the counter-mode cipher */
+        4: 2213:			rcs_ctr_transform(ctx, output, input, length);
+call    0 returned 4
+        -: 2214:
+        -: 2215:			/* update the mac with the cipher-text */
+        4: 2216:			rcs_mac_update(ctx, output, length);
+call    0 returned 4
+        -: 2217:
+        4: 2218:			if (finalize == true)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 2
+        -: 2219:			{
+        -: 2220:				/* mac the cipher-text appending the code to the end of the array */
+        2: 2221:				rcs_mac_finalize(ctx, output + length);
+call    0 returned 2
+        -: 2222:			}
+        -: 2223:
+        -: 2224:			res = true;
+        -: 2225:		}
+        -: 2226:		else
+        -: 2227:		{
+        -: 2228:			/* update the mac with the cipher-text */
+        4: 2229:			rcs_mac_update(ctx, input, length);
+call    0 returned 4
+        -: 2230:
+        4: 2231:			if (finalize == true)
+branch  0 taken 2 (fallthrough)
+branch  1 taken 2
+        -: 2232:			{
+        2: 2233:				if (ctx->ctype == RCS256)
+branch  0 taken 1 (fallthrough)
+branch  1 taken 1
+        -: 2234:				{
+        1: 2235:					uint8_t code[QSC_RCS256_MAC_SIZE] = { 0U };
+        -: 2236:
+        -: 2237:					/* mac the cipher-text to a temp array for comparison */
+        1: 2238:					rcs_mac_finalize(ctx, code);
+call    0 returned 1
+        -: 2239:
+        -: 2240:					/* test the mac for equality, bypassing the transform if the mac check fails */
+        1: 2241:					if (qsc_intutils_verify(code, input + length, QSC_RCS256_MAC_SIZE) == 0)
+call    0 returned 1
+branch  1 taken 0 (fallthrough)
+branch  2 taken 1
+        -: 2242:					{
+        -: 2243:						/* transform the plain-text with the counter-mode cipher */
+    #####: 2244:						rcs_ctr_transform(ctx, output, input, length);
+    #####: 2245:						res = true;
+call    0 never executed
+        -: 2246:					}
+        -: 2247:					else
+        -: 2248:					{
+        1: 2249:						qsc_rcs_dispose(ctx);
+call    0 returned 1
+        -: 2250:					}
+        -: 2251:
+        1: 2252:					qsc_memutils_secure_erase(code, sizeof(code));
+call    0 returned 1
+        -: 2253:				}
+        -: 2254:				else
+        -: 2255:				{
+        1: 2256:					uint8_t code[QSC_RCS512_MAC_SIZE] = { 0U };
+        -: 2257:
+        1: 2258:					rcs_mac_finalize(ctx, code);
+call    0 returned 1
+        -: 2259:
+        1: 2260:					if (qsc_intutils_verify(code, input + length, QSC_RCS512_MAC_SIZE) == 0)
+call    0 returned 1
+branch  1 taken 0 (fallthrough)
+branch  2 taken 1
+        -: 2261:					{
+    #####: 2262:						rcs_ctr_transform(ctx, output, input, length);
+    #####: 2263:						res = true;
+call    0 never executed
+        -: 2264:					}
+        -: 2265:					else
+        -: 2266:					{
+        1: 2267:						qsc_rcs_dispose(ctx);
+call    0 returned 1
+        -: 2268:					}
+        -: 2269:
+        1: 2270:					qsc_memutils_secure_erase(code, sizeof(code));
+call    0 returned 1
+        -: 2271:				}
+        -: 2272:			}
+        -: 2273:			else
+        -: 2274:			{
+        -: 2275:				/* transform the plain-text with the counter-mode cipher */
+        2: 2276:				rcs_ctr_transform(ctx, output, input, length);
+        2: 2277:				res = true;
+call    0 returned 2
+        -: 2278:			}
+        -: 2279:		}
+        -: 2280:
+        -: 2281:#else
+        -: 2282:
+        -: 2283:		rcs_ctr_transform(ctx, output, input, length);
+        -: 2284:		res = true;
+        -: 2285:
+        -: 2286:#endif
+        -: 2287:	}
+        -: 2288:
+        8: 2289:	return res;
+        -: 2290:}
+        -: 2291:
+        -: 2292:/* \endcond DOXYGEN_NO_DOCUMENT */

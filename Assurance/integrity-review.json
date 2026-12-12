@@ -148,9 +148,42 @@
     "Six original core CBMC targets have retained CI transcript results but no recovered per-target solver artifact. The corrected CTR result has its original artifact.",
     "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
     "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding.",
-    "Publication approval."
+    "Publication approval.",
+    "RCS: full transitive machine-code assessment, current-profile design bounds, stateful authentication composition and author approval remain open.",
+    "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately."
   ],
   "publication_relative_links_verified": 4490,
-  "indexed_test_ids": 232,
-  "indexed_execution_records": 1128
+  "indexed_test_ids": 277,
+  "indexed_execution_records": 1574,
+  "rcs": {
+    "integration_date": "2026-12-12",
+    "assurance_commit": "f12f377271481e325e2c2d1a5511e1a521400442",
+    "tested_source": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+    "original_archives": 55,
+    "supplemental_archives": 5,
+    "internal_archive_manifest_entries_verified": 1030,
+    "component_manifest_entries_independently_verified_before_readme_update": 776,
+    "test_ids": 45,
+    "indexed_execution_records": 446,
+    "current_selected": 409,
+    "superseded": 37,
+    "archive_registers": [
+      "Components/RCS/Results/artifacts.json",
+      "Components/RCS/Results/supplemental-artifacts.json"
+    ],
+    "component_manifest": "Components/RCS/SHA256SUMS",
+    "scope": "Retained records integrated; no new qualification execution. Full semantic and design acceptance held."
+  },
+  "legacy_delivery": {
+    "source_commit": "1a84e4d21b39bca680b08a7ce67c4ed185c7426b",
+    "original_manifest": "https://github.com/QRCS-CORP/QSC/blob/1a84e4d21b39bca680b08a7ce67c4ed185c7426b/Assurance/SHA256SUMS",
+    "missing_paths": 232,
+    "groups": {
+      "Components/AES": 25,
+      "Components/Keccak": 207
+    },
+    "expected_hash_manifest": "legacy-primary-delivery.SHA256SUMS",
+    "disposition": "Pre-existing missing delivery paths are kept with their expected SHA-256 values separately; repository manifest covers present files only."
+  },
+  "publication_relative_links_verification_scope": "Prior value records the 2026-12-10 delivery validation, not the new repository checkout. RCS local primary paths were reconciled and all 45 stable IDs mapped to their records."
 }

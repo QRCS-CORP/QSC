@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "campaign": "QSA-04A",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "tool_version": "6.8.0",
+  "sources": [
+    "rcs.c",
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Components/RCS/Harness/rcs_contract.c",
+  "defines": [],
+  "timeout_seconds": 600,
+  "global_unwind": 260,
+  "unwindset": {
+    "qsc_memutils_secure_erase.0": 993,
+    "cleared.0": 993
+  },
+  "bound_rationale": {
+    "global_unwind": "Public single-byte workload; scalar key words at most 248, Keccak state and padding at most 200 bytes; unwinding assertions mandatory.",
+    "qsc_memutils_secure_erase.0": "Largest scalar RCS round-key field or round-key temporary is 992 bytes; one extra iteration.",
+    "cleared.0": "Largest asserted field is 992 bytes; one extra iteration."
+  },
+  "tests": [
+    [
+      "QSA-RCS-CBMC-CONTROL-001",
+      "qsa_cbmc_positive",
+      "counterexample"
+    ],
+    [
+      "QSA-RCS-CBMC-CONTROL-002",
+      "qsa_cbmc_negative",
+      "verified"
+    ]
+  ],
+  "targets": {
+    "erasure": {
+      "test": [
+        "QSA-RCS-CBMC-001",
+        "qsa_cbmc_erasure",
+        "verified"
+      ],
+      "scope": "Arbitrary state storage; named field clearing and post-disposal rejection.",
+      "required_properties": [
+        "round keys cleared",
+        "nonce cleared",
+        "MAC lanes cleared",
+        "MAC buffer cleared",
+        "metadata cleared",
+        "disposed state rejected",
+        "rejected output preserved"
+      ]
+    },
+    "rcs256": {
+      "test": [
+        "QSA-RCS-CBMC-002",
+        "qsa_cbmc_rcs256",
+        "verified"
+      ],
+      "scope": "One-byte payload; arbitrary key and input, zero initial nonce, no AAD or customization, actual initialized scalar transaction.",
+      "required_properties": [
+        "initialized state",
+        "transform success",
+        "payload accounting",
+        "nonce advancement",
+        "disposed metadata"
+      ]
+    },
+    "rcs512": {
+      "test": [
+        "QSA-RCS-CBMC-003",
+        "qsa_cbmc_rcs512",
+        "verified"
+      ],
+      "scope": "One-byte payload; arbitrary key and input, zero initial nonce, no AAD or customization, actual initialized scalar transaction.",
+      "required_properties": [
+        "initialized state",
+        "transform success",
+        "payload accounting",
+        "nonce advancement",
+        "disposed metadata"
+      ]
+    }
+  }
+}

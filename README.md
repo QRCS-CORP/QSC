@@ -21,6 +21,8 @@ QSC is QRCS Corporation's cryptographic library for developers and OEMs building
 
 QSC combines inspectable implementations and detailed technical specifications with known-answer testing, platform qualification and successful algorithm testing through NIST's ACVTS demonstration environment. Commercial licensing, the QSC SDK and language wrappers provide integration pathways for enterprise applications, gateways, device platforms and transaction systems.
 
+**[Cryptographic Assurance and Verification Evidence](Assurance/README.md)** · [AES](Assurance/Components/AES/README.md) · [Keccak family](Assurance/Components/Keccak/README.md) · [RCS](Assurance/Components/RCS/README.md)
+
 | Release information | Details |
 |---|---|
 | Version | **1.4.0.0 · December 2026 source update** |
@@ -96,6 +98,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 | [QSC Summary Document](https://www.qrcscorp.ca/documents/qsc_summary.pdf) | High-level overview of the library |
 | [QSC Integration Guide](https://www.qrcscorp.ca/documents/qsc_integration.pdf) | Native integration and deployment guidance |
 | [QSC Technical Qualification Report](docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) | November 6, 2026 engineering qualification dossier; 15 native configurations, evidence matrices and assessment findings |
+| [Cryptographic Assurance and Verification Evidence](Assurance/README.md) | Source-pinned qualification catalogue, component reports, test identifiers, retained results, formal models, primary artifacts and integrity registers |
 | [QSC ACVTS Qualification Report](docs/pdf/qsc_acvts_qualification_report.pdf) | November 2026 NIST ACVTS Demo sample results; 25/25 qualification targets and 86 vector sets, with source-pinned evidence and qualification boundaries |
 | [Commercial SDK and Wrapper Specifications](#commercial-sdk-and-language-wrappers) | Public technical specifications for the commercially licensed integration SDK and language bindings |
 
@@ -202,6 +205,10 @@ The elliptic-curve layer provides key agreement and signatures across NIST prime
 ## Engineering Verification
 
 QSC combines source inspection, reference-vector testing, regression coverage, native platform qualification and NIST ACVTS demonstration testing. The linked reports identify the tested revisions and configurations, allowing results to be traced to the implementations they describe.
+
+### Component Assurance Programme
+
+The [QSC Assurance catalogue](Assurance/README.md) consolidates the AES, SHA-3/Keccak, SHAKE, cSHAKE, KMAC and RCS campaigns. It exposes [277 stable test identifiers](Assurance/index.json) and 1,574 indexed execution records, including controls and historical repetitions. [RCS qualification](Assurance/Components/RCS/README.md) includes 26 compiler/backend/round profiles, 7,998,240 target timing observations, selected bounded and relational verification, 984/984 scalar source lines covered across original and supplemental executions per round profile, and 60 retained original and supplemental archives. Results are identified by their tested revision, configuration and verification scope; outstanding analytical and publication obligations are recorded in the component and central registers.
 
 ### NIST ACVTS Demo Algorithm Qualification
 

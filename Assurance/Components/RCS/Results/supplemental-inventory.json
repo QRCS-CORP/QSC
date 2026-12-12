@@ -1,0 +1,32 @@
+[
+  {
+    "artifact_id": 16636786212,
+    "name": "qsa04-supplemental-negative-default-49020494824-1",
+    "size_bytes": 237357,
+    "digest": "sha256:b96f6b1f99b9e1f9d2e47ed51c20f3f20c896a662b3cba72fdf6613225bae241"
+  },
+  {
+    "artifact_id": 16636348736,
+    "name": "qsa04-supplemental-negative-extended-49020494824-1",
+    "size_bytes": 237371,
+    "digest": "sha256:39c1c5f98593b533afc4ef7c5cae6d3b3bbeb490b3ff897a2e18d37e912dc583"
+  },
+  {
+    "artifact_id": 16636148242,
+    "name": "qsa04-supplemental-review-documents-49020494824-1",
+    "size_bytes": 1275228,
+    "digest": "sha256:6735a63716f23023328309620af313952096027f505fe45063ac8a3df2f2bf92"
+  },
+  {
+    "artifact_id": 16636058868,
+    "name": "qsa04-supplemental-msvc-map-extended-49020494824-1",
+    "size_bytes": 1524197,
+    "digest": "sha256:9f5e71cc227fe9ebf64e0e97cf077c67f81e13222b480580b6a3d2f5689fd249"
+  },
+  {
+    "artifact_id": 16635879826,
+    "name": "qsa04-supplemental-msvc-map-default-49020494824-1",
+    "size_bytes": 1527416,
+    "digest": "sha256:602e401d79f2296511426e24acb6ee8bd35632d62f4038296a26ff27364fb9dc"
+  }
+]

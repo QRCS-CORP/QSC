@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-RCS-COV-001",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16561000763,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "coverage",
+      "observed": {
+        "round_profile": "extended",
+        "original_artifact_id": 16561000763,
+        "supplemental_artifact_id": 16636348736,
+        "original_lines_hit": 979,
+        "total_lines": 984,
+        "original_branches_executed": 178,
+        "original_branches_taken": 145,
+        "original_branches_total": 182,
+        "union_lines_hit": 984,
+        "newly_covered_lines": [
+          2056,
+          2058,
+          2081,
+          2249,
+          2267
+        ],
+        "scope": "union of two scalar line coverage sets; no branch union claimed"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/qualify.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561000763/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561000763.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16561275625,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "coverage",
+      "observed": {
+        "round_profile": "default",
+        "original_artifact_id": 16561275625,
+        "supplemental_artifact_id": 16636786212,
+        "original_lines_hit": 979,
+        "total_lines": 984,
+        "original_branches_executed": 178,
+        "original_branches_taken": 145,
+        "original_branches_total": 182,
+        "union_lines_hit": 984,
+        "newly_covered_lines": [
+          2056,
+          2058,
+          2081,
+          2249,
+          2267
+        ],
+        "scope": "union of two scalar line coverage sets; no branch union claimed"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/qualify.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561275625/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561275625.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    }
+  ]
+}

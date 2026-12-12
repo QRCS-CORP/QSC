@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-RCS-NEG-004",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16636786212,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "5e79bfc7dad57cf4865de7f14bd32d59df8a3a5d",
+      "run_id": 49020494824,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "targeted_negative_path",
+      "observed": {
+        "status": "pass"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/5e79bfc7dad57cf4865de7f14bd32d59df8a3a5d/Assurance/Components/RCS/Harness/rcs_closeout.c",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/5e79bfc7dad57cf4865de7f14bd32d59df8a3a5d/.github/workflows/assurance-rcs-closeout.yml",
+      "raw_result": null,
+      "primary_archive": "Results/Archives/github-actions-artifact-16636786212.zip",
+      "artifact_members_register": "Results/supplemental-artifacts.json"
+    },
+    {
+      "artifact_id": 16636348736,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "5e79bfc7dad57cf4865de7f14bd32d59df8a3a5d",
+      "run_id": 49020494824,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "targeted_negative_path",
+      "observed": {
+        "status": "pass"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/5e79bfc7dad57cf4865de7f14bd32d59df8a3a5d/Assurance/Components/RCS/Harness/rcs_closeout.c",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/5e79bfc7dad57cf4865de7f14bd32d59df8a3a5d/.github/workflows/assurance-rcs-closeout.yml",
+      "raw_result": null,
+      "primary_archive": "Results/Archives/github-actions-artifact-16636348736.zip",
+      "artifact_members_register": "Results/supplemental-artifacts.json"
+    }
+  ]
+}

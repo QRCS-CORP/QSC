@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-RCS-STATIC-001",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16561000763,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "static",
+      "observed": {
+        "status": "measured",
+        "warnings": 0
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/qualify.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561000763/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561000763.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16561275625,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "static",
+      "observed": {
+        "status": "measured",
+        "warnings": 0
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/qualify.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561275625/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561275625.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    }
+  ]
+}

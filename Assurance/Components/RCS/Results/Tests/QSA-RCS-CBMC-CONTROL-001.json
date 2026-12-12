@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-RCS-CBMC-CONTROL-001",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16491364382,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-CONTROL-001.log",
+        "stderr": "QSA-RCS-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 7304,
+        "successful_properties": 7303,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16491364382/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16491364382.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16491853976,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-CONTROL-001.log",
+        "stderr": "QSA-RCS-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 7304,
+        "successful_properties": 7303,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16491853976/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16491853976.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16492547623,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-CONTROL-001.log",
+        "stderr": "QSA-RCS-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 7304,
+        "successful_properties": 7303,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16492547623/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16492547623.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16492594019,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-CONTROL-001.log",
+        "stderr": "QSA-RCS-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 7304,
+        "successful_properties": 7303,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16492594019/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16492594019.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16492832116,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-CONTROL-001.log",
+        "stderr": "QSA-RCS-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 7304,
+        "successful_properties": 7303,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16492832116/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16492832116.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16493076270,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-CONTROL-001.log",
+        "stderr": "QSA-RCS-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 7304,
+        "successful_properties": 7303,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/RCS/Harness/rcs_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16493076270/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16493076270.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    }
+  ]
+}

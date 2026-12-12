@@ -749,6 +749,192 @@
       "evidence_status": "not_evaluated_in_this_campaign",
       "reason": "Standard reference basis is distinct from a new formal design proof.",
       "test_ids": []
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "functional",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Reference comparison, known-answer, state and supplemental negative paths.",
+      "test_ids": [
+        "QSA-RCS-FUNC-001",
+        "QSA-RCS-FUNC-002",
+        "QSA-RCS-FUNC-003",
+        "QSA-RCS-NEG-001",
+        "QSA-RCS-NEG-002",
+        "QSA-RCS-NEG-003",
+        "QSA-RCS-NEG-004",
+        "QSA-RCS-STATE-001",
+        "QSA-RCS-STATE-002"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "memory",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Release and instrumented executions recorded; scope follows per-build logs.",
+      "test_ids": [
+        "QSA-RCS-FUNC-001",
+        "QSA-RCS-FUNC-002",
+        "QSA-RCS-FUNC-003",
+        "QSA-RCS-STATE-001",
+        "QSA-RCS-STATE-002"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "static",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Two scalar GCC profiles; zero recorded analyzer warnings.",
+      "test_ids": [
+        "QSA-RCS-STATIC-001"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "coverage",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "984/984 scalar lines in the union of original and supplemental executions for each round profile; branch/path coverage remains distinct.",
+      "test_ids": [
+        "QSA-RCS-COV-001",
+        "QSA-RCS-NEG-001",
+        "QSA-RCS-NEG-002",
+        "QSA-RCS-NEG-003",
+        "QSA-RCS-NEG-004"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "timing",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "GCC/Clang scalar; CT-0 and CT-1 are controls, not targets.",
+      "test_ids": [
+        "QSA-RCS-CT-0",
+        "QSA-RCS-CT-1",
+        "QSA-RCS-CT-2",
+        "QSA-RCS-CT-3"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "cbmc",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Selected scalar erasure and one-byte contracts; controls and model bounds retained.",
+      "test_ids": [
+        "QSA-RCS-CBMC-001",
+        "QSA-RCS-CBMC-002",
+        "QSA-RCS-CBMC-003",
+        "QSA-RCS-CBMC-CONTROL-001",
+        "QSA-RCS-CBMC-CONTROL-002"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "binsec",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Selected scalar fixed-length relational experiments and controls.",
+      "test_ids": [
+        "QSA-RCS-BINSEC-001",
+        "QSA-RCS-BINSEC-002",
+        "QSA-RCS-BINSEC-CONTROL-001",
+        "QSA-RCS-BINSEC-CONTROL-002"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "binary",
+      "classification": "required",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Scoped semantic inspection recorded; full transitive review held.",
+      "test_ids": [
+        "QSA-RCS-BINARY-001"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "fuzz",
+      "classification": "selective",
+      "evidence_status": "recorded",
+      "reason": "Two recorded scalar public-fixture fuzz campaigns.",
+      "test_ids": [
+        "QSA-RCS-FUZZ-001"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "thread",
+      "classification": "selective",
+      "evidence_status": "recorded",
+      "reason": "Independent-context transactions; not shared-context safety.",
+      "test_ids": [
+        "QSA-RCS-THREAD-001",
+        "QSA-RCS-THREAD-002"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "performance",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Six measured GCC backend profiles; both round configurations and key sizes.",
+      "test_ids": [
+        "QSA-RCS-PERF-256-ENCRYPT",
+        "QSA-RCS-PERF-256-INITIALIZE",
+        "QSA-RCS-PERF-512-ENCRYPT",
+        "QSA-RCS-PERF-512-INITIALIZE"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
+    },
+    {
+      "subject_id": "RCS",
+      "discipline": "design",
+      "classification": "required",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Reference algebra and arithmetic established within recorded models; full profile-specific and stateful argument held.",
+      "test_ids": [
+        "RCS-P01-ROUND",
+        "RCS-P01-SBOX",
+        "RCS-P01-SHIFT",
+        "RCS-P03-MDS",
+        "RCS-P06-32-14",
+        "RCS-P06-32-22",
+        "RCS-P06-64-21",
+        "RCS-P06-64-30",
+        "RCS-P12-01",
+        "RCS-P12-02",
+        "RCS-P12-03",
+        "RCS-P12-04",
+        "RCS-P12-05"
+      ],
+      "record": "Components/RCS/Results/applicability.json",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914"
     }
   ]
 }

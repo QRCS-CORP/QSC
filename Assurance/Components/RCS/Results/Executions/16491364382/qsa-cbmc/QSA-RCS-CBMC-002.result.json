@@ -1,0 +1,24 @@
+{
+  "id": "QSA-RCS-CBMC-002",
+  "entry": "qsa_cbmc_rcs256",
+  "expected": "verified",
+  "status": "verified",
+  "exit_code": 0,
+  "execution_status": "exited",
+  "log": "QSA-RCS-CBMC-002.log",
+  "stderr": "QSA-RCS-CBMC-002.stderr",
+  "unwind": 260,
+  "unwindset": {
+    "qsc_memutils_secure_erase.0": 993,
+    "cleared.0": 993
+  },
+  "property_count": 6473,
+  "successful_properties": 6473,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ],
+  "missing_required_properties": [],
+  "failed_property_details": []
+}

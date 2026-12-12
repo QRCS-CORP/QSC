@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "evidence_class": "recomputed",
+  "tool_version": "4.8.12",
+  "scope": "Integer model of public counter arithmetic and output slicing. No proof of keyed-XOF pseudorandomness, implementation correspondence, or authentication security.",
+  "tests": [
+    {
+      "id": "RCS-P12-01",
+      "property": "Accepted counter advancement stays within 256 bits",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P12-05",
+      "property": "Four-limb guard matches full-width counter advancement for uint64 block counts",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P12-02",
+      "property": "Distinct consumed block positions have distinct integer counter values",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P12-03",
+      "property": "Ceiling block count covers a public byte length",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P12-04",
+      "property": "Accepted cumulative payload and final length encoding fit uint64",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P06-32-14",
+      "property": "Nonoverlapping selected round-key and MAC-key output ranges",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P06-32-22",
+      "property": "Nonoverlapping selected round-key and MAC-key output ranges",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P06-64-21",
+      "property": "Nonoverlapping selected round-key and MAC-key output ranges",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    },
+    {
+      "id": "RCS-P06-64-30",
+      "property": "Nonoverlapping selected round-key and MAC-key output ranges",
+      "negated_obligation": "unsat",
+      "status": "verified_model"
+    }
+  ]
+}
