@@ -19,6 +19,12 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
+## Technical security assessments
+
+The assurance programme evaluates both cryptographic design and implementation. The [RCS final technical security assessment](Components/RCS/README.md#final-technical-security-assessment) records a positive, evidence-led judgement of RCS as a well-designed and rigorously engineered AEAD construction under its specified assumptions and operating requirements. The assessment distinguishes demonstrated implementation properties and established mathematical results from conditional construction-security arguments and remaining formal obligations.
+
+Future SCB, QMAC and CSX component publications shall apply the same rigor and include a final technical assessment in their component README, following the [technical security assessment requirement](Common/Technical-Security-Assessment.md). This requirement applies to subsequent QRCS construction assurance campaigns and complements the existing evidence and acceptance standards.
+
 ## Qualification metrics
 
 | Measure | Keccak family QSA-01 | AES QSA-03 |
