@@ -1,0 +1,141 @@
+name: QSA-04 supplemental evidence gaps
+on:
+  push:
+    branches: ['assurance/qsa-04-rcs']
+    paths:
+      - '.github/workflows/assurance-rcs-closeout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  negative-path:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, extended]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Supplemental negative-path evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code 6b9f223b84b0614557d4051892786a0fcdbaa914 HEAD -- Source CMakeLists.txt
+          command -v gcc-14 >/dev/null || (sudo apt-get update && sudo apt-get install -y gcc-14)
+          mkdir -p "$RUNNER_TEMP/rcs-closeout"
+          src="$GITHUB_WORKSPACE/Source/QSC"
+          harness="$GITHUB_WORKSPACE/Assurance/Components/RCS/Harness/rcs_closeout.c"
+          cd "$RUNNER_TEMP/rcs-closeout"
+          flags=(-std=gnu11 -O2 -g -DNDEBUG -ffunction-sections -fdata-sections -march=x86-64 -mno-aes -mno-avx -mno-avx2 -mno-avx512f -DQSA_EXPECT_SCALAR -fno-tree-vectorize --coverage)
+          if [[ '${{ matrix.profile }}' == extended ]]; then flags+=(-DQSC_RCS_EXTENDED_ROUND_COUNTS); fi
+          gcc-14 --version > compiler-version.log
+          gcov-14 --version > gcov-version.log
+          printf '%s\n' "$GITHUB_SHA" > assurance-commit.txt
+          printf '%s\n' '6b9f223b84b0614557d4051892786a0fcdbaa914' > source-commit.txt
+          printf '%q ' gcc-14 "${flags[@]}" -I"$src" "$harness" "$src/rcs.c" "$src/sha3.c" "$src/intutils.c" "$src/memutils.c" -Wl,--gc-sections -pthread -o closeout > command.txt
+          printf '\n' >> command.txt
+          gcc-14 "${flags[@]}" -I"$src" "$harness" "$src/rcs.c" "$src/sha3.c" "$src/intutils.c" "$src/memutils.c" -Wl,--gc-sections -pthread -o closeout > build.log 2>&1
+          ./closeout | tee run.log
+          gcov-14 -b -c -o closeout-rcs.gcno "$src/rcs.c" > coverage-report.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = {}
+          for line in Path("rcs.c.gcov").read_text().splitlines():
+              m = re.match(r"^\s*(\S+):\s*(\d+):", line)
+              if m:
+                  lines[int(m.group(2))] = m.group(1)
+          targets = [2056, 2058, 2081, 2249, 2267]
+          for n in targets:
+              count = lines[n].rstrip("*")
+              assert count.isdigit() and int(count) > 0, (n, count)
+              print(n, count)
+          PY
+          sha256sum "$src/rcs.c" "$src/rcs.h" "$src/sha3.c" "$src/sha3.h" "$src/intutils.c" "$src/memutils.c" "$harness" > source-sha256.log
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\n' | sort | xargs -d '\n' sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa04-supplemental-negative-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rcs-closeout/
+          if-no-files-found: error
+  msvc-release-map:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, extended]
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build release-symbol evidence without rerunning qualification tests
+        shell: pwsh
+        run: |
+          git diff --exit-code 6b9f223b84b0614557d4051892786a0fcdbaa914 HEAD -- Source CMakeLists.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Protected source mismatch' }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          $src = "$env:GITHUB_WORKSPACE\Source\QSC"
+          $tests = "$env:GITHUB_WORKSPACE\Source\QSCTest"
+          $harness = "$env:GITHUB_WORKSPACE\Assurance\Components\RCS\Harness\rcs_qualification.c"
+          $out = Join-Path $env:RUNNER_TEMP 'rcs-release-map'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Set-Location $out
+          $flags = @('/nologo','/std:c11','/O2','/DNDEBUG','/D_CRT_SECURE_NO_WARNINGS','/Gy','/Z7',"/I$src","/I$tests",'/DQSA_EXPECT_SCALAR')
+          if ('${{ matrix.profile }}' -eq 'extended') { $flags += '/DQSC_RCS_EXTENDED_ROUND_COUNTS' }
+          $inputs = @($harness,"$src\rcs.c","$src\sha3.c","$src\intutils.c","$src\memutils.c","$tests\rcs_test.c","$src\csp.c")
+          $argsList = $flags + $inputs + @('/Ferelease.exe','/link','/INCREMENTAL:NO','/OPT:REF','/OPT:ICF','/DEBUG:FULL','/PDB:release.pdb','/MAP:release.map','Bcrypt.lib')
+          $argsList | ConvertTo-Json | Set-Content -Encoding utf8 command.json
+          $env:GITHUB_SHA | Set-Content assurance-commit.txt
+          '6b9f223b84b0614557d4051892786a0fcdbaa914' | Set-Content source-commit.txt
+          & cl.exe /Bv 2>&1 | Out-File compiler-version.log
+          & cl.exe @argsList *> build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Release compilation failed' }
+          & dumpbin.exe /DISASM release.exe *> disassembly.log
+          if ($LASTEXITCODE -ne 0) { throw 'PE disassembly failed' }
+          & dumpbin.exe /SYMBOLS rcs.obj *> rcs-symbols.log
+          if ($LASTEXITCODE -ne 0) { throw 'COFF symbol extraction failed' }
+          foreach ($name in @('release.exe','release.pdb','release.map','rcs.obj')) {
+            if (!(Test-Path $name)) { throw "Missing $name" }
+          }
+          Get-ChildItem -File | Where-Object Name -ne 'SHA256SUMS' | Sort-Object Name | ForEach-Object {
+            '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+          } | Set-Content -Encoding ascii SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa04-supplemental-msvc-map-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rcs-release-map/
+          if-no-files-found: error
+  review-documents:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: 6b9f223b84b0614557d4051892786a0fcdbaa914
+          persist-credentials: false
+      - name: Retain exact historical analysis inputs for author review
+        run: |
+          mkdir -p "$RUNNER_TEMP/rcs-review-documents"
+          cp docs/pdf/rcs_formal.pdf docs/pdf/rcs_specification.pdf docs/pdf/rcs_analysis.pdf "$RUNNER_TEMP/rcs-review-documents/"
+          cd "$RUNNER_TEMP/rcs-review-documents"
+          sha256sum *.pdf > SHA256SUMS
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-supplemental-review-documents-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rcs-review-documents/
+          if-no-files-found: error
