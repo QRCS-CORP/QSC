@@ -1,0 +1,815 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "status": "archival_candidate",
+  "campaigns": [
+    {
+      "run_id": 48855734450,
+      "attempt": 1,
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "workflow": ".github/workflows/assurance-rcs.yml",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150232877272,
+          "name": "Round algebra and finite-field diffusion",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:13:33Z"
+        },
+        {
+          "id": 150232877672,
+          "name": "clang-aesni-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:14:07Z"
+        },
+        {
+          "id": 150232877711,
+          "name": "Timing clang-scalar-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:14:09Z"
+        },
+        {
+          "id": 150232877773,
+          "name": "clang-arm-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:49Z",
+          "completed_at": "2026-12-11T19:14:02Z"
+        },
+        {
+          "id": 150232877857,
+          "name": "clang-vaes512-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:14:08Z"
+        },
+        {
+          "id": 150232877866,
+          "name": "clang-arm-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:49Z",
+          "completed_at": "2026-12-11T19:13:57Z"
+        },
+        {
+          "id": 150232877867,
+          "name": "clang-vaes512-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:48Z",
+          "completed_at": "2026-12-11T19:15:11Z"
+        },
+        {
+          "id": 150232877883,
+          "name": "clang-arm-preconvert-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:50Z",
+          "completed_at": "2026-12-11T19:13:49Z"
+        },
+        {
+          "id": 150232877889,
+          "name": "Timing gcc-scalar-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:14:14Z"
+        },
+        {
+          "id": 150232877917,
+          "name": "clang-scalar-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:13:54Z"
+        },
+        {
+          "id": 150232877920,
+          "name": "clang-vaes256-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:13:42Z"
+        },
+        {
+          "id": 150232877932,
+          "name": "clang-vaes256-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:14:07Z"
+        },
+        {
+          "id": 150232877951,
+          "name": "gcc-arm-preconvert-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:49Z",
+          "completed_at": "2026-12-11T19:13:46Z"
+        },
+        {
+          "id": 150232877959,
+          "name": "clang-aesni-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:13:53Z"
+        },
+        {
+          "id": 150232877971,
+          "name": "gcc-aesni-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:43Z",
+          "completed_at": "2026-12-11T19:14:49Z"
+        },
+        {
+          "id": 150232877995,
+          "name": "msvc-scalar-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:14:10Z"
+        },
+        {
+          "id": 150232878004,
+          "name": "msvc-scalar-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:13:52Z"
+        },
+        {
+          "id": 150232878050,
+          "name": "clang-arm-preconvert-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:49Z",
+          "completed_at": "2026-12-11T19:13:55Z"
+        },
+        {
+          "id": 150232878054,
+          "name": "clang-scalar-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:35Z",
+          "completed_at": "2026-12-11T19:14:40Z"
+        },
+        {
+          "id": 150232878092,
+          "name": "Timing gcc-scalar-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:54Z",
+          "completed_at": "2026-12-11T19:15:34Z"
+        },
+        {
+          "id": 150232878104,
+          "name": "Timing clang-scalar-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:47Z",
+          "completed_at": "2026-12-11T19:13:55Z"
+        },
+        {
+          "id": 150232878488,
+          "name": "gcc-scalar-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:56Z",
+          "completed_at": "2026-12-11T19:14:46Z"
+        },
+        {
+          "id": 150232878508,
+          "name": "gcc-scalar-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:50Z",
+          "completed_at": "2026-12-11T19:14:51Z"
+        },
+        {
+          "id": 150232878513,
+          "name": "gcc-arm-preconvert-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:49Z",
+          "completed_at": "2026-12-11T19:14:04Z"
+        },
+        {
+          "id": 150232878525,
+          "name": "gcc-vaes256-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:56Z",
+          "completed_at": "2026-12-11T19:16:29Z"
+        },
+        {
+          "id": 150232878536,
+          "name": "gcc-arm-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:49Z",
+          "completed_at": "2026-12-11T19:13:55Z"
+        },
+        {
+          "id": 150232878652,
+          "name": "gcc-vaes512-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:57Z",
+          "completed_at": "2026-12-11T19:15:11Z"
+        },
+        {
+          "id": 150232878679,
+          "name": "gcc-vaes512-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:55Z",
+          "completed_at": "2026-12-11T19:15:09Z"
+        },
+        {
+          "id": 150232878737,
+          "name": "gcc-arm-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:12:50Z",
+          "completed_at": "2026-12-11T19:14:04Z"
+        },
+        {
+          "id": 150232878777,
+          "name": "gcc-aesni-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:59Z",
+          "completed_at": "2026-12-11T19:15:17Z"
+        },
+        {
+          "id": 150232878881,
+          "name": "gcc-vaes256-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T19:13:58Z",
+          "completed_at": "2026-12-11T19:15:04Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 16561570271,
+          "name": "qsa04-clang-scalar-extended-48855734450-1",
+          "size_bytes": 973592,
+          "digest": "sha256:7e6b11e0fe36903e6a22c6f3b19bd76fac071a465234bf92eab27245a54df8f5",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561565077,
+          "name": "qsa04-clang-aesni-default-48855734450-1",
+          "size_bytes": 921327,
+          "digest": "sha256:ec2f9beff5d709c5f6fb6b8b641df8ffffec708f238a43aba55ddd8b072490bc",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561460600,
+          "name": "qsa04-timing-gcc-extended-48855734450-1",
+          "size_bytes": 4994380,
+          "digest": "sha256:d2853b7661f4a47187b69da39ba3fe2aff11e2380c0b52b8edda3a24479157d9",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561450118,
+          "name": "qsa04-clang-arm-default-48855734450-1",
+          "size_bytes": 931589,
+          "digest": "sha256:a5973552cfb468a2fd5f8cf2efc24bfb46026219a318d6988b2a9433c60df31b",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561415129,
+          "name": "qsa04-gcc-arm-extended-48855734450-1",
+          "size_bytes": 596656,
+          "digest": "sha256:cc8dcaefbfb44efd09a23002249df42c43a41e64f4bb7359e457f0a16bdb9d0e",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561380358,
+          "name": "qsa04-clang-vaes512-extended-48855734450-1",
+          "size_bytes": 985320,
+          "digest": "sha256:d48b5cba6a1e67c47673a32632abc56ec86337ada648b315562e6d3d4d12a097",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561275625,
+          "name": "qsa04-gcc-scalar-default-48855734450-1",
+          "size_bytes": 1002156,
+          "digest": "sha256:e848a21fa1e64571b677960fde71de1163d6c2f319b0ef860e6c95bfb1eef7b6",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561275519,
+          "name": "qsa04-timing-clang-default-48855734450-1",
+          "size_bytes": 2436059,
+          "digest": "sha256:3a2f6d189481a904e78f38358cdbb94998e07d621c5674021276e61fd370fe21",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561250710,
+          "name": "qsa04-gcc-vaes512-default-48855734450-1",
+          "size_bytes": 859607,
+          "digest": "sha256:eb0d074439c61bebae2741b6936447a0ee425a0c93b7dd47ec62fb780a3e1ba8",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561115724,
+          "name": "qsa04-gcc-aesni-default-48855734450-1",
+          "size_bytes": 621693,
+          "digest": "sha256:de80b60d9ef3e0ca272215a0de58d9247e8936519025cdb8b0a8d8d091e56d27",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561095561,
+          "name": "qsa04-timing-gcc-default-48855734450-1",
+          "size_bytes": 4929624,
+          "digest": "sha256:c0ba2d0fd6ce70f993a35721bf65d1db4715d6b7f077f8a11516abf739c04063",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561045668,
+          "name": "qsa04-clang-arm-preconvert-extended-48855734450-1",
+          "size_bytes": 931056,
+          "digest": "sha256:74eaf01ba3314868ac3a59d62b4dc325ce63d70e6d4264af4daf125bd56b594c",
+          "expired": false
+        },
+        {
+          "artifact_id": 16561000763,
+          "name": "qsa04-gcc-scalar-extended-48855734450-1",
+          "size_bytes": 1002047,
+          "digest": "sha256:2c7c41c70b41449255b64874c3351d97274246409595ee1bc349b3cf71b8406f",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560995869,
+          "name": "qsa04-gcc-vaes256-extended-48855734450-1",
+          "size_bytes": 740745,
+          "digest": "sha256:da1eb794ea24c677c1113c977c0d15d5e6b06696a14e9fab0c716e11edb9aa7c",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560655718,
+          "name": "qsa04-clang-arm-extended-48855734450-1",
+          "size_bytes": 930985,
+          "digest": "sha256:3942ecfb3852eb64f4e013575ccf4ade472f99ec3ae8766559d4bdc746c5875e",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560561178,
+          "name": "qsa04-gcc-aesni-extended-48855734450-1",
+          "size_bytes": 621585,
+          "digest": "sha256:0ce529374a7173d7e0cd50f918d018e68dce07de447992eff57c87df92855458",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560471294,
+          "name": "qsa04-msvc-scalar-extended-48855734450-1",
+          "size_bytes": 1929708,
+          "digest": "sha256:2c258baa57d5842e09b07a5f3def6137d111fff6224977037803e1852a25e5dd",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560471288,
+          "name": "qsa04-clang-vaes256-default-48855734450-1",
+          "size_bytes": 956516,
+          "digest": "sha256:646af046f1c6201d1c2519c09efc82901e4dbcb5c1fc65cf7f3f06361f957c3a",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560471284,
+          "name": "qsa04-gcc-arm-preconvert-extended-48855734450-1",
+          "size_bytes": 598005,
+          "digest": "sha256:2cc0eb6c48ef4d07b406c736bfc0aaa707d551b8a3a973a1bbe5c1cb8a3e2490",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560318102,
+          "name": "qsa04-gcc-arm-preconvert-default-48855734450-1",
+          "size_bytes": 597897,
+          "digest": "sha256:2d528d197fcca06b03b6bd82a900ba9f4f0a6b2c8f0f8329b7997bca0c3b72a0",
+          "expired": false
+        },
+        {
+          "artifact_id": 16560038427,
+          "name": "qsa04-msvc-scalar-default-48855734450-1",
+          "size_bytes": 1927522,
+          "digest": "sha256:5ab5e0554fb7c2531da1d663498a4ca6da359a14cc344fe7cec1714b49e4dd19",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559799166,
+          "name": "qsa04-gcc-vaes512-extended-48855734450-1",
+          "size_bytes": 859566,
+          "digest": "sha256:f10f0e51b2d4c709a2d2637390c5b3d7cc222c31644c68497c87501ac0ad6a5e",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559723989,
+          "name": "qsa04-algebra-48855734450-1",
+          "size_bytes": 1261,
+          "digest": "sha256:521d6ec3fb3edfd76812a90a613fa930702f88b34849282487f14090807b72b5",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559719079,
+          "name": "qsa04-gcc-arm-default-48855734450-1",
+          "size_bytes": 596760,
+          "digest": "sha256:9e3d39a0a07f289d919891affaed4a1114419e6c96a0d23d9b4dbb01bffb9764",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559714082,
+          "name": "qsa04-clang-scalar-default-48855734450-1",
+          "size_bytes": 974219,
+          "digest": "sha256:926afd3ea5060264936c9acff6b05637eb4fd0aa74d8329e30c2a07603c5189d",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559694188,
+          "name": "qsa04-gcc-vaes256-default-48855734450-1",
+          "size_bytes": 741082,
+          "digest": "sha256:3c27a36db60e2a0519bbe767a430b86dc2435159851f679923481d5fe4bbf531",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559649211,
+          "name": "qsa04-clang-vaes512-default-48855734450-1",
+          "size_bytes": 985723,
+          "digest": "sha256:1392f229595c6de53fe5fe53b537ddb3e72bdd969e1e93b8c69af6736785385f",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559609234,
+          "name": "qsa04-clang-vaes256-extended-48855734450-1",
+          "size_bytes": 955968,
+          "digest": "sha256:baab81e985db6a03be3e7750d09f7d400b1f10a0dde147a056a088b23fd60710",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559574128,
+          "name": "qsa04-clang-arm-preconvert-default-48855734450-1",
+          "size_bytes": 931598,
+          "digest": "sha256:4b8acd9f4f009ce2f90681eee9c8523bbeb33dfa781dabf2596c5a2d2ae6e6af",
+          "expired": false
+        },
+        {
+          "artifact_id": 16559404552,
+          "name": "qsa04-timing-clang-extended-48855734450-1",
+          "size_bytes": 2353985,
+          "digest": "sha256:34ff80ec44da286588d75aee25d7c7f2ae9f52cc5457b0ff0132062ce4ab770e",
+          "expired": false
+        },
+        {
+          "artifact_id": 16558744971,
+          "name": "qsa04-clang-aesni-extended-48855734450-1",
+          "size_bytes": 920688,
+          "digest": "sha256:a9a9f0b69d25355af29fada07daef50a6db6a498e57eed81357cca9131425d96",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run_id": 48726682448,
+      "attempt": 1,
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "workflow": ".github/workflows/assurance-rcs-formal.yml",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149785768919,
+          "name": "RCS arithmetic and key-slice model",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:15:04Z"
+        },
+        {
+          "id": 149785769239,
+          "name": "thread default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:14:52Z"
+        },
+        {
+          "id": 149785769335,
+          "name": "BINSEC default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:21:59Z"
+        },
+        {
+          "id": 149785769382,
+          "name": "CBMC extended erasure",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:02Z",
+          "completed_at": "2026-12-11T06:14:56Z"
+        },
+        {
+          "id": 149785769383,
+          "name": "thread extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:03Z",
+          "completed_at": "2026-12-11T06:15:14Z"
+        },
+        {
+          "id": 149785769416,
+          "name": "CBMC extended rcs512",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:15:15Z"
+        },
+        {
+          "id": 149785769431,
+          "name": "fuzz default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:14:53Z"
+        },
+        {
+          "id": 149785769447,
+          "name": "BINSEC extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:24:01Z"
+        },
+        {
+          "id": 149785769467,
+          "name": "CBMC default rcs512",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:02Z",
+          "completed_at": "2026-12-11T06:15:13Z"
+        },
+        {
+          "id": 149785769471,
+          "name": "fuzz extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:02Z",
+          "completed_at": "2026-12-11T06:15:24Z"
+        },
+        {
+          "id": 149785769478,
+          "name": "CBMC default rcs256",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:02Z",
+          "completed_at": "2026-12-11T06:15:28Z"
+        },
+        {
+          "id": 149785769485,
+          "name": "CBMC default erasure",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:01Z",
+          "completed_at": "2026-12-11T06:15:11Z"
+        },
+        {
+          "id": 149785769727,
+          "name": "CBMC extended rcs256",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:14:02Z",
+          "completed_at": "2026-12-11T06:15:08Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 16493751415,
+          "name": "qsa04-binsec-extended-48726682448-1",
+          "size_bytes": 1970019,
+          "digest": "sha256:28a402ad22943c9c26c96675b73b5875deb8bf4a5ff2336d873acc58a2c5a92d",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493076270,
+          "name": "qsa04-cbmc-default-erasure-48726682448-1",
+          "size_bytes": 495642,
+          "digest": "sha256:9fafbcd6e9c14cd354d4b4b0317bd6db9d9b1237340b064c8b76a7feeba59bf2",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492996497,
+          "name": "qsa04-fuzz-extended-48726682448-1",
+          "size_bytes": 898566,
+          "digest": "sha256:82c4ac61792c969236d670c31952868d2fc0af605f3801f2adc88050d27d2184",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492832116,
+          "name": "qsa04-cbmc-default-rcs256-48726682448-1",
+          "size_bytes": 513165,
+          "digest": "sha256:c14c907bccce1b5affe83023110a57be3f4d9ae55f4138562e9fee41dd13ed0e",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492778974,
+          "name": "qsa04-binsec-default-48726682448-1",
+          "size_bytes": 1969988,
+          "digest": "sha256:3bc5e604428a9701b704eb1dfe8b524fd0ba947a78fe139ac25fb4f2bb09a503",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492717698,
+          "name": "qsa04-thread-extended-48726682448-1",
+          "size_bytes": 206905,
+          "digest": "sha256:4bb0aa961968dfc3849a28b1ff778d14c5a3e9f01e29ff22364a1f79e8cd0254",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492598947,
+          "name": "qsa04-counter-model-48726682448-1",
+          "size_bytes": 4873,
+          "digest": "sha256:6bd2099499e17526735ca83748d94890d40b3abe2a5c972363e22ef3d756ca44",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492594019,
+          "name": "qsa04-cbmc-default-rcs512-48726682448-1",
+          "size_bytes": 512698,
+          "digest": "sha256:a33b20515361a7a43ba6fbcc6bcd59b620a3b7b7063d20fb24b7a0aed40266c9",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492547623,
+          "name": "qsa04-cbmc-extended-erasure-48726682448-1",
+          "size_bytes": 495625,
+          "digest": "sha256:4b050abfb1248d09669d859e965c7b2f63d0b86e52427df63d504fc8c1c18036",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492438086,
+          "name": "qsa04-fuzz-default-48726682448-1",
+          "size_bytes": 901094,
+          "digest": "sha256:2a2923215eafd7b92ff33db37a33dd957b3dce8c31295ead0772239177a19f28",
+          "expired": false
+        },
+        {
+          "artifact_id": 16491914408,
+          "name": "qsa04-thread-default-48726682448-1",
+          "size_bytes": 206745,
+          "digest": "sha256:ed6b97b08abf43903beb0d4187e788d493f1cdaab7f1fc7845c192ac2f29ca16",
+          "expired": false
+        },
+        {
+          "artifact_id": 16491853976,
+          "name": "qsa04-cbmc-extended-rcs512-48726682448-1",
+          "size_bytes": 516749,
+          "digest": "sha256:5f9cf28dcacaea3917228d10e0ae281735c0446545c018edcef7b3726fd11c82",
+          "expired": false
+        },
+        {
+          "artifact_id": 16491364382,
+          "name": "qsa04-cbmc-extended-rcs256-48726682448-1",
+          "size_bytes": 516897,
+          "digest": "sha256:7f647bf2a5ac31643c00365e29f10a37869fb96ab8dc7e5b8baa66e8cf8dcfa7",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run_id": 48728017571,
+      "attempt": 2,
+      "assurance_commit": "c91f29ad7e61e30d02f3ccb7c582ca8357ae656c",
+      "workflow": ".github/workflows/assurance-rcs-performance.yml",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149791296503,
+          "name": "Performance GCC vaes512",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:26:47Z",
+          "completed_at": "2026-12-11T06:27:49Z"
+        },
+        {
+          "id": 149791297690,
+          "name": "Performance GCC aesni",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:18Z",
+          "completed_at": "2026-12-11T06:25:02Z"
+        },
+        {
+          "id": 149791298069,
+          "name": "Performance GCC vaes256",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:18Z",
+          "completed_at": "2026-12-11T06:25:15Z"
+        },
+        {
+          "id": 149791298834,
+          "name": "Performance GCC scalar",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:17Z",
+          "completed_at": "2026-12-11T06:25:19Z"
+        },
+        {
+          "id": 149791333981,
+          "name": "Performance GCC arm-preconvert",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:19Z",
+          "completed_at": "2026-12-11T06:25:13Z"
+        },
+        {
+          "id": 149791338878,
+          "name": "gcc-vaes512-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:17Z",
+          "completed_at": "2026-12-11T06:25:27Z"
+        },
+        {
+          "id": 149791339203,
+          "name": "clang-vaes512-extended",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:17Z",
+          "completed_at": "2026-12-11T06:25:58Z"
+        },
+        {
+          "id": 149791346343,
+          "name": "Performance GCC arm",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:24:19Z",
+          "completed_at": "2026-12-11T06:25:17Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 16493995927,
+          "name": "qsa04-performance-arm-48728017571-1",
+          "size_bytes": 88735,
+          "digest": "sha256:ff69a594ab099286b515e4da4cb940129ae136ac19e5efaa8fa3e13875cb0c76",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493920434,
+          "name": "qsa04-performance-aesni-48728017571-1",
+          "size_bytes": 78849,
+          "digest": "sha256:ca22c8ebc6e919764e856ad088e1f9fcfe98b0445b7f05215e3b3ecdd573a584",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493721835,
+          "name": "qsa04-gcc-vaes512-extended-48728017571-1",
+          "size_bytes": 859729,
+          "digest": "sha256:f50c642fb5328799bb4a85c3353fc41c33a2b4a95033deb8df8cbf03a1ec4b5a",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493236636,
+          "name": "qsa04-performance-vaes512-48728017571-1",
+          "size_bytes": 2064,
+          "digest": "sha256:3a93167b9f0dc8e72bd449126c14d86566d793605b777a47cbf1c9c1faf0991c",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493212190,
+          "name": "qsa04-performance-vaes512-48728017571-2",
+          "size_bytes": 114349,
+          "digest": "sha256:472422d7c8dc68f9bf6fce56ea0c41399a624acafc8ddd6bf284ed25a9c59981",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493206739,
+          "name": "qsa04-performance-scalar-48728017571-1",
+          "size_bytes": 84934,
+          "digest": "sha256:355f565c58bdbacf8184f53850f2658c99fae7fb536652b566513c9c3a63bed6",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493136644,
+          "name": "qsa04-clang-vaes512-extended-48728017571-1",
+          "size_bytes": 985317,
+          "digest": "sha256:1e07800c2d4174bc9f94dbc82c2e6393345e6c6e7a84e740c92d6e6097db26ba",
+          "expired": false
+        },
+        {
+          "artifact_id": 16493048693,
+          "name": "qsa04-performance-vaes256-48728017571-1",
+          "size_bytes": 98053,
+          "digest": "sha256:3c1c7aee9bc0f3c23fac58b5c0422af644c20e98b47d7c4fcfc222d54ea231e0",
+          "expired": false
+        },
+        {
+          "artifact_id": 16492819644,
+          "name": "qsa04-performance-arm-preconvert-48728017571-1",
+          "size_bytes": 89223,
+          "digest": "sha256:b04a092a2c47a38b98fc6c75dcc1f0212ff6b048325379620706570be7f61e38",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run_id": 48725461410,
+      "attempt": 2,
+      "assurance_commit": "0e637852b5571eacf696647a5fca950b21efcb67",
+      "workflow": ".github/workflows/assurance-rcs-selected.yml",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 149782405348,
+          "name": "Round algebra and finite-field diffusion",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:06:12Z",
+          "completed_at": "2026-12-11T06:06:59Z"
+        },
+        {
+          "id": 149782405488,
+          "name": "gcc-vaes512-default",
+          "conclusion": "success",
+          "started_at": "2026-12-11T06:06:12Z",
+          "completed_at": "2026-12-11T06:07:15Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": 16492546259,
+          "name": "qsa04-algebra-48725461410-2",
+          "size_bytes": 1261,
+          "digest": "sha256:7ad58707870c941f2e98f7f6c42e9069fb6543f9f9f14fbb255566fc942d835c",
+          "expired": false
+        },
+        {
+          "artifact_id": 16491373987,
+          "name": "qsa04-gcc-vaes512-default-48725461410-2",
+          "size_bytes": 859475,
+          "digest": "sha256:47add26dd68d8747af040ed430fcdc974f5e2f37b4b014650e82f55dee468f88",
+          "expired": false
+        }
+      ]
+    }
+  ]
+}
