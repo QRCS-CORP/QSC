@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "profiles": [
+    {
+      "round_profile": "extended",
+      "original_artifact_id": 16561000763,
+      "supplemental_artifact_id": 16636348736,
+      "original_lines_hit": 979,
+      "total_lines": 984,
+      "original_branches_executed": 178,
+      "original_branches_taken": 145,
+      "original_branches_total": 182,
+      "union_lines_hit": 984,
+      "newly_covered_lines": [
+        2056,
+        2058,
+        2081,
+        2249,
+        2267
+      ],
+      "scope": "union of two scalar line coverage sets; no branch union claimed"
+    },
+    {
+      "round_profile": "default",
+      "original_artifact_id": 16561275625,
+      "supplemental_artifact_id": 16636786212,
+      "original_lines_hit": 979,
+      "total_lines": 984,
+      "original_branches_executed": 178,
+      "original_branches_taken": 145,
+      "original_branches_total": 182,
+      "union_lines_hit": 984,
+      "newly_covered_lines": [
+        2056,
+        2058,
+        2081,
+        2249,
+        2267
+      ],
+      "scope": "union of two scalar line coverage sets; no branch union claimed"
+    }
+  ]
+}

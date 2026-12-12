@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-RCS-CBMC-002",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16491364382,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-002",
+        "entry": "qsa_cbmc_rcs256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-002.log",
+        "stderr": "QSA-RCS-CBMC-002.stderr",
+        "unwind": 260,
+        "unwindset": {
+          "qsc_memutils_secure_erase.0": 993,
+          "cleared.0": 993
+        },
+        "property_count": 6473,
+        "successful_properties": 6473,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": []
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16491364382/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16491364382.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16492832116,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "47c52a3aeb173c9da65b5169d432027a51046ef4",
+      "run_id": 48726682448,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CBMC-002",
+        "entry": "qsa_cbmc_rcs256",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "execution_status": "exited",
+        "log": "QSA-RCS-CBMC-002.log",
+        "stderr": "QSA-RCS-CBMC-002.stderr",
+        "unwind": 260,
+        "unwindset": {
+          "qsc_memutils_secure_erase.0": 993,
+          "cleared.0": 993
+        },
+        "property_count": 6473,
+        "successful_properties": 6473,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": []
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/Assurance/Components/RCS/Runners/cbmc.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/47c52a3aeb173c9da65b5169d432027a51046ef4/.github/workflows/assurance-rcs-formal.yml",
+      "raw_result": "Results/Executions/16492832116/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16492832116.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    }
+  ]
+}

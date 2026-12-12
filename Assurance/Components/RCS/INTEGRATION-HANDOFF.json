@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "branch": "assurance/qsa-04-rcs",
+  "publication_status": "held",
+  "owner_action": "Review scoped evidence and remaining design/semantic gates; do not label component fully accepted or merge shared root records without central owner approval.",
+  "results": "Results/results.json",
+  "claims": "Results/claims.json",
+  "design": "Design/RECONCILIATION.md",
+  "semantic": "Analysis/CLOSEOUT-STATUS.md",
+  "integrity": "SHA256SUMS",
+  "archives": 60
+}

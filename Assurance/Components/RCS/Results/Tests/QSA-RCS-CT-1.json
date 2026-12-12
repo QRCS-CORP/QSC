@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-RCS-CT-1",
+  "subject_id": "RCS",
+  "status": "scoped_evidence_publication_hold",
+  "executions": [
+    {
+      "artifact_id": 16559404552,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 1.4772722263094185,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/timing.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16559404552/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16559404552.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16561095561,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 2.5624067097344154,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/timing.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561095561/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561095561.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16561275519,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 2.801037210019962,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/timing.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561275519/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561275519.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    },
+    {
+      "artifact_id": 16561460600,
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "assurance_commit": "1c1ec1242e9d82b0bfb399e859e388c0bfa2e985",
+      "run_id": 48855734450,
+      "attempt": 1,
+      "selection": "current",
+      "mode": "recorded_target",
+      "observed": {
+        "id": "QSA-RCS-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 1.4933913323198051,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "runner": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/Assurance/Components/RCS/Runners/timing.py",
+      "configuration": "https://github.com/QRCS-CORP/QSC/blob/1c1ec1242e9d82b0bfb399e859e388c0bfa2e985/.github/workflows/assurance-rcs.yml",
+      "raw_result": "Results/Executions/16561460600/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16561460600.zip",
+      "artifact_members_register": "Results/artifacts.json"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "claims": [
+    {
+      "claim_id": "QSA-RCS-CL-FUNC",
+      "statement": "Functional and reference agreement in recorded profiles",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-RCS-FUNC-001",
+        "QSA-RCS-FUNC-002",
+        "QSA-RCS-FUNC-003",
+        "QSA-RCS-STATE-001",
+        "QSA-RCS-STATE-002"
+      ]
+    },
+    {
+      "claim_id": "QSA-RCS-CL-TIMING",
+      "statement": "Recorded scalar timing experiments and controls",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-RCS-CT-0",
+        "QSA-RCS-CT-1",
+        "QSA-RCS-CT-2",
+        "QSA-RCS-CT-3"
+      ]
+    },
+    {
+      "claim_id": "QSA-RCS-CL-CBMC",
+      "statement": "Bounded C contracts, with qualified controls",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-RCS-CBMC-001",
+        "QSA-RCS-CBMC-002",
+        "QSA-RCS-CBMC-003",
+        "QSA-RCS-CBMC-CONTROL-001",
+        "QSA-RCS-CBMC-CONTROL-002"
+      ]
+    },
+    {
+      "claim_id": "QSA-RCS-CL-BINSEC",
+      "statement": "Selected relational properties and controls",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-RCS-BINSEC-001",
+        "QSA-RCS-BINSEC-002",
+        "QSA-RCS-BINSEC-CONTROL-001",
+        "QSA-RCS-BINSEC-CONTROL-002"
+      ]
+    },
+    {
+      "claim_id": "QSA-RCS-CL-COVERAGE",
+      "statement": "Complete union scalar line coverage; branch/path scope limited",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-RCS-COV-001",
+        "QSA-RCS-NEG-001",
+        "QSA-RCS-NEG-002",
+        "QSA-RCS-NEG-003",
+        "QSA-RCS-NEG-004"
+      ]
+    },
+    {
+      "claim_id": "QSA-RCS-CL-BINARY",
+      "statement": "Scoped release inspection, not full transitive noninterference",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-RCS-BINARY-001"
+      ]
+    },
+    {
+      "claim_id": "QSA-RCS-CL-DESIGN",
+      "statement": "Full current-profile design acceptance and stateful composition",
+      "status": "held",
+      "test_ids": [
+        "RCS-P01-ROUND",
+        "RCS-P01-SBOX",
+        "RCS-P01-SHIFT",
+        "RCS-P03-MDS",
+        "RCS-P06-32-14",
+        "RCS-P06-32-22",
+        "RCS-P06-64-21",
+        "RCS-P06-64-30",
+        "RCS-P12-01",
+        "RCS-P12-02",
+        "RCS-P12-03",
+        "RCS-P12-04",
+        "RCS-P12-05"
+      ]
+    }
+  ],
+  "scope": "authenticated current configurations; scalar coverage/timing/formal results not generalized to other profiles"
+}

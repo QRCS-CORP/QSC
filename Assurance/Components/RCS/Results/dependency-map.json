@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "dependencies": [
+    {
+      "component": "Keccak",
+      "paths": [
+        "Source/QSC/sha3.c",
+        "Source/QSC/sha3.h"
+      ],
+      "status": "compatible upstream evidence and RCS-specific chained semantics required"
+    },
+    {
+      "component": "Utilities",
+      "paths": [
+        "Source/QSC/intutils.c",
+        "Source/QSC/memutils.c"
+      ],
+      "status": "compatible upstream evidence required"
+    }
+  ]
+}

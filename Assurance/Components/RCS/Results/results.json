@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "publication_status": "held",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "metrics": {
+    "implementation_profiles": 26,
+    "release_and_instrumented_executions": 52,
+    "frozen_kat_executions": 1040,
+    "independent_reference_records": 2912,
+    "named_functional_state_groups": 260,
+    "fuzz_executions": 200000,
+    "independent_context_transactions": 2048,
+    "timing_target_observations": 7998240,
+    "max_target_abs_t": 4.297904,
+    "cbmc_target_executions": 6,
+    "cbmc_successful_target_properties": 38838,
+    "binsec_target_executions": 4,
+    "reference_algebra_obligations": 4,
+    "z3_obligations": 9,
+    "performance_profiles": 6,
+    "supplemental_negative_executions": 8,
+    "msvc_release_symbol_builds": 2
+  },
+  "test_records": [
+    "Tests/QSA-RCS-BINARY-001.json",
+    "Tests/QSA-RCS-BINSEC-001.json",
+    "Tests/QSA-RCS-BINSEC-002.json",
+    "Tests/QSA-RCS-BINSEC-CONTROL-001.json",
+    "Tests/QSA-RCS-BINSEC-CONTROL-002.json",
+    "Tests/QSA-RCS-CBMC-001.json",
+    "Tests/QSA-RCS-CBMC-002.json",
+    "Tests/QSA-RCS-CBMC-003.json",
+    "Tests/QSA-RCS-CBMC-CONTROL-001.json",
+    "Tests/QSA-RCS-CBMC-CONTROL-002.json",
+    "Tests/QSA-RCS-COV-001.json",
+    "Tests/QSA-RCS-CT-0.json",
+    "Tests/QSA-RCS-CT-1.json",
+    "Tests/QSA-RCS-CT-2.json",
+    "Tests/QSA-RCS-CT-3.json",
+    "Tests/QSA-RCS-FUNC-001.json",
+    "Tests/QSA-RCS-FUNC-002.json",
+    "Tests/QSA-RCS-FUNC-003.json",
+    "Tests/QSA-RCS-FUZZ-001.json",
+    "Tests/QSA-RCS-NEG-001.json",
+    "Tests/QSA-RCS-NEG-002.json",
+    "Tests/QSA-RCS-NEG-003.json",
+    "Tests/QSA-RCS-NEG-004.json",
+    "Tests/QSA-RCS-PERF-256-ENCRYPT.json",
+    "Tests/QSA-RCS-PERF-256-INITIALIZE.json",
+    "Tests/QSA-RCS-PERF-512-ENCRYPT.json",
+    "Tests/QSA-RCS-PERF-512-INITIALIZE.json",
+    "Tests/QSA-RCS-STATE-001.json",
+    "Tests/QSA-RCS-STATE-002.json",
+    "Tests/QSA-RCS-STATIC-001.json",
+    "Tests/QSA-RCS-THREAD-001.json",
+    "Tests/QSA-RCS-THREAD-002.json",
+    "Tests/RCS-P01-ROUND.json",
+    "Tests/RCS-P01-SBOX.json",
+    "Tests/RCS-P01-SHIFT.json",
+    "Tests/RCS-P03-MDS.json",
+    "Tests/RCS-P06-32-14.json",
+    "Tests/RCS-P06-32-22.json",
+    "Tests/RCS-P06-64-21.json",
+    "Tests/RCS-P06-64-30.json",
+    "Tests/RCS-P12-01.json",
+    "Tests/RCS-P12-02.json",
+    "Tests/RCS-P12-03.json",
+    "Tests/RCS-P12-04.json",
+    "Tests/RCS-P12-05.json"
+  ],
+  "profile_matrix": [
+    {
+      "artifact_id": 16558744971,
+      "compiler": "clang",
+      "backend": "aesni",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16558744971/results.json"
+    },
+    {
+      "artifact_id": 16559574128,
+      "compiler": "clang",
+      "backend": "arm-preconvert",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559574128/results.json"
+    },
+    {
+      "artifact_id": 16559609234,
+      "compiler": "clang",
+      "backend": "vaes256",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559609234/results.json"
+    },
+    {
+      "artifact_id": 16559649211,
+      "compiler": "clang",
+      "backend": "vaes512",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559649211/results.json"
+    },
+    {
+      "artifact_id": 16559694188,
+      "compiler": "gcc",
+      "backend": "vaes256",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559694188/results.json"
+    },
+    {
+      "artifact_id": 16559714082,
+      "compiler": "clang",
+      "backend": "scalar",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559714082/results.json"
+    },
+    {
+      "artifact_id": 16559719079,
+      "compiler": "gcc",
+      "backend": "arm",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559719079/results.json"
+    },
+    {
+      "artifact_id": 16559799166,
+      "compiler": "gcc",
+      "backend": "vaes512",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16559799166/results.json"
+    },
+    {
+      "artifact_id": 16560038427,
+      "compiler": "msvc",
+      "backend": "scalar",
+      "round_profile": "default",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "raw_result": "Results/Executions/16560038427/results.json"
+    },
+    {
+      "artifact_id": 16560318102,
+      "compiler": "gcc",
+      "backend": "arm-preconvert",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16560318102/results.json"
+    },
+    {
+      "artifact_id": 16560471284,
+      "compiler": "gcc",
+      "backend": "arm-preconvert",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16560471284/results.json"
+    },
+    {
+      "artifact_id": 16560471288,
+      "compiler": "clang",
+      "backend": "vaes256",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16560471288/results.json"
+    },
+    {
+      "artifact_id": 16560471294,
+      "compiler": "msvc",
+      "backend": "scalar",
+      "round_profile": "extended",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "raw_result": "Results/Executions/16560471294/results.json"
+    },
+    {
+      "artifact_id": 16560561178,
+      "compiler": "gcc",
+      "backend": "aesni",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16560561178/results.json"
+    },
+    {
+      "artifact_id": 16560655718,
+      "compiler": "clang",
+      "backend": "arm",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16560655718/results.json"
+    },
+    {
+      "artifact_id": 16560995869,
+      "compiler": "gcc",
+      "backend": "vaes256",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16560995869/results.json"
+    },
+    {
+      "artifact_id": 16561000763,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561000763/results.json"
+    },
+    {
+      "artifact_id": 16561045668,
+      "compiler": "clang",
+      "backend": "arm-preconvert",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561045668/results.json"
+    },
+    {
+      "artifact_id": 16561115724,
+      "compiler": "gcc",
+      "backend": "aesni",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561115724/results.json"
+    },
+    {
+      "artifact_id": 16561250710,
+      "compiler": "gcc",
+      "backend": "vaes512",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561250710/results.json"
+    },
+    {
+      "artifact_id": 16561275625,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561275625/results.json"
+    },
+    {
+      "artifact_id": 16561380358,
+      "compiler": "clang",
+      "backend": "vaes512",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561380358/results.json"
+    },
+    {
+      "artifact_id": 16561415129,
+      "compiler": "gcc",
+      "backend": "arm",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561415129/results.json"
+    },
+    {
+      "artifact_id": 16561450118,
+      "compiler": "clang",
+      "backend": "arm",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561450118/results.json"
+    },
+    {
+      "artifact_id": 16561565077,
+      "compiler": "clang",
+      "backend": "aesni",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561565077/results.json"
+    },
+    {
+      "artifact_id": 16561570271,
+      "compiler": "clang",
+      "backend": "scalar",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "raw_result": "Results/Executions/16561570271/results.json"
+    }
+  ],
+  "artifact_register": "artifacts.json",
+  "supplemental_register": "supplemental-artifacts.json",
+  "coverage": "coverage.json"
+}
