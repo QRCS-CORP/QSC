@@ -1,0 +1,39 @@
+name: QSA-04 RCS evidence retention (no qualification reruns)
+on:
+  push:
+    branches: ['assurance/qsa-04-rcs']
+    paths:
+      - '.github/workflows/assurance-rcs-archive.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qsa-04-rcs-retention
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/assurance/qsa-04-rcs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Verify protected source
+        run: git diff --exit-code 6b9f223b84b0614557d4051892786a0fcdbaa914 HEAD -- Source CMakeLists.txt
+      - name: Retain exact original archives and verify digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Assurance/Components/RCS/Runners/archive_evidence.py
+      - name: Commit component-only retained evidence
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f Assurance/Components/RCS/Results
+          git diff --cached --name-only | python3 -c 'import sys; assert all(p.startswith("Assurance/Components/RCS/Results/") for p in sys.stdin.read().splitlines())'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Retain QSA-04 original qualification artifacts and verified member index'
+            git push origin HEAD:refs/heads/assurance/qsa-04-rcs
+          fi
