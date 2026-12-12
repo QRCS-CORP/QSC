@@ -1,0 +1,47 @@
+name: QSA-04 evidence package consolidation
+on:
+  push:
+    branches: [assurance/qsa-04-rcs]
+    paths: ['.github/workflows/assurance-rcs-package.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Verify and consolidate existing evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Assurance/Components/RCS/Runners/package_evidence.py
+      - name: Commit component-only records
+        run: |
+          git config user.name "QRCS Assurance"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f Assurance/Components/RCS
+          git commit -m "QSA-04 publish supplemental archives and consolidated scoped evidence"
+          git push origin HEAD:refs/heads/assurance/qsa-04-rcs
+      - name: Prepare delivery archives
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,zipfile
+          files=subprocess.check_output(["git","diff","--name-only","6b9f223b84b0614557d4051892786a0fcdbaa914","HEAD"],text=True).splitlines()
+          paths=[Path(x) for x in files if (x.startswith("Assurance/Components/RCS/") or x.startswith(".github/workflows/assurance-rcs")) and Path(x).is_file()]
+          assert paths
+          for name,primary in [("QSA-04-RCS-closeout-overlay.zip",False),("QSA-04-RCS-primary-archives.zip",True)]:
+              with zipfile.ZipFile(name,"w",zipfile.ZIP_DEFLATED) as z:
+                  for p in paths:
+                      if ("/Results/Archives/" in p.as_posix())==primary:
+                          z.write(p,p.as_posix())
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa04-closeout-delivery
+          path: |
+            QSA-04-RCS-closeout-overlay.zip
+            QSA-04-RCS-primary-archives.zip
