@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "component": "CSX",
+  "campaign": "QSA-05A",
+  "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+  "tool_version": "6.8.0",
+  "sources": [
+    "csx.c",
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Components/CSX/Harness/csx_contract.c",
+  "defines": [],
+  "timeout_seconds": 600,
+  "global_unwind": 260,
+  "unwindset": {
+    "qsc_memutils_secure_erase.0": 1025,
+    "cleared.0": 1025
+  },
+  "bound_rationale": {
+    "global_unwind": "Public one-byte workload; bounded scalar CSX and Keccak; unwinding assertions mandatory.",
+    "qsc_memutils_secure_erase.0": "Covers complete CSX context storage and local state.",
+    "cleared.0": "Covers all asserted fields."
+  },
+  "tests": [
+    [
+      "QSA-CSX-CBMC-CONTROL-001",
+      "qsa_cbmc_positive",
+      "counterexample"
+    ],
+    [
+      "QSA-CSX-CBMC-CONTROL-002",
+      "qsa_cbmc_negative",
+      "verified"
+    ]
+  ],
+  "targets": {
+    "erasure": {
+      "test": [
+        "QSA-CSX-CBMC-001",
+        "qsa_cbmc_erasure",
+        "verified"
+      ],
+      "scope": "Arbitrary storage; cipher/MAC clearing and invalid-state rejection.",
+      "required_properties": [
+        "cipher words cleared",
+        "MAC lanes cleared",
+        "MAC buffer cleared",
+        "metadata invalidated",
+        "disposed state rejected",
+        "rejected output preserved"
+      ]
+    },
+    "csx512": {
+      "test": [
+        "QSA-CSX-CBMC-003",
+        "qsa_cbmc_csx512",
+        "verified"
+      ],
+      "scope": "One-byte payload; arbitrary key and input, zero initial nonce, no AAD or customization, actual initialized scalar transaction.",
+      "required_properties": [
+        "initialized state",
+        "transform success",
+        "payload accounting",
+        "nonce advancement",
+        "disposed metadata"
+      ]
+    }
+  }
+}
