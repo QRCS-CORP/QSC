@@ -1,0 +1,493 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-CSX-BINARY-001",
+  "test_id": "QSA-CSX-BINARY-001",
+  "component": "CSX",
+  "subject_id": "CSX",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "inspected",
+  "executions": [
+    {
+      "artifact_id": 16649934098,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "c4828667fa3a21aa47f4ef20a769bac5c5c7b5359c1862270b867ab5459ddbf4",
+        "comparison_variant": "23699331cd96bf4cdec2e14d0a16c83125f0006b157d65edf0bcbaddcbc7650d",
+        "erasure_variant": "eb38f59ea7f8d6dc7a11d5a7cf4b8b9cd36be4096f055e635159587a752a5957",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4012,
+          "verified_instruction_bytes": 16048
+        }
+      },
+      "raw_result": "Results/Executions/16649934098/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16649934098.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16649979038,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "5ef9c73041c7924b1fe3a20aba6cc4a1b932c704f733c2df5c07cb7d243ae8e0",
+        "comparison_variant": "f31fb9c39bb04392f9c87517b34f519ed490641174fa9797be2ea447b689a1ec",
+        "erasure_variant": "be0e6d0a6930516cc4cecaa60c6c1c21d0e51b4c5609b986748b754ee251be11",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3501,
+          "verified_instruction_bytes": 14004
+        }
+      },
+      "raw_result": "Results/Executions/16649979038/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16649979038.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650177926,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "3db551489b614c2f059171007d59f2a04d1e4a977d0fd18f6983d13c8ee7fc7a",
+        "comparison_variant": "01f8cb07629ea0cc3592104d666dc0409275fc1a257c6b28fa63914046a9f7d8",
+        "erasure_variant": "eb38f59ea7f8d6dc7a11d5a7cf4b8b9cd36be4096f055e635159587a752a5957",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3197,
+          "verified_instruction_bytes": 12788
+        }
+      },
+      "raw_result": "Results/Executions/16650177926/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650177926.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650204374,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "de3e5be3e9d6f53f202405acefdaf11073d090c93fb5cbd1587b308c9d3bc123",
+        "comparison_variant": "693eebe506483a500f748ddee968d159b445133e803336f36a6576923efcf07b",
+        "erasure_variant": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4775,
+          "verified_instruction_bytes": 20849
+        }
+      },
+      "raw_result": "Results/Executions/16650204374/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650204374.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650219695,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "b008e09ac693bf23628655ee0a5ce5786a721dca81baf6edb143ab970363f51c",
+        "comparison_variant": "f31fb9c39bb04392f9c87517b34f519ed490641174fa9797be2ea447b689a1ec",
+        "erasure_variant": "be0e6d0a6930516cc4cecaa60c6c1c21d0e51b4c5609b986748b754ee251be11",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4001,
+          "verified_instruction_bytes": 16004
+        }
+      },
+      "raw_result": "Results/Executions/16650219695/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650219695.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650329338,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "cefb9255b3a7dcd1b9732c28d87f94bccdf9585372624f9a6db01a5c7c39e569",
+        "comparison_variant": "23699331cd96bf4cdec2e14d0a16c83125f0006b157d65edf0bcbaddcbc7650d",
+        "erasure_variant": "eb38f59ea7f8d6dc7a11d5a7cf4b8b9cd36be4096f055e635159587a752a5957",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4012,
+          "verified_instruction_bytes": 16048
+        }
+      },
+      "raw_result": "Results/Executions/16650329338/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650329338.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650349404,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "5b2261688ca5ba9750a4d5f91d96b43605936a213f00070b5d44e89d8a30c681",
+        "comparison_variant": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+        "erasure_variant": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3783,
+          "verified_instruction_bytes": 15512
+        }
+      },
+      "raw_result": "Results/Executions/16650349404/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650349404.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650418960,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "af0555027d6ab48faea96d508cf38fca5ff657e1318442ee04970e93ebac822c",
+        "comparison_variant": "8bda2b06a10cc1599cd686f211bedbe96add443c52c33809b8fe35ec3db3e3ba",
+        "erasure_variant": "16d5307c13700b91cc0d5099b94386b4bc835b3940b8178148bb40b0962753d2",
+        "release_provenance": {
+          "release_map_sha256": "47ca41b797aa306145700852e9a870f499ee86a6625611562453f75659f0e250"
+        }
+      },
+      "raw_result": "Results/Executions/16650418960/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650418960.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650443793,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "68db06808ba58ead30b61148f58e2a751d7539fab5b588bf69ec3f6472eab607",
+        "comparison_variant": "693eebe506483a500f748ddee968d159b445133e803336f36a6576923efcf07b",
+        "erasure_variant": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4775,
+          "verified_instruction_bytes": 20849
+        }
+      },
+      "raw_result": "Results/Executions/16650443793/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650443793.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650454079,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "729c70319fe10d2fb9382bcf66ebd7847b579d02f3b9f35fc482b8700107a775",
+        "comparison_variant": "01f8cb07629ea0cc3592104d666dc0409275fc1a257c6b28fa63914046a9f7d8",
+        "erasure_variant": "eb38f59ea7f8d6dc7a11d5a7cf4b8b9cd36be4096f055e635159587a752a5957",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3197,
+          "verified_instruction_bytes": 12788
+        }
+      },
+      "raw_result": "Results/Executions/16650454079/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650454079.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650512249,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "edfe189fb85fac2854708f6f437faec914f5d87af17d1b4db6fd8164770d101a",
+        "comparison_variant": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+        "erasure_variant": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4113,
+          "verified_instruction_bytes": 18760
+        }
+      },
+      "raw_result": "Results/Executions/16650512249/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650512249.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650518928,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "c97f4d20c152461b22287608d0b3b24c22e96a22bfb70e8cb066e94ea9b6cac7",
+        "comparison_variant": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+        "erasure_variant": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4357,
+          "verified_instruction_bytes": 18648
+        }
+      },
+      "raw_result": "Results/Executions/16650518928/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650518928.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650597795,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "08498ca4b9d58a54085651f12d0658496fb7d50b1646efa9cf71ec69d3ab7882",
+        "comparison_variant": "8bda2b06a10cc1599cd686f211bedbe96add443c52c33809b8fe35ec3db3e3ba",
+        "erasure_variant": "16d5307c13700b91cc0d5099b94386b4bc835b3940b8178148bb40b0962753d2",
+        "release_provenance": {
+          "release_map_sha256": "8e76daf8025154bd3c4f90206a797fc72b57bceae404c761707750f9338c4d6c"
+        }
+      },
+      "raw_result": "Results/Executions/16650597795/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650597795.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650613411,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "6c6b503b40c625132653200f84b1371dcab5a247b8f2e93d92364acab1d2f558",
+        "comparison_variant": "55dd8cfded45145f469acf0c444bdde8535f530d58817aa05e89c7f7259132c7",
+        "erasure_variant": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3738,
+          "verified_instruction_bytes": 15105
+        }
+      },
+      "raw_result": "Results/Executions/16650613411/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650613411.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650613461,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "d6af16349821730b0d08bffea98fcf1df4131f176e237f8873f5ae74be331b24",
+        "comparison_variant": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+        "erasure_variant": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4132,
+          "verified_instruction_bytes": 18824
+        }
+      },
+      "raw_result": "Results/Executions/16650613461/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650613461.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650628428,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "cb011252d235817a14e7dcab8e59155f346c99c479a2fd8345b06a16e9674511",
+        "comparison_variant": "f31fb9c39bb04392f9c87517b34f519ed490641174fa9797be2ea447b689a1ec",
+        "erasure_variant": "be0e6d0a6930516cc4cecaa60c6c1c21d0e51b4c5609b986748b754ee251be11",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3501,
+          "verified_instruction_bytes": 14004
+        }
+      },
+      "raw_result": "Results/Executions/16650628428/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650628428.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650661902,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "950e44d8622e28fb491fbecf8988b80a5df92ee0a59f1b8e23e217b7f29e5c46",
+        "comparison_variant": "16351b4b7ae81d951fc73da4467fc540e3e7a790b16e2c66e61a512a4b0d4bc4",
+        "erasure_variant": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4423,
+          "verified_instruction_bytes": 19745
+        }
+      },
+      "raw_result": "Results/Executions/16650661902/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650661902.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650751709,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "14777a759189b2f798b456eb3c3f2ee5227732b588b6b2ad5da78d87af120f40",
+        "comparison_variant": "f31fb9c39bb04392f9c87517b34f519ed490641174fa9797be2ea447b689a1ec",
+        "erasure_variant": "be0e6d0a6930516cc4cecaa60c6c1c21d0e51b4c5609b986748b754ee251be11",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4001,
+          "verified_instruction_bytes": 16004
+        }
+      },
+      "raw_result": "Results/Executions/16650751709/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650751709.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650772776,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "707f715aad3022324ee52bb2ee129b9333f6b0412de1f550d78053538c02cd54",
+        "comparison_variant": "16351b4b7ae81d951fc73da4467fc540e3e7a790b16e2c66e61a512a4b0d4bc4",
+        "erasure_variant": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4423,
+          "verified_instruction_bytes": 19745
+        }
+      },
+      "raw_result": "Results/Executions/16650772776/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650772776.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650851496,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "bdb21ce574fa6275288bd5d368bba505ff20e922f02b4b6f1cf7fe1470f2c2ca",
+        "comparison_variant": "55dd8cfded45145f469acf0c444bdde8535f530d58817aa05e89c7f7259132c7",
+        "erasure_variant": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3738,
+          "verified_instruction_bytes": 15105
+        }
+      },
+      "raw_result": "Results/Executions/16650851496/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650851496.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16651080831,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "5096f1125223317e23eb069a09f4afd6fb70e9c5553166b53ecb4b8592d8309c",
+        "comparison_variant": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+        "erasure_variant": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 3763,
+          "verified_instruction_bytes": 15416
+        }
+      },
+      "raw_result": "Results/Executions/16651080831/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651080831.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16651175431,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "retained_release_inspection",
+      "observed": {
+        "status": "reviewed_scoped",
+        "release_sha256": "629f9d3233a173599f090daf33923a6997154675d93e832f032111dd87aa735f",
+        "comparison_variant": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+        "erasure_variant": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+        "release_provenance": {
+          "verified_instruction_byte_rows": 4374,
+          "verified_instruction_bytes": 18744
+        }
+      },
+      "raw_result": "Results/Executions/16651175431/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651175431.zip",
+      "review_record": "Analysis/leaf-review.json",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ]
+}

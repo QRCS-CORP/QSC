@@ -1,0 +1,89 @@
+{
+  "id": "QSA-CSX-CT-1",
+  "component": "CSX",
+  "acceptance": "reviewed_scoped",
+  "executions": [
+    {
+      "artifact_id": 16649914156,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 1.1783445722124104,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "raw_result": "Results/Executions/16649914156/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16649914156.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650164814,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 1.93909619049255,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "raw_result": "Results/Executions/16650164814/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650164814.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650667531,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 1.8972339443365782,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "raw_result": "Results/Executions/16650667531/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650667531.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16651027156,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CT-1",
+        "name": "negative-control",
+        "samples": 999780,
+        "max_abs_t": 1.9454596378724005,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "raw_result": "Results/Executions/16651027156/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651027156.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ],
+  "test_id": "QSA-CSX-CT-1",
+  "subject_id": "CSX"
+}

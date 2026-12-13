@@ -2,7 +2,7 @@
 
 QRCS Corporation maintains a traceable cryptographic implementation assurance programme for QSC. Independent reference testing, memory and arithmetic instrumentation, source coverage, static analysis, statistical timing measurements, bounded C-model verification and relational machine-code verification establish complementary evidence about each evaluated implementation. Every component report identifies the exact scope, method, settings, result and primary evidence, with direct access to the original execution artifacts.
 
-**Qualification sources:** AES and the Keccak family: [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); RCS: [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914). Individual component records identify the executed assurance revisions and applicable configurations.
+**Qualification sources:** AES and the Keccak family: [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); RCS: [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914); CSX: [`023889ab3573c1be6fb4bb340aa5bbe59f4fa407`](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Individual component records identify the executed assurance revisions and applicable configurations.
 
 [Machine-readable catalogue](index.json) · [Claim register](claims.json) · [Applicability](applicability.json) · [Dependencies](dependency-map.json) · [Integrity review](integrity-review.json) · [SHA-256 manifest](SHA256SUMS)
 
@@ -16,6 +16,7 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | cSHAKE customizable extendable-output functions | cSHAKE128, cSHAKE256, cSHAKE512 extension | QSA-01E archive accepted; publication approval pending | [Report](Components/CSHAKE/README.md) · [Test index](Components/CSHAKE/Results/README.md) |
 | KMAC and KMACXOF message authentication | KMAC128/256/512, KMACXOF128/256/512, scalar x4/x8 | QSA-01E archive accepted; publication approval pending | [Report](Components/KMAC/README.md) · [Test index](Components/KMAC/Results/README.md) |
 | Rijndael Cipher Stream (RCS) | RCS-256/512; default 14/21 and extended 22/30 rounds; authenticated scalar, AES-NI, VAES and ARM profiles | Implementation and supplemental execution complete; scoped evidence integrated; full design and semantic acceptance held | [Report](Components/RCS/README.md) · [Test index](Components/RCS/Results/README.md) · [Extended analysis](Components/RCS/Extended-Analysis/README.md) |
+| CSX authenticated stream cipher | CSX-512; default 20 and extended 40 rounds; scalar, AVX2, AVX-512 and ARM64 profiles | All 42 intended jobs completed after targeted infrastructure retry; scoped evidence integrated; full formal-design and transitive acceptance held | [Report](Components/CSX/README.md) · [Test index](Components/CSX/Results/README.md) · [Extended analysis](Components/CSX/Extended-Analysis/README.md) |
 
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
@@ -25,7 +26,9 @@ The assurance programme evaluates both cryptographic design and implementation. 
 
 The [RCS extended analytical review](Components/RCS/Extended-Analysis/README.md) adds conservative individual-trail bounds for all four profiles, a conditional fixed-framing construction-security argument, and binary reconciliation across all 26 original release profiles. The nonlinear diffusion bounds, matched release instruction bytes and inspected comparison/erasure leaves provide additional positive evidence. The original review records remaining aggregate cryptanalytic, real chained-authentication and complete interprocedural semantic obligations; publication of this supplement does not promote those obligations to accepted claims.
 
-Future SCB, QMAC and CSX component publications shall apply the same rigor and include a final technical assessment in their component README, following the [technical security assessment requirement](Common/Technical-Security-Assessment.md). This requirement applies to subsequent QRCS construction assurance campaigns and complements the existing evidence and acceptance standards.
+The [CSX final technical security assessment](Components/CSX/README.md#final-technical-security-assessment) records a positive evidence-led assessment of its authenticated ARX design and implementation. The [extended analytical review](Components/CSX/Extended-Analysis/README.md) documents reversible-core properties, empirical diffusion at 20 and 40 rounds, exact integer-model obligations, a conditional keyed feed-forward and online-authentication security argument, and comparison/erasure leaf inspection across all 22 original release profiles. Quantitative ARX cryptanalytic margins, the real chained-state security reduction and full transitive semantic assessment remain open.
+
+Future SCB and QMAC component publications shall apply the same rigor and include a final technical assessment in their component README, following the [technical security assessment requirement](Common/Technical-Security-Assessment.md). This requirement applies to subsequent QRCS construction assurance campaigns and complements the existing evidence and acceptance standards.
 
 ## Qualification metrics
 
@@ -40,7 +43,7 @@ Future SCB, QMAC and CSX component publications shall apply the same rigor and i
 | Extended timing jobs | Not part of QSA-01 | 8/8 |
 | Consolidated extended total jobs | Not comparable | 21/21 |
 
-AES also recorded 9,369 extended coverage reference-record executions. Across the six component pages, 277 stable test identifiers resolve to 1,574 indexed execution records, including controls, repeated profiles, superseded executions and analysis records. RCS contributes 45 stable identifiers and 446 indexed execution records (409 current-selected, 37 superseded). Counts retain their original units. Case executions, test groups, timing observations, proof properties and CI jobs are not combined into a synthetic test total. The six original AES CBMC target outcomes are recovered from the retained CI transcript; their original solver archive was unavailable.
+AES also recorded 9,369 extended coverage reference-record executions. Across the seven component pages, 307 stable test identifiers resolve to 1,885 indexed execution records, including controls, repeated profiles, superseded executions and analysis records. RCS contributes 45 stable identifiers and 446 indexed execution records (409 current-selected, 37 superseded). CSX contributes 30 stable identifiers and 311 indexed evidence records. Counts retain their original units. Case executions, test groups, timing observations, proof properties and CI jobs are not combined into a synthetic test total. The six original AES CBMC target outcomes are recovered from the retained CI transcript; their original solver archive was unavailable.
 
 ### RCS qualification (QSA-04)
 
@@ -67,21 +70,48 @@ AES also recorded 9,369 extended coverage reference-record executions. Across th
 
 The consolidated run completed 31/31 jobs; formal/extended 13/13, platform/performance 8/8, selected targets 2/2, and supplemental closeout 5/5. Counts overlap and are not added as unique tests. [RCS results](Components/RCS/Results/results.json) · [Coverage](Components/RCS/Results/coverage.json) · [Primary evidence](Components/RCS/Results/README.md).
 
+### CSX qualification (QSA-05A)
+
+| Measurement | Recorded outcome |
+|---|---:|
+| Compiler/backend/round profiles | 22 |
+| Release and instrumented executions | 44 |
+| Frozen chained known-answer record executions | 88 |
+| Independent reference-record executions | 1,232 |
+| Named functional/state group executions | 220 |
+| Fuzz executions | 200,000 |
+| Independent-context concurrent transactions | 1,024 |
+| Target timing observations | 7,998,240 |
+| Maximum target absolute t-statistic | 2.796936 |
+| CBMC target executions / successful target property-check outcomes | 4 / 19,344 |
+| BINSEC target executions | 2 |
+| Inverse-core trials / empirical diffusion observations | 512 / 32,768 |
+| Exact integer-model obligations | 3 |
+| Scalar source line coverage (each profile) | 265/266 |
+| Scalar branches taken at least once | 59/80 |
+| Performance backend profiles | 5 |
+| Original release binary identities reconciled | 22 |
+| ELF instruction-byte rows / bytes verified | 79,816 / 334,990 |
+| Comparison / erasure variants reviewed | 8 / 5 |
+| Original and supplemental primary archives | 43 |
+
+All 42 intended jobs completed successfully when the successful targeted AVX-512 performance retry replaces the original unavailable-CPU record. The historical infrastructure record remains retained. [CSX results](Components/CSX/Results/results.json) · [Coverage](Components/CSX/Results/coverage.json) · [Primary evidence](Components/CSX/Results/README.md).
+
 ## Verification disciplines and test discovery
 
 | Discipline | Evaluation purpose | Component evidence |
 |---|---|---|
-| FUNCTIONAL | Reference equivalence, known-answer, boundary and negative cases; instrumented build outcomes | [AES](Components/AES/README.md#functional) · [SHA3](Components/SHA3/README.md#functional) · [SHAKE](Components/SHAKE/README.md#functional) · [CSHAKE](Components/CSHAKE/README.md#functional) · [KMAC](Components/KMAC/README.md#functional) · [RCS](Components/RCS/Results/Tests/QSA-RCS-FUNC-003.json) |
-| STATIC | GCC analyzer diagnostic register and disposition | [AES](Components/AES/README.md#static) · [SHA3](Components/SHA3/README.md#static) · [RCS](Components/RCS/Results/Tests/QSA-RCS-STATIC-001.json) |
-| COVERAGE | Source/function/branch measurements with exact denominators | [AES](Components/AES/README.md#coverage) · [SHA3](Components/SHA3/README.md#coverage) · [SHAKE](Components/SHAKE/README.md#coverage) · [CSHAKE](Components/CSHAKE/README.md#coverage) · [KMAC](Components/KMAC/README.md#coverage) · [RCS](Components/RCS/Results/Tests/QSA-RCS-COV-001.json) |
-| TIMING | Dudect measurements and qualified controls | [AES](Components/AES/README.md#timing) · [SHA3](Components/SHA3/README.md#timing) · [SHAKE](Components/SHAKE/README.md#timing) · [CSHAKE](Components/CSHAKE/README.md#timing) · [KMAC](Components/KMAC/README.md#timing) · [RCS](Components/RCS/Results/Tests/QSA-RCS-CT-2.json) |
-| CBMC | Bounded C-model properties with exact models and unwinding obligations | [AES](Components/AES/README.md#cbmc) · [SHA3](Components/SHA3/README.md#cbmc) · [SHAKE](Components/SHAKE/README.md#cbmc) · [CSHAKE](Components/CSHAKE/README.md#cbmc) · [KMAC](Components/KMAC/README.md#cbmc) · [RCS](Components/RCS/Results/Tests/QSA-RCS-CBMC-002.json) |
-| BINSEC | Relational binary verification for selected entry points | [AES](Components/AES/README.md#binsec) · [SHA3](Components/SHA3/README.md#binsec) · [SHAKE](Components/SHAKE/README.md#binsec) · [CSHAKE](Components/CSHAKE/README.md#binsec) · [KMAC](Components/KMAC/README.md#binsec) · [RCS](Components/RCS/Results/Tests/QSA-RCS-BINSEC-001.json) |
-| BINARY | Machine-code inventory and semantic review status | [AES](Components/AES/README.md#binary) · [SHA3](Components/SHA3/README.md#binary) · [SHAKE](Components/SHAKE/README.md#binary) · [CSHAKE](Components/CSHAKE/README.md#binary) · [KMAC](Components/KMAC/README.md#binary) · [RCS](Components/RCS/Results/Tests/QSA-RCS-BINARY-001.json) |
-| FUZZ | Bounded coverage-guided testing of applicable interfaces | [AES](Components/AES/README.md#fuzz) · [RCS](Components/RCS/Results/Tests/QSA-RCS-FUZZ-001.json) |
-| CONCURRENCY | Independent-context transactions | [RCS](Components/RCS/Results/Tests/QSA-RCS-THREAD-001.json) |
-| PERFORMANCE | Recorded throughput and initialization measurements | [RCS](Components/RCS/README.md#performance) |
-| DESIGN | Reference algebra, counter and key-slice models; formal argument review | [RCS design reconciliation](Components/RCS/Design/RECONCILIATION.md) |
+| FUNCTIONAL | Reference equivalence, known-answer, boundary and negative cases; instrumented build outcomes | [AES](Components/AES/README.md#functional) · [SHA3](Components/SHA3/README.md#functional) · [SHAKE](Components/SHAKE/README.md#functional) · [CSHAKE](Components/CSHAKE/README.md#functional) · [KMAC](Components/KMAC/README.md#functional) · [RCS](Components/RCS/Results/Tests/QSA-RCS-FUNC-003.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-FUNC-002.json) |
+| STATIC | GCC analyzer diagnostic register and disposition | [AES](Components/AES/README.md#static) · [SHA3](Components/SHA3/README.md#static) · [RCS](Components/RCS/Results/Tests/QSA-RCS-STATIC-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-STATIC-001.json) |
+| COVERAGE | Source/function/branch measurements with exact denominators | [AES](Components/AES/README.md#coverage) · [SHA3](Components/SHA3/README.md#coverage) · [SHAKE](Components/SHAKE/README.md#coverage) · [CSHAKE](Components/CSHAKE/README.md#coverage) · [KMAC](Components/KMAC/README.md#coverage) · [RCS](Components/RCS/Results/Tests/QSA-RCS-COV-001.json) · [CSX](Components/CSX/Results/coverage.json) |
+| TIMING | Dudect measurements and qualified controls | [AES](Components/AES/README.md#timing) · [SHA3](Components/SHA3/README.md#timing) · [SHAKE](Components/SHAKE/README.md#timing) · [CSHAKE](Components/CSHAKE/README.md#timing) · [KMAC](Components/KMAC/README.md#timing) · [RCS](Components/RCS/Results/Tests/QSA-RCS-CT-2.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-CT-2.json) |
+| CBMC | Bounded C-model properties with exact models and unwinding obligations | [AES](Components/AES/README.md#cbmc) · [SHA3](Components/SHA3/README.md#cbmc) · [SHAKE](Components/SHAKE/README.md#cbmc) · [CSHAKE](Components/CSHAKE/README.md#cbmc) · [KMAC](Components/KMAC/README.md#cbmc) · [RCS](Components/RCS/Results/Tests/QSA-RCS-CBMC-002.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-CBMC-003.json) |
+| BINSEC | Relational binary verification for selected entry points | [AES](Components/AES/README.md#binsec) · [SHA3](Components/SHA3/README.md#binsec) · [SHAKE](Components/SHAKE/README.md#binsec) · [CSHAKE](Components/CSHAKE/README.md#binsec) · [KMAC](Components/KMAC/README.md#binsec) · [RCS](Components/RCS/Results/Tests/QSA-RCS-BINSEC-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-BINSEC-002.json) |
+| BINARY | Machine-code inventory and semantic review status | [AES](Components/AES/README.md#binary) · [SHA3](Components/SHA3/README.md#binary) · [SHAKE](Components/SHAKE/README.md#binary) · [CSHAKE](Components/CSHAKE/README.md#binary) · [KMAC](Components/KMAC/README.md#binary) · [RCS](Components/RCS/Results/Tests/QSA-RCS-BINARY-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-BINARY-001.json) |
+| FUZZ | Bounded coverage-guided testing of applicable interfaces | [AES](Components/AES/README.md#fuzz) · [RCS](Components/RCS/Results/Tests/QSA-RCS-FUZZ-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-FUZZ-001.json) |
+| CONCURRENCY | Independent-context transactions | [RCS](Components/RCS/Results/Tests/QSA-RCS-THREAD-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-THREAD-001.json) |
+| PERFORMANCE | Recorded throughput and initialization measurements | [RCS](Components/RCS/README.md#performance) · [CSX](Components/CSX/Results/performance.json) |
+| DESIGN | Reference algebra, counter and key-slice models; formal argument review | [RCS design reconciliation](Components/RCS/Design/RECONCILIATION.md) · [CSX](Components/CSX/Design/RECONCILIATION.md) |
 
 ## Compiler and platform coverage
 
@@ -93,21 +123,23 @@ The consolidated run completed 31/31 jobs; formal/extended 13/13, platform/perfo
 | GCC/Clang ARM AES | Both configurations, ASan/UBSan | Not registered | Not part of QSA-01 | Both rounds, ARM and preconverted-key variants, release/instrumented |
 | MSVC Windows x64 scalar | Both configurations, ASan | Not registered | Not part of QSA-01 | Both rounds, release/instrumented; supplemental release maps |
 
+CSX separately covers GCC and Clang x86-64 scalar, AVX2 and AVX-512, ARM64 scalar and SIMD, and MSVC Windows x64 scalar, at both round counts. The original MSVC builds retain release maps and PDB records. Its four timing campaigns use GCC/Clang scalar profiles; selected bounded and relational models use scalar builds. [CSX release inventory](Components/CSX/Analysis/release-inventory.json).
+
 Selected CBMC and BINSEC models are scalar. The functional and timing matrices do not imply that every formal target was verified across every compiler/backend. Individual records retain compiler versions, flags, CPU and architecture information, model settings and controls.
 
 ## Evidence inheritance and interpretation
 
-The Keccak permutation supports the construction-specific hash, XOF and MAC interfaces. AES HBA uses KMAC or HKDF/HMAC with its own integration contracts. RCS uses cSHAKE for key expansion, KMAC for authentication and integer/memory utilities for state and lifecycle contracts. Twelve inspected RCS and dependency files match the tested RCS baseline, the earlier AES/Keccak baseline and the pre-integration master source. Inheritance remains conditional on configuration and claim assumptions; chained authentication requires its own construction analysis. [Dependency records](dependency-map.json) define conditional evidence inheritance. The exact tested implementation, compiler configuration, and relevant binary/model compatibility govern applicability. Current-release source, header and build reconciliation is separate from execution acceptance.
+The Keccak permutation supports the construction-specific hash, XOF and MAC interfaces. AES HBA uses KMAC or HKDF/HMAC with its own integration contracts. RCS uses cSHAKE for key expansion, KMAC for authentication and integer/memory utilities for state and lifecycle contracts. Twelve inspected RCS and dependency files match the tested RCS baseline, the earlier AES/Keccak baseline and the pre-integration master source. CSX uses the same cSHAKE, KMAC and utility dependency classes. Twelve inspected CSX and dependency source/header blobs match the tested source, the earlier AES/Keccak baseline and the integrated source. Inheritance remains conditional on configuration and claim assumptions; chained authentication and keyed feed-forward security require their own construction analysis. [Dependency records](dependency-map.json) define conditional evidence inheritance. The exact tested implementation, compiler configuration, and relevant binary/model compatibility govern applicability. Current-release source, header and build reconciliation is separate from execution acceptance.
 
 ## Primary evidence and reproduction
 
-Select a component report, individual test ID, or the complete execution index to inspect recorded outcomes, runner, configuration and log links. The compact catalogue contains directly readable text and JSON. RCS retains all 60 original and supplemental archives directly under [its Results/Archives directory](Components/RCS/Results/Archives/). The earlier AES and Keccak delivery has 232 primary-evidence paths not present on the pre-integration master checkout; their expected hashes are retained in [legacy-primary-delivery.SHA256SUMS](legacy-primary-delivery.SHA256SUMS). Restore the corresponding original delivery files without modifying their bytes to make those records fully local. Historical runner links are immutable; no existing runner paths have been changed.
+Select a component report, individual test ID, or the complete execution index to inspect recorded outcomes, runner, configuration and log links. The compact catalogue contains directly readable text and JSON. RCS retains all 60 original and supplemental archives directly under [its Results/Archives directory](Components/RCS/Results/Archives/). CSX retains all 43 original and supplemental archives in [its Results/Archives directory](Components/CSX/Results/Archives/). The earlier AES and Keccak delivery has 232 primary-evidence paths not present on the pre-integration master checkout; their expected hashes are retained in [legacy-primary-delivery.SHA256SUMS](legacy-primary-delivery.SHA256SUMS). Restore the corresponding original delivery files without modifying their bytes to make those records fully local. Historical runner links are immutable; no existing runner paths have been changed.
 
 ## Integrity and publication status
 
-The [integrity register](integrity-review.json) records independent archive digest and source-manifest verification. From the Assurance directory, `sha256sum -c SHA256SUMS` verifies the repository-present evidence manifest. The separate [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) identifies the previously omitted paths and expected hashes. The original RCS package's 776 manifest entries were independently verified before the integration README updates; its archive registers preserve 1,030 checked internal manifest entries. The [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) additionally preserves ten original substantive files and the original manifest; all eleven file identities were reconciled during integration. Each original artifact has an independent digest and its result/member references. Large artifacts can instead be retained as immutable release assets after reconciling the links and registers.
+The [integrity register](integrity-review.json) records independent archive digest and source-manifest verification. From the Assurance directory, `sha256sum -c SHA256SUMS` verifies the repository-present evidence manifest. The separate [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) identifies the previously omitted paths and expected hashes. The original RCS package's 776 manifest entries were independently verified before the integration README updates; its archive registers preserve 1,030 checked internal manifest entries. The [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) additionally preserves ten original substantive files and the original manifest; all eleven file identities were reconciled during integration. The CSX retention campaign verified 43 archive digests and 807 internal manifest entries; the component manifest and original archive blob identities were reconciled for integration. Each original artifact has an independent digest and its result/member references. Large artifacts can instead be retained as immutable release assets after reconciling the links and registers.
 
-QSA-01E records an accepted scalar archive. AES completed its consolidated extended execution matrix; the static diagnostic, semantic machine-code review, original core CBMC archive gap and current-release reconciliation remain publication review items. RCS implementation and targeted supplemental execution are complete; its original and supplemental evidence is integrated with final design acceptance and full transitive machine-code review held. No additional cryptographic execution is asserted by this publication operation.
+QSA-01E records an accepted scalar archive. AES completed its consolidated extended execution matrix; the static diagnostic, semantic machine-code review, original core CBMC archive gap and current-release reconciliation remain publication review items. RCS implementation and targeted supplemental execution are complete; its original and supplemental evidence is integrated with final design acceptance and full transitive machine-code review held. CSX implementation qualification and targeted execution are complete; scoped evidence is integrated with the remaining formal-design and transitive obligations held. No additional cryptographic execution is asserted by this publication operation.
 
 ## Related technical documentation
 

@@ -1,0 +1,229 @@
+{
+  "id": "QSA-CSX-CBMC-CONTROL-001",
+  "component": "CSX",
+  "acceptance": "reviewed_scoped",
+  "executions": [
+    {
+      "artifact_id": 16649924086,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-001.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5461,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/CSX/Harness/csx_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "raw_result": "Results/Executions/16649924086/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16649924086.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650144634,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-001.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5461,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/CSX/Harness/csx_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "raw_result": "Results/Executions/16650144634/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650144634.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650621917,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-001.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5461,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/CSX/Harness/csx_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "raw_result": "Results/Executions/16650621917/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650621917.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650971100,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-001.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-001.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5461,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": [
+          {
+            "property": "qsa_cbmc_positive.assertion.1",
+            "description": "positive control must fail",
+            "sourceLocation": {
+              "comment": "positive control must fail",
+              "file": "/home/runner/work/QSC/QSC/Assurance/Components/CSX/Harness/csx_contract.c",
+              "function": "qsa_cbmc_positive",
+              "line": "67",
+              "pragma": [
+                "checked:bounds-check",
+                "checked:pointer-check",
+                "checked:div-by-zero-check",
+                "checked:signed-overflow-check",
+                "checked:pointer-overflow-check",
+                "checked:undefined-shift-check",
+                "checked:pointer-primitive-check"
+              ],
+              "propertyClass": "assertion",
+              "propertyId": "qsa_cbmc_positive.assertion.1",
+              "workingDirectory": "/home/runner/work/_temp/qsa-cbmc"
+            }
+          }
+        ]
+      },
+      "raw_result": "Results/Executions/16650971100/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650971100.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ],
+  "test_id": "QSA-CSX-CBMC-CONTROL-001",
+  "subject_id": "CSX"
+}

@@ -77,6 +77,46 @@
       "upstream_source_commit": null,
       "condition": "Matching source blobs where inspected; match exact rate, compiler, configuration and relevant binary/model assumptions before inheritance. Stateful composition requires its own proof.",
       "status": "upstream_qualification_not_accepted"
+    },
+    {
+      "subject": "CSX",
+      "upstream": "SHA3",
+      "property": "Shared Keccak-f[1600] implementation",
+      "record": "Components/SHA3/Results/claims.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Matching inspected source blobs; match exact rate, compiler, configuration and relevant binary/model assumptions before claim inheritance. Keyed feed-forward and chained-state construction security require separate analysis.",
+      "status": "source_identity_reconciled_claim_inheritance_conditional"
+    },
+    {
+      "subject": "CSX",
+      "upstream": "CSHAKE",
+      "property": "Cipher and MAC key derivation",
+      "record": "Components/CSHAKE/Results/claims.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Matching inspected source blobs; match exact rate, compiler, configuration and relevant binary/model assumptions before claim inheritance. Keyed feed-forward and chained-state construction security require separate analysis.",
+      "status": "source_identity_reconciled_claim_inheritance_conditional"
+    },
+    {
+      "subject": "CSX",
+      "upstream": "KMAC",
+      "property": "Authentication implementation and state semantics",
+      "record": "Components/KMAC/Results/claims.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Matching inspected source blobs; match exact rate, compiler, configuration and relevant binary/model assumptions before claim inheritance. Keyed feed-forward and chained-state construction security require separate analysis.",
+      "status": "source_identity_reconciled_claim_inheritance_conditional"
+    },
+    {
+      "subject": "CSX",
+      "upstream": "Utilities",
+      "property": "Integer accounting, secure erasure and configuration contracts",
+      "record": null,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "upstream_source_commit": null,
+      "condition": "Matching inspected source blobs; match exact rate, compiler, configuration and relevant binary/model assumptions before claim inheritance. Keyed feed-forward and chained-state construction security require separate analysis.",
+      "status": "upstream_qualification_not_accepted"
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",

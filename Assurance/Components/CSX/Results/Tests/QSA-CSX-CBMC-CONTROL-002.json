@@ -1,0 +1,137 @@
+{
+  "id": "QSA-CSX-CBMC-CONTROL-002",
+  "component": "CSX",
+  "acceptance": "reviewed_scoped",
+  "executions": [
+    {
+      "artifact_id": 16649924086,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-002",
+        "entry": "qsa_cbmc_negative",
+        "expected": "verified",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-002.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-002.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5462,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": []
+      },
+      "raw_result": "Results/Executions/16649924086/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16649924086.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650144634,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-002",
+        "entry": "qsa_cbmc_negative",
+        "expected": "verified",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-002.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-002.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5462,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": []
+      },
+      "raw_result": "Results/Executions/16650144634/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650144634.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650621917,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-002",
+        "entry": "qsa_cbmc_negative",
+        "expected": "verified",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-002.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-002.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5462,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": []
+      },
+      "raw_result": "Results/Executions/16650621917/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650621917.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650971100,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-CBMC-CONTROL-002",
+        "entry": "qsa_cbmc_negative",
+        "expected": "verified",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "execution_status": "exited",
+        "log": "QSA-CSX-CBMC-CONTROL-002.log",
+        "stderr": "QSA-CSX-CBMC-CONTROL-002.stderr",
+        "unwind": 520,
+        "unwindset": {},
+        "property_count": 5462,
+        "successful_properties": 5462,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "missing_required_properties": [],
+        "failed_property_details": []
+      },
+      "raw_result": "Results/Executions/16650971100/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650971100.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ],
+  "test_id": "QSA-CSX-CBMC-CONTROL-002",
+  "subject_id": "CSX"
+}

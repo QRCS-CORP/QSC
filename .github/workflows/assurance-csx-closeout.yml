@@ -1,0 +1,50 @@
+name: QSA-05A CSX targeted performance and evidence retention
+on:
+  push:
+    branches: ['assurance/qsa-05a-csx']
+    paths: ['.github/workflows/assurance-csx-closeout.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  performance_avx512:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-14
+      - run: python3 Assurance/Components/CSX/Runners/performance.py avx512 "$RUNNER_TEMP/qsa05a-performance"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05a-targeted-performance-avx512-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05a-performance/
+  retain_snapshot:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Retain and verify original completed evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 Assurance/Components/CSX/Runners/archive_evidence.py
+          (cd Assurance/Components/CSX && sha256sum -c SHA256SUMS)
+      - name: Commit retained snapshot to assurance branch
+        run: |
+          git config user.name 'QRCS Assurance'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Assurance/Components/CSX/Results Assurance/Components/CSX/SHA256SUMS
+          git diff --cached --name-only
+          git commit -m 'QSA-05A retain verified CSX campaign snapshot'
+          git push origin HEAD:refs/heads/assurance/qsa-05a-csx

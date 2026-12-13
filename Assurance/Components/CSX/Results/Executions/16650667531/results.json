@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+  "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+  "compiler": "gcc",
+  "round_profile": "extended",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-tree-vectorize",
+        "-DQSC_CSX_EXTENDED_ROUND_COUNTS",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSX/Harness/csx_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/csx.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05a-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05a-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa05a-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05a-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa05a-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05a-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa05a-timing/authenticated-encryption.bin"
+      ],
+      "log": "authenticated-encryption.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05a-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa05a-timing/key-expansion-disposal.bin"
+      ],
+      "log": "key-expansion-disposal.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-CSX-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "max_abs_t": 2147.9151849615946,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-CSX-CT-1",
+      "name": "negative-control",
+      "samples": 999780,
+      "max_abs_t": 1.8972339443365782,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-CSX-CT-2",
+      "name": "authenticated-encryption",
+      "samples": 999780,
+      "max_abs_t": 1.6330499983706648,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "authenticated-encryption.bin"
+    },
+    {
+      "id": "QSA-CSX-CT-3",
+      "name": "key-expansion-disposal",
+      "samples": 999780,
+      "max_abs_t": 1.558470748492669,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "key-expansion-disposal.bin"
+    }
+  ],
+  "artifacts": {
+    "authenticated-encryption.bin": "a51a74674c386f7003e0ab987dc3225ce1dd277c6a7721429615c5097a718779",
+    "authenticated-encryption.log": "427bcbaef49aae5a1dd441f4b4c64de4b9add47cbfe535f040af1a3983357435",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "eaef49609646240ba349b2bc99880c413b4ad925f17c38d20d4d3923fb135113",
+    "key-expansion-disposal.bin": "ae0d05278adecd2071794f2818d2093a96dbf4d54dbc401cf754fb014c8bf33e",
+    "key-expansion-disposal.log": "ba80ec7ec465441519a3a837fbf471b1b700f2890851f3a40e44b95d8c16c668",
+    "negative-control.bin": "ddba4e293a8533287c932014ceeb7ba87e6f51052a6eecb4ed4051ac3d064104",
+    "negative-control.log": "b43438d6a95ca3083d351fca2946bbada44f4498d2fafc8098db1be793a6c167",
+    "positive-control.bin": "0b052f23d6b671a4efce27ec83df6c7871d253e1b81a91c38e41df518980daff",
+    "positive-control.log": "c8448c8faca1693e0f2593ba0909cf4b90512b3b3a98ca0277ddd400116c1467",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "22712047398fbc2bbe4fc93e7a427125138a1c8c54bbf5c9a9ffbd33dad2b376"
+  }
+}

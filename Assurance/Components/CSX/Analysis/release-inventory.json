@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "scope": "Original release digest and disassembly-byte provenance; not transitive noninterference",
+  "profiles": [
+    {
+      "compiler": "clang",
+      "backend": "arm",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16649934098,
+      "release_sha256": "c4828667fa3a21aa47f4ef20a769bac5c5c7b5359c1862270b867ab5459ddbf4",
+      "disassembly_sha256": "379bc5328787aeb0c0fba32a02391a5102e9d09a8c7e8d74061a24ae292094b0",
+      "raw_result": "Results/Executions/16649934098/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4012,
+        "verified_instruction_bytes": 16048
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "arm-scalar",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16649979038,
+      "release_sha256": "5ef9c73041c7924b1fe3a20aba6cc4a1b932c704f733c2df5c07cb7d243ae8e0",
+      "disassembly_sha256": "230e6d2097c50e13f520fa0718ab595cd1b019bc911822a1c9e428d9fdc9c0c4",
+      "raw_result": "Results/Executions/16649979038/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3501,
+        "verified_instruction_bytes": 14004
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "arm-scalar",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16650177926,
+      "release_sha256": "3db551489b614c2f059171007d59f2a04d1e4a977d0fd18f6983d13c8ee7fc7a",
+      "disassembly_sha256": "2b1a67a5be9c4d0bd753c1940503825fadee70ba9e08bf489b976f95a6aaa309",
+      "raw_result": "Results/Executions/16650177926/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3197,
+        "verified_instruction_bytes": 12788
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "avx2",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650204374,
+      "release_sha256": "de3e5be3e9d6f53f202405acefdaf11073d090c93fb5cbd1587b308c9d3bc123",
+      "disassembly_sha256": "b715ba386127db1b49bcf0987394800e901f22e13d35025d96c98213e94a68e9",
+      "raw_result": "Results/Executions/16650204374/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4775,
+        "verified_instruction_bytes": 20849
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "arm",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16650219695,
+      "release_sha256": "b008e09ac693bf23628655ee0a5ce5786a721dca81baf6edb143ab970363f51c",
+      "disassembly_sha256": "f1f7e45beaa73d3c0f48acf081a8bc6fba871fd6b770de48eae726fee1cf6f0e",
+      "raw_result": "Results/Executions/16650219695/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4001,
+        "verified_instruction_bytes": 16004
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "arm",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16650329338,
+      "release_sha256": "cefb9255b3a7dcd1b9732c28d87f94bccdf9585372624f9a6db01a5c7c39e569",
+      "disassembly_sha256": "4ff319fa9b23585a7906215dffcaa5311de806933642628024abe141157885a6",
+      "raw_result": "Results/Executions/16650329338/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4012,
+        "verified_instruction_bytes": 16048
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "scalar",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650349404,
+      "release_sha256": "5b2261688ca5ba9750a4d5f91d96b43605936a213f00070b5d44e89d8a30c681",
+      "disassembly_sha256": "1a108381e1c12b3a026d3f6804b368fdb79d2bd1555048c856497eb2b70bb5a4",
+      "raw_result": "Results/Executions/16650349404/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3783,
+        "verified_instruction_bytes": 15512
+      }
+    },
+    {
+      "compiler": "msvc",
+      "backend": "scalar",
+      "round_profile": "extended",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "artifact_id": 16650418960,
+      "release_sha256": "af0555027d6ab48faea96d508cf38fca5ff657e1318442ee04970e93ebac822c",
+      "disassembly_sha256": "0062ec828f52a7dd9968679efac95bbfa7f58108039b0bddb4239b26e6f48a15",
+      "raw_result": "Results/Executions/16650418960/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "release_map_sha256": "47ca41b797aa306145700852e9a870f499ee86a6625611562453f75659f0e250",
+      "map_scope": "Original release map; named symbol presence verified, not complete semantic proof."
+    },
+    {
+      "compiler": "clang",
+      "backend": "avx2",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650443793,
+      "release_sha256": "68db06808ba58ead30b61148f58e2a751d7539fab5b588bf69ec3f6472eab607",
+      "disassembly_sha256": "20c64045de19c8f9688c35d1222bfeefba69c51ea323508c56c2bbac9baa8201",
+      "raw_result": "Results/Executions/16650443793/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4775,
+        "verified_instruction_bytes": 20849
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "arm-scalar",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16650454079,
+      "release_sha256": "729c70319fe10d2fb9382bcf66ebd7847b579d02f3b9f35fc482b8700107a775",
+      "disassembly_sha256": "e1a5a4433d8bcf82a1db3bce061958a789ae610d946cf977a488c4669895af28",
+      "raw_result": "Results/Executions/16650454079/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3197,
+        "verified_instruction_bytes": 12788
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "avx512",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650512249,
+      "release_sha256": "edfe189fb85fac2854708f6f437faec914f5d87af17d1b4db6fd8164770d101a",
+      "disassembly_sha256": "c7d4cfa36115d5274008ff81ecc8547ada683503161a231834dd69d7f69fbd23",
+      "raw_result": "Results/Executions/16650512249/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4113,
+        "verified_instruction_bytes": 18760
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "avx2",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650518928,
+      "release_sha256": "c97f4d20c152461b22287608d0b3b24c22e96a22bfb70e8cb066e94ea9b6cac7",
+      "disassembly_sha256": "bcf0af3451b73fc21ef766a1e0b36127fb6482c78a885ae9b16184f10a61f6ce",
+      "raw_result": "Results/Executions/16650518928/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4357,
+        "verified_instruction_bytes": 18648
+      }
+    },
+    {
+      "compiler": "msvc",
+      "backend": "scalar",
+      "round_profile": "default",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "artifact_id": 16650597795,
+      "release_sha256": "08498ca4b9d58a54085651f12d0658496fb7d50b1646efa9cf71ec69d3ab7882",
+      "disassembly_sha256": "d762d8fc54a7953cb44227c1f6e622745218cfd403ca1cf48a02dd4330ed834b",
+      "raw_result": "Results/Executions/16650597795/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "release_map_sha256": "8e76daf8025154bd3c4f90206a797fc72b57bceae404c761707750f9338c4d6c",
+      "map_scope": "Original release map; named symbol presence verified, not complete semantic proof."
+    },
+    {
+      "compiler": "clang",
+      "backend": "scalar",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650613411,
+      "release_sha256": "6c6b503b40c625132653200f84b1371dcab5a247b8f2e93d92364acab1d2f558",
+      "disassembly_sha256": "03d682262432eac85cf6c7eab99f9512d00085b03594380008485e7fca803bc8",
+      "raw_result": "Results/Executions/16650613411/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3738,
+        "verified_instruction_bytes": 15105
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "avx512",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650613461,
+      "release_sha256": "d6af16349821730b0d08bffea98fcf1df4131f176e237f8873f5ae74be331b24",
+      "disassembly_sha256": "b4c9e34c19c9f9c4a52825d99fd7d30058d6016a7e6a2ac6a61a234412c8e3b7",
+      "raw_result": "Results/Executions/16650613461/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4132,
+        "verified_instruction_bytes": 18824
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "arm-scalar",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16650628428,
+      "release_sha256": "cb011252d235817a14e7dcab8e59155f346c99c479a2fd8345b06a16e9674511",
+      "disassembly_sha256": "5f5790c665d0f58ab59f09f841dd37332e0c33577fa714e80810cb77565eff49",
+      "raw_result": "Results/Executions/16650628428/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3501,
+        "verified_instruction_bytes": 14004
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "avx512",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650661902,
+      "release_sha256": "950e44d8622e28fb491fbecf8988b80a5df92ee0a59f1b8e23e217b7f29e5c46",
+      "disassembly_sha256": "92da037fc9d47c5798bf10be84e1ea30d2e8cd9b62ad8bc1119b81db43120f89",
+      "raw_result": "Results/Executions/16650661902/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4423,
+        "verified_instruction_bytes": 19745
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "arm",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "artifact_id": 16650751709,
+      "release_sha256": "14777a759189b2f798b456eb3c3f2ee5227732b588b6b2ad5da78d87af120f40",
+      "disassembly_sha256": "0656ac3deeaf2a6cea49a8f75e77ef8faa077c32e8abdbff2632b3c44c65a8fb",
+      "raw_result": "Results/Executions/16650751709/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4001,
+        "verified_instruction_bytes": 16004
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "avx512",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650772776,
+      "release_sha256": "707f715aad3022324ee52bb2ee129b9333f6b0412de1f550d78053538c02cd54",
+      "disassembly_sha256": "d0609db5b54d52c630899aea39875c6e7b51e5a0851e693d8d6a371bd4b428d0",
+      "raw_result": "Results/Executions/16650772776/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4423,
+        "verified_instruction_bytes": 19745
+      }
+    },
+    {
+      "compiler": "clang",
+      "backend": "scalar",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16650851496,
+      "release_sha256": "bdb21ce574fa6275288bd5d368bba505ff20e922f02b4b6f1cf7fe1470f2c2ca",
+      "disassembly_sha256": "7ddf997390d6ba75c245b7c0313ac4d19cf0deba09d601142c9801ca402ce15f",
+      "raw_result": "Results/Executions/16650851496/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3738,
+        "verified_instruction_bytes": 15105
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "scalar",
+      "round_profile": "default",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16651080831,
+      "release_sha256": "5096f1125223317e23eb069a09f4afd6fb70e9c5553166b53ecb4b8592d8309c",
+      "disassembly_sha256": "eed92ea625ca9949ecc2470d95457d076db364b9b49a583d5c1a87df4230b079",
+      "raw_result": "Results/Executions/16651080831/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 3763,
+        "verified_instruction_bytes": 15416
+      }
+    },
+    {
+      "compiler": "gcc",
+      "backend": "avx2",
+      "round_profile": "extended",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "artifact_id": 16651175431,
+      "release_sha256": "629f9d3233a173599f090daf33923a6997154675d93e832f032111dd87aa735f",
+      "disassembly_sha256": "fa540acdb3487112ca197b625ecc8b88d7a0e2349f49f0bee45619a9776d1c9a",
+      "raw_result": "Results/Executions/16651175431/results.json",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "elf_byte_check": {
+        "verified_instruction_byte_rows": 4374,
+        "verified_instruction_bytes": 18744
+      }
+    }
+  ]
+}

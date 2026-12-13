@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "component": "CSX",
+  "publication_status": "scoped_evidence_final_acceptance_held",
+  "claims": [
+    {
+      "claim_id": "QSA-CSX-CL-FUNC",
+      "subject_id": "CSX",
+      "property": "functional",
+      "statement": "Recorded implementation agreement across 22 compiler/backend/round profiles.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-FUNC-001",
+        "QSA-CSX-FUNC-002",
+        "QSA-CSX-STATE-001",
+        "QSA-CSX-STATE-002",
+        "QSA-CSX-STATE-003"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-TIMING",
+      "subject_id": "CSX",
+      "property": "timing",
+      "statement": "No timing difference detected in eight recorded scalar targets; qualified controls.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-CT-0",
+        "QSA-CSX-CT-1",
+        "QSA-CSX-CT-2",
+        "QSA-CSX-CT-3"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-CBMC",
+      "subject_id": "CSX",
+      "property": "cbmc",
+      "statement": "Selected bounded erasure and one-byte contracts verified.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-CBMC-001",
+        "QSA-CSX-CBMC-003",
+        "QSA-CSX-CBMC-CONTROL-001",
+        "QSA-CSX-CBMC-CONTROL-002"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-BINSEC",
+      "subject_id": "CSX",
+      "property": "binsec",
+      "statement": "Selected scalar authenticated-encryption/disposal relational target verified in both round profiles.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-BINSEC-002",
+        "QSA-CSX-BINSEC-CONTROL-001",
+        "QSA-CSX-BINSEC-CONTROL-002"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-DYNAMIC",
+      "subject_id": "CSX",
+      "property": "dynamic",
+      "statement": "Recorded public-fixture fuzzing and independent-context concurrency completed.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-FUZZ-001",
+        "QSA-CSX-THREAD-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-COVERAGE",
+      "subject_id": "CSX",
+      "property": "coverage",
+      "statement": "Recorded scalar source coverage and static analyzer diagnostics retained.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-COVERAGE-001",
+        "QSA-CSX-STATIC-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-PERF",
+      "subject_id": "CSX",
+      "property": "performance",
+      "statement": "Five GCC backend measurement campaigns completed.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-PERF-ENCRYPT",
+        "QSA-CSX-PERF-INITIALIZE"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-STRUCTURE",
+      "subject_id": "CSX",
+      "property": "design",
+      "statement": "Reversible pre-feed-forward core; recorded inverse, empirical diffusion and exact arithmetic checks.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-CSX-DES-COUNTER",
+        "QSA-CSX-DES-DIFFUSION-20",
+        "QSA-CSX-DES-DIFFUSION-40",
+        "QSA-CSX-DES-INVERSE-20",
+        "QSA-CSX-DES-INVERSE-40",
+        "QSA-CSX-DES-LENGTH",
+        "QSA-CSX-DES-SLICES"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "claim_id": "QSA-CSX-CL-BINARY",
+      "subject_id": "CSX",
+      "property": "binary",
+      "statement": "Original release provenance and named comparison/erasure leaf semantics reviewed across all 22 release profiles; full transitive assessment held.",
+      "evidence_class": "inspected",
+      "status": "partial",
+      "test_ids": [
+        "QSA-CSX-BINARY-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "records": [
+        "Analysis/release-inventory.json",
+        "Analysis/SEMANTIC-REVIEW.md",
+        "Analysis/leaf-review.json"
+      ]
+    },
+    {
+      "claim_id": "QSA-CSX-CL-DESIGN",
+      "subject_id": "CSX",
+      "property": "design",
+      "statement": "Full profile-specific PRF/cryptanalytic and chained-state security arguments remain open.",
+      "evidence_class": "unverified",
+      "status": "held",
+      "test_ids": [
+        "QSA-CSX-DES-COUNTER",
+        "QSA-CSX-DES-DIFFUSION-20",
+        "QSA-CSX-DES-DIFFUSION-40",
+        "QSA-CSX-DES-INVERSE-20",
+        "QSA-CSX-DES-INVERSE-40",
+        "QSA-CSX-DES-LENGTH",
+        "QSA-CSX-DES-SLICES"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "records": [
+        "Design/RECONCILIATION.md"
+      ]
+    }
+  ]
+}

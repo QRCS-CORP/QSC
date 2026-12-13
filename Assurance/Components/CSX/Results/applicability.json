@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "component": "CSX",
+  "entries": [
+    {
+      "subject_id": "CSX",
+      "discipline": "functional",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Frozen and independently computed public-fixture agreement and lifecycle contracts.",
+      "test_ids": [
+        "QSA-CSX-FUNC-001",
+        "QSA-CSX-FUNC-002",
+        "QSA-CSX-STATE-001",
+        "QSA-CSX-STATE-002",
+        "QSA-CSX-STATE-003"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "memory",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Recorded release and instrumented execution scope.",
+      "test_ids": [
+        "QSA-CSX-FUNC-001",
+        "QSA-CSX-FUNC-002",
+        "QSA-CSX-STATE-001",
+        "QSA-CSX-STATE-002",
+        "QSA-CSX-STATE-003"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "static",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Recorded analyzer profiles only.",
+      "test_ids": [
+        "QSA-CSX-STATIC-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "coverage",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Recorded scalar source coverage; no complete path claim.",
+      "test_ids": [
+        "QSA-CSX-COVERAGE-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "timing",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Selected scalar targets and controls.",
+      "test_ids": [
+        "QSA-CSX-CT-0",
+        "QSA-CSX-CT-1",
+        "QSA-CSX-CT-2",
+        "QSA-CSX-CT-3"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "cbmc",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Bounded scalar contracts and controls.",
+      "test_ids": [
+        "QSA-CSX-CBMC-001",
+        "QSA-CSX-CBMC-003",
+        "QSA-CSX-CBMC-CONTROL-001",
+        "QSA-CSX-CBMC-CONTROL-002"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "binsec",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Selected scalar relational targets and controls.",
+      "test_ids": [
+        "QSA-CSX-BINSEC-002",
+        "QSA-CSX-BINSEC-CONTROL-001",
+        "QSA-CSX-BINSEC-CONTROL-002"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "binary",
+      "classification": "required",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Original release provenance and all-profile named comparison/erasure leaf review; transitive semantics held.",
+      "test_ids": [
+        "QSA-CSX-BINARY-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "fuzz",
+      "classification": "selective",
+      "evidence_status": "recorded",
+      "reason": "Two bounded public-input campaigns.",
+      "test_ids": [
+        "QSA-CSX-FUZZ-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "thread",
+      "classification": "selective",
+      "evidence_status": "recorded",
+      "reason": "Independent contexts only.",
+      "test_ids": [
+        "QSA-CSX-THREAD-001"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "performance",
+      "classification": "required",
+      "evidence_status": "recorded",
+      "reason": "Five measured GCC backends.",
+      "test_ids": [
+        "QSA-CSX-PERF-ENCRYPT",
+        "QSA-CSX-PERF-INITIALIZE"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    },
+    {
+      "subject_id": "CSX",
+      "discipline": "design",
+      "classification": "required",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Structural, empirical and arithmetic evidence; full construction-security obligations held.",
+      "test_ids": [
+        "QSA-CSX-DES-COUNTER",
+        "QSA-CSX-DES-DIFFUSION-20",
+        "QSA-CSX-DES-DIFFUSION-40",
+        "QSA-CSX-DES-INVERSE-20",
+        "QSA-CSX-DES-INVERSE-40",
+        "QSA-CSX-DES-LENGTH",
+        "QSA-CSX-DES-SLICES"
+      ],
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
+    }
+  ]
+}

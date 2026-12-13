@@ -150,11 +150,12 @@
     "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding.",
     "Publication approval.",
     "RCS: broader cryptanalytic/aggregate bounds, real online chained-authentication reduction and admitted transcript grammar, complete interprocedural machine-code semantic assessment and final author/design acceptance remain open; conservative individual-trail bounds and expanded binary findings are integrated in the extended analytical review.",
-    "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately."
+    "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately.",
+    "CSX: profile-specific quantitative ARX cryptanalytic margins and keyed feed-forward PRF advantage, real chained-state authentication security reduction, and complete interprocedural machine-code semantic assessment remain held."
   ],
   "publication_relative_links_verified": 4490,
-  "indexed_test_ids": 277,
-  "indexed_execution_records": 1574,
+  "indexed_test_ids": 307,
+  "indexed_execution_records": 1885,
   "rcs": {
     "integration_date": "2026-12-12",
     "assurance_commit": "f12f377271481e325e2c2d1a5511e1a521400442",
@@ -198,5 +199,41 @@
     "expected_hash_manifest": "legacy-primary-delivery.SHA256SUMS",
     "disposition": "Pre-existing missing delivery paths are kept with their expected SHA-256 values separately; repository manifest covers present files only."
   },
-  "publication_relative_links_verification_scope": "Prior value records the 2026-12-10 delivery validation, not the new repository checkout. RCS local primary paths were reconciled and all 45 stable IDs mapped to their records."
+  "publication_relative_links_verification_scope": "Prior value records the 2026-12-10 delivery validation, not the new repository checkout. RCS local primary paths were reconciled and all 45 stable IDs mapped to their records. CSX component manifest paths and all 30 test IDs reconciled at integration; the earlier global link count is historical.",
+  "csx": {
+    "integration_date": "2026-12-12",
+    "tested_source": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+    "assurance_commit": "172d5c0f4f751f987ebb0dee33dd19a983910e00",
+    "qualification_revision": "790011eb05074eb730762c8672cc06242c7370d7",
+    "campaign_run_ids": [
+      49054036048,
+      49054720361
+    ],
+    "retention_verification_run": 49055877909,
+    "original_archives": 42,
+    "supplemental_archives": 1,
+    "github_digest_matches": 43,
+    "internal_archive_manifest_entries_verified": 807,
+    "component_manifest_entries_before_integration": 154,
+    "test_ids": 30,
+    "indexed_execution_records": 311,
+    "archive_register": "Components/CSX/Results/artifacts.json",
+    "component_manifest": "Components/CSX/SHA256SUMS",
+    "source_identity_files": [
+      "csx.c",
+      "csx.h",
+      "sha3.c",
+      "sha3.h",
+      "intutils.c",
+      "intutils.h",
+      "memutils.c",
+      "memutils.h",
+      "qsccommon.h",
+      "intrinsics.h",
+      "cpuidex.c",
+      "cpuidex.h"
+    ],
+    "scope": "Scoped evidence integrated. Prior successful retention run verified the 43 archive digests and 807 internal manifest entries. Integration preserves all original archive blob identities; no new qualification execution.",
+    "superseded_infrastructure_artifact": 16650159822
+  }
 }

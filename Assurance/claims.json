@@ -2886,6 +2886,193 @@
       "review_status": "pending",
       "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
       "disposition": "Reference algebra and arithmetic results recorded; full profile-specific design and chained-state security obligations remain open."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-FUNC",
+      "subject_id": "CSX",
+      "statement": "Recorded implementation agreement across 22 compiler/backend/round profiles.",
+      "property": "functional",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-FUNC-001",
+        "QSA-CSX-FUNC-002",
+        "QSA-CSX-STATE-001",
+        "QSA-CSX-STATE-002",
+        "QSA-CSX-STATE-003"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Recorded implementation agreement across 22 compiler/backend/round profiles."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-TIMING",
+      "subject_id": "CSX",
+      "statement": "No timing difference detected in eight recorded scalar targets; qualified controls.",
+      "property": "timing",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-CT-0",
+        "QSA-CSX-CT-1",
+        "QSA-CSX-CT-2",
+        "QSA-CSX-CT-3"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "No timing difference detected in eight recorded scalar targets; qualified controls."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-CBMC",
+      "subject_id": "CSX",
+      "statement": "Selected bounded erasure and one-byte contracts verified.",
+      "property": "cbmc",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-CBMC-001",
+        "QSA-CSX-CBMC-003",
+        "QSA-CSX-CBMC-CONTROL-001",
+        "QSA-CSX-CBMC-CONTROL-002"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Selected bounded erasure and one-byte contracts verified."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-BINSEC",
+      "subject_id": "CSX",
+      "statement": "Selected scalar authenticated-encryption/disposal relational target verified in both round profiles.",
+      "property": "binsec",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-BINSEC-002",
+        "QSA-CSX-BINSEC-CONTROL-001",
+        "QSA-CSX-BINSEC-CONTROL-002"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Selected scalar authenticated-encryption/disposal relational target verified in both round profiles."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-DYNAMIC",
+      "subject_id": "CSX",
+      "statement": "Recorded public-fixture fuzzing and independent-context concurrency completed.",
+      "property": "dynamic",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-FUZZ-001",
+        "QSA-CSX-THREAD-001"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Recorded public-fixture fuzzing and independent-context concurrency completed."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-COVERAGE",
+      "subject_id": "CSX",
+      "statement": "Recorded scalar source coverage and static analyzer diagnostics retained.",
+      "property": "coverage",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-COVERAGE-001",
+        "QSA-CSX-STATIC-001"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Recorded scalar source coverage and static analyzer diagnostics retained."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-PERF",
+      "subject_id": "CSX",
+      "statement": "Five GCC backend measurement campaigns completed.",
+      "property": "performance",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-PERF-ENCRYPT",
+        "QSA-CSX-PERF-INITIALIZE"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Five GCC backend measurement campaigns completed."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-STRUCTURE",
+      "subject_id": "CSX",
+      "statement": "Reversible pre-feed-forward core; recorded inverse, empirical diffusion and exact arithmetic checks.",
+      "property": "design",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "supporting_test_ids": [
+        "QSA-CSX-DES-COUNTER",
+        "QSA-CSX-DES-DIFFUSION-20",
+        "QSA-CSX-DES-DIFFUSION-40",
+        "QSA-CSX-DES-INVERSE-20",
+        "QSA-CSX-DES-INVERSE-40",
+        "QSA-CSX-DES-LENGTH",
+        "QSA-CSX-DES-SLICES"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Reversible pre-feed-forward core; recorded inverse, empirical diffusion and exact arithmetic checks."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-BINARY",
+      "subject_id": "CSX",
+      "statement": "Original release provenance and named comparison/erasure leaf semantics reviewed across all 22 release profiles; full transitive assessment held.",
+      "property": "binary",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "inspected",
+      "status": "partial",
+      "supporting_test_ids": [
+        "QSA-CSX-BINARY-001"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "partial",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Original release provenance and named comparison/erasure leaf semantics reviewed across all 22 release profiles; full transitive assessment held."
+    },
+    {
+      "claim_id": "QSA-CSX-CL-DESIGN",
+      "subject_id": "CSX",
+      "statement": "Full profile-specific PRF/cryptanalytic and chained-state security arguments remain open.",
+      "property": "design",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "evidence_class": "unverified",
+      "status": "held",
+      "supporting_test_ids": [
+        "QSA-CSX-DES-COUNTER",
+        "QSA-CSX-DES-DIFFUSION-20",
+        "QSA-CSX-DES-DIFFUSION-40",
+        "QSA-CSX-DES-INVERSE-20",
+        "QSA-CSX-DES-INVERSE-40",
+        "QSA-CSX-DES-LENGTH",
+        "QSA-CSX-DES-SLICES"
+      ],
+      "record": "Components/CSX/Results/claims.json",
+      "review_status": "pending",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "disposition": "Full profile-specific PRF/cryptanalytic and chained-state security arguments remain open."
     }
   ]
 }
