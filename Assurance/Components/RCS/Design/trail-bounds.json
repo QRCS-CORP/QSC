@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "status": "author_review",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "reference_sha256": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+  "checks": {
+    "nonzero_input_ddt_entries": 65280,
+    "ddt_max": 4,
+    "ddt_row_max_distribution": {
+      "4": 255
+    },
+    "nonzero_mask_walsh_entries": 65025,
+    "walsh_max_abs": 32,
+    "walsh_row_max_distribution": {
+      "32": 255
+    },
+    "mds": {
+      "M": {
+        "minors": 69,
+        "nonzero": 69
+      },
+      "M_transpose": {
+        "minors": 69,
+        "nonzero": 69
+      }
+    },
+    "shiftrows_geometry": {
+      "-1": {
+        "distinct_source_or_destination_columns": [
+          [
+            0,
+            7,
+            5,
+            4
+          ],
+          [
+            1,
+            0,
+            6,
+            5
+          ],
+          [
+            2,
+            1,
+            7,
+            6
+          ],
+          [
+            3,
+            2,
+            0,
+            7
+          ],
+          [
+            4,
+            3,
+            1,
+            0
+          ],
+          [
+            5,
+            4,
+            2,
+            1
+          ],
+          [
+            6,
+            5,
+            3,
+            2
+          ],
+          [
+            7,
+            6,
+            4,
+            3
+          ]
+        ]
+      },
+      "1": {
+        "distinct_source_or_destination_columns": [
+          [
+            0,
+            1,
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            5,
+            6
+          ],
+          [
+            3,
+            4,
+            6,
+            7
+          ],
+          [
+            4,
+            5,
+            7,
+            0
+          ],
+          [
+            5,
+            6,
+            0,
+            1
+          ],
+          [
+            6,
+            7,
+            1,
+            2
+          ],
+          [
+            7,
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "profiles": [
+    {
+      "key_bits": 256,
+      "round_profile": "default",
+      "rounds": 14,
+      "four_round_groups": 3,
+      "remaining_rounds": 2,
+      "min_active_sboxes": 80,
+      "differential_characteristic_probability_upper_power_of_two": -480,
+      "linear_trail_absolute_correlation_upper_power_of_two": -240,
+      "linear_trail_squared_correlation_upper_power_of_two": -480
+    },
+    {
+      "key_bits": 512,
+      "round_profile": "default",
+      "rounds": 21,
+      "four_round_groups": 5,
+      "remaining_rounds": 1,
+      "min_active_sboxes": 126,
+      "differential_characteristic_probability_upper_power_of_two": -756,
+      "linear_trail_absolute_correlation_upper_power_of_two": -378,
+      "linear_trail_squared_correlation_upper_power_of_two": -756
+    },
+    {
+      "key_bits": 256,
+      "round_profile": "extended",
+      "rounds": 22,
+      "four_round_groups": 5,
+      "remaining_rounds": 2,
+      "min_active_sboxes": 130,
+      "differential_characteristic_probability_upper_power_of_two": -780,
+      "linear_trail_absolute_correlation_upper_power_of_two": -390,
+      "linear_trail_squared_correlation_upper_power_of_two": -780
+    },
+    {
+      "key_bits": 512,
+      "round_profile": "extended",
+      "rounds": 30,
+      "four_round_groups": 7,
+      "remaining_rounds": 2,
+      "min_active_sboxes": 180,
+      "differential_characteristic_probability_upper_power_of_two": -1080,
+      "linear_trail_absolute_correlation_upper_power_of_two": -540,
+      "linear_trail_squared_correlation_upper_power_of_two": -1080
+    }
+  ],
+  "model": "Conservative wide-trail characteristic bounds. Differential probability is an independent-uniform-round-key/Markov-model characteristic bound; linear is an individual trail contribution bound, not a hull bound. No PRP advantage, full-cipher attack complexity, or unconditional security-bit claim."
+}
