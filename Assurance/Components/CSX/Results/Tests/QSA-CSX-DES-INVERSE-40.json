@@ -1,0 +1,22 @@
+{
+  "id": "QSA-CSX-DES-INVERSE-40",
+  "component": "CSX",
+  "acceptance": "review_pending",
+  "executions": [
+    {
+      "artifact_id": 16650063565,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "recorded",
+      "observed": {
+        "id": "QSA-CSX-DES-INVERSE-40",
+        "status": "passed",
+        "scope": "256 deterministic inverse trials of pre-feed-forward core; general invertibility follows from reversible modular addition, XOR and rotation"
+      },
+      "raw_result": "Results/Executions/16650063565/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650063565.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ]
+}

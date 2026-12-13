@@ -1,0 +1,423 @@
+{
+  "id": "QSA-CSX-PERF-ENCRYPT",
+  "component": "CSX",
+  "acceptance": "review_pending",
+  "executions": [
+    {
+      "artifact_id": 16650293989,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "default",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.018210248,
+            "value": 219.65653625365235
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.018338782,
+            "value": 218.11699381125746
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.018757075,
+            "value": 213.25286591859336
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.018808703,
+            "value": 212.66750822744132
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.01843646,
+            "value": 216.96139063572943
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 216.96139063572943,
+        "minimum": 212.66750822744132,
+        "maximum": 219.65653625365235,
+        "binary_sha256": "20951a0f2dbb22f7c06deda0e5ce9f8319665d21ae9ca799f4666f0dba1f0d9d"
+      },
+      "raw_result": "Results/Executions/16650293989/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650293989.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650293989,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "extended",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.020598911,
+            "value": 194.1850226936754
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.020646233,
+            "value": 193.7399427779392
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.020791283,
+            "value": 192.38831966262015
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.020421203,
+            "value": 195.87484635454632
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.020463507,
+            "value": 195.4699162758368
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 194.1850226936754,
+        "minimum": 192.38831966262015,
+        "maximum": 195.87484635454632,
+        "binary_sha256": "aad2a516ee21296925b051b3c188427758391412758e576607543ba1047fe813"
+      },
+      "raw_result": "Results/Executions/16650293989/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650293989.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650314173,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "default",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.02198785,
+            "value": 181.91865052745038
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.021880052,
+            "value": 182.81492201206834
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.021862717,
+            "value": 182.9598763959667
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.021842119,
+            "value": 183.13241494563783
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.021863045,
+            "value": 182.95713154320453
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 182.95713154320453,
+        "minimum": 181.91865052745038,
+        "maximum": 183.13241494563783,
+        "binary_sha256": "dc6ff8bb88f13fcf8bfbe3bb070cd154ef91bad225aa793de00188d741f59036"
+      },
+      "raw_result": "Results/Executions/16650314173/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650314173.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650314173,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "extended",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.025345135,
+            "value": 157.82121499846025
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.02522465,
+            "value": 158.575044648786
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.025240208,
+            "value": 158.4772993946801
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.025212018,
+            "value": 158.65449564568772
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.025379021,
+            "value": 157.6104925402757
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 158.4772993946801,
+        "minimum": 157.6104925402757,
+        "maximum": 158.65449564568772,
+        "binary_sha256": "1f0fbb1dc0d6a43e8863523551856fbd23c7f0f6c7a49bf09f824308751d2653"
+      },
+      "raw_result": "Results/Executions/16650314173/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650314173.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650786659,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "default",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.020489864,
+            "value": 195.21847485176085
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.020373439,
+            "value": 196.3340602438302
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.020373503,
+            "value": 196.33344349275623
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.020353536,
+            "value": 196.52604834855234
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.020378831,
+            "value": 196.28211255100942
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 196.33344349275623,
+        "minimum": 195.21847485176085,
+        "maximum": 196.52604834855234,
+        "binary_sha256": "51bb75d6d3cd0b824775923d990548a9a686ae9f55d779f60079f773d254f67b"
+      },
+      "raw_result": "Results/Executions/16650786659/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650786659.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16650786659,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "extended",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.025160164,
+            "value": 158.9814756374402
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.025029836,
+            "value": 159.8092772161991
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.025053138,
+            "value": 159.6606381204622
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.025005389,
+            "value": 159.96551783297593
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.025055507,
+            "value": 159.645542195574
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 159.6606381204622,
+        "minimum": 158.9814756374402,
+        "maximum": 159.96551783297593,
+        "binary_sha256": "6a7ae0127d6e8345eca3742535feb0e1bdad040f2218143c3fc9c0ae849bc31b"
+      },
+      "raw_result": "Results/Executions/16650786659/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16650786659.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16651120459,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "default",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.016121529,
+            "value": 248.11542379137862
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.01598934,
+            "value": 250.16667354625017
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.015859062,
+            "value": 252.22172660652944
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.015799713,
+            "value": 253.16915566757447
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.015672901,
+            "value": 255.2175886263813
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 252.22172660652944,
+        "minimum": 248.11542379137862,
+        "maximum": 255.2175886263813,
+        "binary_sha256": "a558d6ff46a68f7e9c9a050aa98e53a47bcb30a45d43321c536928bfc34434a9"
+      },
+      "raw_result": "Results/Executions/16651120459/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651120459.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16651120459,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "extended",
+        "key_bits": 512,
+        "operation": "encrypt",
+        "samples": [
+          {
+            "index": 0,
+            "work": 4194304,
+            "seconds": 0.017397109,
+            "value": 229.92325908862213
+          },
+          {
+            "index": 1,
+            "work": 4194304,
+            "seconds": 0.017294615,
+            "value": 231.285865571451
+          },
+          {
+            "index": 2,
+            "work": 4194304,
+            "seconds": 0.01741704,
+            "value": 229.66014891164053
+          },
+          {
+            "index": 3,
+            "work": 4194304,
+            "seconds": 0.017460455,
+            "value": 229.08910449355415
+          },
+          {
+            "index": 4,
+            "work": 4194304,
+            "seconds": 0.017359072,
+            "value": 230.42706430389828
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 229.92325908862213,
+        "minimum": 229.08910449355415,
+        "maximum": 231.285865571451,
+        "binary_sha256": "97a84c22a490448a313e995d80e51bb28366b7bbce18d8d3023ddac840cb6149"
+      },
+      "raw_result": "Results/Executions/16651120459/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651120459.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ]
+}

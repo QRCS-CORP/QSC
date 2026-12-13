@@ -1,0 +1,43 @@
+{
+  "id": "QSA-CSX-FUZZ-001",
+  "component": "CSX",
+  "acceptance": "review_pending",
+  "executions": [
+    {
+      "artifact_id": 16651041906,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "fuzz",
+      "observed": {
+        "status": "executed_review_pending",
+        "metrics": {
+          "executions": 100000,
+          "reported_duration_seconds": 2,
+          "minimum_accepted_executions": 1000
+        }
+      },
+      "raw_result": "Results/Executions/16651041906/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651041906.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    },
+    {
+      "artifact_id": 16651240057,
+      "run_id": 49054036048,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "mode": "fuzz",
+      "observed": {
+        "status": "executed_review_pending",
+        "metrics": {
+          "executions": 100000,
+          "reported_duration_seconds": 3,
+          "minimum_accepted_executions": 1000
+        }
+      },
+      "raw_result": "Results/Executions/16651240057/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651240057.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
+    }
+  ]
+}

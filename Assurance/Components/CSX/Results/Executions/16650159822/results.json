@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "component": "CSX",
+  "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+  "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+  "workflow_run_id": "49054036048",
+  "workflow_run_attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "compiler": "gcc-14",
+  "backend": "avx512",
+  "status": "unsupported_runner_cpu",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "source-check.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [],
+  "error": "Requested CPU features unavailable",
+  "artifacts": {
+    "cpuinfo.log": "74c265a2b46d6febc072d1135bd8fdf6a3586c56b53529e21683312cca91a032",
+    "source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

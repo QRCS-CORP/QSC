@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "component": "CSX",
+  "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+  "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+  "workflow_run_id": "49054036048",
+  "workflow_run_attempt": "1",
+  "round_profile": "default",
+  "mode": "thread",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "source.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.003
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O1",
+        "-g",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-fno-pie",
+        "-no-pie",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSX/Harness/csx_thread.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/csx.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05a-dynamic/thread"
+      ],
+      "log": "build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.965
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05a-dynamic/thread"
+      ],
+      "log": "thread.log",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    }
+  ],
+  "metrics": {
+    "workers_per_test": 4,
+    "transactions_per_worker": 128,
+    "tests": 1
+  },
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "b55bc2843dd86f61e1d146b871aad1e6126849fa24502e0638b24da87be0f128",
+    "source.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "thread": "d7879f82889aa97596a8f7caf15b945749c37eafdbba5cce40f95b4c529f0501",
+    "thread.log": "36b5f87ba8560c7446b07eb53f3ecf120a55aaa6ce736c75dfd3421ec2d69e37"
+  }
+}
