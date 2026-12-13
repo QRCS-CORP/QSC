@@ -1,6 +1,6 @@
-# CSX retained evidence snapshot
+# CSX retained primary evidence
 
-Original run archives and exact raw results; completed scoped results and infrastructure failures are preserved. Acceptance remains pending.
+All 42 original archives and the successful targeted performance retry are retained. The original unavailable-CPU record is superseded, not deleted. Scoped technical results and remaining analytical obligations are distinct.
 
 | Artifact | Recorded status | Raw result | Original archive |
 |---:|---|---|---|
@@ -38,15 +38,21 @@ Original run archives and exact raw results; completed scoped results and infras
 | 16650786659 | measured | [record](Executions/16650786659/results.json) | [ZIP](Archives/github-actions-artifact-16650786659.zip) |
 | 16650851496 | executed_review_pending | [record](Executions/16650851496/results.json) | [ZIP](Archives/github-actions-artifact-16650851496.zip) |
 | 16650971100 | verified | [record](Executions/16650971100/results.json) | [ZIP](Archives/github-actions-artifact-16650971100.zip) |
+| 16650998728 | verified | [record](Executions/16650998728/results.json) | [ZIP](Archives/github-actions-artifact-16650998728.zip) |
+| 16651003660 | measured | [record](Executions/16651003660/results.json) | [ZIP](Archives/github-actions-artifact-16651003660.zip) |
 | 16651027156 | screening_completed | [record](Executions/16651027156/results.json) | [ZIP](Archives/github-actions-artifact-16651027156.zip) |
 | 16651041906 | executed_review_pending | [record](Executions/16651041906/results.json) | [ZIP](Archives/github-actions-artifact-16651041906.zip) |
 | 16651080831 | executed_review_pending | [record](Executions/16651080831/results.json) | [ZIP](Archives/github-actions-artifact-16651080831.zip) |
 | 16651120459 | measured | [record](Executions/16651120459/results.json) | [ZIP](Archives/github-actions-artifact-16651120459.zip) |
 | 16651175431 | executed_review_pending | [record](Executions/16651175431/results.json) | [ZIP](Archives/github-actions-artifact-16651175431.zip) |
 | 16651240057 | executed_review_pending | [record](Executions/16651240057/results.json) | [ZIP](Archives/github-actions-artifact-16651240057.zip) |
+| 16651450155 | verified | [record](Executions/16651450155/results.json) | [ZIP](Archives/github-actions-artifact-16651450155.zip) |
 
 ## Test identifiers
 
+- [QSA-CSX-BINSEC-002](Tests/QSA-CSX-BINSEC-002.json)
+- [QSA-CSX-BINSEC-CONTROL-001](Tests/QSA-CSX-BINSEC-CONTROL-001.json)
+- [QSA-CSX-BINSEC-CONTROL-002](Tests/QSA-CSX-BINSEC-CONTROL-002.json)
 - [QSA-CSX-CBMC-001](Tests/QSA-CSX-CBMC-001.json)
 - [QSA-CSX-CBMC-003](Tests/QSA-CSX-CBMC-003.json)
 - [QSA-CSX-CBMC-CONTROL-001](Tests/QSA-CSX-CBMC-CONTROL-001.json)

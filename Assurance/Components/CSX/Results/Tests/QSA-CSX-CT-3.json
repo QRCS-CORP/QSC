@@ -1,13 +1,14 @@
 {
   "id": "QSA-CSX-CT-3",
   "component": "CSX",
-  "acceptance": "review_pending",
+  "acceptance": "reviewed_scoped",
   "executions": [
     {
       "artifact_id": 16649914156,
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "recorded",
       "observed": {
         "id": "QSA-CSX-CT-3",
@@ -27,6 +28,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "recorded",
       "observed": {
         "id": "QSA-CSX-CT-3",
@@ -46,6 +48,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "recorded",
       "observed": {
         "id": "QSA-CSX-CT-3",
@@ -65,6 +68,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "recorded",
       "observed": {
         "id": "QSA-CSX-CT-3",
@@ -79,5 +83,7 @@
       "primary_archive": "Results/Archives/github-actions-artifact-16651027156.zip",
       "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
     }
-  ]
+  ],
+  "test_id": "QSA-CSX-CT-3",
+  "subject_id": "CSX"
 }

@@ -1,18 +1,18 @@
 # CSX cryptographic assurance | QSA-05A
 
-**Status: positive scoped implementation and mathematical results; evidence consolidation and final analytical acceptance pending.**
+**Status: implementation qualification and primary-evidence consolidation complete; scoped positive technical assessment; full formal-design and transitive semantic acceptance held.**
 
 CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 1024-bit ARX state, 512-bit input key, 128-bit counter, 20 or 40 cipher rounds, cSHAKE-512-derived cipher/MAC material and full 24-round KMAC-512 authentication with a 512-bit tag. Original design and research: John G. Underhill.
 
 [Source baseline](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407) · [Qualification revision](https://github.com/QRCS-CORP/QSC/commit/790011eb05074eb730762c8672cc06242c7370d7) · [Campaign](https://github.com/QRCS-CORP/QSC/actions/runs/49054036048) · [Job and artifact register](Results/retention-inventory.json)
 
-## Technical security assessment (interim)
+## Final technical security assessment
 
 The CSX architecture is cryptographically coherent: a reversible ARX mixing core, secret-keyed feed-forward keystream, disjoint derived-key extraction intervals and Encrypt-then-MAC ordering form a well-motivated design. The completed implementation matrix provides strong positive evidence for functional correctness across scalar, AVX2, AVX-512 and ARM64 implementations and both round profiles. The independent reference includes the frozen chained vectors, counter carry, SIMD boundaries and exact in-place agreement. Instrumentation, bounded contracts, timing controls and mathematical checks provide complementary evidence within their evaluated configurations.
 
 The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Initial semantic review](Analysis/SEMANTIC-REVIEW.md).
 
-## Recorded execution snapshot
+## Recorded qualification results
 
 | Discipline | Outcome |
 |---|---|
@@ -21,14 +21,20 @@ The expanded review confirms empirical diffusion near the 512-bit mean for both 
 | Independent reference | 1,232 record executions across 44 builds |
 | Named functional and state groups | 220 group executions |
 | Timing | 4/4 jobs successful; 7,998,240 target observations; maximum absolute target t-statistic 2.796936308142 |
-| CBMC | 4/4 jobs successful; selected erasure and one-byte contracts |
-| BINSEC | 0/2 successful at snapshot; outstanding jobs remain separately tracked |
-| Fuzz and concurrency | 4/4 jobs successful at snapshot |
-| Performance | 4/5 jobs successful; AVX-512 benchmark host lacks required ISA features |
+| CBMC | 4/4 jobs successful; 19,344 successful target property-check outcomes |
+| BINSEC | 2/2 target executions verified; positive and negative controls qualified |
+| Fuzz and concurrency | 200,000 fuzz executions; 1,024 independent-context transactions |
+| Performance | 5/5 backend measurements completed, including the targeted AVX-512 retry |
 | Design | 1/1 successful; 512 inverse trials, 32,768 empirical diffusion observations, three exact integer-model obligations |
-| Primary artifacts | 40 available at snapshot, including unsuccessful infrastructure record; archive verification pending for full set |
+| Primary artifacts | 43 retained archives; 807 internal manifest entries verified |
 
 Counts describe executed profiles and repeated observations, not unique test totals. The target timing results are statistical screens, not general constant-time proofs. The failed performance job does not invalidate the successful AVX-512 implementation qualification.
+
+## Extended analytical evidence
+
+The retained-release inventory reconciles all 22 original binary identities, with 79,816 ELF instruction-byte rows and 334,990 bytes matched across 20 Linux release profiles. The two original MSVC release maps contain the named transform, comparison and erasure symbols. These provenance results complement, but do not extend, the initial manual semantic inspection of three ELF profiles.
+
+[Release inventory](Analysis/release-inventory.json) · [Semantic review](Analysis/SEMANTIC-REVIEW.md) · [Design reconciliation](Design/RECONCILIATION.md) · [Primary evidence index](Results/README.md) · [Claim register](Results/claims.json) · [Applicability](Results/applicability.json) · [Coverage](Results/coverage.json) · [Performance](Results/performance.json) · [Integrity manifest](SHA256SUMS)
 
 ## Qualification infrastructure
 
@@ -36,4 +42,4 @@ Counts describe executed profiles and repeated observations, not unique test tot
 
 ## Acceptance
 
-The remaining BINSEC results, targeted AVX-512 measurement, full artifact reconciliation, quantitative cryptanalysis, chained-state proof and interprocedural machine-code assessment remain open. The central Assurance catalogue is not changed until the component acceptance and integration handoff. No production code or prior evidence has been modified.
+All planned qualification jobs completed successfully, counting the targeted replacement of the unavailable-CPU performance job. The original failed infrastructure record is retained. Profile-specific quantitative cryptanalysis and the security reduction for the actual keyed feed-forward function and chained authentication remain open; complete interprocedural machine-code semantic assessment is held. The scoped component evidence is ready for central catalogue integration. No production code or prior evidence has been modified.

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "scope": "Recorded source coverage and static diagnostics; not complete path coverage",
+  "profiles": [
+    {
+      "artifact_id": 16650349404,
+      "round_profile": "extended",
+      "backend": "scalar",
+      "static_warning_count": 0,
+      "coverage_report": "File '/home/runner/work/QSC/QSC/Source/QSC/csx.c'\nLines executed:99.62% of 266\nBranches executed:100.00% of 80\nTaken at least once:73.75% of 80\nCalls executed:98.73% of 79\nCreating 'csx.c.gcov'\n\nLines executed:99.62% of 266\n"
+    },
+    {
+      "artifact_id": 16651080831,
+      "round_profile": "default",
+      "backend": "scalar",
+      "static_warning_count": 0,
+      "coverage_report": "File '/home/runner/work/QSC/QSC/Source/QSC/csx.c'\nLines executed:99.62% of 266\nBranches executed:100.00% of 80\nTaken at least once:73.75% of 80\nCalls executed:98.73% of 79\nCreating 'csx.c.gcov'\n\nLines executed:99.62% of 266\n"
+    }
+  ]
+}

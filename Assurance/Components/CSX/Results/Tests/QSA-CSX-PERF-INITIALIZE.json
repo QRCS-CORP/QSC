@@ -1,13 +1,14 @@
 {
   "id": "QSA-CSX-PERF-INITIALIZE",
   "component": "CSX",
-  "acceptance": "review_pending",
+  "acceptance": "reviewed_scoped",
   "executions": [
     {
       "artifact_id": 16650293989,
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "default",
@@ -60,6 +61,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "extended",
@@ -112,6 +114,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "default",
@@ -164,6 +167,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "extended",
@@ -216,6 +220,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "default",
@@ -268,6 +273,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "extended",
@@ -316,10 +322,117 @@
       "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
     },
     {
+      "artifact_id": 16651003660,
+      "run_id": 49054720361,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "bd8eeff4d00956310c6f4362f5ba853bf142c857",
+      "selection": "current",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "default",
+        "key_bits": 512,
+        "operation": "initialize",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.002301924,
+            "value": 2.301924
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.002267964,
+            "value": 2.267964
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.002313477,
+            "value": 2.313477
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.002281781,
+            "value": 2.281781
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.002277776,
+            "value": 2.277776
+          }
+        ],
+        "unit": "microseconds_per_initialize_and_dispose",
+        "median": 2.281781,
+        "minimum": 2.267964,
+        "maximum": 2.313477,
+        "binary_sha256": "7a450fa8dc47b85711a2ba93282068cc6e8b827a7e671d63796cf6825b6cbf21"
+      },
+      "raw_result": "Results/Executions/16651003660/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651003660.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/bd8eeff4d00956310c6f4362f5ba853bf142c857/.github/workflows/assurance-csx-closeout.yml"
+    },
+    {
+      "artifact_id": 16651003660,
+      "run_id": 49054720361,
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "assurance_commit": "bd8eeff4d00956310c6f4362f5ba853bf142c857",
+      "selection": "current",
+      "mode": "measurement",
+      "observed": {
+        "round_profile": "extended",
+        "key_bits": 512,
+        "operation": "initialize",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.002328496,
+            "value": 2.328496
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.002275815,
+            "value": 2.275815
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.002265922,
+            "value": 2.265922
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.002270044,
+            "value": 2.2700440000000004
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.002263248,
+            "value": 2.263248
+          }
+        ],
+        "unit": "microseconds_per_initialize_and_dispose",
+        "median": 2.2700440000000004,
+        "minimum": 2.263248,
+        "maximum": 2.328496,
+        "binary_sha256": "2c9b8675742f53d12a1b19b568cab7993fe81bea614504af57ac9e25096cd20f"
+      },
+      "raw_result": "Results/Executions/16651003660/results.json",
+      "primary_archive": "Results/Archives/github-actions-artifact-16651003660.zip",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/bd8eeff4d00956310c6f4362f5ba853bf142c857/.github/workflows/assurance-csx-closeout.yml"
+    },
+    {
       "artifact_id": 16651120459,
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "default",
@@ -372,6 +485,7 @@
       "run_id": 49054036048,
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "selection": "current",
       "mode": "measurement",
       "observed": {
         "round_profile": "extended",
@@ -419,5 +533,7 @@
       "primary_archive": "Results/Archives/github-actions-artifact-16651120459.zip",
       "workflow": "https://github.com/QRCS-CORP/QSC/blob/790011eb05074eb730762c8672cc06242c7370d7/.github/workflows/assurance-csx.yml"
     }
-  ]
+  ],
+  "test_id": "QSA-CSX-PERF-INITIALIZE",
+  "subject_id": "CSX"
 }
