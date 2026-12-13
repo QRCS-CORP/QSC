@@ -1,0 +1,258 @@
+name: QSA-05A CSX consolidated qualification and analysis
+on:
+  push:
+    branches: ['assurance/qsa-05a-csx']
+    paths:
+      - '.github/workflows/assurance-csx.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: scalar, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, profile: default, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, profile: extended, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm-scalar, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm-scalar, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: scalar, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx512, profile: default, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx512, profile: extended, os: ubuntu-24.04}
+          - {compiler: clang, backend: arm, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm-scalar, profile: default, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm-scalar, profile: extended, os: ubuntu-24.04-arm}
+          - {compiler: msvc, backend: scalar, profile: default, os: windows-2022}
+          - {compiler: msvc, backend: scalar, profile: extended, os: windows-2022}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Linux compiler and tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute Linux qualification
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 Assurance/Components/CSX/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa05a"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/CSX/Runners/qualify.py msvc scalar '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa05a"
+          exit $LASTEXITCODE
+      - name: Retain primary qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa05a-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05a/
+          if-no-files-found: warn
+  timing:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    name: 'Timing ${{ matrix.compiler }}-scalar-${{ matrix.profile }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+        profile: [default, extended]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned Dudect
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Execute timing screen
+        run: /usr/bin/python3 Assurance/Components/CSX/Runners/timing.py '${{ matrix.compiler }}' '${{ matrix.profile }}' "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa05a-timing"
+      - name: Retain timing traces
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa05a-timing-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05a-timing/
+          if-no-files-found: warn
+  cbmc:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    name: 'CBMC ${{ matrix.profile }} ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, extended]
+        target: [erasure, csx512]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC 6.8.0 and GCC 14 preprocessor
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute C-model verification
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python3 Assurance/Components/CSX/Runners/cbmc.py Assurance/Components/CSX/Configurations/cbmc.json "$RUNNER_TEMP/qsa-cbmc" '${{ matrix.profile }}' '${{ matrix.target }}'
+      - name: Retain CBMC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa05a-cbmc-${{ matrix.profile }}-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: warn
+  binsec:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx' 
+    name: 'BINSEC ${{ matrix.profile }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, extended]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: ''
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/CSX/Configurations/binsec.json binsec "$RUNNER_TEMP/qsa-binsec" '${{ matrix.profile }}'
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa05a-binsec-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: warn
+  dynamic:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    name: '${{ matrix.mode }} ${{ matrix.profile }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fuzz, thread]
+        profile: [default, extended]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18
+      - name: Execute selected bounded qualification
+        run: /usr/bin/python3 Assurance/Components/CSX/Runners/dynamic.py '${{ matrix.mode }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa05a-dynamic"
+      - name: Retain dynamic qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa05a-${{ matrix.mode }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05a-dynamic/
+          if-no-files-found: warn
+  performance:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, os: ubuntu-24.04}
+          - {backend: avx2, os: ubuntu-24.04}
+          - {backend: avx512, os: ubuntu-24.04}
+          - {backend: arm, os: ubuntu-24.04-arm}
+          - {backend: arm-scalar, os: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-14
+      - run: python3 Assurance/Components/CSX/Runners/performance.py '${{ matrix.backend }}' "$RUNNER_TEMP/qsa05a-performance"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05a-performance-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05a-performance/
+  design:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-z3
+          mkdir -p "$RUNNER_TEMP/qsa05a-design"
+          /usr/bin/python3 Assurance/Components/CSX/Design/Proofs/model.py "$RUNNER_TEMP/qsa05a-design"
+          cp docs/pdf/csx_formal.pdf docs/pdf/csx_specification.pdf "$RUNNER_TEMP/qsa05a-design/"
+          (cd "$RUNNER_TEMP/qsa05a-design" && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05a-design-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05a-design/
