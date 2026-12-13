@@ -1,26 +1,39 @@
 # CSX cryptographic assurance | QSA-05A
 
-**Status: consolidated qualification campaign submitted; acceptance pending execution and analytical review.**
+**Status: positive scoped implementation and mathematical results; evidence consolidation and final analytical acceptance pending.**
 
-CSX-512 is QRCS's original 1024-bit ChaCha-derived ARX cipher stream with 512-bit input key and tag, 128-bit counter, 20 default or 40 extended rounds, cSHAKE-512-derived cipher/MAC material and full-round KMAC-512 authentication. Original design and research: John G. Underhill.
+CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 1024-bit ARX state, 512-bit input key, 128-bit counter, 20 or 40 cipher rounds, cSHAKE-512-derived cipher/MAC material and full 24-round KMAC-512 authentication with a 512-bit tag. Original design and research: John G. Underhill.
 
-[Source baseline](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Governing work package QSA-05A applies the [common technical assessment requirement](../../Common/Technical-Security-Assessment.md).
+[Source baseline](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407) · [Qualification revision](https://github.com/QRCS-CORP/QSC/commit/790011eb05074eb730762c8672cc06242c7370d7) · [Campaign](https://github.com/QRCS-CORP/QSC/actions/runs/49054036048) · [Job and artifact register](Results/retention-inventory.json)
 
-## Qualification scope
+## Technical security assessment (interim)
 
-The campaign includes frozen chained vectors, independent word-oriented reference comparisons, scalar and accelerated implementations, state and counter contracts, memory and undefined-behaviour instrumentation, static analysis, coverage, Dudect timing, CBMC, selected BINSEC verification, fuzzing, concurrency, performance, inverse-core checks, exact integer obligations and empirical diffusion measurements.
+The CSX architecture is cryptographically coherent: a reversible ARX mixing core, secret-keyed feed-forward keystream, disjoint derived-key extraction intervals and Encrypt-then-MAC ordering form a well-motivated design. The completed implementation matrix provides strong positive evidence for functional correctness across scalar, AVX2, AVX-512 and ARM64 implementations and both round profiles. The independent reference includes the frozen chained vectors, counter carry, SIMD boundaries and exact in-place agreement. Instrumentation, bounded contracts, timing controls and mathematical checks provide complementary evidence within their evaluated configurations.
 
-The source describes a reversible ARX mixing core before feed-forward, a 128-bit counter allocation contract, and distinct cipher/MAC extraction ranges. The full construction retains KMAC state and requires agreed associated-data and chunk framing. The effective customization name is the first 14 bytes (zero padded), not all 48 bytes; counter-domain separation must use the effective name. Non-final plaintext must be quarantined. The design argument will distinguish pre-feed-forward invertibility, diffusion measurements, conditional PRF/security assumptions, and the full stateful composition. The design job retains the exact historical paper and specification as source-pinned review inputs.
+The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Initial semantic review](Analysis/SEMANTIC-REVIEW.md).
+
+## Recorded execution snapshot
+
+| Discipline | Outcome |
+|---|---|
+| Implementation matrix | 22/22 jobs successful; 44 release/instrumented executions |
+| Known-answer records | 88 frozen chained record executions across 44 builds |
+| Independent reference | 1,232 record executions across 44 builds |
+| Named functional and state groups | 220 group executions |
+| Timing | 4/4 jobs successful; 7,998,240 target observations; maximum absolute target t-statistic 2.796936308142 |
+| CBMC | 4/4 jobs successful; selected erasure and one-byte contracts |
+| BINSEC | 0/2 successful at snapshot; outstanding jobs remain separately tracked |
+| Fuzz and concurrency | 4/4 jobs successful at snapshot |
+| Performance | 4/5 jobs successful; AVX-512 benchmark host lacks required ISA features |
+| Design | 1/1 successful; 512 inverse trials, 32,768 empirical diffusion observations, three exact integer-model obligations |
+| Primary artifacts | 40 available at snapshot, including unsuccessful infrastructure record; archive verification pending for full set |
+
+Counts describe executed profiles and repeated observations, not unique test totals. The target timing results are statistical screens, not general constant-time proofs. The failed performance job does not invalidate the successful AVX-512 implementation qualification.
 
 ## Qualification infrastructure
 
-- [Campaign configuration](Configurations/campaign.json)
-- [Independent reference](References/reference.py)
-- [Functional and platform runner](Runners/qualify.py)
-- [Dudect timing runner](Runners/timing.py)
-- [CBMC](Configurations/cbmc.json) and [BINSEC](Configurations/binsec.json)
-- [Dynamic qualification](Runners/dynamic.py) and [performance](Runners/performance.py)
-- [Mathematical model](Design/Proofs/model.py)
-- [Consolidated workflow](../../../.github/workflows/assurance-csx.yml)
+[Campaign configuration](Configurations/campaign.json) · [Independent reference](References/reference.py) · [Functional runner](Runners/qualify.py) · [Timing](Runners/timing.py) · [CBMC](Configurations/cbmc.json) · [BINSEC](Configurations/binsec.json) · [Fuzz/concurrency](Runners/dynamic.py) · [Performance](Runners/performance.py) · [Mathematical model](Design/Proofs/model.py) · [Original workflow](../../../.github/workflows/assurance-csx.yml)
 
-No outcomes are asserted before artifact review. The final publication will include a positive evidence-led technical security assessment where supported, separate design claims, retained primary artifacts and integrity registers. Final acceptance remains pending.
+## Acceptance
+
+The remaining BINSEC results, targeted AVX-512 measurement, full artifact reconciliation, quantitative cryptanalysis, chained-state proof and interprocedural machine-code assessment remain open. The central Assurance catalogue is not changed until the component acceptance and integration handoff. No production code or prior evidence has been modified.
