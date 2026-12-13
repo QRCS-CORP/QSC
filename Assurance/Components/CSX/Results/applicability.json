@@ -100,8 +100,10 @@
       "discipline": "binary",
       "classification": "required",
       "evidence_status": "scoped_recorded_review_held",
-      "reason": "Original release provenance and selected leaf review; transitive semantics held.",
-      "test_ids": [],
+      "reason": "Original release provenance and all-profile named comparison/erasure leaf review; transitive semantics held.",
+      "test_ids": [
+        "QSA-CSX-BINARY-001"
+      ],
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407"
     },
     {

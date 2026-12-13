@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+  "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+  "review_type": "manual_scoped_leaf_review",
+  "release_profiles": 22,
+  "matched_leaf_instruction_rows": 1276,
+  "matched_leaf_instruction_bytes": 4934,
+  "method": "Downloaded original release archives; verified their internal SHA256SUMS and release SHA-256 against recorded results. Extracted named comparison and erasure bodies from retained GNU objdump and MSVC dumpbin records; checked recognized instruction bytes at corresponding ELF executable segment or PE executable section offsets. Grouped textual instructions using internal branch offsets, normalized whitespace and AArch64 comments, dropping trailing alignment. Inspected each distinct normalized body. Counts describe recognized rows, not complete instruction decoding or a formal proof.",
+  "comparison_variants": [
+    {
+      "normalized_body_sha256": "23699331cd96bf4cdec2e14d0a16c83125f0006b157d65edf0bcbaddcbc7650d",
+      "instruction_rows": 72,
+      "artifact_ids": [
+        16649934098,
+        16650329338
+      ]
+    },
+    {
+      "normalized_body_sha256": "f31fb9c39bb04392f9c87517b34f519ed490641174fa9797be2ea447b689a1ec",
+      "instruction_rows": 15,
+      "artifact_ids": [
+        16649979038,
+        16650219695,
+        16650628428,
+        16650751709
+      ]
+    },
+    {
+      "normalized_body_sha256": "01f8cb07629ea0cc3592104d666dc0409275fc1a257c6b28fa63914046a9f7d8",
+      "instruction_rows": 12,
+      "artifact_ids": [
+        16650177926,
+        16650454079
+      ]
+    },
+    {
+      "normalized_body_sha256": "693eebe506483a500f748ddee968d159b445133e803336f36a6576923efcf07b",
+      "instruction_rows": 87,
+      "artifact_ids": [
+        16650204374,
+        16650443793
+      ]
+    },
+    {
+      "normalized_body_sha256": "351ec8625cc1e88dacd7549ea428615666adb4794dd80636a7019c9dd51330dc",
+      "instruction_rows": 19,
+      "artifact_ids": [
+        16650349404,
+        16650512249,
+        16650518928,
+        16650613461,
+        16651080831,
+        16651175431
+      ]
+    },
+    {
+      "normalized_body_sha256": "8bda2b06a10cc1599cd686f211bedbe96add443c52c33809b8fe35ec3db3e3ba",
+      "instruction_rows": 55,
+      "artifact_ids": [
+        16650418960,
+        16650597795
+      ]
+    },
+    {
+      "normalized_body_sha256": "55dd8cfded45145f469acf0c444bdde8535f530d58817aa05e89c7f7259132c7",
+      "instruction_rows": 44,
+      "artifact_ids": [
+        16650613411,
+        16650851496
+      ]
+    },
+    {
+      "normalized_body_sha256": "16351b4b7ae81d951fc73da4467fc540e3e7a790b16e2c66e61a512a4b0d4bc4",
+      "instruction_rows": 86,
+      "artifact_ids": [
+        16650661902,
+        16650772776
+      ]
+    }
+  ],
+  "erasure_variants": [
+    {
+      "normalized_body_sha256": "eb38f59ea7f8d6dc7a11d5a7cf4b8b9cd36be4096f055e635159587a752a5957",
+      "instruction_rows": 6,
+      "artifact_ids": [
+        16649934098,
+        16650177926,
+        16650329338,
+        16650454079
+      ]
+    },
+    {
+      "normalized_body_sha256": "be0e6d0a6930516cc4cecaa60c6c1c21d0e51b4c5609b986748b754ee251be11",
+      "instruction_rows": 10,
+      "artifact_ids": [
+        16649979038,
+        16650219695,
+        16650628428,
+        16650751709
+      ]
+    },
+    {
+      "normalized_body_sha256": "546ab058e424cdf445c39a097f0bb96c3b93876a587d7147db61c237b8841d6b",
+      "instruction_rows": 36,
+      "artifact_ids": [
+        16650204374,
+        16650443793,
+        16650613411,
+        16650661902,
+        16650772776,
+        16650851496
+      ]
+    },
+    {
+      "normalized_body_sha256": "d6728e5907d2cd99327edc114b248e877e4d2af00673e07d8f5d17de3f8d07bc",
+      "instruction_rows": 14,
+      "artifact_ids": [
+        16650349404,
+        16650512249,
+        16650518928,
+        16650613461,
+        16651080831,
+        16651175431
+      ]
+    },
+    {
+      "normalized_body_sha256": "16d5307c13700b91cc0d5099b94386b4bc835b3940b8178148bb40b0962753d2",
+      "instruction_rows": 13,
+      "artifact_ids": [
+        16650418960,
+        16650597795
+      ]
+    }
+  ],
+  "comparison_finding": "Complete-length XOR/OR reductions or vector Boolean-equivalent reductions; no content-dependent early termination identified in reviewed bodies. Loop and addressing depend on length and pointer progression.",
+  "erasure_finding": "Explicit zero stores retained; public pointer and length progression, including the MSVC repeated store.",
+  "limitations": "Only named leaf bodies. Call-site lengths, inlined operations, transitive ARX and Keccak paths, runtime boundaries and sensitive registers or spills require separate analysis."
+}

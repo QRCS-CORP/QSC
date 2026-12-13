@@ -7,9 +7,10 @@
   "run_id": 49054036048,
   "archives": 43,
   "internal_manifest_entries_verified": 807,
-  "test_ids": 29,
-  "indexed_execution_records": 289,
+  "test_ids": 30,
+  "indexed_execution_records": 311,
   "test_records": [
+    "Results/Tests/QSA-CSX-BINARY-001.json",
     "Results/Tests/QSA-CSX-BINSEC-002.json",
     "Results/Tests/QSA-CSX-BINSEC-CONTROL-001.json",
     "Results/Tests/QSA-CSX-BINSEC-CONTROL-002.json",
@@ -60,7 +61,12 @@
     "integer_model_obligations": 3,
     "release_binaries_reconciled": 22,
     "elf_instruction_byte_rows_verified": 79816,
-    "elf_instruction_bytes_verified": 334990
+    "elf_instruction_bytes_verified": 334990,
+    "comparison_variants_reviewed": 8,
+    "erasure_variants_reviewed": 5,
+    "leaf_profiles_reviewed": 22,
+    "matched_leaf_instruction_rows": 1276,
+    "matched_leaf_instruction_bytes": 4934
   },
   "profile_matrix": [
     {

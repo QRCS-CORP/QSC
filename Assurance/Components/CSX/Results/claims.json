@@ -124,14 +124,17 @@
       "claim_id": "QSA-CSX-CL-BINARY",
       "subject_id": "CSX",
       "property": "binary",
-      "statement": "Original release provenance reconciled, selected leaf semantic review; complete transitive assessment held.",
+      "statement": "Original release provenance and named comparison/erasure leaf semantics reviewed across all 22 release profiles; full transitive assessment held.",
       "evidence_class": "inspected",
       "status": "partial",
-      "test_ids": [],
+      "test_ids": [
+        "QSA-CSX-BINARY-001"
+      ],
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "records": [
         "Analysis/release-inventory.json",
-        "Analysis/SEMANTIC-REVIEW.md"
+        "Analysis/SEMANTIC-REVIEW.md",
+        "Analysis/leaf-review.json"
       ]
     },
     {

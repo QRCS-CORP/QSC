@@ -10,7 +10,9 @@ CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 102
 
 The CSX architecture is cryptographically coherent: a reversible ARX mixing core, secret-keyed feed-forward keystream, disjoint derived-key extraction intervals and Encrypt-then-MAC ordering form a well-motivated design. The completed implementation matrix provides strong positive evidence for functional correctness across scalar, AVX2, AVX-512 and ARM64 implementations and both round profiles. The independent reference includes the frozen chained vectors, counter carry, SIMD boundaries and exact in-place agreement. Instrumentation, bounded contracts, timing controls and mathematical checks provide complementary evidence within their evaluated configurations.
 
-The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Initial semantic review](Analysis/SEMANTIC-REVIEW.md).
+The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Semantic review](Analysis/SEMANTIC-REVIEW.md).
+
+The completed qualification supports a positive technical assessment of CSX as a well-engineered authenticated stream-cipher construction. All 22 implementation profiles, selected bounded and relational verification, public-fixture fuzzing and independent-context concurrency completed successfully. The design reconciliation records the conditional security model for the keyed feed-forward function, with the remaining profile-specific and chained-state obligations explicitly held.
 
 ## Recorded qualification results
 
@@ -32,9 +34,13 @@ Counts describe executed profiles and repeated observations, not unique test tot
 
 ## Extended analytical evidence
 
-The retained-release inventory reconciles all 22 original binary identities, with 79,816 ELF instruction-byte rows and 334,990 bytes matched across 20 Linux release profiles. The two original MSVC release maps contain the named transform, comparison and erasure symbols. These provenance results complement, but do not extend, the initial manual semantic inspection of three ELF profiles.
+The retained-release inventory reconciles all 22 original binary identities, with 79,816 ELF instruction-byte rows and 334,990 bytes matched across 20 Linux release profiles. The two original MSVC release maps contain the named transform, comparison and erasure symbols. The expanded leaf review covers all 22 original release profiles: 1,276 recognized leaf instruction-byte rows and 4,934 bytes matched, eight distinct comparison implementations and five erasure implementations inspected. The comparison bodies accumulate differences across the full public extent; the erasure bodies retain zero stores. The [per-profile record](Results/Tests/QSA-CSX-BINARY-001.json) distinguishes these scoped findings from a transitive proof.
 
 [Release inventory](Analysis/release-inventory.json) · [Semantic review](Analysis/SEMANTIC-REVIEW.md) · [Design reconciliation](Design/RECONCILIATION.md) · [Primary evidence index](Results/README.md) · [Claim register](Results/claims.json) · [Applicability](Results/applicability.json) · [Coverage](Results/coverage.json) · [Performance](Results/performance.json) · [Integrity manifest](SHA256SUMS)
+
+## Analytical review and reproducibility
+
+[Extended analytical summary](Extended-Analysis/README.md) · [Leaf-variant evidence](Analysis/leaf-review.json) · [Design argument](Design/RECONCILIATION.md#conditional-construction-security-statement).
 
 ## Qualification infrastructure
 
@@ -42,4 +48,4 @@ The retained-release inventory reconciles all 22 original binary identities, wit
 
 ## Acceptance
 
-All planned qualification jobs completed successfully, counting the targeted replacement of the unavailable-CPU performance job. The original failed infrastructure record is retained. Profile-specific quantitative cryptanalysis and the security reduction for the actual keyed feed-forward function and chained authentication remain open; complete interprocedural machine-code semantic assessment is held. The scoped component evidence is ready for central catalogue integration. No production code or prior evidence has been modified.
+All planned qualification jobs completed successfully, counting the targeted replacement of the unavailable-CPU performance job. The original failed infrastructure record is retained. Profile-specific quantitative cryptanalysis and the security reduction for the actual keyed feed-forward function and chained authentication remain open; complete interprocedural machine-code semantic assessment is held. The scoped evidence is prepared for central catalogue integration. No production code or prior evidence has been modified.

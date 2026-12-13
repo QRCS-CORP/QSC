@@ -1,4 +1,4 @@
-# CSX initial retained-release semantic assessment
+# CSX retained-release semantic assessment
 
 Source baseline: [023889ab3573c1be6fb4bb340aa5bbe59f4fa407](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Original qualification revision: [790011eb05074eb730762c8672cc06242c7370d7](https://github.com/QRCS-CORP/QSC/commit/790011eb05074eb730762c8672cc06242c7370d7). This review uses retained public-fixture binaries without executing them or repeating qualification.
 
@@ -15,4 +15,10 @@ For the three inspected ELF profiles, the comparison leaves accumulate XOR diffe
 
 The GCC scalar default archive reports 99.62% of 266 source lines, all 80 branches executed, 73.75% of branches taken at least once, and zero reported static warnings. Distinguish line, branch and call coverage.
 
-The remaining release profiles, full ARX and Keccak call chains, inlined code, runtime contracts and complete semantic review are not accepted by this initial assessment. The selected BINSEC experiments were still provisioning at the recorded job snapshot.
+## Completed expanded leaf review
+
+All 22 original release archives were independently downloaded. The internal manifests and recorded release digests matched. The completed [release provenance inventory](release-inventory.json) records 79,816 ELF instruction-byte rows and 334,990 matching bytes across 20 Linux builds, and original release maps for both MSVC builds.
+
+The subsequent local leaf review checked 1,276 recognized instruction-byte rows and 4,934 bytes across the 44 named comparison and erasure bodies. Eight distinct normalized comparison variants and five erasure variants were identified and inspected. The comparison bodies perform full-length difference accumulation; vector Boolean reductions preserve the same reduction form. Public lengths and pointer progression control branches and addresses in the inspected bodies. The erasure bodies retain zero stores, including the repeated store form in MSVC. See [variant groups](leaf-review.json) and [per-profile evidence](../Results/Tests/QSA-CSX-BINARY-001.json). The earlier four-profile assessment above is a historical snapshot, superseded by this broader scope.
+
+Both selected scalar BINSEC target executions completed successfully with qualified controls. This independently supports the fixed-length harness property, not general transitive noninterference. The complete ARX and Keccak call chains, inlined code, runtime contracts, call-site erasure extents and compiler spill/register disposition remain open.

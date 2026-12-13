@@ -79,3 +79,5 @@ All 42 original archives and the successful targeted performance retry are retai
 - [QSA-CSX-STATE-003](Tests/QSA-CSX-STATE-003.json)
 - [QSA-CSX-STATIC-001](Tests/QSA-CSX-STATIC-001.json)
 - [QSA-CSX-THREAD-001](Tests/QSA-CSX-THREAD-001.json)
+
+- [QSA-CSX-BINARY-001](Tests/QSA-CSX-BINARY-001.json)

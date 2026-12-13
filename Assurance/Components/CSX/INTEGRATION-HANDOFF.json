@@ -8,8 +8,9 @@
   "applicability": "Results/applicability.json",
   "coverage": "Results/coverage.json",
   "dependencies": "Results/dependency-map.json",
-  "analysis": "Analysis/release-inventory.json",
+  "analysis": "Analysis/SEMANTIC-REVIEW.md",
   "design": "Design/RECONCILIATION.md",
   "archives": 43,
-  "integrity": "SHA256SUMS"
+  "integrity": "SHA256SUMS",
+  "extended_analysis": "Extended-Analysis/README.md"
 }
