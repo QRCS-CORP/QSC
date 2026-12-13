@@ -1,0 +1,149 @@
+{
+  "qsc_intutils_verify": {
+    "3b6ac769259403448fc9243c499a8d5e3b81a561052e06d491b1cd6247eb4305": {
+      "profiles": [
+        16558744971,
+        16561565077
+      ],
+      "disassembly": "test %rdx,%rdx\nje local_offset_20\ncmp $0x8,%rdx\njae local_offset_23\nxor %eax,%eax\nxor %ecx,%ecx\njmp local_offset_272\nxor %eax,%eax\nret \ncmp $0x20,%rdx\njae local_offset_38\nxor %ecx,%ecx\nxor %eax,%eax\njmp local_offset_173\nmov %rdx,%rax\nand $0xffffffffffffffe0,%rax\npxor %xmm0,%xmm0\nxor %ecx,%ecx\npxor %xmm1,%xmm1\nmovdqu (%rdi,%rcx,1),%xmm2\nmovdqu 0x10(%rdi,%rcx,1),%xmm3\nmovdqu (%rsi,%rcx,1),%xmm4\npxor %xmm2,%xmm4\npor %xmm4,%xmm0\nmovdqu 0x10(%rsi,%rcx,1),%xmm2\npxor %xmm3,%xmm2\npor %xmm2,%xmm1\nadd $0x20,%rcx\ncmp %rcx,%rax\njne local_offset_64\npor %xmm0,%xmm1\npshufd $0xee,%xmm1,%xmm0\npor %xmm1,%xmm0\npshufd $0x55,%xmm0,%xmm1\npor %xmm0,%xmm1\nmovdqa %xmm1,%xmm0\npsrld $0x10,%xmm0\npor %xmm1,%xmm0\nmovdqa %xmm0,%xmm1\npsrlw $0x8,%xmm1\npor %xmm0,%xmm1\nmovd %xmm1,%ecx\ncmp %rdx,%rax\nje local_offset_292\ntest $0x18,%dl\nje local_offset_272\nmov %rax,%r8\nmov %rdx,%rax\nand $0xfffffffffffffff8,%rax\nmovzbl %cl,%ecx\nmovd %ecx,%xmm0\nxchg %ax,%ax\nmov (%rsi,%r8,1),%rcx\nxor (%rdi,%r8,1),%rcx\nmovq %rcx,%xmm1\npor %xmm1,%xmm0\nadd $0x8,%r8\ncmp %r8,%rax\njne local_offset_192\npshufd $0x55,%xmm0,%xmm1\npor %xmm0,%xmm1\nmovdqa %xmm1,%xmm0\npsrld $0x10,%xmm0\npor %xmm1,%xmm0\nmovdqa %xmm0,%xmm1\npsrlw $0x8,%xmm1\npor %xmm0,%xmm1\nmovd %xmm1,%ecx\ncmp %rdx,%rax\nje local_offset_292\nmovzbl (%rsi,%rax,1),%r8d\nxor (%rdi,%rax,1),%r8b\nor %r8b,%cl\ninc %rax\ncmp %rax,%rdx\njne local_offset_272\nmovzbl %cl,%eax\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "92a9521fd978b45332c125e2a2be69c955ca5e84f7ab3c6607c5662914918bcf": {
+      "profiles": [
+        16559574128,
+        16560655718,
+        16561045668,
+        16561450118
+      ],
+      "disassembly": "cbz x2, local_offset_24\ncmp x2, #0x8\nb.cs local_offset_32\nmov x8, xzr\nmov w9, wzr\nb local_offset_244\nmov w0, wzr\nret \ncmp x2, #0x20\nb.cs local_offset_52\nmov w9, wzr\nmov x8, xzr\nb local_offset_164\nmovi v0.2d, #0x0\nmovi v1.2d, #0x0\nand x8, x2, #0xffffffffffffffe0\nadd x9, x0, #0x10\nadd x10, x1, #0x10\nmov x11, x8\nldp q2, q3, [x9, #-16]\nsubs x11, x11, #0x20\nldp q4, q5, [x10, #-16]\nadd x9, x9, #0x20\nadd x10, x10, #0x20\neor v2.16b, v4.16b, v2.16b\neor v3.16b, v5.16b, v3.16b\norr v0.16b, v2.16b, v0.16b\norr v1.16b, v3.16b, v1.16b\nb.ne local_offset_76\norr v0.16b, v1.16b, v0.16b\ncmp x8, x2\next v1.16b, v0.16b, v0.16b, #8\norr v0.8b, v0.8b, v1.8b\nfmov x9, d0\norr x9, x9, x9, lsr #32\norr x9, x9, x9, lsr #16\nlsr x10, x9, #8\norr w9, w9, w10\nb.eq local_offset_280\ntst x2, #0x18\nb.eq local_offset_244\nmovi v0.2d, #0x0\nmov x11, x8\nand x8, x2, #0xfffffffffffffff8\nadd x10, x1, x11\nmov v0.b[0], w9\nadd x9, x0, x11\nsub x11, x11, x8\nldr d1, [x9], #8\nadds x11, x11, #0x8\nldr d2, [x10], #8\neor v1.8b, v2.8b, v1.8b\norr v0.8b, v1.8b, v0.8b\nb.ne local_offset_192\nfmov x9, d0\ncmp x8, x2\norr x9, x9, x9, lsr #32\norr x9, x9, x9, lsr #16\nlsr x10, x9, #8\norr w9, w9, w10\nb.eq local_offset_280\nsub x10, x2, x8\nadd x11, x1, x8\nadd x8, x0, x8\nldrb w12, [x8], #1\nsubs x10, x10, #0x1\nldrb w13, [x11], #1\neor w12, w13, w12\norr w9, w12, w9\nb.ne local_offset_256\nand w0, w9, #0xff\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "d528b34625859fae7000b977df21d3fe768448c3a21c8a643eb0b15082be1970": {
+      "profiles": [
+        16559609234,
+        16560471288
+      ],
+      "disassembly": "test %rdx,%rdx\nje local_offset_20\ncmp $0x10,%rdx\njae local_offset_23\nxor %eax,%eax\nxor %ecx,%ecx\njmp local_offset_320\nxor %eax,%eax\nret \ncmp $0x80,%rdx\njae local_offset_41\nxor %ecx,%ecx\nxor %eax,%eax\njmp local_offset_223\nmov %rdx,%rax\nand $0xffffffffffffff80,%rax\nvpxor %xmm0,%xmm0,%xmm0\nxor %ecx,%ecx\nvpxor %xmm1,%xmm1,%xmm1\nvpxor %xmm2,%xmm2,%xmm2\nvpxor %xmm3,%xmm3,%xmm3\nvmovdqu (%rsi,%rcx,1),%ymm4\nvmovdqu 0x20(%rsi,%rcx,1),%ymm5\nvmovdqu 0x40(%rsi,%rcx,1),%ymm6\nvmovdqu 0x60(%rsi,%rcx,1),%ymm7\nvpxor (%rdi,%rcx,1),%ymm4,%ymm4\nvpor %ymm0,%ymm4,%ymm0\nvpxor 0x20(%rdi,%rcx,1),%ymm5,%ymm4\nvpor %ymm1,%ymm4,%ymm1\nvpxor 0x40(%rdi,%rcx,1),%ymm6,%ymm4\nvpxor 0x60(%rdi,%rcx,1),%ymm7,%ymm5\nvpor %ymm2,%ymm4,%ymm2\nvpor %ymm3,%ymm5,%ymm3\nsub $0xffffffffffffff80,%rcx\ncmp %rcx,%rax\njne local_offset_80\nvpor %ymm0,%ymm1,%ymm0\nvpor %ymm0,%ymm2,%ymm0\nvpor %ymm0,%ymm3,%ymm0\nvextracti128 $0x1,%ymm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0xee,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0x55,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrld $0x10,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrlw $0x8,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvmovd %xmm0,%ecx\ncmp %rdx,%rax\nje local_offset_340\ntest $0x70,%dl\nje local_offset_320\nmov %rax,%r8\nmov %rdx,%rax\nand $0xfffffffffffffff0,%rax\nmovzbl %cl,%ecx\nvmovd %ecx,%xmm0\nvmovdqu (%rsi,%r8,1),%xmm1\nvpxor (%rdi,%r8,1),%xmm1,%xmm1\nvpor %xmm0,%xmm1,%xmm0\nadd $0x10,%r8\ncmp %r8,%rax\njne local_offset_240\nvpshufd $0xee,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0x55,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrld $0x10,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrlw $0x8,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvmovd %xmm0,%ecx\ncmp %rdx,%rax\nje local_offset_340\nmovzbl (%rsi,%rax,1),%r8d\nxor (%rdi,%rax,1),%r8b\nor %r8b,%cl\ninc %rax\ncmp %rax,%rdx\njne local_offset_320\nmovzbl %cl,%eax\nvzeroupper \nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "3f23ae902175936977a25b41cf28bb95ac2a387f017c043ff6fcd8596642bfb2": {
+      "profiles": [
+        16559649211,
+        16561380358
+      ],
+      "disassembly": "test %rdx,%rdx\nje local_offset_20\ncmp $0x20,%rdx\njae local_offset_23\nxor %eax,%eax\nxor %ecx,%ecx\njmp local_offset_352\nxor %eax,%eax\nret \ncmp $0x100,%rdx\njae local_offset_41\nxor %ecx,%ecx\nxor %eax,%eax\njmp local_offset_248\nmov %rdx,%rax\nand $0xffffffffffffff00,%rax\nvpxor %xmm0,%xmm0,%xmm0\nxor %ecx,%ecx\nvpxor %xmm3,%xmm3,%xmm3\nvpxor %xmm2,%xmm2,%xmm2\nvpxor %xmm1,%xmm1,%xmm1\nvmovdqu64 (%rsi,%rcx,1),%zmm4\nvmovdqu64 0x40(%rsi,%rcx,1),%zmm5\nvmovdqu64 0x80(%rsi,%rcx,1),%zmm6\nvmovdqu64 0xc0(%rsi,%rcx,1),%zmm7\nvpternlogq $0xf6,(%rdi,%rcx,1),%zmm4,%zmm0\nvpternlogq $0xf6,0x40(%rdi,%rcx,1),%zmm5,%zmm3\nvpternlogq $0xf6,0x80(%rdi,%rcx,1),%zmm6,%zmm2\nvpternlogq $0xf6,0xc0(%rdi,%rcx,1),%zmm7,%zmm1\nadd $0x100,%rcx\ncmp %rcx,%rax\njne local_offset_80\nvporq %zmm0,%zmm3,%zmm0\nvpternlogq $0xfe,%zmm0,%zmm2,%zmm1\nvextracti64x4 $0x1,%zmm1,%ymm0\nvporq %zmm0,%zmm1,%zmm0\nvextracti128 $0x1,%ymm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0xee,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0x55,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrld $0x10,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrlw $0x8,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvmovd %xmm0,%ecx\ncmp %rdx,%rax\nje local_offset_372\ntest $0xe0,%dl\nje local_offset_352\nmov %rax,%r8\nmov %rdx,%rax\nand $0xffffffffffffffe0,%rax\nmovzbl %cl,%ecx\nvmovd %ecx,%xmm0\nvmovdqu (%rsi,%r8,1),%ymm1\nvpternlogq $0xf6,(%rdi,%r8,1),%ymm1,%ymm0\nadd $0x20,%r8\ncmp %r8,%rax\njne local_offset_272\nvextracti128 $0x1,%ymm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0xee,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpshufd $0x55,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrld $0x10,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvpsrlw $0x8,%xmm0,%xmm1\nvpor %xmm1,%xmm0,%xmm0\nvmovd %xmm0,%ecx\ncmp %rdx,%rax\nje local_offset_372\nxchg %ax,%ax\nmovzbl (%rsi,%rax,1),%r8d\nxor (%rdi,%rax,1),%r8b\nor %r8b,%cl\ninc %rax\ncmp %rax,%rdx\njne local_offset_352\nmovzbl %cl,%eax\nvzeroupper \nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "75259404b1d71433a995ab36f4c6bd09953f61b1eb70ce28ce4de9e79e88abcb": {
+      "profiles": [
+        16559694188,
+        16559799166,
+        16560561178,
+        16560995869,
+        16561000763,
+        16561115724,
+        16561250710,
+        16561275625
+      ],
+      "disassembly": "test %rdx,%rdx\nje local_offset_64\nxor %ecx,%ecx\nxor %eax,%eax\nmovzbl (%rdi,%rcx,1),%r8d\nxor (%rsi,%rcx,1),%r8b\nadd $0x1,%rcx\nor %r8d,%eax\ncmp %rcx,%rdx\njne local_offset_32\nmovzbl %al,%eax\nret \nxor %eax,%eax\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "f148fb83a162a09f70516b9061494009767b8429231948cd81f8ec346de3c071": {
+      "profiles": [
+        16559714082,
+        16561570271
+      ],
+      "disassembly": "test %rdx,%rdx\nje local_offset_23\nmov %edx,%eax\nand $0x3,%eax\ncmp $0x4,%rdx\njae local_offset_26\nxor %r8d,%r8d\nxor %ecx,%ecx\njmp local_offset_111\nxor %eax,%eax\nret \nand $0xfffffffffffffffc,%rdx\nxor %r8d,%r8d\nxor %ecx,%ecx\nmovzbl (%rsi,%r8,1),%r9d\nmovzbl 0x1(%rsi,%r8,1),%r10d\nxor (%rdi,%r8,1),%r9b\nxor 0x1(%rdi,%r8,1),%r10b\nor %cl,%r9b\nmovzbl 0x2(%rsi,%r8,1),%r11d\nxor 0x2(%rdi,%r8,1),%r11b\nor %r10b,%r11b\nmovzbl 0x3(%rsi,%r8,1),%ecx\nxor 0x3(%rdi,%r8,1),%cl\nor %r9b,%r11b\nor %r11b,%cl\nadd $0x4,%r8\ncmp %r8,%rdx\njne local_offset_48\ntest %rax,%rax\nje local_offset_148\nadd %r8,%rsi\nadd %r8,%rdi\nxor %edx,%edx\nmovzbl (%rsi,%rdx,1),%r8d\nxor (%rdi,%rdx,1),%r8b\nor %r8b,%cl\ninc %rdx\ncmp %rdx,%rax\njne local_offset_128\nmovzbl %cl,%eax\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "130508022bb78a17836fee4dc6b07430793910f9cbb6a15338b7027117392de6": {
+      "profiles": [
+        16559719079,
+        16560318102,
+        16560471284,
+        16561415129
+      ],
+      "disassembly": "cbz x2, local_offset_52\nmov x3, #0x0                   \t// #0\nmov w4, #0x0                   \t// #0\nldrb w5, [x0, x3]\nldrb w6, [x1, x3]\nadd x3, x3, #0x1\neor w5, w5, w6\norr w4, w4, w5\nand w4, w4, #0xff\ncmp x2, x3\nb.ne local_offset_12\nmov w0, w4\nret \nmov w0, #0x0                   \t// #0\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    },
+    "937b097c6fe14a3349ce2f5de87f4ecb0b5207992069edc55af05a440935b4db": {
+      "profiles": [
+        16560038427,
+        16560471294
+      ],
+      "disassembly": "movq %rcx, %r10\nxorb %r9b, %r9b\nxorl %ecx, %ecx\nmovq %rdx, %r11\ntestq %r8, %r8\nje local_offset_212\nsubq %rdx, %r10\ncmpq $0x20, %r8\njb local_offset_174\nmovq %r8, %rdx\nleaq 0x10(%r11), %rax\nandq $-0x20, %rdx\nxorps %xmm3, %xmm3\nxorps %xmm2, %xmm2\nmovdqu -0x10(%rax), %xmm0\naddq $0x20, %rcx\nmovdqu -0x10(%r10,%rax), %xmm1\nleaq 0x20(%rax), %rax\nxorps %xmm0, %xmm1\norps %xmm1, %xmm3\nmovdqu -0x20(%r10,%rax), %xmm1\nmovdqu -0x20(%rax), %xmm0\nxorps %xmm0, %xmm1\norps %xmm1, %xmm2\ncmpq %rdx, %rcx\njb local_offset_64\norps %xmm3, %xmm2\nmovdqa %xmm2, %xmm0\npsrldq $0x8, %xmm0\norps %xmm0, %xmm2\nmovdqa %xmm2, %xmm0\npsrldq $0x4, %xmm0\norps %xmm0, %xmm2\nmovdqa %xmm2, %xmm0\npsrldq $0x2, %xmm0\norps %xmm0, %xmm2\nmovdqa %xmm2, %xmm0\npsrldq $0x1, %xmm0\norps %xmm0, %xmm2\nmovd %xmm2, %r9d\ncmpq %r8, %rcx\njae local_offset_212\nleaq (%rcx,%r11), %rax\nsubq %rcx, %r8\nmovzbl (%r10,%rax), %ecx\nxorb (%rax), %cl\nleaq 0x1(%rax), %rax\norb %cl, %r9b\nsubq $0x1, %r8\njne local_offset_192\nmovzbl %r9b, %eax\nretq ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "public lengths, indexes, pointers; no content-dependent early exit"
+    }
+  },
+  "qsc_memutils_secure_erase": {
+    "4cbd4c248e0a20837656dc3b85dd3a76520136ee71221899fb166bfc7680e11b": {
+      "profiles": [
+        16558744971,
+        16559609234,
+        16559649211,
+        16559714082,
+        16560471288,
+        16561380358,
+        16561565077,
+        16561570271
+      ],
+      "disassembly": "test %rdi,%rdi\nje local_offset_128\ntest %rsi,%rsi\nje local_offset_128\nmov %rsi,%rax\nand $0x7,%rax\nje local_offset_61\nxor %ecx,%ecx\nmovb $0x0,(%rdi,%rcx,1)\ninc %rcx\ncmp %rcx,%rax\njne local_offset_32\nadd %rcx,%rdi\nmov %rsi,%rax\nsub %rcx,%rax\ncmp $0x8,%rsi\njae local_offset_70\njmp local_offset_128\nmov %rsi,%rax\ncmp $0x8,%rsi\njb local_offset_128\nxor %ecx,%ecx\nmovb $0x0,(%rdi,%rcx,1)\nmovb $0x0,0x1(%rdi,%rcx,1)\nmovb $0x0,0x2(%rdi,%rcx,1)\nmovb $0x0,0x3(%rdi,%rcx,1)\nmovb $0x0,0x4(%rdi,%rcx,1)\nmovb $0x0,0x5(%rdi,%rcx,1)\nmovb $0x0,0x6(%rdi,%rcx,1)\nmovb $0x0,0x7(%rdi,%rcx,1)\nadd $0x8,%rcx\ncmp %rcx,%rax\njne local_offset_80\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "retained zero stores; public pointer and extent; not whole-state erasure proof"
+    },
+    "3039f7de5cd424b320e9614eea1167f21c3219dcf3000cfa25e59a13e3523ad4": {
+      "profiles": [
+        16559574128,
+        16560655718,
+        16561045668,
+        16561450118
+      ],
+      "disassembly": "cbz x0, local_offset_20\ncbz x1, local_offset_20\nsubs x1, x1, #0x1\nstrb wzr, [x0], #1\nb.ne local_offset_8\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "retained zero stores; public pointer and extent; not whole-state erasure proof"
+    },
+    "5c6b08f4b833390e67918274f5ccf561c72ad0adb14ebbfdb7f27dad63803d70": {
+      "profiles": [
+        16559694188,
+        16559799166,
+        16560561178,
+        16560995869,
+        16561000763,
+        16561115724,
+        16561250710,
+        16561275625
+      ],
+      "disassembly": "test %rdi,%rdi\nje local_offset_47\ntest %rsi,%rsi\nje local_offset_47\nadd %rdi,%rsi\nmov %rdi,%rax\nadd $0x1,%rdi\nmovb $0x0,(%rax)\ncmp %rdi,%rsi\njne local_offset_32\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "retained zero stores; public pointer and extent; not whole-state erasure proof"
+    },
+    "db64601399529dc00acc1415d61e45e30f0034ba50981be32603f84a34181f27": {
+      "profiles": [
+        16559719079,
+        16560318102,
+        16560471284,
+        16561415129
+      ],
+      "disassembly": "cmp x0, #0x0\nccmp x1, #0x0, #0x4, ne\t// ne = any\nb.eq local_offset_36\nadd x1, x0, x1\nmov x2, x0\nadd x0, x0, #0x1\nstrb wzr, [x2]\ncmp x1, x0\nb.ne local_offset_16\nret ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "retained zero stores; public pointer and extent; not whole-state erasure proof"
+    },
+    "9b19adeb25da779a4f128a28ee596ed188df5b74cac230354b7a553800ff34a7": {
+      "profiles": [
+        16560038427,
+        16560471294
+      ],
+      "disassembly": "subq $0x8, %rsp\ntestq %rcx, %rcx\nje local_offset_32\ntestq %rdx, %rdx\nje local_offset_32\nmovq %rdi, (%rsp)\nxorl %eax, %eax\nmovq %rcx, %rdi\nmovq %rdx, %rcx\nrep stosb\t%al, %es:(%rdi)\nmovq (%rsp), %rdi\naddq $0x8, %rsp\nretq ",
+      "review_status": "leaf_semantic_reviewed",
+      "review_scope": "retained zero stores; public pointer and extent; not whole-state erasure proof"
+    }
+  }
+}
