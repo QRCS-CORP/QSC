@@ -2,7 +2,7 @@
 
 **Status: scoped implementation qualification evidence integrated in the QSC Assurance catalogue; final design acceptance held.**
 
-[QSC Assurance catalogue](../../README.md) · [Machine-readable catalogue](../../index.json) · [RCS test and archive index](Results/README.md).
+[QSC Assurance catalogue](../../README.md) · [Machine-readable catalogue](../../index.json) · [RCS test and archive index](Results/README.md) · [Extended analytical review](Extended-Analysis/README.md).
 
 QRCS Corporation, December 2026. RCS is QRCS's authenticated Rijndael-256 cipher stream, developed by John G. Underhill. It combines 256-bit-block counter-mode encryption, cSHAKE-derived round keys and integrated KMAC authentication. RCS-256 and RCS-512 use 32- and 64-byte keys and tags, respectively; both use 32-byte blocks and nonces. Default rounds are 14/21; extended rounds are 22/30. Both use full 24-round KMAC. The compile-time profiles are distinct. The 512-bit cSHAKE/KMAC construction is a QSC extension.
 
@@ -22,7 +22,21 @@ RCS is a well-designed and rigorously engineered authenticated encryption with a
 
 **Overall assessment.** QSA-04 provides substantial convergent evidence for RCS implementation correctness, authentication enforcement, arithmetic correctness, memory safety within the evaluated scope, and resistance to the timing leakage examined by the campaign. The qualified configurations demonstrate consistent results across independently implemented reference computations and multiple compiler and acceleration profiles. The architecture follows the established Encrypt-then-MAC approach, with key derivation and wide-block counter processing providing a sound basis for the conditional single-call security argument.
 
-The confidentiality and integrity conclusions apply under the stated profile-specific primitive assumptions, disjoint counter ranges, unambiguous admitted transcript framing, and authenticated plaintext-release requirements. The current formal analysis distinguishes that conditional single-call argument from the full chained-state interface. Profile-specific quantitative cryptanalytic bounds, the chained-state security reduction, and complete transitive machine-code assessment remain open analytical obligations. The positive design and engineering assessment is therefore distinct from final formal-design acceptance or an unconditional security theorem. [Design reconciliation](Design/RECONCILIATION.md) · [Claim register](Results/claims.json) · [Recorded applicability](Results/applicability.json).
+The confidentiality and integrity conclusions apply under the stated profile-specific primitive assumptions, disjoint counter ranges, unambiguous admitted transcript framing, and authenticated plaintext-release requirements. The extended analytical review strengthens the design assessment with conservative active-S-box and individual differential/linear trail bounds for all four profiles, a conditional fixed-framing construction-security argument and expanded semantic binary evidence. Aggregate cryptanalytic bounds, the real online chained-authentication reduction and complete interprocedural machine-code noninterference remain open. The positive design and engineering assessment is therefore distinct from final formal-design acceptance or an unconditional security theorem. [Design reconciliation](Design/RECONCILIATION.md) · [Claim register](Results/claims.json) · [Recorded applicability](Results/applicability.json).
+
+## Extended analytical review
+
+The [extended analytical review](Extended-Analysis/README.md) consolidates the additional QSA-04 research and retained-binary assessment. It records the following positive findings:
+
+| Area | Extended result |
+|---|---|
+| Quantitative cryptanalysis | At least 80, 126, 130 and 180 active S-boxes for RCS-256 default, RCS-512 default, RCS-256 extended and RCS-512 extended, respectively. Individual differential characteristic and linear trail bounds are derived under their stated models. |
+| Stateful construction security | Conditional confidentiality and first-fresh-forgery reductions for an agreed framing model, together with a separate ideal-permutation state-chain submodel. |
+| Original release binaries | All 26 release identities reconciled; 116,321 ELF instruction-byte rows and 486,840 bytes matched; 912 named function instances indexed. |
+| MSVC release provenance | 46/46 mapped RCS/dependency intervals byte-identical per profile, including both original optimized release binaries. |
+| Compiled security primitives | Eight comparison variants and five secure-erasure variants reviewed across all original release profiles; no content-dependent comparison early exit identified in the examined leaves, and zero stores retained. |
+
+The original analytical supplement and its results are integrated without alteration. Its [author-review disposition](AUTHOR-REVIEW-STATUS.json) remains in force, and the detailed [review summary](Extended-Analysis/README.md#4-acceptance-disposition) distinguishes completed scoped findings from outstanding formal and transitive obligations.
 
 ## Source and scope
 
@@ -82,6 +96,7 @@ Recorded GCC hosted-runner medians for authenticated encryption (MiB/s), with de
 * [Primary archives and execution index](Results/README.md), [artifact register](Results/artifacts.json), [supplemental register](Results/supplemental-artifacts.json).
 * [Result index](Results/results.json), [individual test records](Results/Tests), [claims](Results/claims.json), [coverage](Results/coverage.json), [applicability](Results/applicability.json), [dependencies](Results/dependency-map.json).
 * [Semantic review](Analysis/CLOSEOUT-STATUS.md), [design reconciliation](Design/RECONCILIATION.md), [integrity manifest](SHA256SUMS).
+* [Extended analytical review](Extended-Analysis/README.md), [original review handoff](AUTHOR-REVIEW.md), [review status](AUTHOR-REVIEW-STATUS.json), [review integrity manifest](REVIEW-SHA256SUMS).
 * [Central integration handoff](INTEGRATION-HANDOFF.json).
 
 All archive digests and internal manifests were checked before component publication. The [integration source](https://github.com/QRCS-CORP/QSC/commit/f12f377271481e325e2c2d1a5511e1a521400442) preserves the exact pre-integration component package. Original primary bytes are retained unchanged; compact logs and raw results are directly browsable. The central owner integrates only accepted claims and updates the shared catalogue. No production source or existing qualification harness was altered. The historical design papers are preserved, with revision and author approval outstanding for their current-profile claims.

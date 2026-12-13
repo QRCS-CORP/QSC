@@ -149,7 +149,7 @@
     "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
     "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding.",
     "Publication approval.",
-    "RCS: full transitive machine-code assessment, current-profile design bounds, stateful authentication composition and author approval remain open.",
+    "RCS: broader cryptanalytic/aggregate bounds, real online chained-authentication reduction and admitted transcript grammar, complete interprocedural machine-code semantic assessment and final author/design acceptance remain open; conservative individual-trail bounds and expanded binary findings are integrated in the extended analytical review.",
     "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately."
   ],
   "publication_relative_links_verified": 4490,
@@ -172,7 +172,20 @@
       "Components/RCS/Results/supplemental-artifacts.json"
     ],
     "component_manifest": "Components/RCS/SHA256SUMS",
-    "scope": "Retained records integrated; no new qualification execution. Full semantic and design acceptance held."
+    "scope": "Retained records integrated; no new qualification execution. Full semantic and design acceptance held.",
+    "extended_analytical_review": {
+      "integration_date": "2026-12-12",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "original_supplement_manifest": "Components/RCS/REVIEW-SHA256SUMS",
+      "original_manifest_entries_verified": 10,
+      "original_files_preserved": 11,
+      "staging_commit": "7c14bfa22671fc3e8abdcad4a737456dcf58e967",
+      "record_transfer_run": 49047436100,
+      "record_transfer_status": "success_exact_original_hashes",
+      "scope": "Original author-review supplement integrated byte-for-byte; qualification workloads not rerun and prior acceptance gates unchanged.",
+      "review_status": "Components/RCS/AUTHOR-REVIEW-STATUS.json",
+      "readme": "Components/RCS/Extended-Analysis/README.md"
+    }
   },
   "legacy_delivery": {
     "source_commit": "1a84e4d21b39bca680b08a7ce67c4ed185c7426b",

@@ -21,7 +21,7 @@ QSC is QRCS Corporation's cryptographic library for developers and OEMs building
 
 QSC combines inspectable implementations and detailed technical specifications with known-answer testing, platform qualification and successful algorithm testing through NIST's ACVTS demonstration environment. Commercial licensing, the QSC SDK and language wrappers provide integration pathways for enterprise applications, gateways, device platforms and transaction systems.
 
-**[Cryptographic Assurance and Verification Evidence](Assurance/README.md)** · [AES](Assurance/Components/AES/README.md) · [Keccak family](Assurance/Components/Keccak/README.md) · [RCS](Assurance/Components/RCS/README.md)
+**[Cryptographic Assurance and Verification Evidence](Assurance/README.md)** · [AES](Assurance/Components/AES/README.md) · [Keccak family](Assurance/Components/Keccak/README.md) · [RCS](Assurance/Components/RCS/README.md) · [RCS extended analytical review](Assurance/Components/RCS/Extended-Analysis/README.md)
 
 | Release information | Details |
 |---|---|
@@ -208,7 +208,7 @@ QSC combines source inspection, reference-vector testing, regression coverage, n
 
 ### Component Assurance Programme
 
-The [QSC Assurance catalogue](Assurance/README.md) consolidates the AES, SHA-3/Keccak, SHAKE, cSHAKE, KMAC and RCS campaigns. It exposes [277 stable test identifiers](Assurance/index.json) and 1,574 indexed execution records, including controls and historical repetitions. [RCS qualification](Assurance/Components/RCS/README.md) includes 26 compiler/backend/round profiles, 7,998,240 target timing observations, selected bounded and relational verification, 984/984 scalar source lines covered across original and supplemental executions per round profile, and 60 retained original and supplemental archives. Results are identified by their tested revision, configuration and verification scope; outstanding analytical and publication obligations are recorded in the component and central registers.
+The [QSC Assurance catalogue](Assurance/README.md) consolidates the AES, SHA-3/Keccak, SHAKE, cSHAKE, KMAC and RCS campaigns. It exposes [277 stable test identifiers](Assurance/index.json) and 1,574 indexed execution records, including controls and historical repetitions. [RCS qualification](Assurance/Components/RCS/README.md) includes 26 compiler/backend/round profiles, 7,998,240 target timing observations, selected bounded and relational verification, 984/984 scalar source lines covered across original and supplemental executions per round profile, and 60 retained original and supplemental archives. The [RCS extended analytical review](Assurance/Components/RCS/Extended-Analysis/README.md) adds profile-specific individual-trail bounds, a conditional construction-security argument and original-release machine-code reconciliation across all 26 profiles. Results are identified by their tested revision, configuration and verification scope; outstanding analytical and publication obligations are recorded in the component and central registers.
 
 ### NIST ACVTS Demo Algorithm Qualification
 

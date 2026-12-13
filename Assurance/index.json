@@ -108,7 +108,11 @@
       "dependencies": "Components/RCS/Results/dependency-map.json",
       "integrity": "Components/RCS/SHA256SUMS",
       "handoff": "Components/RCS/INTEGRATION-HANDOFF.json",
-      "record_path_base": "Components/RCS/"
+      "record_path_base": "Components/RCS/",
+      "extended_analytical_review": "Components/RCS/Extended-Analysis/README.md",
+      "extended_review_status": "Components/RCS/AUTHOR-REVIEW-STATUS.json",
+      "extended_review_manifest": "Components/RCS/REVIEW-SHA256SUMS",
+      "extended_review_disposition": "integrated_author_review_full_acceptance_held"
     }
   ],
   "families": [
@@ -509,7 +513,43 @@
       "msvc_release_symbol_builds": 2,
       "archive_count": 60,
       "scalar_union_lines_covered": 984,
-      "scalar_line_denominator": 984
+      "scalar_line_denominator": 984,
+      "extended_analytical_review": {
+        "record_type": "analytical_supplement_not_additional_qualification_totals",
+        "original_release_profiles_reconciled": 26,
+        "elf_instruction_byte_rows_verified": 116321,
+        "elf_instruction_bytes_verified": 486840,
+        "named_function_instances_indexed": 912,
+        "comparison_variants_reviewed": 8,
+        "erasure_variants_reviewed": 5,
+        "minimum_active_sboxes": [
+          {
+            "key_bits": 256,
+            "round_profile": "default",
+            "rounds": 14,
+            "count": 80
+          },
+          {
+            "key_bits": 512,
+            "round_profile": "default",
+            "rounds": 21,
+            "count": 126
+          },
+          {
+            "key_bits": 256,
+            "round_profile": "extended",
+            "rounds": 22,
+            "count": 130
+          },
+          {
+            "key_bits": 512,
+            "round_profile": "extended",
+            "rounds": 30,
+            "count": 180
+          }
+        ],
+        "disposition": "scoped_positive_findings_full_acceptance_held"
+      }
     }
   },
   "source_commit_scope": "Legacy AES and Keccak baseline; individual component source_commit fields govern applicability.",

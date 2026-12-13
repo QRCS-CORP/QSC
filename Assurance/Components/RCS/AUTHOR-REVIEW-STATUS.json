@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "component": "RCS",
+  "review_date": "2026-12-12",
+  "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "publication_commit_at_start": "609e15346adce7196fea8ef444982ffd3636612b",
+  "publication_status": "hold_author_review",
+  "production_changes": false,
+  "qualification_reruns": 0,
+  "new_executed_checks": [
+    {
+      "name": "finite-field and S-box trail-bound computations",
+      "record": "Design/trail-bounds.json",
+      "status": "pass"
+    },
+    {
+      "name": "original release binary and disassembly-byte reconciliation",
+      "record": "Analysis/transitive-inventory.json",
+      "status": "pass",
+      "release_profiles": 26,
+      "elf_byte_rows": 116321,
+      "elf_bytes": 486840,
+      "msvc_intervals_per_profile": 46
+    },
+    {
+      "name": "comparison and erasure normalized leaf inspection",
+      "record": "Analysis/leaf-variants.json",
+      "status": "reviewed_scoped",
+      "comparison_variants": 8,
+      "erasure_variants": 5
+    }
+  ],
+  "obligations": [
+    {
+      "id": "QSA-04-CRYPTANALYTIC",
+      "status": "partial_new_bounds_author_review",
+      "record": "Design/TRAIL-BOUNDS.md",
+      "established": "Conservative active-S-box and individual trail bounds for all four round profiles.",
+      "remaining": "Aggregate hulls, other attack-class bounds and full PRP/security advantage estimates."
+    },
+    {
+      "id": "QSA-04-CHAINED-STATE",
+      "status": "partial_conditional_reduction_author_review",
+      "record": "Design/CHAINED-STATE-REVIEW.md",
+      "established": "Fixed-framing privacy and first-fresh-forgery reductions conditional on online primitive advantage; separate uniform-root ideal-permutation submodel.",
+      "remaining": "General admitted transcript grammar, real keyed initialization and shared Keccak/derivation composition; author approval of fixed framing restrictions."
+    },
+    {
+      "id": "QSA-04-TRANSITIVE-BINARY",
+      "status": "partial_scoped_semantic_review",
+      "record": "Analysis/TRANSITIVE-MACHINE-CODE-REVIEW.md",
+      "established": "26 original binary identities, 24 ELF disassembly byte matches, original MSVC mapped-function interval equivalence, direct-transfer inventory, reviewed tag comparison and erasure leaves.",
+      "remaining": "Full interprocedural control/address/data-flow semantic assessment and runtime contracts."
+    }
+  ],
+  "overall": "HOLD: substantive progress, no claim of full closure. Material new design results require author review before public incorporation."
+}
