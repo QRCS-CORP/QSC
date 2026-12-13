@@ -1,0 +1,34 @@
+name: QSA-05A completed evidence retention and scoped publication
+on:
+  push:
+    branches: ['assurance/qsa-05a-csx']
+    paths: ['.github/workflows/assurance-csx-publication.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/assurance/qsa-05a-csx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Verify protected source baseline and retain archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --exit-code 023889ab3573c1be6fb4bb340aa5bbe59f4fa407 HEAD -- Source CMakeLists.txt
+          python3 Assurance/Components/CSX/Runners/archive_evidence.py
+          python3 Assurance/Components/CSX/Runners/consolidate_evidence.py
+          (cd Assurance/Components/CSX && sha256sum -c SHA256SUMS)
+      - name: Commit completed scoped component evidence
+        run: |
+          git config user.name 'QRCS Assurance'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f Assurance/Components/CSX
+          git diff --cached --name-only
+          git commit -m 'QSA-05A retain complete execution evidence and scoped technical assessment'
+          git push origin HEAD:refs/heads/assurance/qsa-05a-csx

@@ -1,4 +1,4 @@
-"""Retain the exact available QSA-05A snapshot; no qualification execution."""
+"""Retain the completed QSA-05A campaigns; no qualification execution."""
 import hashlib
 import json
 import re
@@ -60,14 +60,14 @@ for artifact in snapshot["artifacts"]:
         raw=z.read(raw_names[0])
         j=json.loads(raw)
         assert j.get("source_commit",snapshot["source_commit"])==snapshot["source_commit"]
-        assert j.get("assurance_commit") in (None,snapshot["assurance_commit"])
+        assert j.get("assurance_commit") in (None,artifact["assurance_commit"])
         dest=R/"Executions"/str(aid)/"results.json"
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(raw)
         entry=dict(artifact,archive_path=str(path.relative_to(ROOT)),raw_result=str(dest.relative_to(ROOT)),raw_result_member=raw_names[0],internal_manifest_entries_verified=verified,github_digest_match=True,original_status=j.get("status","recorded"),members=list(members.values()))
         entries.append(entry)
         def add(t,mode,obs):
-            tests.setdefault(t,[]).append({"artifact_id":aid,"run_id":snapshot["run_id"],"source_commit":snapshot["source_commit"],"assurance_commit":snapshot["assurance_commit"],"mode":mode,"observed":obs,"raw_result":entry["raw_result"],"primary_archive":entry["archive_path"],"workflow":"https://github.com/QRCS-CORP/QSC/blob/"+snapshot["assurance_commit"]+"/.github/workflows/assurance-csx.yml"})
+            tests.setdefault(t,[]).append({"artifact_id":aid,"run_id":artifact["run_id"],"source_commit":snapshot["source_commit"],"assurance_commit":artifact["assurance_commit"],"selection":artifact["selection"],"mode":mode,"observed":obs,"raw_result":entry["raw_result"],"primary_archive":entry["archive_path"],"workflow":"https://github.com/QRCS-CORP/QSC/blob/"+artifact["assurance_commit"]+"/.github/workflows/"+artifact["workflow"]})
         for t in j.get("tests",[]):
             if isinstance(t,dict) and "id" in t:
                 add(t["id"],j.get("mode","recorded"),t)
@@ -85,8 +85,8 @@ save(R/"artifacts.json",{"schema_version":"1.0","component":"CSX","archives":ent
 for key,executions in sorted(tests.items()):
     assert re.fullmatch(r"[A-Za-z0-9_-]+",key)
     save(R/"Tests"/(key+".json"),{"id":key,"component":"CSX","acceptance":"review_pending","executions":executions})
-save(R/"results.json",{"schema_version":"1.0","component":"CSX","status":"partial_campaign_archived","source_commit":snapshot["source_commit"],"assurance_commit":snapshot["assurance_commit"],"run_id":snapshot["run_id"],"archives":len(entries),"internal_manifest_entries_verified":sum(x["internal_manifest_entries_verified"] for x in entries),"test_ids":len(tests),"indexed_execution_records":sum(map(len,tests.values())),"test_records":["Results/Tests/"+key+".json" for key in sorted(tests)],"final_acceptance":"held"})
-lines=["# CSX retained evidence snapshot","","Original run archives and exact raw results; completed scoped results and infrastructure failures are preserved. Acceptance remains pending.","","| Artifact | Recorded status | Raw result | Original archive |","|---:|---|---|---|"]
+save(R/"results.json",{"schema_version":"1.0","component":"CSX","status":"completed_campaign_archived","source_commit":snapshot["source_commit"],"assurance_commit":snapshot["assurance_commit"],"run_id":snapshot["run_id"],"archives":len(entries),"internal_manifest_entries_verified":sum(x["internal_manifest_entries_verified"] for x in entries),"test_ids":len(tests),"indexed_execution_records":sum(map(len,tests.values())),"test_records":["Results/Tests/"+key+".json" for key in sorted(tests)],"final_acceptance":"held"})
+lines=["# CSX retained primary evidence","","All 42 original archives and the successful targeted performance retry are retained. The original unavailable-CPU record is superseded, not deleted. Scoped technical results and remaining analytical obligations are distinct.","","| Artifact | Recorded status | Raw result | Original archive |","|---:|---|---|---|"]
 for e in entries:
     aid=e["artifact_id"]
     lines.append(f"| {aid} | {e['original_status']} | [record](Executions/{aid}/results.json) | [ZIP](Archives/github-actions-artifact-{aid}.zip) |")
