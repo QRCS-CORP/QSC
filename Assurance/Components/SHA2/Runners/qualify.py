@@ -78,6 +78,8 @@ def main():
         run([sys.executable,str(HERE/"References/reference.py"),str(out)],"reference")
         os.environ["ASAN_OPTIONS"]="halt_on_error=1" if msvc else "halt_on_error=1:detect_leaks=1"
         os.environ["UBSAN_OPTIONS"]="halt_on_error=1:print_stacktrace=1"
+        if not msvc:
+            run([*common,"-dM","-E",str(HERE/"Harness/sha2_qualification.c")],"compiled-macros")
         for mode in ("release","sanitizer"):
             exe=out/(mode+(".exe" if msvc else ""))
             if msvc:
@@ -95,8 +97,6 @@ def main():
             record["results"].append({"mode":mode,"tests":[{"id":i,"status":s.lower()} for s,i in ids],"binary_sha256":hashlib.sha256(exe.read_bytes()).hexdigest()})
             if mode=="release":
                 run(["dumpbin","/DISASM",str(exe)] if msvc else ["objdump","-d","-w",str(exe)],"disassembly")
-        if not msvc:
-            run([*common,"-dM","-E",str(HERE/"Harness/sha2_qualification.c")],"compiled-macros")
         if compiler=="gcc":
             for name in ("sha2","pbmac1"):
                 log=run([*common,"-fanalyzer","-Wall","-Wextra","-c",str(SRC/(name+".c")),"-o",str(out/(name+"-static.o"))],name+"-static-analysis")
