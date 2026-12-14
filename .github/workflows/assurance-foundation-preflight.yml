@@ -1,0 +1,127 @@
+name: QSA-13A scoped foundation qualification
+
+on:
+  push:
+    branches: ['assurance/qsa-13a-utilities']
+    paths:
+      - '.github/workflows/assurance-foundation-preflight.yml'
+      - 'Assurance/Components/Utilities/Harness/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    name: ${{ matrix.os }} / ${{ matrix.compiler }} / ${{ matrix.isa }} / ${{ matrix.instrumentation }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: BASELINE
+            instrumentation: native
+          - os: ubuntu-24.04
+            compiler: clang
+            isa: BASELINE
+            instrumentation: native
+          - os: windows-2022
+            compiler: msvc
+            isa: BASELINE
+            instrumentation: native
+          - os: macos-14
+            compiler: clang
+            isa: BASELINE
+            instrumentation: native
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: BASELINE
+            instrumentation: asan-ubsan
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: AVX2
+            instrumentation: native
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: AVX
+            instrumentation: native
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Source and toolchain preflight
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git diff --exit-code 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source CMakeLists.txt
+          {
+            git rev-parse HEAD
+            git rev-parse '4889ff080750cbbe490b18253040201a38863736'
+            uname -a
+            cmake --version
+            ninja --version
+            if [[ "${{ matrix.compiler }}" != msvc ]]; then
+              ${{ matrix.compiler }} --version
+            else
+              where.exe cl
+            fi
+            if [[ "${{ runner.os }}" == Linux ]]; then
+              lscpu
+            fi
+          } 2>&1 | tee evidence/environment.txt
+          if [[ "${{ matrix.isa }}" != BASELINE ]]; then
+            grep -qw avx /proc/cpuinfo
+            grep -qw aes /proc/cpuinfo
+            grep -qw pclmulqdq /proc/cpuinfo
+            if [[ "${{ matrix.isa }}" == AVX2 ]]; then
+              grep -qw avx2 /proc/cpuinfo
+              grep -qw bmi2 /proc/cpuinfo
+            fi
+          fi
+      - name: Configure
+        run: |
+          set -euo pipefail
+          flags=()
+          if [[ "${{ matrix.compiler }}" != msvc ]]; then
+            flags+=("-DCMAKE_C_COMPILER=${{ matrix.compiler }}")
+          fi
+          case "${{ matrix.instrumentation }}" in
+            asan-ubsan) flags+=("-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all") ;;
+            tsan) flags+=("-DCMAKE_C_FLAGS=-fsanitize=thread -fno-omit-frame-pointer") ;;
+          esac
+          cmake -S 'Assurance/Components/Utilities/Harness' -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=${{ matrix.isa }} "${flags[@]}" 2>&1 | tee evidence/configure.txt
+      - name: Build
+        run: |
+          set -euo pipefail
+          cmake --build build --target qsa_foundation --parallel 2 2>&1 | tee evidence/build.txt
+      - name: Execute scoped tests
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          TSAN_OPTIONS: halt_on_error=1
+        run: |
+          set -euo pipefail
+          ctest --test-dir build --verbose --no-tests=error 2>&1 | tee evidence/tests.txt
+      - name: Retain primary logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: QSA-13A-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.isa }}-${{ matrix.instrumentation }}
+          path: |
+            evidence/
+            build/CMakeCache.txt
+            build/compile_commands.json
+            build/Testing/Temporary/
+          if-no-files-found: warn
+          retention-days: 30
