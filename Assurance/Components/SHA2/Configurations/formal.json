@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA2",
+  "profile": "Assurance/Components/SHA2/Configurations/formal-profile.json",
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/SHA2/Harness/sha2_ct.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 1000000,
+    "timeout": 600,
+    "verification_scope": "Selected scalar GCC fixed-length SHA-256/SHA-512 compression (public IV, symbolic input block) and HMAC-SHA-256 (64-byte symbolic key, 17-byte symbolic message). Public runtime ABI model; no blanket proof.",
+    "tests": [
+      [
+        "QSA-SHA2-BINSEC-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSA-SHA2-BINSEC-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSA-SHA2-BINSEC-256",
+        "qsa_ct_sha256",
+        "secure"
+      ],
+      [
+        "QSA-SHA2-BINSEC-512",
+        "qsa_ct_sha512",
+        "secure"
+      ],
+      [
+        "QSA-HMAC-BINSEC-256",
+        "qsa_ct_hmac256",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+    },
+    "forbidden_dispatch_substrings": [
+      "_rtm"
+    ]
+  },
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/SHA2/Harness/sha2_contract.c",
+    "unwind": 300,
+    "verification_scope": "Actual scalar release API: rejected HKDF lengths, PBMAC1 rejection and arbitrary HMAC-state disposal. No functional equivalence or unrestricted memory-safety proof.",
+    "tests": [
+      [
+        "QSA-SHA2-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSA-SHA2-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSA-HKDF-CBMC-001",
+        "qsa_cbmc_hkdf_limits",
+        "verified"
+      ],
+      [
+        "QSA-PBMAC1-CBMC-001",
+        "qsa_cbmc_pbmac_reject",
+        "verified"
+      ],
+      [
+        "QSA-HMAC-CBMC-256",
+        "qsa_cbmc_dispose256",
+        "verified"
+      ],
+      [
+        "QSA-HMAC-CBMC-384",
+        "qsa_cbmc_dispose384",
+        "verified"
+      ],
+      [
+        "QSA-HMAC-CBMC-512",
+        "qsa_cbmc_dispose512",
+        "verified"
+      ]
+    ],
+    "required_properties": {
+      "qsa_cbmc_hkdf_limits": [
+        "oversized expands preserve output",
+        "undersized extracts preserve output"
+      ],
+      "qsa_cbmc_pbmac_reject": [
+        "zero iteration rejected",
+        "excess iteration rejected",
+        "oversized derived key rejected",
+        "zero derived key rejected",
+        "uninitialized finalization rejected",
+        "rejections preserve output"
+      ],
+      "qsa_cbmc_dispose256": [
+        "inner pad cleared",
+        "outer pad cleared",
+        "digest state cleared",
+        "digest buffer cleared",
+        "digest counters cleared"
+      ],
+      "qsa_cbmc_dispose384": [
+        "inner pad cleared",
+        "outer pad cleared",
+        "digest state cleared",
+        "digest buffer cleared",
+        "digest counters cleared"
+      ],
+      "qsa_cbmc_dispose512": [
+        "inner pad cleared",
+        "outer pad cleared",
+        "digest state cleared",
+        "digest buffer cleared",
+        "digest counters cleared"
+      ]
+    }
+  }
+}
