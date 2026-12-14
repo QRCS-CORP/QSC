@@ -139,20 +139,80 @@ static bool sort_model(void)
 	return true;
 }
 
-/*! \brief Invoke the existing public list regression without modifying it.
+/*! \brief Check public list item order and count across insertion and removal.
  * \return True if the checks pass, false otherwise. No external resources retained.
  */
 static bool list_selftest(void)
 {
-	return qsc_list_self_test();
+	qsc_list_state ctx = { 0 };
+	uint8_t a[4U] = { 1U, 2U, 3U, 4U };
+	uint8_t b[4U] = { 5U, 6U, 7U, 8U };
+	uint8_t out[4U] = { 0U };
+	bool ok;
+
+	qsc_list_initialize(&ctx, sizeof(a));
+	qsc_list_add(&ctx, a);
+	qsc_list_add(&ctx, b);
+	ok = qsc_list_count(&ctx) == 2U;
+
+	if (ok)
+	{
+		qsc_list_remove(&ctx, 0U);
+		ok = qsc_list_count(&ctx) == 1U;
+
+		if (ok)
+		{
+			qsc_list_copy(&ctx, 0U, out);
+			ok = out[0U] == 5U && out[1U] == 6U && out[2U] == 7U && out[3U] == 8U;
+		}
+	}
+
+	qsc_list_dispose(&ctx);
+	return ok;
 }
 
-/*! \brief Invoke the existing public queue regression without modifying it.
+/*! \brief Check bounded queue capacity, FIFO ordering and zero-tag handling.
  * \return True if the checks pass, false otherwise. No external resources retained.
  */
 static bool queue_selftest(void)
 {
-	return qsc_queue_self_test();
+	qsc_queue_state ctx = { 0 };
+	const uint8_t a[4U] = { 1U, 2U, 3U, 4U };
+	const uint8_t b[4U] = { 5U, 6U, 7U, 8U };
+	uint8_t out[4U] = { 0U };
+	uint64_t tag;
+	bool ok;
+
+	qsc_queue_initialize(&ctx, 2U, sizeof(a));
+	ok = qsc_queue_try_push(&ctx, a, sizeof(a), 0U);
+
+	if (ok)
+	{
+		ok = qsc_queue_try_push(&ctx, b, sizeof(b), 7U);
+	}
+
+	if (ok)
+	{
+		ok = qsc_queue_try_push(&ctx, a, sizeof(a), 9U) == false;
+	}
+
+	if (ok)
+	{
+		ok = qsc_queue_try_pop(&ctx, out, sizeof(out), &tag) && tag == 0U && out[0U] == 1U && out[3U] == 4U;
+	}
+
+	if (ok)
+	{
+		ok = qsc_queue_try_pop(&ctx, out, sizeof(out), &tag) && tag == 7U && out[0U] == 5U && out[3U] == 8U;
+	}
+
+	if (ok)
+	{
+		ok = qsc_queue_try_pop(&ctx, out, sizeof(out), &tag) == false;
+	}
+
+	qsc_queue_dispose(&ctx);
+	return ok;
 }
 
 /*! \brief Run named tests sequentially in unattended mode.
