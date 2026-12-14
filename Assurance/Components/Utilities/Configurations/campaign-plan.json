@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13A",
+  "component": "Utilities",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "branch": "assurance/qsa-13a-utilities",
+  "phase": "prepare_and_launch",
+  "status": "planned_not_executed",
+  "source_directory": "Source/QSC",
+  "source_modules": [
+    "memutils.c",
+    "intutils.c",
+    "donna128.c",
+    "transpose.c",
+    "cpuidex.c"
+  ],
+  "additional_headers": [
+    "qsccommon.h",
+    "intrinsics.h"
+  ],
+  "inventory_basis": "QSA-INF-03 work package and Source/cmake/QSCSources.cmake at source_commit; header/API inventory and individual applicability decisions pending",
+  "acceptance_dependencies": [],
+  "qualification_scope": [
+    "documented buffer and allocation contracts; independent arithmetic and endian models; supported alignment and aliasing",
+    "functional and memory instrumentation across actual ISA variants",
+    "source coverage and diagnostics; selected bounded contracts",
+    "secret-processing timing and optimized binary review; no blanket constant-time or erasure claim"
+  ],
+  "common_preflight": {
+    "branch": "assurance/qsa-13a-utilities",
+    "workflow": ".github/workflows/assurance-foundation-preflight.yml",
+    "status": "not_evaluated",
+    "evidence_scope": "Build infrastructure only; no component qualification claims"
+  },
+  "constraints": [
+    "No changes to production code, original tests, build settings or shared assurance catalogue",
+    "GitHub-hosted execution; public synthetic fixtures only",
+    "Record exact compiler/platform/configuration; accepted evidence must include primary artifacts",
+    "Component-specific test IDs, harnesses and applicability register required before acceptance"
+  ],
+  "results": []
+}
