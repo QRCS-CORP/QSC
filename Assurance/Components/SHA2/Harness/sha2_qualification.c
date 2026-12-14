@@ -142,7 +142,9 @@ static bool check_fill(const void* input, size_t length, uint8_t value)
 	return true;
 }
 
-/*! \brief Test SHA-256 one-shot, streaming, compression, and disposal.\n * \return True if every independent reference and lifecycle check passes.\n */
+/*! \brief Test SHA-256 one-shot, streaming, compression, and disposal.
+ * \return True if every independent reference and lifecycle check passes.
+ */
 static bool sha256_test(void)
 {
 	qsc_sha256_state ctx;
@@ -204,7 +206,9 @@ static bool sha256_test(void)
 	return check_bytes(out, sha256_abc, sizeof(out), "QSA-SHA2-FUNC-256-compression", 0U);
 }
 
-/*! \brief Test HMAC-SHA-256 independent vectors and lifecycle.\n * \return True on exact agreement and cleared state.\n */
+/*! \brief Test HMAC-SHA-256 independent vectors and lifecycle.
+ * \return True on exact agreement and cleared state.
+ */
 static bool hmac256_test(void)
 {
 	qsc_hmac256_state ctx;
@@ -257,7 +261,9 @@ static bool hmac256_test(void)
 	return true;
 }
 
-/*! \brief Test HKDF-SHA-256 extract, expand and output-limit behavior.\n * \return True on independent agreement and untouched canaries.\n */
+/*! \brief Test HKDF-SHA-256 extract, expand and output-limit behavior.
+ * \return True on independent agreement and untouched canaries.
+ */
 static bool hkdf256_test(void)
 {
 	uint8_t key[37U];
@@ -318,7 +324,9 @@ static bool hkdf256_test(void)
 	return true;
 }
 
-/*! \brief Test PBKDF2 and PBMAC1 SHA-256 with independent public references.\n * \return True if derivation, authentication, rejection and lifecycle agree.\n */
+/*! \brief Test PBKDF2 and PBMAC1 SHA-256 with independent public references.
+ * \return True if derivation, authentication, rejection and lifecycle agree.
+ */
 static bool pbmac256_test(void)
 {
 	qsc_pbmac1_keyparams kp = { 0 };
@@ -414,7 +422,9 @@ static bool pbmac256_test(void)
 	return true;
 }
 
-/*! \brief Test SHA-384 one-shot, streaming, compression, and disposal.\n * \return True if every independent reference and lifecycle check passes.\n */
+/*! \brief Test SHA-384 one-shot, streaming, compression, and disposal.
+ * \return True if every independent reference and lifecycle check passes.
+ */
 static bool sha384_test(void)
 {
 	qsc_sha384_state ctx;
@@ -476,7 +486,9 @@ static bool sha384_test(void)
 	return check_bytes(out, sha384_abc, sizeof(out), "QSA-SHA2-FUNC-384-compression", 0U);
 }
 
-/*! \brief Test HMAC-SHA-384 independent vectors and lifecycle.\n * \return True on exact agreement and cleared state.\n */
+/*! \brief Test HMAC-SHA-384 independent vectors and lifecycle.
+ * \return True on exact agreement and cleared state.
+ */
 static bool hmac384_test(void)
 {
 	qsc_hmac384_state ctx;
@@ -529,7 +541,9 @@ static bool hmac384_test(void)
 	return true;
 }
 
-/*! \brief Test HKDF-SHA-384 extract, expand and output-limit behavior.\n * \return True on independent agreement and untouched canaries.\n */
+/*! \brief Test HKDF-SHA-384 extract, expand and output-limit behavior.
+ * \return True on independent agreement and untouched canaries.
+ */
 static bool hkdf384_test(void)
 {
 	uint8_t key[37U];
@@ -590,7 +604,9 @@ static bool hkdf384_test(void)
 	return true;
 }
 
-/*! \brief Test PBKDF2 and PBMAC1 SHA-384 with independent public references.\n * \return True if derivation, authentication, rejection and lifecycle agree.\n */
+/*! \brief Test PBKDF2 and PBMAC1 SHA-384 with independent public references.
+ * \return True if derivation, authentication, rejection and lifecycle agree.
+ */
 static bool pbmac384_test(void)
 {
 	qsc_pbmac1_keyparams kp = { 0 };
@@ -686,7 +702,9 @@ static bool pbmac384_test(void)
 	return true;
 }
 
-/*! \brief Test SHA-512 one-shot, streaming, compression, and disposal.\n * \return True if every independent reference and lifecycle check passes.\n */
+/*! \brief Test SHA-512 one-shot, streaming, compression, and disposal.
+ * \return True if every independent reference and lifecycle check passes.
+ */
 static bool sha512_test(void)
 {
 	qsc_sha512_state ctx;
@@ -748,7 +766,9 @@ static bool sha512_test(void)
 	return check_bytes(out, sha512_abc, sizeof(out), "QSA-SHA2-FUNC-512-compression", 0U);
 }
 
-/*! \brief Test HMAC-SHA-512 independent vectors and lifecycle.\n * \return True on exact agreement and cleared state.\n */
+/*! \brief Test HMAC-SHA-512 independent vectors and lifecycle.
+ * \return True on exact agreement and cleared state.
+ */
 static bool hmac512_test(void)
 {
 	qsc_hmac512_state ctx;
@@ -801,7 +821,9 @@ static bool hmac512_test(void)
 	return true;
 }
 
-/*! \brief Test HKDF-SHA-512 extract, expand and output-limit behavior.\n * \return True on independent agreement and untouched canaries.\n */
+/*! \brief Test HKDF-SHA-512 extract, expand and output-limit behavior.
+ * \return True on independent agreement and untouched canaries.
+ */
 static bool hkdf512_test(void)
 {
 	uint8_t key[37U];
@@ -862,7 +884,9 @@ static bool hkdf512_test(void)
 	return true;
 }
 
-/*! \brief Test PBKDF2 and PBMAC1 SHA-512 with independent public references.\n * \return True if derivation, authentication, rejection and lifecycle agree.\n */
+/*! \brief Test PBKDF2 and PBMAC1 SHA-512 with independent public references.
+ * \return True if derivation, authentication, rejection and lifecycle agree.
+ */
 static bool pbmac512_test(void)
 {
 	qsc_pbmac1_keyparams kp = { 0 };
@@ -958,12 +982,64 @@ static bool pbmac512_test(void)
 	return true;
 }
 
-/*! \brief Execute each named test directly; no interactive wait.\n * \return Zero when all groups pass, nonzero otherwise.\n */
+
+/*! \brief Test frozen RFC 4231 case 1 and RFC 5869 case 1.
+ * \return True on exact published vector agreement.
+ */
+static bool standards_test(void)
+{
+	uint8_t key[22U];
+	uint8_t salt[13U];
+	uint8_t info[10U];
+	uint8_t output[64U];
+	uint8_t prk[32U];
+	static const uint8_t message[] = { 0x48U, 0x69U, 0x20U, 0x54U, 0x68U, 0x65U, 0x72U, 0x65U };
+
+	qsc_memutils_set_value(key, sizeof(key), 0x0BU);
+	qsc_hmac256_compute(output, message, sizeof(message), key, 20U);
+	if (!check_bytes(output, rfc4231_256, 32U, "QSA-SHA2-KAT-001", 0U))
+	{
+		return false;
+	}
+	qsc_hmac384_compute(output, message, sizeof(message), key, 20U);
+	if (!check_bytes(output, rfc4231_384, 48U, "QSA-SHA2-KAT-001", 1U))
+	{
+		return false;
+	}
+	qsc_hmac512_compute(output, message, sizeof(message), key, 20U);
+	if (!check_bytes(output, rfc4231_512, 64U, "QSA-SHA2-KAT-001", 2U))
+	{
+		return false;
+	}
+	fixture(salt, sizeof(salt), 1U, 0U);
+	fixture(info, sizeof(info), 1U, 0xF0U);
+	qsc_hkdf256_extract(prk, sizeof(prk), key, sizeof(key), salt, sizeof(salt));
+	if (!check_bytes(prk, rfc5869_prk, sizeof(prk), "QSA-SHA2-KAT-001", 3U))
+	{
+		return false;
+	}
+	qsc_hkdf256_expand(output, 42U, prk, sizeof(prk), info, sizeof(info));
+	return check_bytes(output, rfc5869_okm, 42U, "QSA-SHA2-KAT-001", 4U);
+}
+
+/*! \brief Execute each named test directly; no interactive wait.
+ * \return Zero when all groups pass, nonzero otherwise.
+ */
 int main(void)
 {
 	size_t failed = 0U;
 
 	printf("QSC QSA-02 SHA-2 family assurance\n");
+	if (standards_test())
+	{
+		printf("[PASS] QSA-SHA2-KAT-001\n");
+	}
+	else
+	{
+		printf("[FAIL] QSA-SHA2-KAT-001\n");
+		++failed;
+	}
+
 	if (sha256_test())
 	{
 		printf("[PASS] QSA-SHA2-FUNC-256\n");
@@ -1084,6 +1160,6 @@ int main(void)
 		++failed;
 	}
 
-	printf("Summary: %s; %zu failed of 12 named groups\n", failed == 0U ? "PASS" : "FAIL", failed);
+	printf("Summary: %s; %zu failed of 13 named groups\n", failed == 0U ? "PASS" : "FAIL", failed);
 	return failed == 0U ? 0 : 1;
 }
