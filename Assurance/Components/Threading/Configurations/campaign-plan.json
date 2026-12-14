@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14A",
+  "component": "Threading",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "branch": "assurance/qsa-14a-threading",
+  "phase": "prepare_and_launch",
+  "status": "planned_not_executed",
+  "source_directory": "Source/QSC",
+  "source_modules": [
+    "async.c",
+    "event.c",
+    "threadpool.c"
+  ],
+  "additional_headers": [],
+  "inventory_basis": "QSA-INF-03 work package and Source/cmake/QSCSources.cmake at source_commit; header/API inventory and individual applicability decisions pending",
+  "acceptance_dependencies": [
+    "QSA-13A",
+    "QSA-13B"
+  ],
+  "qualification_scope": [
+    "synthetic task execution, wait, completion and shutdown",
+    "documented synchronized shared-state and independent-instance schedules",
+    "memory and thread sanitizer coverage; resource lifetime and cleanup",
+    "bounded state and ownership contracts; platform diagnostics"
+  ],
+  "common_preflight": {
+    "branch": "assurance/qsa-13a-utilities",
+    "workflow": ".github/workflows/assurance-foundation-preflight.yml",
+    "status": "not_evaluated",
+    "evidence_scope": "Build infrastructure only; no component qualification claims"
+  },
+  "constraints": [
+    "No changes to production code, original tests, build settings or shared assurance catalogue",
+    "GitHub-hosted execution; public synthetic fixtures only",
+    "Record exact compiler/platform/configuration; accepted evidence must include primary artifacts",
+    "Component-specific test IDs, harnesses and applicability register required before acceptance"
+  ],
+  "results": []
+}
