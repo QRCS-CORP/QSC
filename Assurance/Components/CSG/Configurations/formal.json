@@ -60,6 +60,11 @@
       "qsa_cbmc_hcg_erase": [
         "HCG entire state cleared"
       ]
+    },
+    "target_unwindset": {
+      "QSA-CSG-CBMC-001": {
+        "qsc_memutils_secure_erase.0": 512
+      }
     }
   }
 }
