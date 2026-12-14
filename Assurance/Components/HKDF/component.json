@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "id": "HKDF",
+  "family": "SHA2",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "shared_results": "../SHA2/Results/results.json",
+  "shared_analysis": "../SHA2/Analysis/README.md"
+}

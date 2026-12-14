@@ -1,0 +1,28 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/sha2.c'
+Lines executed:99.06% of 1694
+Branches executed:100.00% of 314
+Taken at least once:76.11% of 314
+Calls executed:97.41% of 232
+
+File '/usr/lib/gcc/x86_64-linux-gnu/14/include/emmintrin.h'
+Lines executed:100.00% of 22
+No branches
+No calls
+
+File '/usr/lib/gcc/x86_64-linux-gnu/14/include/tmmintrin.h'
+Lines executed:100.00% of 4
+No branches
+No calls
+
+File '/usr/lib/gcc/x86_64-linux-gnu/14/include/smmintrin.h'
+Lines executed:100.00% of 4
+No branches
+No calls
+
+File '/usr/lib/gcc/x86_64-linux-gnu/14/include/shaintrin.h'
+Lines executed:100.00% of 6
+No branches
+No calls
+
+Creating 'coverage-sha2.gcov.json.gz'
+Lines executed:99.08% of 1730

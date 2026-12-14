@@ -1,0 +1,11 @@
+{
+  "id": "QSA-SHA2-BINSEC-512",
+  "entry": "qsa_ct_sha512",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSA-SHA2-BINSEC-512.ini",
+  "log": "QSA-SHA2-BINSEC-512.log",
+  "stats": "QSA-SHA2-BINSEC-512.toml"
+}

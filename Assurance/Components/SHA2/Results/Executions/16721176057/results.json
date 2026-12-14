@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+  "compiler": "clang",
+  "shard": "kdf",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA2/Harness/sha2_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa02-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa02-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa02-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "5",
+        "/home/runner/work/_temp/qsa02-timing/hkdf256.bin"
+      ],
+      "log": "hkdf256.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "6",
+        "/home/runner/work/_temp/qsa02-timing/hkdf384.bin"
+      ],
+      "log": "hkdf384.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "7",
+        "/home/runner/work/_temp/qsa02-timing/hkdf512.bin"
+      ],
+      "log": "hkdf512.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "8",
+        "/home/runner/work/_temp/qsa02-timing/pbmac1-256.bin"
+      ],
+      "log": "pbmac1-256.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "9",
+        "/home/runner/work/_temp/qsa02-timing/pbmac1-512.bin"
+      ],
+      "log": "pbmac1-512.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-SHA2-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25011,
+        24978
+      ],
+      "selected_statistic_class_counts": [
+        25010,
+        24809
+      ],
+      "max_abs_t": 2076.756021451861,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-1",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        524552,
+        525217
+      ],
+      "max_abs_t": 1.6349944358060415,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-5",
+      "name": "hkdf256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        517441,
+        518104
+      ],
+      "max_abs_t": 1.8984593726717855,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf256.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-6",
+      "name": "hkdf384",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        522434,
+        523087
+      ],
+      "max_abs_t": 3.2478650115538943,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf384.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-7",
+      "name": "hkdf512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        404377,
+        405036
+      ],
+      "max_abs_t": 1.3707614499654837,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf512.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-8",
+      "name": "pbmac1-256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        524552,
+        525217
+      ],
+      "max_abs_t": 2.3545272393453285,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "pbmac1-256.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-9",
+      "name": "pbmac1-512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        522538,
+        523246
+      ],
+      "max_abs_t": 1.7785848399074482,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "pbmac1-512.bin"
+    }
+  ],
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+    "cpuinfo.log": "b46a192cfa8d9b44a131239a525616f0fb64baf3d59cf0c1698b00c4fcbc9ab8",
+    "hkdf256.bin": "fb1bcc9487b4e40f1c98485cee5c6198f98ec1640f3ae03f820c76c4ff878711",
+    "hkdf256.log": "d16cd988b9acf7f37cad6186786200e5f941aeda8d8138fac264e0e63c7eb79d",
+    "hkdf384.bin": "dd8e1672648cca75853a507b6250d98897198135dc25711d3815403d6195d06a",
+    "hkdf384.log": "f36e24be2604b6ad6d3121efacb886a425f105c4eb4951d9d5c02d91e195a63d",
+    "hkdf512.bin": "33ca785b59c864e67bb8a8b33efa59321fcac558997b5482d47e990a6a728839",
+    "hkdf512.log": "34a744ab51a8138f923d13480cd2eedef9e1269838d5f0401dcbd6b6d4aef096",
+    "negative-control.bin": "89f3b44f1feafda58af8994ac2374bdbafb2ece46fd0aba0f8adc21b8dddb738",
+    "negative-control.log": "acba6d0a265e2a7af9d68f8809accba06f2e03929bab9e2ecdb5cf796ff0d84b",
+    "pbmac1-256.bin": "375f25e8141b433af5b7ac9d586a67ec312f14db6defabc472a23ed1fff91db9",
+    "pbmac1-256.log": "8f69e07854dbbe1863901adce01d9e0e8215830b54fd19f2b6e251c7b31142eb",
+    "pbmac1-512.bin": "388df19e3d2d61a5bb6fb3356b8ef5ad370716e984d7bee2381786149e5f19d1",
+    "pbmac1-512.log": "d335ef7c65a04d1a2e89d269496742abe11f59faa711a875e5e8dec471397f16",
+    "positive-control.bin": "de790749b24ce1334501ed8ccbdb29c78449f2bdf4befab4add45e7a2b552bdf",
+    "positive-control.log": "9215ee260c262b3af60c5d77d93568f36eb96c6c1f5c158008f3c85006e3dca2",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "055501ba0d713eb1a22e4b6d6c86ec09a8aab575645b2d8bd198ae2315ef1b25"
+  }
+}

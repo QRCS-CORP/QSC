@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "manifest": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/evidence-manifest.json",
+  "current_source": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "source_comparison": [
+    {
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "matched_files": {
+        "sha2.c": true,
+        "sha2.h": true,
+        "pbmac1.c": true,
+        "pbmac1.h": true,
+        "memutils.c": true,
+        "memutils.h": true,
+        "intutils.c": true,
+        "intutils.h": true,
+        "qsccommon.h": false,
+        "intrinsics.h": true
+      }
+    },
+    {
+      "source_commit": "5d85f25866f9fa08654791265f08f43f95674a53",
+      "matched_files": {
+        "sha2.c": true,
+        "sha2.h": true,
+        "pbmac1.c": true,
+        "pbmac1.h": true,
+        "memutils.c": true,
+        "memutils.h": true,
+        "intutils.c": true,
+        "intutils.h": true,
+        "qsccommon.h": false,
+        "intrinsics.h": true
+      }
+    }
+  ],
+  "historical_records": [
+    {
+      "target": "SHA2-256",
+      "session": "787624",
+      "run_id": 43321340135,
+      "vector_sets": [
+        "4148700"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/01_SHA2-256_session_787624.json"
+    },
+    {
+      "target": "SHA2-384",
+      "session": "787625",
+      "run_id": 43328100214,
+      "vector_sets": [
+        "4148701"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/02_SHA2-384_session_787625.json"
+    },
+    {
+      "target": "SHA2-512",
+      "session": "787626",
+      "run_id": 43328944584,
+      "vector_sets": [
+        "4148702"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/03_SHA2-512_session_787626.json"
+    },
+    {
+      "target": "HMAC-SHA2-256",
+      "session": "787644",
+      "run_id": 43341213710,
+      "vector_sets": [
+        "4148782",
+        "4148783"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/08_HMAC-SHA2-256_session_787644.json"
+    },
+    {
+      "target": "HMAC-SHA2-384",
+      "session": "787646",
+      "run_id": 43341894638,
+      "vector_sets": [
+        "4148786",
+        "4148787"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/09_HMAC-SHA2-384_session_787646.json"
+    },
+    {
+      "target": "HMAC-SHA2-512",
+      "session": "787648",
+      "run_id": 43342406504,
+      "vector_sets": [
+        "4148790",
+        "4148791"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/10_HMAC-SHA2-512_session_787648.json"
+    },
+    {
+      "target": "PBKDF",
+      "session": "787672",
+      "run_id": 43361501531,
+      "vector_sets": [
+        "4148920",
+        "4148921",
+        "4148922",
+        "4148923"
+      ],
+      "source_commit": "43c8aa2afe9d38c3ddf9bac0107196545981ac28",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/15_PBKDF_session_787672.json"
+    },
+    {
+      "target": "KDA-HKDF",
+      "session": "787994",
+      "run_id": 43518311133,
+      "vector_sets": [
+        "4151871",
+        "4151872",
+        "4151873",
+        "4151874",
+        "4151875",
+        "4151876",
+        "4151877",
+        "4151878",
+        "4151879"
+      ],
+      "source_commit": "5d85f25866f9fa08654791265f08f43f95674a53",
+      "server_passed": true,
+      "status": "PASS_DEMO_SAMPLE",
+      "record": "https://github.com/QRCS-CORP/QSC-ACVP/blob/eeb9c2988bc0440eaee030c0c63d4678993c3e57/Source/ACVP/docs/evidence/2026-11/sanitized_server_results/20_KDA-HKDF_session_787994.json"
+    }
+  ],
+  "disposition": "Historical manifest reports successful Demo samples. Not new sessions, certification, PBMAC1 verification, or unconditional inheritance. Complete historical adapter and toolchain reconciliation not established."
+}

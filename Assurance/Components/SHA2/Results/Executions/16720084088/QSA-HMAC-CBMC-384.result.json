@@ -1,0 +1,17 @@
+{
+  "id": "QSA-HMAC-CBMC-384",
+  "entry": "qsa_cbmc_dispose384",
+  "expected": "verified",
+  "status": "verified",
+  "exit_code": 0,
+  "log": "QSA-HMAC-CBMC-384.log",
+  "unwind": 300,
+  "unwindset": {},
+  "property_count": 6638,
+  "successful_properties": 6638,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ]
+}

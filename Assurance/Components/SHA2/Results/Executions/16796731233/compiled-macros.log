@@ -1,0 +1,1796 @@
+#define __W_EXITCODE(ret,sig) ((ret) << 8 | (sig))
+#define __SSP_STRONG__ 3
+#define __attr_access(x) __attribute__ ((__access__ x))
+#define QSC_HMAC_384_RATE 128U
+#define EMULTIHOP 72
+#define QSC_SYSTEM_OPTIMIZE_IGNORE QSC_ATTRIBUTE((optimize("O0")))
+#define _AVX512IFMAINTRIN_H_INCLUDED 
+#define __UINT_LEAST16_MAX__ 0xffff
+#define __FLT128_MAX_10_EXP__ 4932
+#define RE_DUP_MAX (0x7fff)
+#define _mm_mask_rsqrt28_sd(W,U,A,B) _mm_mask_rsqrt28_round_sd ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _mm_mask_rsqrt28_ss(W,U,A,B) _mm_mask_rsqrt28_round_ss ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __NFDBITS (8 * (int) sizeof (__fd_mask))
+#define EUSERS 87
+#define __glibc_fortify_n(f,__l,__s,__osz,...) (__glibc_safe_or_unknown_len (__l, __s, __osz) ? __ ## f ## _alias (__VA_ARGS__) : (__glibc_unsafe_len (__l, __s, __osz) ? __ ## f ## _chk_warn (__VA_ARGS__, (__osz) / (__s)) : __ ## f ## _chk (__VA_ARGS__, (__osz) / (__s))))
+#define _T_WCHAR_ 
+#define QSC_HKDF_384_KEY_SIZE 48U
+#define _IONBF 2
+#define __LDOUBLE_REDIRECTS_TO_FLOAT128_ABI 0
+#define _MM_FROUND_RAISE_EXC 0x00
+#define __CFLOAT64 _Complex _Float64
+#define EIO 5
+#define __S64_TYPE long int
+#define _PRINTF_NAN_LEN_MAX 4
+#define __FLT_MAX_EXP__ 128
+#define __SQUAD_TYPE long int
+#define __DEFINED_ptrdiff_t 
+#define __GNU_LIBRARY__ 6
+#define NL_NMAX INT_MAX
+#define __CHAR_BIT__ 8
+#define SHRT_MAX __SHRT_MAX__
+#define EREMCHG 78
+#define _SGXINTRIN_H_INCLUDED 
+#define QSC_HMAC_512_RATE 128U
+#define EDESTADDRREQ 89
+#define _mm256_maskz_mul_pch(U,A,B) _mm256_maskz_fmul_pch ((U), (A), (B))
+#define __encls_bcd(leaf,b,c,d,retval) __asm__ __volatile__("encls\n\t" : "=a" (retval) : "a" (leaf), "b" (b), "c" (c), "d" (d) : "cc")
+#define PIPE_BUF 4096
+#define __VAESINTRIN_H_INCLUDED 
+#define stderr stderr
+#define __GLIBC_PREREQ(maj,min) ((__GLIBC__ << 16) + __GLIBC_MINOR__ >= ((maj) << 16) + (min))
+#define __BFLT16_NORM_MAX__ 3.38953138925153547590470800371487867e+38BF16
+#define EMLINK 31
+#define __ORDER_LITTLE_ENDIAN__ 1234
+#define __SSE4_1__ 1
+#define _mm512_setr4_pd(e0,e1,e2,e3) _mm512_set4_pd(e3,e2,e1,e0)
+#define _MM_MALLOC_H_INCLUDED 
+#define QSC_SHA2_256_HASH_SIZE 32U
+#define __BLKCNT_T_TYPE __SYSCALL_SLONG_TYPE
+#define QSC_SYSTEM_CONDITION_RESUME(x) 
+#define __FLT32X_DECIMAL_DIG__ 17
+#define SHRT_MIN (-SHRT_MAX - 1)
+#define _IO_USER_LOCK 0x8000
+#define _mm_aesdec_si128(X,Y) (__m128i) __builtin_ia32_aesdec128 ((__v2di) (X), (__v2di) (Y))
+#define _MM_PICK_OUT_PS(X,N) _mm_insert_ps (_mm_setzero_ps (), (X), _MM_MK_INSERTPS_NDX ((N), 0, 0x0e))
+#define __DBL_MIN_EXP__ (-1021)
+#define LONG_WIDTH __WORDSIZE
+#define __PDP_ENDIAN 3412
+#define __FLOAT_WORD_ORDER __BYTE_ORDER
+#define __ASSERT_VOID_CAST (void)
+#define __DEFINED_wchar_t 
+#define __DEFINED_size_t 
+#define bool _Bool
+#define FD_SETSIZE __FD_SETSIZE
+#define __CFLOAT128 _Complex _Float128
+#define USHRT_WIDTH 16
+#define __UINT_FAST64_MAX__ 0xffffffffffffffffUL
+#define __SIG_ATOMIC_TYPE__ int
+#define _ASM_GENERIC_ERRNO_BASE_H 
+#define __DBL_MIN_10_EXP__ (-307)
+#define _RTMINTRIN_H_INCLUDED 
+#define ENOTTY 25
+#define __DISABLE_AVX512VLCD__ 
+#define __attribute_alloc_size__(params) __attribute__ ((__alloc_size__ params))
+#define _MM_FROUND_TO_POS_INF 0x02
+#define L_cuserid 9
+#define _MM_FLUSH_ZERO_MASK 0x8000
+#define _mm256_floor_ps(V) _mm256_round_ps ((V), _MM_FROUND_FLOOR)
+#define __FLT32_HAS_DENORM__ 1
+#define _AVX512BITALGINTRIN_H_INCLUDED 
+#define __UINT_FAST8_MAX__ 0xff
+#define __LEAF , __leaf__
+#define _MM_TRANSPOSE4_PS(row0,row1,row2,row3) do { __v4sf __r0 = (row0), __r1 = (row1), __r2 = (row2), __r3 = (row3); __v4sf __t0 = __builtin_ia32_unpcklps (__r0, __r1); __v4sf __t1 = __builtin_ia32_unpcklps (__r2, __r3); __v4sf __t2 = __builtin_ia32_unpckhps (__r0, __r1); __v4sf __t3 = __builtin_ia32_unpckhps (__r2, __r3); (row0) = __builtin_ia32_movlhps (__t0, __t1); (row1) = __builtin_ia32_movhlps (__t1, __t0); (row2) = __builtin_ia32_movlhps (__t2, __t3); (row3) = __builtin_ia32_movhlps (__t3, __t2); } while (0)
+#define _BITS_TYPES_LOCALE_T_H 1
+#define _LIMITS_H___ 
+#define QSC_SYSTEM_HAS_AVX 
+#define QSC_PBMAC1_512_MAC_SIZE 64ULL
+#define _WCHAR_T_DEFINED 
+#define _tile_dpbssd(dst,src1,src2) _tile_int8_dp_internal (tdpbssd, dst, src1, src2)
+#define ENOMEM 12
+#define __pic__ 2
+#define __INT_LEAST8_WIDTH__ 8
+#define __UINT_LEAST64_MAX__ 0xffffffffffffffffUL
+#define _ERRNO_H 1
+#define __stub_sigreturn 
+#define __always_inline __inline __attribute__ ((__always_inline__))
+#define __bos0(ptr) __builtin_object_size (ptr, 0)
+#define _mm256_mask_cvt_roundps_ph(A,B,C,D) _mm256_mask_cvtps_ph ((A), (B), (C), (D))
+#define WCHAR_WIDTH 32
+#define __BFLT16_MAX_EXP__ 128
+#define _BITS_STDIO2_DEC_H 1
+#define INT_FAST16_MAX (9223372036854775807L)
+#define __fortify_function __extern_always_inline __attribute_artificial__
+#define _mm512_mask_cmp_ph_mask(A,B,C,D) (__builtin_ia32_cmpph512_mask ((B), (C), (D), (A)))
+#define _LWPINTRIN_H_INCLUDED 
+#define NAME_MAX 255
+#define SCHAR_MAX __SCHAR_MAX__
+#define __UINT_LEAST8_MAX__ 0xff
+#define QSC_HMAC_256_KEY_SIZE 32U
+#define __UINTMAX_TYPE__ long unsigned int
+#define _SIDD_CMP_EQUAL_ANY 0x00
+#define __CHAR32_TYPE__ unsigned int
+#define __linux 1
+#define _X86INTRIN_H_INCLUDED 
+#define _CMP_NEQ_OQ 0x0c
+#define _CMP_NEQ_OS 0x1c
+#define ULONG_LONG_MAX (LONG_LONG_MAX * 2ULL + 1ULL)
+#define __unix 1
+#define __UINT32_MAX__ 0xffffffffU
+#define _POSIX_PIPE_BUF 512
+#define _POSIX2_EXPR_NEST_MAX 32
+#define __INT_FAST32_WIDTH__ 64
+#define _ATFILE_SOURCE 1
+#define QSC_CPLUSPLUS_ENABLED_END 
+#define __FLT128_MIN_EXP__ (-16381)
+#define __enclu_generic(leaf,b,c,d,retval) __asm__ __volatile__("enclu\n\t" : "=a" (retval), "=b" (b), "=c" (c), "=d" (d) : "a" (leaf), "b" (b), "c" (c), "d" (d) : "cc")
+#define UINT_FAST64_WIDTH 64
+#define QSC_PBMAC1_MAX_MAC_SIZE QSC_PBMAC1_512_MAC_SIZE
+#define ERESTART 85
+#define NZERO 20
+#define EISNAM 120
+#define __FD_SETSIZE 1024
+#define __f64x(x) x ##f64x
+#define EXIT_FAILURE 1
+#define _AVX512IFMAVLINTRIN_H_INCLUDED 
+#define __INT_LEAST16_WIDTH__ 16
+#define _SIZE_T_DEFINED_ 
+#define _mm256_permutexvar_ps(A,B) _mm256_permutevar8x32_ps ((B), (A))
+#define _CMP_NEQ_UQ 0x04
+#define _CMP_NEQ_US 0x14
+#define __WIFCONTINUED(status) ((status) == __W_CONTINUED)
+#define __LDBL_REDIR_NTH(name,proto) name proto __THROW
+#define __SCHAR_MAX__ 0x7f
+#define _POSIX2_CHARCLASS_NAME_MAX 14
+#define _XSAVECINTRIN_H_INCLUDED 
+#define __FLT32X_HAS_QUIET_NAN__ 1
+#define __KERNEL_STRICT_NAMES 
+#define __INT64_C(c) c ## L
+#define _mm256_cvtneps_pbh(A) (__m128bh) __builtin_ia32_cvtneps2bf16_v8sf (A)
+#define _mm_mask_scalef_sd(W,U,A,B) _mm_mask_scalef_round_sd ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __CFLOAT32 _Complex _Float32
+#define __DEC64_SUBNORMAL_MIN__ 0.000000000000001E-383DD
+#define _AVX512PFINTRIN_H_INCLUDED 
+#define _mm_maskz_cmul_round_sch(U,A,B,R) _mm_maskz_fcmul_round_sch ((U), (A), (B), (R))
+#define __SIZEOF_FLOAT128__ 16
+#define _POSIX_SOURCE 1
+#define __PRAGMA_REDEFINE_EXTNAME 1
+#define _SIDD_CMP_RANGES 0x04
+#define NDEBUG 1
+#define fwrite_unlocked(ptr,size,n,stream) (__extension__ ((__builtin_constant_p (size) && __builtin_constant_p (n) && (size_t) (size) * (size_t) (n) <= 8 && (size_t) (size) != 0) ? ({ const char *__ptr = (const char *) (ptr); FILE *__stream = (stream); size_t __cnt; for (__cnt = (size_t) (size) * (size_t) (n); __cnt > 0; --__cnt) if (putc_unlocked (*__ptr++, __stream) == EOF) break; ((size_t) (size) * (size_t) (n) - __cnt) / (size_t) (size); }) : (((__builtin_constant_p (size) && (size_t) (size) == 0) || (__builtin_constant_p (n) && (size_t) (n) == 0)) ? ((void) (ptr), (void) (stream), (void) (size), (void) (n), (size_t) 0) : fwrite_unlocked (ptr, size, n, stream))))
+#define __LONG_WIDTH__ 64
+#define _mm_test_all_zeros(M,V) _mm_testz_si128 ((M), (V))
+#define __USER_LABEL_PREFIX__ 
+#define __USE_LARGEFILE 1
+#define __glibc_macro_warning(message) __glibc_macro_warning1 (GCC warning message)
+#define _BITS_ENDIANNESS_H 1
+#define __GLIBC__ 2
+#define QSC_SPHINCSPLUS_S1S128SHAKERS 
+#define _tile_dpbsud(dst,src1,src2) _tile_int8_dp_internal (tdpbsud, dst, src1, src2)
+#define WCONTINUED 8
+#define UINT_LEAST8_WIDTH 8
+#define UINT_FAST64_MAX (__UINT64_C(18446744073709551615))
+#define _mm512_mask_exp2a23_ps(W,U,A) _mm512_mask_exp2a23_round_ps(W, U, A, _MM_FROUND_CUR_DIRECTION)
+#define _mm_aesenclast_si128(X,Y) (__m128i) __builtin_ia32_aesenclast128 ((__v2di) (X), (__v2di) (Y))
+#define _LARGEFILE64_SOURCE 1
+#define __LDBL_HAS_INFINITY__ 1
+#define _BITS_UINTN_IDENTITY_H 1
+#define _BITS_TYPESIZES_H 1
+#define _BSD_SIZE_T_DEFINED_ 
+#define _CMP_GE_OQ 0x1d
+#define _CMP_GE_OS 0x0d
+#define __RLIM_T_MATCHES_RLIM64_T 1
+#define _mm_mask_cmul_round_sch(W,U,A,B,R) _mm_mask_fcmul_round_sch ((W), (U), (A), (B), (R))
+#define __FLT_EPSILON__ 1.19209289550781250000000000000000000e-7F
+#define _AVX512VLINTRIN_H_INCLUDED 
+#define ENOLINK 67
+#define NFDBITS __NFDBITS
+#define _mm256_cmp_ph_mask(A,B,C) (__builtin_ia32_cmpph256_mask ((A), (B), (C), (-1)))
+#define _MM_MK_INSERTPS_NDX(S,D,M) (((S) << 6) | ((D) << 4) | (M))
+#define _AVX512BF16VLINTRIN_H_INCLUDED 
+#define QSC_HMAC_384_KEY_SIZE 48U
+#define RENAME_NOREPLACE (1 << 0)
+#define __SSIZE_T_TYPE __SWORD_TYPE
+#define QSC_MEMUTILS_H 
+#define __DEV_T_TYPE __UQUAD_TYPE
+#define _mm_maskz_cvtss_sd(U,A,B) _mm_maskz_cvt_roundss_sd ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _mm512_mul_round_pch(A,B,R) _mm512_fmul_round_pch ((A), (B), (R))
+#define __STDC_UTF_16__ 1
+#define __DBL_IS_IEC_60559__ 1
+#define le32toh(x) __uint32_identity (x)
+#define __GCC_ATOMIC_LLONG_LOCK_FREE 2
+#define __DEC32_MAX__ 9.999999E96DF
+#define __GLIBC_USE_IEC_60559_BFP_EXT 1
+#define QSC_SYSTEM_SOCKETS_BERKELEY 
+#define __WIFSIGNALED(status) (((signed char) (((status) & 0x7f) + 1) >> 1) > 0)
+#define _mm512_cmul_round_pch(A,B,R) _mm512_fcmul_round_pch ((A), (B), (R))
+#define _POSIX_NAME_MAX 14
+#define _mm256_mask_cmp_ph_mask(A,B,C,D) (__builtin_ia32_cmpph256_mask ((B), (C), (D), (A)))
+#define __SIZEOF_SHORT__ 2
+#define _XABORT_NESTED (1 << 5)
+#define __FLT64X_DENORM_MIN__ 3.64519953188247460252840593361941982e-4951F64x
+#define __FLT32X_HAS_INFINITY__ 1
+#define UINT32_WIDTH 32
+#define __GLIBC_USE_DEPRECATED_GETS 0
+#define __INT_WIDTH__ 32
+#define __SIZE_WIDTH__ 64
+#define __STDC_IEC_559__ 1
+#define __STDC_ISO_10646__ 201706L
+#define __PTRDIFF_WIDTH__ 64
+#define __attribute_format_arg__(x) __attribute__ ((__format_arg__ (x)))
+#define _tile_stored(dst,base,stride) _tile_stored_internal (dst, base, stride)
+#define __DECIMAL_DIG__ 21
+#define __NTHNL(fct) __attribute__ ((__nothrow__)) fct
+#define __USE_FORTIFY_LEVEL 3
+#define __enclu_bc(leaf,b,c,retval) __asm__ __volatile__("enclu\n\t" : "=a" (retval) : "a" (leaf), "b" (b), "c" (c) : "cc")
+#define __FLT64_EPSILON__ 2.22044604925031308084726333618164062e-16F64
+#define _DYNAMIC_STACK_SIZE_SOURCE 1
+#define __DBL_DIG__ 15
+#define _LARGEFILE_SOURCE 1
+#define MAX_INPUT 255
+#define __FLT64_MIN_EXP__ (-1021)
+#define ESTALE 116
+#define __attribute_warn_unused_result__ __attribute__ ((__warn_unused_result__))
+#define _WCHAR_T_DEFINED_ 
+#define __HAVE_FLOAT64X_LONG_DOUBLE 1
+#define _POSIX_LOGIN_NAME_MAX 9
+#define _CMP_EQ_UQ 0x08
+#define _MM_ROUND_MASK 0x6000
+#define DELAYTIMER_MAX 2147483647
+#define __LDBL_HAS_QUIET_NAN__ 1
+#define INT64_C(c) c ## L
+#define QSC_HQC_S1N2321 
+#define __THROW __attribute__ ((__nothrow__ __LEAF))
+#define htobe32(x) __bswap_32 (x)
+#define __LDBL_MANT_DIG__ 64
+#define ___int_wchar_t_h 
+#define WIFCONTINUED(status) __WIFCONTINUED (status)
+#define __GNUC__ 14
+#define __SYSCALL_ULONG_TYPE __ULONGWORD_TYPE
+#define __MMX__ 1
+#define __OFF64_T_TYPE __SQUAD_TYPE
+#define _CETINTRIN_H_INCLUDED 
+#define EBADMSG 74
+#define _mm256_maskz_cvt_roundps_ph(A,B,C) _mm256_maskz_cvtps_ph ((A), (B), (C))
+#define INT8_WIDTH 8
+#define _PKUINTRIN_H_INCLUDED 
+#define __BIGGEST_ALIGNMENT__ 32
+#define PTRDIFF_MIN (-9223372036854775807L-1)
+#define LONG_MAX __LONG_MAX__
+#define __returns_nonnull __attribute__ ((__returns_nonnull__))
+#define _POSIX_THREAD_DESTRUCTOR_ITERATIONS 4
+#define __FLT64_MAX_10_EXP__ 308
+#define __ASMNAME(cname) __ASMNAME2 (__USER_LABEL_PREFIX__, cname)
+#define HOST_NAME_MAX 64
+#define QSC_CPLUSPLUS_ENABLED_START 
+#define _rotwl(a,b) __rolw((a), (b))
+#define _rotwr(a,b) __rorw((a), (b))
+#define WTERMSIG(status) __WTERMSIG (status)
+#define _MM_FROUND_TO_NEAREST_INT 0x00
+#define _mm_mask_cmul_pch(W,U,A,B) _mm_mask_fcmul_pch ((W), (U), (A), (B))
+#define EXIT_SUCCESS 0
+#define QSC_HKDF_512_KEY_SIZE 64U
+#define UINTMAX_WIDTH 64
+#define UINT_LEAST8_MAX (255)
+#define _POSIX_SIGQUEUE_MAX 32
+#define __INT_FAST32_MAX__ 0x7fffffffffffffffL
+#define QSC_DILITHIUM_S5P87 
+#define __SIZEOF_PTHREAD_MUTEX_T 40
+#define __GLIBC_USE_IEC_60559_FUNCS_EXT 1
+#define _AVXNECONVERTINTRIN_H_INCLUDED 
+#define __USE_POSIX199506 1
+#define __SSE4_2__ 1
+#define _MM_MASK_INEXACT 0x1000
+#define _FEATURES_H 1
+#define NL_LANGMAX _POSIX2_LINE_MAX
+#define __lldiv_t_defined 1
+#define __DADDR_T_TYPE __S32_TYPE
+#define __INTPTR_WIDTH__ 64
+#define __FLT64X_HAS_INFINITY__ 1
+#define EPIPE 32
+#define __UINT_LEAST32_MAX__ 0xffffffffU
+#define QSC_SYSTEM_COMPILER_GCC 
+#define LONG_MIN (-LONG_MAX - 1L)
+#define QSC_ASSERT(expr) ((void)0)
+#define _PRFCHWINTRIN_H_INCLUDED 
+#define __USE_XOPEN2K 1
+#define __LDBL_HAS_DENORM__ 1
+#define __UINT_LEAST8_TYPE__ unsigned char
+#define _GCC_WRAP_STDINT_H 
+#define __DEC32_MIN__ 1E-95DF
+#define EBFONT 59
+#define _bit_scan_forward(a) __bsfd(a)
+#define __DBL_MAX_EXP__ 1024
+#define __WCHAR_WIDTH__ 32
+#define __FLT64_MAX__ 1.79769313486231570814527423731704357e+308F64
+#define _rdtsc() __rdtsc()
+#define QSC_SIZE_MAX UINT64_MAX
+#define __FLT16_DECIMAL_DIG__ 5
+#define EREMOTEIO 121
+#define __SSE2_MATH__ 1
+#define __ATOMIC_HLE_RELEASE 131072
+#define __FSFILCNT_T_TYPE __SYSCALL_ULONG_TYPE
+#define __PTRDIFF_MAX__ 0x7fffffffffffffffL
+#define ETOOMANYREFS 109
+#define _CLDEMOTE_H_INCLUDED 
+#define _POSIX_TZNAME_MAX 6
+#define _POSIX_SSIZE_MAX 32767
+#define _mm_floor_pd(V) _mm_round_pd((V), _MM_FROUND_FLOOR)
+#define __USECONDS_T_TYPE __U32_TYPE
+#define __OFF_T_TYPE __SYSCALL_SLONG_TYPE
+#define __AVX__ 1
+#define __ATOMIC_HLE_ACQUIRE 65536
+#define _T_WCHAR 
+#define LLONG_WIDTH 64
+#define _MM_FROUND_CUR_DIRECTION 0x04
+#define INT_LEAST32_WIDTH 32
+#define _mm_floor_sd(D,V) _mm_round_sd ((D), (V), _MM_FROUND_FLOOR)
+#define _tile_dpfp16ps(dst,src1,src2) _tile_dpfp16ps_internal (dst,src1,src2)
+#define __BFLT16_HAS_INFINITY__ 1
+#define __SIZEOF_WINT_T__ 4
+#define _mm512_cmul_pch(A,B) _mm512_fcmul_pch ((A), (B))
+#define __f32x(x) x ##f32x
+#define ENOTNAM 118
+#define __LONG_LONG_WIDTH__ 64
+#define _STDIO_H 1
+#define WINT_MAX (4294967295u)
+#define _BITS_POSIX2_LIM_H 1
+#define UINTPTR_MAX (18446744073709551615UL)
+#define _MMINTRIN_H_INCLUDED 
+#define _tile_stream_loadd(dst,base,stride) _tile_stream_loadd_internal (dst, base, stride)
+#define __LDBL_REDIR2_DECL(name) 
+#define QSC_SYSTEM_IS_LITTLE_ENDIAN 
+#define __USE_GNU 1
+#define __INT_LEAST64_TYPE__ long int
+#define QSC_SYSTEM_ARCH_IX86_64 
+#define __FLT_MIN_EXP__ (-125)
+#define WEXITED 4
+#define QSC_EDDSA_S1EC25519 
+#define INT64_MAX (__INT64_C(9223372036854775807))
+#define QSC_HAVE_EXPLICIT_BZERO 1
+#define alloca(size) __builtin_alloca (size)
+#define __attribute_copy__(arg) __attribute__ ((__copy__ (arg)))
+#define __THROWNL __attribute__ ((__nothrow__))
+#define __HAVE_DISTINCT_FLOAT16 __HAVE_FLOAT16
+#define __extern_always_inline extern __always_inline __attribute__ ((__gnu_inline__))
+#define _MM_FROUND_NEARBYINT (_MM_FROUND_CUR_DIRECTION | _MM_FROUND_NO_EXC)
+#define __FLT64X_HAS_QUIET_NAN__ 1
+#define __INT_FAST64_TYPE__ long int
+#define __BFLT16_MAX__ 3.38953138925153547590470800371487867e+38BF16
+#define _mm512_mask_mul_round_pch(W,U,A,B,R) _mm512_mask_fmul_round_pch ((W), (U), (A), (B), (R))
+#define __BFLT16_HAS_DENORM__ 1
+#define __struct_FILE_defined 1
+#define _ANSI_STDDEF_H 
+#define WINT_MIN (0u)
+#define QSC_ECDSA_S1P256 
+#define __key_t_defined 
+#define __encls_c(leaf,c,retval) __asm__ __volatile__("encls\n\t" : "=a" (retval) : "a" (leaf), "c" (c) : "cc")
+#define __FLT16_DENORM_MIN__ 5.96046447753906250000000000000000000e-8F16
+#define _lrotl(a,b) __rolq((a), (b))
+#define _mm512_mask_cmp_round_ph_mask(A,B,C,D,E) (__builtin_ia32_cmpph512_mask_round ((B), (C), (D), (A), (E)))
+#define _lrotr(a,b) __rorq((a), (b))
+#define SIG_ATOMIC_WIDTH 32
+#define QSC_HMAC_384_MAC_SIZE 48U
+#define __SIZE_TYPE__ long unsigned int
+#define __USE_XOPEN2KXSI 1
+#define __HAVE_DISTINCT_FLOAT64 0
+#define __LP64__ 1
+#define __HAVE_FLOAT32X 1
+#define ENETRESET 102
+#define _tile_cmmimfp16ps(src1_dst,src2,src3) _tile_cmmimfp16ps_internal (src1_dst, src2, src3)
+#define __FLT32X_EPSILON__ 2.22044604925031308084726333618164062e-16F32x
+#define __USE_UNIX98 1
+#define WINT_WIDTH 32
+#define __LEAF_ATTR __attribute__ ((__leaf__))
+#define __DECIMAL_BID_FORMAT__ 1
+#define __RLIM64_T_TYPE __UQUAD_TYPE
+#define _mm_test_mix_ones_zeros(M,V) _mm_testnzc_si128 ((M), (V))
+#define __GLIBC_USE_ISOC2X 1
+#define CHAR_MAX SCHAR_MAX
+#define SEEK_DATA 3
+#define SIZE_WIDTH __WORDSIZE
+#define _MM_GET_DENORMALS_ZERO_MODE() (_mm_getcsr() & _MM_DENORMALS_ZERO_MASK)
+#define QSC_SYSTEM_HAS_SSSE3 
+#define _bswap64(a) __bswapq(a)
+#define __va_arg_pack_len() __builtin_va_arg_pack_len ()
+#define __FDS_BITS(set) ((set)->fds_bits)
+#define QSC_PBMAC1_256_MAC_SIZE 32ULL
+#define LONG_BIT 64
+#define __FLT16_MIN_10_EXP__ (-4)
+#define __FLT128_MAX__ 1.18973149535723176508575932662800702e+4932F128
+#define _FMA4INTRIN_H_INCLUDED 
+#define __REGISTER_PREFIX__ 
+#define __UINT16_MAX__ 0xffff
+#define EIDRM 43
+#define _MM_MASK_MASK 0x1f80
+#define ECOMM 70
+#define _mm512_mask_rsqrt28_pd(W,U,A) _mm512_mask_rsqrt28_round_pd(W, U, A, _MM_FROUND_CUR_DIRECTION)
+#define _mm512_mask_rsqrt28_ps(W,U,A) _mm512_mask_rsqrt28_round_ps(W, U, A, _MM_FROUND_CUR_DIRECTION)
+#define QSC_PRAGMA_STR(x) _Pragma(#x)
+#define __attr_dealloc_free __attr_dealloc (__builtin_free, 1)
+#define __USE_POSIX2 1
+#define _MM_EXCEPT_DIV_ZERO 0x0004
+#define _mm_maskz_rcp28_sd(U,A,B) _mm_maskz_rcp28_round_sd ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __REDIRECT_LDBL(name,proto,alias) __REDIRECT (name, proto, alias)
+#define _AMXCOMPLEXINTRIN_H_INCLUDED 
+#define __INT_LEAST32_WIDTH__ 32
+#define CHAR_MIN SCHAR_MIN
+#define _POSIX_FD_SETSIZE _POSIX_OPEN_MAX
+#define __VERSION__ "14.2.0"
+#define __IOV_MAX 1024
+#define QSC_SHA2_512_RATE 128U
+#define __UINT64_C(c) c ## UL
+#define QSC_TLS_SECURITY_CLASS_5 
+#define RENAME_WHITEOUT (1 << 2)
+#define __dev_t_defined 
+#define _STDC_PREDEF_H 1
+#define _AVX512VPOPCNTDQVLINTRIN_H_INCLUDED 
+#define _mm_rsqrt28_sd(A,B) __builtin_ia32_rsqrt28sd_round(B, A, _MM_FROUND_CUR_DIRECTION)
+#define __INT_WCHAR_T_H 
+#define _mm_rsqrt28_ss(A,B) __builtin_ia32_rsqrt28ss_round(B, A, _MM_FROUND_CUR_DIRECTION)
+#define __INT_LEAST32_MAX__ 0x7fffffff
+#define __GCC_ATOMIC_INT_LOCK_FREE 2
+#define _LP64 1
+#define _SIDD_SBYTE_OPS 0x02
+#define __FLT128_MAX_EXP__ 16384
+#define ENOTDIR 20
+#define _AVX512ERINTRIN_H_INCLUDED 
+#define QSC_MEMUTILS_MEMORY_FENCE() __asm__ __volatile__ ("" ::: "memory")
+#define __GNUC_WIDE_EXECUTION_CHARSET_NAME "UTF-32LE"
+#define _tile_dpbf16ps(dst,src1,src2) _tile_dpbf16ps_internal (dst, src1, src2)
+#define _POSIX_STREAM_MAX 8
+#define __FLT32_MANT_DIG__ 24
+#define __enclu_eenter(leaf,b,c,retval) __asm__ __volatile__("enclu\n\t" : "=a" (retval), "=c" (c) : "a" (leaf), "b" (b), "c" (c) : "cc")
+#define __attribute_maybe_unused__ __attribute__ ((__unused__))
+#define __SIZE_T__ 
+#define __stub_gtty 
+#define EFAULT 14
+#define _XOPMMINTRIN_H_INCLUDED 
+#define __attribute_deprecated_msg__(msg) __attribute__ ((__deprecated__ (msg)))
+#define _MM_FROUND_NINT (_MM_FROUND_TO_NEAREST_INT | _MM_FROUND_RAISE_EXC)
+#define __STDC_IEC_60559_COMPLEX__ 201404L
+#define __FLT64_NORM_MAX__ 1.79769313486231570814527423731704357e+308F64
+#define _SIDD_MOST_SIGNIFICANT 0x40
+#define __wur __attribute_warn_unused_result__
+#define NL_TEXTMAX INT_MAX
+#define ELOOP 40
+#define __BFLT16_MIN__ 1.17549435082228750796873653722224568e-38BF16
+#define __FLT128_HAS_DENORM__ 1
+#define NL_MSGMAX INT_MAX
+#define _tile_cmmrlfp16ps(src1_dst,src2,src3) _tile_cmmrlfp16ps_internal (src1_dst, src2, src3)
+#define __off64_t_defined 
+#define __INT32_C(c) c
+#define __DEC64_EPSILON__ 1E-15DD
+#define __ORDER_PDP_ENDIAN__ 3412
+#define _SYS_SIZE_T_H 
+#define _ISOC95_SOURCE 1
+#define EL2HLT 51
+#define QSC_SYSTEM_HAS_SSE41 
+#define QSC_SYSTEM_HAS_SSE42 
+#define BYTE_ORDER __BYTE_ORDER
+#define QSC_ALIGN(x) __attribute__((aligned(x)))
+#define __have_pthread_attr_t 1
+#define UINT64_MAX (__UINT64_C(18446744073709551615))
+#define _SHAINTRIN_H_INCLUDED 
+#define htole32(x) __uint32_identity (x)
+#define __FLT16_MIN__ 6.10351562500000000000000000000000000e-5F16
+#define __SYSCALL_SLONG_TYPE __SLONGWORD_TYPE
+#define EINVAL 22
+#define WSTOPSIG(status) __WSTOPSIG (status)
+#define __UINT_LEAST16_TYPE__ short unsigned int
+#define __WIFEXITED(status) (__WTERMSIG(status) == 0)
+#define RAND_MAX 2147483647
+#define unix 1
+#define _mm_dpwssd_epi32(A,B,C) ((__m128i) __builtin_ia32_vpdpwssd_v4si ((__v4si) (A), (__v4si) (B), (__v4si) (C)))
+#define BC_BASE_MAX _POSIX2_BC_BASE_MAX
+#define UINT16_WIDTH 16
+#define __INT16_MAX__ 0x7fff
+#define _MM_SET_DENORMALS_ZERO_MODE(mode) _mm_setcsr ((_mm_getcsr () & ~_MM_DENORMALS_ZERO_MASK) | (mode))
+#define EKEYREJECTED 129
+#define _BSD_SIZE_T_ 
+#define __enclv_generic(leaf,b,c,d,retval) __asm__ __volatile__("enclv\n\t" : "=a" (retval), "=b" (b), "=c" (b), "=d" (d) : "a" (leaf), "b" (b), "c" (c), "d" (d) : "cc")
+#define __UINT64_MAX__ 0xffffffffffffffffUL
+#define RENAME_EXCHANGE (1 << 1)
+#define __FLT_IS_IEC_60559__ 1
+#define _mm256_dpbusds_epi32(A,B,C) ((__m256i) __builtin_ia32_vpdpbusds_v8si ((__v8si) (A), (__v8si) (B), (__v8si) (C)))
+#define _POSIX_QLIMIT 1
+#define __HAVE_DISTINCT_FLOAT128 1
+#define _mm_maskz_mul_pch(U,A,B) _mm_maskz_fmul_pch ((U), (A), (B))
+#define __TIME_T_TYPE __SYSCALL_SLONG_TYPE
+#define __warnattr(msg) __attribute__((__warning__ (msg)))
+#define _WBNOINVDINTRIN_H_INCLUDED 
+#define _LZCNTINTRIN_H_INCLUDED 
+#define IOV_MAX __IOV_MAX
+#define __BFLT16_HAS_QUIET_NAN__ 1
+#define __LDBL_EPSILON__ 1.08420217248550443400745280086994171e-19L
+#define INTPTR_MAX (9223372036854775807L)
+#define __UINTMAX_C(c) c ## UL
+#define _SIDD_CMP_EQUAL_ORDERED 0x0c
+#define _POSIX_C_SOURCE 200809L
+#define PTHREAD_STACK_MIN __sysconf (__SC_THREAD_STACK_MIN_VALUE)
+#define __FLT16_DIG__ 3
+#define __SSE_MATH__ 1
+#define ENAVAIL 119
+#define __k8 1
+#define __LDBL_REDIR(name,proto) name proto
+#define ECONNRESET 104
+#define _mm256_dpbusd_epi32(A,B,C) ((__m256i) __builtin_ia32_vpdpbusd_v8si ((__v8si) (A), (__v8si) (B), (__v8si) (C)))
+#define QSC_PBMAC1_MAX_KEY_SIZE 64ULL
+#define WCHAR_MIN __WCHAR_MIN
+#define __blksize_t_defined 
+#define _CMP_UNORD_Q 0x03
+#define EMFILE 24
+#define INT_LEAST64_MAX (__INT64_C(9223372036854775807))
+#define __GCC_ATOMIC_WCHAR_T_LOCK_FREE 2
+#define __bswap_constant_16(x) ((__uint16_t) ((((x) >> 8) & 0xff) | (((x) & 0xff) << 8)))
+#define __enclv_bc(leaf,b,c,retval) __asm__ __volatile__("enclv\n\t" : "=a" (retval) : "a" (leaf), "b" (b), "c" (c) : "cc")
+#define __RAOINTINTRIN_H_INCLUDED 
+#define _BITS_WCHAR_H 1
+#define __enclv_cd(leaf,c,d,retval) __asm__ __volatile__("enclv\n\t" : "=a" (retval) : "a" (leaf), "c" (c), "d" (d) : "cc")
+#define __bswap_constant_32(x) ((((x) & 0xff000000u) >> 24) | (((x) & 0x00ff0000u) >> 8) | (((x) & 0x0000ff00u) << 8) | (((x) & 0x000000ffu) << 24))
+#define __FLT_EVAL_METHOD_TS_18661_3__ 0
+#define _MM_CMPINT_EQ 0x0
+#define _XOPEN_SOURCE_EXTENDED 1
+#define __ELF__ 1
+#define __CFLOAT32X _Complex _Float32x
+#define INT8_C(c) c
+#define __SIZEOF_LONG__ 8
+#define ENOMEDIUM 123
+#define __attribute_artificial__ __attribute__ ((__artificial__))
+#define __USE_MISC 1
+#define EBUSY 16
+#define _MM_CMPINT_GE 0x5
+#define _MM_CMPINT_GT 0x6
+#define QSC_SYSTEM_MAX_NAME 260ULL
+#define __uid_t_defined 
+#define __bswap_constant_64(x) ((((x) & 0xff00000000000000ull) >> 56) | (((x) & 0x00ff000000000000ull) >> 40) | (((x) & 0x0000ff0000000000ull) >> 24) | (((x) & 0x000000ff00000000ull) >> 8) | (((x) & 0x00000000ff000000ull) << 8) | (((x) & 0x0000000000ff0000ull) << 24) | (((x) & 0x000000000000ff00ull) << 40) | (((x) & 0x00000000000000ffull) << 56))
+#define __FLT32X_MIN_EXP__ (-1021)
+#define __DEC32_SUBNORMAL_MIN__ 0.000001E-95DF
+#define __INT_FAST16_MAX__ 0x7fffffffffffffffL
+#define __timer_t_defined 1
+#define __WCLONE 0x80000000
+#define _BITS_SELECT_DECL_H 1
+#define __WCHAR_MIN __WCHAR_MIN__
+#define __FLT64_DIG__ 15
+#define EROFS 30
+#define _POSIX2_LINE_MAX 2048
+#define _CMP_EQ_OQ 0x00
+#define _X86GPRINTRIN_H_INCLUDED 
+#define _tile_dpbusd(dst,src1,src2) _tile_int8_dp_internal (tdpbusd, dst, src1, src2)
+#define _PRFCHIINTRIN_H_INCLUDED 
+#define _MM_EXCEPT_INEXACT 0x0020
+#define _MM_CMPINT_LE 0x2
+#define INT32_C(c) c
+#define _MM_CMPINT_LT 0x1
+#define _CLZEROINTRIN_H_INCLUDED 
+#define _mm_mask_cmp_ph_mask(A,B,C,D) (__builtin_ia32_cmpph128_mask ((B), (C), (D), (A)))
+#define __glibc_c99_flexarr_available 1
+#define __LONG_MAX__ 0x7fffffffffffffffL
+#define __WCHAR_T__ 
+#define __DEC128_SUBNORMAL_MIN__ 0.000000000000000000000000000000001E-6143DL
+#define ELIBACC 79
+#define __glibc_objsize0(__o) __builtin_dynamic_object_size (__o, 0)
+#define __GNUC_EXECUTION_CHARSET_NAME "UTF-8"
+#define _mm_mask_cvtss_sd(W,U,A,B) _mm_mask_cvt_roundss_sd ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _tile_dpbuud(dst,src1,src2) _tile_int8_dp_internal (tdpbuud, dst, src1, src2)
+#define _MM_CMPINT_NE 0x4
+#define _BITS_PTHREADTYPES_COMMON_H 1
+#define __UINT_FAST16_TYPE__ long unsigned int
+#define __DEC64_MAX__ 9.999999999999999E384DD
+#define _SIDD_UWORD_OPS 0x01
+#define _XSAVESINTRIN_H_INCLUDED 
+#define EXPR_NEST_MAX _POSIX2_EXPR_NEST_MAX
+#define _STRINGS_H 1
+#define _VA_LIST_DEFINED 
+#define __BLKSIZE_T_TYPE __SYSCALL_SLONG_TYPE
+#define _CMP_EQ_US 0x18
+#define __INT_LEAST16_MAX__ 0x7fff
+#define __DEC64_MANT_DIG__ 16
+#define UINT64_WIDTH 64
+#define __INT64_MAX__ 0x7fffffffffffffffL
+#define _BITS_ENDIAN_H 1
+#define EDEADLK 35
+#define __SEG_GS 1
+#define __FLT32_DENORM_MIN__ 1.40129846432481707092372958328991613e-45F32
+#define __SSE3__ 1
+#define _mm_broadcastsd_pd(X) _mm_movedup_pd(X)
+#define __SIG_ATOMIC_WIDTH__ 32
+#define __UINT8_C(c) c
+#define htole16(x) __uint16_identity (x)
+#define __INT16_TYPE__ short int
+#define __FLT128_MIN__ 3.36210314311209350626267781732175260e-4932F128
+#define _AVX2INTRIN_H_INCLUDED 
+#define EACCES 13
+#define QSC_SYSTEM_POSIX_MLOCK 
+#define _CMPCCXADDINTRIN_H_INCLUDED 
+#define _mm_cmul_pch(A,B) _mm_fcmul_pch ((A), (B))
+#define __INTPTR_MAX__ 0x7fffffffffffffffL
+#define _tile_zero_internal(dst) __asm__ volatile ("tilezero\t%%tmm"#dst ::)
+#define linux 1
+#define ENXIO 6
+#define _XOPEN_IOV_MAX _POSIX_UIO_MAXIOV
+#define ____FILE_defined 1
+#define _mm_maskz_cmul_sch(U,A,B) _mm_maskz_fcmul_sch ((U), (A), (B))
+#define QSC_SYSTEM_AVX_INTRINSICS 
+#define PDP_ENDIAN __PDP_ENDIAN
+#define htole64(x) __uint64_identity (x)
+#define _MM256_REDUCE_OPERATOR_MAX_MIN_EP16(op) __m128i __T1 = _mm256_extracti128_si256 (__V, 0); __m128i __T2 = _mm256_extracti128_si256 (__V, 1); __m128i __T3 = _mm_ ##op (__T1, __T2); __m128i __T4 = (__m128i)__builtin_shufflevector ((__v8hi)__T3, (__v8hi)__T3, 4, 5, 6, 7, 4, 5, 6, 7); __m128i __T5 = _mm_ ##op (__T3, __T4); __m128i __T6 = (__m128i)__builtin_shufflevector ((__v8hi)__T5, (__v8hi)__T5, 2, 3, 2, 3, 4, 5, 6, 7); __m128i __T7 = _mm_ ##op (__T5, __T6); __m128i __T8 = (__m128i)__builtin_shufflevector ((__v8hi)__T7, (__v8hi)__T7, 1, 1, 2, 3, 4, 5, 6, 7); __v8hi __T9 = (__v8hi)_mm_ ##op (__T7, __T8); return __T9[0]
+#define _XTESTINTRIN_H_INCLUDED 
+#define __bool_true_false_are_defined 1
+#define _mm_dpbusd_epi32(A,B,C) ((__m128i) __builtin_ia32_vpdpbusd_v4si ((__v4si) (A), (__v4si) (B), (__v4si) (C)))
+#define __FLT32_MIN_10_EXP__ (-37)
+#define __FLT32X_DIG__ 15
+#define __UINT16_C(c) c
+#define __KERNEL_OLD_TIMEVAL_MATCHES_TIMEVAL64 1
+#define __WORDSIZE 64
+#define INT64_MIN (-__INT64_C(9223372036854775807)-1)
+#define ENAMETOOLONG 36
+#define __UINTMAX_MAX__ 0xffffffffffffffffUL
+#define __DBL_HAS_QUIET_NAN__ 1
+#define BOOL_WIDTH 1
+#define __FLT64X_MAX__ 1.18973149535723176502126385303097021e+4932F64x
+#define __FLT16_HAS_INFINITY__ 1
+#define _BITS_BYTESWAP_H 1
+#define _CMP_NLT_UQ 0x15
+#define UINT_WIDTH 32
+#define __code_model_small__ 1
+#define __RLIM_T_TYPE __SYSCALL_ULONG_TYPE
+#define QSC_INTRINSICS_H 
+#define le64toh(x) __uint64_identity (x)
+#define _ADXINTRIN_H_INCLUDED 
+#define _MM_REDUCE_OPERATOR_BASIC_EPI16(op) __v8hi __T1 = (__v8hi)__W; __v8hi __T2 = __builtin_shufflevector (__T1, __T1, 4, 5, 6, 7, 4, 5, 6, 7); __v8hi __T3 = __T1 op __T2; __v8hi __T4 = __builtin_shufflevector (__T3, __T3, 2, 3, 2, 3, 4, 5, 6, 7); __v8hi __T5 = __T3 op __T4; __v8hi __T6 = __builtin_shufflevector (__T5, __T5, 1, 1, 2, 3, 4, 5, 6, 7); __v8hi __T7 = __T5 op __T6; return __T7[0]
+#define __FLT16_MANT_DIG__ 11
+#define ESOCKTNOSUPPORT 94
+#define __INTPTR_TYPE__ long int
+#define __WCHAR_TYPE__ int
+#define __SIZEOF_FLOAT__ 4
+#define __SLONGWORD_TYPE long int
+#define _ENQCMDINTRIN_H_INCLUDED 
+#define _mm_mul_sch(A,B) _mm_fmul_sch ((A), (B))
+#define _mm_mask_mul_pch(W,U,A,B) _mm_mask_fmul_pch ((W), (U), (A), (B))
+#define __DEC64_MIN_EXP__ (-382)
+#define __stub_chflags 
+#define __FLT32_DECIMAL_DIG__ 9
+#define QSC_ECDH_S1P256 
+#define __USE_POSIX 1
+#define __INT_FAST64_MAX__ 0x7fffffffffffffffL
+#define INT_LEAST16_WIDTH 16
+#define QSC_SYSTEM_HAS_SSE2 
+#define QSC_SYSTEM_HAS_SSE3 
+#define BUFSIZ 8192
+#define _AVX512VP2INTERSECTINTRIN_H_INCLUDED 
+#define _mm256_cmul_pch(A,B) _mm256_fcmul_pch ((A), (B))
+#define __FLT_MAX_10_EXP__ 38
+#define _mm_maskz_rcp28_ss(U,A,B) _mm_maskz_rcp28_round_ss ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _WCHAR_T_DECLARED 
+#define _MM_FROUND_FLOOR (_MM_FROUND_TO_NEG_INF | _MM_FROUND_RAISE_EXC)
+#define __feof_unlocked_body(_fp) (((_fp)->_flags & _IO_EOF_SEEN) != 0)
+#define WNOWAIT 0x01000000
+#define __SIZE_T 
+#define __amd64__ 1
+#define _mm256_madd52hi_epu64(A,B,C) ((__m256i) __builtin_ia32_vpmadd52huq256 ((__v4di) (A), (__v4di) (B), (__v4di) (C)))
+#define __S16_TYPE short int
+#define __bos(ptr) __builtin_object_size (ptr, __USE_FORTIFY_LEVEL > 1)
+#define EPROTONOSUPPORT 93
+#define UINT_MAX (INT_MAX * 2U + 1U)
+#define EFBIG 27
+#define _tile_cmmimfp16ps_internal(src1_dst,src2,src3) __asm__ volatile ("{tcmmimfp16ps\t%%tmm"#src3", %%tmm"#src2", %%tmm"#src1_dst"|tcmmimfp16ps\t%%tmm"#src1_dst", %%tmm"#src2", %%tmm"#src3"}" ::)
+#define __USE_LARGEFILE64 1
+#define _mm512_mask_cmul_pch(W,U,A,B) _mm512_mask_fcmul_pch ((W), (U), (A), (B))
+#define __FLT16_HAS_QUIET_NAN__ 1
+#define FILENAME_MAX 4096
+#define __gid_t_defined 
+#define __ptr_t void *
+#define __DBL_MANT_DIG__ 53
+#define __TIMER_T_TYPE void *
+#define __BFLT16_MANT_DIG__ 8
+#define __INT_LEAST64_MAX__ 0x7fffffffffffffffL
+#define __clock_t_defined 1
+#define _POSIX_SEM_VALUE_MAX 32767
+#define _AVX512BF16INTRIN_H_INCLUDED 
+#define __glibc_clang_prereq(maj,min) 0
+#define __GLIBC_MINOR__ 39
+#define __DEC64_MIN__ 1E-383DD
+#define __UINT_LEAST32_TYPE__ unsigned int
+#define _SM4INTRIN_H_INCLUDED 
+#define __SSE__ 1
+#define __sigset_t_defined 1
+#define _rdtscp(a) __rdtscp(a)
+#define __LDBL_MIN_EXP__ (-16381)
+#define _MM_CMPINT_NLE 0x6
+#define __DBL_MIN__ ((double)2.22507385850720138309023271733240406e-308L)
+#define _MM_CMPINT_NLT 0x5
+#define __BIT_TYPES_DEFINED__ 1
+#define _mm256_madd52lo_epu64(A,B,C) ((__m256i) __builtin_ia32_vpmadd52luq256 ((__v4di) (A), (__v4di) (B), (__v4di) (C)))
+#define stdout stdout
+#define _AVX512VLBWINTRIN_H_INCLUDED 
+#define NL_SETMAX INT_MAX
+#define __WINT_WIDTH__ 32
+#define INTPTR_WIDTH __WORDSIZE
+#define __INT_LEAST8_MAX__ 0x7f
+#define __FLT32X_MAX_10_EXP__ 308
+#define ____mbstate_t_defined 1
+#define __stub_stty 
+#define _mm_madd52hi_epu64(A,B,C) ((__m128i) __builtin_ia32_vpmadd52huq128 ((__v2di) (A), (__v2di) (B), (__v2di) (C)))
+#define __OFF_T_MATCHES_OFF64_T 1
+#define __FLT64X_IS_IEC_60559__ 1
+#define EMSGSIZE 90
+#define __FLT32_MIN_EXP__ (-125)
+#define __HAVE_FLOAT128_UNLIKE_LDBL (__HAVE_DISTINCT_FLOAT128 && __LDBL_MANT_DIG__ != 113)
+#define _SIZET_ 
+#define _BITS_STDINT_INTN_H 1
+#define _MM_DENORMALS_ZERO_ON 0x0040
+#define __FLT64_MAX_EXP__ 1024
+#define __cookie_io_functions_t_defined 1
+#define _tile_cmmrlfp16ps_internal(src1_dst,src2,src3) __asm__ volatile ("{tcmmrlfp16ps\t%%tmm"#src3", %%tmm"#src2", %%tmm"#src1_dst"|tcmmrlfp16ps\t%%tmm"#src1_dst", %%tmm"#src2", %%tmm"#src3"}" ::)
+#define __UINT64_TYPE__ long unsigned int
+#define QSC_SYSTEM_SECMEMALLOC_DEFAULT 4096ULL
+#define __attribute_alloc_align__(param) __attribute__ ((__alloc_align__ param))
+#define EAGAIN 11
+#define __stub___compat_bdflush 
+#define _AVX512VP2INTERSECTVLINTRIN_H_INCLUDED 
+#define MB_CUR_MAX (__ctype_get_mb_cur_max ())
+#define __FLT128_HAS_QUIET_NAN__ 1
+#define QSC_MCELIECE_S3N4608T96 
+#define _AVX512VLDQINTRIN_H_INCLUDED 
+#define _IOLBF 1
+#define __FLT64X_MIN__ 3.36210314311209350626267781732175260e-4932F64x
+#define ENOTCONN 107
+#define UINT_FAST8_WIDTH 8
+#define __GNUC_STDC_INLINE__ 1
+#define _mm_cmp_ph_mask(A,B,C) (__builtin_ia32_cmpph128_mask ((A), (B), (C), (-1)))
+#define __FLT64_HAS_DENORM__ 1
+#define _mm_floor_ps(V) _mm_round_ps ((V), _MM_FROUND_FLOOR)
+#define __WORDSIZE_TIME64_COMPAT32 1
+#define EPFNOSUPPORT 96
+#define INT_WIDTH 32
+#define _MWAITXINTRIN_H_INCLUDED 
+#define _MM_EXCEPT_INVALID 0x0001
+#define _POSIX2_BC_BASE_MAX 99
+#define __DBL_DECIMAL_DIG__ 17
+#define _POPCNTINTRIN_H_INCLUDED 
+#define _POSIX_MQ_PRIO_MAX 32
+#define __DEC_EVAL_METHOD__ 2
+#define ECONNABORTED 103
+#define _SIZE_T 
+#define _IO_ERR_SEEN 0x0020
+#define INT_LEAST64_WIDTH 64
+#define _MM_MASK_UNDERFLOW 0x0800
+#define _AVX512BWINTRIN_H_INCLUDED 
+#define _MM_REDUCE_OPERATOR_MAX_MIN_EP8(op) __m128i __T1 = (__m128i)__builtin_shufflevector ((__v16qi)__V, (__v16qi)__V, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T2 = _mm_ ##op (__V, __T1); __m128i __T3 = (__m128i)__builtin_shufflevector ((__v16qi)__T2, (__v16qi)__T2, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T4 = _mm_ ##op (__T2, __T3); __m128i __T5 = (__m128i)__builtin_shufflevector ((__v16qi)__T4, (__v16qi)__T4, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T6 = _mm_ ##op (__T4, __T5); __m128i __T7 = (__m128i)__builtin_shufflevector ((__v16qi)__T6, (__v16qi)__T6, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T8 = (__v16qi)_mm_ ##op (__T6, __T7); return __T8[0]
+#define __BIG_ENDIAN 4321
+#define QSC_SIMD_ALIGN _Alignas(QSC_SIMD_ALIGNMENT)
+#define __W_STOPCODE(sig) ((sig) << 8 | 0x7f)
+#define UINT16_MAX (65535)
+#define QSA02_VECTORS_H 
+#define BOOL_MAX 1
+#define _AVX512VBMIINTRIN_H_INCLUDED 
+#define _STRUCT_TIMESPEC 1
+#define __INTMAX_WIDTH__ 64
+#define _mm_maskz_mul_round_sch(U,A,B,R) _mm_maskz_fmul_round_sch ((U), (A), (B), (R))
+#define __mode_t_defined 
+#define _CMP_NGE_UQ 0x19
+#define __ORDER_BIG_ENDIAN__ 4321
+#define CHAR_WIDTH 8
+#define _MM3DNOW_H_INCLUDED 
+#define __UINT32_C(c) c ## U
+#define _mm_maskz_cvtsd_ss(U,A,B) _mm_maskz_cvt_roundsd_ss ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define EISCONN 106
+#define __BYTE_ORDER__ __ORDER_LITTLE_ENDIAN__
+#define _MM_DENORMALS_ZERO_OFF 0x0000
+#define _MM256_AVX512_REDUCE_OPERATOR_BASIC_EPI16(op) __v8hi __T1 = (__v8hi)_mm256_avx512_extracti128_si256 (__W, 0); __v8hi __T2 = (__v8hi)_mm256_avx512_extracti128_si256 (__W, 1); __v8hi __T3 = __T1 op __T2; __v8hi __T4 = __builtin_shufflevector (__T3, __T3, 4, 5, 6, 7, 4, 5, 6, 7); __v8hi __T5 = __T3 op __T4; __v8hi __T6 = __builtin_shufflevector (__T5, __T5, 2, 3, 2, 3, 4, 5, 6, 7); __v8hi __T7 = __T5 op __T6; __v8hi __T8 = __builtin_shufflevector (__T7, __T7, 1, 1, 2, 3, 4, 5, 6, 7); __v8hi __T9 = __T7 op __T8; return __T9[0]
+#define _BITS_TIME64_H 1
+#define _ENDIAN_H 1
+#define __glibc_has_builtin(name) __has_builtin (name)
+#define INTMAX_MIN (-__INT64_C(9223372036854775807)-1)
+#define _mm_mask_cvt_roundps_ph(A,B,C,D) _mm_mask_cvtps_ph ((A), (B), (C), (D))
+#define _TBMINTRIN_H_INCLUDED 
+#define __INT8_MAX__ 0x7f
+#define _MM_ROUND_TOWARD_ZERO 0x6000
+#define __GLIBC_USE_C2X_STRTOL 1
+#define __PIC__ 2
+#define __INT32_MAX__ 0x7fffffff
+#define ENETDOWN 100
+#define __UINT_FAST32_TYPE__ long unsigned int
+#define FD_ISSET(fd,fdsetp) __FD_ISSET (fd, fdsetp)
+#define __FLT32X_NORM_MAX__ 1.79769313486231570814527423731704357e+308F32x
+#define QSC_CACHE_ALIGNED QSC_ATTRIBUTE((aligned(64)))
+#define __FLT_MAX__ 3.40282346638528859811704183484516925e+38F
+#define __fsfilcnt_t_defined 
+#define _mm512_undefined _mm512_undefined_ps
+#define INT_FAST64_MAX (__INT64_C(9223372036854775807))
+#define __SSE2__ 1
+#define _MM_EXCEPT_OVERFLOW 0x0008
+#define ERFKILL 132
+#define _MM_FROUND_TRUNC (_MM_FROUND_TO_ZERO | _MM_FROUND_RAISE_EXC)
+#define __INT32_TYPE__ int
+#define WUNTRACED 2
+#define __SIZEOF_DOUBLE__ 8
+#define __INTMAX_TYPE__ long int
+#define __FLT_MANT_DIG__ 24
+#define _mm_mask_rcp28_sd(W,U,A,B) _mm_mask_rcp28_round_sd ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __SWORD_TYPE long int
+#define be16toh(x) __bswap_16 (x)
+#define _mm_mask_rcp28_ss(W,U,A,B) _mm_mask_rcp28_round_ss ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define EL3HLT 46
+#define _BITS_POSIX1_LIM_H 1
+#define _mm512_maskz_exp2a23_pd(U,A) _mm512_maskz_exp2a23_round_pd(U, A, _MM_FROUND_CUR_DIRECTION)
+#define _mm512_maskz_exp2a23_ps(U,A) _mm512_maskz_exp2a23_round_ps(U, A, _MM_FROUND_CUR_DIRECTION)
+#define SEEK_CUR 1
+#define _T_SIZE 
+#define UINT8_C(c) c
+#define _tile_zero(dst) _tile_zero_internal (dst)
+#define __va_arg_pack() __builtin_va_arg_pack ()
+#define _MM_REDUCE_OPERATOR_BASIC_EPI8(op) __v16qi __T1 = (__v16qi)__W; __v16qi __T2 = __builtin_shufflevector (__T1, __T1, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T3 = __T1 op __T2; __v16qi __T4 = __builtin_shufflevector (__T3, __T3, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T5 = __T3 op __T4; __v16qi __T6 = __builtin_shufflevector (__T5, __T5, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T7 = __T5 op __T6; __v16qi __T8 = __builtin_shufflevector (__T7, __T7, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T9 = __T7 op __T8; return __T9[0]
+#define __SIZE_MAX__ 0xffffffffffffffffUL
+#define __REDIRECT_FORTIFY_NTH __REDIRECT_NTH
+#define __INT_FAST16_WIDTH__ 64
+#define ELIBBAD 80
+#define __getc_unlocked_body(_fp) (__glibc_unlikely ((_fp)->_IO_read_ptr >= (_fp)->_IO_read_end) ? __uflow (_fp) : *(unsigned char *) (_fp)->_IO_read_ptr++)
+#define ESTRPIPE 86
+#define ECONNREFUSED 111
+#define _XOPEN_LIM_H 1
+#define INT_FAST64_MIN (-__INT64_C(9223372036854775807)-1)
+#define _ASM_GENERIC_ERRNO_H 
+#define _mm_maskz_scalef_ss(U,A,B) _mm_maskz_scalef_round_ss ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define QSC_HMAC_256_RATE 64U
+#define _RWLOCK_INTERNAL_H 
+#define __DBL_MAX_10_EXP__ 308
+#define ENOLCK 37
+#define __LDBL_DENORM_MIN__ 3.64519953188247460252840593361941982e-4951L
+#define __USE_XOPEN_EXTENDED 1
+#define __INT16_C(c) c
+#define __glibc_unsafe_len(__l,__s,__osz) (__glibc_unsigned_or_positive (__l) && __builtin_constant_p (__glibc_safe_len_cond ((__SIZE_TYPE__) (__l), __s, __osz)) && !__glibc_safe_len_cond ((__SIZE_TYPE__) (__l), __s, __osz))
+#define FD_CLR(fd,fdsetp) __FD_CLR (fd, fdsetp)
+#define ENFILE 23
+#define EEXIST 17
+#define _GFNIINTRIN_H_INCLUDED 
+#define EADV 68
+#define _CMP_ORD_Q 0x07
+#define _CMP_ORD_S 0x17
+#define __attribute_noinline__ __attribute__ ((__noinline__))
+#define _tile_loadd_internal(dst,base,stride) __asm__ volatile ("{tileloadd\t(%0,%1,1), %%tmm"#dst"|tileloadd\t%%tmm"#dst", [%0+%1*1]}" :: "r" ((const void*) (base)), "r" ((__PTRDIFF_TYPE__) (stride)))
+#define __REDIRECT_NTH(name,proto,alias) name proto __asm__ (__ASMNAME (#alias)) __THROW
+#define ENONET 64
+#define ENOPKG 65
+#define __CLOCK_T_TYPE __SYSCALL_SLONG_TYPE
+#define _BITS_FLOATN_H 
+#define BC_STRING_MAX _POSIX2_BC_STRING_MAX
+#define EXFULL 54
+#define _CLWBINTRIN_H_INCLUDED 
+#define __UINTPTR_TYPE__ long unsigned int
+#define _mm_maskz_mul_sch(U,A,B) _mm_maskz_fmul_sch ((U), (A), (B))
+#define __DEC128_MANT_DIG__ 34
+#define _MM_DENORMALS_ZERO_MASK 0x0040
+#define UINT16_C(c) c
+#define _SIDD_POSITIVE_POLARITY 0x00
+#define __USE_ATFILE 1
+#define QSC_PBMAC1_H 
+#define _POSIX_OPEN_MAX 20
+#define __FLT128_DECIMAL_DIG__ 36
+#define WIFSIGNALED(status) __WIFSIGNALED (status)
+#define ENOTUNIQ 76
+#define PTRDIFF_MAX (9223372036854775807L)
+#define __FLT_DECIMAL_DIG__ 9
+#define __WALL 0x40000000
+#define _mm512_rcp28_pd(A) _mm512_rcp28_round_pd(A, _MM_FROUND_CUR_DIRECTION)
+#define MB_LEN_MAX 16
+#define INT_LEAST16_MAX (32767)
+#define __glibc_likely(cond) __builtin_expect ((cond), 1)
+#define EOPNOTSUPP 95
+#define _GNU_SOURCE 
+#define _UINTRNTRIN_H_INCLUDED 
+#define __ATOMIC_ACQ_REL 4
+#define __U32_TYPE unsigned int
+#define QSC_SYSTEM_IS_X64 
+#define _STDLIB_H 1
+#define _BITS_FLOATN_COMMON_H 
+#define _mm_mul_round_sch(A,B,R) _mm_fmul_round_sch ((A), (B), (R))
+#define __FLT32X_MAX_EXP__ 1024
+#define ____sigset_t_defined 
+#define AIO_PRIO_DELTA_MAX 20
+#define _MM256_AVX512_REDUCE_OPERATOR_MAX_MIN_EP8(op) __m128i __T1 = _mm256_avx512_extracti128_si256 (__V, 0); __m128i __T2 = _mm256_avx512_extracti128_si256 (__V, 1); __m128i __T3 = _mm_avx512_ ##op (__T1, __T2); __m128i __T4 = (__m128i)__builtin_shufflevector ((__v16qi)__T3, (__v16qi)__T3, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T5 = _mm_avx512_ ##op (__T3, __T4); __m128i __T6 = (__m128i)__builtin_shufflevector ((__v16qi)__T5, (__v16qi)__T5, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T7 = _mm_avx512_ ##op (__T5, __T6); __m128i __T8 = (__m128i)__builtin_shufflevector ((__v16qi)__T7, (__v16qi)__T5, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T9 = _mm_avx512_ ##op (__T7, __T8); __m128i __T10 = (__m128i)__builtin_shufflevector ((__v16qi)__T9, (__v16qi)__T9, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T11 = (__v16qi)_mm_avx512_ ##op (__T9, __T10); return __T11[0]
+#define _STDBOOL_H 
+#define __ATOMIC_ACQUIRE 2
+#define _POSIX2_BC_SCALE_MAX 99
+#define _mm_madd52lo_epu64(A,B,C) ((__m128i) __builtin_ia32_vpmadd52luq128 ((__v2di) (A), (__v2di) (B), (__v2di) (C)))
+#define __GCC_IEC_559_COMPLEX 2
+#define __LONG_LONG_MAX__ 0x7fffffffffffffffLL
+#define __GLIBC_USE(F) __GLIBC_USE_ ## F
+#define __SIZEOF_FLOAT80__ 16
+#define EUNATCH 49
+#define __BFLT16_DENORM_MIN__ 9.18354961579912115600575419704879436e-41BF16
+#define INT_LEAST16_MIN (-32767-1)
+#define _SYS_CDEFS_H 1
+#define __flexarr []
+#define _SIDD_MASKED_POSITIVE_POLARITY 0x20
+#define _MM_FROUND_TO_NEG_INF 0x01
+#define __stub_fchflags 
+#define __INTMAX_C(c) c ## L
+#define _IO_EOF_SEEN 0x0010
+#define __FLT64X_MIN_10_EXP__ (-4931)
+#define __FSWORD_T_TYPE __SYSCALL_SLONG_TYPE
+#define _tile_stream_loadd_internal(dst,base,stride) __asm__ volatile ("{tileloaddt1\t(%0,%1,1), %%tmm"#dst"|tileloaddt1\t%%tmm"#dst", [%0+%1*1]}" :: "r" ((const void*) (base)), "r" ((__PTRDIFF_TYPE__) (stride)))
+#define EAFNOSUPPORT 97
+#define SCHAR_MIN (-SCHAR_MAX - 1)
+#define __UINT8_MAX__ 0xff
+#define ENOMSG 42
+#define INT16_C(c) c
+#define __WINT_MAX__ 0xffffffffU
+#define __SIZEOF_PTHREAD_ATTR_T 56
+#define _mm512_setr_pd(e0,e1,e2,e3,e4,e5,e6,e7) _mm512_set_pd(e7,e6,e5,e4,e3,e2,e1,e0)
+#define _mm512_setr_ps(e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15) _mm512_set_ps(e15,e14,e13,e12,e11,e10,e9,e8,e7,e6,e5,e4,e3,e2,e1,e0)
+#define INT8_MAX (127)
+#define UINT_LEAST64_MAX (__UINT64_C(18446744073709551615))
+#define _MM256_REDUCE_OPERATOR_BASIC_EPI16(op) __v8hi __T1 = (__v8hi)_mm256_extracti128_si256 (__W, 0); __v8hi __T2 = (__v8hi)_mm256_extracti128_si256 (__W, 1); __v8hi __T3 = __T1 op __T2; __v8hi __T4 = __builtin_shufflevector (__T3, __T3, 4, 5, 6, 7, 4, 5, 6, 7); __v8hi __T5 = __T3 op __T4; __v8hi __T6 = __builtin_shufflevector (__T5, __T5, 2, 3, 2, 3, 4, 5, 6, 7); __v8hi __T7 = __T5 op __T6; __v8hi __T8 = __builtin_shufflevector (__T7, __T7, 1, 1, 2, 3, 4, 5, 6, 7); __v8hi __T9 = __T7 op __T8; return __T9[0]
+#define MQ_PRIO_MAX 32768
+#define _XOPEN_SOURCE 700
+#define _mm512_setr4_ps(e0,e1,e2,e3) _mm512_set4_ps(e3,e2,e1,e0)
+#define _POSIX2_BC_DIM_MAX 2048
+#define UINT_LEAST32_WIDTH 32
+#define __BFLT16_MIN_10_EXP__ (-37)
+#define EILSEQ 84
+#define __GCC_ATOMIC_LONG_LOCK_FREE 2
+#define ESPIPE 29
+#define _POSIX_TTY_NAME_MAX 9
+#define __PTRDIFF_TYPE__ long int
+#define _XABORT_RETRY (1 << 1)
+#define _MWAITINTRIN_H_INCLUDED 
+#define __WCHAR_MAX__ 0x7fffffff
+#define INT16_MAX (32767)
+#define __STDC__ 1
+#define WIFEXITED(status) __WIFEXITED (status)
+#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_1 1
+#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_2 1
+#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_4 1
+#define __GCC_HAVE_SYNC_COMPARE_AND_SWAP_8 1
+#define __GCC_ATOMIC_CHAR_LOCK_FREE 2
+#define __GCC_IEC_559 2
+#define _IOFBF 0
+#define _POSIX2_BC_STRING_MAX 1000
+#define __FLT_EVAL_METHOD__ 0
+#define __ASMNAME2(prefix,cname) __STRING (prefix) cname
+#define _POSIX_AIO_LISTIO_MAX 2
+#define __FLT64_DECIMAL_DIG__ 17
+#define __CET__ 3
+#define _mm_floor_ss(D,V) _mm_round_ss ((D), (V), _MM_FROUND_FLOOR)
+#define __SIG_ATOMIC_MAX__ 0x7fffffff
+#define _mm512_mask_rcp28_ps(W,U,A) _mm512_mask_rcp28_round_ps(W, U, A, _MM_FROUND_CUR_DIRECTION)
+#define __GCC_ATOMIC_CHAR32_T_LOCK_FREE 2
+#define _POSIX_DELAYTIMER_MAX 32
+#define _MM_FLUSH_ZERO_OFF 0x0000
+#define INT8_MIN (-128)
+#define XATTR_SIZE_MAX 65536
+#define __attribute_nonstring__ __attribute__ ((__nonstring__))
+#define EOWNERDEAD 130
+#define __COMPAR_FN_T 
+#define __GID_T_TYPE __U32_TYPE
+#define UINT64_C(c) c ## UL
+#define __STATFS_MATCHES_STATFS64 1
+#define INT16_MIN (-32767-1)
+#define __FINITE_MATH_ONLY__ 0
+#define __id_t_defined 
+#define _BITS_ERRNO_H 1
+#define _CMP_NGT_UQ 0x1a
+#define _CMP_NGT_US 0x0a
+#define EBADE 52
+#define EBADF 9
+#define EBADR 53
+#define _TSXLDTRKINTRIN_H_INCLUDED 
+#define __pid_t_defined 
+#define QSC_SYSTEM_X86 
+#define ERANGE 34
+#define _mm_aesenc_si128(X,Y) (__m128i) __builtin_ia32_aesenc128 ((__v2di) (X), (__v2di) (Y))
+#define ECANCELED 125
+#define __DBL_DENORM_MIN__ ((double)4.94065645841246544176568792868221372e-324L)
+#define _THREAD_MUTEX_INTERNAL_H 1
+#define __LDBL_REDIR1(name,proto,alias) name proto
+#define __size_t 
+#define EOF (-1)
+#define INT_FAST8_MAX (127)
+#define __DEC64_MAX_EXP__ 385
+#define ETXTBSY 26
+#define _BITS_STRING_FORTIFIED_H 1
+#define _MM_MASK_DIV_ZERO 0x0200
+#define __SIZEOF_PTHREAD_CONDATTR_T 4
+#define __INT8_C(c) c
+#define WCHAR_MAX __WCHAR_MAX
+#define L_tmpnam 20
+#define _AVX512VPOPCNTDQINTRIN_H_INCLUDED 
+#define _mm512_mul_pch(A,B) _mm512_fmul_pch ((A), (B))
+#define htobe16(x) __bswap_16 (x)
+#define __SHRT_MAX__ 0x7fff
+#define __LDBL_MAX__ 1.18973149535723176502126385303097021e+4932L
+#define __FLT64X_MAX_10_EXP__ 4932
+#define QSC_SYSTEM_ARCH_IX86 
+#define __attribute_const__ __attribute__ ((__const__))
+#define __clockid_t_defined 1
+#define __daddr_t_defined 
+#define __LDBL_IS_IEC_60559__ 1
+#define _mm256_ceil_pd(V) _mm256_round_pd ((V), _MM_FROUND_CEIL)
+#define __POPCNT__ 1
+#define _mm256_ceil_ps(V) _mm256_round_ps ((V), _MM_FROUND_CEIL)
+#define _MM_EXCEPT_UNDERFLOW 0x0010
+#define __LITTLE_ENDIAN 1234
+#define __GCC_ATOMIC_BOOL_LOCK_FREE 2
+#define __FLT128_DENORM_MIN__ 6.47517511943802511092443895822764655e-4966F128
+#define _rotl(a,b) __rold((a), (b))
+#define htobe64(x) __bswap_64 (x)
+#define _AMXBF16INTRIN_H_INCLUDED 
+#define EINPROGRESS 115
+#define __HAVE_DISTINCT_FLOAT32X 0
+#define _STRING_H 1
+#define QSC_SYSTEM_OS_POSIX 
+#define __WCHAR_MIN__ (-__WCHAR_MAX__ - 1)
+#define INT_FAST8_MIN (-128)
+#define __BFLT16_DECIMAL_DIG__ 4
+#define __DEC32_EPSILON__ 1E-6DF
+#define __OPTIMIZE__ 1
+#define _AVXVNNIINT16INTRIN_H_INCLUDED 
+#define NULL ((void *)0)
+#define __UID_T_TYPE __U32_TYPE
+#define _AMXTILEINTRIN_H_INCLUDED 
+#define _SIDD_CMP_EQUAL_EACH 0x08
+#define _POSIX_AIO_MAX 1
+#define INT_FAST32_WIDTH __WORDSIZE
+#define QSC_EDDH_S1EC25519 
+#define __LDBL_MAX_EXP__ 16384
+#define _XABORT_DEBUG (1 << 4)
+#define ENOTEMPTY 39
+#define UINT_FAST16_MAX (18446744073709551615UL)
+#define ENOTBLK 15
+#define __WINT_MIN__ 0U
+#define EPROTOTYPE 91
+#define _CMP_UNORD_S 0x13
+#define __SIZEOF_PTHREAD_RWLOCKATTR_T 8
+#define _mm_maskz_sqrt_sd(U,A,B) _mm_maskz_sqrt_round_sd ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _mm_maskz_sqrt_ss(U,A,B) _mm_maskz_sqrt_round_ss ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __linux__ 1
+#define __FLT128_MIN_10_EXP__ (-4931)
+#define __FLT32X_IS_IEC_60559__ 1
+#define _IMMINTRIN_H_INCLUDED 
+#define INT_FAST8_WIDTH 8
+#define __FLT128_MANT_DIG__ 113
+#define EALREADY 114
+#define _MM256_REDUCE_OPERATOR_MAX_MIN_EP8(op) __m128i __T1 = _mm256_extracti128_si256 (__V, 0); __m128i __T2 = _mm256_extracti128_si256 (__V, 1); __m128i __T3 = _mm_ ##op (__T1, __T2); __m128i __T4 = (__m128i)__builtin_shufflevector ((__v16qi)__T3, (__v16qi)__T3, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T5 = _mm_ ##op (__T3, __T4); __m128i __T6 = (__m128i)__builtin_shufflevector ((__v16qi)__T5, (__v16qi)__T5, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T7 = _mm_ ##op (__T5, __T6); __m128i __T8 = (__m128i)__builtin_shufflevector ((__v16qi)__T7, (__v16qi)__T5, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __m128i __T9 = _mm_ ##op (__T7, __T8); __m128i __T10 = (__m128i)__builtin_shufflevector ((__v16qi)__T9, (__v16qi)__T9, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T11 = (__v16qi)_mm_ ##op (__T9, __T10); return __T11[0]
+#define __NTH(fct) __attribute__ ((__nothrow__ __LEAF)) fct
+#define __PID_T_TYPE __S32_TYPE
+#define _T_PTRDIFF 
+#define __GCC_ATOMIC_POINTER_LOCK_FREE 2
+#define _FXSRINTRIN_H_INCLUDED 
+#define __SIG_ATOMIC_MIN__ (-__SIG_ATOMIC_MAX__ - 1)
+#define _POSIX_THREAD_THREADS_MAX 64
+#define __REDIRECT_FORTIFY __REDIRECT
+#define __encls_edbgrd(leaf,b,c,retval) __asm__ __volatile__("encls\n\t" : "=a" (retval), "=b" (b) : "a" (leaf), "c" (c))
+#define _FORTIFY_SOURCE 3
+#define QSC_SYSTEM_SECURE_ALLOCATOR 
+#define _mm_dpbusds_epi32(A,B,C) ((__m128i) __builtin_ia32_vpdpbusds_v4si ((__v4si) (A), (__v4si) (B), (__v4si) (C)))
+#define _POSIX_LINK_MAX 8
+#define _tile_dpbf16ps_internal(dst,src1,src2) __asm__ volatile ("{tdpbf16ps\t%%tmm"#src2", %%tmm"#src1", %%tmm"#dst"|tdpbf16ps\t%%tmm"#dst", %%tmm"#src1", %%tmm"#src2"}" ::)
+#define _mm512_maskz_rsqrt28_pd(U,A) _mm512_maskz_rsqrt28_round_pd(U, A, _MM_FROUND_CUR_DIRECTION)
+#define COLL_WEIGHTS_MAX 255
+#define _SIDD_SWORD_OPS 0x03
+#define _mm512_maskz_rsqrt28_ps(U,A) _mm512_maskz_rsqrt28_round_ps(U, A, _MM_FROUND_CUR_DIRECTION)
+#define CHARCLASS_NAME_MAX 2048
+#define __pconfig_b(leaf,b,retval) __asm__ __volatile__ ("pconfig\n\t" : "=a" (retval) : "a" (leaf), "b" (b) : "cc")
+#define __MMX_WITH_SSE__ 1
+#define _DEFAULT_SOURCE 1
+#define _XABORT_EXPLICIT (1 << 0)
+#define __USE_EXTERN_INLINES 1
+#define _BMIINTRIN_H_INCLUDED 
+#define USHRT_MAX (SHRT_MAX * 2 + 1)
+#define _POSIX_CHILD_MAX 25
+#define ETIMEDOUT 110
+#define _mm_maskz_rsqrt28_sd(U,A,B) _mm_maskz_rsqrt28_round_sd ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _mm_maskz_rsqrt28_ss(U,A,B) _mm_maskz_rsqrt28_round_ss ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __PTHREAD_RWLOCK_INITIALIZER(__flags) 0, 0, 0, 0, 0, 0, 0, 0, __PTHREAD_RWLOCK_ELISION_EXTRA, 0, __flags
+#define ENODATA 61
+#define __END_DECLS 
+#define __FLT64X_EPSILON__ 1.08420217248550443400745280086994171e-19F64x
+#define __CONCAT(x,y) x ## y
+#define _MM256_AVX512_REDUCE_OPERATOR_BASIC_EPI8(op) __v16qi __T1 = (__v16qi)_mm256_avx512_extracti128_si256 (__W, 0); __v16qi __T2 = (__v16qi)_mm256_avx512_extracti128_si256 (__W, 1); __v16qi __T3 = __T1 op __T2; __v16qi __T4 = __builtin_shufflevector (__T3, __T3, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T5 = __T3 op __T4; __v16qi __T6 = __builtin_shufflevector (__T5, __T5, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T7 = __T5 op __T6; __v16qi __T8 = __builtin_shufflevector (__T7, __T7, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T9 = __T7 op __T8; __v16qi __T10 = __builtin_shufflevector (__T9, __T9, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T11 = __T9 op __T10; return __T11[0]
+#define __STDC_HOSTED__ 1
+#define QSC_SYSTEM_SECMEMALLOC_MAXKB 512ULL
+#define _bit_scan_reverse(a) __bsrd(a)
+#define __SLONG32_TYPE int
+#define _SYS_SELECT_H 1
+#define _CMP_LT_OQ 0x11
+#define _VPCLMULQDQINTRIN_H_INCLUDED 
+#define _mm256_dpwssd_epi32(A,B,C) ((__m256i) __builtin_ia32_vpdpwssd_v8si ((__v8si) (A), (__v8si) (B), (__v8si) (C)))
+#define EINTR 4
+#define QSC_SYSTEM_HAS_AVX2 
+#define assert(expr) (__ASSERT_VOID_CAST (0))
+#define PATH_MAX 4096
+#define _popcnt32(a) __popcntd(a)
+#define __SHRT_WIDTH__ 16
+#define _mm_mask_mul_round_sch(W,U,A,B,R) _mm_mask_fmul_round_sch ((W), (U), (A), (B), (R))
+#define QSC_PBMAC1_384_MAC_SIZE 48ULL
+#define TMP_MAX 238328
+#define __FLT32_IS_IEC_60559__ 1
+#define __LDBL_MIN__ 3.36210314311209350626267781732175260e-4932L
+#define _popcnt64(a) __popcntq(a)
+#define SCHAR_WIDTH 8
+#define __glibc_safe_or_unknown_len(__l,__s,__osz) ((__builtin_constant_p (__osz) && (__osz) == (__SIZE_TYPE__) -1) || (__glibc_unsigned_or_positive (__l) && __builtin_constant_p (__glibc_safe_len_cond ((__SIZE_TYPE__) (__l), (__s), (__osz))) && __glibc_safe_len_cond ((__SIZE_TYPE__) (__l), (__s), (__osz))))
+#define _GCC_SIZE_T 
+#define _MM_SHUFFLE2(fp1,fp0) (((fp1) << 1) | (fp0))
+#define _mm512_maskz_cmul_pch(U,A,B) _mm512_maskz_fcmul_pch ((U), (A), (B))
+#define __WCOREDUMP(status) ((status) & __WCOREFLAG)
+#define _WCHAR_T_ 
+#define _rdpmc(a) __rdpmc(a)
+#define RTSIG_MAX 32
+#define EPERM 1
+#define _STDDEF_H 
+#define EL2NSYNC 45
+#define __CRC32__ 1
+#define __SIZEOF_PTRDIFF_T__ 8
+#define __INO_T_TYPE __SYSCALL_ULONG_TYPE
+#define __unix__ 1
+#define _EMMINTRIN_H_INCLUDED 
+#define __putc_unlocked_body(_ch,_fp) (__glibc_unlikely ((_fp)->_IO_write_ptr >= (_fp)->_IO_write_end) ? __overflow (_fp, (unsigned char) (_ch)) : (unsigned char) (*(_fp)->_IO_write_ptr++ = (_ch)))
+#define _KEYLOCKERINTRIN_H_INCLUDED 
+#define _SHA512INTRIN_H_INCLUDED 
+#define _POSIX2_RE_DUP_MAX 255
+#define __gnu_linux__ 1
+#define _mm_mask_scalef_ss(W,U,A,B) _mm_mask_scalef_round_ss ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define _mm_maskz_scalef_sd(U,A,B) _mm_maskz_scalef_round_sd ((U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define ENOTSOCK 88
+#define _SIDD_LEAST_SIGNIFICANT 0x00
+#define _AVXVNNIINT8INTRIN_H_INCLUDED 
+#define ENOSR 63
+#define __USE_ISOC11 1
+#define __HAVE_FLOAT64X 1
+#define __FLT16_MIN_EXP__ (-13)
+#define __U16_TYPE unsigned short int
+#define __FLT64_MANT_DIG__ 53
+#define __FLT64X_MANT_DIG__ 64
+#define QSC_SHA2_384_HASH_SIZE 48U
+#define __BFLT16_DIG__ 2
+#define __glibc_has_extension(ext) __has_extension (ext)
+#define __pie__ 2
+#define offsetof(TYPE,MEMBER) __builtin_offsetof (TYPE, MEMBER)
+#define _MM_ROUND_NEAREST 0x0000
+#define __encls_generic(leaf,b,c,d,retval) __asm__ __volatile__("encls\n\t" : "=a" (retval), "=b" (b), "=c" (c), "=d" (d) : "a" (leaf), "b" (b), "c" (c), "d" (d) : "cc")
+#define FD_SET(fd,fdsetp) __FD_SET (fd, fdsetp)
+#define __FLT_HAS_DENORM__ 1
+#define __SIZEOF_LONG_DOUBLE__ 16
+#define __timeval_defined 1
+#define INT_FAST16_MIN (-9223372036854775807L-1)
+#define SSIZE_MAX LONG_MAX
+#define __LDBL_REDIR1_NTH(name,proto,alias) name proto __THROW
+#define ELNRNG 48
+#define __STRING(x) #x
+#define __k8__ 1
+#define __ONCE_ALIGNMENT 
+#define _mm_mask_cvtsd_ss(W,U,A,B) _mm_mask_cvt_roundsd_ss ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __GLIBC_USE_DEPRECATED_SCANF 0
+#define _POSIX_HOST_NAME_MAX 255
+#define __BFLT16_IS_IEC_60559__ 0
+#define _MM_EXTRACT_FLOAT(D,S,N) { (D) = __builtin_ia32_vec_ext_v4sf ((__v4sf)(S), (N)); }
+#define __USE_ISOC95 1
+#define __USE_ISOC99 1
+#define _POSIX_SEM_NSEMS_MAX 256
+#define __FLT16_MAX_10_EXP__ 4
+#define QSC_SHA2_H 
+#define ULLONG_WIDTH 64
+#define _mm256_mul_pch(A,B) _mm256_fmul_pch ((A), (B))
+#define __DBL_MAX__ ((double)1.79769313486231570814527423731704357e+308L)
+#define _AVXINTRIN_H_INCLUDED 
+#define QSC_HMAC_512_MAC_SIZE 64U
+#define _BITS_STDINT_UINTN_H 1
+#define INT32_WIDTH 32
+#define _mm512_mask_rcp28_pd(W,U,A) _mm512_mask_rcp28_round_pd(W, U, A, _MM_FROUND_CUR_DIRECTION)
+#define __DBL_HAS_INFINITY__ 1
+#define QSC_COMMON_H 
+#define _T_PTRDIFF_ 
+#define __suseconds_t_defined 
+#define _mm512_mask_cmul_round_pch(W,U,A,B,R) _mm512_mask_fcmul_round_pch ((W), (U), (A), (B), (R))
+#define _POSIX_NGROUPS_MAX 8
+#define __USE_XOPEN 1
+#define __SIZEOF_PTHREAD_RWLOCK_T 56
+#define stdin stdin
+#define _mm512_mask_mul_pch(W,U,A,B) _mm512_mask_fmul_pch ((W), (U), (A), (B))
+#define EWOULDBLOCK EAGAIN
+#define _mm512_setr4_epi32(e0,e1,e2,e3) _mm512_set4_epi32(e3,e2,e1,e0)
+#define __SUSECONDS64_T_TYPE __SQUAD_TYPE
+#define __DEC32_MIN_EXP__ (-94)
+#define _mm256_dpwssds_epi32(A,B,C) ((__m256i) __builtin_ia32_vpdpwssds_v8si ((__v8si) (A), (__v8si) (B), (__v8si) (C)))
+#define _POSIX_PATH_MAX 256
+#define P_tmpdir "/tmp"
+#define _ISOC11_SOURCE 1
+#define _XABORT_CONFLICT (1 << 2)
+#define QSC_SYSTEM_OS_UNIX 
+#define be32toh(x) __bswap_32 (x)
+#define _XMMINTRIN_H_INCLUDED 
+#define __attribute_format_strfmon__(a,b) __attribute__ ((__format__ (__strfmon__, a, b)))
+#define _mm512_setr4_epi64(e0,e1,e2,e3) _mm512_set4_epi64(e3,e2,e1,e0)
+#define __FLT32X_HAS_DENORM__ 1
+#define __INT_FAST16_TYPE__ long int
+#define __HAVE_FLOAT128X 0
+#define _mm_cvtneps_pbh(A) (__m128bh) __builtin_ia32_cvtneps2bf16_v4sf (A)
+#define _SIZE_T_DEFINED 
+#define ECHILD 10
+#define _SIDD_UNIT_MASK 0x40
+#define _POSIX_RE_DUP_MAX 255
+#define _tile_dpfp16ps_internal(dst,src1,src2) __asm__ volatile ("{tdpfp16ps\t%%tmm"#src2", %%tmm"#src1", %%tmm"#dst"|tdpfp16ps\t%%tmm"#dst", %%tmm"#src1", %%tmm"#src2"}" ::)
+#define __stub_setlogin 
+#define _XSAVEINTRIN_H_INCLUDED 
+#define __FLT128_HAS_INFINITY__ 1
+#define __DEC128_MAX__ 9.999999999999999999999999999999999E6144DL
+#define _MM_FROUND_TO_ZERO 0x03
+#define true 1
+#define __S32_TYPE int
+#define __GLIBC_USE_IEC_60559_TYPES_EXT 1
+#define __FLT32_MAX__ 3.40282346638528859811704183484516925e+38F32
+#define __DEC128_EPSILON__ 1E-33DL
+#define PTHREAD_KEYS_MAX 1024
+#define _AVXIFMAINTRIN_H_INCLUDED 
+#define __HAVE_FLOAT16 0
+#define EREMOTE 66
+#define _CMP_NLE_UQ 0x16
+#define _CMP_NLE_US 0x06
+#define __CPU_MASK_TYPE __SYSCALL_ULONG_TYPE
+#define UINT_LEAST16_WIDTH 16
+#define __amd64 1
+#define __glibc_unsigned_or_positive(__l) ((__typeof (__l)) 0 < (__typeof (__l)) -1 || (__builtin_constant_p (__l) && (__l) > 0))
+#define __HAVE_FLOAT32 1
+#define _PTRDIFF_T_DECLARED 
+#define _BITS_STDIO_H 1
+#define _BITS_ATOMIC_WIDE_COUNTER_H 
+#define __glibc_objsize(__o) __builtin_dynamic_object_size (__o, 1)
+#define QSC_SYSTEM_MAX_PATH 260ULL
+#define __errordecl(name,msg) extern void name (void) __attribute__((__error__ (msg)))
+#define ESRMNT 69
+#define _mm_ceil_sd(D,V) _mm_round_sd ((D), (V), _MM_FROUND_CEIL)
+#define __FLT32_HAS_QUIET_NAN__ 1
+#define L_ctermid 9
+#define _AMXFP16INTRIN_H_INCLUDED 
+#define __FLT32_EPSILON__ 1.19209289550781250000000000000000000e-7F32
+#define __SIZEOF_SIZE_T__ 8
+#define TTY_NAME_MAX 32
+#define __WEXITSTATUS(status) (((status) & 0xff00) >> 8)
+#define _WCHAR_T 
+#define __HAVE_FLOAT64 1
+#define QSC_SHA2_256_RATE 64U
+#define __FD_ZERO(s) do { unsigned int __i; fd_set *__arr = (s); for (__i = 0; __i < sizeof (fd_set) / sizeof (__fd_mask); ++__i) __FDS_BITS (__arr)[__i] = 0; } while (0)
+#define __FLT64X_MIN_EXP__ (-16381)
+#define INTMAX_MAX (__INT64_C(9223372036854775807))
+#define SIZE_MAX (18446744073709551615UL)
+#define _PTRDIFF_T 
+#define _MM256_AVX512_REDUCE_OPERATOR_MAX_MIN_EP16(op) __m128i __T1 = _mm256_avx512_extracti128_si256 (__V, 0); __m128i __T2 = _mm256_avx512_extracti128_si256 (__V, 1); __m128i __T3 = _mm_avx512_ ##op (__T1, __T2); __m128i __T4 = (__m128i)__builtin_shufflevector ((__v8hi)__T3, (__v8hi)__T3, 4, 5, 6, 7, 4, 5, 6, 7); __m128i __T5 = _mm_avx512_ ##op (__T3, __T4); __m128i __T6 = (__m128i)__builtin_shufflevector ((__v8hi)__T5, (__v8hi)__T5, 2, 3, 2, 3, 4, 5, 6, 7); __m128i __T7 = _mm_avx512_ ##op (__T5, __T6); __m128i __T8 = (__m128i)__builtin_shufflevector ((__v8hi)__T7, (__v8hi)__T7, 1, 1, 2, 3, 4, 5, 6, 7); __v8hi __T9 = (__v8hi)_mm_avx512_ ##op (__T7, __T8); return __T9[0]
+#define __LDBL_MIN_10_EXP__ (-4931)
+#define __fortified_attr_access(a,o,s) __attribute__ ((__access__ (a, o)))
+#define QSC_SIMD_ALIGNMENT 32
+#define _GCC_WCHAR_T 
+#define __FLT32_MAX_EXP__ 128
+#define _SIGSET_NWORDS (1024 / (8 * sizeof (unsigned long int)))
+#define QSC_HKDF_256_KEY_SIZE 32U
+#define __HAVE_FLOATN_NOT_TYPEDEF 1
+#define __GCC_HAVE_DWARF2_CFI_ASM 1
+#define __GXX_ABI_VERSION 1019
+#define __WTERMSIG(status) ((status) & 0x7f)
+#define assert_perror(errnum) (__ASSERT_VOID_CAST (0))
+#define UINT_LEAST16_MAX (65535)
+#define _XABORT_CODE(x) (((x) >> 24) & 0xFF)
+#define UINT32_MAX (4294967295U)
+#define WNOHANG 1
+#define __x86_64 1
+#define ENOCSI 50
+#define __HAVE_GENERIC_SELECTION 1
+#define _TMMINTRIN_H_INCLUDED 
+#define __FLT16_HAS_DENORM__ 1
+#define _MM_CMPINT_UNUSED 0x3
+#define _POSIX_CLOCKRES_MIN 20000000
+#define _AVX5124FMAPSINTRIN_H_INCLUDED 
+#define __attr_access_none(argno) __attribute__ ((__access__ (__none__, argno)))
+#define QSC_SYSTEM_OPTIMIZE_RESUME 
+#define __PTHREAD_RWLOCK_ELISION_EXTRA 0, { 0, 0, 0, 0, 0, 0, 0 }
+#define __PTHREAD_MUTEX_INITIALIZER(__kind) 0, 0, 0, 0, __kind, 0, 0, { 0, 0 }
+#define __ATOMIC_CONSUME 1
+#define __FLT64_DENORM_MIN__ 4.94065645841246544176568792868221372e-324F64
+#define __STDC_UTF_32__ 1
+#define EADDRINUSE 98
+#define _MM256_REDUCE_OPERATOR_BASIC_EPI8(op) __v16qi __T1 = (__v16qi)_mm256_extracti128_si256 (__W, 0); __v16qi __T2 = (__v16qi)_mm256_extracti128_si256 (__W, 1); __v16qi __T3 = __T1 op __T2; __v16qi __T4 = __builtin_shufflevector (__T3, __T3, 8, 9, 10, 11, 12, 13, 14, 15, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T5 = __T3 op __T4; __v16qi __T6 = __builtin_shufflevector (__T5, __T5, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T7 = __T5 op __T6; __v16qi __T8 = __builtin_shufflevector (__T7, __T7, 2, 3, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T9 = __T7 op __T8; __v16qi __T10 = __builtin_shufflevector (__T9, __T9, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15); __v16qi __T11 = __T9 op __T10; return __T11[0]
+#define QSC_FALCON_S3SHAKE256F512 
+#define __SIZEOF_INT__ 4
+#define __GNUC_VA_LIST 
+#define __FLT64X_NORM_MAX__ 1.18973149535723176502126385303097021e+4932F64x
+#define __SIZEOF_POINTER__ 8
+#define QSC_STATUS_FAILURE -1LL
+#define __WCOREFLAG 0x80
+#define QSC_SYSTEM_CONDITION_IGNORE(x) 
+#define __INT_FAST8_WIDTH__ 8
+#define _mm_test_all_ones(V) _mm_testc_si128 ((V), _mm_cmpeq_epi32 ((V), (V)))
+#define _POSIX_SYMLOOP_MAX 8
+#define __MODE_T_TYPE __U32_TYPE
+#define INTPTR_MIN (-9223372036854775807L-1)
+#define EISDIR 21
+#define __nonnull(params) __attribute_nonnull__ (params)
+#define NL_ARGMAX _POSIX_ARG_MAX
+#define INT_LEAST8_MAX (127)
+#define __glibc_has_attribute(attr) __has_attribute (attr)
+#define __CFLOAT64X _Complex _Float64x
+#define __FLT64_MIN_10_EXP__ (-307)
+#define __REDIRECT(name,proto,alias) name proto __asm__ (__ASMNAME (#alias))
+#define __AVX512VBMI2INTRIN_H_INCLUDED 
+#define ULONG_MAX (LONG_MAX * 2UL + 1UL)
+#define _tile_loadd(dst,base,stride) _tile_loadd_internal (dst, base, stride)
+#define __FLT64X_DECIMAL_DIG__ 21
+#define _mm512_maskz_cmul_round_pch(U,A,B,R) _mm512_maskz_fcmul_round_pch ((U), (A), (B), (R))
+#define __DEC128_MIN__ 1E-6143DL
+#define __DBL_HAS_DENORM__ 1
+#define INT_LEAST32_MAX (2147483647)
+#define INT_FAST16_WIDTH __WORDSIZE
+#define LOGIN_NAME_MAX 256
+#define __enclu_eexit(leaf,b,c,retval) __asm__ __volatile__("enclu\n\t" : "=a" (retval), "=c" (c) : "a" (leaf), "b" (b) : "cc")
+#define CHAR_BIT __CHAR_BIT__
+#define UINT_LEAST64_WIDTH 64
+#define __attribute_pure__ __attribute__ ((__pure__))
+#define EDEADLOCK EDEADLK
+#define QSC_SYSTEM_OS_LINUX 
+#define __HAVE_DISTINCT_FLOAT128X __HAVE_FLOAT128X
+#define __FLT32_MIN__ 1.17549435082228750796873653722224568e-38F32
+#define __UINT8_TYPE__ unsigned char
+#define __XSAVE__ 1
+#define QSC_SHA2_384_RATE 128U
+#define LONG_LONG_MAX __LONG_LONG_MAX__
+#define _mm512_maskz_mul_round_pch(U,A,B,R) _mm512_maskz_fmul_round_pch ((U), (A), (B), (R))
+#define MAX_CANON 255
+#define _mm256_floor_pd(V) _mm256_round_pd ((V), _MM_FROUND_FLOOR)
+#define __LDBL_DECIMAL_DIG__ 21
+#define INT_LEAST8_MIN (-128)
+#define _MM_FROUND_CEIL (_MM_FROUND_TO_POS_INF | _MM_FROUND_RAISE_EXC)
+#define errno (*__errno_location ())
+#define FD_ZERO(fdsetp) __FD_ZERO (fdsetp)
+#define _PTRDIFF_T_ 
+#define ENOANO 55
+#define _AVX512VBMIVLINTRIN_H_INCLUDED 
+#define __FLT32X_MAX__ 1.79769313486231570814527423731704357e+308F32x
+#define ___int_size_t_h 
+#define __FLT128_IS_IEC_60559__ 1
+#define INT_LEAST32_MIN (-2147483647-1)
+#define __ssize_t_defined 
+#define __PTHREAD_MUTEX_HAVE_PREV 1
+#define __USE_XOPEN2K8 1
+#define __WIFSTOPPED(status) (((status) & 0xff) == 0x7f)
+#define QSC_SHA2_SHANI_ENABLED 
+#define LINE_MAX _POSIX2_LINE_MAX
+#define NGROUPS_MAX 65536
+#define _PMMINTRIN_H_INCLUDED 
+#define QSC_SYSTEM_SECMEMALLOC_MAX 131072ULL
+#define __attribute_used__ __attribute__ ((__used__))
+#define LONG_LONG_MIN (-LONG_LONG_MAX - 1LL)
+#define __UWORD_TYPE unsigned long int
+#define EBADFD 77
+#define __GNUC_PREREQ(maj,min) ((__GNUC__ << 16) + __GNUC_MINOR__ >= ((maj) << 16) + (min))
+#define __attr_dealloc_fclose __attr_dealloc (fclose, 1)
+#define EDOTDOT 73
+#define __FLOAT_WORD_ORDER__ __ORDER_LITTLE_ENDIAN__
+#define __BYTE_ORDER __LITTLE_ENDIAN
+#define __GLIBC_USE_IEC_60559_FUNCS_EXT_C2X 1
+#define _MM_EXCEPT_DENORM 0x0002
+#define __SUSECONDS_T_TYPE __SYSCALL_SLONG_TYPE
+#define _MM_MASK_OVERFLOW 0x0400
+#define _SIDD_UBYTE_OPS 0x00
+#define __NLINK_T_TYPE __SYSCALL_ULONG_TYPE
+#define SIG_ATOMIC_MAX (2147483647)
+#define __nlink_t_defined 
+#define _MM_ROUND_UP 0x4000
+#define __glibc_macro_warning1(message) _Pragma (#message)
+#define __STDC_IEC_559_COMPLEX__ 1
+#define _mm512_setr_epi32(e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15) _mm512_set_epi32(e15,e14,e13,e12,e11,e10,e9,e8,e7,e6,e5,e4,e3,e2,e1,e0)
+#define __encls_bc(leaf,b,c,retval) __asm__ __volatile__ ("encls\n\t" : "=a" (retval) : "a" (leaf), "b" (b), "c" (c) : "cc")
+#define QSC_SYSTEM_SECMEMALLOC_MIN 16ULL
+#define __error_t_defined 1
+#define __FLT128_DIG__ 33
+#define __SCHAR_WIDTH__ 8
+#define __FD_CLR(d,s) ((void) (__FDS_BITS (s)[__FD_ELT(d)] &= ~__FD_MASK(d)))
+#define __DEC128_MIN_EXP__ (-6142)
+#define _CMP_NLT_US 0x05
+#define __FLT32_MAX_10_EXP__ 38
+#define __FLT_MIN__ 1.17549435082228750796873653722224568e-38F
+#define _mm512_setr_epi64(e0,e1,e2,e3,e4,e5,e6,e7) _mm512_set_epi64(e7,e6,e5,e4,e3,e2,e1,e0)
+#define ENOKEY 126
+#define __INT_FAST32_TYPE__ long int
+#define _mm_mask_mul_sch(W,U,A,B) _mm_mask_fmul_sch ((W), (U), (A), (B))
+#define __FLT64_IS_IEC_60559__ 1
+#define SIG_ATOMIC_MIN (-2147483647-1)
+#define __GLIBC_USE_IEC_60559_BFP_EXT_C2X 1
+#define __attribute_nonnull__(params) __attribute__ ((__nonnull__ params))
+#define _POSIX_MAX_INPUT 255
+#define __BFLT16_EPSILON__ 7.81250000000000000000000000000000000e-3BF16
+#define __attr_dealloc(dealloc,argno) __attribute__ ((__malloc__ (dealloc, argno)))
+#define ESHUTDOWN 108
+#define INT32_MIN (-2147483647-1)
+#define _MOVDIRINTRIN_H_INCLUDED 
+#define _POSIX_HIWAT _POSIX_PIPE_BUF
+#define __ULONGWORD_TYPE unsigned long int
+#define _SIZE_T_DECLARED 
+#define _CMP_GT_OQ 0x1e
+#define _CMP_GT_OS 0x0e
+#define XATTR_LIST_MAX 65536
+#define INT_FAST64_WIDTH 64
+#define QSA_EXPECT_AVX2 1
+#define __FLT64X_DIG__ 18
+#define __INT8_TYPE__ signed char
+#define _SIDD_NEGATIVE_POLARITY 0x10
+#define __GCC_ASM_FLAG_OUTPUTS__ 1
+#define _mm_aesdeclast_si128(X,Y) (__m128i) __builtin_ia32_aesdeclast128 ((__v2di) (X), (__v2di) (Y))
+#define __ID_T_TYPE __U32_TYPE
+#define QSC_STATUS_SUCCESS 0LL
+#define _MM_SHUFFLE(fp3,fp2,fp1,fp0) (((fp3) << 6) | ((fp2) << 4) | ((fp1) << 2) | (fp0))
+#define __glibc_safe_len_cond(__l,__s,__osz) ((__l) <= (__osz) / (__s))
+#define ELIBSCN 81
+#define _tile_int8_dp_internal(name,dst,src1,src2) __asm__ volatile ("{"#name"\t%%tmm"#src2", %%tmm"#src1", %%tmm"#dst"|"#name"\t%%tmm"#dst", %%tmm"#src1", %%tmm"#src2"}" ::)
+#define QSC_SHA2_STATE_SIZE 8U
+#define __FLT_RADIX__ 2
+#define __INT_LEAST16_TYPE__ short int
+#define QSC_SYSTEM_ARCH_AMD64 
+#define __SC_THREAD_STACK_MIN_VALUE 75
+#define _mm_dpwssds_epi32(A,B,C) ((__m128i) __builtin_ia32_vpdpwssds_v4si ((__v4si) (A), (__v4si) (B), (__v4si) (C)))
+#define _POSIX_ARG_MAX 4096
+#define __SIZEOF_PTHREAD_BARRIERATTR_T 4
+#define WIFSTOPPED(status) __WIFSTOPPED (status)
+#define _AVX5124VNNIWINTRIN_H_INCLUDED 
+#define INTMAX_C(c) c ## L
+#define __f32(x) x ##f32
+#define EOVERFLOW 75
+#define __STDC_IEC_60559_BFP__ 201404L
+#define strdupa(s) (__extension__ ({ const char *__old = (s); size_t __len = strlen (__old) + 1; char *__new = (char *) __builtin_alloca (__len); (char *) memcpy (__new, __old, __len); }))
+#define UCHAR_MAX (SCHAR_MAX * 2 + 1)
+#define __SIZEOF_PTHREAD_COND_T 48
+#define SEEK_SET 0
+#define _BITS_TYPES_H 1
+#define _mm512_maskz_mul_pch(U,A,B) _mm512_maskz_fmul_pch ((U), (A), (B))
+#define __f64(x) x ##f64
+#define INT_LEAST8_WIDTH 8
+#define _MM_ROUND_DOWN 0x2000
+#define __FLT32X_MANT_DIG__ 53
+#define EUCLEAN 117
+#define __restrict_arr __restrict
+#define _mm_rcp28_sd(A,B) __builtin_ia32_rcp28sd_round(B, A, _MM_FROUND_CUR_DIRECTION)
+#define _mm_rcp28_ss(A,B) __builtin_ia32_rcp28ss_round(B, A, _MM_FROUND_CUR_DIRECTION)
+#define _MM_MASK_DENORM 0x0100
+#define _GCC_LIMITS_H_ 
+#define __x86_64__ 1
+#define _SIZE_T_ 
+#define _POSIX2_COLL_WEIGHTS_MAX 2
+#define _SIDD_MASKED_NEGATIVE_POLARITY 0x30
+#define __FLT16_IS_IEC_60559__ 1
+#define __FLT16_MAX_EXP__ 16
+#define UINT_FAST32_MAX (18446744073709551615UL)
+#define _WCHAR_T_H 
+#define EPROTO 71
+#define ENODEV 19
+#define INT16_WIDTH 16
+#define __stub_revoke 
+#define _bswap(a) __bswapd(a)
+#define INT_MAX __INT_MAX__
+#define ULLONG_MAX (LLONG_MAX * 2ULL + 1ULL)
+#define __GCC_CONSTRUCTIVE_SIZE 64
+#define EKEYEXPIRED 127
+#define PTHREAD_DESTRUCTOR_ITERATIONS _POSIX_THREAD_DESTRUCTOR_ITERATIONS
+#define __GLIBC_USE_LIB_EXT2 1
+#define __UINT_FAST32_MAX__ 0xffffffffffffffffUL
+#define __UINT_LEAST64_TYPE__ long unsigned int
+#define __FLT16_EPSILON__ 9.76562500000000000000000000000000000e-4F16
+#define __FLT_HAS_QUIET_NAN__ 1
+#define __pconfig_generic(leaf,b,c,d,retval) __asm__ __volatile__ ("pconfig\n\t" : "=a" (retval), "=b" (b), "=c" (c), "=d" (d) : "a" (leaf), "b" (b), "c" (c), "d" (d) : "cc")
+#define __FD_MASK(d) ((__fd_mask) (1UL << ((d) % __NFDBITS)))
+#define _BMI2INTRIN_H_INCLUDED 
+#define EHWPOISON 133
+#define __FLT_HAS_INFINITY__ 1
+#define _AMMINTRIN_H_INCLUDED 
+#define __WSTOPSIG(status) __WEXITSTATUS(status)
+#define _mm512_exp2a23_pd(A) _mm512_exp2a23_round_pd(A, _MM_FROUND_CUR_DIRECTION)
+#define _mm512_exp2a23_ps(A) _mm512_exp2a23_round_ps(A, _MM_FROUND_CUR_DIRECTION)
+#define _BSD_PTRDIFF_T_ 
+#define __LONG_LONG_PAIR(HI,LO) LO, HI
+#define _mm256_maskz_cmul_pch(U,A,B) _mm256_maskz_fcmul_pch((U), (A), (B))
+#define __SYSCALL_WORDSIZE 64
+#define __CHAR16_TYPE__ short unsigned int
+#define __COLD __attribute__ ((__cold__))
+#define E2BIG 7
+#define BIG_ENDIAN __BIG_ENDIAN
+#define __DBL_NORM_MAX__ ((double)1.79769313486231570814527423731704357e+308L)
+#define __UINT_FAST16_MAX__ 0xffffffffffffffffUL
+#define __W_CONTINUED 0xffff
+#define QSC_HMAC_256_MAC_SIZE 32U
+#define __BITINT_MAXWIDTH__ 65535
+#define INT_MIN (-INT_MAX - 1)
+#define __FLT16_NORM_MAX__ 6.55040000000000000000000000000000000e+4F16
+#define _BITS_STDIO2_H 1
+#define _mm256_mask_mul_pch(W,U,A,B) _mm256_mask_fmul_pch ((W), (U), (A), (B))
+#define EL3RST 47
+#define __INT_LEAST8_TYPE__ signed char
+#define __AVX512FP16VLINTRIN_H_INCLUDED 
+#define __FLT16_MAX__ 6.55040000000000000000000000000000000e+4F16
+#define __STDC_VERSION__ 201112L
+#define __DEC32_MAX_EXP__ 97
+#define SEEK_HOLE 4
+#define __INT_FAST8_MAX__ 0x7f
+#define UINTMAX_C(c) c ## UL
+#define __PMT(args) args
+#define _SYS_TYPES_H 1
+#define QSC_HAS_CPUID 
+#define _MM_REDUCE_OPERATOR_MAX_MIN_EP16(op) __m128i __T1 = (__m128i)__builtin_shufflevector ((__v8hi)__V, (__v8hi)__V, 4, 5, 6, 7, 4, 5, 6, 7); __m128i __T2 = _mm_ ##op (__V, __T1); __m128i __T3 = (__m128i)__builtin_shufflevector ((__v8hi)__T2, (__v8hi)__T2, 2, 3, 2, 3, 4, 5, 6, 7); __m128i __T4 = _mm_ ##op (__T2, __T3); __m128i __T5 = (__m128i)__builtin_shufflevector ((__v8hi)__T4, (__v8hi)__T4, 1, 1, 2, 3, 4, 5, 6, 7); __v8hi __T6 = (__v8hi)_mm_ ##op (__T4, __T5); return __T6[0]
+#define _AVX512VNNIVLINTRIN_H_INCLUDED 
+#define _LINUX_LIMITS_H 
+#define _XSAVEOPTINTRIN_H_INCLUDED 
+#define __AVX2__ 1
+#define _PCONFIGINTRIN_H_INCLUDED 
+#define __FLT64_HAS_QUIET_NAN__ 1
+#define _mm_cmul_round_sch(A,B,R) _mm_fcmul_round_sch ((A), (B), (R))
+#define EBADRQC 56
+#define __PTRDIFF_T 
+#define QSA_EXPECT_SHANI 1
+#define __KEY_T_TYPE __S32_TYPE
+#define __SSSE3__ 1
+#define QSC_MEMUTILS_CACHE_LINE_SIZE 64ULL
+#define INTMAX_WIDTH 64
+#define _mm256_mask_cmul_pch(W,U,A,B) _mm256_mask_fcmul_pch ((W), (U), (A), (B))
+#define __BEGIN_DECLS 
+#define __SIZEOF_PTHREAD_MUTEXATTR_T 4
+#define __LDBL_NORM_MAX__ 1.18973149535723176502126385303097021e+4932L
+#define SHRT_WIDTH 16
+#define __FLT64_HAS_INFINITY__ 1
+#define false 0
+#define UINT_FAST32_WIDTH __WORDSIZE
+#define _GCC_MAX_ALIGN_T 
+#define _mm_ceil_pd(V) _mm_round_pd ((V), _MM_FROUND_CEIL)
+#define WSTOPPED 2
+#define _mm_ceil_ps(V) _mm_round_ps ((V), _MM_FROUND_CEIL)
+#define _AVX512FP16INTRIN_H_INCLUDED 
+#define _CLFLUSHOPTINTRIN_H_INCLUDED 
+#define __ino_t_defined 
+#define _CMP_NGE_US 0x09
+#define _WAITPKG_H_INCLUDED 
+#define __UINT16_TYPE__ short unsigned int
+#define __CLOCKID_T_TYPE __S32_TYPE
+#define _mm_ceil_ss(D,V) _mm_round_ss ((D), (V), _MM_FROUND_CEIL)
+#define ELIBEXEC 83
+#define __UINTPTR_MAX__ 0xffffffffffffffffUL
+#define _POSIX_MQ_OPEN_MAX 8
+#define __INT_FAST64_WIDTH__ 64
+#define __UQUAD_TYPE unsigned long int
+#define INT_LEAST64_MIN (-__INT64_C(9223372036854775807)-1)
+#define _BITS_UIO_LIM_H 1
+#define _mm512_rcp28_ps(A) _mm512_rcp28_round_ps(A, _MM_FROUND_CUR_DIRECTION)
+#define _MM_EXCEPT_MASK 0x003f
+#define INT64_WIDTH 64
+#define EADDRNOTAVAIL 99
+#define ETIME 62
+#define __GCC_ATOMIC_TEST_AND_SET_TRUEVAL 1
+#define __FLT_DIG__ 6
+#define __FSID_T_TYPE struct { int __val[2]; }
+#define __FLT_NORM_MAX__ 3.40282346638528859811704183484516925e+38F
+#define __FLT32_HAS_INFINITY__ 1
+#define INT_FAST32_MAX (9223372036854775807L)
+#define __FLT64X_MAX_EXP__ 16384
+#define _BITS_PTHREADTYPES_ARCH_H 1
+#define __UINT_FAST64_TYPE__ long unsigned int
+#define _MM_FROUND_NO_EXC 0x08
+#define __LDBL_REDIR_DECL(name) 
+#define _mm512_maskz_rcp28_pd(U,A) _mm512_maskz_rcp28_round_pd(U, A, _MM_FROUND_CUR_DIRECTION)
+#define _BITS_STDINT_LEAST_H 1
+#define UINT_FAST8_MAX (255)
+#define __BFLT16_MIN_EXP__ (-125)
+#define __INT_MAX__ 0x7fffffff
+#define PTRDIFF_WIDTH __WORDSIZE
+#define _mm_mask_sqrt_ss(W,U,A,B) _mm_mask_sqrt_round_ss ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define __SHA__ 1
+#define __SIZEOF_PTHREAD_BARRIER_T 32
+#define UINT8_MAX (255)
+#define _T_SIZE_ 
+#define LLONG_MAX __LONG_LONG_MAX__
+#define ENOTRECOVERABLE 131
+#define __FD_SET(d,s) ((void) (__FDS_BITS (s)[__FD_ELT(d)] |= __FD_MASK(d)))
+#define __WNOTHREAD 0x20000000
+#define QSC_HMAC_512_KEY_SIZE 64U
+#define _mm512_mask_exp2a23_pd(W,U,A) _mm512_mask_exp2a23_round_pd(W, U, A, _MM_FROUND_CUR_DIRECTION)
+#define __INT64_TYPE__ long int
+#define __glibc_unlikely(cond) __builtin_expect ((cond), 0)
+#define ENETUNREACH 101
+#define EXDEV 18
+#define UINT32_C(c) c ## U
+#define _POSIX_SYMLINK_MAX 255
+#define _mm512_maskz_rcp28_ps(U,A) _mm512_maskz_rcp28_round_ps(U, A, _MM_FROUND_CUR_DIRECTION)
+#define __u_char_defined 
+#define __FSBLKCNT64_T_TYPE __UQUAD_TYPE
+#define __INO64_T_TYPE __UQUAD_TYPE
+#define __GCC_ATOMIC_CHAR16_T_LOCK_FREE 2
+#define QSC_EXPORT_API 
+#define INT_FAST32_MIN (-9223372036854775807L-1)
+#define __WINT_TYPE__ unsigned int
+#define EDQUOT 122
+#define __FLT32_NORM_MAX__ 3.40282346638528859811704183484516925e+38F32
+#define SEM_VALUE_MAX (2147483647)
+#define _CMP_TRUE_UQ 0x0f
+#define _CMP_TRUE_US 0x1f
+#define __intptr_t_defined 
+#define _AVXVNNIINTRIN_H_INCLUDED 
+#define BC_DIM_MAX _POSIX2_BC_DIM_MAX
+#define ENOSPC 28
+#define ENOEXEC 8
+#define __REDIRECT_NTHNL(name,proto,alias) name proto __asm__ (__ASMNAME (#alias)) __THROWNL
+#define _POSIX_UIO_MAXIOV 16
+#define __extern_inline extern __inline __attribute__ ((__gnu_inline__))
+#define __USE_POSIX199309 1
+#define __INT_LEAST64_WIDTH__ 64
+#define LLONG_MIN (-LLONG_MAX - 1LL)
+#define _tile_stored_internal(src,base,stride) __asm__ volatile ("{tilestored\t%%tmm"#src", (%0,%1,1)|tilestored\t[%0+%1*1], %%tmm"#src"}" :: "r" ((void*) (base)), "r" ((__PTRDIFF_TYPE__) (stride)) : "memory")
+#define __SIZEOF_INT128__ 16
+#define __BLKCNT64_T_TYPE __SQUAD_TYPE
+#define __LDBL_MAX_10_EXP__ 4932
+#define __ATOMIC_RELAXED 0
+#define __FSBLKCNT_T_TYPE __SYSCALL_ULONG_TYPE
+#define _SM3INTRIN_H_INCLUDED 
+#define __DBL_EPSILON__ ((double)2.22044604925031308084726333618164062e-16L)
+#define le16toh(x) __uint16_identity (x)
+#define BC_SCALE_MAX _POSIX2_BC_SCALE_MAX
+#define EDOM 33
+#define XATTR_NAME_MAX 255
+#define _RDSEEDINTRIN_H_INCLUDED 
+#define ENOSTR 60
+#define _LIBC_LIMITS_H_ 1
+#define __REDIRECT_NTH_LDBL(name,proto,alias) __REDIRECT_NTH (name, proto, alias)
+#define _SERIALIZE_H_INCLUDED 
+#define ESRCH 3
+#define __INT_LEAST32_TYPE__ int
+#define ECHRNG 44
+#define _AVX512VBMI2VLINTRIN_H_INCLUDED 
+#define EHOSTDOWN 112
+#define __wchar_t__ 
+#define INT32_MAX (2147483647)
+#define QSC_KYBER_S5K4P1024 
+#define __SIZEOF_WCHAR_T__ 4
+#define __GNUC_PATCHLEVEL__ 0
+#define _ISOC99_SOURCE 1
+#define __FLT128_NORM_MAX__ 1.18973149535723176508575932662800702e+4932F128
+#define __WCHAR_MAX __WCHAR_MAX__
+#define _STDDEF_H_ 
+#define be64toh(x) __bswap_64 (x)
+#define ENOSYS 38
+#define _CMP_EQ_OS 0x10
+#define __UINT_FAST8_TYPE__ unsigned char
+#define __INT_FAST8_TYPE__ signed char
+#define _THREAD_SHARED_TYPES_H 1
+#define __f128(x) x ##f128
+#define _CMP_FALSE_OQ 0x0b
+#define _CMP_FALSE_OS 0x1b
+#define __ferror_unlocked_body(_fp) (((_fp)->_flags & _IO_ERR_SEEN) != 0)
+#define QSC_NO_INLINE __attribute__((noinline))
+#define QSC_ATTRIBUTE __attribute__
+#define __HAVE_DISTINCT_FLOAT32 0
+#define ENOTSUP EOPNOTSUPP
+#define _BITS_TYPES___LOCALE_T_H 1
+#define _BITS_STDIO_LIM_H 1
+#define _FMAINTRIN_H_INCLUDED 
+#define __FXSR__ 1
+#define _CMP_LE_OQ 0x12
+#define _CMP_LE_OS 0x02
+#define _mm_cmul_sch(A,B) _mm_fcmul_sch ((A), (B))
+#define WEXITSTATUS(status) __WEXITSTATUS (status)
+#define __ULONG32_TYPE unsigned int
+#define FOPEN_MAX 16
+#define _WMMINTRIN_H_INCLUDED 
+#define _rotr(a,b) __rord((a), (b))
+#define strndupa(s,n) (__extension__ ({ const char *__old = (s); size_t __len = strnlen (__old, (n)); char *__new = (char *) __builtin_alloca (__len + 1); __new[__len] = '\0'; (char *) memcpy (__new, __old, __len); }))
+#define __off_t_defined 
+#define __P(args) args
+#define _____fpos64_t_defined 1
+#define _MM_FLUSH_ZERO_ON 0x8000
+#define __GCC_DESTRUCTIVE_SIZE 64
+#define _SIDD_BIT_MASK 0x00
+#define _mm_broadcastsi128_si256(X) _mm256_broadcastsi128_si256(X)
+#define __U64_TYPE unsigned long int
+#define __FLT32_DIG__ 6
+#define __USE_XOPEN2K8XSI 1
+#define __SEG_FS 1
+#define __INTMAX_MAX__ 0x7fffffffffffffffL
+#define ULONG_WIDTH __WORDSIZE
+#define __size_t__ 
+#define __FLT_DENORM_MIN__ 1.40129846432481707092372958328991613e-45F
+#define _mm512_cmp_ph_mask(A,B,C) (__builtin_ia32_cmpph512_mask ((A), (B), (C), (-1)))
+#define _mm512_undefined_si512 _mm512_undefined_epi32
+#define __TIME64_T_TYPE __TIME_T_TYPE
+#define __ONCE_FLAG_INIT { 0 }
+#define _mm_maskz_cmul_pch(U,A,B) _mm_maskz_fcmul_pch ((U), (A), (B))
+#define UINTMAX_MAX (__UINT64_C(18446744073709551615))
+#define _AVX512BITALGVLINTRIN_H_INCLUDED 
+#define __STDLIB_MB_LEN_MAX 16
+#define _mm512_cmp_round_ph_mask(A,B,C,D) (__builtin_ia32_cmpph512_mask_round ((A), (B), (C), (-1), (D)))
+#define __attribute_returns_twice__ __attribute__ ((__returns_twice__))
+#define __INO_T_MATCHES_INO64_T 1
+#define __BFLT16_MAX_10_EXP__ 38
+#define ENOPROTOOPT 92
+#define _XABORT_CAPACITY (1 << 3)
+#define __enclu_bcd(leaf,b,c,d,retval) __asm__ __volatile__("enclu\n\t" : "=a" (retval) : "a" (leaf), "b" (b), "c" (c), "d" (d) : "cc")
+#define __GLIBC_USE_IEC_60559_EXT 1
+#define __blkcnt_t_defined 
+#define __HAVE_FLOAT128 1
+#define UINT_LEAST32_MAX (4294967295U)
+#define _CMP_LT_OS 0x01
+#define _MM_MASK_INVALID 0x0080
+#define _ALLOCA_H 1
+#define __LOCK_ALIGNMENT 
+#define __AVX512VNNIINTRIN_H_INCLUDED 
+#define __STRINGS_FORTIFIED 1
+#define _ASSERT_H 1
+#define ENOBUFS 105
+#define __FLT_MIN_10_EXP__ (-37)
+#define __time_t_defined 1
+#define __FLT64_MIN__ 2.22507385850720138309023271733240406e-308F64
+#define _AVX512FINTRIN_H_INCLUDED 
+#define SEEK_END 2
+#define _XBEGIN_STARTED (~0u)
+#define __DEC128_MAX_EXP__ 6145
+#define __TIMESIZE __WORDSIZE
+#define _mm_mul_pch(A,B) _mm_fmul_pch ((A), (B))
+#define WORD_BIT 32
+#define _POSIX_TIMER_MAX 32
+#define __glibc_fortify(f,__l,__s,__osz,...) (__glibc_safe_or_unknown_len (__l, __s, __osz) ? __ ## f ## _alias (__VA_ARGS__) : (__glibc_unsafe_len (__l, __s, __osz) ? __ ## f ## _chk_warn (__VA_ARGS__, __osz) : __ ## f ## _chk (__VA_ARGS__, __osz)))
+#define UINTPTR_WIDTH __WORDSIZE
+#define __GNUC_MINOR__ 2
+#define __DEC32_MANT_DIG__ 7
+#define __PIE__ 2
+#define LITTLE_ENDIAN __LITTLE_ENDIAN
+#define __FLT32X_DENORM_MIN__ 4.94065645841246544176568792868221372e-324F32x
+#define _mm_mask_cmul_sch(W,U,A,B) _mm_mask_fcmul_sch ((W), (U), (A), (B))
+#define _mm_mask_sqrt_sd(W,U,A,B) _mm_mask_sqrt_round_sd ((W), (U), (A), (B), _MM_FROUND_CUR_DIRECTION)
+#define UINT_FAST16_WIDTH __WORDSIZE
+#define _STDINT_H 1
+#define EMEDIUMTYPE 124
+#define _USER_MSRINTRIN_H_INCLUDED 
+#define __FILE_defined 1
+#define _mm512_rsqrt28_pd(A) _mm512_rsqrt28_round_pd(A, _MM_FROUND_CUR_DIRECTION)
+#define __BMI2__ 1
+#define _mm512_rsqrt28_ps(A) _mm512_rsqrt28_round_ps(A, _MM_FROUND_CUR_DIRECTION)
+#define UINT8_WIDTH 8
+#define __ATOMIC_RELEASE 3
+#define UCHAR_WIDTH 8
+#define __attribute_malloc__ __attribute__ ((__malloc__))
+#define ELIBMAX 82
+#define static_assert _Static_assert
+#define _ISOC2X_SOURCE 1
+#define __ino64_t_defined 
+#define _F16CINTRIN_H_INCLUDED 
+#define _SMMINTRIN_H_INCLUDED 
+#define __ATOMIC_SEQ_CST 5
+#define ENOENT 2
+#define _AVX512DQINTRIN_H_INCLUDED 
+#define __UINT32_TYPE__ unsigned int
+#define __FLT32X_MIN_10_EXP__ (-307)
+#define _POSIX_MAX_CANON 255
+#define _mm_maskz_cvt_roundps_ph(A,B,C) _mm_maskz_cvtps_ph ((A), (B), (C))
+#define __FSFILCNT64_T_TYPE __UQUAD_TYPE
+#define _____fpos_t_defined 1
+#define EBADSLT 57
+#define QSC_MEMUTILS_MEMORY_PAGE_SIZE 4096ULL
+#define EKEYREVOKED 128
+#define __FLT64X_HAS_DENORM__ 1
+#define __useconds_t_defined 
+#define __FD_ELT(d) __extension__ ({ long int __d = (d); (__builtin_constant_p (__d) ? (0 <= __d && __d < __FD_SETSIZE ? (__d / __NFDBITS) : __fdelt_warn (__d)) : __fdelt_chk (__d)); })
+#define __attribute_deprecated__ __attribute__ ((__deprecated__))
+#define __FLT128_EPSILON__ 1.92592994438723585305597794258492732e-34F128
+#define _MM_FROUND_RINT (_MM_FROUND_CUR_DIRECTION | _MM_FROUND_RAISE_EXC)
+#define __HAVE_DISTINCT_FLOAT64X 0
+#define __SIZEOF_LONG_LONG__ 8
+#define EHOSTUNREACH 113
+#define __USE_DYNAMIC_STACK_SIZE 1
+#define _HRESETINTRIN_H_INCLUDED 
+#define __HAVE_SPECULATION_SAFE_VALUE 1
+#define QSC_PBMAC1_MAX_ITERATIONS 10000000ULL
+#define _GCC_PTRDIFF_T 
+#define _POSIX_THREAD_KEYS_MAX 128
+#define __FLT32X_MIN__ 2.22507385850720138309023271733240406e-308F32x
+#define __LDBL_DIG__ 18
+#define _POSIX_RTSIG_MAX 8
+#define _AVX512CDINTRIN_H_INCLUDED 
+#define __ldiv_t_defined 1
+#define ___int_ptrdiff_t_h 
+#define QSC_SHA2_512_HASH_SIZE 64U
+#define __GCC_ATOMIC_SHORT_LOCK_FREE 2
+#define _AMXINT8INTRIN_H_INCLUDED 
+#define __FD_ISSET(d,s) ((__FDS_BITS (s)[__FD_ELT (d)] & __FD_MASK (d)) != 0)
+#define __WCHAR_T 
+#define __fsblkcnt_t_defined 

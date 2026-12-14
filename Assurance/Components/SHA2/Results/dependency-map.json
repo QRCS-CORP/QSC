@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "dependencies": [
+    {
+      "subject": "SHA2",
+      "upstream": "Utilities",
+      "property": "Memory, integer, configuration and erasure contracts",
+      "record": null,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": null,
+      "condition": "Accept QSA-13A with compatible source, compiler, ISA and API contracts.",
+      "status": "upstream_qualification_not_accepted"
+    },
+    {
+      "subject": "HMAC",
+      "upstream": "Utilities",
+      "property": "Memory, integer, configuration and erasure contracts",
+      "record": null,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": null,
+      "condition": "Accept QSA-13A with compatible source, compiler, ISA and API contracts.",
+      "status": "upstream_qualification_not_accepted"
+    },
+    {
+      "subject": "HMAC",
+      "upstream": "SHA2",
+      "property": "Underlying compression and keyed authentication",
+      "record": "Components/SHA2/Results/results.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "condition": "Same source and evaluated profile; no blanket inheritance.",
+      "status": "scoped_evidence_available"
+    },
+    {
+      "subject": "HKDF",
+      "upstream": "Utilities",
+      "property": "Memory, integer, configuration and erasure contracts",
+      "record": null,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": null,
+      "condition": "Accept QSA-13A with compatible source, compiler, ISA and API contracts.",
+      "status": "upstream_qualification_not_accepted"
+    },
+    {
+      "subject": "HKDF",
+      "upstream": "HMAC",
+      "property": "Underlying compression and keyed authentication",
+      "record": "Components/SHA2/Results/results.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "condition": "Same source and evaluated profile; no blanket inheritance.",
+      "status": "scoped_evidence_available"
+    },
+    {
+      "subject": "PBMAC1",
+      "upstream": "Utilities",
+      "property": "Memory, integer, configuration and erasure contracts",
+      "record": null,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": null,
+      "condition": "Accept QSA-13A with compatible source, compiler, ISA and API contracts.",
+      "status": "upstream_qualification_not_accepted"
+    },
+    {
+      "subject": "PBMAC1",
+      "upstream": "HMAC",
+      "property": "Underlying compression and keyed authentication",
+      "record": "Components/SHA2/Results/results.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "upstream_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "condition": "Same source and evaluated profile; no blanket inheritance.",
+      "status": "scoped_evidence_available"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/sha2.c'
+Lines executed:98.49% of 1057
+Branches executed:100.00% of 308
+Taken at least once:76.30% of 308
+Calls executed:97.56% of 246
+
+File '/usr/lib/gcc/aarch64-linux-gnu/14/include/arm_neon.h'
+Lines executed:100.00% of 18
+No branches
+Calls executed:100.00% of 1
+
+Creating 'coverage-sha2.gcov.json.gz'
+Lines executed:98.51% of 1075

@@ -1,0 +1,8 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c'
+Lines executed:99.47% of 190
+Branches executed:100.00% of 92
+Taken at least once:76.09% of 92
+Calls executed:97.50% of 40
+
+Creating 'coverage-pbmac1.gcov.json.gz'
+Lines executed:99.47% of 190

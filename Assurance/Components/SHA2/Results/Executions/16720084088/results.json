@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.1",
+  "component": "SHA2",
+  "engine": "cbmc",
+  "engine_version_requested": "6.8.0",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+  "workflow_run_id": "49221157140",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-14T05:42:17.494505+00:00",
+  "environment": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "defines": [
+    "NDEBUG"
+  ],
+  "harness_sha256": "56f5ba44fedaecf87619626d9600a7eea78ba3e4f595b5d2263921646d307675",
+  "status": "selected_verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "cbmc-version.log",
+      "stderr": "cbmc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "preprocessor-version.log",
+      "stderr": "preprocessor-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.197
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_positive",
+        "--unwind",
+        "300",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "-DNDEBUG",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA2/Harness/sha2_contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSA-SHA2-CBMC-CONTROL-001.log",
+      "stderr": "QSA-SHA2-CBMC-CONTROL-001.stderr",
+      "exit_code": 10,
+      "elapsed_seconds": 2.169
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_negative",
+        "--unwind",
+        "300",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "-DNDEBUG",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA2/Harness/sha2_contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSA-SHA2-CBMC-CONTROL-002.log",
+      "stderr": "QSA-SHA2-CBMC-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.465
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_dispose384",
+        "--unwind",
+        "300",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "-DNDEBUG",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA2/Harness/sha2_contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSA-HMAC-CBMC-384.log",
+      "stderr": "QSA-HMAC-CBMC-384.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.916
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-SHA2-CBMC-CONTROL-001",
+      "entry": "qsa_cbmc_positive",
+      "expected": "counterexample",
+      "status": "control_qualified",
+      "exit_code": 10,
+      "log": "QSA-SHA2-CBMC-CONTROL-001.log",
+      "unwind": 300,
+      "unwindset": {},
+      "property_count": 6638,
+      "successful_properties": 6637,
+      "failed_properties": 1,
+      "other_properties": 0,
+      "tool_status": [
+        "FAILURE"
+      ]
+    },
+    {
+      "id": "QSA-SHA2-CBMC-CONTROL-002",
+      "entry": "qsa_cbmc_negative",
+      "expected": "verified",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "log": "QSA-SHA2-CBMC-CONTROL-002.log",
+      "unwind": 300,
+      "unwindset": {},
+      "property_count": 6638,
+      "successful_properties": 6638,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "id": "QSA-HMAC-CBMC-384",
+      "entry": "qsa_cbmc_dispose384",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSA-HMAC-CBMC-384.log",
+      "unwind": 300,
+      "unwindset": {},
+      "property_count": 6638,
+      "successful_properties": 6638,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ]
+    }
+  ],
+  "registered_targets": [
+    "QSA-HKDF-CBMC-001",
+    "QSA-HMAC-CBMC-256",
+    "QSA-HMAC-CBMC-384",
+    "QSA-HMAC-CBMC-512",
+    "QSA-PBMAC1-CBMC-001"
+  ],
+  "selected_targets": [
+    "QSA-HMAC-CBMC-384"
+  ],
+  "selection_scope": "subset",
+  "source_sha256": {
+    "sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1",
+    "pbmac1.c": "ecb9d93eb57e12b7f3831c0f280674e7acb1916da160364130ba15433b9eb6ac",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6"
+  },
+  "verification_scope": "Actual scalar release API: rejected HKDF lengths, PBMAC1 rejection and arbitrary HMAC-state disposal. No functional equivalence or unrestricted memory-safety proof.",
+  "controls_qualified": true,
+  "artifacts": {
+    "QSA-HMAC-CBMC-384.log": "1a3581622cc359cd824c2e3644caf0a67529b3a8744ef8ec506ce55abbea356a",
+    "QSA-HMAC-CBMC-384.result.json": "be97cda594486968dbd667f56f59eb2414c5f6b1bc86882f8bcee64939af8d04",
+    "QSA-HMAC-CBMC-384.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-SHA2-CBMC-CONTROL-001.log": "e749deebf29653c10417e5bc237cc9391b801968aac2dbf2a52907eb6bee8e7d",
+    "QSA-SHA2-CBMC-CONTROL-001.result.json": "f9eb22d8eaa909f624083814619f37fd8b6684c9eb834cb40b33108b70460aaf",
+    "QSA-SHA2-CBMC-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-SHA2-CBMC-CONTROL-002.log": "de47995b2757f7aeade0e4c4f50c732ec4a284464e3eccd07c0429787334bae0",
+    "QSA-SHA2-CBMC-CONTROL-002.result.json": "c50092ae38497ed10ad6e8032d3d7a5ba9dbf3048b9361d7d09b4e379616ba39",
+    "QSA-SHA2-CBMC-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cbmc-version.log": "0b2b29a66cc028ccfbc74af8c23f8ad19228258a509858e72a0d13575c9e37fb",
+    "cbmc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preprocessor-version.log": "ca5a34018929160ce72d41617109550c49d7f8bf537d0d76167c4de4f5bba80b",
+    "preprocessor-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

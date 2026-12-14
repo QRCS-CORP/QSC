@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-PERF-HKDF-384",
+  "test_id": "QSA-SHA2-PERF-HKDF-384",
+  "component": "SHA2",
+  "subject_id": "HKDF",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16720309582,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.035482331,
+            "value": 34.403126587145586
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.035488198,
+            "value": 34.3974389739372
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.035504534,
+            "value": 34.38161235970595
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.035504733,
+            "value": 34.381419654669706
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.035489155,
+            "value": 34.39651141313452
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 34.39651141313452,
+        "minimum": 34.381419654669706,
+        "maximum": 34.403126587145586,
+        "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+        "artifact_id": 16720309582,
+        "backend": "arm-scalar"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720309582.zip",
+      "raw_result": "Results/Executions/16720309582/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720942427,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.03924714,
+            "value": 31.102982917990968
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.039244092,
+            "value": 31.105398616433778
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.039293038,
+            "value": 31.066651680127148
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.039253501,
+            "value": 31.097942703250848
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.039272821,
+            "value": 31.082644279615156
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 31.097942703250848,
+        "minimum": 31.066651680127148,
+        "maximum": 31.105398616433778,
+        "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+        "artifact_id": 16720942427,
+        "backend": "arm256"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720942427.zip",
+      "raw_result": "Results/Executions/16720942427/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16719739977,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.035712547,
+            "value": 34.18135158492056
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.035692582,
+            "value": 34.200471263188525
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.035642828,
+            "value": 34.248211870281445
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.035650524,
+            "value": 34.24081859217553
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.035649652,
+            "value": 34.24165613173447
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 34.24081859217553,
+        "minimum": 34.18135158492056,
+        "maximum": 34.248211870281445,
+        "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+        "artifact_id": 16719739977,
+        "backend": "arm512"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16719739977.zip",
+      "raw_result": "Results/Executions/16719739977/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721650525,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.038232913,
+            "value": 31.92807006361247
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.038462742,
+            "value": 31.737288126779937
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.038199613,
+            "value": 31.955902930220784
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.038207495,
+            "value": 31.949310599922867
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.03820429,
+            "value": 31.951990862806245
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 31.949310599922867,
+        "minimum": 31.737288126779937,
+        "maximum": 31.955902930220784,
+        "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+        "artifact_id": 16721650525,
+        "backend": "avx2"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721650525.zip",
+      "raw_result": "Results/Executions/16721650525/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720303914,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.033130286,
+            "value": 36.84553538113133
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.033201353,
+            "value": 36.76666806319609
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.033107487,
+            "value": 36.87090853497881
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.033116797,
+            "value": 36.86054315578888
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.033060138,
+            "value": 36.9237153517024
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 36.86054315578888,
+        "minimum": 36.76666806319609,
+        "maximum": 36.9237153517024,
+        "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+        "artifact_id": 16720303914,
+        "backend": "avx2-shani"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720303914.zip",
+      "raw_result": "Results/Executions/16720303914/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721575743,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.035048963,
+            "value": 34.82850904889825
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.034715079,
+            "value": 35.163484000713346
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.035170526,
+            "value": 34.70812819233923
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.034584101,
+            "value": 35.296656258319395
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.034593174,
+            "value": 35.28739875097902
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 35.163484000713346,
+        "minimum": 34.70812819233923,
+        "maximum": 35.296656258319395,
+        "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+        "artifact_id": 16721575743,
+        "backend": "avx512"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721575743.zip",
+      "raw_result": "Results/Executions/16721575743/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721092785,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.040508161,
+            "value": 30.134745563986478
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.040447379,
+            "value": 30.180030330271833
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.040494468,
+            "value": 30.14493547612479
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.040355624,
+            "value": 30.24864948191608
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.040671582,
+            "value": 30.0136622421031
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 30.14493547612479,
+        "minimum": 30.0136622421031,
+        "maximum": 30.24864948191608,
+        "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+        "artifact_id": 16721092785,
+        "backend": "scalar"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721092785.zip",
+      "raw_result": "Results/Executions/16721092785/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721650735,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 384,
+        "operation": "hkdf",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1280000,
+            "seconds": 0.076410403,
+            "value": 15.975614275977579
+          },
+          {
+            "index": 1,
+            "work": 1280000,
+            "seconds": 0.076365805,
+            "value": 15.984944112093103
+          },
+          {
+            "index": 2,
+            "work": 1280000,
+            "seconds": 0.07677777,
+            "value": 15.899174005705039
+          },
+          {
+            "index": 3,
+            "work": 1280000,
+            "seconds": 0.076258867,
+            "value": 16.007359839217123
+          },
+          {
+            "index": 4,
+            "work": 1280000,
+            "seconds": 0.07628898,
+            "value": 16.00104136927771
+          }
+        ],
+        "unit": "MiB_per_second",
+        "median": 15.984944112093103,
+        "minimum": 15.899174005705039,
+        "maximum": 16.007359839217123,
+        "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+        "artifact_id": 16721650735,
+        "backend": "shani"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721650735.zip",
+      "raw_result": "Results/Executions/16721650735/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

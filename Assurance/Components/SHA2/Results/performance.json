@@ -1,0 +1,4230 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "executions": [
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.036665003,
+          "value": 436.38343627027655
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.036652888,
+          "value": 436.52767552723265
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.036659039,
+          "value": 436.45443078854305
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.036664599,
+          "value": 436.3882446934712
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.036651235,
+          "value": 436.547363274389
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 436.45443078854305,
+      "minimum": 436.38343627027655,
+      "maximum": 436.547363274389,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.039425917,
+          "value": 405.82442254925866
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.03933008,
+          "value": 406.8133093042272
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.039335197,
+          "value": 406.7603881582187
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.039371979,
+          "value": 406.38038540049
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.039327237,
+          "value": 406.84271819044903
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 406.7603881582187,
+      "minimum": 405.82442254925866,
+      "maximum": 406.84271819044903,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.029889985,
+          "value": 40.83987077946008
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.029888373,
+          "value": 40.84207343772108
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.029878885,
+          "value": 40.855042783557685
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.029881497,
+          "value": 40.85147156449357
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.029901361,
+          "value": 40.82433321346142
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 40.84207343772108,
+      "minimum": 40.82433321346142,
+      "maximum": 40.855042783557685,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.091487191,
+          "value": 91.487191
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.091411775,
+          "value": 91.41177499999999
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.091504903,
+          "value": 91.504903
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.09146716,
+          "value": 91.46716
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.091444818,
+          "value": 91.444818
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 91.46716,
+      "minimum": 91.41177499999999,
+      "maximum": 91.504903,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.02400423,
+          "value": 666.5491873723922
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.024028221,
+          "value": 665.8836707053761
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.023980799,
+          "value": 667.20045483055
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.023969544,
+          "value": 667.5137416047631
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.023978459,
+          "value": 667.2655653142681
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 667.20045483055,
+      "minimum": 665.8836707053761,
+      "maximum": 667.5137416047631,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.028065428,
+          "value": 570.0964189821013
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.028058029,
+          "value": 570.246755393973
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.028070668,
+          "value": 569.9899981005084
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.0280611,
+          "value": 570.1843477269244
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.028036385,
+          "value": 570.6869840744447
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 570.1843477269244,
+      "minimum": 569.9899981005084,
+      "maximum": 570.6869840744447,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.035482331,
+          "value": 34.403126587145586
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.035488198,
+          "value": 34.3974389739372
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.035504534,
+          "value": 34.38161235970595
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.035504733,
+          "value": 34.381419654669706
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.035489155,
+          "value": 34.39651141313452
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 34.39651141313452,
+      "minimum": 34.381419654669706,
+      "maximum": 34.403126587145586,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.139159236,
+          "value": 139.159236
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.139052613,
+          "value": 139.05261299999998
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.139058284,
+          "value": 139.05828400000001
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.139066164,
+          "value": 139.066164
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.139195411,
+          "value": 139.19541099999998
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 139.066164,
+      "minimum": 139.05261299999998,
+      "maximum": 139.19541099999998,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.023994711,
+          "value": 666.8136157172304
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.02398879,
+          "value": 666.9782010680823
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.023996263,
+          "value": 666.7704883881295
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.024114606,
+          "value": 663.4982964266553
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.023990874,
+          "value": 666.9202630967093
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 666.8136157172304,
+      "minimum": 663.4982964266553,
+      "maximum": 666.9782010680823,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.028028518,
+          "value": 570.8471635924525
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.028054292,
+          "value": 570.3227156828623
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.028056641,
+          "value": 570.274966272691
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.028056093,
+          "value": 570.2861050539004
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.028058844,
+          "value": 570.2301919494616
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 570.2861050539004,
+      "minimum": 570.2301919494616,
+      "maximum": 570.8471635924525,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.025454637,
+          "value": 47.956021726021866
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.025453344,
+          "value": 47.95845783563841
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.025434158,
+          "value": 47.99463481354484
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.025436529,
+          "value": 47.9901611182878
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.025430613,
+          "value": 48.00132521382791
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 47.9901611182878,
+      "minimum": 47.956021726021866,
+      "maximum": 48.00132521382791,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.139531643,
+          "value": 139.531643
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.139474888,
+          "value": 139.47488799999996
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.139502288,
+          "value": 139.502288
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.139742931,
+          "value": 139.74293099999997
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.139593212,
+          "value": 139.593212
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 139.531643,
+      "minimum": 139.47488799999996,
+      "maximum": 139.74293099999997,
+      "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+      "artifact_id": 16720309582,
+      "backend": "arm-scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.018909069,
+          "value": 846.1548265543904
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.018900748,
+          "value": 846.5273437855476
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.018928398,
+          "value": 845.2907636451854
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.018893876,
+          "value": 846.8352391007542
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.018917437,
+          "value": 845.7805357036474
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 846.1548265543904,
+      "minimum": 845.2907636451854,
+      "maximum": 846.8352391007542,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.020709918,
+          "value": 772.5766948956533
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.020707782,
+          "value": 772.6563858939601
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.020696373,
+          "value": 773.0823173702947
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.020717462,
+          "value": 772.2953709291226
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.020702829,
+          "value": 772.8412382674851
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 772.6563858939601,
+      "minimum": 772.2953709291226,
+      "maximum": 773.0823173702947,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.021730603,
+          "value": 56.17437882418633
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.021707786,
+          "value": 56.23342357438018
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.021727355,
+          "value": 56.18277627442457
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.02170529,
+          "value": 56.23989013738126
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.021712826,
+          "value": 56.22037062333572
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 56.22037062333572,
+      "minimum": 56.17437882418633,
+      "maximum": 56.23989013738126,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.063083876,
+          "value": 63.083876
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.063098837,
+          "value": 63.09883700000001
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.063086853,
+          "value": 63.086853
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.063127309,
+          "value": 63.12730900000001
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.063098621,
+          "value": 63.098620999999994
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 63.098620999999994,
+      "minimum": 63.083876,
+      "maximum": 63.12730900000001,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.030369724,
+          "value": 526.8404810000908
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.03037726,
+          "value": 526.7097822515922
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.030384124,
+          "value": 526.5907945873312
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030363724,
+          "value": 526.9445869024497
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.03039202,
+          "value": 526.4539836443909
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 526.7097822515922,
+      "minimum": 526.4539836443909,
+      "maximum": 526.9445869024497,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.03469004,
+          "value": 461.22748777458895
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.034681008,
+          "value": 461.34760558285967
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.034688632,
+          "value": 461.2462088444422
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.034666663,
+          "value": 461.53851035503476
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.034679088,
+          "value": 461.3731479905124
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 461.34760558285967,
+      "minimum": 461.22748777458895,
+      "maximum": 461.53851035503476,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.03924714,
+          "value": 31.102982917990968
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.039244092,
+          "value": 31.105398616433778
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.039293038,
+          "value": 31.066651680127148
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.039253501,
+          "value": 31.097942703250848
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.039272821,
+          "value": 31.082644279615156
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 31.097942703250848,
+      "minimum": 31.066651680127148,
+      "maximum": 31.105398616433778,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.149669218,
+          "value": 149.669218
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.149672513,
+          "value": 149.672513
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.149795174,
+          "value": 149.795174
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.149631952,
+          "value": 149.631952
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.149668937,
+          "value": 149.668937
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 149.669218,
+      "minimum": 149.631952,
+      "maximum": 149.795174,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.030395623,
+          "value": 526.3915794718207
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.03037639,
+          "value": 526.7248675698462
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.030404439,
+          "value": 526.2389482009519
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030388391,
+          "value": 526.5168530969606
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.03038703,
+          "value": 526.5404351790879
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 526.5168530969606,
+      "minimum": 526.2389482009519,
+      "maximum": 526.7248675698462,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.034741399,
+          "value": 460.5456446932376
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.034711838,
+          "value": 460.9378506548688
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.034726926,
+          "value": 460.7375844323221
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.034722286,
+          "value": 460.7991536041147
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.034697701,
+          "value": 461.1256521001204
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 460.7991536041147,
+      "minimum": 460.5456446932376,
+      "maximum": 461.1256521001204,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.027942329,
+          "value": 43.68652036843457
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.027930192,
+          "value": 43.70550424429592
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.027939345,
+          "value": 43.69118621070036
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.027913056,
+          "value": 43.732335327238985
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.027934585,
+          "value": 43.69863110549163
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 43.69863110549163,
+      "minimum": 43.68652036843457,
+      "maximum": 43.732335327238985,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.151377973,
+          "value": 151.377973
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.151657007,
+          "value": 151.65700700000002
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.151414727,
+          "value": 151.41472700000003
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.151361836,
+          "value": 151.361836
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.151325836,
+          "value": 151.32583599999998
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 151.377973,
+      "minimum": 151.32583599999998,
+      "maximum": 151.65700700000002,
+      "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+      "artifact_id": 16720942427,
+      "backend": "arm256"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.017971366,
+          "value": 890.3051665632986
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.017973307,
+          "value": 890.2090194086152
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.017967455,
+          "value": 890.4989604816041
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.017969119,
+          "value": 890.4164973252167
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.017962719,
+          "value": 890.7337469344146
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 890.4164973252167,
+      "minimum": 890.2090194086152,
+      "maximum": 890.7337469344146,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.019836021,
+          "value": 806.613382794866
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.019800567,
+          "value": 808.057668247581
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.019792788,
+          "value": 808.3752526425283
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.019804287,
+          "value": 807.9058842158771
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.019814606,
+          "value": 807.4851450490613
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 807.9058842158771,
+      "minimum": 806.613382794866,
+      "maximum": 808.3752526425283,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.021060749,
+          "value": 57.96104996075876
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.020994125,
+          "value": 58.144986990408036
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.021018835,
+          "value": 58.076631031168
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.021033319,
+          "value": 58.03663820246343
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.021011463,
+          "value": 58.09700757153369
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 58.076631031168,
+      "minimum": 57.96104996075876,
+      "maximum": 58.144986990408036,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.06060643,
+          "value": 60.60643
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.060590815,
+          "value": 60.590815
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.060658983,
+          "value": 60.658983
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.060597842,
+          "value": 60.597842
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.060496034,
+          "value": 60.496034
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 60.597842,
+      "minimum": 60.496034,
+      "maximum": 60.658983,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.026377118,
+          "value": 606.586360192952
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.026365298,
+          "value": 606.8583029101359
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.026373526,
+          "value": 606.668975547676
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.026375169,
+          "value": 606.6311840504226
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.026368638,
+          "value": 606.781434824203
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 606.668975547676,
+      "minimum": 606.586360192952,
+      "maximum": 606.8583029101359,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.03029293,
+          "value": 528.1760463580116
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.030300565,
+          "value": 528.0429589349242
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.030302841,
+          "value": 528.0032984366053
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030296806,
+          "value": 528.1084745368869
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.030303561,
+          "value": 527.9907532979375
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 528.0429589349242,
+      "minimum": 527.9907532979375,
+      "maximum": 528.1760463580116,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.035712547,
+          "value": 34.18135158492056
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.035692582,
+          "value": 34.200471263188525
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.035642828,
+          "value": 34.248211870281445
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.035650524,
+          "value": 34.24081859217553
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.035649652,
+          "value": 34.24165613173447
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 34.24081859217553,
+      "minimum": 34.18135158492056,
+      "maximum": 34.248211870281445,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.135328558,
+          "value": 135.328558
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.135419425,
+          "value": 135.41942500000002
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.1354207,
+          "value": 135.4207
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.135416401,
+          "value": 135.41640099999998
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.135431659,
+          "value": 135.43165900000002
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 135.41942500000002,
+      "minimum": 135.328558,
+      "maximum": 135.43165900000002,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.026365462,
+          "value": 606.8545280943683
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.026376597,
+          "value": 606.5983417042008
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.02636935,
+          "value": 606.7650510915134
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.026369914,
+          "value": 606.7520735941724
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.026375902,
+          "value": 606.6143254551067
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 606.7520735941724,
+      "minimum": 606.5983417042008,
+      "maximum": 606.8545280943683,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.030490877,
+          "value": 524.7471235412481
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.030332739,
+          "value": 527.4828626587266
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.030324884,
+          "value": 527.6194955931242
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030314028,
+          "value": 527.8084456476718
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.030323536,
+          "value": 527.6429503472154
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 527.6194955931242,
+      "minimum": 524.7471235412481,
+      "maximum": 527.8084456476718,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.025507287,
+          "value": 47.85703493280175
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.025503806,
+          "value": 47.86356691232673
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.025509466,
+          "value": 47.85294701974553
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.025488536,
+          "value": 47.89224163365052
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.025511406,
+          "value": 47.84930807028041
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 47.85703493280175,
+      "minimum": 47.84930807028041,
+      "maximum": 47.89224163365052,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.13713188,
+          "value": 137.13188
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.137119874,
+          "value": 137.119874
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.137069037,
+          "value": 137.069037
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.137062957,
+          "value": 137.062957
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.137172606,
+          "value": 137.172606
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 137.119874,
+      "minimum": 137.062957,
+      "maximum": 137.172606,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+      "artifact_id": 16719739977,
+      "backend": "arm512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.046129429,
+          "value": 346.85016369918645
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.046377847,
+          "value": 344.99229772352305
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.04622435,
+          "value": 346.1379121610147
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.046205301,
+          "value": 346.2806139927538
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.046557282,
+          "value": 343.6626734352749
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 346.1379121610147,
+      "minimum": 343.6626734352749,
+      "maximum": 346.85016369918645,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.049123258,
+          "value": 325.71129545194253
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.049110809,
+          "value": 325.79385935181807
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.04914488,
+          "value": 325.56799406163975
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.049317635,
+          "value": 324.427560242903
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.049236746,
+          "value": 324.9605487738772
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 325.56799406163975,
+      "minimum": 324.427560242903,
+      "maximum": 325.79385935181807,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.034129758,
+          "value": 35.76653326988137
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.03433345,
+          "value": 35.5543391357408
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.034087178,
+          "value": 35.81121103659564
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.034135668,
+          "value": 35.7603409137914
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.034161326,
+          "value": 35.733481920461756
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 35.7603409137914,
+      "minimum": 35.5543391357408,
+      "maximum": 35.81121103659564,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.100750365,
+          "value": 100.75036499999999
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.100931082,
+          "value": 100.931082
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.100956148,
+          "value": 100.956148
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.100890592,
+          "value": 100.890592
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.101136315,
+          "value": 101.136315
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 100.931082,
+      "minimum": 100.75036499999999,
+      "maximum": 101.136315,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.02472489,
+          "value": 647.1211803166768
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.024624601,
+          "value": 649.7567209312346
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.024651892,
+          "value": 649.0374045124
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.024682697,
+          "value": 648.227379690315
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.024652613,
+          "value": 649.0184225096139
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 649.0184225096139,
+      "minimum": 647.1211803166768,
+      "maximum": 649.7567209312346,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.029469492,
+          "value": 542.9343675147165
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.029866629,
+          "value": 535.714961336949
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.029682987,
+          "value": 539.029309954554
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.029941659,
+          "value": 534.3725275877332
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.02938093,
+          "value": 544.5709172582352
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 539.029309954554,
+      "minimum": 534.3725275877332,
+      "maximum": 544.5709172582352,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.038232913,
+          "value": 31.92807006361247
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.038462742,
+          "value": 31.737288126779937
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.038199613,
+          "value": 31.955902930220784
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.038207495,
+          "value": 31.949310599922867
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.03820429,
+          "value": 31.951990862806245
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 31.949310599922867,
+      "minimum": 31.737288126779937,
+      "maximum": 31.955902930220784,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.144287778,
+          "value": 144.287778
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.144231495,
+          "value": 144.231495
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.144066481,
+          "value": 144.066481
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.144501824,
+          "value": 144.501824
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.14389649,
+          "value": 143.89649
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 144.231495,
+      "minimum": 143.89649,
+      "maximum": 144.501824,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.02479159,
+          "value": 645.3801470579338
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.024785322,
+          "value": 645.5433582827773
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.024766784,
+          "value": 646.0265491070621
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.024944577,
+          "value": 641.4219812186032
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.024795066,
+          "value": 645.2896717435638
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 645.3801470579338,
+      "minimum": 641.4219812186032,
+      "maximum": 646.0265491070621,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.029439231,
+          "value": 543.4924573946921
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.029536656,
+          "value": 541.6997780656009
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.029537808,
+          "value": 541.6786513068269
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.029494453,
+          "value": 542.4748850232958
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.029693608,
+          "value": 538.8365064966171
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 541.6997780656009,
+      "minimum": 538.8365064966171,
+      "maximum": 543.4924573946921,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.027647403,
+          "value": 44.15254210314075
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.027614444,
+          "value": 44.20524001859317
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.027695503,
+          "value": 44.07586043842569
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.027725789,
+          "value": 44.027714594524255
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.027679971,
+          "value": 44.10059262706597
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 44.10059262706597,
+      "minimum": 44.027714594524255,
+      "maximum": 44.20524001859317,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.147487539,
+          "value": 147.487539
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.148588126,
+          "value": 148.588126
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.14735992,
+          "value": 147.35992000000002
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.147124151,
+          "value": 147.124151
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.147467899,
+          "value": 147.46789900000002
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 147.46789900000002,
+      "minimum": 147.124151,
+      "maximum": 148.588126,
+      "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+      "artifact_id": 16721650525,
+      "backend": "avx2"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.00950173,
+          "value": 1683.9038785568523
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.009482966,
+          "value": 1687.2358289589986
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.009496121,
+          "value": 1684.8984969757653
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.009475613,
+          "value": 1688.5451104852002
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.009478183,
+          "value": 1688.0872631389373
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 1687.2358289589986,
+      "minimum": 1683.9038785568523,
+      "maximum": 1688.5451104852002,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.010810559,
+          "value": 1480.0344737029786
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.010818226,
+          "value": 1478.9855564119293
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.010781097,
+          "value": 1484.0790320317126
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.010820704,
+          "value": 1478.64686068485
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.010818091,
+          "value": 1479.0040128152
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 1479.0040128152,
+      "minimum": 1478.64686068485,
+      "maximum": 1484.0790320317126,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.016716836,
+          "value": 73.02237845726309
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.016738434,
+          "value": 72.92815594338155
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.017013456,
+          "value": 71.74927451541886
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.016688233,
+          "value": 73.14753605130034
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.016775859,
+          "value": 72.76546166726843
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 72.92815594338155,
+      "minimum": 71.74927451541886,
+      "maximum": 73.14753605130034,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.048412542,
+          "value": 48.412542
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.047214958,
+          "value": 47.214957999999996
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.046970544,
+          "value": 46.970544000000004
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.046994322,
+          "value": 46.994322
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.046867399,
+          "value": 46.867399
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 46.994322,
+      "minimum": 46.867399,
+      "maximum": 48.412542,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.024759384,
+          "value": 646.2196313123138
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.024773142,
+          "value": 645.8607470945752
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.024824206,
+          "value": 644.5321957125235
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.024756074,
+          "value": 646.3060338242648
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.02473733,
+          "value": 646.7957536241786
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 646.2196313123138,
+      "minimum": 644.5321957125235,
+      "maximum": 646.7957536241786,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.028491396,
+          "value": 561.5730447184827
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.028465483,
+          "value": 562.0842618409109
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.029185985,
+          "value": 548.2083267020113
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.028632688,
+          "value": 558.8018840564323
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.028410085,
+          "value": 563.1802931951805
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 561.5730447184827,
+      "minimum": 548.2083267020113,
+      "maximum": 563.1802931951805,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.033130286,
+          "value": 36.84553538113133
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.033201353,
+          "value": 36.76666806319609
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.033107487,
+          "value": 36.87090853497881
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.033116797,
+          "value": 36.86054315578888
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.033060138,
+          "value": 36.9237153517024
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 36.86054315578888,
+      "minimum": 36.76666806319609,
+      "maximum": 36.9237153517024,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.124988611,
+          "value": 124.988611
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.126014936,
+          "value": 126.01493599999999
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.125522414,
+          "value": 125.522414
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.124778719,
+          "value": 124.778719
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.124766071,
+          "value": 124.76607100000001
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 124.988611,
+      "minimum": 124.76607100000001,
+      "maximum": 126.01493599999999,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.025282669,
+          "value": 632.8445782365778
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.025266945,
+          "value": 633.2384069383933
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.025461894,
+          "value": 628.3900168620606
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.025154658,
+          "value": 636.0650977643982
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.025456354,
+          "value": 628.5267717442962
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 632.8445782365778,
+      "minimum": 628.3900168620606,
+      "maximum": 636.0650977643982,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.029133216,
+          "value": 549.2012965544209
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.028942288,
+          "value": 552.8242964066974
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.02841828,
+          "value": 563.0178884858619
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.028465124,
+          "value": 562.0913508052872
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.028715007,
+          "value": 557.1999338185778
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 557.1999338185778,
+      "minimum": 549.2012965544209,
+      "maximum": 563.0178884858619,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.023853075,
+          "value": 51.17592281079064
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.023885528,
+          "value": 51.106390656300334
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.02366355,
+          "value": 51.58579862277638
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.023786142,
+          "value": 51.31992926805869
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.024129877,
+          "value": 50.5888664496715
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 51.17592281079064,
+      "minimum": 50.5888664496715,
+      "maximum": 51.58579862277638,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.125906197,
+          "value": 125.906197
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.126091646,
+          "value": 126.09164600000001
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.126058065,
+          "value": 126.058065
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.125743988,
+          "value": 125.743988
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.125548974,
+          "value": 125.548974
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 125.906197,
+      "minimum": 125.548974,
+      "maximum": 126.09164600000001,
+      "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+      "artifact_id": 16720303914,
+      "backend": "avx2-shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.055802303,
+          "value": 286.72651736255403
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.055921183,
+          "value": 286.116980035991
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.055863916,
+          "value": 286.4102831602425
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.055805498,
+          "value": 286.7101015745796
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.055771737,
+          "value": 286.8836593703366
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 286.7101015745796,
+      "minimum": 286.116980035991,
+      "maximum": 286.8836593703366,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.059117778,
+          "value": 270.64616670809244
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.059683713,
+          "value": 268.079836118775
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.059467066,
+          "value": 269.0564891834415
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.059703994,
+          "value": 267.9887714044725
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.059946309,
+          "value": 266.905507059659
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 268.079836118775,
+      "minimum": 266.905507059659,
+      "maximum": 270.64616670809244,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.036047961,
+          "value": 33.86330574980371
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.036637481,
+          "value": 33.31842396588346
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.036452591,
+          "value": 33.48741725931087
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.035843402,
+          "value": 34.05656430156936
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.035463809,
+          "value": 34.421094615076456
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 33.86330574980371,
+      "minimum": 33.31842396588346,
+      "maximum": 34.421094615076456,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.107549955,
+          "value": 107.549955
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.106471217,
+          "value": 106.47121700000001
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.106548894,
+          "value": 106.548894
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.106316804,
+          "value": 106.316804
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.107000616,
+          "value": 107.00061600000001
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 106.548894,
+      "minimum": 106.316804,
+      "maximum": 107.549955,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.030228906,
+          "value": 529.2947088458974
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.029948853,
+          "value": 534.2441662123086
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.029923345,
+          "value": 534.6995798765145
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030049855,
+          "value": 532.4484926799148
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.030060772,
+          "value": 532.2551263819838
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 532.4484926799148,
+      "minimum": 529.2947088458974,
+      "maximum": 534.6995798765145,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.033959969,
+          "value": 471.1429506899727
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.033996854,
+          "value": 470.6317825761172
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.034026619,
+          "value": 470.2200944501715
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.034047861,
+          "value": 469.92673049270263
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.034143706,
+          "value": 468.60759637515616
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 470.2200944501715,
+      "minimum": 468.60759637515616,
+      "maximum": 471.1429506899727,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.035048963,
+          "value": 34.82850904889825
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.034715079,
+          "value": 35.163484000713346
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.035170526,
+          "value": 34.70812819233923
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.034584101,
+          "value": 35.296656258319395
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.034593174,
+          "value": 35.28739875097902
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 35.163484000713346,
+      "minimum": 34.70812819233923,
+      "maximum": 35.296656258319395,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.130653304,
+          "value": 130.653304
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.132803359,
+          "value": 132.803359
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.131813946,
+          "value": 131.813946
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.134170875,
+          "value": 134.170875
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.131595816,
+          "value": 131.59581599999999
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 131.813946,
+      "minimum": 130.653304,
+      "maximum": 134.170875,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.029900099,
+          "value": 535.1152850697919
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.029775661,
+          "value": 537.3516309176142
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.029548068,
+          "value": 541.4905637823765
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.029833409,
+          "value": 536.3114889082907
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.029813749,
+          "value": 536.6651473452735
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 536.6651473452735,
+      "minimum": 535.1152850697919,
+      "maximum": 541.4905637823765,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.033731694,
+          "value": 474.33135139907296
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.033887419,
+          "value": 472.1516265372703
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.039254721,
+          "value": 407.59428655727805
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.045727353,
+          "value": 349.8999821835303
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.035315145,
+          "value": 453.0634094805501
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 453.0634094805501,
+      "minimum": 349.8999821835303,
+      "maximum": 474.33135139907296,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.025862894,
+          "value": 47.199015121818924
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.030375087,
+          "value": 40.18764209630083
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.026958128,
+          "value": 45.28144999534092
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.025621029,
+          "value": 47.64457840471591
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.025592817,
+          "value": 47.69709895553897
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 47.199015121818924,
+      "minimum": 40.18764209630083,
+      "maximum": 47.69709895553897,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.133603107,
+          "value": 133.603107
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.133592972,
+          "value": 133.592972
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.133882098,
+          "value": 133.88209799999998
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.134926976,
+          "value": 134.926976
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.138887415,
+          "value": 138.88741499999998
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 133.88209799999998,
+      "minimum": 133.592972,
+      "maximum": 138.88741499999998,
+      "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+      "artifact_id": 16721575743,
+      "backend": "avx512"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.047142048,
+          "value": 339.3997647280831
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.047356722,
+          "value": 337.86122274257076
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.047015091,
+          "value": 340.3162614318879
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.047001487,
+          "value": 340.41476177126054
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.046991936,
+          "value": 340.4839502675523
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 340.3162614318879,
+      "minimum": 337.86122274257076,
+      "maximum": 340.4839502675523,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.050496771,
+          "value": 316.85194286977276
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.050577416,
+          "value": 316.3467267683268
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.050429288,
+          "value": 317.2759448834574
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.050410271,
+          "value": 317.3956355045185
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.050275643,
+          "value": 318.245556799741
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 317.2759448834574,
+      "minimum": 316.3467267683268,
+      "maximum": 318.245556799741,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.036936015,
+          "value": 33.04912901405309
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.036885793,
+          "value": 33.094127188752594
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.036807026,
+          "value": 33.1649485888917
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.036927138,
+          "value": 33.05707377051533
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.03692603,
+          "value": 33.05806567887206
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 33.05806567887206,
+      "minimum": 33.04912901405309,
+      "maximum": 33.1649485888917,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.110507367,
+          "value": 110.507367
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.110656415,
+          "value": 110.656415
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.110212519,
+          "value": 110.212519
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.110529731,
+          "value": 110.529731
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.110243592,
+          "value": 110.243592
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 110.507367,
+      "minimum": 110.212519,
+      "maximum": 110.656415,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.033398881,
+          "value": 479.05796604383244
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.033321976,
+          "value": 480.1636013422493
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.033306607,
+          "value": 480.3851680238698
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.033361615,
+          "value": 479.59308924343145
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.033302157,
+          "value": 480.4493594814294
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 480.1636013422493,
+      "minimum": 479.05796604383244,
+      "maximum": 480.4493594814294,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.037974273,
+          "value": 421.337888417245
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.03792803,
+          "value": 421.8515962996232
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.038025648,
+          "value": 420.7686348961101
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.03937712,
+          "value": 406.32732916983264
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.038017957,
+          "value": 420.853756029026
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 420.853756029026,
+      "minimum": 406.32732916983264,
+      "maximum": 421.8515962996232,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.040508161,
+          "value": 30.134745563986478
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.040447379,
+          "value": 30.180030330271833
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.040494468,
+          "value": 30.14493547612479
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.040355624,
+          "value": 30.24864948191608
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.040671582,
+          "value": 30.0136622421031
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 30.14493547612479,
+      "minimum": 30.0136622421031,
+      "maximum": 30.24864948191608,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.158450745,
+          "value": 158.45074499999998
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.158576514,
+          "value": 158.576514
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.158700547,
+          "value": 158.700547
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.158312219,
+          "value": 158.312219
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.158387985,
+          "value": 158.38798500000001
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 158.45074499999998,
+      "minimum": 158.312219,
+      "maximum": 158.700547,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.033473103,
+          "value": 477.99572092255687
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.033211,
+          "value": 481.7680888862124
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.033160021,
+          "value": 482.50874147516373
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.033245105,
+          "value": 481.27385971558823
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.03327457,
+          "value": 480.8476863863304
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 481.27385971558823,
+      "minimum": 477.99572092255687,
+      "maximum": 482.50874147516373,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.037968433,
+          "value": 421.4026952336958
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.03824393,
+          "value": 418.36704543701444
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.037992006,
+          "value": 421.141226393784
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.038082524,
+          "value": 420.14021969762297
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.037998595,
+          "value": 421.068200021606
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 421.068200021606,
+      "minimum": 418.36704543701444,
+      "maximum": 421.4026952336958,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.028950483,
+          "value": 42.16520757183913
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.028828191,
+          "value": 42.34407649789749
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.0288986,
+          "value": 42.24090872914259
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.028846404,
+          "value": 42.317341357349086
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.028824441,
+          "value": 42.3495853744397
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 42.317341357349086,
+      "minimum": 42.16520757183913,
+      "maximum": 42.3495853744397,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.158532831,
+          "value": 158.53283100000002
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.15936272,
+          "value": 159.36272
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.158763644,
+          "value": 158.763644
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.158835341,
+          "value": 158.835341
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.15871786,
+          "value": 158.71785999999997
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 158.763644,
+      "minimum": 158.53283100000002,
+      "maximum": 159.36272,
+      "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+      "artifact_id": 16721092785,
+      "backend": "scalar"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.013289067,
+          "value": 1203.9972407393236
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.013233728,
+          "value": 1209.0319522964353
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.013204366,
+          "value": 1211.7204264104766
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.013237049,
+          "value": 1208.7286222178373
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.013204227,
+          "value": 1211.7331821090322
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 1209.0319522964353,
+      "minimum": 1203.9972407393236,
+      "maximum": 1211.7331821090322,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.014913908,
+          "value": 1072.8241048556824
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.014936828,
+          "value": 1071.1778966725733
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.014934613,
+          "value": 1071.3367664766406
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.014907663,
+          "value": 1073.2735238246264
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.014952266,
+          "value": 1070.0719208713917
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 1071.3367664766406,
+      "minimum": 1070.0719208713917,
+      "maximum": 1073.2735238246264,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.020684993,
+          "value": 59.013949146610784
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.02083971,
+          "value": 58.57582111267383
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.020986162,
+          "value": 58.16704955389175
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.020941216,
+          "value": 58.291893125977026
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.020875403,
+          "value": 58.47566751166433
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 58.47566751166433,
+      "minimum": 58.16704955389175,
+      "maximum": 59.013949146610784,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.060374904,
+          "value": 60.374904
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.060339432,
+          "value": 60.339432
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.061064303,
+          "value": 61.064303
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.060185634,
+          "value": 60.185634
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.060674599,
+          "value": 60.674599
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 60.374904,
+      "minimum": 60.185634,
+      "maximum": 61.064303,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.075374023,
+          "value": 212.27472494071333
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.075086126,
+          "value": 213.0886337111066
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.075110527,
+          "value": 213.01940805181678
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.074951738,
+          "value": 213.47070030584214
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.074861269,
+          "value": 213.72867724163214
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 213.0886337111066,
+      "minimum": 212.27472494071333,
+      "maximum": 213.72867724163214,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.083841489,
+          "value": 190.8363054000627
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.084047177,
+          "value": 190.3692731999791
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.08392756,
+          "value": 190.64059529432288
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.086133303,
+          "value": 185.7585793499641
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.083762696,
+          "value": 191.01581926159588
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 190.64059529432288,
+      "minimum": 185.7585793499641,
+      "maximum": 191.01581926159588,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.076410403,
+          "value": 15.975614275977579
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.076365805,
+          "value": 15.984944112093103
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.07677777,
+          "value": 15.899174005705039
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.076258867,
+          "value": 16.007359839217123
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.07628898,
+          "value": 16.00104136927771
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 15.984944112093103,
+      "minimum": 15.899174005705039,
+      "maximum": 16.007359839217123,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.300778732,
+          "value": 300.778732
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.301984237,
+          "value": 301.98423699999995
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.300926298,
+          "value": 300.92629800000003
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.301239825,
+          "value": 301.239825
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.300708288,
+          "value": 300.708288
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 300.92629800000003,
+      "minimum": 300.708288,
+      "maximum": 301.98423699999995,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.074701303,
+          "value": 214.18635763287824
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.074563467,
+          "value": 214.58229671643355
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.076049484,
+          "value": 210.38933018927517
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.077880188,
+          "value": 205.44377730572504
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.075378067,
+          "value": 212.26333649548215
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 212.26333649548215,
+      "minimum": 205.44377730572504,
+      "maximum": 214.58229671643355,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.083723086,
+          "value": 191.1061902328827
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.083858021,
+          "value": 190.79868340799504
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.083564259,
+          "value": 191.46941756522963
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.083612772,
+          "value": 191.3583250176181
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.083585514,
+          "value": 191.4207287162223
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 191.3583250176181,
+      "minimum": 190.79868340799504,
+      "maximum": 191.46941756522963,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.05372545,
+          "value": 22.721133559607225
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.053277706,
+          "value": 22.91208118082261
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.053474337,
+          "value": 22.827830946272417
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.053238108,
+          "value": 22.929122969584117
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.053215786,
+          "value": 22.938740865351495
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 22.91208118082261,
+      "minimum": 22.721133559607225,
+      "maximum": 22.938740865351495,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.299850741,
+          "value": 299.85074099999997
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.30050226,
+          "value": 300.50226000000004
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.300103077,
+          "value": 300.103077
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.300106547,
+          "value": 300.10654700000003
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.300859544,
+          "value": 300.85954399999997
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 300.10654700000003,
+      "minimum": 299.85074099999997,
+      "maximum": 300.85954399999997,
+      "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+      "artifact_id": 16721650735,
+      "backend": "shani"
+    }
+  ]
+}

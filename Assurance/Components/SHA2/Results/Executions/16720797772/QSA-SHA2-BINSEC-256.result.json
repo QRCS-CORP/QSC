@@ -1,0 +1,11 @@
+{
+  "id": "QSA-SHA2-BINSEC-256",
+  "entry": "qsa_ct_sha256",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSA-SHA2-BINSEC-256.ini",
+  "log": "QSA-SHA2-BINSEC-256.log",
+  "stats": "QSA-SHA2-BINSEC-256.toml"
+}

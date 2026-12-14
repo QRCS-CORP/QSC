@@ -1,0 +1,630 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "executions": [
+    {
+      "id": "QSA-SHA2-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25011,
+        24978
+      ],
+      "selected_statistic_class_counts": [
+        25011,
+        24873
+      ],
+      "max_abs_t": 2233.053306936098,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "artifact_id": 16720573075,
+      "compiler": "clang",
+      "shard": "hmac",
+      "raw_class_counts": [
+        25017,
+        24982
+      ],
+      "raw_records": 49999,
+      "trace_bytes": 449991
+    },
+    {
+      "id": "QSA-SHA2-CT-1",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        357349,
+        356951
+      ],
+      "max_abs_t": 1.4373317161298906,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "artifact_id": 16720573075,
+      "compiler": "clang",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-2",
+      "name": "hmac256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        225726,
+        225732
+      ],
+      "max_abs_t": 1.302875839171407,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac256.bin",
+      "artifact_id": 16720573075,
+      "compiler": "clang",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-3",
+      "name": "hmac384",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        523597,
+        524295
+      ],
+      "max_abs_t": 1.7438225168558126,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac384.bin",
+      "artifact_id": 16720573075,
+      "compiler": "clang",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-4",
+      "name": "hmac512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        523663,
+        524372
+      ],
+      "max_abs_t": 3.4528659038042826,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac512.bin",
+      "artifact_id": 16720573075,
+      "compiler": "clang",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25011,
+        24978
+      ],
+      "selected_statistic_class_counts": [
+        25010,
+        24809
+      ],
+      "max_abs_t": 2076.756021451861,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        25017,
+        24982
+      ],
+      "raw_records": 49999,
+      "trace_bytes": 449991
+    },
+    {
+      "id": "QSA-SHA2-CT-1",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        524552,
+        525217
+      ],
+      "max_abs_t": 1.6349944358060415,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-5",
+      "name": "hkdf256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        517441,
+        518104
+      ],
+      "max_abs_t": 1.8984593726717855,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf256.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-6",
+      "name": "hkdf384",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        522434,
+        523087
+      ],
+      "max_abs_t": 3.2478650115538943,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf384.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-7",
+      "name": "hkdf512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        404377,
+        405036
+      ],
+      "max_abs_t": 1.3707614499654837,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf512.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-8",
+      "name": "pbmac1-256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        524552,
+        525217
+      ],
+      "max_abs_t": 2.3545272393453285,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "pbmac1-256.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-9",
+      "name": "pbmac1-512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        522538,
+        523246
+      ],
+      "max_abs_t": 1.7785848399074482,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "pbmac1-512.bin",
+      "artifact_id": 16721176057,
+      "compiler": "clang",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25011,
+        24978
+      ],
+      "selected_statistic_class_counts": [
+        25010,
+        24836
+      ],
+      "max_abs_t": 2124.428118255925,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "artifact_id": 16720787134,
+      "compiler": "gcc",
+      "shard": "hmac",
+      "raw_class_counts": [
+        25017,
+        24982
+      ],
+      "raw_records": 49999,
+      "trace_bytes": 449991
+    },
+    {
+      "id": "QSA-SHA2-CT-1",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        519018,
+        519782
+      ],
+      "max_abs_t": 1.7349639577366873,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "artifact_id": 16720787134,
+      "compiler": "gcc",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-2",
+      "name": "hmac256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        319884,
+        320225
+      ],
+      "max_abs_t": 1.2526080729018363,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac256.bin",
+      "artifact_id": 16720787134,
+      "compiler": "gcc",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-3",
+      "name": "hmac384",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        401371,
+        402325
+      ],
+      "max_abs_t": 2.676567067959739,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac384.bin",
+      "artifact_id": 16720787134,
+      "compiler": "gcc",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-4",
+      "name": "hmac512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        330465,
+        330156
+      ],
+      "max_abs_t": 1.8951412798463774,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac512.bin",
+      "artifact_id": 16720787134,
+      "compiler": "gcc",
+      "shard": "hmac",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25011,
+        24978
+      ],
+      "selected_statistic_class_counts": [
+        24718,
+        22114
+      ],
+      "max_abs_t": 409.86642674695304,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        25017,
+        24982
+      ],
+      "raw_records": 49999,
+      "trace_bytes": 449991
+    },
+    {
+      "id": "QSA-SHA2-CT-1",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        369677,
+        370134
+      ],
+      "max_abs_t": 1.3085368300648776,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-5",
+      "name": "hkdf256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        449574,
+        450156
+      ],
+      "max_abs_t": 1.6481423049394568,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf256.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-6",
+      "name": "hkdf384",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        520735,
+        521446
+      ],
+      "max_abs_t": 2.692733705685863,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf384.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-7",
+      "name": "hkdf512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        501650,
+        502380
+      ],
+      "max_abs_t": 1.8592408292186717,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hkdf512.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-8",
+      "name": "pbmac1-256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        519392,
+        519989
+      ],
+      "max_abs_t": 2.617653014948631,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "pbmac1-256.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    },
+    {
+      "id": "QSA-SHA2-CT-9",
+      "name": "pbmac1-512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        133040,
+        133066
+      ],
+      "max_abs_t": 1.7192786410713132,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "pbmac1-512.bin",
+      "artifact_id": 16721330772,
+      "compiler": "gcc",
+      "shard": "kdf",
+      "raw_class_counts": [
+        524653,
+        525326
+      ],
+      "raw_records": 1049979,
+      "trace_bytes": 9449811
+    }
+  ]
+}

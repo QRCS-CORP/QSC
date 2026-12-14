@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-CT-4",
+  "test_id": "QSA-SHA2-CT-4",
+  "component": "SHA2",
+  "subject_id": "HMAC",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16720573075,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HMAC",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-4",
+        "name": "hmac512",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          523663,
+          524372
+        ],
+        "max_abs_t": 3.4528659038042826,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "hmac512.bin",
+        "artifact_id": 16720573075,
+        "compiler": "clang",
+        "shard": "hmac",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720573075.zip",
+      "raw_result": "Results/Executions/16720573075/results.json",
+      "primary_member": "hmac512.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720787134,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HMAC",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-4",
+        "name": "hmac512",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          330465,
+          330156
+        ],
+        "max_abs_t": 1.8951412798463774,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "hmac512.bin",
+        "artifact_id": 16720787134,
+        "compiler": "gcc",
+        "shard": "hmac",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720787134.zip",
+      "raw_result": "Results/Executions/16720787134/results.json",
+      "primary_member": "hmac512.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

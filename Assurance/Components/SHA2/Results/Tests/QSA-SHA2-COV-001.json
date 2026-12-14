@@ -1,0 +1,691 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-COV-001",
+  "test_id": "QSA-SHA2-COV-001",
+  "component": "SHA2",
+  "subject_id": "SHA2",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "inspected",
+  "executions": [
+    {
+      "artifact_id": 16721665855,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721665855,
+        "backend": "arm-scalar",
+        "module": "sha2",
+        "functions": [
+          42,
+          42
+        ],
+        "lines": [
+          1315,
+          1331
+        ],
+        "branch_outcomes": [
+          229,
+          302
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721665855.zip",
+      "raw_result": "Results/Executions/16721665855/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721665855,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721665855,
+        "backend": "arm-scalar",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721665855.zip",
+      "raw_result": "Results/Executions/16721665855/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721376708,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721376708,
+        "backend": "arm256",
+        "module": "sha2",
+        "functions": [
+          42,
+          42
+        ],
+        "lines": [
+          1041,
+          1057
+        ],
+        "branch_outcomes": [
+          235,
+          308
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721376708.zip",
+      "raw_result": "Results/Executions/16721376708/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721376708,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721376708,
+        "backend": "arm256",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721376708.zip",
+      "raw_result": "Results/Executions/16721376708/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721261820,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721261820,
+        "backend": "arm512",
+        "module": "sha2",
+        "functions": [
+          42,
+          42
+        ],
+        "lines": [
+          716,
+          732
+        ],
+        "branch_outcomes": [
+          241,
+          314
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721261820.zip",
+      "raw_result": "Results/Executions/16721261820/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721261820,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721261820,
+        "backend": "arm512",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721261820.zip",
+      "raw_result": "Results/Executions/16721261820/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721232119,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721232119,
+        "backend": "avx2",
+        "module": "sha2",
+        "functions": [
+          44,
+          44
+        ],
+        "lines": [
+          1817,
+          1833
+        ],
+        "branch_outcomes": [
+          238,
+          312
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721232119.zip",
+      "raw_result": "Results/Executions/16721232119/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721232119,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721232119,
+        "backend": "avx2",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721232119.zip",
+      "raw_result": "Results/Executions/16721232119/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16796731233,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16796731233,
+        "backend": "avx2-shani",
+        "module": "sha2",
+        "functions": [
+          45,
+          45
+        ],
+        "lines": [
+          1678,
+          1694
+        ],
+        "branch_outcomes": [
+          239,
+          314
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16796731233.zip",
+      "raw_result": "Results/Executions/16796731233/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16796731233,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16796731233,
+        "backend": "avx2-shani",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16796731233.zip",
+      "raw_result": "Results/Executions/16796731233/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721505682,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721505682,
+        "backend": "avx512",
+        "module": "sha2",
+        "functions": [
+          44,
+          44
+        ],
+        "lines": [
+          1817,
+          1833
+        ],
+        "branch_outcomes": [
+          238,
+          312
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721505682.zip",
+      "raw_result": "Results/Executions/16721505682/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721505682,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721505682,
+        "backend": "avx512",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721505682.zip",
+      "raw_result": "Results/Executions/16721505682/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721585989,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721585989,
+        "backend": "scalar",
+        "module": "sha2",
+        "functions": [
+          43,
+          43
+        ],
+        "lines": [
+          1326,
+          1342
+        ],
+        "branch_outcomes": [
+          229,
+          302
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721585989.zip",
+      "raw_result": "Results/Executions/16721585989/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721585989,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16721585989,
+        "backend": "scalar",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721585989.zip",
+      "raw_result": "Results/Executions/16721585989/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720528871,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16720528871,
+        "backend": "shani",
+        "module": "sha2",
+        "functions": [
+          44,
+          44
+        ],
+        "lines": [
+          1187,
+          1203
+        ],
+        "branch_outcomes": [
+          230,
+          304
+        ],
+        "uncovered_lines": [
+          126,
+          127,
+          1029,
+          1030,
+          1120,
+          1121,
+          1254,
+          1255,
+          1344,
+          1345,
+          2885,
+          2953,
+          2998,
+          3067,
+          3112,
+          3181
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720528871.zip",
+      "raw_result": "Results/Executions/16720528871/results.json",
+      "primary_member": "coverage-sha2.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720528871,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "mode": null,
+      "observation": {
+        "artifact_id": 16720528871,
+        "backend": "shani",
+        "module": "pbmac1",
+        "functions": [
+          14,
+          14
+        ],
+        "lines": [
+          189,
+          190
+        ],
+        "branch_outcomes": [
+          70,
+          92
+        ],
+        "uncovered_lines": [
+          222
+        ],
+        "static_warning_count": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720528871.zip",
+      "raw_result": "Results/Executions/16720528871/results.json",
+      "primary_member": "coverage-pbmac1.gcov.json.gz",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

@@ -3073,6 +3073,150 @@
       "review_status": "pending",
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "disposition": "Full profile-specific PRF/cryptanalytic and chained-state security arguments remain open."
+    },
+    {
+      "claim_id": "QSA-02-SHA2-CL-FUNC",
+      "subject_id": "SHA2",
+      "property": "functional",
+      "statement": "All three digest variants agree with independent Python references over 28 message lengths, including empty input, padding and block boundaries, and the published abc compression fixtures. Streaming and one-shot equivalence and disposal were exercised in all 17 profiles. Selected GCC scalar SHA-256 and SHA-512 compression paths completed relational binary verification.",
+      "scope": "SHA-256, SHA-384, SHA-512; evaluated profiles and fixed test domains",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-SHA2-FUNC-256",
+        "QSA-SHA2-FUNC-384",
+        "QSA-SHA2-FUNC-512"
+      ],
+      "supporting_test_ids": [
+        "QSA-SHA2-FUNC-256",
+        "QSA-SHA2-FUNC-384",
+        "QSA-SHA2-FUNC-512"
+      ],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-SHA2-CL-BOUNDARY",
+      "subject_id": "SHA2",
+      "property": "acceptance",
+      "statement": "Full transitive semantic and utility-dependent acceptance held.",
+      "scope": "SHA-256, SHA-384, SHA-512",
+      "evidence_class": "unverified",
+      "status": "held",
+      "test_ids": [],
+      "supporting_test_ids": [],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "pending",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-HMAC-CL-FUNC",
+      "subject_id": "HMAC",
+      "property": "functional",
+      "statement": "All variants agree with independent reference MACs across eight key lengths and 28 message lengths and the RFC 4231 case 1 vectors. Incremental processing, explicit disposal and finalization erasure were exercised. Six scalar keyed timing target executions detected no timing difference at the stated threshold. Three bounded HMAC disposal targets and a selected scalar HMAC-SHA-256 relational target completed verification.",
+      "scope": "HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512; evaluated profiles and fixed test domains",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-HMAC-FUNC-256",
+        "QSA-HMAC-FUNC-384",
+        "QSA-HMAC-FUNC-512"
+      ],
+      "supporting_test_ids": [
+        "QSA-HMAC-FUNC-256",
+        "QSA-HMAC-FUNC-384",
+        "QSA-HMAC-FUNC-512"
+      ],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-HMAC-CL-BOUNDARY",
+      "subject_id": "HMAC",
+      "property": "acceptance",
+      "statement": "Full transitive semantic and utility-dependent acceptance held.",
+      "scope": "HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512",
+      "evidence_class": "unverified",
+      "status": "held",
+      "test_ids": [],
+      "supporting_test_ids": [],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "pending",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-HKDF-CL-FUNC",
+      "subject_id": "HKDF",
+      "property": "functional",
+      "statement": "All three variants agree with independent extract and expand references, including empty salt/info, output length zero and the maximum output. RFC 5869 case 1 was exercised. Six scalar expand timing executions detected no timing difference, and CBMC verified the selected oversized-expand and undersized-extract rejection contracts.",
+      "scope": "HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512; evaluated profiles and fixed test domains",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-HKDF-FUNC-256",
+        "QSA-HKDF-FUNC-384",
+        "QSA-HKDF-FUNC-512"
+      ],
+      "supporting_test_ids": [
+        "QSA-HKDF-FUNC-256",
+        "QSA-HKDF-FUNC-384",
+        "QSA-HKDF-FUNC-512"
+      ],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-HKDF-CL-BOUNDARY",
+      "subject_id": "HKDF",
+      "property": "acceptance",
+      "statement": "Full transitive semantic and utility-dependent acceptance held.",
+      "scope": "HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512",
+      "evidence_class": "unverified",
+      "status": "held",
+      "test_ids": [],
+      "supporting_test_ids": [],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "pending",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-PBMAC1-CL-FUNC",
+      "subject_id": "PBMAC1",
+      "property": "functional",
+      "statement": "All three variants agree with independent PBKDF2 and HMAC references over 18 parameter sets per variant; streaming, verification, wrong tags, wrong lengths, state rejection and iteration/key-length limits were exercised. Four scalar PBMAC1 timing executions (SHA-256 and SHA-512), selected bounded rejection verification and 100,000 bounded fuzz executions support the evaluated contracts. PBMAC1-SHA-384 timing and X.509 integration remain separately scoped.",
+      "scope": "PBKDF2-HMAC and PBMAC1 SHA-256/384/512; evaluated profiles and fixed test domains",
+      "evidence_class": "executed",
+      "status": "reviewed_scoped",
+      "test_ids": [
+        "QSA-PBMAC1-FUNC-256",
+        "QSA-PBMAC1-FUNC-384",
+        "QSA-PBMAC1-FUNC-512"
+      ],
+      "supporting_test_ids": [
+        "QSA-PBMAC1-FUNC-256",
+        "QSA-PBMAC1-FUNC-384",
+        "QSA-PBMAC1-FUNC-512"
+      ],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "reviewed_scoped",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-02-PBMAC1-CL-BOUNDARY",
+      "subject_id": "PBMAC1",
+      "property": "acceptance",
+      "statement": "Full transitive semantic and utility-dependent acceptance held.",
+      "scope": "PBKDF2-HMAC and PBMAC1 SHA-256/384/512",
+      "evidence_class": "unverified",
+      "status": "held",
+      "test_ids": [],
+      "supporting_test_ids": [],
+      "record": "Components/SHA2/Results/claims.json",
+      "review_status": "pending",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
     }
   ]
 }

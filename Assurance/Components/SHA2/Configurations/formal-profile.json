@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "compiler": "gcc-14",
+  "sources": [
+    "sha2.c",
+    "pbmac1.c",
+    "memutils.c",
+    "intutils.c"
+  ]
+}

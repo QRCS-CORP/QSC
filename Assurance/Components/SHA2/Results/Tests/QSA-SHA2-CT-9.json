@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-CT-9",
+  "test_id": "QSA-SHA2-CT-9",
+  "component": "SHA2",
+  "subject_id": "PBMAC1",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16721176057,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-9",
+        "name": "pbmac1-512",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          522538,
+          523246
+        ],
+        "max_abs_t": 1.7785848399074482,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "pbmac1-512.bin",
+        "artifact_id": 16721176057,
+        "compiler": "clang",
+        "shard": "kdf",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721176057.zip",
+      "raw_result": "Results/Executions/16721176057/results.json",
+      "primary_member": "pbmac1-512.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721330772,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-9",
+        "name": "pbmac1-512",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          133040,
+          133066
+        ],
+        "max_abs_t": 1.7192786410713132,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "pbmac1-512.bin",
+        "artifact_id": 16721330772,
+        "compiler": "gcc",
+        "shard": "kdf",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721330772.zip",
+      "raw_result": "Results/Executions/16721330772/results.json",
+      "primary_member": "pbmac1-512.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

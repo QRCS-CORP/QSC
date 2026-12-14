@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-CT-5",
+  "test_id": "QSA-SHA2-CT-5",
+  "component": "SHA2",
+  "subject_id": "HKDF",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16721176057,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-5",
+        "name": "hkdf256",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          517441,
+          518104
+        ],
+        "max_abs_t": 1.8984593726717855,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "hkdf256.bin",
+        "artifact_id": 16721176057,
+        "compiler": "clang",
+        "shard": "kdf",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721176057.zip",
+      "raw_result": "Results/Executions/16721176057/results.json",
+      "primary_member": "hkdf256.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721330772,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "HKDF",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-5",
+        "name": "hkdf256",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          449574,
+          450156
+        ],
+        "max_abs_t": 1.6481423049394568,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "hkdf256.bin",
+        "artifact_id": 16721330772,
+        "compiler": "gcc",
+        "shard": "kdf",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721330772.zip",
+      "raw_result": "Results/Executions/16721330772/results.json",
+      "primary_member": "hkdf256.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

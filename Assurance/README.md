@@ -17,6 +17,10 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | KMAC and KMACXOF message authentication | KMAC128/256/512, KMACXOF128/256/512, scalar x4/x8 | QSA-01E archive accepted; publication approval pending | [Report](Components/KMAC/README.md) · [Test index](Components/KMAC/Results/README.md) |
 | Rijndael Cipher Stream (RCS) | RCS-256/512; default 14/21 and extended 22/30 rounds; authenticated scalar, AES-NI, VAES and ARM profiles | Implementation and supplemental execution complete; scoped evidence integrated; full design and semantic acceptance held | [Report](Components/RCS/README.md) · [Test index](Components/RCS/Results/README.md) · [Extended analysis](Components/RCS/Extended-Analysis/README.md) |
 | CSX authenticated stream cipher | CSX-512; default 20 and extended 40 rounds; scalar, AVX2, AVX-512 and ARM64 profiles | All 42 intended jobs completed after targeted infrastructure retry; scoped evidence integrated; full formal-design and transitive acceptance held | [Report](Components/CSX/README.md) · [Test index](Components/CSX/Results/README.md) · [Extended analysis](Components/CSX/Extended-Analysis/README.md) |
+| SHA-2 secure hash family | SHA-256, SHA-384, SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/SHA2/README.md) · [Test index](Components/SHA2/Results/README.md) |
+| HMAC keyed message authentication | HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HMAC/README.md) · [Test index](Components/SHA2/Results/README.md) |
+| HKDF extract-and-expand key derivation | HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HKDF/README.md) · [Test index](Components/SHA2/Results/README.md) |
+| PBMAC1 password-based message authentication | PBKDF2-HMAC and PBMAC1 SHA-256/384/512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/PBMAC1/README.md) · [Test index](Components/SHA2/Results/README.md) |
 
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
@@ -43,7 +47,7 @@ Future SCB and QMAC component publications shall apply the same rigor and includ
 | Extended timing jobs | Not part of QSA-01 | 8/8 |
 | Consolidated extended total jobs | Not comparable | 21/21 |
 
-AES also recorded 9,369 extended coverage reference-record executions. Across the seven component pages, 307 stable test identifiers resolve to 1,885 indexed execution records, including controls, repeated profiles, superseded executions and analysis records. RCS contributes 45 stable identifiers and 446 indexed execution records (409 current-selected, 37 superseded). CSX contributes 30 stable identifiers and 311 indexed evidence records. Counts retain their original units. Case executions, test groups, timing observations, proof properties and CI jobs are not combined into a synthetic test total. The six original AES CBMC target outcomes are recovered from the retained CI transcript; their original solver archive was unavailable.
+AES also recorded 9,369 extended coverage reference-record executions. Across the original seven component pages, 307 stable test identifiers resolve to 1,885 indexed execution records; the shared QSA-02 campaign adds 52 stable identifiers and 741 indexed evidence records, including controls, repeated profiles, superseded executions and analysis records. RCS contributes 45 stable identifiers and 446 indexed execution records (409 current-selected, 37 superseded). CSX contributes 30 stable identifiers and 311 indexed evidence records. Counts retain their original units. Case executions, test groups, timing observations, proof properties and CI jobs are not combined into a synthetic test total. The six original AES CBMC target outcomes are recovered from the retained CI transcript; their original solver archive was unavailable.
 
 ### RCS qualification (QSA-04)
 
@@ -96,6 +100,38 @@ The consolidated run completed 31/31 jobs; formal/extended 13/13, platform/perfo
 | Original and supplemental primary archives | 43 |
 
 All 42 intended jobs completed successfully when the successful targeted AVX-512 performance retry replaces the original unavailable-CPU record. The historical infrastructure record remains retained. [CSX results](Components/CSX/Results/results.json) · [Coverage](Components/CSX/Results/coverage.json) · [Primary evidence](Components/CSX/Results/README.md).
+
+### SHA-2 family qualification (QSA-02)
+
+All 39 intended jobs completed following a targeted infrastructure retry. SHA-2, HMAC, HKDF and PBMAC1 share a source-pinned qualification matrix and independently discoverable component reports. [Results](Components/SHA2/Results/README.md) · [Analytical review](Components/SHA2/Analysis/README.md) · [Primary artifacts](Components/SHA2/Results/artifacts.json).
+
+| Measure | Recorded outcome |
+|---|---:|
+| jobs | 39 |
+| primary archives | 39 |
+| github digest matches | 39 |
+| internal manifest entries verified | 922 |
+| implementation profiles | 17 |
+| release and sanitizer builds | 34 |
+| release sanitizer named groups | 442 |
+| coverage named groups | 104 |
+| gcc static profiles | 8 |
+| static warnings | 0 |
+| timing target executions | 16 |
+| timing target observations | 16,796,304 |
+| maximum target absolute t | 3.452866 |
+| cbmc target executions | 5 |
+| cbmc successful target properties | 33,636 |
+| binsec target executions | 3 |
+| fuzz executions | 100,000 |
+| performance profiles | 8 |
+| performance measurement sets | 96 |
+| release binary identities | 17 |
+| instruction byte rows | 268,961 |
+| instruction bytes | 1,092,326 |
+| comparison erasure leaf rows | 1,512 |
+| stable test ids | 52 |
+| indexed execution records | 741 |
 
 ## Verification disciplines and test discovery
 

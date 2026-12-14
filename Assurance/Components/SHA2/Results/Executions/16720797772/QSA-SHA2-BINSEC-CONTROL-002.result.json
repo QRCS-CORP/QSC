@@ -1,0 +1,11 @@
+{
+  "id": "QSA-SHA2-BINSEC-CONTROL-002",
+  "entry": "qsa_ct_negative",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "control_qualified",
+  "exit_code": 0,
+  "script": "QSA-SHA2-BINSEC-CONTROL-002.ini",
+  "log": "QSA-SHA2-BINSEC-CONTROL-002.log",
+  "stats": "QSA-SHA2-BINSEC-CONTROL-002.toml"
+}

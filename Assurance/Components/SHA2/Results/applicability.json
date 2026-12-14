@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "entries": [
+    {
+      "subject_id": "SHA2",
+      "discipline": "timing",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-CT-0",
+        "QSA-SHA2-CT-1"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "cbmc",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-CBMC-CONTROL-001",
+        "QSA-SHA2-CBMC-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "binsec",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-BINSEC-CONTROL-001",
+        "QSA-SHA2-BINSEC-CONTROL-002",
+        "QSA-SHA2-BINSEC-256",
+        "QSA-SHA2-BINSEC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "performance",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-PERF-DIGEST-256",
+        "QSA-SHA2-PERF-DIGEST-384",
+        "QSA-SHA2-PERF-DIGEST-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "functional",
+      "classification": "applicable",
+      "evidence_status": "reviewed_scoped",
+      "reason": "Independent references, published vectors and named state/API tests.",
+      "test_ids": [
+        "QSA-SHA2-FUNC-256",
+        "QSA-SHA2-FUNC-384",
+        "QSA-SHA2-FUNC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "binary",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Release byte reconciliation and scoped comparison/erasure leaf review; full transitive semantic review held.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "coverage",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "GCC functions executed; remaining branches and counter paths recorded.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "GCC 14 diagnostics in eight profiles; no diagnostics in retained SHA2/PBMAC1 logs.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "thread",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "Caller-owned contexts; no TSan or independent-context concurrency execution in this campaign.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "platform_extensions",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "MSVC accelerated, 32-bit and big-endian profiles not executed.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "discipline": "design",
+      "classification": "applicable",
+      "evidence_status": "standardized_basis",
+      "reason": "Standard construction basis; no new general cryptographic security theorem.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "timing",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-CT-2",
+        "QSA-SHA2-CT-3",
+        "QSA-SHA2-CT-4"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "cbmc",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-HMAC-CBMC-256",
+        "QSA-HMAC-CBMC-384",
+        "QSA-HMAC-CBMC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "binsec",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-HMAC-BINSEC-256"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "performance",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-PERF-HMAC-256",
+        "QSA-SHA2-PERF-HMAC-384",
+        "QSA-SHA2-PERF-HMAC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "functional",
+      "classification": "applicable",
+      "evidence_status": "reviewed_scoped",
+      "reason": "Independent references, published vectors and named state/API tests.",
+      "test_ids": [
+        "QSA-HMAC-FUNC-256",
+        "QSA-HMAC-FUNC-384",
+        "QSA-HMAC-FUNC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "binary",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Release byte reconciliation and scoped comparison/erasure leaf review; full transitive semantic review held.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "coverage",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "GCC functions executed; remaining branches and counter paths recorded.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "static",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "GCC 14 diagnostics in eight profiles; no diagnostics in retained SHA2/PBMAC1 logs.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "thread",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "Caller-owned contexts; no TSan or independent-context concurrency execution in this campaign.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "platform_extensions",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "MSVC accelerated, 32-bit and big-endian profiles not executed.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HMAC",
+      "discipline": "design",
+      "classification": "applicable",
+      "evidence_status": "standardized_basis",
+      "reason": "Standard construction basis; no new general cryptographic security theorem.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "timing",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-CT-5",
+        "QSA-SHA2-CT-6",
+        "QSA-SHA2-CT-7"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "cbmc",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-HKDF-CBMC-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "performance",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-PERF-HKDF-256",
+        "QSA-SHA2-PERF-HKDF-384",
+        "QSA-SHA2-PERF-HKDF-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "functional",
+      "classification": "applicable",
+      "evidence_status": "reviewed_scoped",
+      "reason": "Independent references, published vectors and named state/API tests.",
+      "test_ids": [
+        "QSA-HKDF-FUNC-256",
+        "QSA-HKDF-FUNC-384",
+        "QSA-HKDF-FUNC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "binary",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Release byte reconciliation and scoped comparison/erasure leaf review; full transitive semantic review held.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "coverage",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "GCC functions executed; remaining branches and counter paths recorded.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "static",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "GCC 14 diagnostics in eight profiles; no diagnostics in retained SHA2/PBMAC1 logs.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "thread",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "Caller-owned contexts; no TSan or independent-context concurrency execution in this campaign.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "platform_extensions",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "MSVC accelerated, 32-bit and big-endian profiles not executed.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "HKDF",
+      "discipline": "design",
+      "classification": "applicable",
+      "evidence_status": "standardized_basis",
+      "reason": "Standard construction basis; no new general cryptographic security theorem.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "timing",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-CT-8",
+        "QSA-SHA2-CT-9"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "cbmc",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-PBMAC1-CBMC-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "fuzz",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-FUZZ-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "Only named tested target scope; see individual records.",
+      "test_ids": [
+        "QSA-SHA2-PERF-PBMAC1-256",
+        "QSA-SHA2-PERF-PBMAC1-384",
+        "QSA-SHA2-PERF-PBMAC1-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "functional",
+      "classification": "applicable",
+      "evidence_status": "reviewed_scoped",
+      "reason": "Independent references, published vectors and named state/API tests.",
+      "test_ids": [
+        "QSA-PBMAC1-FUNC-256",
+        "QSA-PBMAC1-FUNC-384",
+        "QSA-PBMAC1-FUNC-512"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "binary",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "Release byte reconciliation and scoped comparison/erasure leaf review; full transitive semantic review held.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "coverage",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded_review_held",
+      "reason": "GCC functions executed; remaining branches and counter paths recorded.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "static",
+      "classification": "applicable",
+      "evidence_status": "scoped_recorded",
+      "reason": "GCC 14 diagnostics in eight profiles; no diagnostics in retained SHA2/PBMAC1 logs.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "thread",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "Caller-owned contexts; no TSan or independent-context concurrency execution in this campaign.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "platform_extensions",
+      "classification": "applicable",
+      "evidence_status": "not_executed",
+      "reason": "MSVC accelerated, 32-bit and big-endian profiles not executed.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "discipline": "design",
+      "classification": "applicable",
+      "evidence_status": "standardized_basis",
+      "reason": "Standard construction basis; no new general cryptographic security theorem.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SHA2/Results/applicability.json"
+    }
+  ]
+}

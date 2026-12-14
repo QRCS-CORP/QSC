@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+  "workflow_run_id": "49221157140",
+  "workflow_run_attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "compiler": "gcc-14",
+  "backend": "arm512",
+  "status": "measured",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=armv8.2-a+sha3+crypto",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA2/Harness/sha2_performance.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa02-performance/benchmark-core"
+      ],
+      "log": "core-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-performance/benchmark-core"
+      ],
+      "log": "core-measurements.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.017971366,
+          "value": 890.3051665632986
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.017973307,
+          "value": 890.2090194086152
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.017967455,
+          "value": 890.4989604816041
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.017969119,
+          "value": 890.4164973252167
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.017962719,
+          "value": 890.7337469344146
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 890.4164973252167,
+      "minimum": 890.2090194086152,
+      "maximum": 890.7337469344146,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.019836021,
+          "value": 806.613382794866
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.019800567,
+          "value": 808.057668247581
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.019792788,
+          "value": 808.3752526425283
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.019804287,
+          "value": 807.9058842158771
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.019814606,
+          "value": 807.4851450490613
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 807.9058842158771,
+      "minimum": 806.613382794866,
+      "maximum": 808.3752526425283,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.021060749,
+          "value": 57.96104996075876
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.020994125,
+          "value": 58.144986990408036
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.021018835,
+          "value": 58.076631031168
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.021033319,
+          "value": 58.03663820246343
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.021011463,
+          "value": 58.09700757153369
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 58.076631031168,
+      "minimum": 57.96104996075876,
+      "maximum": 58.144986990408036,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 256,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.06060643,
+          "value": 60.60643
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.060590815,
+          "value": 60.590815
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.060658983,
+          "value": 60.658983
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.060597842,
+          "value": 60.597842
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.060496034,
+          "value": 60.496034
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 60.597842,
+      "minimum": 60.496034,
+      "maximum": 60.658983,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.026377118,
+          "value": 606.586360192952
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.026365298,
+          "value": 606.8583029101359
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.026373526,
+          "value": 606.668975547676
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.026375169,
+          "value": 606.6311840504226
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.026368638,
+          "value": 606.781434824203
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 606.668975547676,
+      "minimum": 606.586360192952,
+      "maximum": 606.8583029101359,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.03029293,
+          "value": 528.1760463580116
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.030300565,
+          "value": 528.0429589349242
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.030302841,
+          "value": 528.0032984366053
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030296806,
+          "value": 528.1084745368869
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.030303561,
+          "value": 527.9907532979375
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 528.0429589349242,
+      "minimum": 527.9907532979375,
+      "maximum": 528.1760463580116,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.035712547,
+          "value": 34.18135158492056
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.035692582,
+          "value": 34.200471263188525
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.035642828,
+          "value": 34.248211870281445
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.035650524,
+          "value": 34.24081859217553
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.035649652,
+          "value": 34.24165613173447
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 34.24081859217553,
+      "minimum": 34.18135158492056,
+      "maximum": 34.248211870281445,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 384,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.135328558,
+          "value": 135.328558
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.135419425,
+          "value": 135.41942500000002
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.1354207,
+          "value": 135.4207
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.135416401,
+          "value": 135.41640099999998
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.135431659,
+          "value": 135.43165900000002
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 135.41942500000002,
+      "minimum": 135.328558,
+      "maximum": 135.43165900000002,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "digest",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.026365462,
+          "value": 606.8545280943683
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.026376597,
+          "value": 606.5983417042008
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.02636935,
+          "value": 606.7650510915134
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.026369914,
+          "value": 606.7520735941724
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.026375902,
+          "value": 606.6143254551067
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 606.7520735941724,
+      "minimum": 606.5983417042008,
+      "maximum": 606.8545280943683,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hmac",
+      "samples": [
+        {
+          "index": 0,
+          "work": 16777216,
+          "seconds": 0.030490877,
+          "value": 524.7471235412481
+        },
+        {
+          "index": 1,
+          "work": 16777216,
+          "seconds": 0.030332739,
+          "value": 527.4828626587266
+        },
+        {
+          "index": 2,
+          "work": 16777216,
+          "seconds": 0.030324884,
+          "value": 527.6194955931242
+        },
+        {
+          "index": 3,
+          "work": 16777216,
+          "seconds": 0.030314028,
+          "value": 527.8084456476718
+        },
+        {
+          "index": 4,
+          "work": 16777216,
+          "seconds": 0.030323536,
+          "value": 527.6429503472154
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 527.6194955931242,
+      "minimum": 524.7471235412481,
+      "maximum": 527.8084456476718,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "hkdf",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1280000,
+          "seconds": 0.025507287,
+          "value": 47.85703493280175
+        },
+        {
+          "index": 1,
+          "work": 1280000,
+          "seconds": 0.025503806,
+          "value": 47.86356691232673
+        },
+        {
+          "index": 2,
+          "work": 1280000,
+          "seconds": 0.025509466,
+          "value": 47.85294701974553
+        },
+        {
+          "index": 3,
+          "work": 1280000,
+          "seconds": 0.025488536,
+          "value": 47.89224163365052
+        },
+        {
+          "index": 4,
+          "work": 1280000,
+          "seconds": 0.025511406,
+          "value": 47.84930807028041
+        }
+      ],
+      "unit": "MiB_per_second",
+      "median": 47.85703493280175,
+      "minimum": 47.84930807028041,
+      "maximum": 47.89224163365052,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    },
+    {
+      "profile": "core",
+      "digest_bits": 512,
+      "operation": "pbmac1",
+      "samples": [
+        {
+          "index": 0,
+          "work": 1000,
+          "seconds": 0.13713188,
+          "value": 137.13188
+        },
+        {
+          "index": 1,
+          "work": 1000,
+          "seconds": 0.137119874,
+          "value": 137.119874
+        },
+        {
+          "index": 2,
+          "work": 1000,
+          "seconds": 0.137069037,
+          "value": 137.069037
+        },
+        {
+          "index": 3,
+          "work": 1000,
+          "seconds": 0.137062957,
+          "value": 137.062957
+        },
+        {
+          "index": 4,
+          "work": 1000,
+          "seconds": 0.137172606,
+          "value": 137.172606
+        }
+      ],
+      "unit": "microseconds_per_pbmac1_100_iterations",
+      "median": 137.119874,
+      "minimum": 137.062957,
+      "maximum": 137.172606,
+      "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64"
+    }
+  ],
+  "cpu_affinity": 0,
+  "artifacts": {
+    "benchmark-core": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+    "compiler-version.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "core-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-measurements.log": "ff9392a02a9d207ae86444205036b51f808d1263e9d81c8e05922a80de1a1d3f",
+    "cpuinfo.log": "e99ee4130dd9065eb10a1a39db930b6d401a8eace338ee3ba9c0ca1536c6e1a8",
+    "source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

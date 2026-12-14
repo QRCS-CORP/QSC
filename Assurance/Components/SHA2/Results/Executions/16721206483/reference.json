@@ -1,0 +1,37 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+  "published_vectors": {
+    "RFC4231_case_1": 3,
+    "RFC5869_case_1": 2,
+    "FIPS1804_abc": 3
+  },
+  "independent_reference": "Python hashlib/hmac, PBKDF2 and RFC5869 expansion",
+  "fixture": "deterministic affine byte sequences; no secret or production inputs",
+  "metrics": {
+    "sha256": {
+      "digest_message_lengths": 28,
+      "hmac_key_lengths": 8,
+      "hmac_reference_pairs": 224,
+      "hkdf_extract_cases": 2,
+      "hkdf_expand_lengths_per_salt_info_pair": 8,
+      "pbmac1_parameter_sets": 18
+    },
+    "sha384": {
+      "digest_message_lengths": 28,
+      "hmac_key_lengths": 8,
+      "hmac_reference_pairs": 224,
+      "hkdf_extract_cases": 2,
+      "hkdf_expand_lengths_per_salt_info_pair": 8,
+      "pbmac1_parameter_sets": 18
+    },
+    "sha512": {
+      "digest_message_lengths": 28,
+      "hmac_key_lengths": 8,
+      "hmac_reference_pairs": 224,
+      "hkdf_extract_cases": 2,
+      "hkdf_expand_lengths_per_salt_info_pair": 8,
+      "pbmac1_parameter_sets": 18
+    }
+  }
+}

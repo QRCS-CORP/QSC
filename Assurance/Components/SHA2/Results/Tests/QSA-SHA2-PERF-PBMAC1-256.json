@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-PERF-PBMAC1-256",
+  "test_id": "QSA-SHA2-PERF-PBMAC1-256",
+  "component": "SHA2",
+  "subject_id": "PBMAC1",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16720309582,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.091487191,
+            "value": 91.487191
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.091411775,
+            "value": 91.41177499999999
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.091504903,
+            "value": 91.504903
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.09146716,
+            "value": 91.46716
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.091444818,
+            "value": 91.444818
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 91.46716,
+        "minimum": 91.41177499999999,
+        "maximum": 91.504903,
+        "binary_sha256": "bfc293c206ecf711e583413e4c4e6ea1f69937ec9453f1559ec698454b387b05",
+        "artifact_id": 16720309582,
+        "backend": "arm-scalar"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720309582.zip",
+      "raw_result": "Results/Executions/16720309582/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720942427,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.063083876,
+            "value": 63.083876
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.063098837,
+            "value": 63.09883700000001
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.063086853,
+            "value": 63.086853
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.063127309,
+            "value": 63.12730900000001
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.063098621,
+            "value": 63.098620999999994
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 63.098620999999994,
+        "minimum": 63.083876,
+        "maximum": 63.12730900000001,
+        "binary_sha256": "7ed3a30792ea51500867dc13e7ae0f258d1b3c31da8030dcfbe0c3c8a805a645",
+        "artifact_id": 16720942427,
+        "backend": "arm256"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720942427.zip",
+      "raw_result": "Results/Executions/16720942427/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16719739977,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.06060643,
+            "value": 60.60643
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.060590815,
+            "value": 60.590815
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.060658983,
+            "value": 60.658983
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.060597842,
+            "value": 60.597842
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.060496034,
+            "value": 60.496034
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 60.597842,
+        "minimum": 60.496034,
+        "maximum": 60.658983,
+        "binary_sha256": "55e9a32fe79bdff9734eb3b421878d214ea79bbd697c64f7f0b31ebf952a3f64",
+        "artifact_id": 16719739977,
+        "backend": "arm512"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16719739977.zip",
+      "raw_result": "Results/Executions/16719739977/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721650525,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.100750365,
+            "value": 100.75036499999999
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.100931082,
+            "value": 100.931082
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.100956148,
+            "value": 100.956148
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.100890592,
+            "value": 100.890592
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.101136315,
+            "value": 101.136315
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 100.931082,
+        "minimum": 100.75036499999999,
+        "maximum": 101.136315,
+        "binary_sha256": "82712358a38380bdb54207e322881744f4b0d43cd524473004c29abad106182a",
+        "artifact_id": 16721650525,
+        "backend": "avx2"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721650525.zip",
+      "raw_result": "Results/Executions/16721650525/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720303914,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.048412542,
+            "value": 48.412542
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.047214958,
+            "value": 47.214957999999996
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.046970544,
+            "value": 46.970544000000004
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.046994322,
+            "value": 46.994322
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.046867399,
+            "value": 46.867399
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 46.994322,
+        "minimum": 46.867399,
+        "maximum": 48.412542,
+        "binary_sha256": "0371fa8089222186eb0bc06d32cce3ce3afcd9f24489f11b6a2c609c5813c8e2",
+        "artifact_id": 16720303914,
+        "backend": "avx2-shani"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720303914.zip",
+      "raw_result": "Results/Executions/16720303914/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721575743,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.107549955,
+            "value": 107.549955
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.106471217,
+            "value": 106.47121700000001
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.106548894,
+            "value": 106.548894
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.106316804,
+            "value": 106.316804
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.107000616,
+            "value": 107.00061600000001
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 106.548894,
+        "minimum": 106.316804,
+        "maximum": 107.549955,
+        "binary_sha256": "f9ce8764444d0ab40dd7e85adda6c42a37eff2ea580f388e381651418feb9372",
+        "artifact_id": 16721575743,
+        "backend": "avx512"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721575743.zip",
+      "raw_result": "Results/Executions/16721575743/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721092785,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.110507367,
+            "value": 110.507367
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.110656415,
+            "value": 110.656415
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.110212519,
+            "value": 110.212519
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.110529731,
+            "value": 110.529731
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.110243592,
+            "value": 110.243592
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 110.507367,
+        "minimum": 110.212519,
+        "maximum": 110.656415,
+        "binary_sha256": "c461d726e90a4e6b9a8bc489178bf55a8828d9ec7be6751db22ee33ace3b6a5f",
+        "artifact_id": 16721092785,
+        "backend": "scalar"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721092785.zip",
+      "raw_result": "Results/Executions/16721092785/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721650735,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "performance",
+      "mode": null,
+      "observation": {
+        "profile": "core",
+        "digest_bits": 256,
+        "operation": "pbmac1",
+        "samples": [
+          {
+            "index": 0,
+            "work": 1000,
+            "seconds": 0.060374904,
+            "value": 60.374904
+          },
+          {
+            "index": 1,
+            "work": 1000,
+            "seconds": 0.060339432,
+            "value": 60.339432
+          },
+          {
+            "index": 2,
+            "work": 1000,
+            "seconds": 0.061064303,
+            "value": 61.064303
+          },
+          {
+            "index": 3,
+            "work": 1000,
+            "seconds": 0.060185634,
+            "value": 60.185634
+          },
+          {
+            "index": 4,
+            "work": 1000,
+            "seconds": 0.060674599,
+            "value": 60.674599
+          }
+        ],
+        "unit": "microseconds_per_pbmac1_100_iterations",
+        "median": 60.374904,
+        "minimum": 60.185634,
+        "maximum": 61.064303,
+        "binary_sha256": "ae310923d617988c728d5e7e89316d1887790355ce21aae08492ef184c32976d",
+        "artifact_id": 16721650735,
+        "backend": "shani"
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721650735.zip",
+      "raw_result": "Results/Executions/16721650735/results.json",
+      "primary_member": "core-measurements.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

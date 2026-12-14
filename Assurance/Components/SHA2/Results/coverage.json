@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0",
+  "component": "SHA2",
+  "profiles": [
+    {
+      "artifact_id": 16721665855,
+      "backend": "arm-scalar",
+      "module": "sha2",
+      "functions": [
+        42,
+        42
+      ],
+      "lines": [
+        1315,
+        1331
+      ],
+      "branch_outcomes": [
+        229,
+        302
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721665855,
+      "backend": "arm-scalar",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721376708,
+      "backend": "arm256",
+      "module": "sha2",
+      "functions": [
+        42,
+        42
+      ],
+      "lines": [
+        1041,
+        1057
+      ],
+      "branch_outcomes": [
+        235,
+        308
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721376708,
+      "backend": "arm256",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721261820,
+      "backend": "arm512",
+      "module": "sha2",
+      "functions": [
+        42,
+        42
+      ],
+      "lines": [
+        716,
+        732
+      ],
+      "branch_outcomes": [
+        241,
+        314
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721261820,
+      "backend": "arm512",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721232119,
+      "backend": "avx2",
+      "module": "sha2",
+      "functions": [
+        44,
+        44
+      ],
+      "lines": [
+        1817,
+        1833
+      ],
+      "branch_outcomes": [
+        238,
+        312
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721232119,
+      "backend": "avx2",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16796731233,
+      "backend": "avx2-shani",
+      "module": "sha2",
+      "functions": [
+        45,
+        45
+      ],
+      "lines": [
+        1678,
+        1694
+      ],
+      "branch_outcomes": [
+        239,
+        314
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16796731233,
+      "backend": "avx2-shani",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721505682,
+      "backend": "avx512",
+      "module": "sha2",
+      "functions": [
+        44,
+        44
+      ],
+      "lines": [
+        1817,
+        1833
+      ],
+      "branch_outcomes": [
+        238,
+        312
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721505682,
+      "backend": "avx512",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721585989,
+      "backend": "scalar",
+      "module": "sha2",
+      "functions": [
+        43,
+        43
+      ],
+      "lines": [
+        1326,
+        1342
+      ],
+      "branch_outcomes": [
+        229,
+        302
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16721585989,
+      "backend": "scalar",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16720528871,
+      "backend": "shani",
+      "module": "sha2",
+      "functions": [
+        44,
+        44
+      ],
+      "lines": [
+        1187,
+        1203
+      ],
+      "branch_outcomes": [
+        230,
+        304
+      ],
+      "uncovered_lines": [
+        126,
+        127,
+        1029,
+        1030,
+        1120,
+        1121,
+        1254,
+        1255,
+        1344,
+        1345,
+        2885,
+        2953,
+        2998,
+        3067,
+        3112,
+        3181
+      ],
+      "static_warning_count": 0
+    },
+    {
+      "artifact_id": 16720528871,
+      "backend": "shani",
+      "module": "pbmac1",
+      "functions": [
+        14,
+        14
+      ],
+      "lines": [
+        189,
+        190
+      ],
+      "branch_outcomes": [
+        70,
+        92
+      ],
+      "uncovered_lines": [
+        222
+      ],
+      "static_warning_count": 0
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-CT-1",
+  "test_id": "QSA-SHA2-CT-1",
+  "component": "SHA2",
+  "subject_id": "SHA2",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16720573075,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-1",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          357349,
+          356951
+        ],
+        "max_abs_t": 1.4373317161298906,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin",
+        "artifact_id": 16720573075,
+        "compiler": "clang",
+        "shard": "hmac",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720573075.zip",
+      "raw_result": "Results/Executions/16720573075/results.json",
+      "primary_member": "negative-control.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721176057,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-1",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          524552,
+          525217
+        ],
+        "max_abs_t": 1.6349944358060415,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin",
+        "artifact_id": 16721176057,
+        "compiler": "clang",
+        "shard": "kdf",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721176057.zip",
+      "raw_result": "Results/Executions/16721176057/results.json",
+      "primary_member": "negative-control.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720787134,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-1",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          519018,
+          519782
+        ],
+        "max_abs_t": 1.7349639577366873,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin",
+        "artifact_id": 16720787134,
+        "compiler": "gcc",
+        "shard": "hmac",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720787134.zip",
+      "raw_result": "Results/Executions/16720787134/results.json",
+      "primary_member": "negative-control.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721330772,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "timing",
+      "mode": null,
+      "observation": {
+        "id": "QSA-SHA2-CT-1",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          524552,
+          525217
+        ],
+        "selected_statistic_class_counts": [
+          369677,
+          370134
+        ],
+        "max_abs_t": 1.3085368300648776,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin",
+        "artifact_id": 16721330772,
+        "compiler": "gcc",
+        "shard": "kdf",
+        "raw_class_counts": [
+          524653,
+          525326
+        ],
+        "raw_records": 1049979,
+        "trace_bytes": 9449811
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721330772.zip",
+      "raw_result": "Results/Executions/16721330772/results.json",
+      "primary_member": "negative-control.bin",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

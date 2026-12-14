@@ -1,0 +1,11 @@
+{
+  "id": "QSA-HMAC-BINSEC-256",
+  "entry": "qsa_ct_hmac256",
+  "expected": "secure",
+  "tool_status": "secure",
+  "status": "verified",
+  "exit_code": 0,
+  "script": "QSA-HMAC-BINSEC-256.ini",
+  "log": "QSA-HMAC-BINSEC-256.log",
+  "stats": "QSA-HMAC-BINSEC-256.toml"
+}

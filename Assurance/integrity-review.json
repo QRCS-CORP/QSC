@@ -151,11 +151,12 @@
     "Publication approval.",
     "RCS: broader cryptanalytic/aggregate bounds, real online chained-authentication reduction and admitted transcript grammar, complete interprocedural machine-code semantic assessment and final author/design acceptance remain open; conservative individual-trail bounds and expanded binary findings are integrated in the extended analytical review.",
     "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately.",
-    "CSX: profile-specific quantitative ARX cryptanalytic margins and keyed feed-forward PRF advantage, real chained-state authentication security reduction, and complete interprocedural machine-code semantic assessment remain held."
+    "CSX: profile-specific quantitative ARX cryptanalytic margins and keyed feed-forward PRF advantage, real chained-state authentication security reduction, and complete interprocedural machine-code semantic assessment remain held.",
+    "QSA-02: full transitive binary semantics, selected coverage gaps, unexecuted platform/concurrency targets and QSA-13A inheritance held."
   ],
   "publication_relative_links_verified": 4490,
-  "indexed_test_ids": 307,
-  "indexed_execution_records": 1885,
+  "indexed_test_ids": 359,
+  "indexed_execution_records": 2626,
   "rcs": {
     "integration_date": "2026-12-12",
     "assurance_commit": "f12f377271481e325e2c2d1a5511e1a521400442",
@@ -235,5 +236,41 @@
     ],
     "scope": "Scoped evidence integrated. Prior successful retention run verified the 43 archive digests and 807 internal manifest entries. Integration preserves all original archive blob identities; no new qualification execution.",
     "superseded_infrastructure_artifact": 16650159822
+  },
+  "sha2": {
+    "integration_date": "2026-12-14",
+    "tested_source": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+    "qualification_revision": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+    "campaign_run_id": 49221157140,
+    "metrics": {
+      "jobs": 39,
+      "primary_archives": 39,
+      "github_digest_matches": 39,
+      "internal_manifest_entries_verified": 922,
+      "implementation_profiles": 17,
+      "release_and_sanitizer_builds": 34,
+      "release_sanitizer_named_groups": 442,
+      "coverage_named_groups": 104,
+      "gcc_static_profiles": 8,
+      "static_warnings": 0,
+      "timing_target_executions": 16,
+      "timing_target_observations": 16796304,
+      "maximum_target_absolute_t": 3.4528659038042826,
+      "cbmc_target_executions": 5,
+      "cbmc_successful_target_properties": 33636,
+      "binsec_target_executions": 3,
+      "fuzz_executions": 100000,
+      "performance_profiles": 8,
+      "performance_measurement_sets": 96,
+      "release_binary_identities": 17,
+      "instruction_byte_rows": 268961,
+      "instruction_bytes": 1092326,
+      "comparison_erasure_leaf_rows": 1512,
+      "stable_test_ids": 52,
+      "indexed_execution_records": 741
+    },
+    "archive_register": "Components/SHA2/Results/artifacts.json",
+    "component_manifest": "Components/SHA2/SHA256SUMS",
+    "scope": "Primary archive and binary integrity, scoped analytical review; full acceptance held."
   }
 }

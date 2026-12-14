@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-STATIC-001",
+  "test_id": "QSA-SHA2-STATIC-001",
+  "component": "SHA2",
+  "subject_id": "SHA2",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "inspected",
+  "executions": [
+    {
+      "artifact_id": 16721665855,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "arm-scalar",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721665855.zip",
+      "raw_result": "Results/Executions/16721665855/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721665855,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "arm-scalar",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721665855.zip",
+      "raw_result": "Results/Executions/16721665855/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721376708,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "arm256",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721376708.zip",
+      "raw_result": "Results/Executions/16721376708/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721376708,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "arm256",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721376708.zip",
+      "raw_result": "Results/Executions/16721376708/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721261820,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "arm512",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721261820.zip",
+      "raw_result": "Results/Executions/16721261820/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721261820,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "arm512",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721261820.zip",
+      "raw_result": "Results/Executions/16721261820/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721232119,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "avx2",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721232119.zip",
+      "raw_result": "Results/Executions/16721232119/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721232119,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "avx2",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721232119.zip",
+      "raw_result": "Results/Executions/16721232119/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16796731233,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "avx2-shani",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16796731233.zip",
+      "raw_result": "Results/Executions/16796731233/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16796731233,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "avx2-shani",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16796731233.zip",
+      "raw_result": "Results/Executions/16796731233/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721505682,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "avx512",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721505682.zip",
+      "raw_result": "Results/Executions/16721505682/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721505682,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "avx512",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721505682.zip",
+      "raw_result": "Results/Executions/16721505682/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721585989,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "scalar",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721585989.zip",
+      "raw_result": "Results/Executions/16721585989/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16721585989,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "scalar",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16721585989.zip",
+      "raw_result": "Results/Executions/16721585989/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720528871,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "sha2",
+        "compiler": "gcc",
+        "backend": "shani",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720528871.zip",
+      "raw_result": "Results/Executions/16720528871/results.json",
+      "primary_member": "sha2-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    },
+    {
+      "artifact_id": 16720528871,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "SHA2",
+      "discipline": "static",
+      "mode": null,
+      "observation": {
+        "module": "pbmac1",
+        "compiler": "gcc",
+        "backend": "shani",
+        "warnings": 0
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16720528871.zip",
+      "raw_result": "Results/Executions/16720528871/results.json",
+      "primary_member": "pbmac1-static-analysis.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}

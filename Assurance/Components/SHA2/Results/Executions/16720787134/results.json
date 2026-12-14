@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+  "compiler": "gcc",
+  "shard": "hmac",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-tree-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SHA2/Harness/sha2_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/pbmac1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa02-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa02-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa02-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa02-timing/hmac256.bin"
+      ],
+      "log": "hmac256.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa02-timing/hmac384.bin"
+      ],
+      "log": "hmac384.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa02-timing/timing",
+        "4",
+        "/home/runner/work/_temp/qsa02-timing/hmac512.bin"
+      ],
+      "log": "hmac512.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-SHA2-CT-0",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25011,
+        24978
+      ],
+      "selected_statistic_class_counts": [
+        25010,
+        24836
+      ],
+      "max_abs_t": 2124.428118255925,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-1",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        519018,
+        519782
+      ],
+      "max_abs_t": 1.7349639577366873,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-2",
+      "name": "hmac256",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        319884,
+        320225
+      ],
+      "max_abs_t": 1.2526080729018363,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac256.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-3",
+      "name": "hmac384",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        401371,
+        402325
+      ],
+      "max_abs_t": 2.676567067959739,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac384.bin"
+    },
+    {
+      "id": "QSA-SHA2-CT-4",
+      "name": "hmac512",
+      "samples": 1049769,
+      "class_counts": [
+        524552,
+        525217
+      ],
+      "selected_statistic_class_counts": [
+        330465,
+        330156
+      ],
+      "max_abs_t": 1.8951412798463774,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hmac512.bin"
+    }
+  ],
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "0c00815335eee8178a0489203210ed36955f963235ab66177cb6d0d6b401776e",
+    "hmac256.bin": "c0e32611fbc75b8d97b9cb575e59adb31264dd5e78dabc1dea2536c7e3e098e0",
+    "hmac256.log": "93c64c9eaf692086b93efe36d91bf29b7ba63987e4978fbc3a7b51d8686acfd7",
+    "hmac384.bin": "7380343ea5f0b130a63c497cc03bf92c7538855180ef7fc9793c5d38b61cbafe",
+    "hmac384.log": "89ac3d97c29328875f6735faea9ed2e56fad5affa44ca3e3ebcb8841faa618f3",
+    "hmac512.bin": "8b93d4017e202f7ac785708bde94dd2900437beb2f2ea7dafcd305f9b876cdf2",
+    "hmac512.log": "9ea7316bb6c4930fc620c6cd5498c95fddd38e09e355a7782579729844dd1b82",
+    "negative-control.bin": "b4dba11499d763cebfc7c77788a251cbbf0674de83ddce4b51ae39c24babe5c5",
+    "negative-control.log": "06a3579a5b0ba5156c01f2c9982ae43a460f13d1705dbf490a348937bed1861c",
+    "positive-control.bin": "a9bf261cc5f9114ff7f8329a7cbfd5de1406af0dfe8e3faf954837a2fdf6543e",
+    "positive-control.log": "bcce91638bbce02fce2ebadb47726174ea338ec9ce0c965e5d046694f71d2ebb",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "0d35b6defe8d39fce7fb74c1b49712ba3c36f9cad71c98557646a0de612a4bae"
+  }
+}

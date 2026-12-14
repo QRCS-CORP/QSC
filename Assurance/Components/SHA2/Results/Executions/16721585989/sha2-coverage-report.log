@@ -1,0 +1,8 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/sha2.c'
+Lines executed:98.81% of 1342
+Branches executed:100.00% of 302
+Taken at least once:75.83% of 302
+Calls executed:97.54% of 244
+
+Creating 'coverage-sha2.gcov.json.gz'
+Lines executed:98.81% of 1342

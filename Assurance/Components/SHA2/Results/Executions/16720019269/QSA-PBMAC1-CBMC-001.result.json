@@ -1,0 +1,17 @@
+{
+  "id": "QSA-PBMAC1-CBMC-001",
+  "entry": "qsa_cbmc_pbmac_reject",
+  "expected": "verified",
+  "status": "verified",
+  "exit_code": 0,
+  "log": "QSA-PBMAC1-CBMC-001.log",
+  "unwind": 300,
+  "unwindset": {},
+  "property_count": 6861,
+  "successful_properties": 6861,
+  "failed_properties": 0,
+  "other_properties": 0,
+  "tool_status": [
+    "SUCCESS"
+  ]
+}

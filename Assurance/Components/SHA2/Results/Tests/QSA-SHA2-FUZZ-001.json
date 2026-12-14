@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SHA2-FUZZ-001",
+  "test_id": "QSA-SHA2-FUZZ-001",
+  "component": "SHA2",
+  "subject_id": "PBMAC1",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16719819896,
+      "run_id": 49221157140,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
+      "selection": "current",
+      "subject_id": "PBMAC1",
+      "discipline": "fuzz",
+      "mode": null,
+      "observation": {
+        "executions": 100000,
+        "reported_duration_seconds": 15,
+        "minimum_accepted_executions": 100000,
+        "artifact_id": 16719819896
+      },
+      "primary_archive": "Results/Archives/github-actions-artifact-16719819896.zip",
+      "raw_result": "Results/Executions/16719819896/results.json",
+      "primary_member": "fuzz.log",
+      "workflow": "https://github.com/QRCS-CORP/QSC/blob/2c9b2675cf4bda95942c7d296d8a065b7629ae8c/.github/workflows/assurance-sha2.yml"
+    }
+  ]
+}
