@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "claims": [
+    {
+      "id": "QSA-06-CLAIM-001",
+      "statement": "Executed CSG and HCG public reference comparisons matched the independent Python models across the eight core profiles and two additional scalar profiles.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSG-FUNC-001",
+        "QSA-HCG-FUNC-001"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-002",
+      "statement": "Executed native provider and synthetic callback groups satisfied tested request and guard contracts; native RDP was available on three core profiles.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-ENTROPY-FUNC-001",
+        "QSA-ENTROPY-FUNC-002",
+        "QSA-ENTROPY-FUNC-003",
+        "QSA-ENTROPY-FUNC-004",
+        "QSA-ENTROPY-FUNC-005",
+        "QSA-ENTROPY-FUNC-006"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-003",
+      "statement": "Selected scalar fixed-length CSG/HCG generation timing screens detected no timing difference under the registered threshold and controls.",
+      "evidence_class": "statistical measurement",
+      "test_ids": [
+        "QSA-CSG-CT-001",
+        "QSA-HCG-CT-001"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-004",
+      "statement": "CBMC verified selected HCG rejection and CSG/HCG disposal contracts at the stated model bounds.",
+      "evidence_class": "bounded verification",
+      "test_ids": [
+        "QSA-HCG-CBMC-001",
+        "QSA-CSG-CBMC-002",
+        "QSA-HCG-CBMC-002"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-005",
+      "statement": "Full randomness-family assurance acceptance.",
+      "evidence_class": "composite",
+      "status": "held",
+      "limitations": [
+        "Unreconciled dependency claims, missing provider fault seams, incomplete semantic binary review, and outstanding targeted retries."
+      ]
+    }
+  ]
+}
