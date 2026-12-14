@@ -35,12 +35,12 @@
     {
       "discipline": "bounded formal",
       "status": "executed_review_pending",
-      "scope": "CSG/HCG rejected inputs, output clearing, counters and disposal. One unwind retry outstanding."
+      "scope": "Four selected scalar CSG/HCG rejection and erasure contracts verified after targeted CSG unwind adjustment, with qualified controls."
     },
     {
       "discipline": "binary",
       "status": "executed_review_pending",
-      "scope": "Release disassembly retained for eight profiles; semantic verification not yet accepted."
+      "scope": "Release disassembly retained for nine executed core profiles; semantic verification not yet accepted."
     },
     {
       "discipline": "provider fault seams",
