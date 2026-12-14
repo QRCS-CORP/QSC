@@ -60,6 +60,7 @@
 #include "etr.h"
 #include "rdp.h"
 #include "memutils.h"
+#include "async.h"
 #include <stdio.h>
 
 /*! \brief Check the CSP request and guard-byte contract across short and bulk lengths.
@@ -226,6 +227,110 @@ static bool entropy_etr_test(void)
 	return res;
 }
 
+/*! \brief Synthetic ETR callback returning a rejected source response.
+ * \param output Writable buffer of length bytes.
+ * \param length Requested byte count.
+ * \param written Destination for reported bytes supplied.
+ * \param context Borrowed pointer to a public fixture selector.
+ * \return False for a failed source; true for a short or uniform response.
+ */
+static bool etr_rejected_fixture(uint8_t* output, size_t length, size_t* written, void* context)
+{
+	const unsigned int mode = *(const unsigned int*)context;
+
+	qsc_memutils_set_value(output, length, 0x35U);
+	*written = length;
+
+	if (mode == 0U)
+	{
+		return false;
+	}
+	else if (mode == 1U)
+	{
+		*written = length - 1U;
+	}
+	else if (mode == 2U)
+	{
+		qsc_memutils_clear(output, length);
+	}
+
+	return true;
+}
+
+/*! \brief Exercise external-source failure, short response and uniform rejection.
+ * \return True when every rejected fixture clears the output and preserves guards.
+ */
+static bool entropy_etr_rejection_test(void)
+{
+	uint8_t output[66U];
+	bool res = true;
+
+	for (unsigned int mode = 0U; mode < 4U; ++mode)
+	{
+		bool ok;
+
+		qsc_etr_dispose();
+		qsc_memutils_set_value(output, sizeof(output), 0xA5U);
+		ok = qsc_etr_initialize(etr_rejected_fixture, &mode);
+		ok = ok && !qsc_etr_generate(output + 1U, 64U);
+		ok = ok && qsc_memutils_zeroed(output + 1U, 64U);
+		ok = ok && output[0U] == 0xA5U && output[65U] == 0xA5U;
+		qsc_etr_dispose();
+
+		if (ok == false)
+		{
+			printf("ETR rejected fixture %u failed\n", mode);
+			res = false;
+		}
+	}
+
+	qsc_memutils_secure_erase(output, sizeof(output));
+
+	return res;
+}
+
+/*! \brief Exercise concurrent native CSP and ACP requests in an independent worker.
+ * \param context Borrowed array of worker results, one element per worker.
+ * \param index Unique worker index.
+ * \note Native output is erased and not printed.
+ */
+static void entropy_worker(void* context, size_t index)
+{
+	bool* statuses = (bool*)context;
+	uint8_t output[64U];
+	bool res = true;
+
+	for (size_t i = 0U; i < 32U; ++i)
+	{
+		if (qsc_csp_generate(output, sizeof(output)) == false ||
+			qsc_acp_generate(output, sizeof(output)) == false)
+		{
+			res = false;
+		}
+	}
+
+	qsc_memutils_secure_erase(output, sizeof(output));
+	statuses[index] = res;
+}
+
+/*! \brief Check concurrent CSP and ACP requests using eight independent workers.
+ * \return True when all worker requests succeed.
+ */
+static bool entropy_parallel_test(void)
+{
+	bool statuses[8U] = { false };
+	bool res;
+
+	res = qsc_async_parallel_for(entropy_worker, statuses, sizeof(statuses) / sizeof(statuses[0U]));
+
+	for (size_t i = 0U; i < sizeof(statuses) / sizeof(statuses[0U]); ++i)
+	{
+		res = res && statuses[i];
+	}
+
+	return res;
+}
+
 /*! \brief Execute provider tests sequentially without interactive prompts.
  * \return Zero for successful applicable tests; one for any failed assertion.
  */
@@ -300,7 +405,27 @@ int main(void)
 		++failures;
 	}
 
-	printf("SUMMARY %u failed of 5 named provider test groups\n", failures);
+	if (entropy_etr_rejection_test() == true)
+	{
+		puts("PASS QSA-ENTROPY-FUNC-006 ETR rejected synthetic source responses");
+	}
+	else
+	{
+		puts("FAIL QSA-ENTROPY-FUNC-006 ETR rejected synthetic source responses");
+		++failures;
+	}
+
+	if (entropy_parallel_test() == true)
+	{
+		puts("PASS QSA-ENTROPY-TSAN-001 CSP and ACP concurrent requests");
+	}
+	else
+	{
+		puts("FAIL QSA-ENTROPY-TSAN-001 CSP and ACP concurrent requests");
+		++failures;
+	}
+
+	printf("SUMMARY %u failed of 7 named provider test groups\n", failures);
 
 	return failures == 0U ? 0 : 1;
 }
