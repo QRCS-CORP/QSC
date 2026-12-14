@@ -4,7 +4,7 @@
   "claims": [
     {
       "id": "QSA-06-CLAIM-001",
-      "statement": "Executed CSG and HCG public reference comparisons matched the independent Python models across the eight core profiles and two additional scalar profiles.",
+      "statement": "Executed CSG and HCG public reference comparisons matched the independent Python models across nine core profiles and two additional scalar profiles.",
       "evidence_class": "empirical",
       "test_ids": [
         "QSA-CSG-FUNC-001",
@@ -14,7 +14,7 @@
     },
     {
       "id": "QSA-06-CLAIM-002",
-      "statement": "Executed native provider and synthetic callback groups satisfied tested request and guard contracts; native RDP was available on three core profiles.",
+      "statement": "Executed native provider and synthetic callback groups satisfied tested request and guard contracts; native RDP was available on four core profiles.",
       "evidence_class": "empirical",
       "test_ids": [
         "QSA-ENTROPY-FUNC-001",
@@ -38,11 +38,12 @@
     },
     {
       "id": "QSA-06-CLAIM-004",
-      "statement": "CBMC verified selected HCG rejection and CSG/HCG disposal contracts at the stated model bounds.",
+      "statement": "CBMC verified four selected CSG/HCG rejection and disposal contracts at the stated model bounds, including the targeted higher-bound CSG retry.",
       "evidence_class": "bounded verification",
       "test_ids": [
-        "QSA-HCG-CBMC-001",
+        "QSA-CSG-CBMC-001",
         "QSA-CSG-CBMC-002",
+        "QSA-HCG-CBMC-001",
         "QSA-HCG-CBMC-002"
       ],
       "status": "review_pending"
@@ -53,7 +54,7 @@
       "evidence_class": "composite",
       "status": "held",
       "limitations": [
-        "Unreconciled dependency claims, missing provider fault seams, incomplete semantic binary review, and outstanding targeted retries."
+        "Unreconciled dependency claims, incomplete provider fault seams and full API boundary matrix, incomplete semantic binary and design review."
       ]
     }
   ]
