@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "component": "QSA-06B",
+  "profile": "Assurance/Components/CSG/Configurations/formal-profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/CSG/Harness/generator_contract.c",
+    "unwind": 300,
+    "verification_scope": "Actual scalar CSG/HCG rejected-input, output clearing, request counter and disposal contracts; synthetic unavailable ACP stub; no successful crypto execution or unrestricted security proof.",
+    "tests": [
+      [
+        "QSA-RANDOM-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSA-RANDOM-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSA-CSG-CBMC-001",
+        "qsa_cbmc_csg_reject",
+        "verified"
+      ],
+      [
+        "QSA-HCG-CBMC-001",
+        "qsa_cbmc_hcg_reject",
+        "verified"
+      ],
+      [
+        "QSA-CSG-CBMC-002",
+        "qsa_cbmc_csg_erase",
+        "verified"
+      ],
+      [
+        "QSA-HCG-CBMC-002",
+        "qsa_cbmc_hcg_erase",
+        "verified"
+      ]
+    ],
+    "required_properties": {
+      "qsa_cbmc_csg_reject": [
+        "strict short seed rejected",
+        "invalid instantiation unavailable",
+        "invalid additional input rejected",
+        "rejected output cleared",
+        "rejected request preserves counter"
+      ],
+      "qsa_cbmc_hcg_reject": [
+        "short combined entropy rejected",
+        "invalid instantiation unavailable",
+        "invalid additional input rejected",
+        "rejected output cleared",
+        "rejected request preserves counter"
+      ],
+      "qsa_cbmc_csg_erase": [
+        "CSG entire state cleared"
+      ],
+      "qsa_cbmc_hcg_erase": [
+        "HCG entire state cleared"
+      ]
+    }
+  }
+}
