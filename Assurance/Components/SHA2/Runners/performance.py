@@ -40,7 +40,7 @@ def main():
         affinity=sorted(os.sched_getaffinity(0))
         os.sched_setaffinity(0,{affinity[0]})
         record["cpu_affinity"]=affinity[0]
-        source=[str(SRC/s) for s in ("csx.c","sha3.c","memutils.c","intutils.c")]
+        source=[str(SRC/s) for s in ("sha2.c","pbmac1.c","memutils.c","intutils.c")]
         for profile in ("core",):
             exe=out/("benchmark-"+profile)
             options=["-std=gnu11","-O2","-DNDEBUG","-I"+str(SRC),*flags]
