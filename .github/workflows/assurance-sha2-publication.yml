@@ -1,0 +1,98 @@
+name: QSA-02 publication and retention
+
+on:
+  push:
+    branches: [assurance/qsa-02-sha2]
+    paths: [.github/workflows/assurance-sha2-publication.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: qsa-02-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE: 8d2ed568276a8009cf4bea8181640ee149c71a46
+      QUAL: 2c9b2675cf4bda95942c7d296d8a065b7629ae8c
+      RUN_ID: '49221157140'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Validate publication inputs and acquire primary archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/qsa02-publication"
+          mkdir -p "$D/archives"
+          cp Assurance/Components/SHA2/Runners/publish.py "$D/publish.py"
+          python3 -m py_compile "$D/publish.py"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$D/run.json"
+          jq -e --arg qual "$QUAL" '.head_sha == $qual and .status == "completed" and .conclusion == "success"' "$D/run.json" >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" > "$D/metadata.json"
+          jq -e '.total_count == 39 and (.artifacts | length) == 39 and all(.artifacts[]; .expired == false)' "$D/metadata.json" >/dev/null
+          while IFS= read -r id; do
+            echo "Retaining original artifact $id"
+            curl --silent --show-error --fail --location --retry 4 --retry-all-errors --max-time 180 \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" \
+              --output "$D/archives/github-actions-artifact-$id.zip"
+          done < <(jq -r '.artifacts[].id' "$D/metadata.json")
+      - name: Generate canonical publication against verified master baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/qsa02-publication"
+          git fetch origin master
+          test "$(git rev-parse refs/remotes/origin/master)" = "$BASE"
+          git switch --detach "$BASE"
+          git checkout "$QUAL" -- Assurance/Components/SHA2
+          cp "$D/publish.py" Assurance/Components/SHA2/Runners/publish.py
+          python3 "$D/publish.py" "$D/metadata.json" "$D/archives" | tee "$D/publication.log"
+          git add README.md Assurance/README.md Assurance/index.json Assurance/claims.json Assurance/applicability.json Assurance/dependency-map.json Assurance/integrity-review.json Assurance/SHA256SUMS Assurance/Components/SHA2 Assurance/Components/HMAC Assurance/Components/HKDF Assurance/Components/PBMAC1
+          git diff --cached --name-only > "$D/changed-files.txt"
+          python3 - "$D/changed-files.txt" <<'PY'
+          import sys
+          from pathlib import Path
+          allowed = {"README.md","Assurance/README.md","Assurance/index.json","Assurance/claims.json","Assurance/applicability.json","Assurance/dependency-map.json","Assurance/integrity-review.json","Assurance/SHA256SUMS"}
+          prefixes = tuple("Assurance/Components/"+x+"/" for x in ("SHA2","HMAC","HKDF","PBMAC1"))
+          paths = Path(sys.argv[1]).read_text().splitlines()
+          assert paths and all(p in allowed or p.startswith(prefixes) for p in paths), paths
+          PY
+          git diff --cached --exit-code -- Source CMakeLists.txt
+          git diff --cached --stat > "$D/changed-files-stat.txt"
+          git config user.name "QRCS Assurance"
+          git config user.email "contact@qrcscorp.ca"
+          git commit -m "Integrate QSA-02 SHA-2 family qualification evidence and publication"
+          git rev-parse HEAD > "$D/publication-commit.txt"
+          git archive --format=zip --output="$D/qsa02-publication-changed-files.zip" HEAD -- $(cat "$D/changed-files.txt")
+      - name: Retain publication package and review logs
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa02-publication-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/qsa02-publication/publication.log
+            ${{ runner.temp }}/qsa02-publication/changed-files.txt
+            ${{ runner.temp }}/qsa02-publication/changed-files-stat.txt
+            ${{ runner.temp }}/qsa02-publication/publication-commit.txt
+            ${{ runner.temp }}/qsa02-publication/qsa02-publication-changed-files.zip
+          if-no-files-found: warn
+      - name: Publish reviewed scope to master (fast-forward only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin master
+          test "$(git rev-parse refs/remotes/origin/master)" = "$BASE"
+          git push origin HEAD:refs/heads/master
+          echo "Published $(git rev-parse HEAD) to master"
