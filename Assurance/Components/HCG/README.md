@@ -1,0 +1,32 @@
+# HMAC Cryptographic Generator (HCG) | QSA-06B
+
+Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
+
+The scoped implementation executions are complete. Full assurance acceptance remains held pending the residual verification and dependency reconciliation recorded in the shared registers.
+
+[Shared execution and test records](../Entropy/Results/README.md) · [Applicability](../Entropy/Results/applicability.json) · [Claims](../Entropy/Results/claims.json) · [Dependency map](../Entropy/Results/dependency-map.json) · [Assurance catalogue](../../README.md)
+
+## Construction and implementation
+
+[HCG source](https://github.com/QRCS-CORP/QSC/blob/4889ff080750cbbe490b18253040201a38863736/Source/QSC/hcg.c) · [API and parameters](https://github.com/QRCS-CORP/QSC/blob/4889ff080750cbbe490b18253040201a38863736/Source/QSC/hcg.h) · [NIST SP 800-90A Rev. 1](https://csrc.nist.gov/pubs/sp/800/90/a/r1/final)
+
+HCG implements HMAC-DRBG using HMAC-SHA512. The deterministic interface distinguishes entropy, nonce, personalization, reseed and Generate additional input. Automatic initialization and prediction resistance acquire entropy through ACP. The 256-bit strength profile requires at least 32 entropy bytes with a separate nonce of at least 16 bytes, or at least 48 combined bytes without a separate nonce. Request and local input bounds are 65,536 bytes. Caller-owned state must not be shared without external synchronization.
+
+## Scoped evidence
+
+| Test | Result |
+|---|---|
+| QSA-HCG-FUNC-001 | 18 independent reference sequences per execution, 360 sequences across 20 generator executions; 720 output comparisons matched |
+| QSA-HCG-FUNC-002 | Minimum input, guarded maximum request, oversized request rejection and disposal passed |
+| QSA-HCG-FUNC-003 | Automatic initialization and prediction-resistance lifecycle passed |
+| QSA-HCG-CT-001 | GCC and Clang scalar screens: 1,049,769 observations each; max absolute t 1.473 and 3.005; controls qualified |
+| QSA-HCG-CBMC-001 | Selected bounded rejection, output clearing and counter contracts verified |
+| QSA-HCG-CBMC-002 | Selected bounded entire-state disposal contract verified |
+
+Scalar GCC coverage: 132/151 lines, 77/140 branches, 11/13 functions. GCC analyzer: zero warnings. Release disassembly is retained for nine core profiles. The independently computed public fixtures implement the HMAC-DRBG update and generate equations; these are not official ACVP vectors. Historical ACVTS Demo results may be inherited only after exact source/configuration reconciliation.
+
+## Reproduction and design scope
+
+[Shared generator harness](../CSG/Harness/generator_qualification.c) · [Reference model](../CSG/References/reference.py) · [Timing runner](../CSG/Runners/timing.py) · [Formal configuration](../CSG/Configurations/formal.json)
+
+The mechanism and its entropy input assumptions are distinct. No entropy certification or blanket timing guarantee is inferred. Full acceptance awaits the remaining applicable state/failure cases, semantic binary review, reconciliation of standards-specific and historical vector evidence, and inherited HMAC/entropy/utility evidence.
