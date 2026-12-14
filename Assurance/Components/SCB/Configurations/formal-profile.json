@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "component": "SCB",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "compiler": "gcc-14",
+  "sources": [
+    "scb.c",
+    "sha3.c",
+    "intutils.c",
+    "memutils.c"
+  ]
+}
