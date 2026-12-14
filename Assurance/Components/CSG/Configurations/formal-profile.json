@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "component": "QSA-06B",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "compiler": "gcc-14",
+  "sources": [
+    "csg.c",
+    "hcg.c",
+    "sha2.c",
+    "sha3.c",
+    "memutils.c",
+    "intutils.c"
+  ]
+}
