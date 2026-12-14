@@ -1,0 +1,47 @@
+name: QSA-06B targeted CSG formal retry
+on:
+  push:
+    branches: ['assurance/qsa-06-randomness']
+    paths:
+      - '.github/workflows/assurance-randomness-cbmc-retry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cbmc:
+    name: CBMC CSG bounded rejection retry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision verified CBMC tool package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Verify generator contracts using established formal runner
+        env:
+          PYTHONUNBUFFERED: '1'
+          QSA_CBMC_TARGETS: QSA-CSG-CBMC-001
+        run: python3 Assurance/Components/SHA2/Runners/formal.py Assurance/Components/CSG/Configurations/formal.json cbmc "$RUNNER_TEMP/qsa06-formal" core
+      - name: Retain primary verification results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-cbmc-retry-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa06-formal/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: error
