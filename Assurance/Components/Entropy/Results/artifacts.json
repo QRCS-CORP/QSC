@@ -166,6 +166,33 @@
       "media_type": "application/zip",
       "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
       "archive_name": "qsa06-timing-clang-49420158696-1.zip"
+    },
+    {
+      "id": 16822667602,
+      "name": "qsa06-gcc-avx512-core-49419778805-2",
+      "workflow_run_id": 49419778805,
+      "sha256": "f9a22fad3d93c16d8a749d6e8a058534edbcf5ba8c703ae7cb81a22b6fd5dc1d",
+      "byte_length": 2229631,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16822667602",
+      "archive_name": "qsa06-gcc-avx512-core-49419778805-2.zip",
+      "media_type": "application/zip",
+      "retention": "Original retained in complementary handoff archive"
+    },
+    {
+      "id": 16824226115,
+      "name": "qsa06-cbmc-retry-49420478014-1",
+      "workflow_run_id": 49420478014,
+      "sha256": "0fbf16ecfcb29b66ce16e9f397d410c383da4972316b8e2b6b2caf028da05de9",
+      "byte_length": 604306,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49420478014/artifacts/16824226115",
+      "archive_name": "qsa06-cbmc-retry-49420478014-1.zip",
+      "media_type": "application/zip",
+      "retention": "Original retained in complementary handoff archive"
     }
-  ]
+  ],
+  "integrity_review": {
+    "archives_verified": 17,
+    "internal_manifest_entries_verified": 459,
+    "method": "Byte SHA-256 against GitHub artifact digests and per-member checksum manifests; preflight archive has no internal manifest."
+  }
 }
