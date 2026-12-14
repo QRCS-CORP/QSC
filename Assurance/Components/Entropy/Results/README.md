@@ -1,0 +1,29 @@
+# QSA-06 randomness family execution index
+
+Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
+
+The scoped implementation executions are complete. Full assurance acceptance remains held pending the residual verification and dependency reconciliation recorded in the shared registers.
+
+[Results JSON](results.json) · [Coverage](coverage.json) · [Claims](claims.json) · [Artifacts](artifacts.json) · [Applicability](applicability.json) · [Dependencies](dependency-map.json)
+
+## Reconciled outcomes
+
+The 12 intended core jobs completed successfully after one targeted infrastructure retry (13 job executions). Nine release/sanitizer profiles plus the dedicated scalar GCC ThreadSanitizer and static/coverage profiles produced 300 named group executions: 288 passed, 12 unavailable RDP backend observations, zero failed applicable groups. The 20 generator harness executions exercised 1,080 public reference sequences and 2,160 matching expected-output comparisons. Eight owned C translation units produced zero GCC analyzer warnings. Both scalar Dudect controls and all four target timing measurements satisfied the registered screening criteria. Four selected CBMC targets verified; the original CSG unwind-bound failure is retained and reconciled with the successful selected retry.
+
+| Scope | Result |
+|---|---|
+| GCC Linux x86-64 scalar, RDRAND, AVX2, AVX-512; Clang scalar and AVX2 | Release and ASan/UBSan; Linux leak detection |
+| GCC Linux ARM64; Apple Clang macOS ARM64 | Release and ASan/UBSan; Linux leak detection on Linux |
+| MSVC Windows x64 scalar | Release and AddressSanitizer |
+| GCC scalar concurrency | ThreadSanitizer |
+| GCC scalar static and coverage | Eight translation units; gcov union |
+| GCC/Clang scalar CSG and HCG | Dudect fixed-length generation screens |
+| CBMC 6.8.0 scalar | Selected rejection and disposal contracts |
+
+All 17 original/retry archives were downloaded and their SHA-256 values matched the GitHub digests; 459 internal manifest entries verified. The preflight archive has no internal checksum manifest. Raw results and command records remain unchanged inside those archives.
+
+## Navigation
+
+[Entropy](../README.md) · [CSG](../../CSG/README.md) · [HCG](../../HCG/README.md) · [SecureRandom](../../SecureRandom/README.md)
+
+Stable IDs and each profile's exact execution results are indexed in results.json. The archive register maps artifact identifiers to original archive paths, digests and sizes. The coverage register records scalar union counts, and the applicability and dependency registers distinguish the remaining full acceptance obligations. GitHub Actions links are retention-limited; the complementary handoff archive preserves the original ZIP files for durable integration.
