@@ -1,0 +1,24 @@
+{
+  "schema": "qsa16-preflight-v1",
+  "campaign": "QSA-16",
+  "subject": "Poly1305",
+  "state": "planned_not_executed",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "shared_manifest": "../../ChaCha/Configurations/preflight.json",
+  "reference_oracle": "../../ChaCha/References/reference.py",
+  "test_ids": [
+    "QSA-POLY1305-FUNC-001",
+    "QSA-POLY1305-FUNC-002",
+    "QSA-POLY1305-STATE-001",
+    "QSA-POLY1305-MEM-001",
+    "QSA-POLY1305-STATIC-001",
+    "QSA-POLY1305-COV-001",
+    "QSA-POLY1305-CT-001",
+    "QSA-POLY1305-BIN-001",
+    "QSA-POLY1305-BMC-001",
+    "QSA-POLY1305-BINSEC-001",
+    "QSA-POLY1305-DES-001",
+    "QSA-POLY1305-PERF-001"
+  ],
+  "acceptance_dependency": "QSA-13A; reconcile compatible source and backend identities"
+}

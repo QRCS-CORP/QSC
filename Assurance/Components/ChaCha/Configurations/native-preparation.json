@@ -1,0 +1,36 @@
+{
+  "baseline": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "roadmap": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "status": "partial_preparation_not_executed",
+  "identity_comparison": "Git blob identity; inspected ten files unchanged",
+  "blobs": {
+    "chacha.c": "34b7236cdf44aeb30cb82a111a602443999b5d30",
+    "chacha.h": "9140ce14f0f7ee58247e3cb43ccb7eab656fd724",
+    "poly1305.c": "2d3f190649182fad3396ef642e9f9219767d26d9",
+    "poly1305.h": "c48b762b42ea4d8c66b800ed7c3ee9b8b04a3653",
+    "memutils.c": "9942d80a62e301aceaaf15215d00c1885fd3a75d",
+    "memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+    "intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+    "qsccommon.h": "1c44b7a18d42305be92c91e1afc4b27bdb2efa4a",
+    "intrinsics.h": "0db786927144a1e1508f99c495c2e148e8f7bf4a"
+  },
+  "native_profiles_planned": 13,
+  "groups_planned": 12,
+  "evidence_execution": "none",
+  "pending": [
+    "native compilation/preflight",
+    "reference cross-check and expanded RFC/Wycheproof cases",
+    "complete lifecycle and exact-buffer tests",
+    "Dudect",
+    "CBMC",
+    "BINSEC",
+    "fuzz",
+    "thread",
+    "performance",
+    "design analysis",
+    "semantic binary review",
+    "MSVC SIMD profiles and tool pinning",
+    "coordinated launch"
+  ]
+}

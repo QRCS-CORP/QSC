@@ -1,0 +1,539 @@
+{
+  "schema": "qsa16-preflight-v1",
+  "campaign": "QSA-16",
+  "phase": "PREPARE AND LAUNCH",
+  "state": "partial_preparation_not_launched",
+  "date": "2026-12-13",
+  "repository": "https://github.com/QRCS-CORP/QSC",
+  "observed_master_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "baseline_status": "proposed_current_master_snapshot_not_centrally_approved_for_execution",
+  "roadmap_inventory_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "proposed_branch": "assurance/qsa-16-chacha-poly1305",
+  "proposed_workflow": ".github/workflows/assurance-chacha-poly1305.yml",
+  "source_inventory": [
+    {
+      "path": "Source/QSC/chacha.c",
+      "git_blob_sha": "34b7236cdf44aeb30cb82a111a602443999b5d30",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/chacha.c"
+    },
+    {
+      "path": "Source/QSC/chacha.h",
+      "git_blob_sha": "9140ce14f0f7ee58247e3cb43ccb7eab656fd724",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/chacha.h"
+    },
+    {
+      "path": "Source/QSC/poly1305.c",
+      "git_blob_sha": "2d3f190649182fad3396ef642e9f9219767d26d9",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/poly1305.c"
+    },
+    {
+      "path": "Source/QSC/poly1305.h",
+      "git_blob_sha": "c48b762b42ea4d8c66b800ed7c3ee9b8b04a3653",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/poly1305.h"
+    },
+    {
+      "path": "Source/QSCTest/chacha_test.c",
+      "git_blob_sha": "c8a2e6cbd3ed4fd1016761715feade59214b3fbc",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSCTest/chacha_test.c"
+    },
+    {
+      "path": "Source/QSCTest/poly1305_test.c",
+      "git_blob_sha": "490fec8d224a9efc51efef79093241e1a358d46e",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSCTest/poly1305_test.c"
+    },
+    {
+      "path": "Source/QSC/intutils.h",
+      "git_blob_sha": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/intutils.h"
+    },
+    {
+      "path": "Source/QSC/memutils.h",
+      "git_blob_sha": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/memutils.h"
+    },
+    {
+      "path": "Source/QSC/qsccommon.h",
+      "git_blob_sha": "1c44b7a18d42305be92c91e1afc4b27bdb2efa4a",
+      "source_url": "https://github.com/QRCS-CORP/QSC/blob/8d2ed568276a8009cf4bea8181640ee149c71a46/Source/QSC/qsccommon.h"
+    }
+  ],
+  "source_inventory_limit": "Selected source and headers retrieved from immutable commit. Full transitive dependency and configuration fingerprint still required.",
+  "subject_profiles": {
+    "chacha": [
+      "RFC 8439 256-bit key/96-bit nonce",
+      "QSC legacy 128-bit key/96-bit nonce"
+    ],
+    "poly1305": [
+      "256-bit one-time key, 128-bit tag"
+    ],
+    "aead": [
+      "RFC 8439 256-bit key/96-bit nonce/128-bit tag",
+      "QSC legacy 128-bit key/96-bit nonce/128-bit tag"
+    ]
+  },
+  "reference_sources": [
+    "https://www.rfc-editor.org/rfc/rfc8439.html",
+    "https://www.rfc-editor.org/rfc/inline-errata/rfc8439.html"
+  ],
+  "reference_oracle": "../References/reference.py",
+  "oracle_status": "syntax_parse_only; RFC self-check and independent cross-validation not executed",
+  "fixture_domain": "QSA-16/fixture/v1/",
+  "planned_fixture_records": {
+    "stream": 42,
+    "poly1305": 18,
+    "aead": 252
+  },
+  "profiles": [
+    {
+      "profile": "linux-gcc-scalar",
+      "compiler": "GCC",
+      "platform": "Linux x86-64",
+      "backend": "scalar",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "linux-clang-scalar",
+      "compiler": "Clang",
+      "platform": "Linux x86-64",
+      "backend": "scalar",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "windows-msvc-scalar",
+      "compiler": "MSVC",
+      "platform": "Windows x86-64",
+      "backend": "scalar",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "gcc-avx",
+      "compiler": "GCC",
+      "platform": "Linux x86-64",
+      "backend": "AVX",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "gcc-avx2",
+      "compiler": "GCC",
+      "platform": "Linux x86-64",
+      "backend": "AVX2",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "gcc-avx512",
+      "compiler": "GCC",
+      "platform": "Linux x86-64",
+      "backend": "AVX512",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "clang-avx",
+      "compiler": "Clang",
+      "platform": "Linux x86-64",
+      "backend": "AVX",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "clang-avx2",
+      "compiler": "Clang",
+      "platform": "Linux x86-64",
+      "backend": "AVX2",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "clang-avx512",
+      "compiler": "Clang",
+      "platform": "Linux x86-64",
+      "backend": "AVX512",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "msvc-avx",
+      "compiler": "MSVC",
+      "platform": "Windows x86-64",
+      "backend": "AVX",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "msvc-avx2",
+      "compiler": "MSVC",
+      "platform": "Windows x86-64",
+      "backend": "AVX2",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "msvc-avx512",
+      "compiler": "MSVC",
+      "platform": "Windows x86-64",
+      "backend": "AVX512",
+      "condition": "Confirm production flags, compiler guard and native CPU support; AVX512DQ required for Poly1305 AVX-512 path.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "linux-arm64-gcc-neon",
+      "compiler": "GCC",
+      "platform": "Linux ARM64",
+      "backend": "NEON for ChaCha; scalar Poly1305",
+      "condition": "Native runner and actual build guard required.",
+      "status": "planned_not_executed"
+    },
+    {
+      "profile": "linux-arm64-clang-neon",
+      "compiler": "Clang",
+      "platform": "Linux ARM64",
+      "backend": "NEON for ChaCha; scalar Poly1305",
+      "condition": "Native runner and actual build guard required.",
+      "status": "planned_not_executed"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "QSA-CHACHA-FUNC-001",
+      "subject": "CHACHA",
+      "objective": "RFC 8439 quarter-round, block and stream KATs; block counter adaptation documented",
+      "applicability": "required",
+      "method": "RFC 8439 \u00a7\u00a72.1\u20132.4 and Appendix A",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-FUNC-002",
+      "subject": "CHACHA",
+      "objective": "256-bit independent reference equivalence and legacy 128-bit variant separately",
+      "applicability": "required",
+      "method": "Reference oracle and separately pinned external library for standard profile",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-STATE-001",
+      "subject": "CHACHA",
+      "objective": "Chunking, zero length, reinitialization, exact in-place, permitted buffer alignment",
+      "applicability": "required",
+      "method": "Independent reference; documented API",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-STATE-002",
+      "subject": "CHACHA",
+      "objective": "Counter capacity, final block, cached residual and checked failure output policy",
+      "applicability": "required",
+      "method": "Documented API and bounded state contracts",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-MEM-001",
+      "subject": "CHACHA",
+      "objective": "Instrumented functional and state workload",
+      "applicability": "required",
+      "method": "ASan, UBSan; LSan where supported",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-STATIC-001",
+      "subject": "CHACHA",
+      "objective": "Diagnostics per material source configuration",
+      "applicability": "required",
+      "method": "GCC -fanalyzer and compiler diagnostics",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-COV-001",
+      "subject": "CHACHA",
+      "objective": "Function, line, branch and backend coverage",
+      "applicability": "required",
+      "method": "gcov or llvm-cov",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-CT-001",
+      "subject": "CHACHA",
+      "objective": "Key initialization and representative distinct scalar/SIMD stream paths",
+      "applicability": "required",
+      "method": "Dudect, qualified controls",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-BIN-001",
+      "subject": "CHACHA",
+      "objective": "Semantic binary review of scalar and SIMD regions and shared leaves",
+      "applicability": "required",
+      "method": "objdump/dumpbin or equivalent",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-BMC-001",
+      "subject": "CHACHA",
+      "objective": "Bounded buffer and counter contracts, non-vacuity and unwinding",
+      "applicability": "selected",
+      "method": "CBMC",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-BINSEC-001",
+      "subject": "CHACHA",
+      "objective": "Selected scalar secret-processing region at fixed public parameters",
+      "applicability": "selected",
+      "method": "BINSEC",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-CHACHA-PERF-001",
+      "subject": "CHACHA",
+      "objective": "Stream throughput by native compiler/backend profile",
+      "applicability": "required",
+      "method": "Repeated measurements; median and spread",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-FUNC-001",
+      "subject": "POLY1305",
+      "objective": "RFC authenticator KATs and Appendix A arithmetic examples",
+      "applicability": "required",
+      "method": "RFC 8439 \u00a72.5, Appendix A.3",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-FUNC-002",
+      "subject": "POLY1305",
+      "objective": "Independent integer-oracle equivalence; scalar and vector boundaries",
+      "applicability": "required",
+      "method": "Reference oracle; separately pinned external library",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-STATE-001",
+      "subject": "POLY1305",
+      "objective": "Mixed update/blockupdate, empty input, finalize/reset/dispose and verify result",
+      "applicability": "required",
+      "method": "Documented API and oracle",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-MEM-001",
+      "subject": "POLY1305",
+      "objective": "Instrumented functional and state workload",
+      "applicability": "required",
+      "method": "ASan, UBSan; LSan where supported",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-STATIC-001",
+      "subject": "POLY1305",
+      "objective": "Diagnostic disposition per material configuration",
+      "applicability": "required",
+      "method": "GCC -fanalyzer and compiler diagnostics",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-COV-001",
+      "subject": "POLY1305",
+      "objective": "Scalar and vector coverage; final reduction coverage",
+      "applicability": "required",
+      "method": "gcov or llvm-cov",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-CT-001",
+      "subject": "POLY1305",
+      "objective": "Key processing, block arithmetic, final reduction and verification",
+      "applicability": "required",
+      "method": "Dudect, qualified controls",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-BIN-001",
+      "subject": "POLY1305",
+      "objective": "Semantic review of arithmetic/reduction, comparison and erasure",
+      "applicability": "required",
+      "method": "objdump/dumpbin or equivalent",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-BMC-001",
+      "subject": "POLY1305",
+      "objective": "Bounded arithmetic, buffer and lifecycle contracts",
+      "applicability": "selected",
+      "method": "CBMC",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-BINSEC-001",
+      "subject": "POLY1305",
+      "objective": "Selected fixed-public-length scalar arithmetic and finalization region",
+      "applicability": "selected",
+      "method": "BINSEC",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-DES-001",
+      "subject": "POLY1305",
+      "objective": "Reconcile clamping, field arithmetic and tag encoding with RFC model",
+      "applicability": "selected",
+      "method": "Mathematical review",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-POLY1305-PERF-001",
+      "subject": "POLY1305",
+      "objective": "Authenticator throughput and backend threshold profiles",
+      "applicability": "selected",
+      "method": "Repeated measurements",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-FUNC-001",
+      "subject": "AEAD",
+      "objective": "RFC 8439 AEAD known answers and independently generated records",
+      "applicability": "required",
+      "method": "RFC 8439 \u00a7\u00a72.6\u20132.8, Appendix A",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-FUNC-002",
+      "subject": "AEAD",
+      "objective": "Legacy key profile: independent record equivalence, separate from standard claim",
+      "applicability": "required",
+      "method": "Reference oracle; documented extension",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-STATE-001",
+      "subject": "AEAD",
+      "objective": "AAD framing, empty records, exact in-place, single-use context and reinitialization",
+      "applicability": "required",
+      "method": "Documented API and oracle",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-STATE-002",
+      "subject": "AEAD",
+      "objective": "Authentication rejection, output preservation and context lifecycle",
+      "applicability": "required",
+      "method": "Synthetic negative records; documented API",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-MEM-001",
+      "subject": "AEAD",
+      "objective": "Instrumented functional/state and invalid-record workload",
+      "applicability": "required",
+      "method": "ASan, UBSan; LSan where supported",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-STATIC-001",
+      "subject": "AEAD",
+      "objective": "AEAD and dependency diagnostics",
+      "applicability": "required",
+      "method": "GCC -fanalyzer and compiler diagnostics",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-COV-001",
+      "subject": "AEAD",
+      "objective": "Framing, lifecycle, acceptance and rejection coverage",
+      "applicability": "required",
+      "method": "gcov or llvm-cov",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-CT-001",
+      "subject": "AEAD",
+      "objective": "Secret-processing regions and tag comparison with public validity separated",
+      "applicability": "required",
+      "method": "Dudect, qualified controls",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-BIN-001",
+      "subject": "AEAD",
+      "objective": "Semantic binary review of derivation, processing, verification and erasure",
+      "applicability": "required",
+      "method": "objdump/dumpbin or equivalent",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-BMC-001",
+      "subject": "AEAD",
+      "objective": "Bounded lengths, buffer and authenticated-output contracts",
+      "applicability": "required",
+      "method": "CBMC",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-BINSEC-001",
+      "subject": "AEAD",
+      "objective": "Selected integration region with fixed public parameters",
+      "applicability": "selected",
+      "method": "BINSEC",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-FUZZ-001",
+      "subject": "AEAD",
+      "objective": "Bounded synthetic record correctness/rejection workload",
+      "applicability": "required",
+      "method": "libFuzzer or AFL++; sanitizers",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-THREAD-001",
+      "subject": "AEAD",
+      "objective": "Independent-context comparison to serial reference",
+      "applicability": "selected",
+      "method": "TSan where supported; no shared-context guarantee",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-DES-001",
+      "subject": "AEAD",
+      "objective": "RFC composition assumptions, nonce ownership, length limits and QSC extensions",
+      "applicability": "required",
+      "method": "Analytical reconciliation",
+      "status": "planned_not_executed"
+    },
+    {
+      "test_id": "QSA-AEAD-PERF-001",
+      "subject": "AEAD",
+      "objective": "Record throughput by native compiler/backend",
+      "applicability": "required",
+      "method": "Repeated measurements",
+      "status": "planned_not_executed"
+    }
+  ],
+  "dependency_gate": {
+    "campaign": "QSA-13A",
+    "status": "unreconciled",
+    "requirements": [
+      "Exact utility implementation identities",
+      "Compatible source, compiler flags and assumptions",
+      "Reviewed comparison and erasure claims"
+    ]
+  },
+  "timing_baseline": {
+    "target_observations": 1000000,
+    "absolute_t_threshold": 10,
+    "controls": "required",
+    "status": "planned"
+  },
+  "controls": "Tool-specific expected-detection and known-acceptable controls must be independently recorded; never counted as target successes.",
+  "execution_policy": "GitHub-hosted qualification only; native backend gate; no qualification by local syntax check; no root/shared changes.",
+  "preflight_blockers": [
+    "Full authorized QRCS Universal Software Engineering and Coding Standard not located in accessible project/library files.",
+    "Native harnesses, complete CI workflow, pinned tools, vector corpus and control integration not yet prepared.",
+    "No branch, commit or workflow run created; central source baseline and dependencies not reconciled."
+  ],
+  "qualification_results": {
+    "executed_jobs": 0,
+    "executed_tests": 0,
+    "accepted_claims": 0,
+    "status": "not_qualified_by_this_delivery"
+  }
+}
