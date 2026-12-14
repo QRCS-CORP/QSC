@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "dependencies": [
+    {
+      "subject": "ACP/CJP/ETR",
+      "dependency": "QSA-01 Keccak/SHAKE/cSHAKE",
+      "property": "Conditioning and squeezing",
+      "status": "requires source/configuration reconciliation"
+    },
+    {
+      "subject": "CSG",
+      "dependency": "QSA-01 SHAKE256; QSA-06A ACP",
+      "property": "XOF construction and automatic entropy acquisition",
+      "status": "requires source/configuration reconciliation"
+    },
+    {
+      "subject": "HCG",
+      "dependency": "QSA-02 SHA2/HMAC-SHA512; QSA-06A ACP",
+      "property": "HMAC-DRBG and automatic entropy acquisition",
+      "status": "requires source/configuration reconciliation"
+    },
+    {
+      "subject": "SecureRandom",
+      "dependency": "QSA-06B CSG; QSA-14A async",
+      "property": "Generator/cache synchronization",
+      "status": "requires source/configuration reconciliation"
+    },
+    {
+      "subject": "All",
+      "dependency": "QSA-13A memory/integer utilities; QSA-14A/B platform services",
+      "property": "Shared utility and platform contracts",
+      "status": "requires source/configuration reconciliation"
+    }
+  ]
+}
