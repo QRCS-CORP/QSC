@@ -1,0 +1,256 @@
+name: QSA-05C QMAC consolidated qualification
+on:
+  push:
+    branches: ['assurance/qsa-05c-qmac']
+    paths: ['.github/workflows/assurance-qmac.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/assurance/qsa-05c-qmac'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate source and tooling identity
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qsa05c-preflight"
+          git diff --exit-code 8d2ed568276a8009cf4bea8181640ee149c71a46 HEAD -- Source CMakeLists.txt
+          test "$(git rev-parse HEAD:Assurance/Components/CSX/Runners/binsec.py)" = a409a4270c7667d6eb8a50c199902aa36c34f3d3
+          git rev-parse HEAD | tee "$RUNNER_TEMP/qsa05c-preflight/commit.txt"
+          sha256sum -c Assurance/Components/QMAC/Configurations/package-sha256.txt
+          python3 -m compileall -q Assurance/Components/QMAC/Runners Assurance/Components/QMAC/References
+          sudo apt-get update && sudo apt-get install -y gcc-14 python3-venv
+          for src in qualification relational concurrency performance fuzz; do
+            gcc-14 -std=gnu11 -DNDEBUG -I Source/QSC -fsyntax-only "Assurance/Components/QMAC/Harness/$src.c" 2>&1 | tee "$RUNNER_TEMP/qsa05c-preflight/$src.log"
+          done
+          python3 -m venv "$RUNNER_TEMP/qmac-oracle"
+          "$RUNNER_TEMP/qmac-oracle/bin/python" -m pip install --disable-pip-version-check pycryptodome==3.23.0
+          "$RUNNER_TEMP/qmac-oracle/bin/python" -m pip freeze | tee "$RUNNER_TEMP/qsa05c-preflight/oracle-dependencies.txt"
+          "$RUNNER_TEMP/qmac-oracle/bin/python" Assurance/Components/QMAC/References/reference.py "$RUNNER_TEMP/qsa05c-reference"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa05c-preflight/
+            ${{ runner.temp }}/qsa05c-reference/
+          if-no-files-found: error
+  native:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-05c-qmac'
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, os: ubuntu-24.04}
+          - {compiler: gcc, backend: pclmul, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm-scalar, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: scalar, os: ubuntu-24.04}
+          - {compiler: clang, backend: pclmul, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx512, os: ubuntu-24.04}
+          - {compiler: clang, backend: arm, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm-scalar, os: ubuntu-24.04-arm}
+          - {compiler: msvc, backend: scalar, os: windows-2022}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Linux compiler
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y gcc-14 clang-18 binutils python3-venv
+      - name: Execute Linux qualification
+        if: runner.os == 'Linux'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qmac-oracle"
+          "$RUNNER_TEMP/qmac-oracle/bin/python" -m pip install --disable-pip-version-check pycryptodome==3.23.0
+          "$RUNNER_TEMP/qmac-oracle/bin/python" Assurance/Components/QMAC/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' "$RUNNER_TEMP/qsa05c"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python -m pip install --disable-pip-version-check pycryptodome==3.23.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python Assurance/Components/QMAC/Runners/qualify.py msvc scalar "$env:RUNNER_TEMP/qsa05c"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-native-${{ matrix.compiler }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05c/
+          if-no-files-found: warn
+  timing:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar}
+          - {compiler: clang, backend: scalar}
+          - {compiler: gcc, backend: pclmul}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned Dudect
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - run: python3 Assurance/Components/QMAC/Runners/extended.py timing '${{ matrix.compiler }}' '${{ matrix.backend }}' "$RUNNER_TEMP/qsa05c-timing" "$RUNNER_TEMP/dudect"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-timing-${{ matrix.compiler }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05c-timing/
+          if-no-files-found: warn
+  dynamic:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: fuzz, compiler: clang, backend: scalar}
+          - {mode: thread, compiler: gcc, backend: scalar}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-14 clang-18
+      - run: python3 Assurance/Components/QMAC/Runners/extended.py '${{ matrix.mode }}' '${{ matrix.compiler }}' '${{ matrix.backend }}' "$RUNNER_TEMP/qsa05c-dynamic"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05c-dynamic/
+          if-no-files-found: warn
+  performance:
+    needs: preflight
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, os: ubuntu-24.04}
+          - {backend: pclmul, os: ubuntu-24.04}
+          - {backend: avx2, os: ubuntu-24.04}
+          - {backend: avx512, os: ubuntu-24.04}
+          - {backend: arm, os: ubuntu-24.04-arm}
+          - {backend: arm-scalar, os: ubuntu-24.04-arm}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-14
+      - run: python3 Assurance/Components/QMAC/Runners/extended.py performance gcc '${{ matrix.backend }}' "$RUNNER_TEMP/qsa05c-performance"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-performance-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05c-performance/
+          if-no-files-found: warn
+  cbmc:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC and GCC preprocessor
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          sudo apt-get update && sudo apt-get install -y gcc-14
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute selected contracts through pinned existing runner
+        run: python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/QMAC/Configurations/formal.json cbmc "$RUNNER_TEMP/qsa05c-cbmc" default
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa05c-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: warn
+  binsec:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC and solver
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update && sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config binutils
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute selected scalar paths through pinned existing runner
+        env:
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/QMAC/Configurations/formal.json binsec "$RUNNER_TEMP/qsa05c-binsec" default
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-binsec-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa05c-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: warn
+  design:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git diff --exit-code 8d2ed568276a8009cf4bea8181640ee149c71a46 HEAD -- Source CMakeLists.txt
+          python3 Assurance/Components/QMAC/Design/field_model.py "$RUNNER_TEMP/qsa05c-design"
+          (cd "$RUNNER_TEMP/qsa05c-design" && sha256sum field-model.json > SHA256SUMS)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa05c-design-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa05c-design/
+          if-no-files-found: warn

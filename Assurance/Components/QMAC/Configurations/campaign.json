@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-05C",
+  "component": "QMAC",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "status": "execution_pending",
+  "dependencies": [
+    "QSA-13A",
+    "QSA-01 (cSHAKE256)"
+  ],
+  "field_bits": 256,
+  "tag_bytes": 32,
+  "recommended_key_bytes": 32,
+  "recommended_nonce_bytes": 32,
+  "tag_records": 49,
+  "field_records": 641,
+  "frozen_kats": 4,
+  "planned_jobs": {
+    "preflight": 1,
+    "native": 13,
+    "timing": 3,
+    "dynamic": 2,
+    "performance": 6,
+    "cbmc": 1,
+    "binsec": 1,
+    "design": 1
+  },
+  "limitations": [
+    "MSVC accelerated and Windows ARM qualification pending",
+    "Complete arbitrary-operand C arithmetic proof pending",
+    "Accelerated semantic machine-code analysis pending",
+    "Formal paper and specification reconciliation pending",
+    "Tag comparison occurs outside QMAC API; integrating call sites pending",
+    "No operational nonce-reuse tests"
+  ]
+}
