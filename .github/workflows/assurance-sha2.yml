@@ -1,0 +1,277 @@
+name: QSA-02 SHA-2 family coordinated qualification
+on:
+  push:
+    branches: ['assurance/qsa-02-sha2']
+    paths:
+      - '.github/workflows/assurance-sha2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify frozen baseline and runner syntax
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qsa02-preflight"
+          git diff --exit-code 8d2ed568276a8009cf4bea8181640ee149c71a46 HEAD -- Source CMakeLists.txt
+          git diff --name-only 8d2ed568276a8009cf4bea8181640ee149c71a46 HEAD | tee "$RUNNER_TEMP/qsa02-preflight/changed-files.log"
+          if grep -vE '^(Assurance\/Components\/SHA2\/|\.github/workflows/assurance-sha2\.yml$)' "$RUNNER_TEMP/qsa02-preflight/changed-files.log"; then exit 1; fi
+          python3 - <<'PY'
+          import ast, json, pathlib
+          root = pathlib.Path("Assurance/Components/SHA2/")
+          for p in sorted(root.rglob("*.py")):
+              ast.parse(p.read_text(), filename=str(p))
+              print("Python syntax:", p)
+          for p in sorted(root.rglob("*.json")):
+              json.loads(p.read_text())
+              print("JSON syntax:", p)
+          PY
+          python3 Assurance/Components/SHA2/References/reference.py "$RUNNER_TEMP/qsa02-preflight"
+          gcc --version | tee "$RUNNER_TEMP/qsa02-preflight/compiler.log"
+          gcc -std=gnu11 -DNDEBUG -DQSA_EXPECT_SCALAR -march=x86-64 -mno-sha -mno-avx -I Source/QSC -I "$RUNNER_TEMP/qsa02-preflight" -fsyntax-only Assurance/Components/SHA2/Harness/sha2_qualification.c Source/QSC/sha2.c Source/QSC/pbmac1.c Source/QSC/memutils.c Source/QSC/intutils.c 2>&1 | tee "$RUNNER_TEMP/qsa02-preflight/syntax.log"
+      - name: Retain preflight evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa02-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa02-preflight/
+          if-no-files-found: error
+  qualification:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: shani, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2-shani, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm-scalar, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm256, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: gcc, backend: arm512, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: scalar, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: shani, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2-shani, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx512, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: arm-scalar, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm256, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: clang, backend: arm512, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: msvc, backend: scalar, profile: core, os: windows-2022}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Linux compiler and tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute Linux qualification
+        if: runner.os == 'Linux'
+        run: /usr/bin/python3 Assurance/Components/SHA2/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa02"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/SHA2/Runners/qualify.py msvc scalar '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa02"
+          exit $LASTEXITCODE
+      - name: Retain primary qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa02-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa02/
+          if-no-files-found: error
+  timing:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    name: 'Timing ${{ matrix.compiler }}-scalar-${{ matrix.profile }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+        profile: [hmac, kdf]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned Dudect
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Execute timing screen
+        run: /usr/bin/python3 Assurance/Components/SHA2/Runners/timing.py '${{ matrix.compiler }}' '${{ matrix.profile }}' "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa02-timing"
+      - name: Retain timing traces
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa02-timing-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa02-timing/
+          if-no-files-found: error
+  cbmc:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    name: 'CBMC ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [QSA-HKDF-CBMC-001, QSA-PBMAC1-CBMC-001, QSA-HMAC-CBMC-256, QSA-HMAC-CBMC-384, QSA-HMAC-CBMC-512]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC 6.8.0 and GCC 14 preprocessor
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute C-model verification
+        env:
+          PYTHONUNBUFFERED: '1'
+          QSA_CBMC_TARGETS: '${{ matrix.target }}'
+        run: python3 Assurance/Components/SHA2/Runners/formal.py Assurance/Components/SHA2/Configurations/formal.json cbmc "$RUNNER_TEMP/qsa-cbmc" core
+      - name: Retain CBMC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa02-cbmc-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: error
+  binsec:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2' 
+    name: 'BINSEC ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [QSA-SHA2-BINSEC-256, QSA-SHA2-BINSEC-512, QSA-HMAC-BINSEC-256]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: '${{ matrix.target }}'
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/SHA2/Runners/formal.py Assurance/Components/SHA2/Configurations/formal.json binsec "$RUNNER_TEMP/qsa-binsec" core
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa02-binsec-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: error
+  dynamic:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    name: '${{ matrix.mode }} ${{ matrix.profile }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fuzz]
+        profile: [core]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18
+      - name: Execute selected bounded qualification
+        run: /usr/bin/python3 Assurance/Components/SHA2/Runners/dynamic.py '${{ matrix.mode }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa02-dynamic"
+      - name: Retain dynamic qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa02-${{ matrix.mode }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa02-dynamic/
+          if-no-files-found: error
+  performance:
+    needs: preflight
+    if: github.ref == 'refs/heads/assurance/qsa-02-sha2'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, os: ubuntu-24.04}
+          - {backend: shani, os: ubuntu-24.04}
+          - {backend: avx2, os: ubuntu-24.04}
+          - {backend: avx2-shani, os: ubuntu-24.04}
+          - {backend: avx512, os: ubuntu-24.04}
+          - {backend: arm-scalar, os: ubuntu-24.04-arm}
+          - {backend: arm256, os: ubuntu-24.04-arm}
+          - {backend: arm512, os: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-14
+      - run: python3 Assurance/Components/SHA2/Runners/performance.py '${{ matrix.backend }}' "$RUNNER_TEMP/qsa02-performance"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa02-performance-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa02-performance/
