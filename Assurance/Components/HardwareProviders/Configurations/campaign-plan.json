@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14C",
+  "component": "HardwareProviders",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "branch": "assurance/qsa-14c-hardware-providers",
+  "phase": "prepare_and_launch",
+  "status": "planned_not_executed",
+  "source_directory": "Source/QSC",
+  "source_modules": [
+    "hwatecc.c",
+    "hwncrypt.c",
+    "hwncrypttls.c",
+    "hwpkcs11tls.c",
+    "hwplatform.c",
+    "hwprovider.c",
+    "hwpsa.c",
+    "hwpsanative.c",
+    "hwse050.c",
+    "hwtpm.c",
+    "hwtpmquote.c",
+    "p11agree.c",
+    "p11keys.c",
+    "p11loader.c",
+    "p11session.c",
+    "p11sign.c"
+  ],
+  "additional_headers": [
+    "pkcs11.h"
+  ],
+  "inventory_basis": "QSA-INF-03 work package and Source/cmake/QSCSources.cmake at source_commit; header/API inventory and individual applicability decisions pending",
+  "acceptance_dependencies": [
+    "QSA-13A",
+    "QSA-14A",
+    "QSA-14B",
+    "QSA-10A/B and QSA-11/12 as applicable"
+  ],
+  "qualification_scope": [
+    "synthetic mock and software token provider contracts; capability and handle lifecycle",
+    "supported session concurrency, memory/resource cleanup and status mapping",
+    "selected ownership and marshalling contracts; provider boundary review",
+    "physical hardware conditional; no hardware assurance claims based on mocks"
+  ],
+  "common_preflight": {
+    "branch": "assurance/qsa-13a-utilities",
+    "workflow": ".github/workflows/assurance-foundation-preflight.yml",
+    "status": "not_evaluated",
+    "evidence_scope": "Build infrastructure only; no component qualification claims"
+  },
+  "constraints": [
+    "No changes to production code, original tests, build settings or shared assurance catalogue",
+    "GitHub-hosted execution; public synthetic fixtures only",
+    "Record exact compiler/platform/configuration; accepted evidence must include primary artifacts",
+    "Component-specific test IDs, harnesses and applicability register required before acceptance"
+  ],
+  "results": []
+}
