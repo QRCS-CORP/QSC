@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-02",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "branch": "assurance/qsa-02-sha2",
+  "phase": "prepare_and_launch",
+  "subject": [
+    "SHA-256",
+    "SHA-384",
+    "SHA-512",
+    "HMAC-SHA-256/384/512",
+    "HKDF-SHA-256/384/512",
+    "PBKDF2-HMAC and PBMAC1 SHA-256/384/512"
+  ],
+  "source_files": [
+    "sha2.c",
+    "sha2.h",
+    "pbmac1.c",
+    "pbmac1.h",
+    "memutils.c",
+    "memutils.h",
+    "intutils.c",
+    "intutils.h",
+    "qsccommon.h",
+    "intrinsics.h"
+  ],
+  "profiles": {
+    "gcc": [
+      "scalar",
+      "shani",
+      "avx2",
+      "avx2-shani",
+      "avx512",
+      "arm-scalar",
+      "arm256",
+      "arm512"
+    ],
+    "clang": [
+      "scalar",
+      "shani",
+      "avx2",
+      "avx2-shani",
+      "avx512",
+      "arm-scalar",
+      "arm256",
+      "arm512"
+    ],
+    "msvc": [
+      "scalar"
+    ]
+  },
+  "tools": {
+    "gcc": "14",
+    "clang": "18",
+    "msvc": "Windows 2022 hosted installed v143; record actual version",
+    "dudect": "dc269651fb2567e46755cfb2a13d3875592968b5",
+    "cbmc": "6.8.0",
+    "binsec": "0.11.3",
+    "bitwuzla": "1.0.6"
+  },
+  "functional": {
+    "test_ids": [
+      "QSA-SHA2-KAT-001",
+      "QSA-SHA2-FUNC-256",
+      "QSA-HMAC-FUNC-256",
+      "QSA-HKDF-FUNC-256",
+      "QSA-PBMAC1-FUNC-256",
+      "QSA-SHA2-FUNC-384",
+      "QSA-HMAC-FUNC-384",
+      "QSA-HKDF-FUNC-384",
+      "QSA-PBMAC1-FUNC-384",
+      "QSA-SHA2-FUNC-512",
+      "QSA-HMAC-FUNC-512",
+      "QSA-HKDF-FUNC-512",
+      "QSA-PBMAC1-FUNC-512"
+    ],
+    "oracle": "References/reference.py, Python hashlib/hmac/PBKDF2 with frozen RFC vectors",
+    "release_and_sanitizer": true
+  },
+  "timing": {
+    "scope": "GCC and Clang scalar; HMAC and KDF shards; fixed public lengths, public synthetic keys",
+    "target_observations_minimum": 1000000,
+    "max_abs_t_strictly_below": 10,
+    "controls": "Positive and negative per shard",
+    "trace_format": "per retained batch: 49999 class bytes then 49999 signed native int64 timing values; first batch excluded"
+  },
+  "formal": "Configurations/formal.json",
+  "fuzz": {
+    "scope": "PBMAC1 lifecycle/verify and HKDF256 prefix invariants",
+    "executions": 100000,
+    "seed": 20261211,
+    "max_bytes": 1090
+  },
+  "performance": {
+    "samples": 5,
+    "warmups": 1,
+    "operations": [
+      "digest",
+      "hmac",
+      "hkdf",
+      "pbmac1"
+    ]
+  },
+  "acceptance": "Execution and publication acceptance are distinct; unsupported host features, missing outputs, failed controls, timeouts, incomplete exploration and diagnostic findings remain unresolved.",
+  "dependencies": {
+    "QSA_13A": "No inherited memory/integer claims until compatible evidence accepted."
+  },
+  "scope_notes": [
+    "MSVC scalar only in this initial matrix; MSVC accelerated configuration requires separate supported compiler/CPU mapping.",
+    "32-bit and big-endian not scheduled pending supported hosted profiles.",
+    "ThreadSanitizer not selected: caller-owned independent contexts and no shared mutable state in reviewed SHA2/PBMAC1 source; no thread-safety claim inferred.",
+    "PBMAC1-SHA384 is functionally covered; timing targets selected for SHA256/SHA512, not every keyed path.",
+    "No new X.509 integration claim: QSA-11B owns encoded certificate handling.",
+    "Historical ACVTS evidence reconciliation pending collective review. No certification claim."
+  ]
+}
