@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "disciplines": [
+    {
+      "discipline": "functional",
+      "status": "executed_review_pending",
+      "scope": "Named groups and independent reference sequences; platform conditional RDP."
+    },
+    {
+      "discipline": "memory",
+      "status": "executed_review_pending",
+      "scope": "ASan and UBSan on POSIX; Linux leak detection enabled; Windows ASan."
+    },
+    {
+      "discipline": "concurrency",
+      "status": "executed_review_pending",
+      "scope": "Scalar GCC ThreadSanitizer; independent native CSP/ACP and synchronized SecureRandom."
+    },
+    {
+      "discipline": "coverage",
+      "status": "executed_review_pending",
+      "scope": "Scalar GCC union, not coverage of accelerated or all OS branches."
+    },
+    {
+      "discipline": "static",
+      "status": "executed_review_pending",
+      "scope": "GCC -fanalyzer, eight owned C translation units; zero warnings."
+    },
+    {
+      "discipline": "timing",
+      "status": "executed_review_pending",
+      "scope": "CSG/HCG deterministic generation; fixed output and additional input sizes; synthetic state classes."
+    },
+    {
+      "discipline": "bounded formal",
+      "status": "executed_review_pending",
+      "scope": "CSG/HCG rejected inputs, output clearing, counters and disposal. One unwind retry outstanding."
+    },
+    {
+      "discipline": "binary",
+      "status": "executed_review_pending",
+      "scope": "Release disassembly retained for eight profiles; semantic verification not yet accepted."
+    },
+    {
+      "discipline": "provider fault seams",
+      "status": "blocked",
+      "scope": "ETR callback negatives executed; separate CSP short-read/interruption, ACP mandatory-source failure, and RDP hardware retry simulation not yet qualified."
+    },
+    {
+      "discipline": "entropy estimation",
+      "status": "not_applicable",
+      "scope": "No raw-source collection protocol or assessed raw datasets; conditioned output is not SP 800-90B min-entropy evidence."
+    },
+    {
+      "discipline": "external hardware",
+      "status": "deferred",
+      "scope": "ETR mock only; physical source requires an authorized device and collection protocol."
+    },
+    {
+      "discipline": "extended assurance",
+      "status": "blocked",
+      "scope": "Full API boundary matrix, timing outside selected generator targets, targeted fuzz/performance and semantic binary review not yet completed."
+    }
+  ]
+}
