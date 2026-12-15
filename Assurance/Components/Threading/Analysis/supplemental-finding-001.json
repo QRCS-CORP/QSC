@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-14A",
+  "finding_id": "QSA-14A-FIND-001",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "workflow_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+  "workflow_run_id": 49455898727,
+  "job_id": 152240701666,
+  "configuration": "GCC BASELINE Debug coverage",
+  "status": "confirmed_debug_contract_failure",
+  "observed": "qsc_memutils_secure_erase: Assertion `length != 0U' failed at memutils.c:1890.",
+  "source_review": "qsc_event_dispose invokes secure erase on allocated listener storage with ctx->lcount * sizeof(qsc_event_handler) even after all listeners have been cleared. Valid empty-registry disposal can supply zero length. Confirmed source and observed job log; no claim of release memory corruption.",
+  "disposition": "Retain failed job and coverage artifacts. Do not suppress the assertion or change the test to avoid valid empty-state disposal. Production correction requires authorization and focused requalification.",
+  "production_modified": false
+}
