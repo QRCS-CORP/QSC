@@ -4,8 +4,12 @@ Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/Q
 
 The scoped implementation executions are complete. Full assurance acceptance remains held pending the residual verification and dependency reconciliation recorded in the shared registers.
 
-Owned paths: Assurance/Components/Entropy, CSG, HCG and SecureRandom, plus the six uniquely named randomness workflow files. No changes to production source, original tests, licenses, root assurance catalogue or shared Common infrastructure were made.
+Owned paths: Assurance/Components/Entropy, CSG, HCG and SecureRandom, plus the ten uniquely named randomness workflow files. No changes to production source, original tests, licenses, root assurance catalogue or shared Common infrastructure were made.
 
 The scoped execution record and original artifact register are in [Results](Results/README.md). Retain the complementary original archives separately from the component overlay. Integrate only the owned files after review; the central owner regenerates the root catalogue, claims, applicability, dependencies and integrity manifest. The AVX-512 initial unsupported runner and CSG initial unwind-bound record remain retained. Full acceptance is held as stated in the applicability and claim records; no physical ETR qualification or numerical min-entropy claim is made.
 
 The supplemental handoff adds 48 passing contract-group executions, five passing performance jobs, nine original supplemental archives and the extended analytical review. See [supplemental results](Results/supplemental-results.json) and [extended analysis](Extended-Analysis/README.md). The supplemental archive is separate from the original 17-archive handoff. No production files or root registers are changed.
+
+## Final-gate handoff
+
+The additional four workflows completed all ten intended jobs, including native CSP contracts, extended lifecycle/API and bounded public-fixture fuzzing, and four scalar relational targets. The ten original final-gate primary archives are registered in [final-gate-progress.json](Results/final-gate-progress.json); 326 internal manifest entries were verified. The owned workflow count is now ten. QSA-13A/14A/14B foundation workflows passed but acceptance registers have not established inherited property/configuration coverage. Full transitive acceptance is held. No production files or central registers were changed.
