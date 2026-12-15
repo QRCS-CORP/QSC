@@ -1,42 +1,85 @@
-name: QSA-16 and QSA-05B/C evidence retention and catalogue integration
+name: QSA-16 and QSA-05B/C published evidence verification
+# Retention completed in f29b8d9dfb5c24be74e17946886e26d0886feddd.
+# Publication completed through PR #6. Preserve the original run and evidence.
+# This workflow is read-only; it must not rebuild archives or push branches.
 on:
+  workflow_dispatch:
   push:
-    branches: [assurance/integrate-qsa-16-05bc]
-    paths: ['.github/workflows/assurance-integrate-qsa16-05bc.yml']
+    branches: [master]
+    paths:
+      - '.github/workflows/assurance-integrate-qsa16-05bc.yml'
 permissions:
-  contents: write
-  actions: read
-concurrency:
-  group: qsa16-05bc-publication
-  cancel-in-progress: false
+  contents: read
 jobs:
   retain:
+    name: Verify published evidence
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    env:
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6.0.3
         with:
-          fetch-depth: 1
-      - name: Verify and retain original evidence
-        run: python3 Assurance/Common/Runners/archive_qsa16_05bc.py
-      - name: Commit scoped evidence to integration branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Assurance
-          git diff --cached --name-only
-          git diff --cached --exit-code -- Source CMakeLists.txt
-          git commit -m "Integrate QSA-16 and QSA-05B/C retained scoped qualification evidence"
-          git push origin HEAD:assurance/integrate-qsa-16-05bc
-      - name: Publish verified scoped assurance package to master
+          persist-credentials: false
+      - name: Verify component manifests and retained archive identities
+        shell: bash
         run: |
           set -euo pipefail
-          base=fcbcca29e34e24d38ea5844b3b31ee8742d9a77b
-          git fetch --no-tags origin master
-          test "$(git rev-parse FETCH_HEAD)" = "$base"
-          git fetch --no-tags origin "$base"
-          git diff --name-only "$base" HEAD | python3 -c 'import sys; allowed=(".github/workflows/assurance-integrate-qsa16-05bc.yml", "Assurance/"); paths=sys.stdin.read().splitlines(); assert paths and all(p == allowed[0] or p.startswith(allowed[1]) for p in paths), paths'
-          git push origin HEAD:refs/heads/master
-          test "$(git ls-remote origin refs/heads/master | cut -f1)" = "$(git rev-parse HEAD)"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          root = Path("Assurance")
+          index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+          expected = {"ChaCha", "Poly1305", "SCB", "QMAC"}
+          subjects = {c["id"]: c for c in index["components"] if c["id"] in expected}
+          if set(subjects) != expected:
+              raise SystemExit("Missing published component")
+          catalogue = (root / "README.md").read_text(encoding="utf-8")
+          def digest(path):
+              with path.open("rb") as stream:
+                  return hashlib.file_digest(stream, "sha256").hexdigest()
+          for subject in sorted(expected):
+              entry = subjects[subject]
+              if entry["readme"] not in catalogue:
+                  raise SystemExit(f"Missing catalogue link: {subject}")
+              for key in ("readme", "results", "test_index", "claims", "coverage",
+                          "artifacts", "applicability", "analysis", "design",
+                          "dependencies", "integrity"):
+                  if not (root / entry[key]).is_file():
+                      raise SystemExit(f"Missing {subject} record: {entry[key]}")
+              manifest = root / entry["integrity"]
+              count = 0
+              for line in manifest.read_text(encoding="utf-8").splitlines():
+                  if not line.strip():
+                      continue
+                  checksum, name = line.split(maxsplit=1)
+                  target = manifest.parent / name.lstrip("*")
+                  if digest(target) != checksum:
+                      raise SystemExit(f"Component checksum mismatch: {target}")
+                  count += 1
+              if count == 0:
+                  raise SystemExit(f"Empty manifest: {manifest}")
+              print(f"PASS {subject}: {count} manifest entries; catalogue links present")
+          jobs = archives = 0
+          for owner, expected_jobs, expected_archives in (("ChaCha", 29, 31),
+                                                         ("SCB", 30, 32),
+                                                         ("QMAC", 28, 28)):
+              entry = subjects[owner]
+              result = json.loads((root / entry["results"]).read_text(encoding="utf-8"))
+              register = json.loads((root / entry["artifacts"]).read_text(encoding="utf-8"))
+              if result["summary"]["successful_jobs"] != expected_jobs:
+                  raise SystemExit(f"Unexpected qualification job count: {owner}")
+              if len(register["archives"]) != expected_archives:
+                  raise SystemExit(f"Unexpected archive count: {owner}")
+              base = root / entry["record_path_base"]
+              for archive in register["archives"]:
+                  target = base / archive["archive_path"]
+                  if ("sha256:" + digest(target) != archive["digest"]
+                          or target.stat().st_size != archive["size_bytes"]):
+                      raise SystemExit(f"Archive identity mismatch: {target}")
+              jobs += expected_jobs
+              archives += expected_archives
+              print(f"PASS {owner}: {expected_archives} retained archive digests")
+          print(f"PASS: {jobs} historical qualification jobs; {archives} retained archives verified")
+          print("No qualification rerun, archive reconstruction or repository write performed.")
+          PY
