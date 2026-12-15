@@ -33,3 +33,7 @@ The supplemental contract and RDP campaigns passed 48 additional named test-grou
 [Entropy](../README.md) · [CSG](../../CSG/README.md) · [HCG](../../HCG/README.md) · [SecureRandom](../../SecureRandom/README.md)
 
 Stable IDs and each profile's exact execution results are indexed in results.json. The archive register maps artifact identifiers to original archive paths, digests and sizes. The coverage register records scalar union counts, and the applicability and dependency registers distinguish the remaining full acceptance obligations. GitHub Actions links are retention-limited; the complementary handoff archive preserves the original ZIP files for durable integration.
+
+## Final-gate qualification progress
+
+[Final-gate result register](final-gate-progress.json) records the completed API/lifecycle, public-fixture fuzzing and Windows native CSP contract runs. Thirty-four additional named executions passed, 20,480 bounded deterministic corpus cases completed and the instrumented fuzzer completed 50,000 runs. Five primary archives and 156 internal manifest entries were independently checked. At the recorded review point, Darwin CSP and four relational targets remained pending; upstream QSA-13A/14A/14B acceptance remained open. No final transitive acceptance is assigned.
