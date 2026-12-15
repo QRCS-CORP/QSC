@@ -1,0 +1,12 @@
+{
+  "finding_id": "QSA-14B-HARNESS-001",
+  "status": "harness_remediated_regression_pending",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "source_file": "Assurance/Components/Networking/Transport/transport.c",
+  "original_blob": "f167e3f6207edd5509bdcbac409f5f172e3cb167",
+  "remediated_blob": "dcd4a1b8b8f4821de611a2c52188545814171dac",
+  "scope": "Include Windows IPv6 socket declarations; production unchanged. Retry Windows and cancelled macOS only.",
+  "original_run": 49456864137,
+  "original_failed_job": 152243958185,
+  "original_cancelled_job": 152243957998
+}

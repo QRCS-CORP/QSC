@@ -54,7 +54,9 @@
  */
 #include "socketbase.h"
 #include "async.h"
-#if defined(QSC_SYSTEM_OS_POSIX)
+#if defined(QSC_SYSTEM_OS_WINDOWS)
+#	include <Ws2tcpip.h>
+#elif defined(QSC_SYSTEM_OS_POSIX)
 #	include <sys/socket.h>
 #	include <netinet/in.h>
 #	include <arpa/inet.h>
