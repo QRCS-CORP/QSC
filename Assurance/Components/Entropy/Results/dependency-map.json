@@ -6,19 +6,19 @@
       "subject": "ACP/CJP/ETR",
       "dependency": "QSA-01 Keccak/SHAKE/cSHAKE",
       "property": "Conditioning and squeezing",
-      "status": "requires source/configuration reconciliation"
+      "status": "selected source identities reconciled; configuration applicability and inherited acceptance remain open"
     },
     {
       "subject": "CSG",
       "dependency": "QSA-01 SHAKE256; QSA-06A ACP",
       "property": "XOF construction and automatic entropy acquisition",
-      "status": "requires source/configuration reconciliation"
+      "status": "selected source identities reconciled; configuration applicability and inherited acceptance remain open"
     },
     {
       "subject": "HCG",
       "dependency": "QSA-02 SHA2/HMAC-SHA512; QSA-06A ACP",
       "property": "HMAC-DRBG and automatic entropy acquisition",
-      "status": "requires source/configuration reconciliation"
+      "status": "selected source identities reconciled; configuration applicability and inherited acceptance remain open"
     },
     {
       "subject": "SecureRandom",
@@ -32,5 +32,6 @@
       "property": "Shared utility and platform contracts",
       "status": "requires source/configuration reconciliation"
     }
-  ]
+  ],
+  "source_identity_register": "../Extended-Analysis/dependency-source-identity.json"
 }
