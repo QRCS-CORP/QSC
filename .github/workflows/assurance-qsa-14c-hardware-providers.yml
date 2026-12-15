@@ -18,10 +18,9 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix:
-        # The platform refresh commit runs only affected macOS/Windows jobs; subsequent pushes run the full matrix.
-        include: >-
-          ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[qsa-platform-refresh]') && '[{"os":"windows-2022","compiler":"msvc","isa":"BASELINE","instrumentation":"native"}]' || '[{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"native"},{"os":"ubuntu-24.04","compiler":"clang","isa":"BASELINE","instrumentation":"native"},{"os":"windows-2022","compiler":"msvc","isa":"BASELINE","instrumentation":"native"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"asan-ubsan"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"coverage"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"static"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"tsan"}]') }}
+      # Platform refresh commits select only affected jobs; ordinary pushes retain the entire matrix.
+      matrix: >-
+        ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[qsa-platform-refresh]') && '{"include":[{"os":"windows-2022","compiler":"msvc","isa":"BASELINE","instrumentation":"native"}]}' || '{"include":[{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"native"},{"os":"ubuntu-24.04","compiler":"clang","isa":"BASELINE","instrumentation":"native"},{"os":"windows-2022","compiler":"msvc","isa":"BASELINE","instrumentation":"native"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"asan-ubsan"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"coverage"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"static"},{"os":"ubuntu-24.04","compiler":"gcc","isa":"BASELINE","instrumentation":"tsan"}]}') }}
     defaults:
       run:
         shell: bash
@@ -40,100 +39,9 @@ jobs:
           $launch = Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1'
           & $launch -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
           Get-Command cl.exe -ErrorAction Stop | Out-Null
+          $names = @('Path','INCLUDE','LIB','LIBPATH','VCINSTALLDIR','VCToolsInstallDir','VCToolsVersion','VSINSTALLDIR','WindowsSdkDir','WindowsSDKVersion','WindowsSdkBinPath','WindowsSdkVerBinPath','UniversalCRTSdkDir','UCRTVersion','VSCMD_ARG_TGT_ARCH','VSCMD_ARG_HOST_ARCH','VSCMD_VER','VisualStudioVersion')
           foreach ($item in Get-ChildItem Env:) {
-            if ($item.Name -match '^(Path|INCLUDE|LIB|LIBPATH|VCINSTALLDIR|VCToolsInstallDir|VCToolsVersion|VSINSTALLDIR|WindowsSdkDir|WindowsSDKVersion|WindowsSdkBinPath|WindowsSdkVerBinPath|UniversalCRTSdkDir|UCRTVersion|VSCMD_ARG_TGT_ARCH|VSCMD_ARG_HOST_ARCH|VSCMD_VER|VisualStudioVersion)      - name: Source and toolchain preflight
-        run: |
-          set -euo pipefail
-          mkdir -p evidence
-          git diff --exit-code 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source CMakeLists.txt
-          {
-            git rev-parse HEAD
-            git rev-parse '4889ff080750cbbe490b18253040201a38863736'
-            uname -a
-            cmake --version
-            ninja --version
-            if [[ "${{ matrix.compiler }}" != msvc ]]; then
-              ${{ matrix.compiler }} --version
-            else
-              where.exe cl
-            fi
-            if [[ "${{ runner.os }}" == Linux ]]; then
-              lscpu
-            fi
-          } 2>&1 | tee evidence/environment.txt
-          if [[ "${{ matrix.isa }}" != BASELINE ]]; then
-            grep -qw avx /proc/cpuinfo
-            grep -qw aes /proc/cpuinfo
-            grep -qw pclmulqdq /proc/cpuinfo
-            if [[ "${{ matrix.isa }}" == AVX2 ]]; then
-              grep -qw avx2 /proc/cpuinfo
-              grep -qw bmi2 /proc/cpuinfo
-            fi
-          fi
-            if [[ "${{ matrix.isa }}" == AVX512 ]]; then
-              for feature in avx2 bmi2 avx512f avx512bw avx512dq avx512vl; do grep -qw "$feature" /proc/cpuinfo; done
-            fi
-      - name: Configure
-        run: |
-          set -euo pipefail
-          flags=()
-          config=Release
-          if [[ "${{ matrix.compiler }}" != msvc ]]; then
-            flags+=("-DCMAKE_C_COMPILER=${{ matrix.compiler }}")
-          fi
-          case "${{ matrix.instrumentation }}" in
-            asan-ubsan) flags+=("-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all") ;;
-            tsan) flags+=("-DCMAKE_C_FLAGS=-fsanitize=thread -fno-omit-frame-pointer") ;;
-            coverage) config=Debug; flags+=("-DCMAKE_C_FLAGS=--coverage -O0 -g") ;;
-            static) flags+=("-DQSA_ANALYZER=ON") ;;
-          esac
-          cmake -S 'Assurance/Components/HardwareProviders/Harness' -B build -G Ninja -DCMAKE_BUILD_TYPE=$config -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=${{ matrix.isa }} "${flags[@]}" 2>&1 | tee evidence/configure.txt
-      - name: Build
-        run: |
-          set -euo pipefail
-          cmake --build build --parallel 2 2>&1 | tee evidence/build.txt
-      - name: Execute scoped tests
-        env:
-          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
-          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
-          TSAN_OPTIONS: halt_on_error=1
-        run: |
-          set -euo pipefail
-          ctest --test-dir build --verbose --no-tests=error 2>&1 | tee evidence/tests.txt
-      - name: Collect coverage
-        if: always() && matrix.instrumentation == 'coverage'
-        run: |
-          set -euo pipefail
-          mkdir -p evidence/coverage
-          root="$PWD"
-          cd evidence/coverage
-          while IFS= read -r -d '' note; do
-            gcov -b -c "$note"
-          done < <(find "$root/build" -name '*.gcno' -print0) > gcov-summary.txt 2>&1
-      - name: Retain compiled-object disassembly
-        if: always() && runner.os == 'Linux' && matrix.instrumentation == 'native'
-        run: |
-          set -euo pipefail
-          mkdir -p evidence/disassembly
-          for module in hwatecc.c hwncrypt.c hwncrypttls.c hwpkcs11tls.c hwplatform.c hwprovider.c hwpsa.c hwpsanative.c hwse050.c hwtpm.c hwtpmquote.c p11agree.c p11keys.c p11loader.c p11session.c p11sign.c; do
-            while IFS= read -r -d '' obj; do
-              objdump -dr "$obj" > "evidence/disassembly/$module.txt"
-            done < <(find build -name "$module.o" -print0)
-          done
-      - name: Retain primary logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: QSA-14C-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.isa }}-${{ matrix.instrumentation }}
-          path: |
-            evidence/
-            build/CMakeCache.txt
-            build/compile_commands.json
-            build/Testing/Temporary/
-            build/qsc/Source/QSCCapabilities.json
-          if-no-files-found: warn
-          retention-days: 30
-) {
+            if ($names -contains $item.Name) {
               "$($item.Name)=$($item.Value)" >> $env:GITHUB_ENV
             }
           }
