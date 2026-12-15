@@ -27,6 +27,10 @@ Original source: [4889ff080750cbbe490b18253040201a38863736](https://github.com/Q
 
 ## Technical assessment
 
+- Four bounded C-model contracts passed CBMC verification, and four selected scalar utility contracts passed BINSEC relational verification. Positive and negative controls qualified in each execution.
+- GCC and Clang timing screens retained 999,780 measurements per operation per compiler for fixed 64-byte workloads. The maximum observed absolute t-statistic across equality, verification, conditional move and erasure was 2.529 (rounded upward), below the configured threshold of 10.
+- Selected MSVC x64, GCC/Clang Linux ARM64 and AppleClang ARM64 object-code reviews confirmed explicit zero stores and examined comparison and conditional-move implementations. These observations do not constitute a whole-binary relational proof.
+- These results apply to the recorded source identities, compilation profiles, bounds and tested contracts. See the [supplemental review](Analysis/supplemental-review.json) for exact statistics, formal property counts and evidence references.
 
 ## Applicability and reproduction
 
