@@ -26,6 +26,10 @@ No numerical min-entropy estimate is assigned to native or synthetic outputs. SP
 
 ## Reproduction and remaining scope
 
-Use [provider harness](Harness/provider_qualification.c) and [qualification runner](Runners/qualify.py), with the immutable workflow revision linked above. The primary archives contain commands, version logs, binary checksums, actual result records and retained disassembly. Full acceptance requires the remaining controlled provider failure/short-read/retry cases, applicable extended concurrency and performance coverage, semantic binary review and dependency reconciliation. The physical external device case remains conditional.
+Use [provider harness](Harness/provider_qualification.c) and [qualification runner](Runners/qualify.py), with the immutable workflow revision linked above. The primary archives contain commands, version logs, binary checksums, actual result records and retained disassembly. Supplemental Linux CSP and ACP fault contracts, synthetic RDP retry contracts, ETR repeated-block rejection, and host performance have now passed. Remaining acceptance requires applicable platform-specific fault seams, extended lifecycle/concurrency and API coverage, broader binary verification and dependency closure. The physical external device case remains conditional.
 
 [Machine-readable results](Results/results.json) · [Artifact register](Results/artifacts.json) · [Claims](Results/claims.json) · [Applicability](Results/applicability.json)
+
+## Supplemental evidence
+
+[Contract and performance results](Results/supplemental-results.json) · [Performance](Results/performance.json) · [Extended analytical review](Extended-Analysis/README.md). Synthetic provider responses do not establish native entropy quality.
