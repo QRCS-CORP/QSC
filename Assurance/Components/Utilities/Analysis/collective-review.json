@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13A",
+  "review_date": "2026-12-14",
+  "phase": "collective_review",
+  "status": "initial_matrix_reviewed_acceptance_open",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Memory copy/move, clear/erase, comparison, XOR, allocation, byte order, rotations, counters and selected integer verification and selection contracts.",
+  "results": {
+    "configuration_targets": 10,
+    "successful_configuration_targets": 10,
+    "ctest_groups": 30,
+    "jobs": [
+      {
+        "profile": "gcc baseline",
+        "run_id": 49433119454,
+        "job_id": 152163044462,
+        "artifact_id": 16829239555,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044462",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "clang baseline",
+        "run_id": 49433119454,
+        "job_id": 152163044329,
+        "artifact_id": 16830282879,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044329",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "gcc AVX",
+        "run_id": 49433119454,
+        "job_id": 152163044340,
+        "artifact_id": 16829822272,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044340",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "gcc AVX2",
+        "run_id": 49433119454,
+        "job_id": 152163044172,
+        "artifact_id": 16828214221,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044172",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "gcc AVX512",
+        "run_id": 49433119454,
+        "job_id": 152163044310,
+        "artifact_id": 16828743942,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044310",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "ASan/UBSan/LSan",
+        "run_id": 49433119454,
+        "job_id": 152163044185,
+        "artifact_id": 16829787272,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044185",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "coverage",
+        "run_id": 49433119454,
+        "job_id": 152163044114,
+        "artifact_id": 16830036957,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044114",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "static",
+        "run_id": 49433119454,
+        "job_id": 152163044382,
+        "artifact_id": 16830263000,
+        "workflow_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433119454/job/152163044382",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "MSVC x64",
+        "run_id": 49438272373,
+        "job_id": 152191127177,
+        "artifact_id": 16831944769,
+        "workflow_commit": "adfb3026d86ae488ec672f5fefc3769bf12a9f32",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438272373/job/152191127177",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "AppleClang arm64",
+        "run_id": 49438272373,
+        "job_id": 152191124773,
+        "artifact_id": 16833068742,
+        "workflow_commit": "adfb3026d86ae488ec672f5fefc3769bf12a9f32",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438272373/job/152191124773",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      }
+    ]
+  },
+  "coverage": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16830036957,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "memutils.c",
+        "lines": 356,
+        "line_percent": 27.25,
+        "branches": 318,
+        "branch_executed_percent": 38.99,
+        "branch_taken_percent": 20.75,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "intutils.c",
+        "lines": 359,
+        "line_percent": 20.06,
+        "branches": 182,
+        "branch_executed_percent": 16.48,
+        "branch_taken_percent": 9.89,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "donna128.c",
+        "lines": 94,
+        "line_percent": 0,
+        "branches": 66,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "transpose.c",
+        "lines": 57,
+        "line_percent": 0,
+        "branches": 78,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "cpuidex.c",
+        "lines": 283,
+        "line_percent": 0,
+        "branches": 138,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      }
+    ]
+  },
+  "verified_instrumentation": {
+    "asan_ubsan": "All retained compile command entries contain -fsanitize=address,undefined; no sanitizer diagnostic in reviewed test logs; leak detection requested by workflow.",
+    "tsan": "not scheduled",
+    "static": "-fanalyzer confirmed in retained compile commands for owned translation units; only compiled code covered."
+  },
+  "findings": [
+    "The five retained GCC/Clang optimized Linux object-disassembly archives contain the examined comparison, verification, selection and erasure symbols. Explicit zero-byte stores remain in secure_erase in all five. This establishes store presence only, not universal compiler-resistant erasure or constant-time behaviour.",
+    "ASan/UBSan/LSan covered baseline only; AVX/AVX2/AVX512 were native functional jobs.",
+    "Shared compilation diagnostic: testutils.c:280 ignores fgets return value in the existing interactive helper. Not exercised by the noninteractive driver; review separately without modifying protected tests."
+  ],
+  "outstanding_acceptance_obligations": [
+    "Complete per-API coverage of memory/integer helpers, donna128, transpose and CPU/configuration contracts, including applicable widths and ISA paths.",
+    "Dedicated timing analysis, bounded C-model contracts, relational compiled-code verification, MSVC/ARM binary review and applicable negative controls."
+  ],
+  "publication": {
+    "primary_artifacts": "GitHub Actions retention is temporary; durable archive and per-test records pending.",
+    "component_readme": "pending",
+    "central_catalogue": "unchanged",
+    "accepted_claims": []
+  },
+  "production_modifications": []
+}
