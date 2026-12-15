@@ -24,13 +24,15 @@ FLAGS = {
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def expected(sets):
+def expected(sets, performance=False):
     result = {}
     for p in sets:
         if p != 1280:
             for i, n in enumerate((25, 25, 10, 10, 10), 1):
                 result[f"QSA-MLKEM-{p}-ACVP-{i:03}"] = n
         result[f"QSA-MLKEM-{p}-FUNC-001"] = 64
+        if performance:
+            result[f"QSA-MLKEM-{p}-PERF-001"] = 768
     return result
 
 def main():
@@ -97,6 +99,10 @@ def main():
                     common += ["-fno-pie","-no-pie"]
             if profile == "coverage":
                 common += ["--coverage","-O0"]
+            if profile == "static":
+                common += ["-fanalyzer","-Wall","-Wextra"]
+        if profile == "release":
+            common += ["/DQSA_PERFORMANCE" if win else "-DQSA_PERFORMANCE"]
         def build(name, sets, sources, defines):
             exe = out / (name + (".exe" if win else ""))
             if win:
@@ -111,11 +117,11 @@ def main():
             log = run([exe],name+"-run",(0,1))
             print(log,flush=True)
             rows = re.findall(r"^(PASS|FAIL) (QSA-MLKEM-[A-Z0-9-]+) (\d+)$",log,re.M)
-            want = expected(sets)
+            want = expected(sets, profile == "release")
             if len(rows) != len(want) or {i:int(n) for _,i,n in rows} != want:
                 raise RuntimeError("Incomplete or unexpected test register: "+name)
             record["results"].append(dict(interface=name, binary=exe.name, binary_sha256=sha(exe),
-                                          log=name+"-run.log", tests=[dict(id=i,status=s.lower(),cases=int(n) if s=="PASS" else None,expected_cases=int(n)) for s,i,n in rows]))
+                                          log=name+"-run.log", performance=[dict(parameter=int(p),operation=o,operations=int(n),mean_microseconds=float(v),method="C clock() aggregate; platform-dependent clock semantics") for p,o,n,v in re.findall(r"^PERF (\d+) (\w+) (\d+) ([0-9.]+)$",log,re.M)], tests=[dict(id=i,status=s.lower(),cases=int(n) if s=="PASS" else None,expected_cases=int(n)) for s,i,n in rows]))
             if profile == "release":
                 if win:
                     run(["dumpbin","/DISASM",exe],name+"-disassembly")
