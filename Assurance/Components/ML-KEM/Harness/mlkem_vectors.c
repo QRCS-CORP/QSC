@@ -68,51 +68,60 @@
 /*! \brief In selected-only builds, map each selected test to the corresponding native API. */
 #if defined(QSA_SELECTED_512)
 #undef QSC_KYBER512_PUBLICKEY_SIZE
+/*! \brief Map the selected profile's publickey size to the native selected interface. */
 #define QSC_KYBER512_PUBLICKEY_SIZE QSC_KYBER_PUBLICKEY_SIZE
 #undef QSC_KYBER512_PRIVATEKEY_SIZE
+/*! \brief Map the selected profile's privatekey size to the native selected interface. */
 #define QSC_KYBER512_PRIVATEKEY_SIZE QSC_KYBER_PRIVATEKEY_SIZE
 #undef QSC_KYBER512_CIPHERTEXT_SIZE
+/*! \brief Map the selected profile's ciphertext size to the native selected interface. */
 #define QSC_KYBER512_CIPHERTEXT_SIZE QSC_KYBER_CIPHERTEXT_SIZE
+/*! \brief Map the selected profile's generate seeded keypair to the native selected interface. */
 #define qsc_kyber512_generate_seeded_keypair qsc_kyber_generate_seeded_keypair
+/*! \brief Map the selected profile's seeded encapsulate to the native selected interface. */
 #define qsc_kyber512_seeded_encapsulate qsc_kyber_seeded_encapsulate
+/*! \brief Map the selected profile's encapsulate to the native selected interface. */
 #define qsc_kyber512_encapsulate qsc_kyber_encapsulate
+/*! \brief Map the selected profile's decapsulate to the native selected interface. */
 #define qsc_kyber512_decapsulate qsc_kyber_decapsulate
 #endif
 #if defined(QSA_SELECTED_768)
 #undef QSC_KYBER768_PUBLICKEY_SIZE
+/*! \brief Map the selected profile's publickey size to the native selected interface. */
 #define QSC_KYBER768_PUBLICKEY_SIZE QSC_KYBER_PUBLICKEY_SIZE
 #undef QSC_KYBER768_PRIVATEKEY_SIZE
+/*! \brief Map the selected profile's privatekey size to the native selected interface. */
 #define QSC_KYBER768_PRIVATEKEY_SIZE QSC_KYBER_PRIVATEKEY_SIZE
 #undef QSC_KYBER768_CIPHERTEXT_SIZE
+/*! \brief Map the selected profile's ciphertext size to the native selected interface. */
 #define QSC_KYBER768_CIPHERTEXT_SIZE QSC_KYBER_CIPHERTEXT_SIZE
+/*! \brief Map the selected profile's generate seeded keypair to the native selected interface. */
 #define qsc_kyber768_generate_seeded_keypair qsc_kyber_generate_seeded_keypair
+/*! \brief Map the selected profile's seeded encapsulate to the native selected interface. */
 #define qsc_kyber768_seeded_encapsulate qsc_kyber_seeded_encapsulate
+/*! \brief Map the selected profile's encapsulate to the native selected interface. */
 #define qsc_kyber768_encapsulate qsc_kyber_encapsulate
+/*! \brief Map the selected profile's decapsulate to the native selected interface. */
 #define qsc_kyber768_decapsulate qsc_kyber_decapsulate
 #endif
 #if defined(QSA_SELECTED_1024)
 #undef QSC_KYBER1024_PUBLICKEY_SIZE
+/*! \brief Map the selected profile's publickey size to the native selected interface. */
 #define QSC_KYBER1024_PUBLICKEY_SIZE QSC_KYBER_PUBLICKEY_SIZE
 #undef QSC_KYBER1024_PRIVATEKEY_SIZE
+/*! \brief Map the selected profile's privatekey size to the native selected interface. */
 #define QSC_KYBER1024_PRIVATEKEY_SIZE QSC_KYBER_PRIVATEKEY_SIZE
 #undef QSC_KYBER1024_CIPHERTEXT_SIZE
+/*! \brief Map the selected profile's ciphertext size to the native selected interface. */
 #define QSC_KYBER1024_CIPHERTEXT_SIZE QSC_KYBER_CIPHERTEXT_SIZE
+/*! \brief Map the selected profile's generate seeded keypair to the native selected interface. */
 #define qsc_kyber1024_generate_seeded_keypair qsc_kyber_generate_seeded_keypair
+/*! \brief Map the selected profile's seeded encapsulate to the native selected interface. */
 #define qsc_kyber1024_seeded_encapsulate qsc_kyber_seeded_encapsulate
+/*! \brief Map the selected profile's encapsulate to the native selected interface. */
 #define qsc_kyber1024_encapsulate qsc_kyber_encapsulate
+/*! \brief Map the selected profile's decapsulate to the native selected interface. */
 #define qsc_kyber1024_decapsulate qsc_kyber_decapsulate
-#endif
-#if defined(QSA_SELECTED_1280)
-#undef QSC_KYBER1280_PUBLICKEY_SIZE
-#define QSC_KYBER1280_PUBLICKEY_SIZE QSC_KYBER_PUBLICKEY_SIZE
-#undef QSC_KYBER1280_PRIVATEKEY_SIZE
-#define QSC_KYBER1280_PRIVATEKEY_SIZE QSC_KYBER_PRIVATEKEY_SIZE
-#undef QSC_KYBER1280_CIPHERTEXT_SIZE
-#define QSC_KYBER1280_CIPHERTEXT_SIZE QSC_KYBER_CIPHERTEXT_SIZE
-#define qsc_kyber1280_generate_seeded_keypair qsc_kyber_generate_seeded_keypair
-#define qsc_kyber1280_seeded_encapsulate qsc_kyber_seeded_encapsulate
-#define qsc_kyber1280_encapsulate qsc_kyber_encapsulate
-#define qsc_kyber1280_decapsulate qsc_kyber_decapsulate
 #endif
 
 
@@ -1005,6 +1014,275 @@ static bool mlkem1280_roundtrip_test(void)
 }
 #endif
 
+#if defined(QSA_PERFORMANCE)
+/*! \brief Report the portable CPU-clock benchmark for public test operations.
+ * \param profile Public parameter label.
+ * \param operation Operation label.
+ * \param elapsed Aggregate clock ticks.
+ * \param count Number of completed operations.
+ */
+static void report_performance(unsigned int profile, const char* operation, clock_t elapsed, size_t count)
+{
+	if (elapsed > 0)
+	{
+		printf("PERF %u %s %zu %.3f\n", profile, operation, count, (double)elapsed * 1000000.0 / ((double)CLOCKS_PER_SEC * (double)count));
+	}
+	else
+	{
+		printf("PERF_UNAVAILABLE %u %s\n", profile, operation);
+	}
+}
+
+#if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_512)
+/*! \brief Measure public-fixture operations for parameter profile 512.
+ * \return True when the measured operations complete and the final round trip agrees.
+ * \note C clock() measurement; not a statistical timing-leakage test.
+ */
+static bool mlkem512_performance_test(void)
+{
+	uint8_t d[32U] = { 0U };
+	uint8_t z[32U] = { 0U };
+	uint8_t m[32U] = { 0U };
+	uint8_t pk[QSC_KYBER512_PUBLICKEY_SIZE];
+	uint8_t sk[QSC_KYBER512_PRIVATEKEY_SIZE];
+	uint8_t ct[QSC_KYBER512_CIPHERTEXT_SIZE];
+	uint8_t ss[32U];
+	uint8_t actual[32U];
+	clock_t start;
+	clock_t stop;
+	bool res = true;
+
+	qsc_kyber512_generate_seeded_keypair(pk, sk, d, z);
+	qsc_kyber512_seeded_encapsulate(ss, ct, pk, m);
+	res = qsc_kyber512_decapsulate(actual, ct, sk);
+
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		d[0U] = (uint8_t)i;
+		qsc_kyber512_generate_seeded_keypair(pk, sk, d, z);
+	}
+
+	stop = clock();
+	report_performance(512U, "keygen", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		m[0U] = (uint8_t)i;
+		qsc_kyber512_seeded_encapsulate(ss, ct, pk, m);
+	}
+
+	stop = clock();
+	report_performance(512U, "encap", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		res = qsc_kyber512_decapsulate(actual, ct, sk) && res;
+	}
+
+	stop = clock();
+	report_performance(512U, "decap", stop - start, 256U);
+	res = res && qsc_intutils_are_equal8(ss, actual, sizeof(ss));
+
+	qsc_memutils_secure_erase(sk, sizeof(sk));
+	qsc_memutils_secure_erase(ss, sizeof(ss));
+	qsc_memutils_secure_erase(actual, sizeof(actual));
+
+	return res;
+}
+#endif
+
+#if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_768)
+/*! \brief Measure public-fixture operations for parameter profile 768.
+ * \return True when the measured operations complete and the final round trip agrees.
+ * \note C clock() measurement; not a statistical timing-leakage test.
+ */
+static bool mlkem768_performance_test(void)
+{
+	uint8_t d[32U] = { 0U };
+	uint8_t z[32U] = { 0U };
+	uint8_t m[32U] = { 0U };
+	uint8_t pk[QSC_KYBER768_PUBLICKEY_SIZE];
+	uint8_t sk[QSC_KYBER768_PRIVATEKEY_SIZE];
+	uint8_t ct[QSC_KYBER768_CIPHERTEXT_SIZE];
+	uint8_t ss[32U];
+	uint8_t actual[32U];
+	clock_t start;
+	clock_t stop;
+	bool res = true;
+
+	qsc_kyber768_generate_seeded_keypair(pk, sk, d, z);
+	qsc_kyber768_seeded_encapsulate(ss, ct, pk, m);
+	res = qsc_kyber768_decapsulate(actual, ct, sk);
+
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		d[0U] = (uint8_t)i;
+		qsc_kyber768_generate_seeded_keypair(pk, sk, d, z);
+	}
+
+	stop = clock();
+	report_performance(768U, "keygen", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		m[0U] = (uint8_t)i;
+		qsc_kyber768_seeded_encapsulate(ss, ct, pk, m);
+	}
+
+	stop = clock();
+	report_performance(768U, "encap", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		res = qsc_kyber768_decapsulate(actual, ct, sk) && res;
+	}
+
+	stop = clock();
+	report_performance(768U, "decap", stop - start, 256U);
+	res = res && qsc_intutils_are_equal8(ss, actual, sizeof(ss));
+
+	qsc_memutils_secure_erase(sk, sizeof(sk));
+	qsc_memutils_secure_erase(ss, sizeof(ss));
+	qsc_memutils_secure_erase(actual, sizeof(actual));
+
+	return res;
+}
+#endif
+
+#if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_1024)
+/*! \brief Measure public-fixture operations for parameter profile 1024.
+ * \return True when the measured operations complete and the final round trip agrees.
+ * \note C clock() measurement; not a statistical timing-leakage test.
+ */
+static bool mlkem1024_performance_test(void)
+{
+	uint8_t d[32U] = { 0U };
+	uint8_t z[32U] = { 0U };
+	uint8_t m[32U] = { 0U };
+	uint8_t pk[QSC_KYBER1024_PUBLICKEY_SIZE];
+	uint8_t sk[QSC_KYBER1024_PRIVATEKEY_SIZE];
+	uint8_t ct[QSC_KYBER1024_CIPHERTEXT_SIZE];
+	uint8_t ss[32U];
+	uint8_t actual[32U];
+	clock_t start;
+	clock_t stop;
+	bool res = true;
+
+	qsc_kyber1024_generate_seeded_keypair(pk, sk, d, z);
+	qsc_kyber1024_seeded_encapsulate(ss, ct, pk, m);
+	res = qsc_kyber1024_decapsulate(actual, ct, sk);
+
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		d[0U] = (uint8_t)i;
+		qsc_kyber1024_generate_seeded_keypair(pk, sk, d, z);
+	}
+
+	stop = clock();
+	report_performance(1024U, "keygen", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		m[0U] = (uint8_t)i;
+		qsc_kyber1024_seeded_encapsulate(ss, ct, pk, m);
+	}
+
+	stop = clock();
+	report_performance(1024U, "encap", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		res = qsc_kyber1024_decapsulate(actual, ct, sk) && res;
+	}
+
+	stop = clock();
+	report_performance(1024U, "decap", stop - start, 256U);
+	res = res && qsc_intutils_are_equal8(ss, actual, sizeof(ss));
+
+	qsc_memutils_secure_erase(sk, sizeof(sk));
+	qsc_memutils_secure_erase(ss, sizeof(ss));
+	qsc_memutils_secure_erase(actual, sizeof(actual));
+
+	return res;
+}
+#endif
+
+#if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_1280)
+/*! \brief Measure public-fixture operations for parameter profile 1280.
+ * \return True when the measured operations complete and the final round trip agrees.
+ * \note C clock() measurement; not a statistical timing-leakage test.
+ */
+static bool mlkem1280_performance_test(void)
+{
+	uint8_t d[32U] = { 0U };
+	uint8_t z[32U] = { 0U };
+	uint8_t m[32U] = { 0U };
+	uint8_t pk[QSC_KYBER1280_PUBLICKEY_SIZE];
+	uint8_t sk[QSC_KYBER1280_PRIVATEKEY_SIZE];
+	uint8_t ct[QSC_KYBER1280_CIPHERTEXT_SIZE];
+	uint8_t ss[32U];
+	uint8_t actual[32U];
+	clock_t start;
+	clock_t stop;
+	bool res = true;
+
+	qsc_kyber1280_generate_seeded_keypair(pk, sk, d, z);
+	qsc_kyber1280_seeded_encapsulate(ss, ct, pk, m);
+	res = qsc_kyber1280_decapsulate(actual, ct, sk);
+
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		d[0U] = (uint8_t)i;
+		qsc_kyber1280_generate_seeded_keypair(pk, sk, d, z);
+	}
+
+	stop = clock();
+	report_performance(1280U, "keygen", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		m[0U] = (uint8_t)i;
+		qsc_kyber1280_seeded_encapsulate(ss, ct, pk, m);
+	}
+
+	stop = clock();
+	report_performance(1280U, "encap", stop - start, 256U);
+	start = clock();
+
+	for (size_t i = 0U; i < 256U; ++i)
+	{
+		res = qsc_kyber1280_decapsulate(actual, ct, sk) && res;
+	}
+
+	stop = clock();
+	report_performance(1280U, "decap", stop - start, 256U);
+	res = res && qsc_intutils_are_equal8(ss, actual, sizeof(ss));
+
+	qsc_memutils_secure_erase(sk, sizeof(sk));
+	qsc_memutils_secure_erase(ss, sizeof(ss));
+	qsc_memutils_secure_erase(actual, sizeof(actual));
+
+	return res;
+}
+#endif
+
+#endif
+
 /*! \brief Execute named groups sequentially in CI.
  * \return Zero when every applicable group succeeds; one otherwise.
  */
@@ -1020,6 +1298,9 @@ int main(void)
 	report("QSA-MLKEM-512-ACVP-004", mlkem512_ekcheck_test(), 10U, &failures);
 	report("QSA-MLKEM-512-ACVP-005", mlkem512_dkcheck_test(), 10U, &failures);
 	report("QSA-MLKEM-512-FUNC-001", mlkem512_roundtrip_test(), 64U, &failures);
+#if defined(QSA_PERFORMANCE)
+	report("QSA-MLKEM-512-PERF-001", mlkem512_performance_test(), 768U, &failures);
+#endif
 #endif
 #if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_768)
 	report("QSA-MLKEM-768-ACVP-001", mlkem768_keygen_test(), 25U, &failures);
@@ -1028,6 +1309,9 @@ int main(void)
 	report("QSA-MLKEM-768-ACVP-004", mlkem768_ekcheck_test(), 10U, &failures);
 	report("QSA-MLKEM-768-ACVP-005", mlkem768_dkcheck_test(), 10U, &failures);
 	report("QSA-MLKEM-768-FUNC-001", mlkem768_roundtrip_test(), 64U, &failures);
+#if defined(QSA_PERFORMANCE)
+	report("QSA-MLKEM-768-PERF-001", mlkem768_performance_test(), 768U, &failures);
+#endif
 #endif
 #if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_1024)
 	report("QSA-MLKEM-1024-ACVP-001", mlkem1024_keygen_test(), 25U, &failures);
@@ -1036,9 +1320,15 @@ int main(void)
 	report("QSA-MLKEM-1024-ACVP-004", mlkem1024_ekcheck_test(), 10U, &failures);
 	report("QSA-MLKEM-1024-ACVP-005", mlkem1024_dkcheck_test(), 10U, &failures);
 	report("QSA-MLKEM-1024-FUNC-001", mlkem1024_roundtrip_test(), 64U, &failures);
+#if defined(QSA_PERFORMANCE)
+	report("QSA-MLKEM-1024-PERF-001", mlkem1024_performance_test(), 768U, &failures);
+#endif
 #endif
 #if !defined(QSA_SELECTED_ONLY) || defined(QSA_SELECTED_1280)
 	report("QSA-MLKEM-1280-FUNC-001", mlkem1280_roundtrip_test(), 64U, &failures);
+#if defined(QSA_PERFORMANCE)
+	report("QSA-MLKEM-1280-PERF-001", mlkem1280_performance_test(), 768U, &failures);
+#endif
 #endif
 	printf("SUMMARY %u failed\n", failures);
 
