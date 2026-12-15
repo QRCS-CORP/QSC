@@ -1,0 +1,39 @@
+name: QSA-06 API and lifecycle qualification
+on:
+  push:
+    branches: ['assurance/qsa-06-randomness']
+    paths:
+      - '.github/workflows/assurance-randomness-lifecycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    name: '${{ matrix.compiler }}-${{ matrix.profile }} API lifecycle'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, profile: core}
+          - {compiler: clang, profile: core}
+          - {compiler: gcc, profile: thread}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute bounded API and lifecycle qualification
+        run: python3 Assurance/Components/Entropy/Runners/qualify_lifecycle.py '${{ matrix.compiler }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa06-lifecycle"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-lifecycle-${{ matrix.compiler }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa06-lifecycle/
+          if-no-files-found: error

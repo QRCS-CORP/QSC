@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "disciplines": [
+    {
+      "discipline": "functional",
+      "status": "executed_review_pending",
+      "scope": "Named groups and independent reference sequences; platform conditional RDP."
+    },
+    {
+      "discipline": "memory",
+      "status": "executed_review_pending",
+      "scope": "ASan and UBSan on POSIX; Linux leak detection enabled; Windows ASan."
+    },
+    {
+      "discipline": "concurrency",
+      "status": "executed_review_pending",
+      "scope": "Prior GCC TSan native ACP/CSP and SecureRandom generation; extended independent CSG/HCG contexts and SecureRandom concurrent lifecycle/recovery passed GCC TSan and GCC/Clang release/sanitizer."
+    },
+    {
+      "discipline": "coverage",
+      "status": "executed_review_pending",
+      "scope": "Scalar GCC union, not coverage of accelerated or all OS branches."
+    },
+    {
+      "discipline": "static",
+      "status": "executed_review_pending",
+      "scope": "GCC -fanalyzer, eight owned C translation units; zero warnings."
+    },
+    {
+      "discipline": "timing",
+      "status": "executed_review_pending",
+      "scope": "CSG/HCG deterministic generation; fixed output and additional input sizes; synthetic state classes."
+    },
+    {
+      "discipline": "bounded formal",
+      "status": "executed_review_pending",
+      "scope": "Four selected scalar CSG/HCG rejection and erasure contracts verified after targeted CSG unwind adjustment, with qualified controls."
+    },
+    {
+      "discipline": "binary",
+      "status": "scoped_verification_complete",
+      "scope": "Selected erasure/disposal review across 18 release executables; four deterministic GCC scalar BINSEC generation/reseed/update targets verified with eight qualified control executions. Exact model and binary identity retained; accelerated and other runtime models are not covered by these relational proofs."
+    },
+    {
+      "discipline": "provider fault seams",
+      "status": "scoped_verification_complete",
+      "scope": "Linux CSP/ACP and synthetic RDP/ETR contracts passed; Windows CSP request and failure status clearing passed release/ASan; macOS CSP exact request and guards passed release/ASan/UBSan. Failure-status test not applicable to Darwin void-returning API. Unexercised platform paths and physical ETR remain conditional."
+    },
+    {
+      "discipline": "entropy estimation",
+      "status": "not_applicable",
+      "scope": "No raw-source collection protocol or assessed raw datasets; conditioned output is not SP 800-90B min-entropy evidence."
+    },
+    {
+      "discipline": "external hardware",
+      "status": "deferred",
+      "scope": "ETR mock only; physical source requires an authorized device and collection protocol."
+    },
+    {
+      "discipline": "extended assurance",
+      "status": "scoped_verification_complete",
+      "scope": "Extended API boundaries, independent-context and SecureRandom lifecycle concurrency, 20,480 deterministic property corpus cases, and 50,000 instrumented fuzz executions passed their recorded acceptance criteria. No universal API or backend coverage is asserted."
+    },
+    {
+      "discipline": "performance",
+      "status": "executed_review_pending",
+      "scope": "Five host profiles, 37 successful and three unavailable target/host pairs; 74 request-size measurements, 370 timed batches."
+    }
+  ],
+  "final_gate_progress": "final-gate-progress.json",
+  "transitive_acceptance": {
+    "status": "held",
+    "reason": "Upstream QSA-13A, QSA-14A and QSA-14B scoped workflows passed, but published component property/configuration acceptance has not been established."
+  }
+}

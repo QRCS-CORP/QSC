@@ -1,0 +1,49 @@
+name: QSA-06B generator relational binary qualification
+on:
+  push:
+    branches: ['assurance/qsa-06-randomness']
+    paths:
+      - '.github/workflows/assurance-randomness-relational.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  binsec:
+    if: github.ref == 'refs/heads/assurance/qsa-06-randomness' 
+    name: 'BINSEC ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [QSA-CSG-BINSEC-001, QSA-HCG-BINSEC-001, QSA-CSG-BINSEC-002, QSA-HCG-BINSEC-002]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: '${{ matrix.target }}'
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/SHA2/Runners/formal.py Assurance/Components/CSG/Configurations/relational.json binsec "$RUNNER_TEMP/qsa-binsec" core
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-binsec-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: error

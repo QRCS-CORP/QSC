@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "assurance_commit": "d923cd0b3b4d5afebcb88b12ff06184f298f2c94",
+  "workflow_run_id": 49419778805,
+  "workflow_job_id": 152117281284,
+  "artifact_id": 16824075686,
+  "method": "Union of provider and generator scalar GCC coverage JSON; sum execution counts for identical source line, branch index, function identity. Counts are not universal platform coverage.",
+  "modules": [
+    {
+      "module": "acp",
+      "lines": {
+        "executed": 82,
+        "total": 116
+      },
+      "branches": {
+        "executed": 11,
+        "total": 26
+      },
+      "functions": {
+        "executed": 9,
+        "total": 12
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-acp.gcov.json.gz",
+        "generator-coverage-acp.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "cjp",
+      "lines": {
+        "executed": 204,
+        "total": 254
+      },
+      "branches": {
+        "executed": 97,
+        "total": 178
+      },
+      "functions": {
+        "executed": 14,
+        "total": 17
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-cjp.gcov.json.gz",
+        "generator-coverage-cjp.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "csp",
+      "lines": {
+        "executed": 13,
+        "total": 50
+      },
+      "branches": {
+        "executed": 6,
+        "total": 18
+      },
+      "functions": {
+        "executed": 1,
+        "total": 4
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-csp.gcov.json.gz",
+        "generator-coverage-csp.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "etr",
+      "lines": {
+        "executed": 53,
+        "total": 57
+      },
+      "branches": {
+        "executed": 31,
+        "total": 42
+      },
+      "functions": {
+        "executed": 3,
+        "total": 3
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-etr.gcov.json.gz",
+        "generator-coverage-etr.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "rdp",
+      "lines": {
+        "executed": 10,
+        "total": 42
+      },
+      "branches": {
+        "executed": 4,
+        "total": 14
+      },
+      "functions": {
+        "executed": 2,
+        "total": 5
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-rdp.gcov.json.gz",
+        "generator-coverage-rdp.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "csg",
+      "lines": {
+        "executed": 126,
+        "total": 136
+      },
+      "branches": {
+        "executed": 88,
+        "total": 152
+      },
+      "functions": {
+        "executed": 9,
+        "total": 10
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-csg.gcov.json.gz",
+        "generator-coverage-csg.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "hcg",
+      "lines": {
+        "executed": 132,
+        "total": 151
+      },
+      "branches": {
+        "executed": 77,
+        "total": 140
+      },
+      "functions": {
+        "executed": 11,
+        "total": 13
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-hcg.gcov.json.gz",
+        "generator-coverage-hcg.gcov.json.gz"
+      ]
+    },
+    {
+      "module": "secrand",
+      "lines": {
+        "executed": 92,
+        "total": 229
+      },
+      "branches": {
+        "executed": 42,
+        "total": 130
+      },
+      "functions": {
+        "executed": 9,
+        "total": 31
+      },
+      "gcc_analyzer_warnings": 0,
+      "raw_members": [
+        "provider-coverage-secrand.gcov.json.gz",
+        "generator-coverage-secrand.gcov.json.gz"
+      ]
+    }
+  ]
+}

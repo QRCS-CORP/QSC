@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-06",
+  "artifacts": [
+    {
+      "id": 16825275595,
+      "name": "qsa06-gcc-rdrand-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16825275595",
+      "sha256": "3df9cc169c6e6eddfe79af528c5ddde11deb4208ce36e5a2bf8bdbb596d6ea66",
+      "byte_length": 1668622,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-rdrand-core-49419778805-1.zip"
+    },
+    {
+      "id": 16825235545,
+      "name": "qsa06-gcc-scalar-thread-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16825235545",
+      "sha256": "d580fbb8624b3c03b1bd7f2005dff8d356b6249e9b9996acd3ecdd67f6dfb0e4",
+      "byte_length": 628542,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-scalar-thread-49419778805-1.zip"
+    },
+    {
+      "id": 16824825535,
+      "name": "qsa06-msvc-scalar-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16824825535",
+      "sha256": "42f0909b64d83e12dd88559bb00826162b88dec0a41c69856ee08126ec4c8175",
+      "byte_length": 5219379,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-msvc-scalar-core-49419778805-1.zip"
+    },
+    {
+      "id": 16824585741,
+      "name": "qsa06-apple-clang-native-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16824585741",
+      "sha256": "d2479a8e8c1660e020b09de0625490bd9e71bfda438444949071aefbb76b6ff3",
+      "byte_length": 501357,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-apple-clang-native-core-49419778805-1.zip"
+    },
+    {
+      "id": 16824470639,
+      "name": "qsa06-gcc-arm-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16824470639",
+      "sha256": "3f80c4395b68b832182cd345aac8d8c1907ceccb111cb38e59ff64a92809df6f",
+      "byte_length": 1417884,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-arm-core-49419778805-1.zip"
+    },
+    {
+      "id": 16824075686,
+      "name": "qsa06-gcc-scalar-static-coverage-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16824075686",
+      "sha256": "0a740bf586335f1608769d8a39ce176ab3cb1bdc7cbc18b93ad171e2b48cea24",
+      "byte_length": 588732,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-scalar-static-coverage-49419778805-1.zip"
+    },
+    {
+      "id": 16823915470,
+      "name": "qsa06-preflight-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16823915470",
+      "sha256": "a22b069608eb012620fe96480227fe3183835960013c2f5f9f63a0af75d9800d",
+      "byte_length": 21986,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-preflight.zip"
+    },
+    {
+      "id": 16823451458,
+      "name": "qsa06-clang-avx2-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16823451458",
+      "sha256": "78aa960e40ed912039e227a80dbfb316ca3a7cecfa8b69364e921dd5f853d678",
+      "byte_length": 2107765,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-clang-avx2-core-49419778805-1.zip"
+    },
+    {
+      "id": 16823201782,
+      "name": "qsa06-clang-scalar-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16823201782",
+      "sha256": "1d1ae3390f1ab5e186f2d2455d0c92c18c13708d3121bff4abd92d6e52ec55af",
+      "byte_length": 1924993,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-clang-scalar-core-49419778805-1.zip"
+    },
+    {
+      "id": 16823066754,
+      "name": "qsa06-gcc-scalar-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16823066754",
+      "sha256": "c726234967e3c7775b92ae7831ca1f24bbdeb964b097f44dad7f84daa7e2b421",
+      "byte_length": 1633711,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-scalar-core-49419778805-1.zip"
+    },
+    {
+      "id": 16822717087,
+      "name": "qsa06-gcc-avx2-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16822717087",
+      "sha256": "b007d0e16cf8f698754f0573bafa6373044d5883a8cbd9a229e105bbf748ab1d",
+      "byte_length": 2051115,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-avx2-core-49419778805-1.zip"
+    },
+    {
+      "id": 16822507231,
+      "name": "qsa06-gcc-avx512-core-49419778805-1",
+      "workflow_run_id": 49419778805,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16822507231",
+      "sha256": "26663624336668db9a0267f38ba66e60fde15f0e3c10f85521044c6a755723f0",
+      "byte_length": 10141,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-gcc-avx512-core-49419778805-1.zip"
+    },
+    {
+      "id": 16824096119,
+      "name": "qsa06-cbmc-49420158696-1",
+      "workflow_run_id": 49420158696,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49420158696/artifacts/16824096119",
+      "sha256": "cc54133e544b5472aa1979873a1532864873ef40a80c99094359ce9858cc25ca",
+      "byte_length": 1247027,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-cbmc-49420158696-1.zip"
+    },
+    {
+      "id": 16823491550,
+      "name": "qsa06-timing-gcc-49420158696-1",
+      "workflow_run_id": 49420158696,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49420158696/artifacts/16823491550",
+      "sha256": "718920448c9dfc678c0ab46f763785b95ed313f8e0a4e520a9445d150f025719",
+      "byte_length": 2498793,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-timing-gcc-49420158696-1.zip"
+    },
+    {
+      "id": 16823451631,
+      "name": "qsa06-timing-clang-49420158696-1",
+      "workflow_run_id": 49420158696,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49420158696/artifacts/16823451631",
+      "sha256": "f3923f6a2d368b38a0ff03ba13183aa687359098eef11096012e22c119a782a7",
+      "byte_length": 4130189,
+      "media_type": "application/zip",
+      "retention": "GitHub Actions original; downloadable complementary archive retained in handoff",
+      "archive_name": "qsa06-timing-clang-49420158696-1.zip"
+    },
+    {
+      "id": 16822667602,
+      "name": "qsa06-gcc-avx512-core-49419778805-2",
+      "workflow_run_id": 49419778805,
+      "sha256": "f9a22fad3d93c16d8a749d6e8a058534edbcf5ba8c703ae7cb81a22b6fd5dc1d",
+      "byte_length": 2229631,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49419778805/artifacts/16822667602",
+      "archive_name": "qsa06-gcc-avx512-core-49419778805-2.zip",
+      "media_type": "application/zip",
+      "retention": "Original retained in complementary handoff archive"
+    },
+    {
+      "id": 16824226115,
+      "name": "qsa06-cbmc-retry-49420478014-1",
+      "workflow_run_id": 49420478014,
+      "sha256": "0fbf16ecfcb29b66ce16e9f397d410c383da4972316b8e2b6b2caf028da05de9",
+      "byte_length": 604306,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49420478014/artifacts/16824226115",
+      "archive_name": "qsa06-cbmc-retry-49420478014-1.zip",
+      "media_type": "application/zip",
+      "retention": "Original retained in complementary handoff archive"
+    }
+  ],
+  "integrity_review": {
+    "archives_verified": 17,
+    "internal_manifest_entries_verified": 459,
+    "method": "Byte SHA-256 against GitHub artifact digests and per-member checksum manifests; preflight archive has no internal manifest."
+  }
+}

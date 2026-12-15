@@ -22,6 +22,11 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | HKDF extract-and-expand key derivation | HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HKDF/README.md) · [Test index](Components/SHA2/Results/README.md) |
 | PBMAC1 password-based message authentication | PBKDF2-HMAC and PBMAC1 SHA-256/384/512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/PBMAC1/README.md) · [Test index](Components/SHA2/Results/README.md) |
 
+| Entropy collection and platform random providers | ACP, CJP, RDP, CSP, ETR | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/Entropy/README.md) · [Test index](Components/Entropy/Results/README.md) |
+| Cryptographic Sponge Generator | CSG, XDRBG-256 candidate, SHAKE256 | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/CSG/README.md) · [Test index](Components/Entropy/Results/README.md) |
+| HMAC Cryptographic Generator | HCG, HMAC-DRBG SHA-512 | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/HCG/README.md) · [Test index](Components/Entropy/Results/README.md) |
+| Secure random services | SecureRandom, secrand | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/SecureRandom/README.md) · [Test index](Components/Entropy/Results/README.md) |
+
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
 ## Technical security assessments
@@ -132,6 +137,12 @@ All 39 intended jobs completed following a targeted infrastructure retry. SHA-2,
 | comparison erasure leaf rows | 1,512 |
 | stable test ids | 52 |
 | indexed execution records | 741 |
+
+### Randomness qualification (QSA-06A / QSA-06B)
+
+Entropy providers, CSG, HCG and SecureRandom completed the registered implementation qualification. The shared campaign records 372 passing named executions, 12 unavailable RDP observations, two non-applicable Darwin status-failure observations and zero failed named executions. Independent reference output comparisons: 2,160; deterministic property cases: 20,480; instrumented fuzz executions: 50,000. Four bounded CBMC targets, four scalar relational BINSEC targets and four scalar Dudect timing target/profile measurements completed. All 36 original and retry archives and 891 internal manifest entries were verified. The 52 stable test IDs resolve to 416 execution records, including controls and the superseded CSG verification attempt. These counts retain their original units and are shared across all four component pages.
+
+[Randomness results](Components/Entropy/Results/README.md) · [Retained archives](Components/Entropy/Results/retained-archives.json) · [Extended analysis](Components/Entropy/Extended-Analysis/README.md) · [Final-gate results](Components/Entropy/Results/final-gate-progress.json). Upstream QSA-13A/14A/14B acceptance remains separate; physical ETR qualification is conditional. No new execution is asserted by integration.
 
 ## Verification disciplines and test discovery
 

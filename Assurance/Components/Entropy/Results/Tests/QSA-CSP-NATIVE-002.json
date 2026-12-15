@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-CSP-NATIVE-002",
+  "test_id": "QSA-CSP-NATIVE-002",
+  "component": "Entropy",
+  "subject_id": "Entropy",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16833561702,
+      "run_id": 49441961140,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "2d088bbdb43ad5b53ead3b905d6a635b1f27dcc4",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "release",
+      "compiler": "msvc",
+      "backend": null,
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "observation": {
+        "status": "pass",
+        "id": "QSA-CSP-NATIVE-002",
+        "description": "Windows failure status and output clearing"
+      },
+      "primary_archive": "Results/Archives/qsa06-native-csp-msvc-scalar-49441961140-1.zip",
+      "raw_result": "Results/Executions/16833561702/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "91b691cde328039e44de0c09ec4a5def2368481eae09425529ba97b7dde47e9f"
+    },
+    {
+      "artifact_id": 16833561702,
+      "run_id": 49441961140,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "2d088bbdb43ad5b53ead3b905d6a635b1f27dcc4",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "sanitizer",
+      "compiler": "msvc",
+      "backend": null,
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "observation": {
+        "status": "pass",
+        "id": "QSA-CSP-NATIVE-002",
+        "description": "Windows failure status and output clearing"
+      },
+      "primary_archive": "Results/Archives/qsa06-native-csp-msvc-scalar-49441961140-1.zip",
+      "raw_result": "Results/Executions/16833561702/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "f64374b3538ba955bc46a361f91ecb6cb80b41522ffa6208b29edcbc4e0228dd"
+    },
+    {
+      "artifact_id": 16834677103,
+      "run_id": 49441961140,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "2d088bbdb43ad5b53ead3b905d6a635b1f27dcc4",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "release",
+      "compiler": "apple-clang",
+      "backend": null,
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "observation": {
+        "status": "not_applicable",
+        "id": "QSA-CSP-NATIVE-002",
+        "description": "Void-returning platform API"
+      },
+      "primary_archive": "Results/Archives/qsa06-native-csp-apple-clang-native-49441961140-1.zip",
+      "raw_result": "Results/Executions/16834677103/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "1b1457f59c00c3f6fdadc282a2615e23a2992a3e642dcbdb3f05c9895607771a"
+    },
+    {
+      "artifact_id": 16834677103,
+      "run_id": 49441961140,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "2d088bbdb43ad5b53ead3b905d6a635b1f27dcc4",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "sanitizer",
+      "compiler": "apple-clang",
+      "backend": null,
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "observation": {
+        "status": "not_applicable",
+        "id": "QSA-CSP-NATIVE-002",
+        "description": "Void-returning platform API"
+      },
+      "primary_archive": "Results/Archives/qsa06-native-csp-apple-clang-native-49441961140-1.zip",
+      "raw_result": "Results/Executions/16834677103/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "da1e12bf29698776f442b93814d0f28bdcbc1b64f51074a9dfdf81eae66bc721"
+    }
+  ]
+}

@@ -187,6 +187,51 @@
       "upstream_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "condition": "Same source and evaluated profile; no blanket inheritance.",
       "status": "scoped_evidence_available"
+    },
+    {
+      "subject": "ACP/CJP/ETR",
+      "upstream": "QSA-01 Keccak/SHAKE/cSHAKE",
+      "property": "Conditioning and squeezing",
+      "record": "Components/Entropy/Results/dependency-map.json",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Match source, configuration and accepted upstream property before inheritance; no duplicate foundation qualification.",
+      "status": "selected source identities reconciled; configuration applicability and inherited acceptance remain open"
+    },
+    {
+      "subject": "CSG",
+      "upstream": "QSA-01 SHAKE256; QSA-06A ACP",
+      "property": "XOF construction and automatic entropy acquisition",
+      "record": "Components/Entropy/Results/dependency-map.json",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Match source, configuration and accepted upstream property before inheritance; no duplicate foundation qualification.",
+      "status": "selected source identities reconciled; configuration applicability and inherited acceptance remain open"
+    },
+    {
+      "subject": "HCG",
+      "upstream": "QSA-02 SHA2/HMAC-SHA512; QSA-06A ACP",
+      "property": "HMAC-DRBG and automatic entropy acquisition",
+      "record": "Components/Entropy/Results/dependency-map.json",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Match source, configuration and accepted upstream property before inheritance; no duplicate foundation qualification.",
+      "status": "selected source identities reconciled; configuration applicability and inherited acceptance remain open"
+    },
+    {
+      "subject": "SecureRandom",
+      "upstream": "QSA-06B CSG; QSA-14A async",
+      "property": "Generator/cache synchronization",
+      "record": "Components/Entropy/Results/dependency-map.json",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Match source, configuration and accepted upstream property before inheritance; no duplicate foundation qualification.",
+      "status": "requires source/configuration reconciliation"
+    },
+    {
+      "subject": "All",
+      "upstream": "QSA-13A memory/integer utilities; QSA-14A/B platform services",
+      "property": "Shared utility and platform contracts",
+      "record": "Components/Entropy/Results/dependency-map.json",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Match source, configuration and accepted upstream property before inheritance; no duplicate foundation qualification.",
+      "status": "requires source/configuration reconciliation"
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",
@@ -209,5 +254,28 @@
       "Source/QSC/cpuidex.h"
     ],
     "disposition": "12 inspected source/dependency Git blobs identical across all three revisions; complete build and claim inheritance remain configuration-conditional."
+  },
+  "qsa06_foundation_gate": {
+    "status": "held",
+    "as_reviewed": "2026-12-14",
+    "records": "final-gate-progress.json",
+    "campaigns": [
+      {
+        "id": "QSA-13A",
+        "run_id": 49438272373,
+        "workflow_conclusion": "success"
+      },
+      {
+        "id": "QSA-14A",
+        "run_id": 49438277811,
+        "workflow_conclusion": "success"
+      },
+      {
+        "id": "QSA-14B",
+        "run_id": 49438281709,
+        "workflow_conclusion": "success"
+      }
+    ],
+    "reason": "Successful foundation jobs are not equivalent to centrally accepted property and configuration records. Selected SHAKE and HMAC source identities are reconciled; inherited acceptance remains conditional."
   }
 }

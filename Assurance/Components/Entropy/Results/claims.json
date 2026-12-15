@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "claims": [
+    {
+      "id": "QSA-06-CLAIM-001",
+      "statement": "Executed CSG and HCG public reference comparisons matched the independent Python models across nine core profiles and two additional scalar profiles.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSG-FUNC-001",
+        "QSA-HCG-FUNC-001"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-002",
+      "statement": "Executed native provider and synthetic callback groups satisfied tested request and guard contracts; native RDP was available on four core profiles.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-ENTROPY-FUNC-001",
+        "QSA-ENTROPY-FUNC-002",
+        "QSA-ENTROPY-FUNC-003",
+        "QSA-ENTROPY-FUNC-004",
+        "QSA-ENTROPY-FUNC-005",
+        "QSA-ENTROPY-FUNC-006"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-003",
+      "statement": "Selected scalar fixed-length CSG/HCG generation timing screens detected no timing difference under the registered threshold and controls.",
+      "evidence_class": "statistical measurement",
+      "test_ids": [
+        "QSA-CSG-CT-001",
+        "QSA-HCG-CT-001"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-004",
+      "statement": "CBMC verified four selected CSG/HCG rejection and disposal contracts at the stated model bounds, including the targeted higher-bound CSG retry.",
+      "evidence_class": "bounded verification",
+      "test_ids": [
+        "QSA-CSG-CBMC-001",
+        "QSA-CSG-CBMC-002",
+        "QSA-HCG-CBMC-001",
+        "QSA-HCG-CBMC-002"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-005",
+      "statement": "Full randomness-family assurance acceptance.",
+      "evidence_class": "composite",
+      "status": "held",
+      "limitations": [
+        "Upstream shared dependency acceptance is held pending property/configuration records; physical ETR and unexercised platform/backend paths remain conditional. Historical vector applicability remains separate."
+      ]
+    },
+    {
+      "id": "QSA-06-CLAIM-006",
+      "statement": "Twelve new contract groups passed 48 GCC/Clang release and sanitizer executions covering selected provider faults, generator lifecycle and integer ranges.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSP-FAULT-001",
+        "QSA-CSP-FAULT-002",
+        "QSA-ACP-FAULT-001",
+        "QSA-CSG-FAULT-001",
+        "QSA-HCG-FAULT-001",
+        "QSA-CSG-STATE-001",
+        "QSA-HCG-STATE-001",
+        "QSA-ETR-FAULT-001",
+        "QSA-SECURERANDOM-FUNC-002",
+        "QSA-RDP-FAULT-001",
+        "QSA-RDP-FAULT-002",
+        "QSA-RDP-FAULT-003"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-007",
+      "statement": "Independent disassembly inspection reconciled selected erasure/disposal leaves in 18 original release executables across nine profiles.",
+      "evidence_class": "binary_inspection",
+      "evidence": "../Extended-Analysis/binary-review.json",
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-008",
+      "statement": "Five host performance jobs measured 37 applicable target/host combinations; three native RDP combinations were unavailable.",
+      "evidence_class": "measurement",
+      "evidence": "performance.json",
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-009",
+      "statement": "The extended API and lifecycle concurrency campaign passed 30 named executions; the public property corpus completed 20,480 cases and instrumented fuzzing completed 50,000 executions.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSG-FUNC-004",
+        "QSA-HCG-FUNC-004",
+        "QSA-RANDOM-FUZZ-001",
+        "QSA-RANDOM-TSAN-002",
+        "QSA-SECURERANDOM-TSAN-002",
+        "QSA-SECURERANDOM-FUNC-003",
+        "QSA-RANDOM-FUZZ-002"
+      ],
+      "evidence": "final-gate-progress.json",
+      "status": "scoped_execution_verified"
+    },
+    {
+      "id": "QSA-06-CLAIM-010",
+      "statement": "Windows and macOS isolated CSP native API contracts passed all six applicable executions; two Darwin failure-status observations were not applicable.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSP-NATIVE-001",
+        "QSA-CSP-NATIVE-002"
+      ],
+      "evidence": "final-gate-progress.json",
+      "status": "scoped_execution_verified"
+    },
+    {
+      "id": "QSA-06-CLAIM-011",
+      "statement": "Four selected scalar deterministic CSG/HCG relational machine-code targets were verified with eight qualified control executions under the registered model.",
+      "evidence_class": "relational_verification",
+      "test_ids": [
+        "QSA-CSG-BINSEC-001",
+        "QSA-CSG-BINSEC-002",
+        "QSA-HCG-BINSEC-001",
+        "QSA-HCG-BINSEC-002"
+      ],
+      "evidence": "final-gate-progress.json",
+      "status": "scoped_execution_verified"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-HCG-CBMC-001",
+  "test_id": "QSA-HCG-CBMC-001",
+  "component": "Entropy",
+  "subject_id": "HCG",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16824096119,
+      "run_id": 49420158696,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+      "selection": "current",
+      "subject_id": "HCG",
+      "discipline": "cbmc",
+      "mode": null,
+      "compiler": null,
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-HCG-CBMC-001",
+        "entry": "qsa_cbmc_hcg_reject",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSA-HCG-CBMC-001.log",
+        "unwind": 300,
+        "unwindset": {},
+        "property_count": 9345,
+        "successful_properties": 9345,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      },
+      "primary_archive": "Results/Archives/qsa06-cbmc-49420158696-1.zip",
+      "raw_result": "Results/Executions/16824096119/qsa06-formal/results.json",
+      "primary_member": "qsa06-formal/QSA-HCG-CBMC-001.log"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-RANDOM-BIN-001",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "decoder": "LLVM objdump 17.0.0",
+  "status": "selected_leaf_review_complete",
+  "scope": "Original release executables from nine core profiles; selected erase leaf and CSG/HCG disposal wrappers only. Binary digests matched original result records.",
+  "summary": {
+    "profiles": 9,
+    "executables": 18,
+    "symbol_instances": 36,
+    "matched_rows": 426,
+    "raw_byte_or_word_matched_rows": 406,
+    "address_mnemonic_matched_rows": 20,
+    "differences": 0
+  },
+  "profiles": [
+    {
+      "profile": "apple-clang-native",
+      "archive": "qsa06-apple-clang-native-core-49419778805-1.zip",
+      "comparison": "mnemonic/address",
+      "implementation": "ARM64 byte store loop",
+      "provider": {
+        "sha256": "faad9d76fd2dc8cffc3362e97f5645b3f7e85c9207ef8f48dd580af540f34dc5",
+        "rows": 6,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "e2ab2fa475977fecf82f30b97ee918c96071110f0b5ac3e1eae8f3e3a1d2e1e9",
+        "rows": 14,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "clang-avx2",
+      "archive": "qsa06-clang-avx2-core-49419778805-1.zip",
+      "comparison": "raw bytes/address",
+      "implementation": "x86-64 unrolled byte store",
+      "provider": {
+        "sha256": "61bb9bc10270902e86cbc68aeb614bf66d8bfd741d026ff6cd4d0e7240622745",
+        "rows": 37,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "68ef84b687ec9609a1903fd516f3d37ca8e71cfc5094d5d3f5b9f0b5f25564f8",
+        "rows": 45,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "clang-scalar",
+      "archive": "qsa06-clang-scalar-core-49419778805-1.zip",
+      "comparison": "raw bytes/address",
+      "implementation": "x86-64 unrolled byte store",
+      "provider": {
+        "sha256": "7181c87e6c8cbb436955bec22dfd7d102c8263af4452de288f99752f7d333834",
+        "rows": 37,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "a849e6276581f87e3a0a32ee549caff70a18aa9266b3b7f20705ab8965a29b58",
+        "rows": 45,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "gcc-arm",
+      "archive": "qsa06-gcc-arm-core-49419778805-1.zip",
+      "comparison": "raw instruction words/address",
+      "implementation": "ARM64 byte store loop",
+      "provider": {
+        "sha256": "477d954067493ee9a8c6cac12556017be7abe15f9c4827ec39ed900bc1291bc5",
+        "rows": 16,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "d6d100a598ef032d25a73441e0e8632b0ce55b023235218e18ead329e0176178",
+        "rows": 32,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "gcc-avx2",
+      "archive": "qsa06-gcc-avx2-core-49419778805-1.zip",
+      "comparison": "raw bytes/address",
+      "implementation": "x86-64 byte store loop",
+      "provider": {
+        "sha256": "653281b031f7eaedae217f4cef4019e6c2dac5df2e3534785bb929db3efc0727",
+        "rows": 13,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "2cbf3f14bedffa09a01ac30ede61afc565ef86315a2017697f80606d7f380b88",
+        "rows": 27,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "gcc-avx512",
+      "archive": "qsa06-gcc-avx512-core-49419778805-2.zip",
+      "comparison": "raw bytes/address",
+      "implementation": "x86-64 byte store loop",
+      "provider": {
+        "sha256": "ff29b8aba5ff5a96bd6bf7c1ae970740b9c04c8bd8e65994e427293404b103a3",
+        "rows": 13,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "c590ac851535731115175a13593341d48686a6723cece9027f58110e2dd1cf17",
+        "rows": 27,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "gcc-rdrand",
+      "archive": "qsa06-gcc-rdrand-core-49419778805-1.zip",
+      "comparison": "raw bytes/address",
+      "implementation": "x86-64 byte store loop",
+      "provider": {
+        "sha256": "6a8b4df91e09f1e35aabbe215174df2a2b15e2293406d5c1bf75a2f204ddf87e",
+        "rows": 13,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "6e234776ed964a42e9e7609ae104c322991118d794b41279af76ea6251a6ed2b",
+        "rows": 27,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "gcc-scalar",
+      "archive": "qsa06-gcc-scalar-core-49419778805-1.zip",
+      "comparison": "raw bytes/address",
+      "implementation": "x86-64 byte store loop",
+      "provider": {
+        "sha256": "5a1593514fe98134841e92edd90ca09915e9d0bec35754b4e281ba1f43793601",
+        "rows": 13,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "bb6b1f9339078c9c70c31d297845474fbeabc44aa54ff91933d711dba7de8242",
+        "rows": 27,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    },
+    {
+      "profile": "msvc-scalar",
+      "archive": "qsa06-msvc-scalar-core-49419778805-1.zip",
+      "comparison": "raw bytes/address (grouped alignment bytes normalized)",
+      "implementation": "x86-64 zero-filled repeated store",
+      "provider": {
+        "sha256": "e550ddfda1072fb31341bd778657f00485c261992d2d6458a23bed1057451416",
+        "rows": 13,
+        "symbols": [
+          "qsc_memutils_secure_erase"
+        ]
+      },
+      "generator": {
+        "sha256": "5eb1ec4ae85cad377450c46971eca72ce2488d2dc77e3829b950d5243c553ebd",
+        "rows": 21,
+        "symbols": [
+          "qsc_memutils_secure_erase",
+          "qsc_csg_dispose",
+          "qsc_hcg_dispose"
+        ],
+        "csg_disposal_bytes": 88,
+        "hcg_disposal_bytes": 152
+      }
+    }
+  ],
+  "limitations": [
+    "No blanket machine-code semantic equivalence claim; no proof for all call paths, registers, copies, or complete interprocedural constant-time behavior.",
+    "Original macOS otool output contains no raw instruction bytes, so its comparison uses addresses and mnemonics and independent decode.",
+    "Alignment rows are counted as recorded rows, not distinct verified semantic instructions."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-CSP-FAULT-001",
+  "test_id": "QSA-CSP-FAULT-001",
+  "component": "Entropy",
+  "subject_id": "Entropy",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16831919473,
+      "run_id": 49437955003,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "c10b9facde8ce1de36c352f1b0cfa5df0625f8a2",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "release",
+      "compiler": "gcc",
+      "backend": null,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-CSP-FAULT-001",
+        "status": "pass",
+        "description": "Interrupted and fragmented acquisition"
+      },
+      "primary_archive": "Results/Archives/qsa06-contracts-gcc-49437955003-1.zip",
+      "raw_result": "Results/Executions/16831919473/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "316c5d659120d55a608ba26417894eed19bcd910e02348fbce057b0b1c1efc5e"
+    },
+    {
+      "artifact_id": 16831919473,
+      "run_id": 49437955003,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "c10b9facde8ce1de36c352f1b0cfa5df0625f8a2",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "sanitizer",
+      "compiler": "gcc",
+      "backend": null,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-CSP-FAULT-001",
+        "status": "pass",
+        "description": "Interrupted and fragmented acquisition"
+      },
+      "primary_archive": "Results/Archives/qsa06-contracts-gcc-49437955003-1.zip",
+      "raw_result": "Results/Executions/16831919473/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "ada5b972bdf8fb07b70cd8b017834d427d3596a4fa9ec534ffc74fe44ac014df"
+    },
+    {
+      "artifact_id": 16831882595,
+      "run_id": 49437955003,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "c10b9facde8ce1de36c352f1b0cfa5df0625f8a2",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "release",
+      "compiler": "clang",
+      "backend": null,
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-CSP-FAULT-001",
+        "status": "pass",
+        "description": "Interrupted and fragmented acquisition"
+      },
+      "primary_archive": "Results/Archives/qsa06-contracts-clang-49437955003-1.zip",
+      "raw_result": "Results/Executions/16831882595/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "31a4abd035b8856ca88ece372586193f0d2304b5966ff3748352a65a8717c532"
+    },
+    {
+      "artifact_id": 16831882595,
+      "run_id": 49437955003,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "c10b9facde8ce1de36c352f1b0cfa5df0625f8a2",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "sanitizer",
+      "compiler": "clang",
+      "backend": null,
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-CSP-FAULT-001",
+        "status": "pass",
+        "description": "Interrupted and fragmented acquisition"
+      },
+      "primary_archive": "Results/Archives/qsa06-contracts-clang-49437955003-1.zip",
+      "raw_result": "Results/Executions/16831882595/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "4f9474267647c4a9aef4cb1195719bec78a40080770bbf46d054e722e57e1e72"
+    }
+  ]
+}

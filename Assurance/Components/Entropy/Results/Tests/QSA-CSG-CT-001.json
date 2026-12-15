@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-CSG-CT-001",
+  "test_id": "QSA-CSG-CT-001",
+  "component": "Entropy",
+  "subject_id": "CSG",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16823491550,
+      "run_id": 49420158696,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+      "selection": "current",
+      "subject_id": "CSG",
+      "discipline": "timing",
+      "mode": null,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-CSG-CT-001",
+        "name": "csg-generate",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          524562,
+          523526
+        ],
+        "max_abs_t": 1.1453052459738444,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "csg-generate.bin"
+      },
+      "primary_archive": "Results/Archives/qsa06-timing-gcc-49420158696-1.zip",
+      "raw_result": "Results/Executions/16823491550/results.json",
+      "primary_member": "csg-generate.bin"
+    },
+    {
+      "artifact_id": 16823451631,
+      "run_id": 49420158696,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+      "selection": "current",
+      "subject_id": "CSG",
+      "discipline": "timing",
+      "mode": null,
+      "compiler": "clang",
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-CSG-CT-001",
+        "name": "csg-generate",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          191731,
+          191399
+        ],
+        "max_abs_t": 2.060188653972559,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "csg-generate.bin"
+      },
+      "primary_archive": "Results/Archives/qsa06-timing-clang-49420158696-1.zip",
+      "raw_result": "Results/Executions/16823451631/results.json",
+      "primary_member": "csg-generate.bin"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+name: QSA-06 randomness and entropy qualification
+on:
+  push:
+    branches: ['assurance/qsa-06-randomness']
+    paths:
+      - '.github/workflows/assurance-randomness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/assurance/qsa-06-randomness'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check isolated campaign and reference generation
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qsa06-preflight"
+          git diff --exit-code 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source CMakeLists.txt cmake
+          git diff --name-only 4889ff080750cbbe490b18253040201a38863736 HEAD | tee "$RUNNER_TEMP/qsa06-preflight/changed-files.log"
+          if grep -vE '^(Assurance/Components/(Entropy|CSG|HCG|SecureRandom)/|\.github/workflows/assurance-randomness\.yml$)' "$RUNNER_TEMP/qsa06-preflight/changed-files.log"; then exit 1; fi
+          python3 -m py_compile Assurance/Components/Entropy/Runners/qualify.py Assurance/Components/CSG/References/reference.py
+          python3 Assurance/Components/CSG/References/reference.py "$RUNNER_TEMP/qsa06-preflight"
+          gcc -std=gnu11 -DNDEBUG -march=x86-64 -I Source/QSC -I "$RUNNER_TEMP/qsa06-preflight" -fsyntax-only Assurance/Components/Entropy/Harness/provider_qualification.c Assurance/Components/CSG/Harness/generator_qualification.c 2>&1 | tee "$RUNNER_TEMP/qsa06-preflight/syntax.log"
+      - name: Retain preflight evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa06-preflight/
+          if-no-files-found: error
+  qualification:
+    needs: preflight
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: rdrand, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: core, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: core, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, profile: core, os: ubuntu-24.04-arm}
+          - {compiler: msvc, backend: scalar, profile: core, os: windows-2022}
+          - {compiler: apple-clang, backend: native, profile: core, os: macos-15}
+          - {compiler: gcc, backend: scalar, profile: thread, os: ubuntu-24.04}
+          - {compiler: gcc, backend: scalar, profile: static-coverage, os: ubuntu-24.04}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Linux compiler and tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute POSIX qualification
+        if: runner.os != 'Windows'
+        run: python3 Assurance/Components/Entropy/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa06"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/Entropy/Runners/qualify.py msvc scalar '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa06"
+          exit $LASTEXITCODE
+      - name: Retain primary qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa06/
+          if-no-files-found: error
