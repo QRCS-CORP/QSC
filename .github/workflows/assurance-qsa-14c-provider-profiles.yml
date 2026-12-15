@@ -8,6 +8,7 @@ on:
       - 'Assurance/Components/HardwareProviders/ProviderProfiles/**'
   workflow_dispatch:
 
+# Provider and TLS contract jobs use only isolated synthetic fixtures; physical-device tests remain opt-in.
 permissions:
   contents: read
 
