@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-07A",
+  "source_commit": "d1d0ae13568e8afe80981ce0dad483c2fd0cad7f",
+  "status": "prepared_core_execution_pending",
+  "variants": [
+    {
+      "name": "ML-KEM-512",
+      "pk": 800,
+      "sk": 1632,
+      "ct": 768,
+      "ss": 32,
+      "standard": "FIPS 203"
+    },
+    {
+      "name": "ML-KEM-768",
+      "pk": 1184,
+      "sk": 2400,
+      "ct": 1088,
+      "ss": 32,
+      "standard": "FIPS 203"
+    },
+    {
+      "name": "ML-KEM-1024",
+      "pk": 1568,
+      "sk": 3168,
+      "ct": 1568,
+      "ss": 32,
+      "standard": "FIPS 203"
+    },
+    {
+      "name": "QSC Kyber-1280",
+      "pk": 1952,
+      "sk": 3936,
+      "ct": 1920,
+      "ss": 32,
+      "standard": "QSC-specific"
+    }
+  ],
+  "reference": {
+    "repository": "usnistgov/ACVP-Server",
+    "commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "cases": 240
+  },
+  "interfaces": {
+    "qualified": [
+      512,
+      768,
+      1024,
+      1280
+    ],
+    "selected": [
+      512,
+      768,
+      1024
+    ],
+    "note": "Selected default parameter tied to TLS security class; no forced 1280 override."
+  },
+  "disciplines": {
+    "functional": "prepared",
+    "sanitizers": "prepared",
+    "coverage": "prepared",
+    "static": "prepared",
+    "compiled_disassembly": "prepared",
+    "performance": "prepared",
+    "formal": "pending",
+    "relational": "pending",
+    "statistical_timing": "pending",
+    "coverage_guided_fuzzing": "pending",
+    "independent_1280_reference": "pending",
+    "semantic_binary_review": "pending"
+  },
+  "dependencies": [
+    "QSA-01",
+    "QSA-06A/QSA-06B",
+    "QSA-13A"
+  ]
+}
