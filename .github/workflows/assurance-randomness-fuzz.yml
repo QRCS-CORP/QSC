@@ -1,0 +1,31 @@
+name: QSA-06B bounded generator property fuzzing
+on:
+  push:
+    branches: ['assurance/qsa-06-randomness']
+    paths:
+      - '.github/workflows/assurance-randomness-fuzz.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision instrumented compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18
+      - name: Execute bounded public-input property fuzzing
+        run: python3 Assurance/Components/Entropy/Runners/qualify_fuzz.py fuzz core "$RUNNER_TEMP/qsa06-fuzz"
+      - name: Retain public-fixture evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-fuzz-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa06-fuzz/
+          if-no-files-found: error
