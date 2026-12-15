@@ -34,3 +34,7 @@ The independent Python model uses SHAKE256 and the implementation's documented o
 ## Supplemental evidence
 
 QSA-CSG-FAULT-001 and QSA-CSG-STATE-001 passed GCC and Clang release and sanitizer builds. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
+
+## Final-gate evidence
+
+Extended API and independent-context concurrency, bounded public-fixture corpus and instrumented fuzzing completed. BINSEC verified QSA-CSG-BINSEC-001 (generation) and QSA-CSG-BINSEC-002 (reseed) with qualified controls under the registered deterministic scalar model. [Final-gate register](../Entropy/Results/final-gate-progress.json). Transitive acceptance remains held.
