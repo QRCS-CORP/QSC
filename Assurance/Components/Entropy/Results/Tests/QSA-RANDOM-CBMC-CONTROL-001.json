@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-RANDOM-CBMC-CONTROL-001",
+  "test_id": "QSA-RANDOM-CBMC-CONTROL-001",
+  "component": "Entropy",
+  "subject_id": "Entropy",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16824096119,
+      "run_id": 49420158696,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "cbmc",
+      "mode": null,
+      "compiler": null,
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-RANDOM-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "log": "QSA-RANDOM-CBMC-CONTROL-001.log",
+        "unwind": 300,
+        "unwindset": {},
+        "property_count": 9121,
+        "successful_properties": 9120,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ]
+      },
+      "primary_archive": "Results/Archives/qsa06-cbmc-49420158696-1.zip",
+      "raw_result": "Results/Executions/16824096119/qsa06-formal/results.json",
+      "primary_member": "qsa06-formal/QSA-RANDOM-CBMC-CONTROL-001.log"
+    },
+    {
+      "artifact_id": 16824226115,
+      "run_id": 49420478014,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "5a8af4a9a5576b90c5139a23dbfebbd1f645435a",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "cbmc",
+      "mode": null,
+      "compiler": null,
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-RANDOM-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "log": "QSA-RANDOM-CBMC-CONTROL-001.log",
+        "unwind": 300,
+        "unwindset": {},
+        "property_count": 9121,
+        "successful_properties": 9120,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ]
+      },
+      "primary_archive": "Results/Archives/qsa06-cbmc-retry-49420478014-1.zip",
+      "raw_result": "Results/Executions/16824226115/qsa06-formal/results.json",
+      "primary_member": "qsa06-formal/QSA-RANDOM-CBMC-CONTROL-001.log"
+    }
+  ]
+}

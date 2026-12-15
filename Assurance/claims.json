@@ -3217,6 +3217,248 @@
       "record": "Components/SHA2/Results/claims.json",
       "review_status": "pending",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-001",
+      "subject_id": "Entropy",
+      "subjects": [
+        "CSG",
+        "HCG"
+      ],
+      "property": "empirical",
+      "statement": "Executed CSG and HCG public reference comparisons matched the independent Python models across nine core profiles and two additional scalar profiles.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "empirical",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSG-FUNC-001",
+        "QSA-HCG-FUNC-001"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-002",
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy"
+      ],
+      "property": "empirical",
+      "statement": "Executed native provider and synthetic callback groups satisfied tested request and guard contracts; native RDP was available on four core profiles.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "empirical",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-ENTROPY-FUNC-001",
+        "QSA-ENTROPY-FUNC-002",
+        "QSA-ENTROPY-FUNC-003",
+        "QSA-ENTROPY-FUNC-004",
+        "QSA-ENTROPY-FUNC-005",
+        "QSA-ENTROPY-FUNC-006"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-003",
+      "subject_id": "Entropy",
+      "subjects": [
+        "CSG",
+        "HCG"
+      ],
+      "property": "statistical measurement",
+      "statement": "Selected scalar fixed-length CSG/HCG generation timing screens detected no timing difference under the registered threshold and controls.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "statistical measurement",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSG-CT-001",
+        "QSA-HCG-CT-001"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-004",
+      "subject_id": "Entropy",
+      "subjects": [
+        "CSG",
+        "HCG"
+      ],
+      "property": "bounded verification",
+      "statement": "CBMC verified four selected CSG/HCG rejection and disposal contracts at the stated model bounds, including the targeted higher-bound CSG retry.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "bounded verification",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSG-CBMC-001",
+        "QSA-CSG-CBMC-002",
+        "QSA-HCG-CBMC-001",
+        "QSA-HCG-CBMC-002"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-005",
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "property": "acceptance",
+      "statement": "Full randomness-family assurance acceptance.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "composite",
+      "status": "held",
+      "supporting_test_ids": [],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "pending",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-006",
+      "subject_id": "Entropy",
+      "subjects": [
+        "CSG",
+        "Entropy",
+        "HCG",
+        "SecureRandom"
+      ],
+      "property": "empirical",
+      "statement": "Twelve new contract groups passed 48 GCC/Clang release and sanitizer executions covering selected provider faults, generator lifecycle and integer ranges.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "empirical",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSP-FAULT-001",
+        "QSA-CSP-FAULT-002",
+        "QSA-ACP-FAULT-001",
+        "QSA-CSG-FAULT-001",
+        "QSA-HCG-FAULT-001",
+        "QSA-CSG-STATE-001",
+        "QSA-HCG-STATE-001",
+        "QSA-ETR-FAULT-001",
+        "QSA-SECURERANDOM-FUNC-002",
+        "QSA-RDP-FAULT-001",
+        "QSA-RDP-FAULT-002",
+        "QSA-RDP-FAULT-003"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-007",
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "property": "binary_inspection",
+      "statement": "Independent disassembly inspection reconciled selected erasure/disposal leaves in 18 original release executables across nine profiles.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "binary_inspection",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-008",
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "property": "measurement",
+      "statement": "Five host performance jobs measured 37 applicable target/host combinations; three native RDP combinations were unavailable.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "measurement",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-009",
+      "subject_id": "Entropy",
+      "subjects": [
+        "CSG",
+        "Entropy",
+        "HCG",
+        "SecureRandom"
+      ],
+      "property": "empirical",
+      "statement": "The extended API and lifecycle concurrency campaign passed 30 named executions; the public property corpus completed 20,480 cases and instrumented fuzzing completed 50,000 executions.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "empirical",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSG-FUNC-004",
+        "QSA-HCG-FUNC-004",
+        "QSA-RANDOM-FUZZ-001",
+        "QSA-RANDOM-TSAN-002",
+        "QSA-SECURERANDOM-TSAN-002",
+        "QSA-SECURERANDOM-FUNC-003",
+        "QSA-RANDOM-FUZZ-002"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-010",
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy"
+      ],
+      "property": "empirical",
+      "statement": "Windows and macOS isolated CSP native API contracts passed all six applicable executions; two Darwin failure-status observations were not applicable.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "empirical",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSP-NATIVE-001",
+        "QSA-CSP-NATIVE-002"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-011",
+      "subject_id": "Entropy",
+      "subjects": [
+        "CSG",
+        "HCG"
+      ],
+      "property": "relational_verification",
+      "statement": "Four selected scalar deterministic CSG/HCG relational machine-code targets were verified with eight qualified control executions under the registered model.",
+      "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
+      "evidence_class": "relational_verification",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-CSG-BINSEC-001",
+        "QSA-CSG-BINSEC-002",
+        "QSA-HCG-BINSEC-001",
+        "QSA-HCG-BINSEC-002"
+      ],
+      "record": "Components/Entropy/Results/claims.json",
+      "review_status": "scoped_review",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736"
     }
   ]
 }

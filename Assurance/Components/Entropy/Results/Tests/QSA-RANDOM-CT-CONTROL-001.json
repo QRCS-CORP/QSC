@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-RANDOM-CT-CONTROL-001",
+  "test_id": "QSA-RANDOM-CT-CONTROL-001",
+  "component": "Entropy",
+  "subject_id": "Entropy",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16823491550,
+      "run_id": 49420158696,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "timing",
+      "mode": null,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-RANDOM-CT-CONTROL-001",
+        "name": "positive-control",
+        "samples": 49989,
+        "class_counts": [
+          25075,
+          24914
+        ],
+        "selected_statistic_class_counts": [
+          16128,
+          4593
+        ],
+        "max_abs_t": 274.2940933812721,
+        "detected": true,
+        "status": "control_qualified",
+        "trace": "positive-control.bin"
+      },
+      "primary_archive": "Results/Archives/qsa06-timing-gcc-49420158696-1.zip",
+      "raw_result": "Results/Executions/16823491550/results.json",
+      "primary_member": "positive-control.bin"
+    },
+    {
+      "artifact_id": 16823451631,
+      "run_id": 49420158696,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "timing",
+      "mode": null,
+      "compiler": "clang",
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-RANDOM-CT-CONTROL-001",
+        "name": "positive-control",
+        "samples": 49989,
+        "class_counts": [
+          25075,
+          24914
+        ],
+        "selected_statistic_class_counts": [
+          25075,
+          24470
+        ],
+        "max_abs_t": 2133.5598139666995,
+        "detected": true,
+        "status": "control_qualified",
+        "trace": "positive-control.bin"
+      },
+      "primary_archive": "Results/Archives/qsa06-timing-clang-49420158696-1.zip",
+      "raw_result": "Results/Executions/16823451631/results.json",
+      "primary_member": "positive-control.bin"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-RDP-FAULT-001",
+  "test_id": "QSA-RDP-FAULT-001",
+  "component": "Entropy",
+  "subject_id": "Entropy",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16832541559,
+      "run_id": 49438315311,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "74031a52b23af38b3243d2d8855eecac3780da7d",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "release",
+      "compiler": "gcc",
+      "backend": null,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-RDP-FAULT-001",
+        "status": "pass",
+        "description": "Temporary instruction failure and partial-word recovery"
+      },
+      "primary_archive": "Results/Archives/qsa06-rdp-gcc-49438315311-1.zip",
+      "raw_result": "Results/Executions/16832541559/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "f1ec947b4dc73353e11933bfddf5070d3b49b0fb4b2a9665e447a91ac255758d"
+    },
+    {
+      "artifact_id": 16832541559,
+      "run_id": 49438315311,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "74031a52b23af38b3243d2d8855eecac3780da7d",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "sanitizer",
+      "compiler": "gcc",
+      "backend": null,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-RDP-FAULT-001",
+        "status": "pass",
+        "description": "Temporary instruction failure and partial-word recovery"
+      },
+      "primary_archive": "Results/Archives/qsa06-rdp-gcc-49438315311-1.zip",
+      "raw_result": "Results/Executions/16832541559/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "42bd9384067716bd40af332cfeb55c4e74eabe150e1cb4e80dd578386bad1132"
+    },
+    {
+      "artifact_id": 16832885314,
+      "run_id": 49438315311,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "74031a52b23af38b3243d2d8855eecac3780da7d",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "release",
+      "compiler": "clang",
+      "backend": null,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-RDP-FAULT-001",
+        "status": "pass",
+        "description": "Temporary instruction failure and partial-word recovery"
+      },
+      "primary_archive": "Results/Archives/qsa06-rdp-clang-49438315311-1.zip",
+      "raw_result": "Results/Executions/16832885314/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "fd15e0312d6ab364093af927daf0b51dd72dacb48a1d4be49f2b35acdf1d5f47"
+    },
+    {
+      "artifact_id": 16832885314,
+      "run_id": 49438315311,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "74031a52b23af38b3243d2d8855eecac3780da7d",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "functional",
+      "mode": "sanitizer",
+      "compiler": "clang",
+      "backend": null,
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "observation": {
+        "id": "QSA-RDP-FAULT-001",
+        "status": "pass",
+        "description": "Temporary instruction failure and partial-word recovery"
+      },
+      "primary_archive": "Results/Archives/qsa06-rdp-clang-49438315311-1.zip",
+      "raw_result": "Results/Executions/16832885314/results.json",
+      "primary_member": "results.json",
+      "harness": null,
+      "binary_sha256": "e87ff5e25faf7c9eebd9d66da372bf6f1d665c0da2f56a017794376e89bfc50f"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-HCG-BINSEC-002",
+  "test_id": "QSA-HCG-BINSEC-002",
+  "component": "Entropy",
+  "subject_id": "HCG",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16834777139,
+      "run_id": 49441801213,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "751247106c1aa95b5f9d29b956ed03bef112005d",
+      "selection": "current",
+      "subject_id": "HCG",
+      "discipline": "binsec",
+      "mode": null,
+      "compiler": null,
+      "backend": "scalar",
+      "platform": null,
+      "observation": {
+        "id": "QSA-HCG-BINSEC-002",
+        "entry": "qsa_ct_hcg_update",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "verified",
+        "exit_code": 0,
+        "script": "QSA-HCG-BINSEC-002.ini",
+        "log": "QSA-HCG-BINSEC-002.log",
+        "stats": "QSA-HCG-BINSEC-002.toml"
+      },
+      "primary_archive": "Results/Archives/qsa06-binsec-QSA-HCG-BINSEC-002-49441801213-1.zip",
+      "raw_result": "Results/Executions/16834777139/qsa-binsec/results.json",
+      "primary_member": "qsa-binsec/QSA-HCG-BINSEC-002.log"
+    }
+  ]
+}

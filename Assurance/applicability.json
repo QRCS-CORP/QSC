@@ -1598,6 +1598,214 @@
       "test_ids": [],
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "record": "Components/SHA2/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "functional",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "Named groups and independent reference sequences; platform conditional RDP.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "memory",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "ASan and UBSan on POSIX; Linux leak detection enabled; Windows ASan.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "concurrency",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "Prior GCC TSan native ACP/CSP and SecureRandom generation; extended independent CSG/HCG contexts and SecureRandom concurrent lifecycle/recovery passed GCC TSan and GCC/Clang release/sanitizer.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "coverage",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "Scalar GCC union, not coverage of accelerated or all OS branches.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "static",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "GCC -fanalyzer, eight owned C translation units; zero warnings.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "timing",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "CSG/HCG deterministic generation; fixed output and additional input sizes; synthetic state classes.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "bounded formal",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "Four selected scalar CSG/HCG rejection and erasure contracts verified after targeted CSG unwind adjustment, with qualified controls.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "binary",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "scoped_verification_complete",
+      "reason": "Selected erasure/disposal review across 18 release executables; four deterministic GCC scalar BINSEC generation/reseed/update targets verified with eight qualified control executions. Exact model and binary identity retained; accelerated and other runtime models are not covered by these relational proofs.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "provider fault seams",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "scoped_verification_complete",
+      "reason": "Linux CSP/ACP and synthetic RDP/ETR contracts passed; Windows CSP request and failure status clearing passed release/ASan; macOS CSP exact request and guards passed release/ASan/UBSan. Failure-status test not applicable to Darwin void-returning API. Unexercised platform paths and physical ETR remain conditional.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "entropy estimation",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "not_applicable",
+      "reason": "No raw-source collection protocol or assessed raw datasets; conditioned output is not SP 800-90B min-entropy evidence.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "external hardware",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "deferred",
+      "reason": "ETR mock only; physical source requires an authorized device and collection protocol.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "extended assurance",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "scoped_verification_complete",
+      "reason": "Extended API boundaries, independent-context and SecureRandom lifecycle concurrency, 20,480 deterministic property corpus cases, and 50,000 instrumented fuzz executions passed their recorded acceptance criteria. No universal API or backend coverage is asserted.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
+    },
+    {
+      "subject_id": "Entropy",
+      "subjects": [
+        "Entropy",
+        "CSG",
+        "HCG",
+        "SecureRandom"
+      ],
+      "discipline": "performance",
+      "classification": "shared_campaign_scope",
+      "evidence_status": "executed_review_pending",
+      "reason": "Five host profiles, 37 successful and three unavailable target/host pairs; 74 request-size measurements, 370 timed batches.",
+      "test_ids": [],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "record": "Components/Entropy/Results/applicability.json"
     }
   ]
 }

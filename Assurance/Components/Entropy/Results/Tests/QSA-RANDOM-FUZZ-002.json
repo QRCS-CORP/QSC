@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-RANDOM-FUZZ-002",
+  "test_id": "QSA-RANDOM-FUZZ-002",
+  "component": "Entropy",
+  "subject_id": "Entropy",
+  "acceptance": "reviewed_scoped",
+  "evidence_class": "executed",
+  "executions": [
+    {
+      "artifact_id": 16833621770,
+      "run_id": 49442105267,
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "assurance_commit": "4d9a609e33b025d30035f9c4e40765923a58e0cd",
+      "selection": "current",
+      "subject_id": "Entropy",
+      "discipline": "fuzz",
+      "mode": "fuzz",
+      "compiler": null,
+      "backend": null,
+      "platform": null,
+      "observation": {
+        "id": "QSA-RANDOM-FUZZ-002",
+        "status": "executed_review_pending",
+        "scope": "Public bounded, fully allocated generator and cache properties; no external or native entropy inputs",
+        "completed_runs": 50000
+      },
+      "primary_archive": "Results/Archives/qsa06-fuzz-49442105267-1.zip",
+      "raw_result": "Results/Executions/16833621770/results.json",
+      "primary_member": "results.json"
+    }
+  ]
+}

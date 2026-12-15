@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "assurance_commit": "64b01c72f11f9d311754eed93f84a853b6fcf51b",
+  "compiler": "clang",
+  "shard": "generators",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "4889ff080750cbbe490b18253040201a38863736",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/CSG/Harness/generator_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/csg.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hcg.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa06-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa06-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa06-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa06-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa06-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa06-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa06-timing/csg-generate.bin"
+      ],
+      "log": "csg-generate.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa06-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa06-timing/hcg-generate.bin"
+      ],
+      "log": "hcg-generate.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-RANDOM-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25075,
+        24914
+      ],
+      "selected_statistic_class_counts": [
+        25075,
+        24470
+      ],
+      "max_abs_t": 2133.5598139666995,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-RANDOM-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        515414,
+        514355
+      ],
+      "max_abs_t": 1.7133737285096695,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-CSG-CT-001",
+      "name": "csg-generate",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        191731,
+        191399
+      ],
+      "max_abs_t": 2.060188653972559,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "csg-generate.bin"
+    },
+    {
+      "id": "QSA-HCG-CT-001",
+      "name": "hcg-generate",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        416748,
+        416546
+      ],
+      "max_abs_t": 3.005096834703919,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "hcg-generate.bin"
+    }
+  ],
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+    "cpuinfo.log": "886246e23876a30e6021ecc8ff6d972d012563dd565f00dd1bb16795249aa5c4",
+    "csg-generate.bin": "e87b0202aab43ed9cee0e1f36eded817d82fed1dbebe4508de05395f8e7bf135",
+    "csg-generate.log": "3918594bc5e496107759bb20801eca4d99e485a9767f2c2b01dc7e8503448126",
+    "hcg-generate.bin": "abd886259f0939b910713a0cbb1202487f9b490b42b335093ce4c39ea12bfa68",
+    "hcg-generate.log": "b17635aea262ca0532b704274759161ac43cd634bbe7bc51f49617fe771b58a6",
+    "negative-control.bin": "524cbad8ad5c11efb5279523c83ac309d057f08c23f55defecaca8c8b29a47b6",
+    "negative-control.log": "2babb6e5c8a71985696d36a0092cf78cdf98f4c6788fd2ee97332dea6f6c9178",
+    "positive-control.bin": "abf2bb881c087928c74ad3a66d2419c92ff09ba42fee8ecf4c5196ba8277dc9b",
+    "positive-control.log": "3b5378257b54deb8b14c08872c4fe74ebd0b31a2ea4330de6969e21c2433b7a0",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "84601ee1f8bda4639d743f5b1c21f922a29c091dbdf2bf39b33dd97cf9a571b9"
+  }
+}
