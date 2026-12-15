@@ -17,7 +17,16 @@ set(QSC_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../dependency/QSC/Source" CACHE PATH
 if(NOT EXISTS "${QSC_ROOT}/QSC/aes.c" OR NOT EXISTS "${QSC_ROOT}/CAVP/cavp.c")
     message(FATAL_ERROR "Expected external QSC checkout at ${QSC_ROOT}. Run: git clone https://github.com/QRCS-CORP/QSC.git dependency/QSC")
 endif()
-file(GLOB QSC_SOURCES CONFIGURE_DEPENDS "${QSC_ROOT}/QSC/*.c")
+# Use the same authoritative source inventory as the native QSC build.
+# Retired signature compilation units may remain in the checkout but must not
+# be compiled alongside their consolidated replacements.
+set(QSC_LIBRARY_DIR "${QSC_ROOT}/QSC")
+include("${QSC_ROOT}/cmake/QSCSources.cmake")
+qsc_validate_source_inventory()
+set(QSC_SOURCES "")
+foreach(QSC_ACVP_SOURCE IN LISTS QSC_ALL_SOURCES)
+    list(APPEND QSC_SOURCES "${QSC_LIBRARY_DIR}/${QSC_ACVP_SOURCE}")
+endforeach()
 file(GLOB CAVP_SOURCES CONFIGURE_DEPENDS "${QSC_ROOT}/CAVP/*.c")
 # The CI entry point lives in this repository; the upstream CAVP is unchanged.
 list(REMOVE_ITEM CAVP_SOURCES "${QSC_ROOT}/CAVP/cavp.c")
