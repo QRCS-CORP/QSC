@@ -33,5 +33,28 @@
       "status": "requires source/configuration reconciliation"
     }
   ],
-  "source_identity_register": "../Extended-Analysis/dependency-source-identity.json"
+  "source_identity_register": "../Extended-Analysis/dependency-source-identity.json",
+  "foundation_gate": {
+    "status": "held",
+    "as_reviewed": "2026-12-14",
+    "records": "final-gate-progress.json",
+    "campaigns": [
+      {
+        "id": "QSA-13A",
+        "run_id": 49438272373,
+        "workflow_conclusion": "success"
+      },
+      {
+        "id": "QSA-14A",
+        "run_id": 49438277811,
+        "workflow_conclusion": "success"
+      },
+      {
+        "id": "QSA-14B",
+        "run_id": 49438281709,
+        "workflow_conclusion": "success"
+      }
+    ],
+    "reason": "Successful foundation jobs are not equivalent to centrally accepted property and configuration records. Selected SHAKE and HMAC source identities are reconciled; inherited acceptance remains conditional."
+  }
 }
