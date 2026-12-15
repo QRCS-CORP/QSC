@@ -1,0 +1,150 @@
+{
+  "campaign": "QSA-05B",
+  "mode": "fuzz",
+  "compiler": "clang",
+  "backend": "scalar",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+  "run_id": "49195386038",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa05b-dynamic/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-fsanitize=fuzzer,address,undefined",
+        "-fno-sanitize-recover=all",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SCB/Harness/fuzz.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/scb.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05b-dynamic/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05b-dynamic/target",
+        "/home/runner/work/_temp/qsa05b-dynamic/corpus",
+        "-seed=505",
+        "-runs=10000",
+        "-max_len=128",
+        "-timeout=10",
+        "-print_final_stats=1",
+        "-artifact_prefix=/home/runner/work/_temp/qsa05b-dynamic/"
+      ],
+      "log": "fuzz-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-SCB-FUZZ-001",
+      "executions": 10000,
+      "status": "executed_review_pending",
+      "scope": "bounded public parameter and lifecycle fuzzing; no generate"
+    }
+  ],
+  "source_sha256": {
+    "scb.c": "fe2386248a6fec2548a4c3098fd3c18c7e438d0c08c9d9d3d967061a0e7286e8",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "1d2725b3ea654c25b082c19ebe9946613122bea655f85e1d6a300060170778ff",
+  "artifacts": {
+    "backend-macros.log": "a0f607c19d295fe6b2ed61fb370c66036c88640b415cf13922cbf588fc0b5fc3",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+    "corpus/1a8b2aa92d12794d7b4c0f63856588a668ecd382": "1ce138153c7d884d9ce6e9d9379a714926573b4d36529ef70cb386adbdd907d9",
+    "corpus/258fd61eacda93f1cc6e8a49ff9f24476f2101cf": "ca47855696fcda7cee6aeb91f021196b43848089474ddeb6dd42f6782e8e200f",
+    "corpus/2dcb69a679bb59079bc7fbcaf79f930857e6f3d2": "d1a182bba32327f2af156c4df0067dc3b3a4fb580db233b47f26fad301681ac9",
+    "corpus/41acf1096481ee408e2b88133536e9b4d4b2a715": "bda667150d004e0a783bb1e325aa100afe44b76f65044894cb720e65b35ffa9b",
+    "corpus/5bea3b2365dff8e559c57fb73de67eabef353e9f": "25a3c51c35a601a45b8171bcf97c0e95a035ad7f8c1be68bbf29386c8e7991f5",
+    "corpus/699469e0e22f408c547cf918231d53c0086603b1": "f09b8cf464370814d635035cb09ded99b53b3cb4f2e5df5ba47bed6e701b2cb4",
+    "corpus/7bee3449f8403ab2237eb5277a9bf7969c0b49e5": "1cee9340156820ed8a26d46bda500eb1a87f080bf1764cd0974cba52a1be4b15",
+    "corpus/85507695ec8875fb2d88827bf2b1237410e42e5b": "204c7447dcba57f150b8a80b227fff03c62fd29c3ba20d6c0d41710202cecf5c",
+    "corpus/8e362c02c38f4ecf396c22df56547f4f2678c6e8": "745dde1805da5899278dfdaf99f68076f6d1a42e145e028d39b0975d39089e96",
+    "corpus/9eaa610f2c5001b5e11cd431229544893ba15105": "e7616c27a8e541ab74badafbfc64b876253c15bb9f21b30bac99122c8b845e68",
+    "corpus/a187fdcfe9ceb02d4dd552b5d9227dda678a4e1f": "d9c27bb9864358db28fe3831f2fa7aa4369ba5b9d4fe7d4d8520f34a0145ba24",
+    "corpus/a645b13f279051e00279f9858185e7d8f8a771e9": "0a9ed2ee220e3382c7a37e3fcb1f178e4b9fbf5aaa2a80981febbcde74ad7d0e",
+    "corpus/affbf442742b397e96a2687f7137565b9ebedaf2": "8dfee20fc582a9cdc8ae8b98cd33e8325d55d1ccd1cfe35da228faab7d5d242b",
+    "corpus/c1c2bc0ddd8a6fbfdc03a577e904f88e90ed261f": "b094f0c484c71ee0efbcbea88990b5434879c9b0955ad91fc3a570a0527bd9e7",
+    "corpus/c4ce0bfb48a5543120795cbf2e5f325849f6af10": "3190d63234c15d45a928535b8fc01342bec3c398646b2a3a16ab6b98991f1094",
+    "corpus/c7f81d6bf62cf3d4f6adc0bc3427c4c3b35bb215": "fc8f9cd258fc730abfff2bb58011c483fe1c712a368ab7b8bb8a0db0503542d5",
+    "corpus/e9965d6b9a737a7dc1dd9a5093f80b7b8e84bc92": "017f8991ef5457d5de46c95c3c756c580f84bc1de425d05b1e9e3a2529edc7f8",
+    "corpus/seed-1": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "corpus/seed-128": "c3805080e7e61e6dcbc47b5c09cd7b36fcd11d0fb4682de310cfcf99d3d6a730",
+    "corpus/seed-16": "9b2bf462bbae106de9d292dce627cd39018d388c66f08d9732717afab6ae9ae2",
+    "corpus/seed-32": "c115794d7552d19be6d41263de9747e92cca87826f48d9173eae7cdf6ec5cb04",
+    "corpus/seed-4": "bcec106f50b3e6c7c2a68cc5a22bcc5421aaf9e15e44074e38485fc487d001de",
+    "corpus/seed-64": "e560809566908e1d832b46ecd5c29e3e3d7be8880391f13c6f1b7e5d0f0346bc",
+    "corpus/seed-65": "e9ed78079062462f4bc478a5cc9f690e679031c1b5d4eaec4ef4783043acf5f7",
+    "cpuinfo.log": "d13e0f99d11eb940512a89a538a9dcb171ba80e9644e1a5e4adae45fb21d65b5",
+    "fuzz-run.log": "2de4b2fe374264908116fac22463b739d20cd47482f69c9ce42aa3eb0cca8750",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "target": "1d2725b3ea654c25b082c19ebe9946613122bea655f85e1d6a300060170778ff"
+  }
+}

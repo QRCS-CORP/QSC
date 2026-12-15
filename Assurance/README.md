@@ -21,11 +21,14 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | HMAC keyed message authentication | HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HMAC/README.md) · [Test index](Components/SHA2/Results/README.md) |
 | HKDF extract-and-expand key derivation | HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HKDF/README.md) · [Test index](Components/SHA2/Results/README.md) |
 | PBMAC1 password-based message authentication | PBKDF2-HMAC and PBMAC1 SHA-256/384/512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/PBMAC1/README.md) · [Test index](Components/SHA2/Results/README.md) |
-
 | Entropy collection and platform random providers | ACP, CJP, RDP, CSP, ETR | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/Entropy/README.md) · [Test index](Components/Entropy/Results/README.md) |
 | Cryptographic Sponge Generator | CSG, XDRBG-256 candidate, SHAKE256 | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/CSG/README.md) · [Test index](Components/Entropy/Results/README.md) |
 | HMAC Cryptographic Generator | HCG, HMAC-DRBG SHA-512 | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/HCG/README.md) · [Test index](Components/Entropy/Results/README.md) |
 | Secure random services | SecureRandom, secrand | Scoped implementation qualification complete; transitive acceptance held | [Report](Components/SecureRandom/README.md) · [Test index](Components/Entropy/Results/README.md) |
+| ChaCha20 and ChaCha20-Poly1305 | ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations | 29/29 shared campaign jobs successful; retained scoped evidence | [Report](Components/ChaCha/README.md) · [Test index](Components/ChaCha/Results/README.md) |
+| Poly1305 message authenticator | ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations | 29/29 shared campaign jobs successful; retained scoped evidence | [Report](Components/Poly1305/README.md) · [Test index](Components/ChaCha/Results/README.md) |
+| SCB cost-based key derivation and generation | SCB-256 and SCB-512 cost-based KDF and stateful generation; independent references, lifecycle, bounded allocation, public cost model and selected scalar verification | 30/30 shared campaign jobs successful; retained scoped evidence | [Report](Components/SCB/README.md) · [Test index](Components/SCB/Results/README.md) |
+| QMAC polynomial message authenticator | QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets | 28/28 shared campaign jobs successful; retained scoped evidence | [Report](Components/QMAC/README.md) · [Test index](Components/QMAC/Results/README.md) |
 
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
@@ -37,7 +40,7 @@ The [RCS extended analytical review](Components/RCS/Extended-Analysis/README.md)
 
 The [CSX final technical security assessment](Components/CSX/README.md#final-technical-security-assessment) records a positive evidence-led assessment of its authenticated ARX design and implementation. The [extended analytical review](Components/CSX/Extended-Analysis/README.md) documents reversible-core properties, empirical diffusion at 20 and 40 rounds, exact integer-model obligations, a conditional keyed feed-forward and online-authentication security argument, and comparison/erasure leaf inspection across all 22 original release profiles. Quantitative ARX cryptanalytic margins, the real chained-state security reduction and full transitive semantic assessment remain open.
 
-Future SCB and QMAC component publications shall apply the same rigor and include a final technical assessment in their component README, following the [technical security assessment requirement](Common/Technical-Security-Assessment.md). This requirement applies to subsequent QRCS construction assurance campaigns and complements the existing evidence and acceptance standards.
+The [SCB](Components/SCB/README.md) and [QMAC](Components/QMAC/README.md) publications retain their executed qualification and mathematical model evidence with scope-specific technical assessments. Full design and semantic acceptance remains governed by the [technical security assessment requirement](Common/Technical-Security-Assessment.md).
 
 ## Qualification metrics
 

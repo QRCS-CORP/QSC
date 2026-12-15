@@ -1,0 +1,139 @@
+{
+  "campaign": "QSA-16",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "branch": "assurance/qsa-16-chacha-poly1305",
+  "status": "prepared_for_hosted_preflight_not_executed",
+  "job_counts": {
+    "preflight": 1,
+    "native": 13,
+    "timing": 5,
+    "dynamic": 2,
+    "performance": 6,
+    "cbmc": 1,
+    "binsec": 1
+  },
+  "total_planned_jobs": 29,
+  "external_runner": {
+    "path": "Assurance/Components/CSX/Runners/binsec.py",
+    "git_blob": "a409a4270c7667d6eb8a50c199902aa36c34f3d3"
+  },
+  "accepted_claims": [],
+  "executed_jobs": 0,
+  "files": [
+    {
+      "path": ".github/workflows/assurance-chacha-poly1305.yml",
+      "sha256": "a368cc4183108732170f9b7297fc9703304b26c91a4644032bd6179d1ff2f1cb",
+      "bytes": 11189
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/extended-preparation.md",
+      "sha256": "ca61c1c64adda082e3de1d78dab7002e244c0e50270a55315c4fa258d07ab628",
+      "bytes": 4972
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/formal-profile.json",
+      "sha256": "af2b83547a5280d9d7a72e5aa67df6f0fac0f57b00bc8a9c049e479279205385",
+      "bytes": 240
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/formal.json",
+      "sha256": "8e07940db63791135e255ef5348a636cb4dde5aac044192f5aa004d6955225b6",
+      "bytes": 3027
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/native-preparation.json",
+      "sha256": "5c9a78d116a3ee460d01e5146c4a997758c83f899498d19c9c6e635a60ca314b",
+      "bytes": 1342
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/native-preparation.md",
+      "sha256": "8563f61ebb917d3224d776bd7871fd81688c7a066a92aec42559a9b86c05d787",
+      "bytes": 1466
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/preflight.json",
+      "sha256": "bf9e0dcf10ef678b69c64e5e8d83df43d98142e44e9db2c9b3acedcb978f64b3",
+      "bytes": 20027
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Configurations/preflight.md",
+      "sha256": "1f3bb0410a9c18c2c4c2ce251e2ae1fa5eed0449c8ed009a6fb4b4bbbbde31c4",
+      "bytes": 14806
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Design/README.md",
+      "sha256": "84805cc2c0128974e7cefc4a62a7756fdedd092e19a162d00a0920abb94e9a21",
+      "bytes": 2544
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/concurrency.c",
+      "sha256": "e19280e3d1beaceb24967883bac05ed8e465aa83f6cffdaa4914c4228de9cf5a",
+      "bytes": 5615
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/contracts.c",
+      "sha256": "bf7d18e01f3ebab6ec8c5e6c13d0827fc08dc401fe6dc99fc5e8751904f99485",
+      "bytes": 5925
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/fuzz.c",
+      "sha256": "04e57fd59e25d4ebc9752d5b3f88aac74f85c2167560fede0520f92cc4d7dc8f",
+      "bytes": 4397
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/performance.c",
+      "sha256": "0261277f0d048107672ece0bbee0455909d17b8af2bee64cd66c5231567eab3b",
+      "bytes": 5529
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/qualification.c",
+      "sha256": "52160ce4db148952d0652826cc8b3ef38e7a424004492a50f5f3cf91dc51f885",
+      "bytes": 16510
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/relational.c",
+      "sha256": "beacee3109c8c5b111a9fc5e77d834c11668858cb6816e83c314af32226e48f5",
+      "bytes": 5172
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Harness/timing.c",
+      "sha256": "736c42137835c1770d830d215c7e57c911fb328f747a0f36330728b9d4acb793",
+      "bytes": 8681
+    },
+    {
+      "path": "Assurance/Components/ChaCha/References/crosscheck.py",
+      "sha256": "7cb0c841a11891ac863f0b57cb2602f0d3be7b22d2a50165c812a18bd5faab59",
+      "bytes": 2542
+    },
+    {
+      "path": "Assurance/Components/ChaCha/References/reference.py",
+      "sha256": "ae3ac2a20a4fd743d37d3ea861e7a83fe1f1baa1478568862fcb8003f8c33006",
+      "bytes": 6661
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Runners/extended.py",
+      "sha256": "90bc3acd0c4d6580a3e245e4ee383065d293fa9e916010fc38132c4846166b24",
+      "bytes": 9082
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Runners/fixtures.py",
+      "sha256": "f2d74645f28fb3560cfd7ceab3deb0b5e4e6ef0763f91ea5fb1d31641ca57435",
+      "bytes": 2650
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Runners/qualify.py",
+      "sha256": "7bc5b073bfa7ebd8979ca4a19c4ee2142b1b5533a408002a3f1e83309240ae16",
+      "bytes": 7404
+    },
+    {
+      "path": "Assurance/Components/Poly1305/Configurations/preflight.json",
+      "sha256": "c210b64661944578350507095647e1e4479c303b51ad842dc9103e91a93e0a2a",
+      "bytes": 769
+    },
+    {
+      "path": "Assurance/Components/Poly1305/Configurations/preflight.md",
+      "sha256": "77eb6f47a14158203ca478930eeb84b104f721afcd6e4d92dcfe5c3f9724681f",
+      "bytes": 1797
+    }
+  ]
+}

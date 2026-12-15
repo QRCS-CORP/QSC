@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-FUNC-001",
+        "QSA-SCB-FUNC-002",
+        "QSA-SCB-FUNC-003",
+        "QSA-SCB-STATE-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "memory",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-MEM-001",
+        "QSA-SCB-MEM-002",
+        "QSA-SCB-MEM-003",
+        "QSA-SCB-MEM-004"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "static",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-CT-001",
+        "QSA-SCB-CT-002",
+        "QSA-SCB-CT-003",
+        "QSA-SCB-CT-004",
+        "QSA-SCB-CT-CONTROL-001",
+        "QSA-SCB-CT-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-BMC-001",
+        "QSA-SCB-BMC-CONTROL-001",
+        "QSA-SCB-BMC-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-BINSEC-001",
+        "QSA-SCB-BINSEC-002",
+        "QSA-SCB-BINSEC-CONTROL-001",
+        "QSA-SCB-BINSEC-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "fuzz",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-FUZZ-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "threading",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-THREAD-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "performance",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-PERF-001",
+        "QSA-SCB-PERF-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    },
+    {
+      "subject_id": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "discipline": "design",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-SCB-DES-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/SCB/Results/applicability.json"
+    }
+  ]
+}

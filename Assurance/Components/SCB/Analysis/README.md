@@ -1,0 +1,5 @@
+# QSA-05B technical review and acceptance disposition
+
+The independent cost model recomputes public workspace and index arithmetic over the specified cost range and both size_t widths. The selected scalar relational models concern initialization/update, not the full generation workspace. The configured workspace and repeated absorption are concrete resource-cost properties, not a proven time-memory tradeoff lower bound. Formal-paper reconciliation, full-workspace and semantic review, and dependency acceptance remain open.
+
+The retained exact native binaries, disassembly, compiler diagnostics, timing traces, model scripts and solver transcripts are available through [primary archives](../Results/artifacts.json). Byte integrity and record indexing are not a complete semantic machine-code review. The [original workflow](https://github.com/QRCS-CORP/QSC/blob/4cfb9f39ff06a326bd16cec7f8c167a167b06d47/.github/workflows/assurance-scb.yml) and [tested revision](https://github.com/QRCS-CORP/QSC/commit/8d2ed568276a8009cf4bea8181640ee149c71a46) define the reproduced scope.

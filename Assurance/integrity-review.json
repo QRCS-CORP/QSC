@@ -153,7 +153,8 @@
     "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately.",
     "CSX: profile-specific quantitative ARX cryptanalytic margins and keyed feed-forward PRF advantage, real chained-state authentication security reduction, and complete interprocedural machine-code semantic assessment remain held.",
     "QSA-02: full transitive binary semantics, selected coverage gaps, unexecuted platform/concurrency targets and QSA-13A inheritance held.",
-    "QSA-06: upstream utilities/threading/networking acceptance and physical ETR qualification remain conditional."
+    "QSA-06: upstream utilities/threading/networking acceptance and physical ETR qualification remain conditional.",
+    "QSA-16/05B/05C: full semantic and design review and shared dependency acceptance remain open; scoped execution evidence retained."
   ],
   "publication_relative_links_verified": 4490,
   "indexed_test_ids": 411,
@@ -300,5 +301,80 @@
     "archive_register": "Components/Entropy/Results/retained-archives.json",
     "component_manifest": "Components/Entropy/SHA256SUMS",
     "scope": "Original archives and internal manifests independently verified. Historical failures retained; no qualification rerun. Transitive acceptance held."
+  },
+  "qsa16_05bc": {
+    "tested_source": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+    "metrics": {
+      "QSA-16": {
+        "successful_jobs": 29,
+        "intended_jobs": 29,
+        "primary_archives": 31,
+        "current_archives": 29,
+        "superseded_archives": 2,
+        "github_digest_matches": 31,
+        "internal_manifest_entries_verified": 732,
+        "stable_test_ids": 34,
+        "indexed_execution_records": 391,
+        "current_named_group_outcomes": {
+          "PASS": 312
+        },
+        "current_raw_statuses": {
+          "screening_completed": 5,
+          "executed_review_pending": 22,
+          "verified": 2
+        },
+        "timing_target_profile_executions": 21,
+        "maximum_recorded_target_absolute_t": 2.9357598186927154,
+        "selected_formal_target_executions": 6
+      },
+      "QSA-05B": {
+        "successful_jobs": 30,
+        "intended_jobs": 30,
+        "primary_archives": 32,
+        "current_archives": 31,
+        "superseded_archives": 1,
+        "github_digest_matches": 32,
+        "internal_manifest_entries_verified": 607,
+        "stable_test_ids": 26,
+        "indexed_execution_records": 184,
+        "current_named_group_outcomes": {
+          "PASS": 104
+        },
+        "current_raw_statuses": {
+          "executed_review_pending": 22,
+          "screening_completed": 5,
+          "recomputed": 1,
+          "record_retained": 1,
+          "verified": 2
+        },
+        "timing_target_profile_executions": 20,
+        "maximum_recorded_target_absolute_t": 3.943008419827148,
+        "selected_formal_target_executions": 3
+      },
+      "QSA-05C": {
+        "successful_jobs": 28,
+        "intended_jobs": 28,
+        "primary_archives": 28,
+        "current_archives": 28,
+        "superseded_archives": 0,
+        "github_digest_matches": 28,
+        "internal_manifest_entries_verified": 554,
+        "stable_test_ids": 21,
+        "indexed_execution_records": 119,
+        "current_named_group_outcomes": {
+          "PASS": 78
+        },
+        "current_raw_statuses": {
+          "screening_completed": 3,
+          "executed_review_pending": 21,
+          "verified": 2,
+          "record_retained": 2
+        },
+        "timing_target_profile_executions": 6,
+        "maximum_recorded_target_absolute_t": 3.2821273398093886,
+        "selected_formal_target_executions": 4
+      }
+    },
+    "scope": "Original archive bytes and internal manifest entries verified; raw records indexed. No new cryptographic execution or universal acceptance."
   }
 }

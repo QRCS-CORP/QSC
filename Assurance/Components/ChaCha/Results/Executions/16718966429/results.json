@@ -1,0 +1,116 @@
+{
+  "campaign": "QSA-16",
+  "mode": "thread",
+  "compiler": "gcc",
+  "backend": "scalar",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+  "run_id": "49215961666",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-tree-vectorize",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa16-dynamic/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-tree-vectorize",
+        "-fsanitize=thread",
+        "-fno-omit-frame-pointer",
+        "/home/runner/work/QSC/QSC/Assurance/Components/ChaCha/Harness/concurrency.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/chacha.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/poly1305.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa16-dynamic/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa16-dynamic/target"
+      ],
+      "log": "thread-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-AEAD-THREAD-001",
+      "records": 1024,
+      "status": "executed_review_pending"
+    }
+  ],
+  "source_sha256": {
+    "chacha.c": "ec268c0e3ff50a73f610b8071e7ab5ae01468913e488e65ffc2598be32b0a83b",
+    "poly1305.c": "bbed32af0c546804928a00df40ce6c83ab9d3a6bc9e0e64290ee06a89d847656",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "c8f136550ee98c0166fbcf2a406b4e2d4ac31e387e76fe9aee08132d6d615144",
+  "artifacts": {
+    "backend-macros.log": "e298b12b11ca39a46bd2f32dd31f2fa769825f15daf0d8d1ed2edbe71f89d5c6",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "ae58baf9ec5511db816f16c4e516c4b8477d88acf8d725a780b9c189fbdfa7bc",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "target": "c8f136550ee98c0166fbcf2a406b4e2d4ac31e387e76fe9aee08132d6d615144",
+    "thread-run.log": "1cfc18a37e1712eb1bf3b5508cede604df2bf044303bf4c450149e06ee4451ff"
+  }
+}

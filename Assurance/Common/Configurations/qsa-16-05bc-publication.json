@@ -1,0 +1,1317 @@
+{
+  "schema_version": "1.0",
+  "repository": "QRCS-CORP/QSC",
+  "base": "fcbcca29e34e24d38ea5844b3b31ee8742d9a77b",
+  "source": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "campaigns": [
+    {
+      "campaign": "QSA-16",
+      "owner": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "run": 49215961666,
+      "commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+      "expected": 29,
+      "workflow": "assurance-chacha-poly1305.yml",
+      "scope": "ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations",
+      "upstream": [
+        "QSA-13A"
+      ],
+      "assessment": "The standardized 256-bit ChaCha20-Poly1305 construction uses RFC 8439 as its design basis. The 128-bit legacy profile is a distinct compatibility construction. Preserve nonce uniqueness, counter bounds and one-time Poly1305 key requirements. Reference, lifecycle, timing and selected formal results do not establish unrestricted API or all-backend constant-time guarantees. Expanded standards vectors, semantic review and dependency reconciliation remain acceptance obligations.",
+      "jobs": [
+        {
+          "id": 151413095982,
+          "name": "timing (gcc, avx512)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413096484,
+          "name": "gcc-avx512",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413097446,
+          "name": "timing (gcc, avx2)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413097692,
+          "name": "gcc-arm",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413098164,
+          "name": "clang-avx2",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413098404,
+          "name": "clang-arm",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413098681,
+          "name": "clang-arm-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413099478,
+          "name": "msvc-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413132799,
+          "name": "dynamic (thread, gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413134403,
+          "name": "clang-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413138014,
+          "name": "performance (scalar, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413140183,
+          "name": "clang-avx512",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413140926,
+          "name": "performance (arm-scalar, ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413141032,
+          "name": "clang-avx",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413148510,
+          "name": "performance (avx2, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413149102,
+          "name": "performance (avx, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413149914,
+          "name": "gcc-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413150737,
+          "name": "timing (clang, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413153043,
+          "name": "dynamic (fuzz, clang, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413154579,
+          "name": "preflight",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413155774,
+          "name": "gcc-avx2",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413156815,
+          "name": "performance (avx512, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413158185,
+          "name": "gcc-avx",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413159398,
+          "name": "binsec",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413160714,
+          "name": "gcc-arm-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413163303,
+          "name": "performance (arm, ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413165709,
+          "name": "timing (gcc, avx)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413166172,
+          "name": "timing (gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151413166886,
+          "name": "cbmc",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16720245661,
+          "name": "qsa16-timing-gcc-avx512-49215961666-2",
+          "digest": "sha256:6fba6d32fdea10b59e22fe81707527c27da894e579f5086b1b84668e4543e448",
+          "size": 7585835,
+          "expired": false
+        },
+        {
+          "id": 16720175921,
+          "name": "qsa16-native-gcc-avx512-49215961666-2",
+          "digest": "sha256:b5b48b842cbf0fdbbcd9e4698d41d5652c3f6dbbe0bf77686e5ae404bca2fa76",
+          "size": 2852801,
+          "expired": false
+        },
+        {
+          "id": 16719445145,
+          "name": "qsa16-performance-avx512-49215961666-1",
+          "digest": "sha256:7f5b449f128a4e66feed359b49cc2d72b66bb0f93b880fa13fba2cd9a600fe31",
+          "size": 142603,
+          "expired": false
+        },
+        {
+          "id": 16719320635,
+          "name": "qsa16-native-msvc-scalar-49215961666-1",
+          "digest": "sha256:6444e89f2b7a1acfff739c23a999d66f772c5dd6c35cb95d5078a2462b825acc",
+          "size": 4386315,
+          "expired": false
+        },
+        {
+          "id": 16719265675,
+          "name": "qsa16-native-clang-scalar-49215961666-1",
+          "digest": "sha256:f4c0a15e0e19d4e0fe8dc85ef0c10ddc4dff86c518dcd645d26161e0198d4e31",
+          "size": 2687614,
+          "expired": false
+        },
+        {
+          "id": 16719235510,
+          "name": "qsa16-preflight-49215961666-1",
+          "digest": "sha256:9f9be66997951ed5cdc7bc471c1aca9bb564a32add70df2267fcf37997f3bcb1",
+          "size": 2146,
+          "expired": false
+        },
+        {
+          "id": 16719180751,
+          "name": "qsa16-performance-arm-49215961666-1",
+          "digest": "sha256:3e523a5f68c7637a3ba4d101ba5f41971ce86e179ffa5cf1ba1743eb0f0e48eb",
+          "size": 85826,
+          "expired": false
+        },
+        {
+          "id": 16719107266,
+          "name": "qsa16-native-clang-avx2-49215961666-1",
+          "digest": "sha256:9a192d4f0410c0c2d8b6af3361835da87c1b6eaf5681e238d886099f86f3a785",
+          "size": 2754141,
+          "expired": false
+        },
+        {
+          "id": 16719071373,
+          "name": "qsa16-native-gcc-arm-scalar-49215961666-1",
+          "digest": "sha256:5ce9baa8713c141088043489405b931db57308ba6a01d6a9fa379e90a40168aa",
+          "size": 2384175,
+          "expired": false
+        },
+        {
+          "id": 16719061274,
+          "name": "qsa16-native-clang-arm-49215961666-1",
+          "digest": "sha256:a3e51b56aec5e358a156264960319a34945f76b8fb1248e8d10baccc783faffa",
+          "size": 2721366,
+          "expired": false
+        },
+        {
+          "id": 16719011313,
+          "name": "qsa16-native-gcc-scalar-49215961666-1",
+          "digest": "sha256:7953afed6f2f107385577712ca94188016da7dad1ab20819ee868136f19cdec9",
+          "size": 2385346,
+          "expired": false
+        },
+        {
+          "id": 16718966429,
+          "name": "qsa16-thread-49215961666-1",
+          "digest": "sha256:eaf5ecfa574a7187f1bc18bc9551ee2e977b40fd1cab0942279a8064efed6a86",
+          "size": 86479,
+          "expired": false
+        },
+        {
+          "id": 16718961343,
+          "name": "qsa16-native-gcc-avx512-49215961666-1",
+          "digest": "sha256:3c54e8ff5b1aed9f0329d722f286e8a8dcba3f5caa6092bf6fd845991f20b1f3",
+          "size": 2069,
+          "expired": false
+        },
+        {
+          "id": 16718902754,
+          "name": "qsa16-timing-gcc-avx-49215961666-1",
+          "digest": "sha256:ba3607e051b6d76748b6fc6172e2822b8c7af5c311a5508fc2c201bfd47e1444",
+          "size": 2826097,
+          "expired": false
+        },
+        {
+          "id": 16718871989,
+          "name": "qsa16-performance-arm-scalar-49215961666-1",
+          "digest": "sha256:574101381d9c6606bb90320a5d92bd7714db9ccb70667e5bbdf577092706d692",
+          "size": 69810,
+          "expired": false
+        },
+        {
+          "id": 16718827200,
+          "name": "qsa16-cbmc-49215961666-1",
+          "digest": "sha256:be4103aa0c39e6f9fb036b3a260182a9d437056971c5119e38d4077b177829f8",
+          "size": 516081,
+          "expired": false
+        },
+        {
+          "id": 16718768445,
+          "name": "qsa16-native-clang-avx512-49215961666-1",
+          "digest": "sha256:a146dd6f416832cfe7a7dedace645f0a2c94eb89c2051728df44522e90fe2ba2",
+          "size": 2808989,
+          "expired": false
+        },
+        {
+          "id": 16718741970,
+          "name": "qsa16-timing-gcc-avx2-49215961666-1",
+          "digest": "sha256:3e21f3f70556002d716e4e6a6f066036f5b91cde8c4555a01f3b5a8193130eef",
+          "size": 7239840,
+          "expired": false
+        },
+        {
+          "id": 16718737613,
+          "name": "qsa16-native-clang-arm-scalar-49215961666-1",
+          "digest": "sha256:95d7d5603399c834069bc3c0d1d2de2df0f217b5379178d65f966de3ae2a5d59",
+          "size": 2689415,
+          "expired": false
+        },
+        {
+          "id": 16718721932,
+          "name": "qsa16-timing-gcc-avx512-49215961666-1",
+          "digest": "sha256:f1173cc2308a4f35017bd97922a0bdf36d456a6b471bf0b6d34b73234b71a3c9",
+          "size": 2074,
+          "expired": false
+        },
+        {
+          "id": 16718672693,
+          "name": "qsa16-timing-gcc-scalar-49215961666-1",
+          "digest": "sha256:d88c9c5291c60c20ef88d9f9946062b7a01aef5ba3abd68ab63cef97dd5cb46b",
+          "size": 3970605,
+          "expired": false
+        },
+        {
+          "id": 16718623974,
+          "name": "qsa16-native-gcc-avx2-49215961666-1",
+          "digest": "sha256:dea7884252509403fefd104fd693eb283abaa70e8e346286e01623c0791d1698",
+          "size": 2677199,
+          "expired": false
+        },
+        {
+          "id": 16718602682,
+          "name": "qsa16-performance-avx2-49215961666-1",
+          "digest": "sha256:e10633291adf4c95df42bfa4ffee69c3b0ceeac28505271065c9ff3981be8a41",
+          "size": 120981,
+          "expired": false
+        },
+        {
+          "id": 16718589294,
+          "name": "qsa16-performance-scalar-49215961666-1",
+          "digest": "sha256:2f058fe1ba8535ced994b61437575b4ee15a7e90ddbf14317f1568b6f8ef23f5",
+          "size": 72407,
+          "expired": false
+        },
+        {
+          "id": 16718528882,
+          "name": "qsa16-binsec-49215961666-1",
+          "digest": "sha256:d37835d0464397680d5abcba13f9e28be2dcc7f759f54bb1799a31b868a5a87a",
+          "size": 1719873,
+          "expired": false
+        },
+        {
+          "id": 16718438533,
+          "name": "qsa16-native-gcc-arm-49215961666-1",
+          "digest": "sha256:29c3585cf80fff702eab22d1fa2aab17576b849d7c558b3aa4effe7a43337a94",
+          "size": 2620223,
+          "expired": false
+        },
+        {
+          "id": 16718424975,
+          "name": "qsa16-native-gcc-avx-49215961666-1",
+          "digest": "sha256:fad1958b1764c932e4ba38b8e2525575cbe5ba543b9ba74f099345bf97ba1069",
+          "size": 2492885,
+          "expired": false
+        },
+        {
+          "id": 16718214195,
+          "name": "qsa16-timing-clang-scalar-49215961666-1",
+          "digest": "sha256:19b85b130738ad7e307c6c1774a4f71282f9f3c81a141208d843b1be87450522",
+          "size": 4636273,
+          "expired": false
+        },
+        {
+          "id": 16718173826,
+          "name": "qsa16-performance-avx-49215961666-1",
+          "digest": "sha256:9d4fb67d92222814ade46c9a2b43b7e2eafa7cc0e3466c7d7103205c6e2f190d",
+          "size": 92599,
+          "expired": false
+        },
+        {
+          "id": 16718173815,
+          "name": "qsa16-fuzz-49215961666-1",
+          "digest": "sha256:31b7a7d476f39d31f198cdd43acf96962c251f36f6aee1979b925f17cd65444d",
+          "size": 926323,
+          "expired": false
+        },
+        {
+          "id": 16718019984,
+          "name": "qsa16-native-clang-avx-49215961666-1",
+          "digest": "sha256:d5b1c1fb2373ee469c901c146b84f7b727d256b980f1cdb096773f898b20ca57",
+          "size": 2717128,
+          "expired": false
+        }
+      ]
+    },
+    {
+      "campaign": "QSA-05B",
+      "owner": "SCB",
+      "subjects": [
+        "SCB"
+      ],
+      "run": 49195386038,
+      "commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+      "expected": 30,
+      "workflow": "assurance-scb.yml",
+      "scope": "SCB-256 and SCB-512 cost-based KDF and stateful generation; independent references, lifecycle, bounded allocation, public cost model and selected scalar verification",
+      "upstream": [
+        "QSA-01",
+        "QSA-13A"
+      ],
+      "assessment": "The independent cost model recomputes public workspace and index arithmetic over the specified cost range and both size_t widths. The selected scalar relational models concern initialization/update, not the full generation workspace. The configured workspace and repeated absorption are concrete resource-cost properties, not a proven time-memory tradeoff lower bound. Formal-paper reconciliation, full-workspace and semantic review, and dependency acceptance remain open.",
+      "jobs": [
+        {
+          "id": 151362367970,
+          "name": "performance (avx512, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362369099,
+          "name": "timing (gcc, avx2)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362369527,
+          "name": "timing (gcc, avx512)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362369788,
+          "name": "clang-arm-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362369796,
+          "name": "performance (avx, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362369807,
+          "name": "dynamic (fuzz, clang, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362369899,
+          "name": "gcc-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370081,
+          "name": "clang-avx2",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370086,
+          "name": "dynamic (thread, gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370187,
+          "name": "clang-avx512",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370208,
+          "name": "gcc-arm",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370439,
+          "name": "msvc-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370719,
+          "name": "clang-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362370792,
+          "name": "clang-arm",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362371095,
+          "name": "clang-avx",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362403808,
+          "name": "gcc-arm-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362404285,
+          "name": "gcc-avx2",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362406419,
+          "name": "design",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362406660,
+          "name": "performance (scalar, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362406694,
+          "name": "preflight",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362407239,
+          "name": "timing (gcc, avx)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362412032,
+          "name": "gcc-avx512",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362416771,
+          "name": "performance (avx2, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362417769,
+          "name": "performance (arm, ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362417781,
+          "name": "timing (clang, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362419612,
+          "name": "cbmc",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362421417,
+          "name": "performance (arm-scalar, ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362422094,
+          "name": "timing (gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362423687,
+          "name": "dynamic (allocation, gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151362425756,
+          "name": "binsec",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16713182308,
+          "name": "qsa05b-performance-avx512-49195386038-2",
+          "digest": "sha256:c40b86ec41d9c1860c21faa7df2f8ab63511e2c5721bf98d5dce040587059878",
+          "size": 286600,
+          "expired": false
+        },
+        {
+          "id": 16711025579,
+          "name": "qsa05b-timing-gcc-scalar-49195386038-1",
+          "digest": "sha256:c5d3cc27305fa743af4264b8ad90af16a3c12fbab4e463708e9685505056f73a",
+          "size": 1466446,
+          "expired": false
+        },
+        {
+          "id": 16710975398,
+          "name": "qsa05b-timing-gcc-avx2-49195386038-1",
+          "digest": "sha256:15ef27a5f5e98662b191bf31d3a0d1c8f84fc3d7f97adbf1300a4a4988103e42",
+          "size": 3887996,
+          "expired": false
+        },
+        {
+          "id": 16710825281,
+          "name": "qsa05b-native-msvc-scalar-49195386038-1",
+          "digest": "sha256:fe665b359c028053185173b31fc87964511dd27ee54b3f2dd987415d3f05e7b2",
+          "size": 2441179,
+          "expired": false
+        },
+        {
+          "id": 16710795320,
+          "name": "qsa05b-native-clang-scalar-49195386038-1",
+          "digest": "sha256:230cb36d3de941f9e0498a99355a38761ff2d174612e356afa9cb4ee8cd38a8a",
+          "size": 739725,
+          "expired": false
+        },
+        {
+          "id": 16710670408,
+          "name": "qsa05b-native-clang-arm-49195386038-1",
+          "digest": "sha256:853784039a40510c93676602e40b8a96a27529b673fd2dd8575941f4af7338ad",
+          "size": 763737,
+          "expired": false
+        },
+        {
+          "id": 16710610474,
+          "name": "qsa05b-native-gcc-avx512-49195386038-1",
+          "digest": "sha256:7f1d474658d5e29f7c341aeb1cbc96cd02687894eadae711a5d975eb9c494de9",
+          "size": 920009,
+          "expired": false
+        },
+        {
+          "id": 16710595318,
+          "name": "qsa05b-performance-arm-scalar-49195386038-1",
+          "digest": "sha256:2b620607e967945f70d21206cfc40c67ad4a7e9995c8defd3125b7ad0dcad275",
+          "size": 165542,
+          "expired": false
+        },
+        {
+          "id": 16710590444,
+          "name": "qsa05b-fuzz-49195386038-1",
+          "digest": "sha256:fbace30d0371e4cf5a438bc731eed57b9d84fb999bc9a49322eb605b7671cde8",
+          "size": 875590,
+          "expired": false
+        },
+        {
+          "id": 16710581089,
+          "name": "qsa05b-native-clang-avx2-49195386038-1",
+          "digest": "sha256:d95c69a0807fc3cd35f77aefe9440428302e67c14dd103cbfd48001e4e25c6f2",
+          "size": 777156,
+          "expired": false
+        },
+        {
+          "id": 16710571414,
+          "name": "qsa05b-timing-gcc-avx512-49195386038-1",
+          "digest": "sha256:a360ac9cf47e9a75836b87e47aad300f3445690880263111192ad1023febead5",
+          "size": 3871873,
+          "expired": false
+        },
+        {
+          "id": 16710508004,
+          "name": "qsa05b-timing-gcc-avx-49195386038-1",
+          "digest": "sha256:091ff6f9165787c5298f0899e392e1b37dba0d0c142428761a57e89f3c212651",
+          "size": 3614025,
+          "expired": false
+        },
+        {
+          "id": 16710405829,
+          "name": "qsa05b-design-49195386038-1",
+          "digest": "sha256:47d3785714f4c475034353dcdc37206ebac8d355f51329487aea8e0c200db147",
+          "size": 8144,
+          "expired": false
+        },
+        {
+          "id": 16710361059,
+          "name": "qsa05b-performance-avx-49195386038-1",
+          "digest": "sha256:a867ce18279c9ab58ff4cfc275dd9bea1ffd158fbfbb6cebc21d70b866459503",
+          "size": 208789,
+          "expired": false
+        },
+        {
+          "id": 16710351755,
+          "name": "qsa05b-preflight-49195386038-1",
+          "digest": "sha256:6aeea04c1ac5688a5c6d45bbb0f27ab4af7b7880d9abb916538ac6b0a6f418a0",
+          "size": 11009,
+          "expired": false
+        },
+        {
+          "id": 16710296552,
+          "name": "qsa05b-native-clang-avx-49195386038-1",
+          "digest": "sha256:1f798a0af9d1ea8cd4ac516150479c0b95845542f28838337fd88c9b748fb8ec",
+          "size": 752202,
+          "expired": false
+        },
+        {
+          "id": 16710244552,
+          "name": "qsa05b-timing-clang-scalar-49195386038-1",
+          "digest": "sha256:50568868fdf8be9ec17852b18b1de86166a33c41785932335a1100f5ed87f6d2",
+          "size": 1538615,
+          "expired": false
+        },
+        {
+          "id": 16710087117,
+          "name": "qsa05b-native-gcc-arm-49195386038-1",
+          "digest": "sha256:8e5055f5f13e68b48bec4e9957831cd347b6605a97b4d62de9e6aae54d030814",
+          "size": 622301,
+          "expired": false
+        },
+        {
+          "id": 16710056953,
+          "name": "qsa05b-cbmc-49195386038-1",
+          "digest": "sha256:8f96ffe49dd91ce8824de6e95696a7d628ba6df65426ea404f2adacbbc5fa188",
+          "size": 359279,
+          "expired": false
+        },
+        {
+          "id": 16710012144,
+          "name": "qsa05b-performance-avx2-49195386038-1",
+          "digest": "sha256:912bb0ba312102495721ec8be784e03c22e243076e1370dbac575399a0ed263b",
+          "size": 248496,
+          "expired": false
+        },
+        {
+          "id": 16709918086,
+          "name": "qsa05b-native-gcc-scalar-49195386038-1",
+          "digest": "sha256:013ca9e1090ddd29b763fb8a69e472b6ea48fec79fca50fd065b0b6acbc640b6",
+          "size": 626260,
+          "expired": false
+        },
+        {
+          "id": 16709837696,
+          "name": "qsa05b-native-gcc-arm-scalar-49195386038-1",
+          "digest": "sha256:a3c6e627894e90918984b0efdab2fd7c02175079dc1765a308f72d13fd5f305c",
+          "size": 525149,
+          "expired": false
+        },
+        {
+          "id": 16709834379,
+          "name": "qsa05b-thread-49195386038-1",
+          "digest": "sha256:504fa80500649288acb323d0bb8a7da64e1d80cc7772ef95b66859ede759e4ab",
+          "size": 218658,
+          "expired": false
+        },
+        {
+          "id": 16709804729,
+          "name": "qsa05b-native-clang-avx512-49195386038-1",
+          "digest": "sha256:5f607aaf92b6923375b2a6bf79c0c6c61768ab65aee4451ebd64b6944d23726b",
+          "size": 831832,
+          "expired": false
+        },
+        {
+          "id": 16709777868,
+          "name": "qsa05b-performance-scalar-49195386038-1",
+          "digest": "sha256:13f486e505a7fcaaaa6e440f037be846f79a8fc035c8e4a73260be5ca2ad06e4",
+          "size": 200669,
+          "expired": false
+        },
+        {
+          "id": 16709758631,
+          "name": "qsa05b-performance-avx512-49195386038-1",
+          "digest": "sha256:c7d24fd74f6462f1025c31cea7ab6578e99eb13b684abc1e84e7efaef42cb59e",
+          "size": 2089,
+          "expired": false
+        },
+        {
+          "id": 16709739047,
+          "name": "qsa05b-binsec-49195386038-1",
+          "digest": "sha256:9383cd50ab8b235626c1d4ad736c8c54cbaacbd4a2814c4f81018e489932b48f",
+          "size": 1923354,
+          "expired": false
+        },
+        {
+          "id": 16709683365,
+          "name": "qsa05b-native-clang-arm-scalar-49195386038-1",
+          "digest": "sha256:7f937e673fc4a6d8b9bf2d2d19a5d996c4be3d2255393f746db8a897609c3b33",
+          "size": 728416,
+          "expired": false
+        },
+        {
+          "id": 16709669132,
+          "name": "qsa05b-performance-arm-49195386038-1",
+          "digest": "sha256:ea3ad83e2865eb4f533e7dbc6c789803a1e1f0f193ddbee0c05d039b8c8dc97b",
+          "size": 190034,
+          "expired": false
+        },
+        {
+          "id": 16709638393,
+          "name": "qsa05b-native-gcc-avx-49195386038-1",
+          "digest": "sha256:701c2d1c7f603cd0cbb51d11967ef675f4cb30249f3169b60746f69a787a04f2",
+          "size": 657494,
+          "expired": false
+        },
+        {
+          "id": 16709499984,
+          "name": "qsa05b-native-gcc-avx2-49195386038-1",
+          "digest": "sha256:88580648c005cb43b2a2fdf6f27e7af339b3db926640ef01c31be1462aa2ccc5",
+          "size": 785329,
+          "expired": false
+        },
+        {
+          "id": 16709499629,
+          "name": "qsa05b-allocation-49195386038-1",
+          "digest": "sha256:ba2e2ffdee4f606cb7e9561210b88afb31449e579b3e6ec66bd29213655db439",
+          "size": 285617,
+          "expired": false
+        }
+      ]
+    },
+    {
+      "campaign": "QSA-05C",
+      "owner": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "run": 49204590042,
+      "commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "expected": 28,
+      "workflow": "assurance-qmac.yml",
+      "scope": "QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets",
+      "upstream": [
+        "QSA-01",
+        "QSA-13A"
+      ],
+      "assessment": "The independent field model establishes irreducibility of the specified modulus and verifies the linear fold model in its mathematical scope. This is separate from native implementation equivalence and the full MAC security argument. The polynomial-root argument depends on the specified framing, key derivation, nonce discipline and verification assumptions. Formal-paper reconciliation, complete semantic review and upstream dependency acceptance remain open.",
+      "jobs": [
+        {
+          "id": 151369795647,
+          "name": "preflight",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371661,
+          "name": "timing (clang, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371668,
+          "name": "design",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371672,
+          "name": "dynamic (fuzz, clang, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371679,
+          "name": "dynamic (thread, gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371682,
+          "name": "timing (gcc, pclmul)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371686,
+          "name": "binsec",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371727,
+          "name": "timing (gcc, scalar)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371763,
+          "name": "performance (avx512, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371774,
+          "name": "performance (arm-scalar, ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371777,
+          "name": "performance (scalar, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371793,
+          "name": "performance (pclmul, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371796,
+          "name": "performance (arm, ubuntu-24.04-arm)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371813,
+          "name": "cbmc",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371827,
+          "name": "performance (avx2, ubuntu-24.04)",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371855,
+          "name": "gcc-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371875,
+          "name": "gcc-arm-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370371877,
+          "name": "gcc-avx2",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372020,
+          "name": "gcc-avx512",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372036,
+          "name": "clang-pclmul",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372037,
+          "name": "gcc-arm",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372059,
+          "name": "clang-avx512",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372074,
+          "name": "clang-arm",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372086,
+          "name": "clang-avx2",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372087,
+          "name": "msvc-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372090,
+          "name": "gcc-pclmul",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372094,
+          "name": "clang-arm-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "id": 151370372126,
+          "name": "clang-scalar",
+          "conclusion": "success",
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16714585422,
+          "name": "qsa05c-timing-clang-scalar-49204590042-1",
+          "digest": "sha256:5b1a4a6f8a710b3c73d5df1bfd9e4dea54ff17137764d9c3d421a175e819da30",
+          "size": 1276018,
+          "expired": false
+        },
+        {
+          "id": 16714580619,
+          "name": "qsa05c-native-gcc-arm-49204590042-1",
+          "digest": "sha256:d82805732ffe375ded27a6775ffdc9c23a25cceff420b95a306a2f5f5d3f0927",
+          "size": 658079,
+          "expired": false
+        },
+        {
+          "id": 16714580354,
+          "name": "qsa05c-timing-gcc-scalar-49204590042-1",
+          "digest": "sha256:3386666ae87d2d714b16d51c4a924e30afa68595ad7922b8804b2e4f6764d169",
+          "size": 1761737,
+          "expired": false
+        },
+        {
+          "id": 16714540555,
+          "name": "qsa05c-timing-gcc-pclmul-49204590042-1",
+          "digest": "sha256:1a7747c3fc39c08ed360d19488a48a3157063d6626122346e88e5b68607bebd2",
+          "size": 1514780,
+          "expired": false
+        },
+        {
+          "id": 16714526156,
+          "name": "qsa05c-cbmc-49204590042-1",
+          "digest": "sha256:8e40cc00781404587b5ab53688aa5748195fd1da3914d904544b7e8c8d5a1ab9",
+          "size": 544788,
+          "expired": false
+        },
+        {
+          "id": 16714515441,
+          "name": "qsa05c-native-clang-arm-49204590042-1",
+          "digest": "sha256:f6839ada8128f09edcdac74b801cac2b2d92c41222925072b2b0449fda8a474a",
+          "size": 795212,
+          "expired": false
+        },
+        {
+          "id": 16714470404,
+          "name": "qsa05c-native-gcc-avx2-49204590042-1",
+          "digest": "sha256:2bd76a186f54e0aa7947ed4c70fa07309de7663d0fcecd545689b86a521dac9b",
+          "size": 821569,
+          "expired": false
+        },
+        {
+          "id": 16714431325,
+          "name": "qsa05c-native-clang-avx2-49204590042-1",
+          "digest": "sha256:db17029063273a51f816d6dafeff439d168d729c32e075234c02f6948fb67811",
+          "size": 806477,
+          "expired": false
+        },
+        {
+          "id": 16714406253,
+          "name": "qsa05c-performance-pclmul-49204590042-1",
+          "digest": "sha256:fdb6b468f4d87744fcb6a11f037c4bc1d500f61660f3ea0887e1f2a07ebffb77",
+          "size": 199341,
+          "expired": false
+        },
+        {
+          "id": 16714376087,
+          "name": "qsa05c-fuzz-49204590042-1",
+          "digest": "sha256:6d1d9132e7d5655f74541efb03f286693551f926d45b15202df54f7c38983b6f",
+          "size": 881375,
+          "expired": false
+        },
+        {
+          "id": 16714371262,
+          "name": "qsa05c-preflight-49204590042-1",
+          "digest": "sha256:94ae68cf8e093956e3bda678199ea2c60aab34689c1e2b12ff644f6dde275d38",
+          "size": 38389,
+          "expired": false
+        },
+        {
+          "id": 16714271312,
+          "name": "qsa05c-performance-arm-scalar-49204590042-1",
+          "digest": "sha256:ad0f7703487a04261d917b4c5354250154886dd4fe1bd331f6344c5db9768962",
+          "size": 168078,
+          "expired": false
+        },
+        {
+          "id": 16714232537,
+          "name": "qsa05c-native-clang-arm-scalar-49204590042-1",
+          "digest": "sha256:22da84e3485a576264773a840d76d1343089e312c2bcec8da4d82372a8e7fde9",
+          "size": 764951,
+          "expired": false
+        },
+        {
+          "id": 16714201207,
+          "name": "qsa05c-native-gcc-scalar-49204590042-1",
+          "digest": "sha256:c050ed86f203f5e298426394971e5916fff8796d6cb19b9ccda6af1c3e2bcfe2",
+          "size": 672307,
+          "expired": false
+        },
+        {
+          "id": 16714156312,
+          "name": "qsa05c-native-clang-avx512-49204590042-1",
+          "digest": "sha256:29d8b4f4ff1519fa4962224dc33b6f9c4f363bcfd0a303aa72f8c761a892d2aa",
+          "size": 862136,
+          "expired": false
+        },
+        {
+          "id": 16714088002,
+          "name": "qsa05c-binsec-49204590042-1",
+          "digest": "sha256:ffccdc8b0b51628bdc84fc3d02a0ba131b8e3066072026c8f053c1cdc4762fdb",
+          "size": 1927735,
+          "expired": false
+        },
+        {
+          "id": 16713957367,
+          "name": "qsa05c-performance-avx2-49204590042-1",
+          "digest": "sha256:b90aa0694a9d7a112282aa8337402709502b9db1f8f4a4560448fef4c32aeeb3",
+          "size": 247224,
+          "expired": false
+        },
+        {
+          "id": 16713729812,
+          "name": "qsa05c-native-clang-scalar-49204590042-1",
+          "digest": "sha256:352b80073a17fef58766331e67ff526a2f3db9870ece8c870f52e6b64c737494",
+          "size": 777878,
+          "expired": false
+        },
+        {
+          "id": 16713719880,
+          "name": "qsa05c-performance-arm-49204590042-1",
+          "digest": "sha256:5721dc889d8b7aa3b05aba1d91882806363182efe7405db67f8b7b8901ef3f12",
+          "size": 189274,
+          "expired": false
+        },
+        {
+          "id": 16713672977,
+          "name": "qsa05c-native-gcc-pclmul-49204590042-1",
+          "digest": "sha256:51ea17739aeab1110dc3f52038faa11180d2e80f632b45668a6b16f1fadbf499",
+          "size": 662515,
+          "expired": false
+        },
+        {
+          "id": 16713668934,
+          "name": "qsa05c-thread-49204590042-1",
+          "digest": "sha256:7a835727e563b0a72989fd597bb63eca6d2d91fe4013e647ae6b67a8cb36cf78",
+          "size": 221336,
+          "expired": false
+        },
+        {
+          "id": 16713639107,
+          "name": "qsa05c-native-gcc-avx512-49204590042-1",
+          "digest": "sha256:1d86b85e735dedf3d3ef1a37a732b3055140af429fb729496e77d0bb74898226",
+          "size": 958255,
+          "expired": false
+        },
+        {
+          "id": 16713629004,
+          "name": "qsa05c-design-49204590042-1",
+          "digest": "sha256:a295af5d5fc45761e3ea0eee76f5c99532a5b0d6b2382af23d074baa2cbc8579",
+          "size": 503,
+          "expired": false
+        },
+        {
+          "id": 16713603091,
+          "name": "qsa05c-native-gcc-arm-scalar-49204590042-1",
+          "digest": "sha256:7125f6a20c014cae3b71c5f5753c50a05a191bdbe23aa4fa4a21b9591280a479",
+          "size": 571071,
+          "expired": false
+        },
+        {
+          "id": 16713448411,
+          "name": "qsa05c-performance-scalar-49204590042-1",
+          "digest": "sha256:1a6bdea59b4dcd0e96ead4bccb4efd5986879ccc17bda5f4821e0611240c8ea9",
+          "size": 202926,
+          "expired": false
+        },
+        {
+          "id": 16713384333,
+          "name": "qsa05c-performance-avx512-49204590042-1",
+          "digest": "sha256:314a19e36e522391536f82d3b1fd97c38a8f5d51da4d8fec83e8e2cb69535e93",
+          "size": 285759,
+          "expired": false
+        },
+        {
+          "id": 16713079528,
+          "name": "qsa05c-native-clang-pclmul-49204590042-1",
+          "digest": "sha256:b70937ecc12d534644fec278a3e7cf485fc4f79278a29d6ff51671f4f41e4e88",
+          "size": 770801,
+          "expired": false
+        },
+        {
+          "id": 16712979882,
+          "name": "qsa05c-native-msvc-scalar-49204590042-1",
+          "digest": "sha256:7f321324e019c19cfbc32f2d49cdeaf101f98c49672c5eeed5fa4c3957f38d01",
+          "size": 2476412,
+          "expired": false
+        }
+      ]
+    }
+  ]
+}

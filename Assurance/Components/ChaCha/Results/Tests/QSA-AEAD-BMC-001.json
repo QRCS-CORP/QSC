@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-AEAD-BMC-001",
+  "test_id": "QSA-AEAD-BMC-001",
+  "component": "ChaCha",
+  "subject_id": "ChaCha",
+  "acceptance": "recorded_scoped_review_pending",
+  "executions": [
+    {
+      "artifact_id": 16718827200,
+      "run_id": 49215961666,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+      "selection": "current",
+      "compiler": null,
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16718827200.zip",
+      "raw_result": "Results/Executions/16718827200/qsa16-cbmc/results.json",
+      "primary_member": "qsa16-cbmc/results.json",
+      "subject_id": "ChaCha",
+      "discipline": "cbmc",
+      "mode": null,
+      "observation": {
+        "id": "QSA-AEAD-BMC-001",
+        "entry": "qsa16_aead_lifecycle",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSA-AEAD-BMC-001.log",
+        "unwind": 512,
+        "unwindset": {},
+        "property_count": 4670,
+        "successful_properties": 4670,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      }
+    }
+  ]
+}

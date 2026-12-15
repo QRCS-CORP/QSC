@@ -232,6 +232,51 @@
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "condition": "Match source, configuration and accepted upstream property before inheritance; no duplicate foundation qualification.",
       "status": "requires source/configuration reconciliation"
+    },
+    {
+      "subject": "ChaCha",
+      "upstream": "QSA-13A",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/ChaCha/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    },
+    {
+      "subject": "SCB",
+      "upstream": "QSA-01",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/SCB/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    },
+    {
+      "subject": "SCB",
+      "upstream": "QSA-13A",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/SCB/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    },
+    {
+      "subject": "QMAC",
+      "upstream": "QSA-01",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/QMAC/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    },
+    {
+      "subject": "QMAC",
+      "upstream": "QSA-13A",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/QMAC/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",

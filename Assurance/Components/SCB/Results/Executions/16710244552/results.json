@@ -1,0 +1,274 @@
+{
+  "campaign": "QSA-05B",
+  "mode": "timing",
+  "compiler": "clang",
+  "backend": "scalar",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+  "run_id": "49195386038",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa05b-timing/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/dudect",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "dudect-revision.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-I/home/runner/work/_temp/dudect/src",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SCB/Harness/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/scb.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05b-timing/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/target",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/target",
+        "1",
+        "/home/runner/work/_temp/qsa05b-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/target",
+        "2",
+        "/home/runner/work/_temp/qsa05b-timing/scb256-initialize-update.bin"
+      ],
+      "log": "scb256-initialize-update.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/target",
+        "3",
+        "/home/runner/work/_temp/qsa05b-timing/scb512-initialize-update.bin"
+      ],
+      "log": "scb512-initialize-update.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/target",
+        "4",
+        "/home/runner/work/_temp/qsa05b-timing/scb256-generate-1MiB.bin"
+      ],
+      "log": "scb256-generate-1MiB.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05b-timing/target",
+        "5",
+        "/home/runner/work/_temp/qsa05b-timing/scb512-generate-1MiB.bin"
+      ],
+      "log": "scb512-generate-1MiB.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-SCB-CT-CONTROL-001",
+      "name": "positive-control",
+      "target": 0,
+      "class0": 25011,
+      "class1": 24978,
+      "max_abs_t": 2490.750858966308,
+      "detected": true,
+      "trace": "positive-control.bin",
+      "trace_bytes": 449991,
+      "status": "control_qualified"
+    },
+    {
+      "id": "QSA-SCB-CT-CONTROL-002",
+      "name": "negative-control",
+      "target": 1,
+      "class0": 524552,
+      "class1": 525217,
+      "max_abs_t": 1.899086471956341,
+      "detected": false,
+      "trace": "negative-control.bin",
+      "trace_bytes": 9449811,
+      "status": "control_qualified"
+    },
+    {
+      "id": "QSA-SCB-CT-001",
+      "name": "scb256-initialize-update",
+      "target": 2,
+      "class0": 524552,
+      "class1": 525217,
+      "max_abs_t": 1.4159660740784228,
+      "detected": false,
+      "trace": "scb256-initialize-update.bin",
+      "trace_bytes": 9449811,
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSA-SCB-CT-002",
+      "name": "scb512-initialize-update",
+      "target": 3,
+      "class0": 524552,
+      "class1": 525217,
+      "max_abs_t": 2.5962987043969834,
+      "detected": false,
+      "trace": "scb512-initialize-update.bin",
+      "trace_bytes": 9449811,
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSA-SCB-CT-003",
+      "name": "scb256-generate-1MiB",
+      "target": 4,
+      "class0": 5554,
+      "class1": 5325,
+      "max_abs_t": 1.0283957880090142,
+      "detected": false,
+      "trace": "scb256-generate-1MiB.bin",
+      "trace_bytes": 98901,
+      "status": "reduced_sample_nondetection"
+    },
+    {
+      "id": "QSA-SCB-CT-004",
+      "name": "scb512-generate-1MiB",
+      "target": 5,
+      "class0": 5554,
+      "class1": 5325,
+      "max_abs_t": 1.6380923749379481,
+      "detected": false,
+      "trace": "scb512-generate-1MiB.bin",
+      "trace_bytes": 98901,
+      "status": "reduced_sample_nondetection"
+    }
+  ],
+  "source_sha256": {
+    "scb.c": "fe2386248a6fec2548a4c3098fd3c18c7e438d0c08c9d9d3d967061a0e7286e8",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "affinity_cpu": 0,
+  "binary_sha256": "239843b13d51c95d8c7141fcf32609170771457d01ae27ea5b8c96d73519dafc",
+  "artifacts": {
+    "backend-macros.log": "a0f607c19d295fe6b2ed61fb370c66036c88640b415cf13922cbf588fc0b5fc3",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+    "cpuinfo.log": "49079837b32399acdbfac57596e26ffbc64607b3d09ea8e4139f1fb4b2c0ce48",
+    "dudect-revision.log": "edc2c8b8d9f5601960e7dcc3ef8e9c91247bd3905dcb7e5bf1f038309bb1d64e",
+    "negative-control.bin": "8eb998fb162edeb35868b28d8c4a2dd560c3b2c5dbf69cd7116b885cd6bf89d8",
+    "negative-control.log": "3bc81355a77d1786652547990e81518ed7839c0472542fdf884c1bddcf25c193",
+    "positive-control.bin": "9710e489f1d656bb0d659a818bc6e31a2d217f7d5615bc5af45db4f1ccf60eab",
+    "positive-control.log": "fa5a5befdf2cbb6f29730fdf45d3e75176b9ab6eccd6697427b6a38e77abd1c5",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scb256-generate-1MiB.bin": "6cd876c4e4f5a07ae5e8243b74cc0448524fcd6ec8df4534066a8d91f060c82d",
+    "scb256-generate-1MiB.log": "1ab4f8eeecef9252b74b8d700c5a2a20e21fe7b6e3f2b9db918494f1604d459f",
+    "scb256-initialize-update.bin": "d6ef19ef95eba037df89a5fd4a253b02f9cfccf397a95fadbe62c645a67f6329",
+    "scb256-initialize-update.log": "15d7c9d7f9a6c21de8566d93d138d2c00edf97eb49b4d2c61144e1f4e49af01d",
+    "scb512-generate-1MiB.bin": "b24957848a0e73ece8a0b53bb5f58764c97349f2fef0d5f594cd6aeca285375b",
+    "scb512-generate-1MiB.log": "2f3a3626fada2db5872e5ea3f8a9e48f3dce2ba8cee67302b362320765dc0866",
+    "scb512-initialize-update.bin": "5db28a225d6476ed5ee6e4e4a73cc7a76d138a7deed55023847bc962fb6b4a09",
+    "scb512-initialize-update.log": "4c17eb14765c3baa23606e2733bf6fbdb86ddd54c67bc692bace71ad2b20df76",
+    "target": "239843b13d51c95d8c7141fcf32609170771457d01ae27ea5b8c96d73519dafc"
+  }
+}

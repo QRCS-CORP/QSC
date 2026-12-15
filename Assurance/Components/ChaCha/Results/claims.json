@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-16-CLAIM-EXECUTION",
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "property": "campaign_execution",
+      "statement": "All 29 intended GitHub-hosted qualification jobs completed successfully; 31 primary archives were retained and their SHA-256 identities checked.",
+      "scope": "ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-16-BINSEC-CONTROL-001",
+        "QSA-16-BINSEC-CONTROL-002",
+        "QSA-16-BMC-CONTROL-001",
+        "QSA-16-BMC-CONTROL-002",
+        "QSA-16-CT-AEAD-17",
+        "QSA-16-CT-NEGATIVE-CONTROL",
+        "QSA-16-CT-POLY-17",
+        "QSA-16-CT-POLY-8320",
+        "QSA-16-CT-POSITIVE-CONTROL",
+        "QSA-16-CT-STREAM-64",
+        "QSA-16-CT-STREAM-8320",
+        "QSA-AEAD-BINSEC-001",
+        "QSA-AEAD-BMC-001",
+        "QSA-AEAD-FUNC-001",
+        "QSA-AEAD-FUNC-001-KAT",
+        "QSA-AEAD-FUNC-002",
+        "QSA-AEAD-FUZZ-001",
+        "QSA-AEAD-PERF-001",
+        "QSA-AEAD-STATE-001",
+        "QSA-AEAD-STATE-002",
+        "QSA-AEAD-THREAD-001",
+        "QSA-CHACHA-BINSEC-001",
+        "QSA-CHACHA-BMC-001",
+        "QSA-CHACHA-FUNC-001",
+        "QSA-CHACHA-FUNC-002",
+        "QSA-CHACHA-PERF-001",
+        "QSA-CHACHA-STATE-001",
+        "QSA-CHACHA-STATE-002",
+        "QSA-POLY1305-BINSEC-001",
+        "QSA-POLY1305-BMC-001",
+        "QSA-POLY1305-FUNC-001",
+        "QSA-POLY1305-FUNC-002",
+        "QSA-POLY1305-PERF-001",
+        "QSA-POLY1305-STATE-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "review_status": "scope_limited",
+      "record": "Components/ChaCha/Results/results.json"
+    }
+  ]
+}

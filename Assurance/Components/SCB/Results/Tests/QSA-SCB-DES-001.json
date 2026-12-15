@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SCB-DES-001",
+  "test_id": "QSA-SCB-DES-001",
+  "component": "SCB",
+  "subject_id": "SCB",
+  "acceptance": "recorded_scoped_review_pending",
+  "executions": [
+    {
+      "artifact_id": 16710405829,
+      "run_id": 49195386038,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+      "selection": "current",
+      "compiler": null,
+      "backend": null,
+      "platform": null,
+      "primary_archive": "Results/Archives/github-actions-artifact-16710405829.zip",
+      "raw_result": "Results/Executions/16710405829/cost-model.json",
+      "primary_member": "cost-model.json",
+      "subject_id": "SCB",
+      "discipline": "design",
+      "mode": "design",
+      "observation": {
+        "status": "recomputed",
+        "scope": "all 128 public memory-cost values; 32/64-bit size_t; allocation arithmetic and index bijection; no measured timing or memory-hardness claim",
+        "record_member": "cost-model.json"
+      }
+    }
+  ]
+}

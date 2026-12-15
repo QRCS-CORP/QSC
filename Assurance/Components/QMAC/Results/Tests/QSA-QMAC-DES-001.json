@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-QMAC-DES-001",
+  "test_id": "QSA-QMAC-DES-001",
+  "component": "QMAC",
+  "subject_id": "QMAC",
+  "acceptance": "recorded_scoped_review_pending",
+  "executions": [
+    {
+      "artifact_id": 16713629004,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": null,
+      "platform": null,
+      "primary_archive": "Results/Archives/github-actions-artifact-16713629004.zip",
+      "raw_result": "Results/Executions/16713629004/field-model.json",
+      "primary_member": "field-model.json",
+      "subject_id": "QMAC",
+      "discipline": "design",
+      "mode": "design",
+      "observation": {
+        "status": "recomputed",
+        "scope": "Mathematical polynomial and fold model; separate from compiled implementation",
+        "record_member": "field-model.json"
+      }
+    }
+  ]
+}

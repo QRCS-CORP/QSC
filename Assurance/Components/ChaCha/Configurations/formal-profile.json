@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "component": "ChaCha/Poly1305",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "compiler": "gcc-14",
+  "sources": [
+    "chacha.c",
+    "poly1305.c",
+    "intutils.c",
+    "memutils.c"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "campaign": "QSA-05C",
+  "mode": "performance",
+  "compiler": "gcc",
+  "backend": "pclmul",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+  "run_id": "49204590042",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mpclmul",
+        "-msse4.1",
+        "-mno-avx",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa05c-performance/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mpclmul",
+        "-msse4.1",
+        "-mno-avx",
+        "/home/runner/work/QSC/QSC/Assurance/Components/QMAC/Harness/performance.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/qmac.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05c-performance/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05c-performance/target"
+      ],
+      "log": "performance-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-QMAC-PERF-001",
+      "message_bytes": 32,
+      "transactions_per_sample": 128,
+      "samples": 9,
+      "median_seconds": 0.000139289,
+      "bytes_per_second": 29406485.795719694
+    },
+    {
+      "id": "QSA-QMAC-PERF-002",
+      "message_bytes": 1024,
+      "transactions_per_sample": 128,
+      "samples": 9,
+      "median_seconds": 0.00021318,
+      "bytes_per_second": 614841917.6282954
+    },
+    {
+      "id": "QSA-QMAC-PERF-003",
+      "message_bytes": 65536,
+      "transactions_per_sample": 128,
+      "samples": 9,
+      "median_seconds": 0.004992413,
+      "bytes_per_second": 1680271243.5850158
+    }
+  ],
+  "source_sha256": {
+    "qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "affinity_cpu": 0,
+  "binary_sha256": "350c5ca42a5a876618387830fe81ae501f50cae6ccef1d31b72e137788086673",
+  "artifacts": {
+    "backend-macros.log": "7bca5e1cf2e99140934364819ae6f67054f824975fe4a6a8bb697b8a92c86a79",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "c993e12597b8d97db92b74d3ad4080da21b21b1496eb87ee8c7419418a05e3eb",
+    "performance-run.log": "a9327387502f73c8f4dc81076899c12b23bde29c3886aa342dcfe2de66810a89",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "target": "350c5ca42a5a876618387830fe81ae501f50cae6ccef1d31b72e137788086673"
+  }
+}

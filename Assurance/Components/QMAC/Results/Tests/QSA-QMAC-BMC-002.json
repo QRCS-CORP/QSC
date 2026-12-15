@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-QMAC-BMC-002",
+  "test_id": "QSA-QMAC-BMC-002",
+  "component": "QMAC",
+  "subject_id": "QMAC",
+  "acceptance": "recorded_scoped_review_pending",
+  "executions": [
+    {
+      "artifact_id": 16714526156,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714526156.zip",
+      "raw_result": "Results/Executions/16714526156/qsa05c-cbmc/results.json",
+      "primary_member": "qsa05c-cbmc/results.json",
+      "subject_id": "QMAC",
+      "discipline": "cbmc",
+      "mode": null,
+      "observation": {
+        "id": "QSA-QMAC-BMC-002",
+        "entry": "qsa_qmac_identity",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSA-QMAC-BMC-002.log",
+        "unwind": 512,
+        "unwindset": {},
+        "property_count": 6156,
+        "successful_properties": 6156,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      }
+    }
+  ]
+}
