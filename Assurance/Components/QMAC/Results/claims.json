@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-05C-CLAIM-EXECUTION",
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "property": "campaign_execution",
+      "statement": "All 28 intended GitHub-hosted qualification jobs completed successfully; 28 primary archives were retained and their SHA-256 identities checked.",
+      "scope": "QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-QMAC-BINSEC-001",
+        "QSA-QMAC-BINSEC-002",
+        "QSA-QMAC-BINSEC-CONTROL-001",
+        "QSA-QMAC-BINSEC-CONTROL-002",
+        "QSA-QMAC-BMC-001",
+        "QSA-QMAC-BMC-002",
+        "QSA-QMAC-BMC-CONTROL-001",
+        "QSA-QMAC-BMC-CONTROL-002",
+        "QSA-QMAC-CT-001",
+        "QSA-QMAC-CT-002",
+        "QSA-QMAC-CT-CONTROL-001",
+        "QSA-QMAC-CT-CONTROL-002",
+        "QSA-QMAC-DES-001",
+        "QSA-QMAC-FIELD-001",
+        "QSA-QMAC-FUNC-001",
+        "QSA-QMAC-FUZZ-001",
+        "QSA-QMAC-PERF-001",
+        "QSA-QMAC-PERF-002",
+        "QSA-QMAC-PERF-003",
+        "QSA-QMAC-STATE-001",
+        "QSA-QMAC-THREAD-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "review_status": "scope_limited",
+      "record": "Components/QMAC/Results/results.json"
+    }
+  ]
+}

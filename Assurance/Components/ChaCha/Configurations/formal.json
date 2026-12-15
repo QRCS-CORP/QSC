@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "component": "ChaCha/Poly1305",
+  "profile": "Assurance/Components/ChaCha/Configurations/formal-profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/ChaCha/Harness/contracts.c",
+    "unwind": 512,
+    "verification_scope": "Bounded initialized-state lifecycle, empty record and disposal contracts; symbolic keys for stream/MAC; concrete key for empty AEAD. Not full arithmetic or authentication proof.",
+    "tests": [
+      [
+        "QSA-16-BMC-CONTROL-001",
+        "qsa16_positive",
+        "counterexample"
+      ],
+      [
+        "QSA-16-BMC-CONTROL-002",
+        "qsa16_negative",
+        "verified"
+      ],
+      [
+        "QSA-CHACHA-BMC-001",
+        "qsa16_chacha_lifecycle",
+        "verified"
+      ],
+      [
+        "QSA-POLY1305-BMC-001",
+        "qsa16_poly_lifecycle",
+        "verified"
+      ],
+      [
+        "QSA-AEAD-BMC-001",
+        "qsa16_aead_lifecycle",
+        "verified"
+      ]
+    ],
+    "required_properties": {
+      "qsa16_chacha_lifecycle": [
+        "fresh stream metadata",
+        "valid empty stream",
+        "cipher words erased",
+        "cached stream erased",
+        "cipher metadata erased",
+        "disposed stream rejected"
+      ],
+      "qsa16_poly_lifecycle": [
+        "Poly1305 accumulator and multiplier erased",
+        "Poly1305 key and derived limbs erased",
+        "Poly1305 buffer erased",
+        "Poly1305 metadata erased"
+      ],
+      "qsa16_aead_lifecycle": [
+        "empty AEAD encryption succeeds",
+        "AEAD state consumed",
+        "AEAD reuse rejected"
+      ]
+    }
+  },
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/ChaCha/Harness/relational.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 1000000,
+    "timeout": 600,
+    "verification_scope": "Dedicated scalar GCC binary, symbolic 32-byte synthetic key, fixed public nonce, message, lengths and ABI. Selected encryption/MAC paths; no universal constant-time claim.",
+    "tests": [
+      [
+        "QSA-16-BINSEC-CONTROL-001",
+        "qsa16_positive",
+        "insecure"
+      ],
+      [
+        "QSA-16-BINSEC-CONTROL-002",
+        "qsa16_negative",
+        "secure"
+      ],
+      [
+        "QSA-CHACHA-BINSEC-001",
+        "qsa16_ct_stream",
+        "secure"
+      ],
+      [
+        "QSA-POLY1305-BINSEC-001",
+        "qsa16_ct_poly",
+        "secure"
+      ],
+      [
+        "QSA-AEAD-BINSEC-001",
+        "qsa16_ct_aead",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Same concrete public ABI/TLS parameters as the pinned CSX runner."
+    },
+    "forbidden_dispatch_substrings": [
+      "_rtm"
+    ]
+  }
+}

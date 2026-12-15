@@ -1,0 +1,8 @@
+{
+  "modulus": "0x10000000000000000000000000000000000000000000000000000000000000425",
+  "rabin_irreducible": true,
+  "gcd_at_128": "0x1",
+  "frobenius_256": "0x2",
+  "linear_reduction_basis_512": true,
+  "scope": "Mathematical polynomial and fold model; separate from compiled implementation"
+}

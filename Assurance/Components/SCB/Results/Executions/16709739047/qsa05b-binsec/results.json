@@ -1,0 +1,389 @@
+{
+  "schema_version": "0.1",
+  "component": "SCB",
+  "engine": "binsec",
+  "engine_version_requested": "0.11.3",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+  "workflow_run_id": "49195386038",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-14T02:09:45.307072+00:00",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "defines": [],
+  "harness_sha256": "6f72907c7ba4e2256b4caf490a2a15d1a2a544ee92d19a53003905fc7efe199b",
+  "status": "verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "argv": [
+        "binsec",
+        "-version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "binsec-version.log",
+      "stderr": "binsec-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.016
+    },
+    {
+      "argv": [
+        "z3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "z3-version.log",
+      "stderr": "z3-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "gcc-version.log",
+      "stderr": "gcc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-fno-pie",
+        "-no-pie",
+        "-static",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SCB/Harness/relational.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/scb.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "binary-build.log",
+      "stderr": "binary-build.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 1.517
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "binary-disassembly.log",
+      "stderr": "binary-disassembly.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "argv": [
+        "readelf",
+        "-rW",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "runtime-relocations.log",
+      "stderr": "runtime-relocations.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.069
+    },
+    {
+      "argv": [
+        "nm",
+        "-S",
+        "--defined-only",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "runtime-symbols.log",
+      "stderr": "runtime-symbols.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "gdb",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "gdb-version.log",
+      "stderr": "gdb-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "argv": [
+        "gdb",
+        "--batch",
+        "--nx",
+        "--quiet",
+        "-ex",
+        "set disable-randomization off",
+        "-ex",
+        "set environment GLIBC_TUNABLES glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+        "-ex",
+        "start",
+        "-ex",
+        "source /home/runner/work/_temp/qsa05b-binsec/runtime-capture.py",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "runtime-capture.log",
+      "stderr": "runtime-capture.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.114
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-CONTROL-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-CONTROL-001.toml",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "QSA-SCB-BINSEC-CONTROL-001.log",
+      "stderr": "QSA-SCB-BINSEC-CONTROL-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-CONTROL-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-CONTROL-002.toml",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "QSA-SCB-BINSEC-CONTROL-002.log",
+      "stderr": "QSA-SCB-BINSEC-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-001.toml",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "QSA-SCB-BINSEC-001.log",
+      "stderr": "QSA-SCB-BINSEC-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.515
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa05b-binsec/QSA-SCB-BINSEC-002.toml",
+        "/home/runner/work/_temp/qsa05b-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa05b-binsec",
+      "log": "QSA-SCB-BINSEC-002.log",
+      "stderr": "QSA-SCB-BINSEC-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.515
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-SCB-BINSEC-CONTROL-001",
+      "entry": "qsa_scb_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-SCB-BINSEC-CONTROL-001.ini",
+      "log": "QSA-SCB-BINSEC-CONTROL-001.log",
+      "stats": "QSA-SCB-BINSEC-CONTROL-001.toml"
+    },
+    {
+      "id": "QSA-SCB-BINSEC-CONTROL-002",
+      "entry": "qsa_scb_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-SCB-BINSEC-CONTROL-002.ini",
+      "log": "QSA-SCB-BINSEC-CONTROL-002.log",
+      "stats": "QSA-SCB-BINSEC-CONTROL-002.toml"
+    },
+    {
+      "id": "QSA-SCB-BINSEC-001",
+      "entry": "qsa_scb_256",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSA-SCB-BINSEC-001.ini",
+      "log": "QSA-SCB-BINSEC-001.log",
+      "stats": "QSA-SCB-BINSEC-001.toml"
+    },
+    {
+      "id": "QSA-SCB-BINSEC-002",
+      "entry": "qsa_scb_512",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSA-SCB-BINSEC-002.ini",
+      "log": "QSA-SCB-BINSEC-002.log",
+      "stats": "QSA-SCB-BINSEC-002.toml"
+    }
+  ],
+  "registered_targets": [
+    "QSA-SCB-BINSEC-001",
+    "QSA-SCB-BINSEC-002"
+  ],
+  "selected_targets": [
+    "QSA-SCB-BINSEC-001",
+    "QSA-SCB-BINSEC-002"
+  ],
+  "selection_scope": "complete",
+  "source_sha256": {
+    "scb.c": "fe2386248a6fec2548a4c3098fd3c18c7e438d0c08c9d9d3d967061a0e7286e8",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "31301a8a5674784b365408bc96371de10f98c01e38602bbb805d09dae212abbf",
+  "verification_scope": "Actual fixed-public-parameter scalar initialization, update and disposal for both seed profiles; no full memory-workspace relational proof.",
+  "runtime_dispatch": {
+    "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "capture": "runtime-dispatch.json",
+    "captured_dispatch_slots": 22,
+    "captured_public_scalars": 9
+  },
+  "x86_64_abi": {
+    "fs_base": "0x0000600000000000",
+    "stack_guard_offset": "0x28",
+    "public_stack_guard": "0x7bd24f369ac81500",
+    "direction_flag": 0,
+    "scope": "Same concrete public ABI/TLS parameters as the pinned CSX runner."
+  },
+  "target_workers": 1,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSA-SCB-BINSEC-001.ini": "20037d17d0e805a3c4a0c7e7c09fe50dd80521470b9befe883e3b5d57bbc50b2",
+    "QSA-SCB-BINSEC-001.log": "0cfc593c00cb6a0abe56cf797a9ce6ae5e8fcaf496467854565a2d33f214310e",
+    "QSA-SCB-BINSEC-001.result.json": "9968f40555473b91dcc19917318a883cb3f33d4a9f4a234dcb6d8cd9b3e13305",
+    "QSA-SCB-BINSEC-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-SCB-BINSEC-001.toml": "594ffb1ed01f2406d68689b4b1289002584e7db572ca2ed923d38e8f2996132c",
+    "QSA-SCB-BINSEC-002.ini": "1dc2ed2bec949a720145dbe59193256189927de1479e41efb4e4becb0289a763",
+    "QSA-SCB-BINSEC-002.log": "1ae62d34e50ba6441189e8b40372752f50a7a8889b3270183c4a22a2e490423d",
+    "QSA-SCB-BINSEC-002.result.json": "8f3e4d694e9fe2c7b5d697d207c3e7920e4c67ca7f4c2d2ee7f5a9df306167eb",
+    "QSA-SCB-BINSEC-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-SCB-BINSEC-002.toml": "9fdd47fb4cc1aa3bcf770e6f31051bfbd64031896e87562fdd98806eed80ba2d",
+    "QSA-SCB-BINSEC-CONTROL-001.ini": "320a1c6dde583f7090c5728c7e6ee59fe5cc34524303105ee78c1091342120d9",
+    "QSA-SCB-BINSEC-CONTROL-001.log": "ab2080aad2d1c60f7774de785511d89504b18d07648ad9689247431d89a73e0d",
+    "QSA-SCB-BINSEC-CONTROL-001.result.json": "226d9e1a7a0b66695bcc739e1dc5d0cfd9727f68e7cf09b744aa75bbaf8191ce",
+    "QSA-SCB-BINSEC-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-SCB-BINSEC-CONTROL-001.toml": "b2639e45a6ec65f2e96d1bd4d88c5ad9c7cd5ae4e98e10f7f80dd42914f5c1cd",
+    "QSA-SCB-BINSEC-CONTROL-002.ini": "f6a884f3ecd468d431ecfb2d286084073b0199891e752043719191933181f9b4",
+    "QSA-SCB-BINSEC-CONTROL-002.log": "f1e66795756ac37c121e47e0a4093f8e0f79472d4b28f6970eeaafd43bf701f8",
+    "QSA-SCB-BINSEC-CONTROL-002.result.json": "36e587a33a497d3929755b1c4c4c2d1d78c9f0e783ab8f555dca432d19b211e2",
+    "QSA-SCB-BINSEC-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-SCB-BINSEC-CONTROL-002.toml": "bb8aaa7d957628280a94dd437525bcbde9db2a434804ecb3bbf670b086a134f4",
+    "binary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-disassembly.log": "90a80c15dd97a13ba32a2895944104b6c2dcd3890c75eefa0975a9244cb42dcf",
+    "binary-disassembly.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binsec-version.log": "273c9ad1a47c7dac068b49cb62d30efff13ef5a7a7412f3c3ddb102d4c269b93",
+    "binsec-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ct-verification": "31301a8a5674784b365408bc96371de10f98c01e38602bbb805d09dae212abbf",
+    "gcc-version.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "gcc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gdb-version.log": "ba629d43b60066f7f75fa61fd28746eabedfd1527ba5f40516d4057243583846",
+    "gdb-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-capture.log": "7abefadc852626984672297796e9085057e45814e1c181c661887f6b5811e552",
+    "runtime-capture.py": "46e0e232898ab986ebe9756c371b354f97ffc1ee53c69c1809ede58d31320933",
+    "runtime-capture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-dispatch.json": "1555f5c162b4158120e7ef4a99e7ee30440157e9498763c8c20eea7f9d00209d",
+    "runtime-relocations.log": "ef3d6b8fcd3faf1bfe9b261a463245e2e996192115c41780aa8be099b1d1b5e2",
+    "runtime-relocations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-symbols.log": "e4810bf5fa66b6d167dcaebb69c6d8c503642384a39d35ff6979f9fb2ce8cf20",
+    "runtime-symbols.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "z3-version.log": "703d116fa674f2212151f3253e1325e3f94564d83e39b1870430a4df254bf5bd",
+    "z3-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

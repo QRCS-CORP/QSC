@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-AEAD-FUNC-001",
+        "QSA-AEAD-FUNC-001-KAT",
+        "QSA-AEAD-FUNC-002",
+        "QSA-AEAD-STATE-001",
+        "QSA-AEAD-STATE-002",
+        "QSA-CHACHA-FUNC-001",
+        "QSA-CHACHA-FUNC-002",
+        "QSA-CHACHA-STATE-001",
+        "QSA-CHACHA-STATE-002",
+        "QSA-POLY1305-FUNC-001",
+        "QSA-POLY1305-FUNC-002",
+        "QSA-POLY1305-STATE-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "memory",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "static",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-16-CT-AEAD-17",
+        "QSA-16-CT-NEGATIVE-CONTROL",
+        "QSA-16-CT-POLY-17",
+        "QSA-16-CT-POLY-8320",
+        "QSA-16-CT-POSITIVE-CONTROL",
+        "QSA-16-CT-STREAM-64",
+        "QSA-16-CT-STREAM-8320"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-16-BMC-CONTROL-001",
+        "QSA-16-BMC-CONTROL-002",
+        "QSA-AEAD-BMC-001",
+        "QSA-CHACHA-BMC-001",
+        "QSA-POLY1305-BMC-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-16-BINSEC-CONTROL-001",
+        "QSA-16-BINSEC-CONTROL-002",
+        "QSA-AEAD-BINSEC-001",
+        "QSA-CHACHA-BINSEC-001",
+        "QSA-POLY1305-BINSEC-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "fuzz",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-AEAD-FUZZ-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "threading",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-AEAD-THREAD-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "performance",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-AEAD-PERF-001",
+        "QSA-CHACHA-PERF-001",
+        "QSA-POLY1305-PERF-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    },
+    {
+      "subject_id": "ChaCha",
+      "subjects": [
+        "ChaCha",
+        "Poly1305"
+      ],
+      "discipline": "design",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/ChaCha/Results/applicability.json"
+    }
+  ]
+}

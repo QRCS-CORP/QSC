@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-05B",
+  "component": "SCB",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "roadmap_baseline": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+  "baseline_reconciliation": "verified_identical_git_blob_ids_for_ten_inspected_files",
+  "status": "preparation_not_executed",
+  "branch": "assurance/qsa-05b-scb",
+  "workflow": ".github/workflows/assurance-scb.yml",
+  "dependencies": [
+    "QSA-01",
+    "QSA-13A"
+  ],
+  "source_blobs": {
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+    "Source/QSC/memutils.c": "9942d80a62e301aceaaf15215d00c1885fd3a75d",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+    "Source/QSC/qsccommon.h": "1c44b7a18d42305be92c91e1afc4b27bdb2efa4a",
+    "Source/QSC/intrinsics.h": "0db786927144a1e1508f99c495c2e148e8f7bf4a"
+  },
+  "profiles": [
+    {
+      "seed_bytes": 32,
+      "rate_bytes": 136
+    },
+    {
+      "seed_bytes": 64,
+      "rate_bytes": 72
+    }
+  ],
+  "cost_bounds": {
+    "cpu": [
+      1,
+      1000
+    ],
+    "memory_mib": [
+      1,
+      128
+    ]
+  },
+  "generation_campaign_limits": {
+    "cpu": [
+      1,
+      2
+    ],
+    "memory_mib": [
+      1,
+      2
+    ]
+  },
+  "planned_jobs": {
+    "preflight": 1,
+    "native": 13,
+    "timing": 5,
+    "dynamic": 3,
+    "performance": 6,
+    "cbmc": 1,
+    "binsec": 1,
+    "design": 1
+  },
+  "planned_reference_records": 10,
+  "frozen_kats": 2,
+  "timing": {
+    "initialization_update_min_samples": 1000000,
+    "generation_min_samples": 10000,
+    "generation_status": "reduced_sample_nondetection_only",
+    "max_abs_t_threshold": 10,
+    "reason": "Full SCB generation includes a 1 MiB memory workload per observation; separate cost-bound screening limits runner resource use."
+  },
+  "formal_runner_blob": "a409a4270c7667d6eb8a50c199902aa36c34f3d3",
+  "protected_paths": [
+    "Source",
+    "CMakeLists.txt",
+    "Assurance/Common",
+    "Assurance/README.md",
+    "Assurance/index.json"
+  ],
+  "open_scope": [
+    "approved SCB specification and formal paper review",
+    "Windows SIMD qualification",
+    "ARM timing",
+    "full-workspace bounded and relational contracts",
+    "semantic machine-code assessment",
+    "durable evidence retention and acceptance"
+  ],
+  "roadmap_source_blobs": {
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+    "Source/QSC/memutils.c": "9942d80a62e301aceaaf15215d00c1885fd3a75d",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+    "Source/QSC/qsccommon.h": "1c44b7a18d42305be92c91e1afc4b27bdb2efa4a",
+    "Source/QSC/intrinsics.h": "0db786927144a1e1508f99c495c2e148e8f7bf4a"
+  }
+}

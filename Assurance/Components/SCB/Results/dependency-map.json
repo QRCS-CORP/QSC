@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "SCB",
+      "upstream": "QSA-01",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/SCB/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    },
+    {
+      "subject": "SCB",
+      "upstream": "QSA-13A",
+      "property": "Shared cryptographic or utility contracts",
+      "record": "Components/SCB/Results/dependency-map.json",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "status": "acceptance_pending",
+      "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    }
+  ]
+}

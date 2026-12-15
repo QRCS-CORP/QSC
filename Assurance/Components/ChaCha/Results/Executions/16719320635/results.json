@@ -1,0 +1,450 @@
+{
+  "campaign": "QSA-16",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+  "run_id": "49215961666",
+  "attempt": "1",
+  "compiler": "msvc",
+  "backend": "scalar",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "D:\\a\\QSC\\QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "systeminfo"
+      ],
+      "log": "cpuinfo.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/Bv"
+      ],
+      "log": "compiler.log",
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/Gy",
+        "/Z7",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\ChaCha\\Harness\\qualification.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\chacha.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\poly1305.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "/Fe:D:\\a\\_temp\\qsa16\\release.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "/MAP:D:\\a\\_temp\\qsa16\\release.map",
+        "Bcrypt.lib"
+      ],
+      "log": "release-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa16\\release.exe",
+        "D:\\a\\_temp\\qsa16\\stream-kat.bin",
+        "D:\\a\\_temp\\qsa16\\stream.bin",
+        "D:\\a\\_temp\\qsa16\\poly-kat.bin",
+        "D:\\a\\_temp\\qsa16\\poly.bin",
+        "D:\\a\\_temp\\qsa16\\aead-kat.bin",
+        "D:\\a\\_temp\\qsa16\\aead-standard.bin",
+        "D:\\a\\_temp\\qsa16\\aead-legacy.bin"
+      ],
+      "log": "release-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "dumpbin",
+        "/DISASM",
+        "D:\\a\\_temp\\qsa16\\release.exe"
+      ],
+      "log": "disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/Gy",
+        "/Z7",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/fsanitize=address",
+        "/Zi",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\ChaCha\\Harness\\qualification.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\chacha.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\poly1305.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "/Fe:D:\\a\\_temp\\qsa16\\sanitizer.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "/MAP:D:\\a\\_temp\\qsa16\\sanitizer.map",
+        "Bcrypt.lib"
+      ],
+      "log": "sanitizer-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa16\\sanitizer.exe",
+        "D:\\a\\_temp\\qsa16\\stream-kat.bin",
+        "D:\\a\\_temp\\qsa16\\stream.bin",
+        "D:\\a\\_temp\\qsa16\\poly-kat.bin",
+        "D:\\a\\_temp\\qsa16\\poly.bin",
+        "D:\\a\\_temp\\qsa16\\aead-kat.bin",
+        "D:\\a\\_temp\\qsa16\\aead-standard.bin",
+        "D:\\a\\_temp\\qsa16\\aead-legacy.bin"
+      ],
+      "log": "sanitizer-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "mode": "release",
+      "groups": [
+        [
+          "PASS",
+          "QSA-CHACHA-FUNC-001"
+        ],
+        [
+          "PASS",
+          "QSA-CHACHA-FUNC-002"
+        ],
+        [
+          "PASS",
+          "QSA-CHACHA-STATE-001"
+        ],
+        [
+          "PASS",
+          "QSA-CHACHA-STATE-002"
+        ],
+        [
+          "PASS",
+          "QSA-POLY1305-FUNC-001"
+        ],
+        [
+          "PASS",
+          "QSA-POLY1305-FUNC-002"
+        ],
+        [
+          "PASS",
+          "QSA-POLY1305-STATE-001"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-FUNC-001-KAT"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-FUNC-001"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-FUNC-002"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-STATE-001"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-STATE-002"
+        ]
+      ],
+      "binary_sha256": "9a8cc7fcdec0cafb9970f09d5ceecbad57783e9baa8fda8494080c7cf6816940"
+    },
+    {
+      "mode": "sanitizer",
+      "groups": [
+        [
+          "PASS",
+          "QSA-CHACHA-FUNC-001"
+        ],
+        [
+          "PASS",
+          "QSA-CHACHA-FUNC-002"
+        ],
+        [
+          "PASS",
+          "QSA-CHACHA-STATE-001"
+        ],
+        [
+          "PASS",
+          "QSA-CHACHA-STATE-002"
+        ],
+        [
+          "PASS",
+          "QSA-POLY1305-FUNC-001"
+        ],
+        [
+          "PASS",
+          "QSA-POLY1305-FUNC-002"
+        ],
+        [
+          "PASS",
+          "QSA-POLY1305-STATE-001"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-FUNC-001-KAT"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-FUNC-001"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-FUNC-002"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-STATE-001"
+        ],
+        [
+          "PASS",
+          "QSA-AEAD-STATE-002"
+        ]
+      ],
+      "binary_sha256": "a3db6de16ee427ece33e48d2ca0c75953382ba1504fb6ab403334f7dcf765439"
+    }
+  ],
+  "source_sha256": {
+    "chacha.c": "2b4ddc9b8100856d51178fbb27996d48fc3a9b2e8a43b337579129ccdeac45c2",
+    "poly1305.c": "bbf2efdbc9b51e221abae44fa355d274063da367a4dc8ed9a378e2e2bd4efd2d",
+    "memutils.c": "b79ce8735039e068d3d38bd19e756d5c382d9c18ec255855ca91a35d1a885157",
+    "intutils.c": "ab8b24194b2307d08af6401b8cf3b31675d56c7ac6b62b937e57687534a31e7b",
+    "acp.h": "cefaa98e4cd830343f1a2c7eda49fbf14cd6094a0a6fd8d165730a748482f14d",
+    "aes.h": "5c713b667443825335f86ea7446432fa68afec92b31ac75397e2fc4be7bc7152",
+    "arrayutils.h": "b592fe6861d7d34737f30c68870f4bc244040e66d6b855de0d5ff456105182e5",
+    "asn1.h": "58bbf52fb7293c12909e44026396839398e33f1e7193bd92f1c90de0e33cd9ae",
+    "async.h": "be348db97752605d1c883b72ba8aedea63d3592db4962431baa3272cb933e3c6",
+    "chacha.h": "6cf448556815b11a7b95c9316060578bf402030592f585586432cf3baf8fb24b",
+    "cjp.h": "9c4f655fbac4d5ce09df2724e4aec173222660151cc5108f638f269617e23902",
+    "collection.h": "db79d9a7b0c0e554f78fa28b571339ca7f95b443e340e796ffc9669ba5852e15",
+    "consoleutils.h": "29a7713324b9e2be17cedd03eb953deaf180ed0814f5d8486f7f2d46506950c6",
+    "cpuidex.h": "4e0fbedab51e68aea17b5a321f12ee1a2b929b6d167f204631ef3e2f379e5d29",
+    "csg.h": "638f83a2a62dcc5159136c1531a1bf3353fda5f2d1693da5adc5422c20622dd8",
+    "csp.h": "37df2282f3684a8e0d02d7ef2d3981c71e12e63b3a82a53e5835a69d9f23fd48",
+    "csx.h": "81ed450250703d38687999336455f09d4cb1b35496b1f097bdb2bb90a65d32ba",
+    "dilithium.h": "09d0b1f1b22f02af93a8331a362323d40cafaa039286b42e2f30374b50acc9d0",
+    "dilithium_parameter_impl.h": "c619b0e59d13ff895cbbac5c77db81f0f0dc99c2430ae26b1f5aff34e157fdbc",
+    "dilithiumbase.h": "d0f2005cdf5aa01905b69e6560b3ee6da71920fd3046ef035ab6574bbfb9f9fc",
+    "dilithiumbase_avx2.h": "d3eba007a3d534ebf8f7126240648872199b96981866bd7070a6702903e55f28",
+    "donna128.h": "b4aeb2a11b14bbbb00e0165fbbc0be3e6190c8d9a5554e01687fcf0354e05122",
+    "doxymain.h": "95000857cb0a09cf4dd51e9c32534ce9e0db3f7b81c76eedea1066fb5eeeaa3a",
+    "ecdh.h": "a50d6c09605d5d5ccab9d87ba33547167adde1789be40e90d598313e3e56c754",
+    "ecdhp256.h": "376e43134c40fecaa303bf11e23f38888620ddffb242497cb7523948a6dbaed1",
+    "ecdhp384.h": "6c42fedfed1efaed26c995bc2573684591c45dd5b2a8c53f76aad4b46f96af50",
+    "ecdhp521.h": "1d69700c9a670abeb68e318914bc2c7b7421901b48ef98259f1db7dec1371354",
+    "ecdsa.h": "06d36aa0d1f0d03b85d70d8fc53ae4e6220572d263c7b525399804c71d33afaa",
+    "ecdsap256.h": "a170974be071da089b36b999638ca6404ae04cc5d7c0293818de7a28de42c095",
+    "ecdsap384.h": "ce12439e083e59524f3a27bd86a36072d9cf45be7ea8e4a06a483c3527d85396",
+    "ecdsap521.h": "8c6a800603046b9df491282251c2af474126fdb4784f939fbec9330d997d696c",
+    "ed25519.h": "db1a2bcb243a26eb90a72f764450e52f1e5bcde1b3c86c99c20fe2199cc8fb03",
+    "ed448.h": "6181131b137f66dc8cc2fe83fd7944d97d661a16e499ccd84da26eabe6f0af17",
+    "ed448base.h": "62fe608ea7ebb97ea4417c8f95bc9cb5f97d2d0dceb8d577247c0fad3158d89f",
+    "eddh.h": "21e3bb2a30f05a6b6dbb2d304bba5c4de4aea2af9c59ba43ad9df40f1b0886f0",
+    "eddh25519.h": "715ee0677db164798844e64f4ee7899144c6524188fcbb8d2c3eea41f644a4ab",
+    "eddh448.h": "f1672c66adba396ea42d8149797039df4e5c61a80f9d12c505bb3a92986f6c11",
+    "eddsa.h": "a690b9665eb1f3ff298a6b6058c630716b61fda1de58c1ca09ff3874176f2200",
+    "eddsa25519.h": "a4d7408262bbe0a0e374a4531c1ba6f2e03b0d840cf5bd838b42283d1878a222",
+    "eddsa448.h": "34a6437db7718de407721b901a17ab40e5a283ddae4cbe2b88f0c6bb23409cf9",
+    "encoding.h": "cbedf0baf3e38c04997b9ca41b962b8c0ba777c14e1c6fdb511f2ecd6e6a19d5",
+    "etr.h": "f2d7a359580401b48893e581a23399981b530a922af6fd4b2b511816559013b3",
+    "event.h": "87093e939e2100c0303e72d61edc0b0ac8de9b2857eda99351743f1eae630261",
+    "falcon.h": "8d50a2e8424ace2eabb9340f86fade7e901b8c09f9433b4b84097df33a7f5e4f",
+    "falcon1024.h": "ddea992793ffd512645daf5b29a7a839b5a1835db3da76f88243840c5a0f1f19",
+    "falcon512.h": "f5734fa905fa4ea33801621a1efb2feae5bb83fec4d2af09e57b097dc698c945",
+    "falconbase.h": "9019eb5742b81382502cfc6e0226f2b7882ae217be1a54ca580e4be1f3e334e5",
+    "falconbase_avx2.h": "b0945c1edc511f2c3fa088f1b734b227623127d5f434bc131f10aed6adbb4b58",
+    "fileutils.h": "78966a83418424b7ccab90d799dba89549f70718df834243fcf93cc2e12b8f98",
+    "folderutils.h": "1d4a6c9fae034d82b4b91f647787b190a915159b09ddb70d086733d35fefcdc3",
+    "frodo.h": "836a86eef133945fe0eedec8d075fa4807d7542d0ebaf8443c674c1dbcaf9844",
+    "frodo_multi.h": "aafb36d13ba0329342021de006802140b6a3c5f8fa66323f68c1af4af2fcb8b8",
+    "frodobase_avx2.h": "83c50af1d5718bfc72199133afb3b4df6bdc2fd0c19e08e164e55850f41d1781",
+    "frodobase_avx512.h": "ddef25f220b6d4a7c402b9e604a5f846126c223c40be0d0b3ebbf667603c4265",
+    "frodobase_neon.h": "c66a32a4806f5ed108f81bf7e38e41989dc72b1585e7a66f09fb1cb6c62b80c6",
+    "hcg.h": "9d538d054e81b8ac2b23967de882021d7090fe897976af0b073733837301cf74",
+    "hqc.h": "f3f03da54fa4680cb1df8caaf007b595ba5fd3ee45b8e192919f43ccf031721e",
+    "hqc_multi.h": "55333f744a03b90707a5cdd4ed19ded057c18aa97a74e33f9f6483938cf1aedc",
+    "hqcbase.h": "c2fdda411309158fbc7397d8458798c3a9d387c8293380249afad8f13b45bb1b",
+    "hqcbase_avx2.h": "73b1f224ab197dc03707a3a076f6c9c4bd82ed12d3bea768e92d8edda6dfc353",
+    "hwatecc.h": "90a758003e2e3d222cf08d80047c54d997a31bce6e53193c2ead082e527fc3a4",
+    "hwncrypt.h": "dc9894b742ff2c16ed51c634b354f87251cfd5b0bc50649ddd5f1e4cd43aff6d",
+    "hwncrypttls.h": "2c3386f31b76d05cefc88c78698706a052b5c49121df68faeb9aa31970183a4a",
+    "hwpkcs11.h": "35120081d13a28dba92d6fe91c1d5eadf03e6faa5c32f3dfaf76ae9bb80640eb",
+    "hwpkcs11tls.h": "f7608bd393c305f45450c472b430ee3dbea8a3af5fd7622f65a6433e0101ef1b",
+    "hwplatform.h": "a29bd428ef11254b587f2c1810ad23c692002cab4eae95d034bf7050885320f8",
+    "hwprovider.h": "3ea9bc45b386b6288145db099366245ba7b02c593738c96d7c4d0dad045cd8fc",
+    "hwpsa.h": "691e01495909b457a53076ce5762e787faa14409dc98fa889187f48b913a76e9",
+    "hwpsanative.h": "0c39d113360a94767c1a357f4cd67e2f168703eaa8104d3e568a74b80e027356",
+    "hwse050.h": "ca2a1d61727cfc017aa80e1d02ca562b4330810b475ee34000ae190e9ceaa4cc",
+    "hwtpm.h": "25db0e9849abe437fb395f9da9fe9f2058e32352da84ccbcc1e896e4bf67cf64",
+    "hwtpmquote.h": "8172dd1ed3223f4eeb31a6935790b9b4fbcb7a45d2676a04d83a62688aa310e3",
+    "hwtypes.h": "9110cac7b7fa0b7563d7d4875613456ddbba8e8a48b984041bf01fbcb731f5b7",
+    "intrinsics.h": "19f8ea9ef480dc6b2c584d4e1248e131c4793f6f907d788b8dcfec169d1c3594",
+    "intutils.h": "31cad5cb75fd0e9026649249dabb24f7c6ddba15700542d1a58ccc3acbbf0f7d",
+    "ipinfo.h": "1194974c03a4a6fcce1afca68a39fd8e1a0a83619f2e8260fc949365ec76911b",
+    "kyber.h": "18986a189d34bf4ea72f7afe0c737ce2a4880c9d671d24466c9c06d9c939280e",
+    "kyber1024.h": "76725ad24e2b65054123d56dd82bcbfb62268e9085576ee4d1722204f82d7faa",
+    "kyber1280.h": "016a69a0c3b0ba2e8a077aeb0727adb8efaeefe14ce5c8cac19294dac116a627",
+    "kyber512.h": "5a1a413077e640e06a06c45cb9118efca3db914fe4f50bc4471a499fee8bb243",
+    "kyber768.h": "5d6b43ff202bd0b68df6443e031e4269aa5dbe5624590c8cde0d0d2be1f2ed42",
+    "kyber_parameter_impl.h": "01058492e2f8ccf3f941d127ca02ee2a5e7fd1b3d2c5584bc403cb9ceab3b15b",
+    "kyberbase.h": "e1bfe8496a3a95bfa23102d318404b2843adc72d50788f3d62db4f2fa9b4b36f",
+    "kyberbase_avx2.h": "e0c5904a3b033f09b547d20274e0ae2d891857e0a9fa8f40cb1b1cc4087d4455",
+    "list.h": "16a993c7bae63546899a694531353432b41ce32cce23c92612d718aca59ca41e",
+    "mceliece.h": "1d7bef31170d9caa59a4499ef84bc2f90c00f2b14f5d7ae3ddd13f09606d4723",
+    "mceliece_multi.h": "c8888d5b450d5da04f8563493cac3a2c79b11377b5e60305ea39382b2e2d495a",
+    "mceliecebase.h": "754d9b75cdbd11fda1da89aa1f3b37cc8314bf16cc1ea71c0ab0665b97f15ec1",
+    "mceliecebase_avx2.h": "bac330793ee666526ce816ec9ecba4e643b17a7b804a2587209951a34b8716f0",
+    "memutils.h": "4a7e74b8a43fecb7495bbc0706c1a557d6bc4797910b66bce541154c88163482",
+    "mldsa.h": "b64a9bf017f80e40cbe59c06bcb2e8f8c238f2f0116eb2f716f45cedbfc2cfc2",
+    "mldsa_parameter_impl.h": "be476b872ff6eb9a949f7552cdfa446d4b773d7458815a59738ad1bb20b417c6",
+    "netutils.h": "66242dbe51487949011dbafce2419ad3a5341914211b42f5fde779c2be413633",
+    "oid.h": "0783f7dcdf496decf8ca81f1191601d9a1cf287a8827f60b8e43d79095cc9b1f",
+    "p11internal.h": "b9203b260eca1cd72c3d9cabcaab6240626d7fb47fe6f627e80a610985509839",
+    "pbmac1.h": "2042e38a07f70cfad454e6f3b64817c90e6f55e729ad9500eb6837fe3d3c67ee",
+    "pkcs11.h": "6b599cd5a2f78f66daab0b0a128c8f831a008a9a5b9c18a94ea902d2eda3b2b2",
+    "poly1305.h": "106b5ae32cbc495fb7ea4579df909f3a16f2e7d082d5474eced419ebb952fffc",
+    "qmac.h": "f34dd96550b152e7a741f1ec9e26da6a8a97b2a8ecff19d27ec43bcb5ab6c7df",
+    "qsccommon.h": "2f6af1b5b73306842d3443b8e526aa3ddd9391f520e2cc6e50a8a22d1de2ce61",
+    "qsort.h": "8208773482bf6f01d895da84581e5f92c09ca274ace7bb5d9fb8ac34224fa888",
+    "queue.h": "d5d5c9ce4c731cbed998e255675183d137a41010c945d389d2509182de2d3964",
+    "rcs.h": "b63072c35d00ab38d19f5980ef4beb230eb87dee340661a2bcc5e4c70b2ac34f",
+    "rdp.h": "d3f24e454b8039af59e62fee62341fc2a6190c4739b454d193c81a97e08c290d",
+    "scb.h": "932f3a655421db5e14774a299659e9acfb3d63452bbbc1378a9b19d6cb82b4de",
+    "secrand.h": "4ea7816a7bddeca18ac2ed7287f5c71287c1f834e9e984c2c1db0b0dc04e75cf",
+    "selftest.h": "f5ef4b23eda4880640f8dcbd4787f64e7bc54a6da2a66ca8fa591384b5f1cf45",
+    "sha2.h": "d425f9361693516dbc273c702aeecfab8ffb8dc535d201e1dfb15a93de57db71",
+    "sha3.h": "c2830e122ceb0d513d210496a5b16d2dfdd244aed00f1499c86cd70c0c96163b",
+    "slhdsa.h": "58b54b794d8cc25e4b59d579995d44bb968f93851dc167275b9facc0286e62a6",
+    "socket.h": "6b114acec596ee3a8f70d9448dc65a7bfca9d34b903b788266f0afafe1e2c889",
+    "socketbase.h": "b3b6ce7488d3529be26a72a6c14b27dfa1d4e4cb89853f01890c18c14f9eaae9",
+    "socketclient.h": "fc886f9ad096c44d735e849637225129added08aecd8560412c4b1f16a78f1d6",
+    "socketflags.h": "715087a95e95afc309c537d87072548b9e5fd2232af77e5b9661ce64a3488c12",
+    "socketserver.h": "f2ba3e7095415d2e03248b84a2e7dffb484b2cbed80c78b7373b485c73570f8d",
+    "sphincsplus.h": "31791e5e80b81bdbf9373894ce81dc5aef988e63c75993ef0b079168efbc1212",
+    "sphincsplusbase.h": "581b9d0899cccc14d2659c22e7bff2e9424f84a5745f1f7ad813751953cbaed7",
+    "sphincsplusbase_avx2.h": "4bebc39f779ca13c0d135da61cc8255d6c9c9ab51826ccef9c63b1288e349cad",
+    "stringutils.h": "85cb0752bf65b36f229254d7301d23c363db8062858e0af1af4cd6346ba10e87",
+    "sysutils.h": "888593c3e4cfed7888c64f7a4ab96be8648d3063070a15ab134825c5ae439110",
+    "threadpool.h": "41e27066551d2bd242a2c6df75cd2d13d892f7c13d335873a37b6409e7691f65",
+    "timerex.h": "838ea84ccd7a696f1682ea524dd6bf1105ccbb30b062a7a2feabd7993c2cef2b",
+    "timestamp.h": "e55433b2f0b8ba0fa6121cb27640ffeb8f59174a9badd48e2853b658ea765877",
+    "tlsalert.h": "372a4adefb5369782ccf010aef5c3245a8521e6f785035d59a6f8a943d4c6b3c",
+    "tlscert.h": "c5d670a808a658d1df4ff81b5ba62920d79d42f98a15acdc779bc5bc04514858",
+    "tlscertx509.h": "513068cb03678444e03e8c35eba95cc2a30d844ee0cf7d0961d517fa255bc2c2",
+    "tlsclient.h": "70e9a2fb19dfef11fcac4873159ca1fde96a77b48968d4640bf7393f1764fc3b",
+    "tlscodec.h": "9a001afce54ac928ac7f274498e59c1671e00cd4dbd0e05acfd979afe685f8bf",
+    "tlsdefs.h": "a8b414b5705ae395e7dab138d44e1e303e895790dfd75a90cdcdfaf9447eb190",
+    "tlsecdsader.h": "d9352ebbaae91b28646a344bbad02b98c803d2949dd56e6d0672469f538a8d2b",
+    "tlsengine.h": "3ba871159aa445bef9db15edc0261317bfc0ee6f79fd362717db475845ee6049",
+    "tlserrors.h": "dbcaab928b92aa356a42c3df0ed5ad5718c086de3e181e0dff1a0b7276b45d71",
+    "tlsextensions.h": "ff45ebc51f0f95af3a68fcb2c4ab00909c0d536bdf03953ecc88f549fc57275f",
+    "tlsgroups.h": "f1112f798f7a96a0c12b27611ddcdfe17fa47adc97076d562e12fd4beb18ebf4",
+    "tlshandshake.h": "ba1d6989f1e8bd478b65a38ded5b81ff1aba13d351a83f4745270bb02e76d5b5",
+    "tlsio.h": "750b16b005d416fce80f57efcf709ddae7d6a26cb59474c1c03eeb100970339d",
+    "tlskeyschedule.h": "949c9ea144765fc3ef6761c376f6cc9549fe5d0b02cacd810f3fce081e6537f0",
+    "tlslimits.h": "0343f6a0d4b1fe56ede5dd5f5f792f949cda946a56a03fce53c9ddaf0a7a7b69",
+    "tlsrecord.h": "df703e1b0061275080865e5fa551c61f808c64f47a093a25a7506a9e295e5808",
+    "tlsserver.h": "a6601ac1c8597aae937deb408ddb57766cffdb92bde81888bb969220e670a843",
+    "tlssession.h": "aa8488d393cf0f1f25d50cee620819aba921759b45652a6c0d965295e86aa24d",
+    "tlssigalgs.h": "a63ab89a48bbf6a2b1a1a14e85201e4a31f72c67e1b20610ee606b397fddb0ba",
+    "tlssignerdefault.h": "7b10e072ec22384f9e0d92b42761c43cd59cdcb163ebde9f39c8550e465ab639",
+    "tlssocket.h": "acb70295ce8d70dae050d5e8e92a1cfd97301c4229e63b3f6b372210701ebe8c",
+    "tlsstate.h": "e1df18514679693ec401dc5145c7870f86234b42178f1bab8ace789b4895a537",
+    "tlstranscript.h": "8bafbcf961d06c295afa8581d233f3f1b90787295c578fab4839e952cc16ce51",
+    "tlstypes.h": "9c611ad9c6d9969bdb1108e3ad74a4c12882eff8fbb9f99c40cccde22e27ae0a",
+    "transpose.h": "66dd1e3a50c1a70a5d4cbc078cf57f94baffb62864afbf7b28d77cbf4161305c",
+    "winutils.h": "684150ae23cd584bb6d7ea6ac58611f5c092853aea2b69290f1b7c693276c696",
+    "x509aia.h": "d80f608eaafa589ea736666b7a121cb0e7679eff2ff52d36bb797fc06144c2dd",
+    "x509cert.h": "0dd670b6d49980be4323f494c4cbaf364c2791c55039f1bbcd5ea6e9163f60d3",
+    "x509certwrite.h": "3866bb4c7d206919e2abe848cc144edb150dea38b496a6a21e7031f34bb4d82e",
+    "x509crl.h": "537b3e154235cbb310e738a3db68fa0af58608a7bf0b026630a959522445de1e",
+    "x509crlwrite.h": "97e530c0706d079683129bf5b0ff803e739058fdc9d6f5fcc53c968d048deb2a",
+    "x509csr.h": "a15a02202dfc48ce76aabcdad5d3d87b31e027a2c098b1d2f0bb2726d598d8c6",
+    "x509ext.h": "79914c8209a1417e6a033d1b722b9bd8be6fb2c63da0d9cf8716ee5bc270df7d",
+    "x509host.h": "964be2b584aadf7e2ae288459e41ca5dfba705b8799bf7acaff7b7ac078bcf2f",
+    "x509key.h": "e18917175d9b8c1fb564444155b0c28c4455688131f2f4f5d6a89905c5242a5d",
+    "x509keywrite.h": "fbe985efabec3ec89b625b93cc08d4d870c4631243c57ab7f830768093a2037f",
+    "x509name.h": "0433f948d9fa5ca6f213e3fcbc8a5e4a8b009354567d7697e5f63b6aca608fcd",
+    "x509ocsp.h": "dea66ffc8aa612321568ef3d90c8e1483156fb9eed8b4006c75b12a44a02501e",
+    "x509ocspinternal.h": "720795049c3a9ad9515e95a2ce047fe09377c5c69a2d64054ca0cf0e585daf3a",
+    "x509pem.h": "231e5489c92b01519132b9c15dad0c1e51879fd47d294b069fc790c8f75b826c",
+    "x509pkcs12.h": "50956afaac0a89845d35f85b8223bcf2976c0deaf76122aa9eb8914e5684c8b4",
+    "x509rev.h": "c539f9f39a8e7cf4ceeb1e04a077be6e2282ab912685021b73cab9898871cf05",
+    "x509revext.h": "81923d9bae69d96e50d6cf6c022e30a08e3d2c18369b4ed3ed4e281b58c92ada",
+    "x509sig.h": "c98868edd4352227eb8e2fd38bcb95a5a520affd8651d80d4116b34dbba252e2",
+    "x509sigver.h": "b9a3c0b40c5b60347cd2c82e59a61ea0da52aaef19f38a5adfa04772e8abc925",
+    "x509spki.h": "708ed19a0f57f720ec4d1892634ab51fd7d55e3547757a23097e92f1188f6152",
+    "x509store.h": "c7e5698c7308c003d8ba7e4b329332bfdf04c0011050cc5f07a722720c0007f7",
+    "x509time.h": "b76b81653e6d39cf0b8373c86eeecdd4e6ad8bb0e7117a250b705fd90269d9d2",
+    "x509types.h": "d7054d00fa5621c981d494b3ef0452ac0248c895345fa2f613f2f8aa9e9379eb",
+    "x509verify.h": "536a4adc3bb666ee7d31a1505672c9dc446c6dbb3439ffc69fd882d0dd0ed987",
+    "x509wrap.h": "4b794f65e7642e93fb7595c68652cb51adc29cad28f6751521125eb37e29d8d5",
+    "x509write.h": "9d18f71ee4df777520f655de7e7ca4d1c930f7af73d216026471f00fba383f09"
+  },
+  "artifacts": {
+    "aead-kat.bin": "01fba4097c7f1f28f06910ee127ec443cf417a2202669218f46e7344d273c8a3",
+    "aead-legacy.bin": "8fd1c5bcc0e16038bf17122f87dbc3fdb33dc878d509b67b22e2b967c570c628",
+    "aead-standard.bin": "11a9a23b835040129e9d5642541912d2efabf317ed8fdaf82733ecded0a08ff5",
+    "chacha.obj": "c650a617328e85a3012f876192575b0e732c99c4cf10899d3d1802c45b9eed99",
+    "compiler.log": "4c2953daf52392ef002206136f9c6e64fd77adcfdb745a980a305f1e470e5840",
+    "cpuinfo.log": "57805ebd043759aa4c3dcd2ebd5a4d6c0d1278184f0be628ca08899e9dbfb353",
+    "disassembly.log": "1f61ea5726390474e41c309de7e02fb75154276b9f35a5d3111e55fa65cf539f",
+    "fixtures.json": "429de1818e9d2e216a60d4d3f4a67200fee1261330816fbe2cc87b2bca9404d9",
+    "intutils.obj": "26d14f81a1f0059463916f5a54503f8d7941c4ceafeb97d01369d84213ff1df8",
+    "memutils.obj": "3bd82860591a0549da0bba92d8e7b1450b6000fae334613557b9ba648de6ef4a",
+    "poly-kat.bin": "94bb196a0d7d420f2c5c0af9ced36faf13d773c46cc65a58763c0f17468c605b",
+    "poly.bin": "3866f050e5213f00156224019064da8a078e0561fc3e70e99dc385d16bfd6102",
+    "poly1305.obj": "264cb78ce946e9d81c717d0a42cfa333254a0dffc10b1cc8bf1cbc9c158a0329",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification.obj": "e0916fc12faa86c89e64be3dff3eb4d201f6ea8e2b9524ba9647b5d12522faa6",
+    "release-build.log": "e317b7242f11e5703a0d45a5af94d4041ad6df477a16444c38c75667996f9aa6",
+    "release-run.log": "e00436d53706c80accefb88a3dac2fe2bf409e83a6a18884a91eb6bb7a21832e",
+    "release.exe": "9a8cc7fcdec0cafb9970f09d5ceecbad57783e9baa8fda8494080c7cf6816940",
+    "release.map": "7d1da731a359d6098c3f40c541b8096aacde3b4bc426e0be396ad1a47712c9b9",
+    "release.pdb": "235de47da4f3343670e2432c11d63361622eeeee2142c72a20e1b5044ea4ee12",
+    "sanitizer-build.log": "76733ada155457dec829fc28f561040e6564d68c2bc926f8f4f5155bbbc9cc4c",
+    "sanitizer-run.log": "e00436d53706c80accefb88a3dac2fe2bf409e83a6a18884a91eb6bb7a21832e",
+    "sanitizer.exe": "a3db6de16ee427ece33e48d2ca0c75953382ba1504fb6ab403334f7dcf765439",
+    "sanitizer.map": "53096ce7c4f2851298c50b93890b13e08b3f6d54a94b78db39a65a2d9ec5d758",
+    "sanitizer.pdb": "28f09f934d2f56d89b7fc0535e8ffb66f025a7dbb33121c6d54bba736b72f17e",
+    "stream-kat.bin": "b80e1658bfad4d6cbe405c6c95b8d62d6627565633bd1ced81cade7c6e477e00",
+    "stream.bin": "09a2d9d2915e110c66ae4958ffda32825f73e874c7f93cf34d255d8d835549e4",
+    "vc140.pdb": "0e82d36f06a4ec169d869056f7bc9cb0c0efb8d5a0502334bae4d26e8c2f8bda"
+  }
+}

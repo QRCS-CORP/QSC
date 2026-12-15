@@ -1,0 +1,149 @@
+{
+  "campaign": "QSA-05C",
+  "mode": "fuzz",
+  "compiler": "clang",
+  "backend": "scalar",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+  "run_id": "49204590042",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-pclmul",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa05c-dynamic/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-pclmul",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-fsanitize=fuzzer,address,undefined",
+        "-fno-sanitize-recover=all",
+        "/home/runner/work/QSC/QSC/Assurance/Components/QMAC/Harness/fuzz.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/qmac.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05c-dynamic/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa05c-dynamic/target",
+        "/home/runner/work/_temp/qsa05c-dynamic/corpus",
+        "-seed=505",
+        "-runs=10000",
+        "-max_len=1024",
+        "-timeout=10",
+        "-print_final_stats=1",
+        "-artifact_prefix=/home/runner/work/_temp/qsa05c-dynamic/"
+      ],
+      "log": "fuzz-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-QMAC-FUZZ-001",
+      "executions": 10000,
+      "status": "executed_review_pending",
+      "scope": "bounded synthetic streaming equivalence"
+    }
+  ],
+  "source_sha256": {
+    "qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "binary_sha256": "e4c91a858e544911509af041540366f56b336a15db84a1f236a066f7f4d03e9f",
+  "artifacts": {
+    "backend-macros.log": "a0f607c19d295fe6b2ed61fb370c66036c88640b415cf13922cbf588fc0b5fc3",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+    "corpus/09e079fb240d34dac24d1975d598367fe095070d": "78b03398cf2e7e204e60ccf2a723bc3780d316b78b7fe7768a1baff9a594121d",
+    "corpus/1cdcaddf4c67f13b6e7d9860c43cd5dd7969af30": "5cb4b4f241f3fb0781373fec34ba754694c7640f2f02ef2672ad95fb8415d9e4",
+    "corpus/48078c16f5f1a5e4d6498f26cd5852fef3092ec7": "477c3ecab10140dd74ec85481a7070750bbd79c7e3df61a39ab9e6bb8ef6c2c7",
+    "corpus/74ab40517242b5b0e088922a2b2afea9b60c4103": "c709e8d5a7fb6bc81ccaecc6f9bf68a9528376315352e40bde869fed179a69bf",
+    "corpus/82f17594f424ae944df7034401aabc06e4bf88a5": "df71161a6cf0b9ffe4ea883d60addb3d6986a18965e0bfc01ec380a6e18c916b",
+    "corpus/8e3e9d2171f33554182c9f94e455dda3e85c3d6b": "1dd6f18a932a9b2845044dfbe7555c990bb3f28fc2c87ab9a0fa80ab1ae66293",
+    "corpus/98416dc1f6bbe7e7a142d680e4d7879347c2e4cc": "9265ec2c6f76feca1fd7cfe165ef65a5b8c6f3d9ff6a7de8746f65b58d3e2dea",
+    "corpus/c5c9d08e9a3a9ce9de005040d913c93c128f5163": "bf8f650971d4fdf39c130f1ab6dfa908544193bbfdf426a824594b948dff2dfc",
+    "corpus/c7b6e9a429b4b017981472df32f93baa20ebf218": "3ba2084b8a284863169485a2ca134133f103bad5e592ec0720b0e1a60597c044",
+    "corpus/cef1f277633a4ba9c54aab89663c807e1ae037c4": "610a01ea585d1874ec7efc1b7788f72d03a13b0dd8711fba764feff6288d0d6b",
+    "corpus/dd1b4c33ea014ba993db4ca9996827b78625683d": "1f771ef15efb742a6923db354d26ddcb253e5acc1eeb36c39fac56f4b6580cbc",
+    "corpus/e2404dee99be34be18eee827b2ae081242b4d081": "03fcb49e2312967e20b0d089556ee2d62da5b203f14ae2d5f5c9006910a2b613",
+    "corpus/f03be96e26e7926051fd4a84bf533b6f595a8766": "444e0e621c98de391cdf3517005ae364a27e366c251d4b8fb48158d027115e97",
+    "corpus/f4b4bbb6653aefe0530bb336392c36b6557dc955": "69d8be22c0f891dd553b0ab502d269e648b38c19e4a788fd0b0d0b5574587cb9",
+    "corpus/seed-1": "67c872d4912c71f15d2d6134ddf1d33d46f4bab2b56fe787522e7e4c9b58657d",
+    "corpus/seed-128": "166b79fbb336ebaccebaa17662bc947ea728f0d25cd5da0e9e516e99d27d2e23",
+    "corpus/seed-16": "3a541af54435c8e07dd00496d02271e222a0bb6c2537b4fe26f90468b2f6eb89",
+    "corpus/seed-32": "4ce1bd94e31b417cc239af1be171f4226051fd81ab7deef4d49c40112144b3e1",
+    "corpus/seed-4": "e2f19d28392b3de893e3f3c1f080cbcc61d898819e3fa7b9a220d8aae9d102aa",
+    "corpus/seed-64": "4245e597eb511cae7cf79bccbcf912895b3aa6827e1b33aa85f48f151d23b3b0",
+    "corpus/seed-65": "afde56670e42150382e6547332030b5ca82770713a8fbf5d52c6ebf0867b5bf0",
+    "cpuinfo.log": "bcacbe5e6f6480149aab58c10c96cbd4ac2c4814d9adc4a967adfcdc8217d2fb",
+    "fuzz-run.log": "b618f81dfce701312b4e274af43d61c9b2f8905e20803d44f8bf1e7ac8079abd",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "target": "e4c91a858e544911509af041540366f56b336a15db84a1f236a066f7f4d03e9f"
+  }
+}

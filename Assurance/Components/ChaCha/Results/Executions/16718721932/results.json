@@ -1,0 +1,36 @@
+{
+  "campaign": "QSA-16",
+  "mode": "timing",
+  "compiler": "gcc",
+  "backend": "avx512",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+  "run_id": "49215961666",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "unsupported_runner_cpu",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [],
+  "error": "Required CPU features unavailable",
+  "artifacts": {
+    "cpuinfo.log": "b5944f2a69f64b6cff39397cac41fc694b9fe0e7bebf9eb20546e49cc13eb702",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

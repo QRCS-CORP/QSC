@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-FIELD-001",
+        "QSA-QMAC-FUNC-001",
+        "QSA-QMAC-STATE-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "memory",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "static",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-CT-001",
+        "QSA-QMAC-CT-002",
+        "QSA-QMAC-CT-CONTROL-001",
+        "QSA-QMAC-CT-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-BMC-001",
+        "QSA-QMAC-BMC-002",
+        "QSA-QMAC-BMC-CONTROL-001",
+        "QSA-QMAC-BMC-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-BINSEC-001",
+        "QSA-QMAC-BINSEC-002",
+        "QSA-QMAC-BINSEC-CONTROL-001",
+        "QSA-QMAC-BINSEC-CONTROL-002"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "fuzz",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-FUZZ-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "threading",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-THREAD-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "performance",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-PERF-001",
+        "QSA-QMAC-PERF-002",
+        "QSA-QMAC-PERF-003"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "QMAC",
+      "subjects": [
+        "QMAC"
+      ],
+      "discipline": "design",
+      "classification": "required_or_selected",
+      "evidence_status": "records_retained_review_pending",
+      "reason": "Refer to actual job scope, raw results, model and archive member; no acceptance inferred from an overall job result.",
+      "test_ids": [
+        "QSA-QMAC-DES-001"
+      ],
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "record": "Components/QMAC/Results/applicability.json"
+    }
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-05C",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+  "status": "scoped_execution_complete_full_acceptance_held",
+  "summary": {
+    "successful_jobs": 28,
+    "intended_jobs": 28,
+    "primary_archives": 28,
+    "current_archives": 28,
+    "superseded_archives": 0,
+    "github_digest_matches": 28,
+    "internal_manifest_entries_verified": 554,
+    "stable_test_ids": 21,
+    "indexed_execution_records": 119,
+    "current_named_group_outcomes": {
+      "PASS": 78
+    },
+    "current_raw_statuses": {
+      "screening_completed": 3,
+      "executed_review_pending": 21,
+      "verified": 2,
+      "record_retained": 2
+    },
+    "timing_target_profile_executions": 6,
+    "maximum_recorded_target_absolute_t": 3.2821273398093886,
+    "selected_formal_target_executions": 4
+  },
+  "jobs": [
+    {
+      "id": 151369795647,
+      "name": "preflight",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371661,
+      "name": "timing (clang, scalar)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371668,
+      "name": "design",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371672,
+      "name": "dynamic (fuzz, clang, scalar)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371679,
+      "name": "dynamic (thread, gcc, scalar)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371682,
+      "name": "timing (gcc, pclmul)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371686,
+      "name": "binsec",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371727,
+      "name": "timing (gcc, scalar)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371763,
+      "name": "performance (avx512, ubuntu-24.04)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371774,
+      "name": "performance (arm-scalar, ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371777,
+      "name": "performance (scalar, ubuntu-24.04)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371793,
+      "name": "performance (pclmul, ubuntu-24.04)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371796,
+      "name": "performance (arm, ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371813,
+      "name": "cbmc",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371827,
+      "name": "performance (avx2, ubuntu-24.04)",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371855,
+      "name": "gcc-scalar",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371875,
+      "name": "gcc-arm-scalar",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370371877,
+      "name": "gcc-avx2",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372020,
+      "name": "gcc-avx512",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372036,
+      "name": "clang-pclmul",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372037,
+      "name": "gcc-arm",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372059,
+      "name": "clang-avx512",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372074,
+      "name": "clang-arm",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372086,
+      "name": "clang-avx2",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372087,
+      "name": "msvc-scalar",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372090,
+      "name": "gcc-pclmul",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372094,
+      "name": "clang-arm-scalar",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": 151370372126,
+      "name": "clang-scalar",
+      "conclusion": "success",
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "workflow_run_id": 49204590042,
+  "timing": [
+    {
+      "artifact_id": 16714585422,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": "clang",
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714585422.zip",
+      "raw_result": "Results/Executions/16714585422/results.json",
+      "primary_member": "results.json",
+      "subject_id": "QMAC",
+      "discipline": "timing",
+      "mode": "timing",
+      "observation": {
+        "id": "QSA-QMAC-CT-001",
+        "name": "field-update",
+        "target": 2,
+        "class0": 524552,
+        "class1": 525217,
+        "max_abs_t": 1.629130020809741,
+        "detected": false,
+        "trace": "field-update.bin",
+        "trace_bytes": 9449811,
+        "status": "no_timing_difference_detected"
+      }
+    },
+    {
+      "artifact_id": 16714585422,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": "clang",
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714585422.zip",
+      "raw_result": "Results/Executions/16714585422/results.json",
+      "primary_member": "results.json",
+      "subject_id": "QMAC",
+      "discipline": "timing",
+      "mode": "timing",
+      "observation": {
+        "id": "QSA-QMAC-CT-002",
+        "name": "complete-tag",
+        "target": 3,
+        "class0": 524552,
+        "class1": 525217,
+        "max_abs_t": 3.2821273398093886,
+        "detected": false,
+        "trace": "complete-tag.bin",
+        "trace_bytes": 9449811,
+        "status": "no_timing_difference_detected"
+      }
+    },
+    {
+      "artifact_id": 16714580354,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": "gcc",
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714580354.zip",
+      "raw_result": "Results/Executions/16714580354/results.json",
+      "primary_member": "results.json",
+      "subject_id": "QMAC",
+      "discipline": "timing",
+      "mode": "timing",
+      "observation": {
+        "id": "QSA-QMAC-CT-001",
+        "name": "field-update",
+        "target": 2,
+        "class0": 524552,
+        "class1": 525217,
+        "max_abs_t": 0.8813399273562765,
+        "detected": false,
+        "trace": "field-update.bin",
+        "trace_bytes": 9449811,
+        "status": "no_timing_difference_detected"
+      }
+    },
+    {
+      "artifact_id": 16714580354,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": "gcc",
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714580354.zip",
+      "raw_result": "Results/Executions/16714580354/results.json",
+      "primary_member": "results.json",
+      "subject_id": "QMAC",
+      "discipline": "timing",
+      "mode": "timing",
+      "observation": {
+        "id": "QSA-QMAC-CT-002",
+        "name": "complete-tag",
+        "target": 3,
+        "class0": 524552,
+        "class1": 525217,
+        "max_abs_t": 1.832646184371222,
+        "detected": false,
+        "trace": "complete-tag.bin",
+        "trace_bytes": 9449811,
+        "status": "no_timing_difference_detected"
+      }
+    },
+    {
+      "artifact_id": 16714540555,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": "gcc",
+      "backend": "pclmul",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714540555.zip",
+      "raw_result": "Results/Executions/16714540555/results.json",
+      "primary_member": "results.json",
+      "subject_id": "QMAC",
+      "discipline": "timing",
+      "mode": "timing",
+      "observation": {
+        "id": "QSA-QMAC-CT-001",
+        "name": "field-update",
+        "target": 2,
+        "class0": 524552,
+        "class1": 525217,
+        "max_abs_t": 2.0379232963728953,
+        "detected": false,
+        "trace": "field-update.bin",
+        "trace_bytes": 9449811,
+        "status": "no_timing_difference_detected"
+      }
+    },
+    {
+      "artifact_id": 16714540555,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": "gcc",
+      "backend": "pclmul",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714540555.zip",
+      "raw_result": "Results/Executions/16714540555/results.json",
+      "primary_member": "results.json",
+      "subject_id": "QMAC",
+      "discipline": "timing",
+      "mode": "timing",
+      "observation": {
+        "id": "QSA-QMAC-CT-002",
+        "name": "complete-tag",
+        "target": 3,
+        "class0": 524552,
+        "class1": 525217,
+        "max_abs_t": 1.6244982722220194,
+        "detected": false,
+        "trace": "complete-tag.bin",
+        "trace_bytes": 9449811,
+        "status": "no_timing_difference_detected"
+      }
+    }
+  ],
+  "formal": [
+    {
+      "artifact_id": 16714526156,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714526156.zip",
+      "raw_result": "Results/Executions/16714526156/qsa05c-cbmc/results.json",
+      "primary_member": "qsa05c-cbmc/results.json",
+      "subject_id": "QMAC",
+      "discipline": "cbmc",
+      "mode": null,
+      "observation": {
+        "id": "QSA-QMAC-BMC-001",
+        "entry": "qsa_qmac_lifecycle",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSA-QMAC-BMC-001.log",
+        "unwind": 512,
+        "unwindset": {},
+        "property_count": 5933,
+        "successful_properties": 5933,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      }
+    },
+    {
+      "artifact_id": 16714526156,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714526156.zip",
+      "raw_result": "Results/Executions/16714526156/qsa05c-cbmc/results.json",
+      "primary_member": "qsa05c-cbmc/results.json",
+      "subject_id": "QMAC",
+      "discipline": "cbmc",
+      "mode": null,
+      "observation": {
+        "id": "QSA-QMAC-BMC-002",
+        "entry": "qsa_qmac_identity",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSA-QMAC-BMC-002.log",
+        "unwind": 512,
+        "unwindset": {},
+        "property_count": 6156,
+        "successful_properties": 6156,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ]
+      }
+    },
+    {
+      "artifact_id": 16714088002,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714088002.zip",
+      "raw_result": "Results/Executions/16714088002/qsa05c-binsec/results.json",
+      "primary_member": "qsa05c-binsec/results.json",
+      "subject_id": "QMAC",
+      "discipline": "binsec",
+      "mode": null,
+      "observation": {
+        "id": "QSA-QMAC-BINSEC-001",
+        "entry": "qsa_qmac_field",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "verified",
+        "exit_code": 0,
+        "script": "QSA-QMAC-BINSEC-001.ini",
+        "log": "QSA-QMAC-BINSEC-001.log",
+        "stats": "QSA-QMAC-BINSEC-001.toml"
+      }
+    },
+    {
+      "artifact_id": 16714088002,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": "scalar",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "primary_archive": "Results/Archives/github-actions-artifact-16714088002.zip",
+      "raw_result": "Results/Executions/16714088002/qsa05c-binsec/results.json",
+      "primary_member": "qsa05c-binsec/results.json",
+      "subject_id": "QMAC",
+      "discipline": "binsec",
+      "mode": null,
+      "observation": {
+        "id": "QSA-QMAC-BINSEC-002",
+        "entry": "qsa_qmac_tag",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "verified",
+        "exit_code": 0,
+        "script": "QSA-QMAC-BINSEC-002.ini",
+        "log": "QSA-QMAC-BINSEC-002.log",
+        "stats": "QSA-QMAC-BINSEC-002.toml"
+      }
+    }
+  ],
+  "design": [
+    {
+      "artifact_id": 16713629004,
+      "run_id": 49204590042,
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "selection": "current",
+      "compiler": null,
+      "backend": null,
+      "platform": null,
+      "primary_archive": "Results/Archives/github-actions-artifact-16713629004.zip",
+      "raw_result": "Results/Executions/16713629004/field-model.json",
+      "primary_member": "field-model.json",
+      "result": {
+        "modulus": "0x10000000000000000000000000000000000000000000000000000000000000425",
+        "rabin_irreducible": true,
+        "gcd_at_128": "0x1",
+        "frobenius_256": "0x2",
+        "linear_reduction_basis_512": true,
+        "scope": "Mathematical polynomial and fold model; separate from compiled implementation"
+      }
+    }
+  ],
+  "review_notes": [
+    "Archive integrity and raw result indexing completed without re-executing cryptographic tests.",
+    "CI completion, recorded functional outcomes, statistical nondetection and bounded solver results retain distinct meanings.",
+    "Complete semantic and design review, dependency acceptance and additional unevaluated scopes are not promoted by this integration.",
+    "SCB and QMAC preflight archives lack an original internal checksum manifest. Their GitHub archive digests were verified and member hashes computed at retention."
+  ]
+}

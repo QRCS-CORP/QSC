@@ -1,0 +1,670 @@
+{
+  "campaign": "QSA-16",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+  "cryptography": "41.0.7",
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+  "status": "executed_review_pending",
+  "cases": [
+    {
+      "id": "STREAM-256-0",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-1",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-15",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-16",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-17",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-63",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-64",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-65",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-255",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-256",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-257",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-511",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-512",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-513",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-1023",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-1024",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-1025",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-2049",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-8191",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-8192",
+      "status": "pass"
+    },
+    {
+      "id": "STREAM-256-8193",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-0-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-0-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-0-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-0-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-0-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-0-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-15-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-15-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-15-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-15-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-15-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-15-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-16-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-16-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-16-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-16-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-16-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-16-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-17-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-17-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-17-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-17-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-17-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-17-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-63-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-63-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-63-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-63-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-63-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-63-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-64-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-64-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-64-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-64-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-64-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-64-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-65-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-65-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-65-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-65-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-65-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-65-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-255-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-255-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-255-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-255-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-255-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-255-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-256-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-256-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-256-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-256-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-256-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-256-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-257-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-257-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-257-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-257-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-257-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-257-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-511-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-511-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-511-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-511-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-511-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-511-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-512-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-512-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-512-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-512-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-512-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-512-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-513-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-513-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-513-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-513-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-513-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-513-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1023-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1023-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1023-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1023-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1023-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1023-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1024-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1024-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1024-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1024-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1024-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1024-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1025-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1025-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1025-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1025-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1025-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-1025-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-2049-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-2049-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-2049-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-2049-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-2049-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-2049-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8191-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8191-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8191-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8191-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8191-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8191-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8192-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8192-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8192-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8192-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8192-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8192-33",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8193-0",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8193-1",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8193-15",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8193-16",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8193-17",
+      "status": "pass"
+    },
+    {
+      "id": "AEAD-256-8193-33",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-0",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-1",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-15",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-16",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-17",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-63",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-64",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-65",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-127",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-128",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-129",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-1023",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-1024",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-1025",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-8191",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-8192",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-8193",
+      "status": "pass"
+    },
+    {
+      "id": "POLY1305-8320",
+      "status": "pass"
+    }
+  ]
+}

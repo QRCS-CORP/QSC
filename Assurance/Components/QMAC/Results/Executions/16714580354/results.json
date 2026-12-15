@@ -1,0 +1,222 @@
+{
+  "campaign": "QSA-05C",
+  "mode": "timing",
+  "compiler": "gcc",
+  "backend": "scalar",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+  "run_id": "49204590042",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-pclmul",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-tree-vectorize",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa05c-timing/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/_temp/dudect",
+        "rev-parse",
+        "HEAD"
+      ],
+      "log": "dudect-revision.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-march=x86-64",
+        "-mno-pclmul",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-fno-tree-vectorize",
+        "-I/home/runner/work/_temp/dudect/src",
+        "/home/runner/work/QSC/QSC/Assurance/Components/QMAC/Harness/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/qmac.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa05c-timing/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05c-timing/target",
+        "0",
+        "/home/runner/work/_temp/qsa05c-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05c-timing/target",
+        "1",
+        "/home/runner/work/_temp/qsa05c-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05c-timing/target",
+        "2",
+        "/home/runner/work/_temp/qsa05c-timing/field-update.bin"
+      ],
+      "log": "field-update.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa05c-timing/target",
+        "3",
+        "/home/runner/work/_temp/qsa05c-timing/complete-tag.bin"
+      ],
+      "log": "complete-tag.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-QMAC-CT-CONTROL-001",
+      "name": "positive-control",
+      "target": 0,
+      "class0": 25011,
+      "class1": 24978,
+      "max_abs_t": 2123.1226454670373,
+      "detected": true,
+      "trace": "positive-control.bin",
+      "trace_bytes": 449991,
+      "status": "control_qualified"
+    },
+    {
+      "id": "QSA-QMAC-CT-CONTROL-002",
+      "name": "negative-control",
+      "target": 1,
+      "class0": 524552,
+      "class1": 525217,
+      "max_abs_t": 1.3689599018550804,
+      "detected": false,
+      "trace": "negative-control.bin",
+      "trace_bytes": 9449811,
+      "status": "control_qualified"
+    },
+    {
+      "id": "QSA-QMAC-CT-001",
+      "name": "field-update",
+      "target": 2,
+      "class0": 524552,
+      "class1": 525217,
+      "max_abs_t": 0.8813399273562765,
+      "detected": false,
+      "trace": "field-update.bin",
+      "trace_bytes": 9449811,
+      "status": "no_timing_difference_detected"
+    },
+    {
+      "id": "QSA-QMAC-CT-002",
+      "name": "complete-tag",
+      "target": 3,
+      "class0": 524552,
+      "class1": 525217,
+      "max_abs_t": 1.832646184371222,
+      "detected": false,
+      "trace": "complete-tag.bin",
+      "trace_bytes": 9449811,
+      "status": "no_timing_difference_detected"
+    }
+  ],
+  "source_sha256": {
+    "qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c",
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "affinity_cpu": 0,
+  "binary_sha256": "b450dacdcef8246aa9bdec373cc7e0e4131d79e6164db8dbf2df7eab555c606f",
+  "artifacts": {
+    "backend-macros.log": "e298b12b11ca39a46bd2f32dd31f2fa769825f15daf0d8d1ed2edbe71f89d5c6",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "complete-tag.bin": "cb37826e33858772a3cad9563bff199fefaf7f4a71c68d3b4f78c0a51662acc9",
+    "complete-tag.log": "dc000de6378d7aacdb010a556e46273703e7c4645fc4f086fa9c07ac1cca0e44",
+    "cpuinfo.log": "220754862511b66ec379acaf1ac5b224e063e5a35e9a2de0906b8b62984560f5",
+    "dudect-revision.log": "edc2c8b8d9f5601960e7dcc3ef8e9c91247bd3905dcb7e5bf1f038309bb1d64e",
+    "field-update.bin": "d9e9edde740de927542d00100fce1dafb125476a0740d83834e3a544adcdb148",
+    "field-update.log": "072350fd9c3b7ec4c5240d135f81341e313f2329613d358a93caede280f7d007",
+    "negative-control.bin": "d9b4c626b146d97faa7e03ced94524c90562ee1f7c1673f32151cadae1428974",
+    "negative-control.log": "794bc733c1f0b4f66e268107b6cdaf3fff219ba941dcd21c0d4b8fd2a5e9d8fe",
+    "positive-control.bin": "f0a7bfbc6521a7d30bcd129db848e88920cb1997a628c1953f406e3863e43f6d",
+    "positive-control.log": "424788b4edc3cee229188768e6ac2964558496b8b84951f84566d5717d5ea6c0",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "target": "b450dacdcef8246aa9bdec373cc7e0e4131d79e6164db8dbf2df7eab555c606f"
+  }
+}

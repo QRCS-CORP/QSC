@@ -1,0 +1,169 @@
+{
+  "campaign": "QSA-16",
+  "mode": "performance",
+  "compiler": "gcc",
+  "backend": "avx512",
+  "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+  "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
+  "run_id": "49215961666",
+  "attempt": "1",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "8d2ed568276a8009cf4bea8181640ee149c71a46",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-mavx512f",
+        "-mavx512bw",
+        "-mavx512dq",
+        "-mavx512vl",
+        "-dM",
+        "-E",
+        "/home/runner/work/_temp/qsa16-performance/backend.c"
+      ],
+      "log": "backend-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-mavx512f",
+        "-mavx512bw",
+        "-mavx512dq",
+        "-mavx512vl",
+        "/home/runner/work/QSC/QSC/Assurance/Components/ChaCha/Harness/performance.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/chacha.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/poly1305.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa16-performance/target"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/runner/work/_temp/qsa16-performance/target"
+      ],
+      "log": "performance-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "id": "QSA-CHACHA-PERF-001",
+      "bytes": 64,
+      "iterations": 2048,
+      "samples": 9,
+      "median_MiB_s": 363.93386302693983,
+      "min_MiB_s": 337.4092369152698,
+      "max_MiB_s": 372.6826592249393
+    },
+    {
+      "id": "QSA-CHACHA-PERF-001",
+      "bytes": 8320,
+      "iterations": 2048,
+      "samples": 9,
+      "median_MiB_s": 3385.2777292265296,
+      "min_MiB_s": 3343.4996297459948,
+      "max_MiB_s": 3421.8306478104496
+    },
+    {
+      "id": "QSA-POLY1305-PERF-001",
+      "bytes": 64,
+      "iterations": 2048,
+      "samples": 9,
+      "median_MiB_s": 945.6157471499141,
+      "min_MiB_s": 904.8922092400353,
+      "max_MiB_s": 946.2528387585162
+    },
+    {
+      "id": "QSA-POLY1305-PERF-001",
+      "bytes": 8320,
+      "iterations": 2048,
+      "samples": 9,
+      "median_MiB_s": 3899.5177076499176,
+      "min_MiB_s": 3881.755747984473,
+      "max_MiB_s": 3919.166290828668
+    },
+    {
+      "id": "QSA-AEAD-PERF-001",
+      "bytes": 64,
+      "iterations": 2048,
+      "samples": 9,
+      "median_MiB_s": 152.87247378237075,
+      "min_MiB_s": 150.4240755538013,
+      "max_MiB_s": 154.1432471693134
+    },
+    {
+      "id": "QSA-AEAD-PERF-001",
+      "bytes": 8320,
+      "iterations": 2048,
+      "samples": 9,
+      "median_MiB_s": 1730.8270956987617,
+      "min_MiB_s": 1513.885779600403,
+      "max_MiB_s": 1742.1746606753013
+    }
+  ],
+  "source_sha256": {
+    "chacha.c": "ec268c0e3ff50a73f610b8071e7ab5ae01468913e488e65ffc2598be32b0a83b",
+    "poly1305.c": "bbed32af0c546804928a00df40ce6c83ab9d3a6bc9e0e64290ee06a89d847656",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e"
+  },
+  "affinity_cpu": 0,
+  "binary_sha256": "2dd8e31b14155663ae7d5c8cd822ae2291a5f3da9ad40ef493eb75cbfd4f1fca",
+  "artifacts": {
+    "backend-macros.log": "766fe0f87ac4942b365f9ce27f7fdf20bc85373e954de4885a1fdb61e2b10292",
+    "backend.c": "4244154ee33e0c92f6950e6eb5c39594a5c6cc0e035fa6def331f2b221b7fb43",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "01426808220c1315aa358fcc861dddcaf313144340417e879482c9d930c588e7",
+    "performance-run.log": "042ec8a437356ba8f5d2175eb584673df32b11ddfb6d007082529f777f595e85",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "target": "2dd8e31b14155663ae7d5c8cd822ae2291a5f3da9ad40ef493eb75cbfd4f1fca"
+  }
+}
