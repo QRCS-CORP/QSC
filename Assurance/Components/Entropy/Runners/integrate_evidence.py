@@ -140,7 +140,7 @@ def main():
                 add(t)
             if "test_id" in j:
                 add({"id": j["test_id"], "status": j["status"],
-                     "scope": j["scope"], "completed_runs": j.get("completed_runs", j.get("runs_completed", 50000))},
+                     "scope": j["scope"], "completed_runs": j["metrics"]["executions"]},
                     j.get("mode"))
         print(f"Verified {aid}: {count} internal manifest entries", flush=True)
     assert manifest_count == 891, manifest_count
