@@ -34,3 +34,7 @@ The mechanism and its entropy input assumptions are distinct. No entropy certifi
 ## Supplemental evidence
 
 QSA-HCG-FAULT-001 and QSA-HCG-STATE-001 passed GCC and Clang release and sanitizer builds. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
+
+## Final-gate evidence
+
+Extended API and independent-context concurrency, bounded public-fixture corpus and instrumented fuzzing completed. BINSEC verified QSA-HCG-BINSEC-001 (generation) and QSA-HCG-BINSEC-002 (update) with qualified controls under the registered deterministic scalar model. [Final-gate register](../Entropy/Results/final-gate-progress.json). Historical vector applicability and transitive acceptance remain separate.
