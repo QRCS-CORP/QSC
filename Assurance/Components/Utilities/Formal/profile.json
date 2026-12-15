@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "component": "Utilities",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "compiler": "gcc-14",
+  "sources": [
+    "memutils.c",
+    "intutils.c",
+    "donna128.c"
+  ]
+}
