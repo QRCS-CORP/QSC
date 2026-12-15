@@ -29,4 +29,8 @@ Scalar GCC coverage: 132/151 lines, 77/140 branches, 11/13 functions. GCC analyz
 
 [Shared generator harness](../CSG/Harness/generator_qualification.c) · [Reference model](../CSG/References/reference.py) · [Timing runner](../CSG/Runners/timing.py) · [Formal configuration](../CSG/Configurations/formal.json)
 
-The mechanism and its entropy input assumptions are distinct. No entropy certification or blanket timing guarantee is inferred. Full acceptance awaits the remaining applicable state/failure cases, semantic binary review, reconciliation of standards-specific and historical vector evidence, and inherited HMAC/entropy/utility evidence.
+The mechanism and its entropy input assumptions are distinct. No entropy certification or blanket timing guarantee is inferred. The extended review reconciles selected SP 800-90A construction requirements, additional state/failure contracts and disposal-leaf machine-code inspection. Full acceptance awaits broader API/binary verification, reconciliation of historical vector evidence and inherited dependency obligations.
+
+## Supplemental evidence
+
+QSA-HCG-FAULT-001 and QSA-HCG-STATE-001 passed GCC and Clang release and sanitizer builds. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
