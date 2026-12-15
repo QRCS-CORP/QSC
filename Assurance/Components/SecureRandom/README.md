@@ -16,6 +16,10 @@ SecureRandom provides process-wide synchronized access to a CSG-backed 1,024-byt
 
 QSA-SECURERANDOM-FUNC-001 passed across 20 generator executions. The tested sequence spans the cache boundary, compares segmented and unsegmented consumption of the same public fixture stream, checks 1,024 bounded 32-bit integer results per execution and verifies post-disposal failure clearing. QSA-SECURERANDOM-TSAN-001 passed eight-worker synchronized generation, including the dedicated scalar ThreadSanitizer job.
 
-Scalar GCC coverage: 92/229 lines, 42/130 branches and 9/31 functions. GCC analyzer: zero warnings. These results support the measured cache and concurrency scenarios; full range API coverage, lifecycle concurrency and allocation/entropy failure qualification remain open. Range membership checks alone do not establish distribution uniformity.
+Scalar GCC coverage: 92/229 lines, 42/130 branches and 9/31 functions. GCC analyzer: zero warnings. These results support the measured cache and concurrency scenarios; full range API coverage, lifecycle concurrency and allocation/entropy failure qualification remain open. Range membership checks alone do not establish distribution uniformity; the extended review additionally records the rejection-mapping argument conditional on uniform generator input.
 
 [Shared generator harness](../CSG/Harness/generator_qualification.c) · [Results](../Entropy/Results/results.json)
+
+## Supplemental evidence
+
+QSA-SECURERANDOM-FUNC-002 passed GCC and Clang release and sanitizer builds, including selected integer interval boundaries. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
