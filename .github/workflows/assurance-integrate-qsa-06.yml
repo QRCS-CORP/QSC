@@ -1,0 +1,41 @@
+name: Integrate QSA-06 retained evidence
+on:
+  push:
+    branches: ['assurance/integrate-qsa-06']
+    paths: ['.github/workflows/assurance-integrate-qsa-06.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  integrate:
+    if: github.ref == 'refs/heads/assurance/integrate-qsa-06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Retain originals and build central evidence indices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin master
+          test "$(git rev-parse origin/master)" = 4889ff080750cbbe490b18253040201a38863736
+          python3 Assurance/Components/Entropy/Runners/integrate_evidence.py
+          git add Assurance README.md
+          git diff --cached --name-only | tee "$RUNNER_TEMP/qsa06-integration-files.txt"
+          if grep -vE '^(README\.md|Assurance/(README\.md|index\.json|claims\.json|applicability\.json|dependency-map\.json|integrity-review\.json|SHA256SUMS)|Assurance/Components/(Entropy|CSG|HCG|SecureRandom)/)' "$RUNNER_TEMP/qsa06-integration-files.txt"; then exit 1; fi
+          git diff --cached --quiet -- Source CMakeLists.txt cmake
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Integrate QSA-06 source-pinned randomness evidence and central registers'
+          git push origin HEAD:refs/heads/assurance/integrate-qsa-06
+          git rev-parse HEAD
+      - name: Retain integration file inventory
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-integration-inventory
+          path: ${{ runner.temp }}/qsa06-integration-files.txt
+          if-no-files-found: warn
