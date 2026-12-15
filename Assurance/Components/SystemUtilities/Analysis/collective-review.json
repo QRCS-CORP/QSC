@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13B",
+  "review_date": "2026-12-14",
+  "phase": "collective_review",
+  "status": "initial_matrix_reviewed_acceptance_open",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Decimal parsing, sorting, list and queue operations; existing debug-only self-tests in the coverage profile.",
+  "results": {
+    "configuration_targets": 7,
+    "successful_configuration_targets": 7,
+    "ctest_groups": 15,
+    "jobs": [
+      {
+        "profile": "gcc baseline",
+        "run_id": 49433114848,
+        "job_id": 152163028210,
+        "artifact_id": 16830118209,
+        "workflow_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028210",
+        "status": "success",
+        "ctest_groups": 2,
+        "log_reviewed": true
+      },
+      {
+        "profile": "clang baseline",
+        "run_id": 49433114848,
+        "job_id": 152163028257,
+        "artifact_id": 16830350258,
+        "workflow_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028257",
+        "status": "success",
+        "ctest_groups": 2,
+        "log_reviewed": true
+      },
+      {
+        "profile": "ASan/UBSan/LSan",
+        "run_id": 49433114848,
+        "job_id": 152163028277,
+        "artifact_id": 16830238107,
+        "workflow_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028277",
+        "status": "success",
+        "ctest_groups": 2,
+        "log_reviewed": true
+      },
+      {
+        "profile": "coverage",
+        "run_id": 49433114848,
+        "job_id": 152163028250,
+        "artifact_id": 16830108350,
+        "workflow_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028250",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "static",
+        "run_id": 49433114848,
+        "job_id": 152163028213,
+        "artifact_id": 16830043301,
+        "workflow_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028213",
+        "status": "success",
+        "ctest_groups": 2,
+        "log_reviewed": true
+      },
+      {
+        "profile": "MSVC x64",
+        "run_id": 49438267596,
+        "job_id": 152180774991,
+        "artifact_id": 16831882888,
+        "workflow_commit": "950dd6dfe39c4046a3cde53cf7bc2b6e43ee33ca",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438267596/job/152180774991",
+        "status": "success",
+        "ctest_groups": 2,
+        "log_reviewed": true
+      },
+      {
+        "profile": "AppleClang arm64",
+        "run_id": 49438267596,
+        "job_id": 152180775660,
+        "artifact_id": 16833320110,
+        "workflow_commit": "950dd6dfe39c4046a3cde53cf7bc2b6e43ee33ca",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438267596/job/152180775660",
+        "status": "success",
+        "ctest_groups": 2,
+        "log_reviewed": true
+      }
+    ]
+  },
+  "coverage": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16830108350,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "arrayutils.c",
+        "lines": 219,
+        "line_percent": 73.97,
+        "branches": 210,
+        "branch_executed_percent": 83.81,
+        "branch_taken_percent": 48.57,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "collection.c",
+        "lines": 409,
+        "line_percent": 0,
+        "branches": 386,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "list.c",
+        "lines": 340,
+        "line_percent": 45,
+        "branches": 318,
+        "branch_executed_percent": 46.54,
+        "branch_taken_percent": 27.99,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "queue.c",
+        "lines": 262,
+        "line_percent": 71.76,
+        "branches": 258,
+        "branch_executed_percent": 75.97,
+        "branch_taken_percent": 44.19,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "qsort.c",
+        "lines": 366,
+        "line_percent": 16.12,
+        "branches": 248,
+        "branch_executed_percent": 19.35,
+        "branch_taken_percent": 15.73,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "stringutils.c",
+        "lines": 454,
+        "line_percent": 0,
+        "branches": 494,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "fileutils.c",
+        "lines": 505,
+        "line_percent": 0,
+        "branches": 538,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "folderutils.c",
+        "lines": 167,
+        "line_percent": 0,
+        "branches": 133,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "consoleutils.c",
+        "lines": 253,
+        "line_percent": 0,
+        "branches": 242,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "sysutils.c",
+        "lines": 144,
+        "line_percent": 0,
+        "branches": 62,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "winutils.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "timestamp.c",
+        "lines": 195,
+        "line_percent": 0,
+        "branches": 188,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "timerex.c",
+        "lines": 71,
+        "line_percent": 0,
+        "branches": 42,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      }
+    ]
+  },
+  "verified_instrumentation": {
+    "asan_ubsan": "All retained compile command entries contain -fsanitize=address,undefined; no sanitizer diagnostic in reviewed test logs; leak detection requested by workflow.",
+    "tsan": "not scheduled",
+    "static": "-fanalyzer confirmed in retained compile commands for owned translation units; only compiled code covered."
+  },
+  "findings": [
+    "Coverage remains concentrated in four modules; nine others are unexercised or have no measured functions in the Linux coverage configuration.",
+    "Shared compilation diagnostic: testutils.c:280 ignores fgets return value in the existing interactive helper. Not exercised by the noninteractive driver; review separately without modifying protected tests."
+  ],
+  "outstanding_acceptance_obligations": [
+    "Add collection, string, path, temporary file/folder, console, system, Windows and time/timer contract qualification; expand sorting and container coverage.",
+    "Classify every owned public API and applicable allocation/ownership and bounded-model obligations."
+  ],
+  "publication": {
+    "primary_artifacts": "GitHub Actions retention is temporary; durable archive and per-test records pending.",
+    "component_readme": "pending",
+    "central_catalogue": "unchanged",
+    "accepted_claims": []
+  },
+  "production_modifications": []
+}
