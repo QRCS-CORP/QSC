@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13B",
+  "review_date": "2026-12-14",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "supplemental_execution_passed_scope_review_open",
+  "runs": [
+    {
+      "run_id": 49455789393,
+      "jobs": [
+        {
+          "job_id": 152240334308,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240334647,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240334658,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240334673,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240334699,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240334767,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16841416340,
+          "name": "QSA-13B-supplemental-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:cf13c7534f838c85342c101c44720fc8e7b38663db5bbfdb169ef518e8c43ead",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:21Z"
+        },
+        {
+          "id": 16840312345,
+          "name": "QSA-13B-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:e6f0ccb0203084db96660f0d7024eede45604f641e277917614d54d59bee9a39",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:21Z"
+        },
+        {
+          "id": 16839774395,
+          "name": "QSA-13B-supplemental-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:e9ae02c1370986445af94fb9a3146daf17a08d4a8ed7e7d4844e4ac44e8cd627",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:21Z"
+        },
+        {
+          "id": 16839219905,
+          "name": "QSA-13B-supplemental-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:8315b00722f58c0d4b8d3c5489dcaaf5f02fc2cfb64a1b340534b86a01f957cc",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:21Z"
+        },
+        {
+          "id": 16839024946,
+          "name": "QSA-13B-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:104710a4e2504c4fa3c04988d79a969fbe5d347579f88d46becabad7576f0a81",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:21Z"
+        },
+        {
+          "id": 16838729291,
+          "name": "QSA-13B-supplemental-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:d82fea39349d6ef20c6eee1a0ff0625ee2ed1fb635f8f532727a7bca87c3084f",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:21Z"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "artifact_id": 16838729291,
+      "profile": "GCC Debug supplemental",
+      "line_percent": {
+        "arrayutils": 0,
+        "collection": 50.86,
+        "list": 0,
+        "queue": 0,
+        "qsort": 0,
+        "stringutils": 15.86,
+        "fileutils": 14.06,
+        "folderutils": 8.38,
+        "consoleutils": 6.32,
+        "sysutils": 5.56,
+        "winutils": null,
+        "timestamp": 43.59,
+        "timerex": 25.35
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "findings": [
+    "All six supplemental configuration targets passed. The fixture exercises collection index/lookup/removal, strings, local files/folders, calendar and system contracts. No measured Linux winutils functions; coverage is per separate harness, not cumulative."
+  ],
+  "outstanding": [
+    "Complete public API applicability and residual coverage review, allocation/failure paths and Windows-specific contracts.",
+    "Durable primary archive and central acceptance catalogue pending."
+  ]
+}
