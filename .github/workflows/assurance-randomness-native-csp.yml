@@ -1,0 +1,46 @@
+name: QSA-06A native CSP contracts
+on:
+  push:
+    branches: ['assurance/qsa-06-randomness']
+    paths:
+      - '.github/workflows/assurance-randomness-native-csp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  performance:
+    name: '${{ matrix.compiler }}-${{ matrix.backend }} native CSP contracts'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {compiler: msvc, backend: scalar, os: windows-2022}
+          - {compiler: apple-clang, backend: native, os: macos-15}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Execute Darwin CSP contracts
+        if: runner.os != 'Windows'
+        run: python3 Assurance/Components/Entropy/Runners/qualify_native_csp.py '${{ matrix.compiler }}' "$RUNNER_TEMP/qsa06-native-csp"
+      - name: Execute Windows CSP contracts
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/Entropy/Runners/qualify_native_csp.py msvc "$env:RUNNER_TEMP/qsa06-native-csp"
+          exit $LASTEXITCODE
+      - name: Retain native CSP evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa06-native-csp-${{ matrix.compiler }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa06-native-csp/
+          if-no-files-found: error
