@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13B",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "stage": "supplemental_qualification",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    {
+      "id": "QSA-13B-S01",
+      "name": "collection",
+      "contract": "Collection reserve, index, lookup and remove"
+    },
+    {
+      "id": "QSA-13B-S02",
+      "name": "string_console",
+      "contract": "Public string case conversion, numeric and console comparison"
+    },
+    {
+      "id": "QSA-13B-S03",
+      "name": "file_folder",
+      "contract": "Disposable directory and binary file write/read/delete lifecycle"
+    },
+    {
+      "id": "QSA-13B-S04",
+      "name": "timestamp_system",
+      "contract": "Calendar validity, canonical round trip and basic system/time queries"
+    }
+  ],
+  "matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "macos-15",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    }
+  ],
+  "open": [
+    "Remaining per-API and allocation failure coverage; Windows-specific and host-dependent operations; formal applicability and bounded proof."
+  ]
+}
