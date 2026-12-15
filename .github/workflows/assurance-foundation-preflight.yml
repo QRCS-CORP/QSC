@@ -32,21 +32,33 @@ jobs:
             compiler: msvc
             isa: BASELINE
             instrumentation: native
-          - os: macos-14
-            compiler: clang
-            isa: BASELINE
-            instrumentation: native
           - os: ubuntu-24.04
             compiler: gcc
             isa: BASELINE
             instrumentation: asan-ubsan
           - os: ubuntu-24.04
             compiler: gcc
-            isa: AVX2
+            isa: BASELINE
+            instrumentation: coverage
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: BASELINE
+            instrumentation: static
+          - os: macos-14
+            compiler: clang
+            isa: BASELINE
             instrumentation: native
           - os: ubuntu-24.04
             compiler: gcc
             isa: AVX
+            instrumentation: native
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: AVX2
+            instrumentation: native
+          - os: ubuntu-24.04
+            compiler: gcc
+            isa: AVX512
             instrumentation: native
     defaults:
       run:
@@ -89,22 +101,28 @@ jobs:
               grep -qw bmi2 /proc/cpuinfo
             fi
           fi
+            if [[ "${{ matrix.isa }}" == AVX512 ]]; then
+              for feature in avx2 bmi2 avx512f avx512bw avx512dq avx512vl; do grep -qw "$feature" /proc/cpuinfo; done
+            fi
       - name: Configure
         run: |
           set -euo pipefail
           flags=()
+          config=Release
           if [[ "${{ matrix.compiler }}" != msvc ]]; then
             flags+=("-DCMAKE_C_COMPILER=${{ matrix.compiler }}")
           fi
           case "${{ matrix.instrumentation }}" in
             asan-ubsan) flags+=("-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all") ;;
             tsan) flags+=("-DCMAKE_C_FLAGS=-fsanitize=thread -fno-omit-frame-pointer") ;;
+            coverage) config=Debug; flags+=("-DCMAKE_C_FLAGS=--coverage -O0 -g") ;;
+            static) flags+=("-DQSA_ANALYZER=ON") ;;
           esac
-          cmake -S 'Assurance/Components/Utilities/Harness' -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=${{ matrix.isa }} "${flags[@]}" 2>&1 | tee evidence/configure.txt
+          cmake -S 'Assurance/Components/Utilities/Harness' -B build -G Ninja -DCMAKE_BUILD_TYPE=$config -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=${{ matrix.isa }} "${flags[@]}" 2>&1 | tee evidence/configure.txt
       - name: Build
         run: |
           set -euo pipefail
-          cmake --build build --target qsa_foundation --parallel 2 2>&1 | tee evidence/build.txt
+          cmake --build build --parallel 2 2>&1 | tee evidence/build.txt
       - name: Execute scoped tests
         env:
           ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
@@ -113,6 +131,26 @@ jobs:
         run: |
           set -euo pipefail
           ctest --test-dir build --verbose --no-tests=error 2>&1 | tee evidence/tests.txt
+      - name: Collect coverage
+        if: always() && matrix.instrumentation == 'coverage'
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/coverage
+          root="$PWD"
+          cd evidence/coverage
+          while IFS= read -r -d '' note; do
+            gcov -b -c "$note"
+          done < <(find "$root/build" -name '*.gcno' -print0) > gcov-summary.txt 2>&1
+      - name: Retain compiled-object disassembly
+        if: always() && runner.os == 'Linux' && matrix.instrumentation == 'native'
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/disassembly
+          for module in memutils.c intutils.c donna128.c transpose.c cpuidex.c; do
+            while IFS= read -r -d '' obj; do
+              objdump -dr "$obj" > "evidence/disassembly/$module.txt"
+            done < <(find build -name "$module.o" -print0)
+          done
       - name: Retain primary logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -123,5 +161,6 @@ jobs:
             build/CMakeCache.txt
             build/compile_commands.json
             build/Testing/Temporary/
+            build/qsc/Source/QSCCapabilities.json
           if-no-files-found: warn
           retention-days: 30

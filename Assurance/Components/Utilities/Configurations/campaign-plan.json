@@ -5,7 +5,7 @@
   "source_commit": "4889ff080750cbbe490b18253040201a38863736",
   "branch": "assurance/qsa-13a-utilities",
   "phase": "prepare_and_launch",
-  "status": "planned_not_executed",
+  "status": "initial_matrix_prepared_pending_execution",
   "source_directory": "Source/QSC",
   "source_modules": [
     "memutils.c",
@@ -29,7 +29,7 @@
   "common_preflight": {
     "branch": "assurance/qsa-13a-utilities",
     "workflow": ".github/workflows/assurance-foundation-preflight.yml",
-    "status": "not_evaluated",
+    "status": "embedded_in_each_job",
     "evidence_scope": "Build infrastructure only; no component qualification claims"
   },
   "constraints": [
@@ -38,5 +38,77 @@
     "Record exact compiler/platform/configuration; accepted evidence must include primary artifacts",
     "Component-specific test IDs, harnesses and applicability register required before acceptance"
   ],
-  "results": []
+  "results": [],
+  "initial_matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "static"
+    },
+    {
+      "os": "macos-14",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "AVX",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "AVX2",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "AVX512",
+      "instrumentation": "native"
+    }
+  ],
+  "workflow": ".github/workflows/assurance-foundation-preflight.yml",
+  "harnesses": [
+    "foundation_test.c",
+    "qsa_core.c",
+    "qualification.c"
+  ],
+  "open_acceptance_scope": [
+    "Complete per-API applicability and coverage reconciliation; bounded formal verification, timing where applicable and semantic binary review remain pending.",
+    "Expand named property tests for remaining owned APIs."
+  ]
 }
