@@ -54,8 +54,42 @@
       "evidence_class": "composite",
       "status": "held",
       "limitations": [
-        "Unreconciled dependency claims, incomplete provider fault seams and full API boundary matrix, incomplete semantic binary and design review."
+        "Inherited dependency acceptance, native platform-specific fault seams, full API and lifecycle concurrency matrix, targeted fuzzing, broader semantic binary verification and historical vector applicability remain open."
       ]
+    },
+    {
+      "id": "QSA-06-CLAIM-006",
+      "statement": "Twelve new contract groups passed 48 GCC/Clang release and sanitizer executions covering selected provider faults, generator lifecycle and integer ranges.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSP-FAULT-001",
+        "QSA-CSP-FAULT-002",
+        "QSA-ACP-FAULT-001",
+        "QSA-CSG-FAULT-001",
+        "QSA-HCG-FAULT-001",
+        "QSA-CSG-STATE-001",
+        "QSA-HCG-STATE-001",
+        "QSA-ETR-FAULT-001",
+        "QSA-SECURERANDOM-FUNC-002",
+        "QSA-RDP-FAULT-001",
+        "QSA-RDP-FAULT-002",
+        "QSA-RDP-FAULT-003"
+      ],
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-007",
+      "statement": "Independent disassembly inspection reconciled selected erasure/disposal leaves in 18 original release executables across nine profiles.",
+      "evidence_class": "binary_inspection",
+      "evidence": "../Extended-Analysis/binary-review.json",
+      "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-008",
+      "statement": "Five host performance jobs measured 37 applicable target/host combinations; three native RDP combinations were unavailable.",
+      "evidence_class": "measurement",
+      "evidence": "performance.json",
+      "status": "review_pending"
     }
   ]
 }
