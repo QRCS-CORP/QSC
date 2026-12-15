@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13A",
+  "review_date": "2026-12-14",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "supplemental_execution_passed_scope_review_open",
+  "runs": [
+    {
+      "run_id": 49455783115,
+      "jobs": [
+        {
+          "job_id": 152240314149,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314417,
+          "name": "ubuntu-24.04 / clang / AVX512 / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314450,
+          "name": "ubuntu-24.04 / gcc / AVX512 / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314501,
+          "name": "ubuntu-24.04 / clang / AVX / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314506,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314595,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314601,
+          "name": "ubuntu-24.04 / clang / AVX2 / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314602,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314627,
+          "name": "ubuntu-24.04 / gcc / AVX / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314639,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314699,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240314700,
+          "name": "ubuntu-24.04 / gcc / AVX2 / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16840695131,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-gcc-AVX2-asan-ubsan",
+          "sha256": "sha256:055d7bb37c1abeedfa7859558bfcac7c5d236440fc7571d4b7feccf014cb5504",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840675062,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:de8ce4935fcbdbdb37383501a6c384429fc883f6ef8fffffc508297119a0a9fe",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840655105,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:f18ffd4fb8163c0ebdd2ad660d874cfdf18db40001034633c77fe7aa288c3f33",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840605215,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-clang-AVX512-native",
+          "sha256": "sha256:4dee2880fa805deb1765747a1a3446cb2b653b6ef09d1b72d062254771fb0ea4",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840565028,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-clang-AVX2-native",
+          "sha256": "sha256:fea61756b75a9cb9796146b2cff0ae15166ef218e5d13ef70d0261234775cc28",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840152870,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:6949c7a7093b5641d073029b71b4fb29d4509f27edd6284fa1a9886124602a35",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840137734,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:21ff2027624c1299498c05dec02a91cd9539241c8898670d4e6aa3dac3205e92",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16840004042,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-gcc-AVX512-asan-ubsan",
+          "sha256": "sha256:e6d950897af19e56597cf9c57ac95742323f49ea54c5d56dbe0454c8ce9398bd",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16839959100,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-clang-AVX-native",
+          "sha256": "sha256:8f58c56b174599f64dc14627d4de45840baabafe5ef726a618975cf47df0bb0c",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16839919217,
+          "name": "QSA-13A-supplemental-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:b7e857a51a3cd6895beeb001e20aa8f628e2a49d5f63bf1ba351a28f029e5ab7",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16839378742,
+          "name": "QSA-13A-supplemental-ubuntu-24.04-gcc-AVX-asan-ubsan",
+          "sha256": "sha256:8df6a0c7762432d0891caf177574a4ca98db22d3acb9ae3d9506900a2cec0a85",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        },
+        {
+          "id": 16838884042,
+          "name": "QSA-13A-supplemental-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:eabb95198af63598eb6e7844a3bcbc4da2ad2d645abd5e943c3855522111dafc",
+          "expired": false,
+          "expires_at": "2027-03-15T03:32:18Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49456290385,
+      "jobs": [
+        {
+          "job_id": 152242024773,
+          "name": "CBMC QSA-13A-CBMC-002",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025015,
+          "name": "BINSEC QSA-13A-BINSEC-004",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025059,
+          "name": "BINSEC QSA-13A-BINSEC-001",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025091,
+          "name": "CBMC QSA-13A-CBMC-003",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025096,
+          "name": "CBMC QSA-13A-CBMC-004",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025185,
+          "name": "BINSEC QSA-13A-BINSEC-002",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025212,
+          "name": "CBMC QSA-13A-CBMC-001",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242025228,
+          "name": "BINSEC QSA-13A-BINSEC-003",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16841156288,
+          "name": "qsa13a-binsec-QSA-13A-BINSEC-002-49456290385-1",
+          "sha256": "sha256:4ff60961998ad3fd2fb98cf4be4b22b3a2a8493f1bcd8d71b691fbe298d36e0e",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16840771123,
+          "name": "qsa13a-binsec-QSA-13A-BINSEC-001-49456290385-1",
+          "sha256": "sha256:d77fe78eea8c8b7d8aa59748727d0c00900881bfee20d6163ba812483d1d467b",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16840691470,
+          "name": "qsa13a-binsec-QSA-13A-BINSEC-004-49456290385-1",
+          "sha256": "sha256:60911d69724cadf4f19e41712f43b5b839100c3281c093744b813dce16740db6",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16840554784,
+          "name": "qsa13a-binsec-QSA-13A-BINSEC-003-49456290385-1",
+          "sha256": "sha256:dde03404e99b944f109ea0ec6600eae486e584be65e6429755855c55096e9cfe",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16840378456,
+          "name": "qsa13a-cbmc-QSA-13A-CBMC-002-49456290385-1",
+          "sha256": "sha256:2713378cc0011ccc8eddbccd54448a79ae99f39c4e24c4a5e6a012c617ef6cf2",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16840302873,
+          "name": "qsa13a-cbmc-QSA-13A-CBMC-003-49456290385-1",
+          "sha256": "sha256:3632c4ee4d8da99144ad395fc36b2a77422cfa62eb5d9fa77dbb6098d76becf3",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16840252962,
+          "name": "qsa13a-cbmc-QSA-13A-CBMC-004-49456290385-1",
+          "sha256": "sha256:266fffb31aecccd2fabb7390fccab80d60811bcb77bf31d996dc9b4ae8131edd",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        },
+        {
+          "id": 16839844853,
+          "name": "qsa13a-cbmc-QSA-13A-CBMC-001-49456290385-1",
+          "sha256": "sha256:776f54ac68bab01ea703a3a712328f553acdf381f87065893daaac6f187824fc",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:00Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49456461223,
+      "jobs": [
+        {
+          "job_id": 152242604620,
+          "name": "Timing / clang",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242605197,
+          "name": "Timing / gcc",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16840805953,
+          "name": "QSA-13A-timing-gcc-1",
+          "sha256": "sha256:16bffa83bcb635be2e610bb207828ecfbfbbf138217e5e4d78f856352c5a9bb4",
+          "expired": false,
+          "expires_at": "2027-03-15T03:37:18Z"
+        },
+        {
+          "id": 16840428472,
+          "name": "QSA-13A-timing-clang-1",
+          "sha256": "sha256:99f2c70bcd55510b684786f08602214f60a10ea15caaaad4ede540a85cdd40f0",
+          "expired": false,
+          "expires_at": "2027-03-15T03:37:18Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49456508465,
+      "jobs": [
+        {
+          "job_id": 152242763859,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242764139,
+          "name": "ubuntu-24.04-arm / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242764141,
+          "name": "ubuntu-24.04-arm / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242764256,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16841140554,
+          "name": "QSA-13A-platform-binary-ubuntu-24.04-arm-clang-BASELINE-native",
+          "sha256": "sha256:0a3d81465d2f36f03489bc11d332c2af445a21721abffc9d5ce6b2fefa48655e",
+          "expired": false,
+          "expires_at": "2027-03-15T03:37:40Z"
+        },
+        {
+          "id": 16840790706,
+          "name": "QSA-13A-platform-binary-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:3151366b5b3a1250279644115c136c6cc80ac4bbc881ed4a9b31cc179604ced7",
+          "expired": false,
+          "expires_at": "2027-03-15T03:37:40Z"
+        },
+        {
+          "id": 16840304100,
+          "name": "QSA-13A-platform-binary-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:b77516f2620a227469f1e2c63f434525273bccddf958f460776d58bc02186ae1",
+          "expired": false,
+          "expires_at": "2027-03-15T03:37:40Z"
+        },
+        {
+          "id": 16839289720,
+          "name": "QSA-13A-platform-binary-ubuntu-24.04-arm-gcc-BASELINE-native",
+          "sha256": "sha256:e1678e0f024f1ca1da92307f24041753c9a9ba0af723f92ab4e168c2fbe02cb3",
+          "expired": false,
+          "expires_at": "2027-03-15T03:37:40Z"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "profile": "GCC Debug BASELINE, supplemental standalone harness; not combined with initial coverage",
+    "artifact_id": 16840675062,
+    "archive_sha256_verified": true,
+    "line_percent": {
+      "memutils": 8.71,
+      "intutils": 7.52,
+      "donna128": 78.72,
+      "transpose": 77.19,
+      "cpuidex": 67.14
+    }
+  },
+  "formal": {
+    "status": "4 bounded C-model targets and 4 scalar relational targets verified; both controls qualified for each execution",
+    "cbmc": [
+      {
+        "id": "001",
+        "properties": 2504
+      },
+      {
+        "id": "002",
+        "properties": 2282
+      },
+      {
+        "id": "003",
+        "properties": 2283
+      },
+      {
+        "id": "004",
+        "properties": 2280
+      }
+    ],
+    "note": "Property counts include tool-generated checks and are not counts of independent API proofs. Selected bounds and public addresses/lengths only.",
+    "binsec": [
+      "equal",
+      "verify",
+      "select",
+      "erase"
+    ]
+  },
+  "timing": {
+    "measurements_per_operation_per_compiler": 999780,
+    "threshold": 10,
+    "controls_qualified": true,
+    "gcc": [
+      2.0317455807351372,
+      1.520880491987822,
+      2.5280095917173533,
+      1.2998351288684233
+    ],
+    "clang": [
+      1.1113855774027515,
+      1.6319846942541973,
+      1.7484252362038466,
+      0.9875899045006061
+    ],
+    "order": [
+      "memory-equality",
+      "integer-verify",
+      "conditional-move",
+      "erase"
+    ],
+    "scope": "Dedicated fixed 64-byte scalar workloads; erasure timing includes copy"
+  },
+  "binary_review": {
+    "artifacts": [
+      16840790706,
+      16839289720,
+      16841140554,
+      16840304100
+    ],
+    "observations": [
+      "Examined selected object functions for equality, integer verification, selection and erasure across MSVC x64, Linux ARM64 GCC/Clang and AppleClang ARM64.",
+      "Explicit zero stores present (MSVC rep stos; ARM strb wzr). Selected comparison and move implementations contain arithmetic/vector reductions and mask selection; object inspection is not a whole-binary relational proof."
+    ],
+    "status": "selected_object_review"
+  },
+  "outstanding": [
+    "Remaining public API applicability and coverage gaps; no blanket constant-time, all-width or full-ISA formal claim.",
+    "Durable primary evidence archival and acceptance catalogue update."
+  ]
+}
