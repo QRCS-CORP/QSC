@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13A",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "stage": "supplemental_qualification",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    {
+      "id": "QSA-13A-S01",
+      "name": "wide_arithmetic",
+      "contract": "Wide integer carry, borrow, multiplication, and all supported shifts"
+    },
+    {
+      "id": "QSA-13A-S02",
+      "name": "transpose",
+      "contract": "Partial native words, independent byte order and scalar conversion"
+    },
+    {
+      "id": "QSA-13A-S03",
+      "name": "cpu_snapshot",
+      "contract": "Repeated cached CPU feature queries"
+    },
+    {
+      "id": "QSA-13A-S04",
+      "name": "compare_selection",
+      "contract": "Fixed-length verification, every differing position and conditional selection"
+    }
+  ],
+  "matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "macos-15",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "AVX",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "AVX",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "AVX2",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "AVX2",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "AVX512",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "AVX512",
+      "instrumentation": "native"
+    }
+  ],
+  "open": [
+    "Full per-API review; formal CBMC and BINSEC; dedicated timing with controls; MSVC/ARM semantic binary review."
+  ]
+}
