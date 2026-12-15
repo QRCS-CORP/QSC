@@ -15,7 +15,7 @@
     {
       "discipline": "concurrency",
       "status": "executed_review_pending",
-      "scope": "Scalar GCC ThreadSanitizer; independent native CSP/ACP and synchronized SecureRandom."
+      "scope": "Prior GCC TSan native ACP/CSP and SecureRandom generation; extended independent CSG/HCG contexts and SecureRandom concurrent lifecycle/recovery passed GCC TSan and GCC/Clang release/sanitizer."
     },
     {
       "discipline": "coverage",
@@ -40,12 +40,12 @@
     {
       "discipline": "binary",
       "status": "partially_reviewed",
-      "scope": "18 release executables; 36 selected erasure/disposal symbol instances; 426 matching disassembly rows. Broader relational verification remains open."
+      "scope": "Selected erasure/disposal inspection previously completed; four scoped BINSEC generation/reseed/update jobs submitted, provisioning at review; relational results not yet accepted."
     },
     {
       "discipline": "provider fault seams",
       "status": "partially_reviewed",
-      "scope": "Linux synthetic CSP interruption/short acquisition/failure, ACP mandatory-source policy, synthetic x64 RDP retry/failure, and ETR repeated-block contracts passed. Native platform-specific fault seams remain open."
+      "scope": "Previously completed Linux CSP/ACP, synthetic RDP and ETR contracts; Windows CSP native API success and failure-status clearing passed isolated release/ASan. Darwin void-returning native API contract queued; other untested platform paths remain conditional."
     },
     {
       "discipline": "entropy estimation",
@@ -60,12 +60,13 @@
     {
       "discipline": "extended assurance",
       "status": "partially_reviewed",
-      "scope": "Additional generator entropy-failure, update/reseed interval and SecureRandom range contracts passed. Full API matrix, lifecycle concurrency, targeted fuzzing and broader timing/binary verification remain open."
+      "scope": "Extended API boundaries, lifecycle concurrency, public property corpus (20,480 cases) and instrumented bounded fuzzing (50,000 runs) completed. Broader universal API and backend coverage is not claimed; native and relational gates remain pending."
     },
     {
       "discipline": "performance",
       "status": "executed_review_pending",
       "scope": "Five host profiles, 37 successful and three unavailable target/host pairs; 74 request-size measurements, 370 timed batches."
     }
-  ]
+  ],
+  "final_gate_progress": "final-gate-progress.json"
 }
