@@ -1,0 +1,48 @@
+name: QSC foundation evidence publication
+
+on:
+  push:
+    branches: ['assurance/foundation-publication']
+    paths:
+      - '.github/workflows/assurance-foundation-publication.yml'
+      - 'Assurance/Common/Configurations/foundation-publication.json'
+      - 'Assurance/Common/Runners/archive_foundation.py'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Archive existing executions and validate package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Assurance/Common/Runners/archive_foundation.py
+      - name: Validate narrowly authorized source change
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add Assurance .github/workflows Source/QSC/event.c
+          test "$(git diff --cached --name-only 9a4eb920fd940f55936a9e329ccae2e368e71d4c -- Source CMakeLists.txt)" = 'Source/QSC/event.c'
+          test "$(git rev-parse :Source/QSC/event.c)" = '7c50f160cd03f246924c80c301557ca6748ff2f9'
+          git diff --cached --stat | tail -n 6
+      - name: Commit verified evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'QRCS assurance publication'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish QSA-13A/B and QSA-14A/B/C scoped foundation evidence'
+          git push origin HEAD:refs/heads/assurance/foundation-publication
+      - name: Integrate verified package without overwriting concurrent changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/master | cut -f1)" = '9a4eb920fd940f55936a9e329ccae2e368e71d4c'
+          git push origin HEAD:refs/heads/master

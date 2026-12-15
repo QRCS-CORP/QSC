@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "repository": "QRCS-CORP/QSC",
+  "source": "4889ff080750cbbe490b18253040201a38863736",
+  "master_base": "9a4eb920fd940f55936a9e329ccae2e368e71d4c",
+  "event_repair": {
+    "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+    "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+    "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+    "file": "Source/QSC/event.c",
+    "regression_run": 49465618656
+  },
+  "separate_cavp": {
+    "run": 49465618634,
+    "status": "failed",
+    "finding": "SLH-DSA parameter macros missing in offline CAVP compilation; not a foundation regression result; separate remediation required."
+  },
+  "campaigns": [
+    {
+      "campaign": "QSA-13A",
+      "component": "Utilities",
+      "name": "Memory, integer and configuration foundations",
+      "scope": "memutils, intutils, donna128, transpose, cpuidex",
+      "head": "26d325fb419b77cab62e6d7debc021c91b01e0dd",
+      "initial": 10,
+      "supplemental": 26,
+      "initial_runs": [
+        49433119454,
+        49438272373
+      ],
+      "supplemental_runs": [
+        49455783115,
+        49456290385,
+        49456461223,
+        49456508465
+      ],
+      "dependencies": [],
+      "workflows": [
+        "assurance-foundation-preflight.yml",
+        "assurance-qsa-13a-supplemental.yml",
+        "assurance-qsa-13a-formal.yml",
+        "assurance-qsa-13a-timing.yml",
+        "assurance-qsa-13a-platform-binary.yml"
+      ]
+    },
+    {
+      "campaign": "QSA-13B",
+      "component": "SystemUtilities",
+      "name": "General utilities and data structures",
+      "scope": "arrayutils, collection, list, queue, qsort, strings, files, folders, console, system, timestamps and timers",
+      "head": "6004501a7c7e1f299b379d0718a663ae3ef0d2f6",
+      "initial": 7,
+      "supplemental": 6,
+      "initial_runs": [
+        49433114848,
+        49438267596
+      ],
+      "supplemental_runs": [
+        49455789393
+      ],
+      "dependencies": [
+        "Utilities"
+      ],
+      "workflows": [
+        "assurance-qsa-13b-system-utilities.yml",
+        "assurance-qsa-13b-supplemental.yml"
+      ]
+    },
+    {
+      "campaign": "QSA-14A",
+      "component": "Threading",
+      "name": "Asynchronous execution and threading",
+      "scope": "async, event, threadpool, mutex and joined task contracts",
+      "head": "eeb97b0a0eca205c946b9e553ff3b14d1cfd12f8",
+      "initial": 8,
+      "supplemental": 7,
+      "initial_runs": [
+        49433125284,
+        49438277811
+      ],
+      "supplemental_runs": [
+        49455898727,
+        49465618656
+      ],
+      "dependencies": [
+        "Utilities",
+        "SystemUtilities"
+      ],
+      "workflows": [
+        "assurance-qsa-14a-threading.yml",
+        "assurance-qsa-14a-supplemental.yml"
+      ]
+    },
+    {
+      "campaign": "QSA-14B",
+      "component": "Networking",
+      "name": "Networking and socket services",
+      "scope": "IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP",
+      "head": "1a70b213ad3257905e515be9e7ea5e368328fc03",
+      "initial": 8,
+      "supplemental": 14,
+      "initial_runs": [
+        49433130440,
+        49438281709
+      ],
+      "supplemental_runs": [
+        49455904228,
+        49456340494,
+        49456864137,
+        49465622724
+      ],
+      "dependencies": [
+        "Utilities",
+        "Threading"
+      ],
+      "workflows": [
+        "assurance-qsa-14b-networking.yml",
+        "assurance-qsa-14b-supplemental.yml",
+        "assurance-qsa-14b-transport.yml"
+      ]
+    },
+    {
+      "campaign": "QSA-14C",
+      "component": "HardwareProviders",
+      "name": "Hardware providers and PKCS#11",
+      "scope": "Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters",
+      "head": "6b296cc08fb58486cb66a00d8e74638582e22848",
+      "initial": 7,
+      "supplemental": 14,
+      "initial_runs": [
+        49433181864,
+        49438287219
+      ],
+      "supplemental_runs": [
+        49455910555,
+        49456133834,
+        49456714710
+      ],
+      "dependencies": [
+        "Utilities",
+        "Threading",
+        "Networking"
+      ],
+      "workflows": [
+        "assurance-qsa-14c-hardware-providers.yml",
+        "assurance-qsa-14c-supplemental.yml",
+        "assurance-qsa-14c-software-token.yml",
+        "assurance-qsa-14c-provider-profiles.yml"
+      ]
+    }
+  ]
+}
