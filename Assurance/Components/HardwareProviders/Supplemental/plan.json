@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14C",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "stage": "supplemental_qualification",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    {
+      "id": "QSA-14C-S01",
+      "name": "pkcs11_fixture",
+      "contract": "Existing PKCS11 synthetic fixture contract suite",
+      "applicability": "selected platforms"
+    }
+  ],
+  "matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "tsan"
+    }
+  ],
+  "open": [
+    "Software token interoperability, parallel sessions, provider-specific builds and physical device testing."
+  ]
+}
