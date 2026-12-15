@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14B",
+  "review_date": "2026-12-14",
+  "phase": "collective_review",
+  "status": "initial_matrix_reviewed_acceptance_open",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Local IPv4/IPv6 address representation, conversion and selected invalid-address rejection only.",
+  "results": {
+    "configuration_targets": 8,
+    "successful_configuration_targets": 8,
+    "ctest_groups": 24,
+    "jobs": [
+      {
+        "profile": "gcc baseline",
+        "run_id": 49433130440,
+        "job_id": 152163081328,
+        "artifact_id": 16829907242,
+        "workflow_commit": "a496d4cac4bfebd1745c9fab9ac4e8048276a02e",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433130440/job/152163081328",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "clang baseline",
+        "run_id": 49433130440,
+        "job_id": 152163081248,
+        "artifact_id": 16829732477,
+        "workflow_commit": "a496d4cac4bfebd1745c9fab9ac4e8048276a02e",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433130440/job/152163081248",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "ASan/UBSan/LSan",
+        "run_id": 49433130440,
+        "job_id": 152163081363,
+        "artifact_id": 16828114391,
+        "workflow_commit": "a496d4cac4bfebd1745c9fab9ac4e8048276a02e",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433130440/job/152163081363",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "coverage",
+        "run_id": 49433130440,
+        "job_id": 152163081245,
+        "artifact_id": 16830113417,
+        "workflow_commit": "a496d4cac4bfebd1745c9fab9ac4e8048276a02e",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433130440/job/152163081245",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "static",
+        "run_id": 49433130440,
+        "job_id": 152163081357,
+        "artifact_id": 16829692570,
+        "workflow_commit": "a496d4cac4bfebd1745c9fab9ac4e8048276a02e",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433130440/job/152163081357",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "TSan",
+        "run_id": 49433130440,
+        "job_id": 152163081362,
+        "artifact_id": 16829578452,
+        "workflow_commit": "a496d4cac4bfebd1745c9fab9ac4e8048276a02e",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433130440/job/152163081362",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "MSVC x64",
+        "run_id": 49438281709,
+        "job_id": 152180822941,
+        "artifact_id": 16833030117,
+        "workflow_commit": "36fed3db18b04fd94796c2e896bb2574f3b65be9",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438281709/job/152180822941",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "AppleClang arm64",
+        "run_id": 49438281709,
+        "job_id": 152180823245,
+        "artifact_id": 16832651582,
+        "workflow_commit": "36fed3db18b04fd94796c2e896bb2574f3b65be9",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438281709/job/152180823245",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      }
+    ]
+  },
+  "coverage": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16830113417,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "ipinfo.c",
+        "lines": 400,
+        "line_percent": 36.25,
+        "branches": 370,
+        "branch_executed_percent": 28.11,
+        "branch_taken_percent": 16.76,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "netutils.c",
+        "lines": 274,
+        "line_percent": 0,
+        "branches": 230,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "socket.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "socketbase.c",
+        "lines": 871,
+        "line_percent": 0,
+        "branches": 731,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "socketclient.c",
+        "lines": 105,
+        "line_percent": 0,
+        "branches": 102,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "socketserver.c",
+        "lines": 286,
+        "line_percent": 0,
+        "branches": 192,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      }
+    ]
+  },
+  "verified_instrumentation": {
+    "asan_ubsan": "All retained compile command entries contain -fsanitize=address,undefined; no sanitizer diagnostic in reviewed test logs; leak detection requested by workflow.",
+    "tsan": "All retained compile command entries contain -fsanitize=thread; no race diagnostic in reviewed test logs, limited to executed workloads.",
+    "static": "-fanalyzer confirmed in retained compile commands for owned translation units; only compiled code covered."
+  },
+  "findings": [
+    "GCC -fanalyzer reported descriptor ownership at socketbase.c:747 in qsc_socket_listen. Source inspection shows it operates on a borrowed const socket and does not acquire a descriptor; no leak is established in this function itself. Blocking server wrappers return errors without locally disposing the caller-owned source; caller cleanup and documented ownership require reconciliation before disposition.",
+    "socketbase.c:2507 ignores the eventfd read result. Review wakeup return/error handling and verify intended lifecycle. Not an established runtime defect from current evidence.",
+    "The TSan address-only workload does not qualify socket concurrency.",
+    "Shared compilation diagnostic: testutils.c:280 ignores fgets return value in the existing interactive helper. Not exercised by the noninteractive driver; review separately without modifying protected tests."
+  ],
+  "outstanding_acceptance_obligations": [
+    "Local loopback socket create/bind/listen/connect/accept/I/O/timeout/shutdown/close, failed-setup cleanup and supported concurrent lifecycle qualification.",
+    "Resolve analyzer ownership and wakeup diagnostic, qualify netutils and applicable platform event loops, classify fuzz/bounded state obligations."
+  ],
+  "publication": {
+    "primary_artifacts": "GitHub Actions retention is temporary; durable archive and per-test records pending.",
+    "component_readme": "pending",
+    "central_catalogue": "unchanged",
+    "accepted_claims": []
+  },
+  "production_modifications": []
+}
