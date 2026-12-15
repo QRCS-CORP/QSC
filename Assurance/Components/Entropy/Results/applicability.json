@@ -39,13 +39,13 @@
     },
     {
       "discipline": "binary",
-      "status": "executed_review_pending",
-      "scope": "Release disassembly retained for nine executed core profiles; semantic verification not yet accepted."
+      "status": "partially_reviewed",
+      "scope": "18 release executables; 36 selected erasure/disposal symbol instances; 426 matching disassembly rows. Broader relational verification remains open."
     },
     {
       "discipline": "provider fault seams",
-      "status": "blocked",
-      "scope": "ETR callback negatives executed; separate CSP short-read/interruption, ACP mandatory-source failure, and RDP hardware retry simulation not yet qualified."
+      "status": "partially_reviewed",
+      "scope": "Linux synthetic CSP interruption/short acquisition/failure, ACP mandatory-source policy, synthetic x64 RDP retry/failure, and ETR repeated-block contracts passed. Native platform-specific fault seams remain open."
     },
     {
       "discipline": "entropy estimation",
@@ -59,8 +59,13 @@
     },
     {
       "discipline": "extended assurance",
-      "status": "blocked",
-      "scope": "Full API boundary matrix, timing outside selected generator targets, targeted fuzz/performance and semantic binary review not yet completed."
+      "status": "partially_reviewed",
+      "scope": "Additional generator entropy-failure, update/reseed interval and SecureRandom range contracts passed. Full API matrix, lifecycle concurrency, targeted fuzzing and broader timing/binary verification remain open."
+    },
+    {
+      "discipline": "performance",
+      "status": "executed_review_pending",
+      "scope": "Five host profiles, 37 successful and three unavailable target/host pairs; 74 request-size measurements, 370 timed batches."
     }
   ]
 }
