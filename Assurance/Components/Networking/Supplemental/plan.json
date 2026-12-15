@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14B",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "stage": "supplemental_qualification",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    {
+      "id": "QSA-14B-S01",
+      "name": "loopback",
+      "contract": "IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+      "applicability": "selected platforms"
+    },
+    {
+      "id": "QSA-14B-S02",
+      "name": "netutils",
+      "contract": "Public numeric conversion without external name resolution",
+      "applicability": "selected platforms"
+    },
+    {
+      "id": "QSA-14B-S03",
+      "name": "event_wakeup",
+      "contract": "POSIX event readiness wake and timeout",
+      "applicability": "POSIX"
+    }
+  ],
+  "matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "tsan"
+    },
+    {
+      "os": "macos-15",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    }
+  ],
+  "open": [
+    "IPv6 transport, concurrent socket lifecycle, Windows IOCP, bounded state review and source diagnostic disposition."
+  ]
+}
