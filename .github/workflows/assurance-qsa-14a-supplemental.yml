@@ -1,4 +1,4 @@
-name: QSA-14A supplemental qualification
+name: QSA-14A supplemental qualification and event remediation
 
 on:
   push:
@@ -76,7 +76,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
-          git diff --exit-code 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source CMakeLists.txt
+          git diff --exit-code 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source CMakeLists.txt ':(exclude)Source/QSC/event.c'
+          test "$(git rev-parse HEAD:Source/QSC/event.c)" = '7c50f160cd03f246924c80c301557ca6748ff2f9'
+          git diff 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source/QSC/event.c > evidence/authorized-event-remediation.patch
           {
             git rev-parse HEAD
             git rev-parse '4889ff080750cbbe490b18253040201a38863736'
@@ -155,7 +157,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: QSA-14A-supplemental-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.isa }}-${{ matrix.instrumentation }}
+          name: QSA-14A-remediation-${{ matrix.os }}-${{ matrix.compiler }}-${{ matrix.isa }}-${{ matrix.instrumentation }}
           path: |
             evidence/
             build/CMakeCache.txt
