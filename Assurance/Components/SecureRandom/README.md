@@ -23,3 +23,7 @@ Scalar GCC coverage: 92/229 lines, 42/130 branches and 9/31 functions. GCC analy
 ## Supplemental evidence
 
 QSA-SECURERANDOM-FUNC-002 passed GCC and Clang release and sanitizer builds, including selected integer interval boundaries. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
+
+## Final-gate evidence
+
+Extended integer API, synchronized lifecycle concurrency and public-fixture corpus/fuzzing passed in the registered configurations. [Final-gate register](../Entropy/Results/final-gate-progress.json). These results do not establish universal concurrent behavior under untested platform configurations or inherited foundation acceptance.
