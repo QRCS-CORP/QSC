@@ -53,6 +53,11 @@
  * \brief QSA-14B supplemental public-fixture contracts.
  */
 #include "socketbase.h"
+#if defined(QSC_SYSTEM_OS_POSIX)
+#	include <sys/socket.h>
+#	include <netinet/in.h>
+#	include <arpa/inet.h>
+#endif
 #include "netutils.h"
 #include "memutils.h"
 #include "async.h"
