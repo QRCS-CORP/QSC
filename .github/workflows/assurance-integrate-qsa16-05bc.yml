@@ -30,3 +30,13 @@ jobs:
           git diff --cached --exit-code -- Source CMakeLists.txt
           git commit -m "Integrate QSA-16 and QSA-05B/C retained scoped qualification evidence"
           git push origin HEAD:assurance/integrate-qsa-16-05bc
+      - name: Publish verified scoped assurance package to master
+        run: |
+          set -euo pipefail
+          base=fcbcca29e34e24d38ea5844b3b31ee8742d9a77b
+          git fetch --no-tags origin master
+          test "$(git rev-parse FETCH_HEAD)" = "$base"
+          git fetch --no-tags origin "$base"
+          git diff --name-only "$base" HEAD | python3 -c 'import sys; allowed=(".github/workflows/assurance-integrate-qsa16-05bc.yml", "Assurance/"); paths=sys.stdin.read().splitlines(); assert paths and all(p == allowed[0] or p.startswith(allowed[1]) for p in paths), paths'
+          git push origin HEAD:refs/heads/master
+          test "$(git ls-remote origin refs/heads/master | cut -f1)" = "$(git rev-parse HEAD)"
