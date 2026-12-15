@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14C",
+  "review_date": "2026-12-14",
+  "phase": "collective_review",
+  "status": "initial_matrix_reviewed_acceptance_open",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "44 existing synthetic provider contract cases across Stage1 and Stage2, reported inside two wrapper test outcomes; no device-specific or physical hardware claims.",
+  "results": {
+    "configuration_targets": 7,
+    "successful_configuration_targets": 7,
+    "ctest_groups": 7,
+    "jobs": [
+      {
+        "profile": "gcc baseline",
+        "run_id": 49433181864,
+        "job_id": 152163259938,
+        "artifact_id": 16829448390,
+        "workflow_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433181864/job/152163259938",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      },
+      {
+        "profile": "clang baseline",
+        "run_id": 49433181864,
+        "job_id": 152163259820,
+        "artifact_id": 16828878733,
+        "workflow_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433181864/job/152163259820",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      },
+      {
+        "profile": "ASan/UBSan/LSan",
+        "run_id": 49433181864,
+        "job_id": 152163259750,
+        "artifact_id": 16829932346,
+        "workflow_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433181864/job/152163259750",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      },
+      {
+        "profile": "coverage",
+        "run_id": 49433181864,
+        "job_id": 152163259791,
+        "artifact_id": 16829832456,
+        "workflow_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433181864/job/152163259791",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      },
+      {
+        "profile": "static",
+        "run_id": 49433181864,
+        "job_id": 152163259867,
+        "artifact_id": 16830550392,
+        "workflow_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433181864/job/152163259867",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      },
+      {
+        "profile": "TSan",
+        "run_id": 49433181864,
+        "job_id": 152163259342,
+        "artifact_id": 16830325504,
+        "workflow_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433181864/job/152163259342",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      },
+      {
+        "profile": "MSVC x64",
+        "run_id": 49438287219,
+        "job_id": 152180842240,
+        "artifact_id": 16832461946,
+        "workflow_commit": "8af13c9f53d65cd0f6cd41f9f78eebf5ac6d2574",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438287219/job/152180842240",
+        "status": "success",
+        "ctest_groups": 1,
+        "log_reviewed": true
+      }
+    ]
+  },
+  "coverage": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16829832456,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "hwprovider.c",
+        "lines": 225,
+        "line_percent": 93.78,
+        "branches": 274,
+        "branch_executed_percent": 98.54,
+        "branch_taken_percent": 61.31,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "hwatecc.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwncrypt.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwncrypttls.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwpkcs11tls.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwplatform.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwpsa.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwpsanative.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwse050.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwtpm.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwtpmquote.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11agree.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11keys.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11loader.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11session.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11sign.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      }
+    ]
+  },
+  "verified_instrumentation": {
+    "asan_ubsan": "All retained compile command entries contain -fsanitize=address,undefined; no sanitizer diagnostic in reviewed test logs; leak detection requested by workflow.",
+    "tsan": "All retained compile command entries contain -fsanitize=thread; no race diagnostic in reviewed test logs, limited to executed workloads.",
+    "static": "-fanalyzer confirmed in retained compile commands for owned translation units; only compiled code covered."
+  },
+  "findings": [
+    "Strong initial provider abstraction line coverage. Other provider units have no measured functions in the coverage configuration; selected static analyzer flags do not establish coverage of disabled providers.",
+    "Sequential mock suites under TSan are not evidence of parallel hardware session correctness.",
+    "Shared compilation diagnostic: testutils.c:280 ignores fgets return value in the existing interactive helper. Not exercised by the noninteractive driver; review separately without modifying protected tests."
+  ],
+  "outstanding_acceptance_obligations": [
+    "Existing PKCS#11 fixture regression suite, software-token interoperability, supported parallel sessions and bounded marshalling/ownership contracts.",
+    "Provider-specific feature configurations and physical hardware conditional qualification; device custody and attestation cannot be inferred from mock results."
+  ],
+  "publication": {
+    "primary_artifacts": "GitHub Actions retention is temporary; durable archive and per-test records pending.",
+    "component_readme": "pending",
+    "central_catalogue": "unchanged",
+    "accepted_claims": []
+  },
+  "production_modifications": []
+}
