@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "partial_final_gate_execution",
+  "record_scope": "Completed jobs and verified primary archives at time of review; pending jobs are not accepted.",
+  "campaigns": [
+    {
+      "run_id": 49441712602,
+      "assurance_commit": "71f1b4f56e71cbbfffe3c5de671c29cab505bd00",
+      "status": "completed",
+      "jobs_passed": 3,
+      "group_executions_passed": 30,
+      "deterministic_corpus_cases": 20480,
+      "test_ids": [
+        "QSA-CSG-FUNC-004",
+        "QSA-HCG-FUNC-004",
+        "QSA-RANDOM-FUZZ-001",
+        "QSA-RANDOM-TSAN-002",
+        "QSA-SECURERANDOM-TSAN-002",
+        "QSA-SECURERANDOM-FUNC-003"
+      ]
+    },
+    {
+      "run_id": 49441961140,
+      "assurance_commit": "2d088bbdb43ad5b53ead3b905d6a635b1f27dcc4",
+      "status": "partially_completed",
+      "jobs_passed": 1,
+      "group_executions_passed": 4,
+      "test_ids": [
+        "QSA-CSP-NATIVE-001",
+        "QSA-CSP-NATIVE-002"
+      ],
+      "pending_jobs": [
+        {
+          "id": 152193387092,
+          "target": "Darwin void-returning provider request contract",
+          "status": "queued"
+        }
+      ]
+    },
+    {
+      "run_id": 49442105267,
+      "assurance_commit": "4d9a609e33b025d30035f9c4e40765923a58e0cd",
+      "status": "completed",
+      "jobs_passed": 1,
+      "test_id": "QSA-RANDOM-FUZZ-002",
+      "fuzzer_executions": 50000,
+      "reported_duration_seconds": 4,
+      "scope": "Bounded synthetic generator/cache property fuzzing; ASan/UBSan"
+    },
+    {
+      "run_id": 49441801213,
+      "assurance_commit": "751247106c1aa95b5f9d29b956ed03bef112005d",
+      "status": "in_progress",
+      "pending_jobs": [
+        {
+          "id": 152192845188,
+          "target": "QSA-HCG-BINSEC-001"
+        },
+        {
+          "id": 152192845657,
+          "target": "QSA-HCG-BINSEC-002"
+        },
+        {
+          "id": 152192845690,
+          "target": "QSA-CSG-BINSEC-002"
+        },
+        {
+          "id": 152192845706,
+          "target": "QSA-CSG-BINSEC-001"
+        }
+      ],
+      "last_observed_step": "Provision BINSEC 0.11.3 and solver",
+      "accepted_targets": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 16833941179,
+      "name": "qsa06-lifecycle-gcc-core-49441712602-1",
+      "run_id": 49441712602,
+      "job_id": 152192542472,
+      "sha256": "7dbf69f36a88d98ac37da60cad9f5a605e6c9da2803a5bb0d7aa736e47db43b5",
+      "size_bytes": 855770,
+      "manifest_entries": 11,
+      "archive_digest_verified": true,
+      "internal_manifest_verified": true,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49441712602/artifacts/16833941179"
+    },
+    {
+      "artifact_id": 16834280995,
+      "name": "qsa06-lifecycle-gcc-thread-49441712602-1",
+      "run_id": 49441712602,
+      "job_id": 152192542115,
+      "sha256": "2bc9feede68e6b9391a12aae540d6274bb449aeb1307e7bcecde9ebc3995b1b1",
+      "size_bytes": 308069,
+      "manifest_entries": 7,
+      "archive_digest_verified": true,
+      "internal_manifest_verified": true,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49441712602/artifacts/16834280995"
+    },
+    {
+      "artifact_id": 16834760787,
+      "name": "qsa06-lifecycle-clang-core-49441712602-1",
+      "run_id": 49441712602,
+      "job_id": 152192542420,
+      "sha256": "25b56f22ab7b0370cc474182fc52994e01b414a6ea168011050854de347c03dc",
+      "size_bytes": 986457,
+      "manifest_entries": 11,
+      "archive_digest_verified": true,
+      "internal_manifest_verified": true,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49441712602/artifacts/16834760787"
+    },
+    {
+      "artifact_id": 16833561702,
+      "name": "qsa06-native-csp-msvc-scalar-49441961140-1",
+      "run_id": 49441961140,
+      "job_id": 152193387426,
+      "sha256": "780af31f2f856e14856ed15000ef9344945eeb1795de57bb6c5f6032ecac888d",
+      "size_bytes": 1105962,
+      "manifest_entries": 15,
+      "archive_digest_verified": true,
+      "internal_manifest_verified": true,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49441961140/artifacts/16833561702"
+    },
+    {
+      "artifact_id": 16833621770,
+      "name": "qsa06-fuzz-49442105267-1",
+      "run_id": 49442105267,
+      "job_id": 152193877080,
+      "sha256": "77b9b82c52ed0a750547b0559dd6404dd39d9c0ee94130d7b063a9c823aed052",
+      "size_bytes": 1008542,
+      "manifest_entries": 112,
+      "archive_digest_verified": true,
+      "internal_manifest_verified": true,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49442105267/artifacts/16833621770"
+    }
+  ],
+  "summary": {
+    "completed_jobs_passed": 5,
+    "named_group_executions_passed": 34,
+    "named_group_executions_failed": 0,
+    "deterministic_corpus_cases": 20480,
+    "fuzzer_executions": 50000,
+    "archives_verified": 5,
+    "internal_manifest_entries_verified": 156
+  },
+  "dependency_gate": {
+    "master_commit": "4889ff080750cbbe490b18253040201a38863736",
+    "status": "held",
+    "reason": "Central catalogue and component branches do not establish acceptance of required upstream foundations.",
+    "branches": [
+      {
+        "campaign": "QSA-13A",
+        "ref": "assurance/qsa-13a-utilities",
+        "head": "adfb3026d86ae488ec672f5fefc3769bf12a9f32"
+      },
+      {
+        "campaign": "QSA-14A",
+        "ref": "assurance/qsa-14a-threading",
+        "head": "858792f03e51db51539c5b08776260c83fd32b3d"
+      },
+      {
+        "campaign": "QSA-14B",
+        "ref": "assurance/qsa-14b-networking",
+        "head": "36fed3db18b04fd94796c2e896bb2574f3b65be9"
+      }
+    ],
+    "disposition": "Selected SHAKE/HMAC source identities previously reconciled; inherited claims remain conditional. Do not edit upstream branches or central acceptance registers."
+  },
+  "limitations": [
+    "Native fixtures are not real entropy measurements.",
+    "Fixed-length relational results are not accepted until checker controls and targets complete.",
+    "Physical external entropy and untested platform paths remain conditional.",
+    "Corpus repetitions and fuzzer executions are not independent known-answer vectors."
+  ]
+}
