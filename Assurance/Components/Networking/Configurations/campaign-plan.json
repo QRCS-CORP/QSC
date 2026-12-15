@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14B",
+  "component": "Networking",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "branch": "assurance/qsa-14b-networking",
+  "phase": "prepare_and_launch",
+  "status": "initial_matrix_prepared_pending_execution",
+  "source_directory": "Source/QSC",
+  "source_modules": [
+    "ipinfo.c",
+    "netutils.c",
+    "socket.c",
+    "socketbase.c",
+    "socketclient.c",
+    "socketserver.c"
+  ],
+  "additional_headers": [],
+  "inventory_basis": "QSA-INF-03 work package and Source/cmake/QSCSources.cmake at source_commit; header/API inventory and individual applicability decisions pending",
+  "acceptance_dependencies": [
+    "QSA-13A",
+    "QSA-14A"
+  ],
+  "qualification_scope": [
+    "IPv4 and IPv6 local address conversion and supported transport lifecycle",
+    "loopback-only client/server, I/O, timeout and close",
+    "resource lifetime and status mapping; documented concurrent use",
+    "public address format tests, selected bounded ownership contracts and local performance"
+  ],
+  "common_preflight": {
+    "branch": "assurance/qsa-13a-utilities",
+    "workflow": ".github/workflows/assurance-foundation-preflight.yml",
+    "status": "embedded_in_each_job",
+    "evidence_scope": "Build infrastructure only; no component qualification claims"
+  },
+  "constraints": [
+    "No changes to production code, original tests, build settings or shared assurance catalogue",
+    "GitHub-hosted execution; public synthetic fixtures only",
+    "Record exact compiler/platform/configuration; accepted evidence must include primary artifacts",
+    "Component-specific test IDs, harnesses and applicability register required before acceptance"
+  ],
+  "results": [],
+  "initial_matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "static"
+    },
+    {
+      "os": "macos-14",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "tsan"
+    }
+  ],
+  "workflow": ".github/workflows/assurance-qsa-14b-networking.yml",
+  "harnesses": [
+    "foundation_test.c",
+    "qsa_core.c",
+    "qualification.c"
+  ],
+  "open_acceptance_scope": [
+    "Complete per-API applicability and coverage reconciliation; bounded formal verification, timing where applicable and semantic binary review remain pending.",
+    "Actual loopback transport lifecycle and concurrency remain pending."
+  ]
+}
