@@ -54,7 +54,7 @@
       "evidence_class": "composite",
       "status": "held",
       "limitations": [
-        "Inherited dependency acceptance, native platform-specific fault seams, full API and lifecycle concurrency matrix, targeted fuzzing, broader semantic binary verification and historical vector applicability remain open."
+        "Upstream shared dependency acceptance is held pending property/configuration records; physical ETR and unexercised platform/backend paths remain conditional. Historical vector applicability remains separate."
       ]
     },
     {
@@ -90,6 +90,46 @@
       "evidence_class": "measurement",
       "evidence": "performance.json",
       "status": "review_pending"
+    },
+    {
+      "id": "QSA-06-CLAIM-009",
+      "statement": "The extended API and lifecycle concurrency campaign passed 30 named executions; the public property corpus completed 20,480 cases and instrumented fuzzing completed 50,000 executions.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSG-FUNC-004",
+        "QSA-HCG-FUNC-004",
+        "QSA-RANDOM-FUZZ-001",
+        "QSA-RANDOM-TSAN-002",
+        "QSA-SECURERANDOM-TSAN-002",
+        "QSA-SECURERANDOM-FUNC-003",
+        "QSA-RANDOM-FUZZ-002"
+      ],
+      "evidence": "final-gate-progress.json",
+      "status": "scoped_execution_verified"
+    },
+    {
+      "id": "QSA-06-CLAIM-010",
+      "statement": "Windows and macOS isolated CSP native API contracts passed all six applicable executions; two Darwin failure-status observations were not applicable.",
+      "evidence_class": "empirical",
+      "test_ids": [
+        "QSA-CSP-NATIVE-001",
+        "QSA-CSP-NATIVE-002"
+      ],
+      "evidence": "final-gate-progress.json",
+      "status": "scoped_execution_verified"
+    },
+    {
+      "id": "QSA-06-CLAIM-011",
+      "statement": "Four selected scalar deterministic CSG/HCG relational machine-code targets were verified with eight qualified control executions under the registered model.",
+      "evidence_class": "relational_verification",
+      "test_ids": [
+        "QSA-CSG-BINSEC-001",
+        "QSA-CSG-BINSEC-002",
+        "QSA-HCG-BINSEC-001",
+        "QSA-HCG-BINSEC-002"
+      ],
+      "evidence": "final-gate-progress.json",
+      "status": "scoped_execution_verified"
     }
   ]
 }
