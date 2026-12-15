@@ -376,5 +376,86 @@
       }
     },
     "scope": "Original archive bytes and internal manifest entries verified; raw records indexed. No new cryptographic execution or universal acceptance."
+  },
+  "foundation": {
+    "date": "2026-12-15",
+    "components": {
+      "Utilities": {
+        "initial_targets_passed": 10,
+        "supplemental_targets_passed": 26,
+        "successful_targets": 36,
+        "primary_archives": 37,
+        "current_archives": 36,
+        "superseded_archives": 1,
+        "github_digest_matches": 37,
+        "internal_manifest_entries_verified": 228,
+        "stable_test_ids": 37,
+        "indexed_execution_records": 270
+      },
+      "SystemUtilities": {
+        "initial_targets_passed": 7,
+        "supplemental_targets_passed": 6,
+        "successful_targets": 13,
+        "primary_archives": 14,
+        "current_archives": 13,
+        "superseded_archives": 1,
+        "github_digest_matches": 14,
+        "internal_manifest_entries_verified": 0,
+        "stable_test_ids": 19,
+        "indexed_execution_records": 100
+      },
+      "Threading": {
+        "initial_targets_passed": 8,
+        "supplemental_targets_passed": 7,
+        "successful_targets": 15,
+        "primary_archives": 23,
+        "current_archives": 15,
+        "superseded_archives": 8,
+        "github_digest_matches": 23,
+        "internal_manifest_entries_verified": 0,
+        "stable_test_ids": 13,
+        "indexed_execution_records": 133
+      },
+      "Networking": {
+        "initial_targets_passed": 8,
+        "supplemental_targets_passed": 14,
+        "successful_targets": 22,
+        "primary_archives": 31,
+        "current_archives": 22,
+        "superseded_archives": 9,
+        "github_digest_matches": 31,
+        "internal_manifest_entries_verified": 0,
+        "stable_test_ids": 19,
+        "indexed_execution_records": 141
+      },
+      "HardwareProviders": {
+        "initial_targets_passed": 7,
+        "supplemental_targets_passed": 14,
+        "successful_targets": 21,
+        "primary_archives": 22,
+        "current_archives": 21,
+        "superseded_archives": 1,
+        "github_digest_matches": 22,
+        "internal_manifest_entries_verified": 0,
+        "stable_test_ids": 240,
+        "indexed_execution_records": 1402
+      }
+    },
+    "initial_targets": 40,
+    "supplemental_targets": 67,
+    "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+    "event_remediation": {
+      "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+      "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+      "file": "Source/QSC/event.c",
+      "regression_run": 49465618656
+    },
+    "separate_cavp": {
+      "run": 49465618634,
+      "status": "failed",
+      "finding": "SLH-DSA parameter macros missing in offline CAVP compilation; not a foundation regression result; separate remediation required."
+    },
+    "scope": "All retained archive digests and member hashes checked; internal manifests checked where supplied. Remaining acceptance obligations remain explicit."
   }
 }

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13B-QUEUE",
+  "subject_id": "SystemUtilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16830108350,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830108350.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-QUEUE: Existing queue self-test",
+        "line": 46,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

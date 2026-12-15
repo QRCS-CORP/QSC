@@ -159,7 +159,10 @@ void qsc_event_dispose(event_state* ctx)
 		if (ctx->listeners != NULL)
 		{
 			storage = event_storage_from_items(ctx->listeners);
-			qsc_memutils_secure_erase(ctx->listeners, ctx->lcount * sizeof(qsc_event_handler));
+			if (ctx->lcount != 0U)
+			{
+				qsc_memutils_secure_erase(ctx->listeners, ctx->lcount * sizeof(qsc_event_handler));
+			}
 			qsc_memutils_alloc_free(storage);
 		}
 

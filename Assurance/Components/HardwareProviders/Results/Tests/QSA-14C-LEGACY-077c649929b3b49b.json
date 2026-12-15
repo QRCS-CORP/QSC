@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14C-LEGACY-077c649929b3b49b",
+  "subject_id": "HardwareProviders",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16839394565,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839394565.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage7 TPM TLS software-key downgrade rejected",
+        "line": 151,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

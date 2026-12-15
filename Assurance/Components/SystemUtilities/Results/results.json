@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-13B",
+  "component": "SystemUtilities",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "source_exception": null,
+  "status": "scoped_execution_evidence_retained_full_acceptance_held",
+  "summary": {
+    "initial_targets_passed": 7,
+    "supplemental_targets_passed": 6,
+    "successful_targets": 13,
+    "primary_archives": 14,
+    "current_archives": 13,
+    "superseded_archives": 1,
+    "github_digest_matches": 14,
+    "internal_manifest_entries_verified": 0,
+    "stable_test_ids": 19,
+    "indexed_execution_records": 100
+  },
+  "jobs": [
+    {
+      "run_id": 49433114848,
+      "job_id": 152163027796,
+      "name": "macos-14 / clang / BASELINE / native",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163027796"
+    },
+    {
+      "run_id": 49433114848,
+      "job_id": 152163028201,
+      "name": "windows-2022 / msvc / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028201"
+    },
+    {
+      "run_id": 49433114848,
+      "job_id": 152163028210,
+      "name": "ubuntu-24.04 / gcc / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028210"
+    },
+    {
+      "run_id": 49433114848,
+      "job_id": 152163028213,
+      "name": "ubuntu-24.04 / gcc / BASELINE / static",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028213"
+    },
+    {
+      "run_id": 49433114848,
+      "job_id": 152163028250,
+      "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028250"
+    },
+    {
+      "run_id": 49433114848,
+      "job_id": 152163028257,
+      "name": "ubuntu-24.04 / clang / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028257"
+    },
+    {
+      "run_id": 49433114848,
+      "job_id": 152163028277,
+      "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49433114848/job/152163028277"
+    },
+    {
+      "run_id": 49438267596,
+      "job_id": 152180774991,
+      "name": "windows-2022 / msvc / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "950dd6dfe39c4046a3cde53cf7bc2b6e43ee33ca",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49438267596/job/152180774991"
+    },
+    {
+      "run_id": 49438267596,
+      "job_id": 152180775660,
+      "name": "macos-15 / clang / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "initial",
+      "assurance_commit": "950dd6dfe39c4046a3cde53cf7bc2b6e43ee33ca",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49438267596/job/152180775660"
+    },
+    {
+      "run_id": 49455789393,
+      "job_id": 152240334308,
+      "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "supplemental",
+      "assurance_commit": "8a0382cb028be63a2173683239be1facee3bc631",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49455789393/job/152240334308"
+    },
+    {
+      "run_id": 49455789393,
+      "job_id": 152240334647,
+      "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "supplemental",
+      "assurance_commit": "8a0382cb028be63a2173683239be1facee3bc631",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49455789393/job/152240334647"
+    },
+    {
+      "run_id": 49455789393,
+      "job_id": 152240334658,
+      "name": "macos-15 / clang / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "supplemental",
+      "assurance_commit": "8a0382cb028be63a2173683239be1facee3bc631",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49455789393/job/152240334658"
+    },
+    {
+      "run_id": 49455789393,
+      "job_id": 152240334673,
+      "name": "windows-2022 / msvc / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "supplemental",
+      "assurance_commit": "8a0382cb028be63a2173683239be1facee3bc631",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49455789393/job/152240334673"
+    },
+    {
+      "run_id": 49455789393,
+      "job_id": 152240334699,
+      "name": "ubuntu-24.04 / clang / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "supplemental",
+      "assurance_commit": "8a0382cb028be63a2173683239be1facee3bc631",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49455789393/job/152240334699"
+    },
+    {
+      "run_id": 49455789393,
+      "job_id": 152240334767,
+      "name": "ubuntu-24.04 / gcc / BASELINE / native",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "phase": "supplemental",
+      "assurance_commit": "8a0382cb028be63a2173683239be1facee3bc631",
+      "html_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49455789393/job/152240334767"
+    }
+  ],
+  "review_records": [
+    "Analysis/collective-review.json",
+    "Analysis/supplemental-review.json"
+  ],
+  "outstanding": [
+    "Complete public API applicability and residual coverage review, allocation/failure paths and Windows-specific contracts.",
+    "Durable primary archive and central acceptance catalogue pending."
+  ],
+  "separate_cavp": null
+}

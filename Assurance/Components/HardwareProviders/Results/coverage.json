@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "initial_review": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16829832456,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "hwprovider.c",
+        "lines": 225,
+        "line_percent": 93.78,
+        "branches": 274,
+        "branch_executed_percent": 98.54,
+        "branch_taken_percent": 61.31,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "hwatecc.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwncrypt.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwncrypttls.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwpkcs11tls.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwplatform.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwpsa.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwpsanative.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwse050.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwtpm.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "hwtpmquote.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11agree.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11keys.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11loader.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11session.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "p11sign.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      }
+    ]
+  },
+  "supplemental_review": [
+    {
+      "artifact_id": 16840338103,
+      "profile": "GCC Debug PKCS11 synthetic fixture",
+      "line_percent": {
+        "p11agree": 93.06,
+        "p11keys": 93.31,
+        "p11loader": 89.93,
+        "p11session": 96.25,
+        "p11sign": 75
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    },
+    {
+      "artifact_id": 16840288688,
+      "profile": "GCC Debug provider-profile synthetic contracts",
+      "line_percent": {
+        "hwatecc": 98.88,
+        "hwse050": 93.62,
+        "hwpsa": 97.96,
+        "hwplatform": 98.87,
+        "hwprovider": 89.78,
+        "hwpkcs11tls": 87.5,
+        "hwtpm": 100,
+        "hwtpmquote": 99.07,
+        "hwncrypt": null,
+        "hwncrypttls": null,
+        "hwpsanative": null
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "primary_records": [
+    {
+      "artifact_id": 16829832456,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "b63499c57450e4c6f20bafb252f0543a35fb3062e7fceea614dcf325f0ff5e52",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16840338103,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "2220ccaf67fa084bc01e55f13a6189f9855d9904dbf84153ac29df27ddcd260b",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16840288688,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "a863c7342602afde7650b179bf48c60a026f2439dfed9d21272f5bf561b8c74f",
+      "selection": "current"
+    }
+  ],
+  "scope": "Separate measured configurations; no synthetic aggregate coverage."
+}

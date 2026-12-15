@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14C-LEGACY-70f9993dd7d55d37",
+  "subject_id": "HardwareProviders",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16841705579,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16841705579.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage10 PSA P256 SHA256 prehashed signing raw signature contract",
+        "line": 55,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16841425823,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16841425823.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage10 PSA P256 SHA256 prehashed signing raw signature contract",
+        "line": 55,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840449343,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-macos-15-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840449343.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage10 PSA P256 SHA256 prehashed signing raw signature contract",
+        "line": 53,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840288688,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840288688.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage10 PSA P256 SHA256 prehashed signing raw signature contract",
+        "line": 55,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839679773,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839679773.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage10 PSA P256 SHA256 prehashed signing raw signature contract",
+        "line": 55,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839394565,
+      "run_id": 49456714710,
+      "assurance_commit": "0c7731fc855752680631b2461506e959197fcd34",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-provider-profiles-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839394565.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "Stage10 PSA P256 SHA256 prehashed signing raw signature contract",
+        "line": 55,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

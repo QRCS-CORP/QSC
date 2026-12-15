@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "threading",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "interoperability",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "physical_hardware",
+      "classification": "not_applicable",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    }
+  ]
+}

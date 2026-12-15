@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "initial_review": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16830108350,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "arrayutils.c",
+        "lines": 219,
+        "line_percent": 73.97,
+        "branches": 210,
+        "branch_executed_percent": 83.81,
+        "branch_taken_percent": 48.57,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "collection.c",
+        "lines": 409,
+        "line_percent": 0,
+        "branches": 386,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "list.c",
+        "lines": 340,
+        "line_percent": 45,
+        "branches": 318,
+        "branch_executed_percent": 46.54,
+        "branch_taken_percent": 27.99,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "queue.c",
+        "lines": 262,
+        "line_percent": 71.76,
+        "branches": 258,
+        "branch_executed_percent": 75.97,
+        "branch_taken_percent": 44.19,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "qsort.c",
+        "lines": 366,
+        "line_percent": 16.12,
+        "branches": 248,
+        "branch_executed_percent": 19.35,
+        "branch_taken_percent": 15.73,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "stringutils.c",
+        "lines": 454,
+        "line_percent": 0,
+        "branches": 494,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "fileutils.c",
+        "lines": 505,
+        "line_percent": 0,
+        "branches": 538,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "folderutils.c",
+        "lines": 167,
+        "line_percent": 0,
+        "branches": 133,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "consoleutils.c",
+        "lines": 253,
+        "line_percent": 0,
+        "branches": 242,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "sysutils.c",
+        "lines": 144,
+        "line_percent": 0,
+        "branches": 62,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "winutils.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "timestamp.c",
+        "lines": 195,
+        "line_percent": 0,
+        "branches": 188,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "timerex.c",
+        "lines": 71,
+        "line_percent": 0,
+        "branches": 42,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      }
+    ]
+  },
+  "supplemental_review": [
+    {
+      "artifact_id": 16838729291,
+      "profile": "GCC Debug supplemental",
+      "line_percent": {
+        "arrayutils": 0,
+        "collection": 50.86,
+        "list": 0,
+        "queue": 0,
+        "qsort": 0,
+        "stringutils": 15.86,
+        "fileutils": 14.06,
+        "folderutils": 8.38,
+        "consoleutils": 6.32,
+        "sysutils": 5.56,
+        "winutils": null,
+        "timestamp": 43.59,
+        "timerex": 25.35
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "primary_records": [
+    {
+      "artifact_id": 16830108350,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "a9837608262f467f1075d3c215726bfbd564dd00ffcbd3158a781bca233e1a18",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16838729291,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "d552a6622a755941e2a6c136287b19db8c5aa49a679e35f0b2db34f116bcd7d4",
+      "selection": "current"
+    }
+  ],
+  "scope": "Separate measured configurations; no synthetic aggregate coverage."
+}

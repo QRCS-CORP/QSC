@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "initial_review": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16828209127,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "async.c",
+        "lines": 271,
+        "line_percent": 24.72,
+        "branches": 186,
+        "branch_executed_percent": 29.03,
+        "branch_taken_percent": 17.2,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "event.c",
+        "lines": 103,
+        "line_percent": 0,
+        "branches": 84,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "threadpool.c",
+        "lines": 258,
+        "line_percent": 39.15,
+        "branches": 156,
+        "branch_executed_percent": 41.03,
+        "branch_taken_percent": 27.56,
+        "status": "partially_exercised"
+      }
+    ]
+  },
+  "supplemental_review": [
+    {
+      "artifact_id": 16845000891,
+      "profile": "Remediated GCC Debug BASELINE supplemental",
+      "line_percent": {
+        "event": 99.04,
+        "async": 22.14,
+        "threadpool": 0
+      },
+      "event_branches_executed_percent": 100,
+      "event_branches_taken_percent": 62.79,
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "primary_records": [
+    {
+      "artifact_id": 16828209127,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "0114f0ed8649ae29707c50db9f29cd2e8cfacaf15f99a6ca77ac350d0524d48f",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16838504931,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "05baf117d6da9cd24ed1ab0c54e373e8ddb559710e3419e29d9a4c6d8fd1367b",
+      "selection": "superseded"
+    },
+    {
+      "artifact_id": 16845000891,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "e929eb91c7521408ea8a87fd30cc2ee58c110d0710ef4fc6a8724fb5618d41dd",
+      "selection": "current"
+    }
+  ],
+  "scope": "Separate measured configurations; no synthetic aggregate coverage."
+}

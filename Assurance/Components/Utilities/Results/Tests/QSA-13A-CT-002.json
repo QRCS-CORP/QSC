@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13A-CT-002",
+  "subject_id": "Utilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840805953,
+      "run_id": 49456461223,
+      "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-timing-gcc-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840805953.zip",
+      "observation": {
+        "id": "QSA-13A-CT-002",
+        "name": "memory-equality",
+        "status": "no_timing_difference_detected",
+        "binary_sha256": "be2440e0285f787f108349eabba25fd0f39a96e22e0ff9e3a79137fec76eb511",
+        "samples": 999780,
+        "max_abs_t": 2.0317455807351372,
+        "detected": false,
+        "trace": "memory-equality.bin",
+        "primary_member": "results.json"
+      }
+    },
+    {
+      "artifact_id": 16840428472,
+      "run_id": 49456461223,
+      "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-timing-clang-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840428472.zip",
+      "observation": {
+        "id": "QSA-13A-CT-002",
+        "name": "memory-equality",
+        "status": "no_timing_difference_detected",
+        "binary_sha256": "b362d1555048e1e7b9f9e07fe864f95fd0a4138158c8038850b3e553c1a2fb66",
+        "samples": 999780,
+        "max_abs_t": 1.1113855774027515,
+        "detected": false,
+        "trace": "memory-equality.bin",
+        "primary_member": "results.json"
+      }
+    }
+  ]
+}

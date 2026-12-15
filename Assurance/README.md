@@ -30,6 +30,12 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | SCB cost-based key derivation and generation | SCB-256 and SCB-512 cost-based KDF and stateful generation; independent references, lifecycle, bounded allocation, public cost model and selected scalar verification | 30/30 shared campaign jobs successful; retained scoped evidence | [Report](Components/SCB/README.md) · [Test index](Components/SCB/Results/README.md) |
 | QMAC polynomial message authenticator | QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets | 28/28 shared campaign jobs successful; retained scoped evidence | [Report](Components/QMAC/README.md) · [Test index](Components/QMAC/Results/README.md) |
 
+| Memory, integer and configuration foundations | memutils, intutils, donna128, transpose, cpuidex | 10/10 initial and 26/26 supplemental targets passed; scoped evidence retained | [Report](Components/Utilities/README.md) · [Test index](Components/Utilities/Results/README.md) |
+| General utilities and data structures | arrayutils, collection, list, queue, qsort, strings, files, folders, console, system, timestamps and timers | 7/7 initial and 6/6 supplemental targets passed; scoped evidence retained | [Report](Components/SystemUtilities/README.md) · [Test index](Components/SystemUtilities/Results/README.md) |
+| Asynchronous execution and threading | async, event, threadpool, mutex and joined task contracts | 8/8 initial and 7/7 supplemental targets passed; scoped evidence retained | [Report](Components/Threading/README.md) · [Test index](Components/Threading/Results/README.md) |
+| Networking and socket services | IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP | 8/8 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/Networking/README.md) · [Test index](Components/Networking/Results/README.md) |
+| Hardware providers and PKCS#11 | Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters | 7/7 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/HardwareProviders/README.md) · [Test index](Components/HardwareProviders/Results/README.md) |
+
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
 ## Technical security assessments
@@ -194,3 +200,17 @@ QSA-01E records an accepted scalar archive. AES completed its consolidated exten
 ## Related technical documentation
 
 This publication architecture follows QSA-INF-02 and QSA-INF-02-PUB. The [QSC repository](https://github.com/QRCS-CORP/QSC) provides source, specifications and associated technical material.
+
+## Foundation and system services
+
+QSA-13A/B and QSA-14A/B/C recorded 40 initial and 67 supplemental passing target configurations after selective remediation and platform retries. The 107 targets are configuration executions, not unique assertions. Selected scalar utility contracts were verified in CBMC and BINSEC (four targets each); GCC and Clang timing screens retained 999,780 measurements per selected operation per compiler. The provider campaigns include independent SoftHSM/OpenSC interoperability and synthetic device contracts. Physical hardware, residual API coverage, concurrency and dependency acceptance remain scoped and open. The event disposal correction is separately identified by its qualified source blob.
+
+| Component | Initial | Supplemental | Primary evidence |
+|---|---:|---:|---|
+| [Memory, integer and configuration foundations](Components/Utilities/README.md) | 10/10 | 26/26 | [Archive register](Components/Utilities/Results/artifacts.json) |
+| [General utilities and data structures](Components/SystemUtilities/README.md) | 7/7 | 6/6 | [Archive register](Components/SystemUtilities/Results/artifacts.json) |
+| [Asynchronous execution and threading](Components/Threading/README.md) | 8/8 | 7/7 | [Archive register](Components/Threading/Results/artifacts.json) |
+| [Networking and socket services](Components/Networking/README.md) | 8/8 | 14/14 | [Archive register](Components/Networking/Results/artifacts.json) |
+| [Hardware providers and PKCS#11](Components/HardwareProviders/README.md) | 7/7 | 14/14 | [Archive register](Components/HardwareProviders/Results/artifacts.json) |
+
+The independent offline CAVP workflow triggered by the event source correction reported SLH-DSA compilation errors; it is not counted in these qualification targets. See the [threading assessment](Components/Threading/Analysis/README.md).

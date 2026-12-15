@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14C-SW01",
+  "subject_id": "HardwareProviders",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840815239,
+      "run_id": 49456133834,
+      "assurance_commit": "9eae060a6be203e09c44bdf0cdfa59ad001001aa",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-software-token-clang",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840815239.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14C-SW01: independent session lifecycle",
+        "line": 2,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16838569815,
+      "run_id": 49456133834,
+      "assurance_commit": "9eae060a6be203e09c44bdf0cdfa59ad001001aa",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-software-token-gcc",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16838569815.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14C-SW01: independent session lifecycle",
+        "line": 2,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

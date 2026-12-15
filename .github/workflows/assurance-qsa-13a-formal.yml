@@ -1,0 +1,93 @@
+name: QSA-13A bounded formal and relational qualification
+
+on:
+  push:
+    branches: ['assurance/qsa-13a-utilities']
+    paths:
+      - '.github/workflows/assurance-qsa-13a-formal.yml'
+      - 'Assurance/Components/Utilities/Formal/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cbmc:
+    name: 'CBMC ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [QSA-13A-CBMC-001, QSA-13A-CBMC-002, QSA-13A-CBMC-003, QSA-13A-CBMC-004]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision CBMC 6.8.0 and GCC 14 preprocessor
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Execute C-model verification
+        env:
+          PYTHONUNBUFFERED: '1'
+          QSA_CBMC_TARGETS: '${{ matrix.target }}'
+        run: python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/Utilities/Formal/cbmc.json cbmc "$RUNNER_TEMP/qsa-cbmc" default
+      - name: Retain CBMC evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qsa13a-cbmc-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-cbmc/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: warn
+  binsec:
+    name: 'BINSEC ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [QSA-13A-BINSEC-001, QSA-13A-BINSEC-002, QSA-13A-BINSEC-003, QSA-13A-BINSEC-004]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: '${{ matrix.target }}'
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/Utilities/Formal/binsec.json binsec "$RUNNER_TEMP/qsa-binsec" default
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qsa13a-binsec-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: warn

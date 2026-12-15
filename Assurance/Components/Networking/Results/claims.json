@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-14B-CLAIM-EXECUTION",
+      "subject_id": "Networking",
+      "property": "campaign_execution",
+      "statement": "8 initial and 14 supplemental target configurations have passing results; 31 primary archives retained and SHA-256 verified.",
+      "scope": "IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-14B-F01",
+        "QSA-14B-F02",
+        "QSA-14B-IPV4",
+        "QSA-14B-IPV6",
+        "QSA-14B-NA-e6b63969352c88ae",
+        "QSA-14B-NA-f38db25a7da1000f",
+        "QSA-14B-S01",
+        "QSA-14B-S02",
+        "QSA-14B-S03",
+        "QSA-14B-TR01",
+        "QSA-14B-TR02",
+        "QSA-14B-TR03",
+        "QSA-14B-core",
+        "QSA-14B-extended",
+        "QSA-14B-initial",
+        "QSA-14B-ipv4_conversion",
+        "QSA-14B-ipv6_conversion",
+        "QSA-14B-supplemental",
+        "QSA-14B-transport"
+      ],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "review_status": "scope_limited",
+      "record": "Components/Networking/Results/results.json"
+    }
+  ]
+}

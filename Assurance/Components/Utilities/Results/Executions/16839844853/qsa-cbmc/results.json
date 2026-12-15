@@ -1,0 +1,255 @@
+{
+  "schema_version": "0.1",
+  "component": "Utilities",
+  "engine": "cbmc",
+  "engine_version_requested": "6.8.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "assurance_commit": "4cf995616ae8d1bfd99a78ee570cb2b5dd1be7be",
+  "workflow_run_id": "49456290385",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-15T03:36:46.481704+00:00",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "defines": [],
+  "harness_sha256": "28381a9798adc940ef1dfd795897945c7bbf4558b427ad090f5912fabf7523eb",
+  "status": "selected_verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "4889ff080750cbbe490b18253040201a38863736",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "cbmc-version.log",
+      "stderr": "cbmc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.004
+    },
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "preprocessor-version.log",
+      "stderr": "preprocessor-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.111
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_positive",
+        "--unwind",
+        "80",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Formal/contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/donna128.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSA-13A-CBMC-CONTROL-001.log",
+      "stderr": "QSA-13A-CBMC-CONTROL-001.stderr",
+      "exit_code": 10,
+      "elapsed_seconds": 1.317
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_negative",
+        "--unwind",
+        "80",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Formal/contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/donna128.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSA-13A-CBMC-CONTROL-002.log",
+      "stderr": "QSA-13A-CBMC-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.265
+    },
+    {
+      "argv": [
+        "cbmc",
+        "--gcc",
+        "--c11",
+        "--arch",
+        "x86_64",
+        "--os",
+        "linux",
+        "--little-endian",
+        "--function",
+        "qsa_cbmc_copy_clear",
+        "--unwind",
+        "80",
+        "--unwinding-assertions",
+        "--bounds-check",
+        "--pointer-check",
+        "--pointer-overflow-check",
+        "--signed-overflow-check",
+        "--undefined-shift-check",
+        "--div-by-zero-check",
+        "--retain-trivial-checks",
+        "--json-ui",
+        "-I",
+        "/home/runner/work/QSC/QSC/Source/QSC",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Formal/contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/donna128.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-cbmc",
+      "log": "QSA-13A-CBMC-001.log",
+      "stderr": "QSA-13A-CBMC-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.465
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-13A-CBMC-CONTROL-001",
+      "entry": "qsa_cbmc_positive",
+      "expected": "counterexample",
+      "status": "control_qualified",
+      "exit_code": 10,
+      "log": "QSA-13A-CBMC-CONTROL-001.log",
+      "unwind": 80,
+      "unwindset": {},
+      "property_count": 2280,
+      "successful_properties": 2279,
+      "failed_properties": 1,
+      "other_properties": 0,
+      "tool_status": [
+        "FAILURE"
+      ]
+    },
+    {
+      "id": "QSA-13A-CBMC-CONTROL-002",
+      "entry": "qsa_cbmc_negative",
+      "expected": "verified",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "log": "QSA-13A-CBMC-CONTROL-002.log",
+      "unwind": 80,
+      "unwindset": {},
+      "property_count": 2280,
+      "successful_properties": 2280,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ]
+    },
+    {
+      "id": "QSA-13A-CBMC-001",
+      "entry": "qsa_cbmc_copy_clear",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSA-13A-CBMC-001.log",
+      "unwind": 80,
+      "unwindset": {},
+      "property_count": 2504,
+      "successful_properties": 2504,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ]
+    }
+  ],
+  "registered_targets": [
+    "QSA-13A-CBMC-001",
+    "QSA-13A-CBMC-002",
+    "QSA-13A-CBMC-003",
+    "QSA-13A-CBMC-004"
+  ],
+  "selected_targets": [
+    "QSA-13A-CBMC-001"
+  ],
+  "selection_scope": "subset",
+  "source_sha256": {
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "donna128.c": "f95280fecd773991c7ddb5e65f1f85407b7491f8905613dec71b7abc6683175e"
+  },
+  "verification_scope": "Actual QSC scalar C implementation; valid allocated 8-byte regions and public lengths 1 through 8, symbolic bytes and 0/1 selection, arbitrary wide addition/subtraction operands. Unwinding assertions mandatory.",
+  "controls_qualified": true,
+  "artifacts": {
+    "QSA-13A-CBMC-001.log": "80f3c62a181526f49fb13bbaf3bfb8e8ed93059e86bcc8460334c17d1b46146b",
+    "QSA-13A-CBMC-001.result.json": "3e3900f1d47d21811a7b630f1afc8faf524fda58f22865bb00309cce3f9629a8",
+    "QSA-13A-CBMC-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-13A-CBMC-CONTROL-001.log": "e7ce9641cf4cbda62d86db18d236ed3f858746383f721afff3beea76054b90c6",
+    "QSA-13A-CBMC-CONTROL-001.result.json": "b9d91d99887c78f785e2e8238c23d35ef552a464ba46744400e40261b2d1ee6d",
+    "QSA-13A-CBMC-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-13A-CBMC-CONTROL-002.log": "6f4f7d493a423bc5ef3472067f6f47d3e3f20075b6915bde3a40e1aef4eff88b",
+    "QSA-13A-CBMC-CONTROL-002.result.json": "470aca76aa7026aa61f708025ae1efd1d08f9f7b85ead32abb480f043cbe9c16",
+    "QSA-13A-CBMC-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cbmc-version.log": "0b2b29a66cc028ccfbc74af8c23f8ad19228258a509858e72a0d13575c9e37fb",
+    "cbmc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preprocessor-version.log": "ca5a34018929160ce72d41617109550c49d7f8bf537d0d76167c4de4f5bba80b",
+    "preprocessor-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

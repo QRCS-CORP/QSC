@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+  "run_id": "49456461223",
+  "compiler": "clang",
+  "scope": "Dedicated scalar fixed-length timing screens with synthetic zero/nonzero input classes",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "4889ff080750cbbe490b18253040201a38863736",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-DQSA_TIMING_TARGET=0",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Timing/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa13a-timing/positive-control"
+      ],
+      "log": "positive-control-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/home/runner/work/_temp/qsa13a-timing/positive-control"
+      ],
+      "log": "positive-control-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa13a-timing/positive-control",
+        "/home/runner/work/_temp/qsa13a-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-DQSA_TIMING_TARGET=1",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Timing/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa13a-timing/negative-control"
+      ],
+      "log": "negative-control-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/home/runner/work/_temp/qsa13a-timing/negative-control"
+      ],
+      "log": "negative-control-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa13a-timing/negative-control",
+        "/home/runner/work/_temp/qsa13a-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-DQSA_TIMING_TARGET=2",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Timing/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa13a-timing/memory-equality"
+      ],
+      "log": "memory-equality-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/home/runner/work/_temp/qsa13a-timing/memory-equality"
+      ],
+      "log": "memory-equality-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa13a-timing/memory-equality",
+        "/home/runner/work/_temp/qsa13a-timing/memory-equality.bin"
+      ],
+      "log": "memory-equality.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-DQSA_TIMING_TARGET=3",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Timing/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa13a-timing/integer-verify"
+      ],
+      "log": "integer-verify-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/home/runner/work/_temp/qsa13a-timing/integer-verify"
+      ],
+      "log": "integer-verify-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa13a-timing/integer-verify",
+        "/home/runner/work/_temp/qsa13a-timing/integer-verify.bin"
+      ],
+      "log": "integer-verify.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-DQSA_TIMING_TARGET=4",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Timing/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa13a-timing/conditional-move"
+      ],
+      "log": "conditional-move-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/home/runner/work/_temp/qsa13a-timing/conditional-move"
+      ],
+      "log": "conditional-move-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa13a-timing/conditional-move",
+        "/home/runner/work/_temp/qsa13a-timing/conditional-move.bin"
+      ],
+      "log": "conditional-move.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-DQSA_TIMING_TARGET=5",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Utilities/Timing/timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa13a-timing/erase"
+      ],
+      "log": "erase-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-dr",
+        "/home/runner/work/_temp/qsa13a-timing/erase"
+      ],
+      "log": "erase-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa13a-timing/erase",
+        "/home/runner/work/_temp/qsa13a-timing/erase.bin"
+      ],
+      "log": "erase.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-13A-CT-000",
+      "name": "positive-control",
+      "status": "control_qualified",
+      "binary_sha256": "bc6917674b23a5507289658ed38def4734151bbbe3d1e17d7054c54f44ce637b",
+      "samples": 49989,
+      "max_abs_t": 1580.6359298018876,
+      "detected": true,
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-13A-CT-001",
+      "name": "negative-control",
+      "status": "control_qualified",
+      "binary_sha256": "11126bd8655dde445b7b8a50c29e5291ff40967cf197a1d04bbb456f038b6a8e",
+      "samples": 999780,
+      "max_abs_t": 1.8254520332460893,
+      "detected": false,
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-13A-CT-002",
+      "name": "memory-equality",
+      "status": "no_timing_difference_detected",
+      "binary_sha256": "b362d1555048e1e7b9f9e07fe864f95fd0a4138158c8038850b3e553c1a2fb66",
+      "samples": 999780,
+      "max_abs_t": 1.1113855774027515,
+      "detected": false,
+      "trace": "memory-equality.bin"
+    },
+    {
+      "id": "QSA-13A-CT-003",
+      "name": "integer-verify",
+      "status": "no_timing_difference_detected",
+      "binary_sha256": "786e4b0eb3e9432128d3a1a09b962b67519837a07cada1c0069efd1caf046aba",
+      "samples": 999780,
+      "max_abs_t": 1.6319846942541973,
+      "detected": false,
+      "trace": "integer-verify.bin"
+    },
+    {
+      "id": "QSA-13A-CT-004",
+      "name": "conditional-move",
+      "status": "no_timing_difference_detected",
+      "binary_sha256": "2c6c522af2bae174ffe02716135368761a13002dfc7b0750c456e0fe4c488f34",
+      "samples": 999780,
+      "max_abs_t": 1.7484252362038466,
+      "detected": false,
+      "trace": "conditional-move.bin"
+    },
+    {
+      "id": "QSA-13A-CT-005",
+      "name": "erase",
+      "status": "no_timing_difference_detected",
+      "binary_sha256": "a16169446eea4ac184c8af36b59caf692f14b59cfa38b343fe81859d49a58ae1",
+      "samples": 999780,
+      "max_abs_t": 0.9875899045006061,
+      "detected": false,
+      "trace": "erase.bin"
+    }
+  ],
+  "controls_qualified": true,
+  "artifacts": {
+    "compiler.log": "3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53",
+    "conditional-move": "2c6c522af2bae174ffe02716135368761a13002dfc7b0750c456e0fe4c488f34",
+    "conditional-move-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "conditional-move-disassembly.log": "d486cb4565a8b36aee88c2ec3b200bb8745f57ab87c7886a5cdf8b91cfbcaefb",
+    "conditional-move.bin": "e3ee9de80176784f878697ee0566f1502a6e5c79fcb91298c583e9b0f0118b8a",
+    "conditional-move.log": "5b8b858f7a1b61b445fa61bc9229617f00d348fd77a20a9ff8cd7dd438e7d3d3",
+    "cpuinfo.log": "8e50fe10f1480331bec0c748178319516cd50253cdcc3e10261d0c7598bd4521",
+    "erase": "a16169446eea4ac184c8af36b59caf692f14b59cfa38b343fe81859d49a58ae1",
+    "erase-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "erase-disassembly.log": "0dff696484712a3d7075e9cdbf1c15b130b843a5db6c6185a682e9ed5d4008ea",
+    "erase.bin": "c529757a6ec42e21ed00eb5ccc029e586d1e28b02a9f1f077e0238a96964a854",
+    "erase.log": "01ecf5bd916acdb3ddaabce42d76af9247b1c59b12e399d1e7607574fc7bd587",
+    "integer-verify": "786e4b0eb3e9432128d3a1a09b962b67519837a07cada1c0069efd1caf046aba",
+    "integer-verify-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integer-verify-disassembly.log": "99c54310d3241539b5bb942b517db5508d54bde28144cb4afff079e43df6d585",
+    "integer-verify.bin": "ef7d1cd0781b963544e3f8f96c33747633fea4869dd2fcff9586386aed028230",
+    "integer-verify.log": "44390132a0ef421a6c057a2e30dff49e729c738a4fe159d6a4b28144f5967d2f",
+    "memory-equality": "b362d1555048e1e7b9f9e07fe864f95fd0a4138158c8038850b3e553c1a2fb66",
+    "memory-equality-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "memory-equality-disassembly.log": "6cc33cd35e6c73488e6e4ad360344fe8bb9078cb397b493608f6141bd22a6436",
+    "memory-equality.bin": "10484d509dbf9303a9c778f2514e37f656c5bb2bdc4c6e7e725ba2307f11a2d9",
+    "memory-equality.log": "5cb0ae2e6c207287e86271b8938ea4dfaac49875506f6fee40d9d41b39bec98c",
+    "negative-control": "11126bd8655dde445b7b8a50c29e5291ff40967cf197a1d04bbb456f038b6a8e",
+    "negative-control-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "negative-control-disassembly.log": "37786ecb5b18a76b4f4026c025ec73dac5fb74bb9f4fb86adec89239f12bce7c",
+    "negative-control.bin": "da4f1cfc003d8c75de6c0566fbc6ad3600edf1d71cbe07dec781d75a0d344e44",
+    "negative-control.log": "0e6756a78b8bfea8167855442f285c47de9e00a92338f01874416eb680dafb7f",
+    "positive-control": "bc6917674b23a5507289658ed38def4734151bbbe3d1e17d7054c54f44ce637b",
+    "positive-control-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "positive-control-disassembly.log": "4be93cb139cd6c517209dcee019602c48ecaaf432ef8caca46cb4690ce4a86fa",
+    "positive-control.bin": "76c5d02f29eb99c2b233053e542716bf0b4b0031bebdf5845aa4e23a9a1a9568",
+    "positive-control.log": "6594d4c7eaa874530f9890eefb81211b21a71dc31fb30294648654ac824b5cef",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

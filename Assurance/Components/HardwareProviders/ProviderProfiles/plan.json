@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-14C",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Provider-specific compiled synthetic contracts and separate TLS integration; existing unmodified tests. Linux TPM userspace build and Windows NCrypt contract checks; no physical-device opt-in.",
+  "status": "prepared_pending_execution",
+  "conditional": [
+    "Physical TPM/NCrypt key cases intentionally not enabled; report explicit skips.",
+    "PSA_NATIVE SDK and device-specific integration require qualified SDK/equipment.",
+    "No mock result is a physical hardware custody claim."
+  ],
+  "matrix": [
+    [
+      "ubuntu-24.04",
+      "gcc",
+      "native"
+    ],
+    [
+      "ubuntu-24.04",
+      "clang",
+      "native"
+    ],
+    [
+      "windows-2022",
+      "msvc",
+      "native"
+    ],
+    [
+      "macos-15",
+      "clang",
+      "native"
+    ],
+    [
+      "ubuntu-24.04",
+      "gcc",
+      "asan-ubsan"
+    ],
+    [
+      "ubuntu-24.04",
+      "gcc",
+      "coverage"
+    ]
+  ]
+}

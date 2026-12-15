@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "initial_review": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16830113417,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "ipinfo.c",
+        "lines": 400,
+        "line_percent": 36.25,
+        "branches": 370,
+        "branch_executed_percent": 28.11,
+        "branch_taken_percent": 16.76,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "netutils.c",
+        "lines": 274,
+        "line_percent": 0,
+        "branches": 230,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "socket.c",
+        "lines": null,
+        "line_percent": null,
+        "branches": null,
+        "branch_executed_percent": null,
+        "branch_taken_percent": null,
+        "status": "no_measured_function_record"
+      },
+      {
+        "module": "socketbase.c",
+        "lines": 871,
+        "line_percent": 0,
+        "branches": 731,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "socketclient.c",
+        "lines": 105,
+        "line_percent": 0,
+        "branches": 102,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "socketserver.c",
+        "lines": 286,
+        "line_percent": 0,
+        "branches": 192,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      }
+    ]
+  },
+  "supplemental_review": [
+    {
+      "artifact_id": 16840725911,
+      "profile": "GCC Debug IPv4 and wakeup",
+      "line_percent": {
+        "ipinfo": 0.75,
+        "netutils": 3.28,
+        "socket": null,
+        "socketbase": 30.88,
+        "socketclient": 0,
+        "socketserver": 0
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    },
+    {
+      "artifact_id": 16840464079,
+      "profile": "GCC Debug IPv6 and ownership",
+      "line_percent": {
+        "ipinfo": 4.5,
+        "netutils": 0,
+        "socket": null,
+        "socketbase": 23.42,
+        "socketclient": 0,
+        "socketserver": 0
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "primary_records": [
+    {
+      "artifact_id": 16830113417,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "ee7270e72095c9248b4fb5b6a866f5a739d9ee23fa73395fb7c548b7fe998d7e",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16839099947,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "021e27aa427d3ece646e82eefb375abc63a94e1b3b850942b3847c72e7ffc682",
+      "selection": "superseded"
+    },
+    {
+      "artifact_id": 16840725911,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "5a02d7eb610276d45a7a01296e225bb3833c912090884833fcfe857a46d877ff",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16840464079,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "3a7d8d95daafcf6c1870428d27584f3dd0a7a4573c889350ab538f954e7cbdf4",
+      "selection": "current"
+    }
+  ],
+  "scope": "Separate measured configurations; no synthetic aggregate coverage."
+}

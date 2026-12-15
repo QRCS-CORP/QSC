@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14A",
+  "review_date": "2026-12-14",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "supplemental_regression_passed_scope_review_open",
+  "runs": [
+    {
+      "run_id": 49455898727,
+      "jobs": [
+        {
+          "job_id": 152240701666,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "job_id": 152240701971,
+          "name": "ubuntu-24.04 / gcc / BASELINE / tsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240701976,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240702025,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240702033,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240702075,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240702127,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16840162932,
+          "name": "QSA-14A-supplemental-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:15d692bda53e3f46a81b6628d602519cdc81e20445fd2d74d297a5369e4d5905",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        },
+        {
+          "id": 16839894588,
+          "name": "QSA-14A-supplemental-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:ae2c03da830ba9c639fa6074bf924eae83d56627b6181789ba14ec567426846a",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        },
+        {
+          "id": 16839849619,
+          "name": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:e6d1ba25e24df9c5dccfab2c7cfd7b03ce573a4f85e3292295fd3e2d3f4f2867",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        },
+        {
+          "id": 16839814619,
+          "name": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-tsan",
+          "sha256": "sha256:2486276f069779bbbd665e16552f1127b8e3288a4f77fab2c97a875a6565e9cd",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        },
+        {
+          "id": 16839503916,
+          "name": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:f641a8db987c13ab042d5da6a895b723c7069b7961da25bd10289086e768afce",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        },
+        {
+          "id": 16838504931,
+          "name": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:8b247209d376e702f7bc21313f6ad546e2b01fb1037f1c9fdb36e70582451c3c",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        },
+        {
+          "id": 16838484786,
+          "name": "QSA-14A-supplemental-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:67c95bf2972dcb04e66c179bbeb7c3a99459828a888e3d97b0f85d3058ddce0e",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:09Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49465618656,
+      "jobs": [
+        {
+          "job_id": 152273189611,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273189792,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273189871,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273189956,
+          "name": "ubuntu-24.04 / gcc / BASELINE / tsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273189973,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273189975,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273190142,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16845380376,
+          "name": "QSA-14A-remediation-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:4d94f52aa8556541ebc1a239f7634560c0032409301fc5b388c68cb941801c0e",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        },
+        {
+          "id": 16845010925,
+          "name": "QSA-14A-remediation-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:94b5058e314cfdb65f6427e47533350118d4734e52990f46e164b62842c5b32f",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        },
+        {
+          "id": 16845000891,
+          "name": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:1f9b0dac6008d8dde756d1dc8adcd55f78265a46836324f123cb67961c5d13ef",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        },
+        {
+          "id": 16844902023,
+          "name": "QSA-14A-remediation-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:089bc4ae4f50170a75384af49c16b2247a414bfc04e6f808f12aa76df126922d",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        },
+        {
+          "id": 16844307692,
+          "name": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-tsan",
+          "sha256": "sha256:07ba32d6175ff679a1a465b4f4895e46f64d8a5108465257cf40ebee2ab17d83",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        },
+        {
+          "id": 16844123021,
+          "name": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:4f1f637ab2c9f316221eb5e173d699dc64deb4cbaed7caccc9528449ec98b27c",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        },
+        {
+          "id": 16843458762,
+          "name": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:b87a630f3d1d7f44a852ac67cbf190a9d96a2292a8545bcc17d593e8d21062c4",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:57Z"
+        }
+      ]
+    }
+  ],
+  "remediation": {
+    "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+    "file": "Source/QSC/event.c",
+    "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+    "status": "regression_passed",
+    "finding": "QSA-14A-FIND-001",
+    "original_failure_job": 152240701666,
+    "regression_run": 49465618656,
+    "scope": "Guard zero-length erasure of allocated empty listener registry; no ABI or other production file changes."
+  },
+  "coverage": [
+    {
+      "artifact_id": 16845000891,
+      "profile": "Remediated GCC Debug BASELINE supplemental",
+      "line_percent": {
+        "event": 99.04,
+        "async": 22.14,
+        "threadpool": 0
+      },
+      "event_branches_executed_percent": 100,
+      "event_branches_taken_percent": 62.79,
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "findings": [
+    "All seven remediated supplemental jobs passed; original Debug assertion reproduced and retained as historical evidence. Debug event tests, TSan and ASan/UBSan logs verified.",
+    "Original failed coverage run is not counted as valid coverage; corrected event.c has a different executable-line denominator.",
+    "Existing offline CAVP workflow automatically triggered by the source edit (run 49465618634); not counted in the supplemental matrix."
+  ],
+  "outstanding": [
+    "Retain separate original and remediated source identities; integrate only qualified event.c repair during acceptance.",
+    "Residual event/async/threadpool applicability, cancellation, allocation-failure and bounded ownership/state analysis remain open.",
+    "Durable primary archive and central acceptance catalogue pending."
+  ]
+}

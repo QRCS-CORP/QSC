@@ -1,0 +1,47 @@
+name: QSA-13A utility timing screening
+
+on:
+  push:
+    branches: ['assurance/qsa-13a-utilities']
+    paths:
+      - '.github/workflows/assurance-qsa-13a-timing.yml'
+      - 'Assurance/Components/Utilities/Timing/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timing:
+    name: Timing / ${{ matrix.compiler }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision previously qualified Dudect revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Execute separately compiled timing targets
+        shell: bash
+        run: python3 Assurance/Components/Utilities/Timing/run_timing.py '${{ matrix.compiler }}' "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa13a-timing"
+      - name: Retain primary timing evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: QSA-13A-timing-${{ matrix.compiler }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa13a-timing/
+          if-no-files-found: warn
+          retention-days: 90

@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13B-F02",
+  "subject_id": "SystemUtilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16830350258,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830350258.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830238107,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830238107.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830118209,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830118209.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830108350,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830108350.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830043301,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-ubuntu-24.04-gcc-BASELINE-static",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830043301.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16828994616,
+      "run_id": 49433114848,
+      "assurance_commit": "cbf135af84f71ae763e3a670a4e49ad58d5ab827",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-windows-2022-msvc-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16828994616.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16833320110,
+      "run_id": 49438267596,
+      "assurance_commit": "950dd6dfe39c4046a3cde53cf7bc2b6e43ee33ca",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-macos-15-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16833320110.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 30,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16831882888,
+      "run_id": 49438267596,
+      "assurance_commit": "950dd6dfe39c4046a3cde53cf7bc2b6e43ee33ca",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13B-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16831882888.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13B-F02: sort_subrange",
+        "line": 32,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

@@ -2351,6 +2351,486 @@
       ],
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "record": "Components/QMAC/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "threading",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "timing",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "cbmc",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "binsec",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "binary",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "interoperability",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Utilities",
+      "discipline": "physical_hardware",
+      "classification": "not_applicable",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Utilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "threading",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "interoperability",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "discipline": "physical_hardware",
+      "classification": "not_applicable",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/SystemUtilities/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "threading",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "interoperability",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Threading",
+      "discipline": "physical_hardware",
+      "classification": "not_applicable",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Threading/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "threading",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "interoperability",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "physical_hardware",
+      "classification": "not_applicable",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "threading",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "interoperability",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "physical_hardware",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
     }
   ]
 }

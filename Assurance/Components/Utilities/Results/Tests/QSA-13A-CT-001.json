@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13A-CT-001",
+  "subject_id": "Utilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840805953,
+      "run_id": 49456461223,
+      "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-timing-gcc-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840805953.zip",
+      "observation": {
+        "id": "QSA-13A-CT-001",
+        "name": "negative-control",
+        "status": "control_qualified",
+        "binary_sha256": "7f2d9c4723a944d9874ba2b7c66465dd0419addada7f9e605c2368cdeb0879d3",
+        "samples": 999780,
+        "max_abs_t": 1.143693512988766,
+        "detected": false,
+        "trace": "negative-control.bin",
+        "primary_member": "results.json"
+      }
+    },
+    {
+      "artifact_id": 16840428472,
+      "run_id": 49456461223,
+      "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-timing-clang-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840428472.zip",
+      "observation": {
+        "id": "QSA-13A-CT-001",
+        "name": "negative-control",
+        "status": "control_qualified",
+        "binary_sha256": "11126bd8655dde445b7b8a50c29e5291ff40967cf197a1d04bbb456f038b6a8e",
+        "samples": 999780,
+        "max_abs_t": 1.8254520332460893,
+        "detected": false,
+        "trace": "negative-control.bin",
+        "primary_member": "results.json"
+      }
+    }
+  ]
+}

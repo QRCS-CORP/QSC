@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.21)
+project(QSAFoundation LANGUAGES C)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+get_filename_component(QSA_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
+set(QSC_ENABLE_HARDWARE ON CACHE BOOL "Synthetic provider tests" FORCE)
+add_subdirectory("${QSA_ROOT}" qsc)
+add_executable(qsa_foundation foundation_test.c
+    "${QSA_ROOT}/Source/QSCTest/hwprovider_test.c"
+    "${QSA_ROOT}/Source/QSCTest/hwmock_test.c"
+    "${QSA_ROOT}/Source/QSCTest/hwmock.c"
+    "${QSA_ROOT}/Source/QSCTest/testutils.c")
+target_include_directories(qsa_foundation PRIVATE "${QSA_ROOT}/Source/QSCTest")
+target_link_libraries(qsa_foundation PRIVATE qsc::qsc)
+option(QSA_ANALYZER "Run GCC analyzer on owned translation units" OFF)
+if(QSA_ANALYZER)
+    if(NOT CMAKE_C_COMPILER_ID STREQUAL "GNU")
+        message(FATAL_ERROR "QSA_ANALYZER requires GCC")
+    endif()
+    foreach(module IN ITEMS hwatecc.c hwncrypt.c hwncrypttls.c hwpkcs11tls.c hwplatform.c hwprovider.c hwpsa.c hwpsanative.c hwse050.c hwtpm.c hwtpmquote.c p11agree.c p11keys.c p11loader.c p11session.c p11sign.c)
+        set_property(SOURCE "${QSA_ROOT}/Source/QSC/${module}" TARGET_DIRECTORY qsc APPEND PROPERTY COMPILE_OPTIONS -fanalyzer)
+    endforeach()
+endif()
+# qsa_core.c repeats the same mock/provider suites; do not double count.
+enable_testing()
+add_test(NAME QSA-14C-initial COMMAND qsa_foundation)
+set_tests_properties(QSA-14C-initial PROPERTIES TIMEOUT 120)

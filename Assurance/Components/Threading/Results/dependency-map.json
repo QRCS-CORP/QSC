@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "Threading",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "Threading",
+      "upstream": "SystemUtilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/SystemUtilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    }
+  ]
+}

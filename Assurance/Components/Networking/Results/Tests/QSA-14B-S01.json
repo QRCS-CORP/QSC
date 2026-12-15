@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14B-S01",
+  "subject_id": "Networking",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16838674561,
+      "run_id": 49455904228,
+      "assurance_commit": "e5964202a913e49ef6c47045c00be42426865ac6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-windows-2022-msvc-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16838674561.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840915835,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840915835.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840855596,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840855596.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840725911,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840725911.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840591059,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840591059.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840029295,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-tsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840029295.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16840004781,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-macos-15-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840004781.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 16,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839364332,
+      "run_id": 49456340494,
+      "assurance_commit": "1fc22d6b9f4e43ac48370957fe8dae3ab425c23f",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839364332.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14B-S01: IPv4 loopback bind, connect, accept, send, receive, timeout and close",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

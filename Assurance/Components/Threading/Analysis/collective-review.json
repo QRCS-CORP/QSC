@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14A",
+  "review_date": "2026-12-14",
+  "phase": "collective_review",
+  "status": "initial_matrix_reviewed_acceptance_open",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Parallel completion, atomic counter and worker-pool submission, wait, reuse and destruction.",
+  "results": {
+    "configuration_targets": 8,
+    "successful_configuration_targets": 8,
+    "ctest_groups": 24,
+    "jobs": [
+      {
+        "profile": "gcc baseline",
+        "run_id": 49433125284,
+        "job_id": 152163064082,
+        "artifact_id": 16829862372,
+        "workflow_commit": "a4fd6f8ca53f37b4fc8838095757c834926f9497",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433125284/job/152163064082",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "clang baseline",
+        "run_id": 49433125284,
+        "job_id": 152163063614,
+        "artifact_id": 16830233117,
+        "workflow_commit": "a4fd6f8ca53f37b4fc8838095757c834926f9497",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433125284/job/152163063614",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "ASan/UBSan/LSan",
+        "run_id": 49433125284,
+        "job_id": 152163064248,
+        "artifact_id": 16829209717,
+        "workflow_commit": "a4fd6f8ca53f37b4fc8838095757c834926f9497",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433125284/job/152163064248",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "coverage",
+        "run_id": 49433125284,
+        "job_id": 152163063936,
+        "artifact_id": 16828209127,
+        "workflow_commit": "a4fd6f8ca53f37b4fc8838095757c834926f9497",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433125284/job/152163063936",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "static",
+        "run_id": 49433125284,
+        "job_id": 152163064070,
+        "artifact_id": 16830590018,
+        "workflow_commit": "a4fd6f8ca53f37b4fc8838095757c834926f9497",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433125284/job/152163064070",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "TSan",
+        "run_id": 49433125284,
+        "job_id": 152163064092,
+        "artifact_id": 16829852224,
+        "workflow_commit": "a4fd6f8ca53f37b4fc8838095757c834926f9497",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49433125284/job/152163064092",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "MSVC x64",
+        "run_id": 49438277811,
+        "job_id": 152191139498,
+        "artifact_id": 16831458192,
+        "workflow_commit": "858792f03e51db51539c5b08776260c83fd32b3d",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438277811/job/152191139498",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      },
+      {
+        "profile": "AppleClang arm64",
+        "run_id": 49438277811,
+        "job_id": 152191136141,
+        "artifact_id": 16833154575,
+        "workflow_commit": "858792f03e51db51539c5b08776260c83fd32b3d",
+        "job_log": "https://github.com/QRCS-CORP/QSC/actions/runs/49438277811/job/152191136141",
+        "status": "success",
+        "ctest_groups": 3,
+        "log_reviewed": true
+      }
+    ]
+  },
+  "coverage": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16828209127,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "async.c",
+        "lines": 271,
+        "line_percent": 24.72,
+        "branches": 186,
+        "branch_executed_percent": 29.03,
+        "branch_taken_percent": 17.2,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "event.c",
+        "lines": 103,
+        "line_percent": 0,
+        "branches": 84,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "threadpool.c",
+        "lines": 258,
+        "line_percent": 39.15,
+        "branches": 156,
+        "branch_executed_percent": 41.03,
+        "branch_taken_percent": 27.56,
+        "status": "partially_exercised"
+      }
+    ]
+  },
+  "verified_instrumentation": {
+    "asan_ubsan": "All retained compile command entries contain -fsanitize=address,undefined; no sanitizer diagnostic in reviewed test logs; leak detection requested by workflow.",
+    "tsan": "All retained compile command entries contain -fsanitize=thread; no race diagnostic in reviewed test logs, limited to executed workloads.",
+    "static": "-fanalyzer confirmed in retained compile commands for owned translation units; only compiled code covered."
+  },
+  "findings": [
+    "TSan completed without reported race diagnostics for the executed synchronized task workload; event API was not exercised.",
+    "Shared compilation diagnostic: testutils.c:280 ignores fgets return value in the existing interactive helper. Not exercised by the noninteractive driver; review separately without modifying protected tests."
+  ],
+  "outstanding_acceptance_obligations": [
+    "Event lifecycle, synchronization, timeout and cancellation contracts; bounded failure/cleanup and shutdown tests.",
+    "Expanded supported concurrent schedules, formal ownership/state obligations and performance where applicable."
+  ],
+  "publication": {
+    "primary_artifacts": "GitHub Actions retention is temporary; durable archive and per-test records pending.",
+    "component_readme": "pending",
+    "central_catalogue": "unchanged",
+    "accepted_claims": []
+  },
+  "production_modifications": []
+}

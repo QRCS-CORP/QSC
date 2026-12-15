@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "threading",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "interoperability",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "discipline": "physical_hardware",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/HardwareProviders/Results/applicability.json"
+    }
+  ]
+}

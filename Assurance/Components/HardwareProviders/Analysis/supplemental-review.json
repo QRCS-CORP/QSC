@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14C",
+  "review_date": "2026-12-14",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "supplemental_execution_passed_scope_review_open",
+  "runs": [
+    {
+      "run_id": 49455910555,
+      "jobs": [
+        {
+          "job_id": 152240739669,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240739978,
+          "name": "ubuntu-24.04 / gcc / BASELINE / tsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240740017,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240740048,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240740103,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152240740148,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16840895013,
+          "name": "QSA-14C-supplemental-ubuntu-24.04-gcc-BASELINE-tsan",
+          "sha256": "sha256:07e05af017072638296e964c6cb798d62e0bd6a8452dfb47aa4a972909ce61ad",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:14Z"
+        },
+        {
+          "id": 16840810214,
+          "name": "QSA-14C-supplemental-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:4a03c992e9ae8024add22a7cfeca2794cc16d3d950fa6716fc355bba689cf344",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:14Z"
+        },
+        {
+          "id": 16840378299,
+          "name": "QSA-14C-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:2bf9b875a49c5d59a81126edf8a6ffafc988f60e383c444f15843bc170b6ec6f",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:14Z"
+        },
+        {
+          "id": 16840338103,
+          "name": "QSA-14C-supplemental-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:59bd9454487a7e860722e05a65fdd41b2530a5d3ab6a4a286ac71a2c252c8a90",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:14Z"
+        },
+        {
+          "id": 16839919396,
+          "name": "QSA-14C-supplemental-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:0a6278d8ddabd2f60406f68f83dc6d293d44d39a7acb2457cbff4f9be7254716",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:14Z"
+        },
+        {
+          "id": 16839663765,
+          "name": "QSA-14C-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:2288e744c80007e47562772eb93866d60aa2273702416288350795123dbb05f0",
+          "expired": false,
+          "expires_at": "2027-03-15T03:33:14Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49456133834,
+      "jobs": [
+        {
+          "job_id": 152241497288,
+          "name": "softhsm (clang)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152241497598,
+          "name": "softhsm (gcc)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16840815239,
+          "name": "QSA-14C-software-token-clang",
+          "sha256": "sha256:f0fbf26cbbf22a31209418b362536b8af7290eaabee8fd8c697f9f4264ae8c4d",
+          "expired": false,
+          "expires_at": "2027-03-15T03:34:51Z"
+        },
+        {
+          "id": 16838569815,
+          "name": "QSA-14C-software-token-gcc",
+          "sha256": "sha256:1d760bb2bc2dd0723e46073636425a6b3f44512f597e6b0fc97a0af789f3d0d0",
+          "expired": false,
+          "expires_at": "2027-03-15T03:34:51Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49456714710,
+      "jobs": [
+        {
+          "job_id": 152243458971,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243459093,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243459125,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243459165,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243459184,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243459219,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16841705579,
+          "name": "QSA-14C-provider-profiles-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:e333cccc54de06d50b24b51c381133cafdc444f2238d04301a929e4ec46435fe",
+          "expired": false,
+          "expires_at": "2027-03-15T03:39:15Z"
+        },
+        {
+          "id": 16841425823,
+          "name": "QSA-14C-provider-profiles-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:244ce603e1419b056a1516295918c21570f0f3921745a5786f6eae0cd218e37b",
+          "expired": false,
+          "expires_at": "2027-03-15T03:39:15Z"
+        },
+        {
+          "id": 16840449343,
+          "name": "QSA-14C-provider-profiles-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:d66cce2518fd65494ce5d1f83420e84d1c355d3af633d0b75fb96983d41aad6f",
+          "expired": false,
+          "expires_at": "2027-03-15T03:39:15Z"
+        },
+        {
+          "id": 16840288688,
+          "name": "QSA-14C-provider-profiles-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:f8dc64baad840b83875f923a2904f8fe77b5d1b9000fc3d2fed00cc2bb9aa1c8",
+          "expired": false,
+          "expires_at": "2027-03-15T03:39:15Z"
+        },
+        {
+          "id": 16839679773,
+          "name": "QSA-14C-provider-profiles-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:0c257c77a3e203d09a32dfea384524dd691cb6f0e53bdf01ad3fdf0d51e096b4",
+          "expired": false,
+          "expires_at": "2027-03-15T03:39:15Z"
+        },
+        {
+          "id": 16839394565,
+          "name": "QSA-14C-provider-profiles-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:32a61f3d16bb4d90c746cc6c576d7e3e3c08e0d6d3759ea21dc870a5c0010492",
+          "expired": false,
+          "expires_at": "2027-03-15T03:39:15Z"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "artifact_id": 16840338103,
+      "profile": "GCC Debug PKCS11 synthetic fixture",
+      "line_percent": {
+        "p11agree": 93.06,
+        "p11keys": 93.31,
+        "p11loader": 89.93,
+        "p11session": 96.25,
+        "p11sign": 75
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    },
+    {
+      "artifact_id": 16840288688,
+      "profile": "GCC Debug provider-profile synthetic contracts",
+      "line_percent": {
+        "hwatecc": 98.88,
+        "hwse050": 93.62,
+        "hwpsa": 97.96,
+        "hwplatform": 98.87,
+        "hwprovider": 89.78,
+        "hwpkcs11tls": 87.5,
+        "hwtpm": 100,
+        "hwtpmquote": 99.07,
+        "hwncrypt": null,
+        "hwncrypttls": null,
+        "hwpsanative": null
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "findings": [
+    "All fourteen jobs passed. GCC and Clang SoftHSM jobs recorded independent OpenSC ECDSA signature validation and separate-session lifecycle checks.",
+    "Provider profile logs report passing synthetic suites; Windows native TPM P-256 explicitly skipped without QSC_TEST_NCRYPT_NAME. The Linux hwtpm coverage denominator is 24 compiled lines; it does not establish native TPM-device coverage."
+  ],
+  "outstanding": [
+    "Physical TPM, NCrypt, ATECC, SE050, PSA native and platform custody qualification remain equipment/SDK dependent. Classify residual backend and ownership contracts.",
+    "Durable primary archive and central acceptance catalogue pending."
+  ]
+}

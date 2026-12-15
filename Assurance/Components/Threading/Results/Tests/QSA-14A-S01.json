@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14A-S01",
+  "subject_id": "Threading",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840162932,
+      "run_id": 49455898727,
+      "assurance_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14A-supplemental-macos-15-clang-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840162932.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 16,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839894588,
+      "run_id": 49455898727,
+      "assurance_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14A-supplemental-windows-2022-msvc-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839894588.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839849619,
+      "run_id": 49455898727,
+      "assurance_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839849619.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839814619,
+      "run_id": 49455898727,
+      "assurance_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-tsan",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839814619.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16839503916,
+      "run_id": 49455898727,
+      "assurance_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14A-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16839503916.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16838484786,
+      "run_id": 49455898727,
+      "assurance_commit": "ac876fe87ac3aa9f5ee4a3162af353ba702af520",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14A-supplemental-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16838484786.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16845380376,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-macos-15-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16845380376.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 16,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16845010925,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16845010925.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16845000891,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16845000891.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16844902023,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16844902023.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16844307692,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-tsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16844307692.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16844123021,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16844123021.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16843458762,
+      "run_id": 49465618656,
+      "assurance_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": {
+        "commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
+        "blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+        "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+        "file": "Source/QSC/event.c",
+        "regression_run": 49465618656
+      },
+      "profile": "QSA-14A-remediation-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16843458762.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-14A-S01: Event registration, duplicate rejection, lookup, clear and disposal",
+        "line": 18,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

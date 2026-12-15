@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-13B-CLAIM-EXECUTION",
+      "subject_id": "SystemUtilities",
+      "property": "campaign_execution",
+      "statement": "7 initial and 6 supplemental target configurations have passing results; 14 primary archives retained and SHA-256 verified.",
+      "scope": "arrayutils, collection, list, queue, qsort, strings, files, folders, console, system, timestamps and timers",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-13B-ARRAY",
+        "QSA-13B-DECIMAL",
+        "QSA-13B-F01",
+        "QSA-13B-F02",
+        "QSA-13B-LIST",
+        "QSA-13B-QUEUE",
+        "QSA-13B-QUEUE_FIFO",
+        "QSA-13B-S01",
+        "QSA-13B-S02",
+        "QSA-13B-S03",
+        "QSA-13B-S04",
+        "QSA-13B-core",
+        "QSA-13B-decimal_bounds",
+        "QSA-13B-extended-debug",
+        "QSA-13B-initial",
+        "QSA-13B-list_selftest",
+        "QSA-13B-queue_selftest",
+        "QSA-13B-sort_model",
+        "QSA-13B-supplemental"
+      ],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "review_status": "scope_limited",
+      "record": "Components/SystemUtilities/Results/results.json"
+    }
+  ]
+}

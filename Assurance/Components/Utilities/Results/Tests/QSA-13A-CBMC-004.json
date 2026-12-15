@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13A-CBMC-004",
+  "subject_id": "Utilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840252962,
+      "run_id": 49456290385,
+      "assurance_commit": "4cf995616ae8d1bfd99a78ee570cb2b5dd1be7be",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "qsa13a-cbmc-QSA-13A-CBMC-004-49456290385-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840252962.zip",
+      "observation": {
+        "id": "QSA-13A-CBMC-004",
+        "entry": "qsa_cbmc_wide_add",
+        "expected": "verified",
+        "status": "verified",
+        "exit_code": 0,
+        "log": "QSA-13A-CBMC-004.log",
+        "unwind": 80,
+        "unwindset": {},
+        "property_count": 2280,
+        "successful_properties": 2280,
+        "failed_properties": 0,
+        "other_properties": 0,
+        "tool_status": [
+          "SUCCESS"
+        ],
+        "primary_member": "qsa-cbmc/results.json"
+      }
+    }
+  ]
+}

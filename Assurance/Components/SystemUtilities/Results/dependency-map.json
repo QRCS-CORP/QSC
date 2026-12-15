@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "SystemUtilities",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "Networking",
+      "discipline": "functional",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "memory",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "coverage",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "static",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "threading",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "timing",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "cbmc",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "binsec",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "binary",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "interoperability",
+      "classification": "selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "fuzz",
+      "classification": "conditional_or_unresolved",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    },
+    {
+      "subject_id": "Networking",
+      "discipline": "physical_hardware",
+      "classification": "not_applicable",
+      "evidence_status": "not_established",
+      "reason": "Use retained profiles and review records; residual API applicability and acceptance remain open.",
+      "record": "Components/Networking/Results/applicability.json"
+    }
+  ]
+}

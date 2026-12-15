@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13A-BINSEC-003",
+  "subject_id": "Utilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840554784,
+      "run_id": 49456290385,
+      "assurance_commit": "4cf995616ae8d1bfd99a78ee570cb2b5dd1be7be",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "qsa13a-binsec-QSA-13A-BINSEC-003-49456290385-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840554784.zip",
+      "observation": {
+        "id": "QSA-13A-BINSEC-003",
+        "entry": "qsa_ct_select",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "verified",
+        "exit_code": 0,
+        "script": "QSA-13A-BINSEC-003.ini",
+        "log": "QSA-13A-BINSEC-003.log",
+        "stats": "QSA-13A-BINSEC-003.toml",
+        "primary_member": "qsa-binsec/results.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14B-transport",
+  "subject_id": "Networking",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16841775088,
+      "run_id": 49456864137,
+      "assurance_commit": "9b75ca291ac3fc7adf3e0b9fa46647559f8878f9",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16841775088.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 22,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    },
+    {
+      "artifact_id": 16841650783,
+      "run_id": 49456864137,
+      "assurance_commit": "9b75ca291ac3fc7adf3e0b9fa46647559f8878f9",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16841650783.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 22,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    },
+    {
+      "artifact_id": 16841560634,
+      "run_id": 49456864137,
+      "assurance_commit": "9b75ca291ac3fc7adf3e0b9fa46647559f8878f9",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-tsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16841560634.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 22,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    },
+    {
+      "artifact_id": 16840464079,
+      "run_id": 49456864137,
+      "assurance_commit": "9b75ca291ac3fc7adf3e0b9fa46647559f8878f9",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840464079.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 22,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    },
+    {
+      "artifact_id": 16840059584,
+      "run_id": 49456864137,
+      "assurance_commit": "9b75ca291ac3fc7adf3e0b9fa46647559f8878f9",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840059584.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 22,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    },
+    {
+      "artifact_id": 16844468677,
+      "run_id": 49465622724,
+      "assurance_commit": "718db7ea627cb3ccf6be317b61c102fe90216aa1",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-macos-15-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16844468677.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 20,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    },
+    {
+      "artifact_id": 16843538644,
+      "run_id": 49465622724,
+      "assurance_commit": "718db7ea627cb3ccf6be317b61c102fe90216aa1",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14B-transport-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16843538644.zip",
+      "observation": {
+        "status": "Passed",
+        "label": "QSA-14B-transport",
+        "line": 22,
+        "primary_member": "evidence/tests.txt",
+        "unit": "CTest group"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-14C",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Disposable SoftHSM 2 token; independent concurrent serial sessions; P-256 key generation and signing; separate OpenSC verification; no physical hardware claim",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    "QSA-14C-SW01",
+    "QSA-14C-SW02",
+    "QSA-14C-SW03"
+  ],
+  "open": [
+    "Provider-specific backend configurations and equipment-dependent qualification; comprehensive bounded marshalling and lifetime proof."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-13A",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "Dudect synthetic fixed/random input-class screening; controls required; scalar GCC and Clang; no blanket CT proof",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    "QSA-13A-CT-000",
+    "QSA-13A-CT-001",
+    "QSA-13A-CT-002",
+    "QSA-13A-CT-003",
+    "QSA-13A-CT-004",
+    "QSA-13A-CT-005"
+  ]
+}

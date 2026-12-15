@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.21)
+project(QSASoftwareToken LANGUAGES C)
+get_filename_component(QSA_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
+set(QSC_ENABLE_HARDWARE ON CACHE BOOL "Enable software token" FORCE)
+set(QSC_HARDWARE_PROVIDERS PKCS11 CACHE STRING "PKCS11" FORCE)
+add_subdirectory("${QSA_ROOT}" qsc)
+add_executable(qsa_token software_token.c)
+target_link_libraries(qsa_token PRIVATE qsc::qsc)

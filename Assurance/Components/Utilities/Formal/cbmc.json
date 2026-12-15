@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "component": "Utilities",
+  "profile": "Assurance/Components/Utilities/Formal/profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/Utilities/Formal/contract.c",
+    "unwind": 80,
+    "verification_scope": "Actual QSC scalar C implementation; valid allocated 8-byte regions and public lengths 1 through 8, symbolic bytes and 0/1 selection, arbitrary wide addition/subtraction operands. Unwinding assertions mandatory.",
+    "tests": [
+      [
+        "QSA-13A-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSA-13A-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSA-13A-CBMC-001",
+        "qsa_cbmc_copy_clear",
+        "verified"
+      ],
+      [
+        "QSA-13A-CBMC-002",
+        "qsa_cbmc_move",
+        "verified"
+      ],
+      [
+        "QSA-13A-CBMC-003",
+        "qsa_cbmc_compare_select",
+        "verified"
+      ],
+      [
+        "QSA-13A-CBMC-004",
+        "qsa_cbmc_wide_add",
+        "verified"
+      ]
+    ],
+    "required_properties": {
+      "qsa_cbmc_copy_clear": [
+        "copy bytes",
+        "copy guards",
+        "erase bytes",
+        "erase guards"
+      ],
+      "qsa_cbmc_move": [
+        "overlap reference",
+        "overlap guards"
+      ],
+      "qsa_cbmc_compare_select": [
+        "equality reference",
+        "verification reference",
+        "selection reference and guards"
+      ],
+      "qsa_cbmc_wide_add": [
+        "wide low word",
+        "wide carry",
+        "wide subtraction inverse"
+      ]
+    }
+  }
+}

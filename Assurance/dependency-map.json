@@ -277,6 +277,62 @@
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "status": "acceptance_pending",
       "condition": "Reconcile exact source, compiler configuration and relevant accepted upstream claims."
+    },
+    {
+      "subject": "SystemUtilities",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "Threading",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "Threading",
+      "upstream": "SystemUtilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/SystemUtilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "Networking",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "Networking",
+      "upstream": "Threading",
+      "property": "Shared foundation contracts",
+      "record": "Components/Threading/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "HardwareProviders",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "HardwareProviders",
+      "upstream": "Threading",
+      "property": "Shared foundation contracts",
+      "record": "Components/Threading/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "HardwareProviders",
+      "upstream": "Networking",
+      "property": "Shared foundation contracts",
+      "record": "Components/Networking/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",

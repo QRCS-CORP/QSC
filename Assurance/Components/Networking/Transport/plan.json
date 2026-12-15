@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-14B",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "scope": "IPv6 loopback only; failed listen on an owned datagram socket; Windows IOCP idle lifecycle and wakeup; no external networking",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    "QSA-14B-TR01",
+    "QSA-14B-TR02",
+    "QSA-14B-TR03"
+  ],
+  "open": [
+    "Full IOCP overlapped transfer/cancellation, expanded concurrent socket lifecycle, source diagnostic disposition and selected bounded ownership contracts."
+  ]
+}

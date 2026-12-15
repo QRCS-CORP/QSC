@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-14A-CLAIM-EXECUTION",
+      "subject_id": "Threading",
+      "property": "campaign_execution",
+      "statement": "8 initial and 7 supplemental target configurations have passing results; 23 primary archives retained and SHA-256 verified.",
+      "scope": "async, event, threadpool, mutex and joined task contracts",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-14A-F01",
+        "QSA-14A-F02",
+        "QSA-14A-PARALLEL",
+        "QSA-14A-S01",
+        "QSA-14A-S02",
+        "QSA-14A-S03",
+        "QSA-14A-WORKER",
+        "QSA-14A-core",
+        "QSA-14A-extended",
+        "QSA-14A-initial",
+        "QSA-14A-parallel_completion",
+        "QSA-14A-pool_completion",
+        "QSA-14A-supplemental"
+      ],
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "review_status": "scope_limited",
+      "record": "Components/Threading/Results/results.json"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+name: QSA-14C software token interoperability
+
+on:
+  push:
+    branches: ['assurance/qsa-14c-hardware-providers']
+    paths:
+      - '.github/workflows/assurance-qsa-14c-software-token.yml'
+      - 'Assurance/Components/HardwareProviders/SoftwareToken/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  softhsm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Provision isolated software token
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/qsa-token/tokens"
+          git diff --exit-code 4889ff080750cbbe490b18253040201a38863736 HEAD -- Source CMakeLists.txt
+          sudo apt-get update
+          sudo apt-get install -y softhsm2 opensc
+          printf 'directories.tokendir = %s\nobjectstore.backend = file\nlog.level = ERROR\n' "$RUNNER_TEMP/qsa-token/tokens" > "$RUNNER_TEMP/qsa-token/softhsm2.conf"
+          export SOFTHSM2_CONF="$RUNNER_TEMP/qsa-token/softhsm2.conf"
+          echo "SOFTHSM2_CONF=$SOFTHSM2_CONF" >> "$GITHUB_ENV"
+          module=$(dpkg -L libsofthsm2 | grep '/libsofthsm2.so$' | head -n 1)
+          test -n "$module"
+          module=$(realpath "$module")
+          echo "QSA_MODULE=$module" >> "$GITHUB_ENV"
+          softhsm2-util --version | tee evidence/softhsm-version.txt
+          dpkg-query -W softhsm2 opensc libsofthsm2 | tee evidence/packages.txt
+          sha256sum "$module" | tee evidence/module.sha256
+          softhsm2-util --init-token --free --label QSA-FIXTURE --so-pin 12345678 --pin 123456 | tee evidence/init.txt
+      - name: Build and execute software token contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S 'Assurance/Components/HardwareProviders/SoftwareToken' -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_EXPORT_COMPILE_COMMANDS=ON 2>&1 | tee evidence/configure.txt
+          cmake --build build --target qsa_token --parallel 2 2>&1 | tee evidence/build.txt
+          cd evidence
+          ../build/qsa_token "$QSA_MODULE" 2>&1 | tee tests.txt
+          pkcs11-tool --module "$QSA_MODULE" --token-label QSA-FIXTURE --verify --id 5141 --mechanism ECDSA --input-file digest.bin --signature-file signature.bin 2>&1 | tee verify.txt
+      - name: Retain public evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: QSA-14C-software-token-${{ matrix.compiler }}
+          path: |
+            evidence/
+            build/compile_commands.json
+            build/CMakeCache.txt
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Destroy disposable token state
+        if: always()
+        shell: bash
+        run: rm -rf -- "$RUNNER_TEMP/qsa-token"

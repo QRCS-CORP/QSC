@@ -1,0 +1,14 @@
+{
+  "finding_id": "QSA-14A-FIND-001",
+  "status": "remediation_committed_regression_pending",
+  "original_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "original_blob": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+  "remediated_blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+  "source_file": "Source/QSC/event.c",
+  "scope": "Guard secure erasure when no live listeners remain; preserve nonempty erasure, allocation cleanup, locking, API and ABI. Existing supplemental tests retained.",
+  "original_failure": {
+    "run": 49455898727,
+    "job": 152240701666
+  },
+  "regression": "Full seven-job threading supplemental matrix; source preflight permits only exact event.c blob."
+}

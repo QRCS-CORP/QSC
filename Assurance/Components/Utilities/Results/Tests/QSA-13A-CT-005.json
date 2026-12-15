@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13A-CT-005",
+  "subject_id": "Utilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16840805953,
+      "run_id": 49456461223,
+      "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-timing-gcc-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840805953.zip",
+      "observation": {
+        "id": "QSA-13A-CT-005",
+        "name": "erase",
+        "status": "no_timing_difference_detected",
+        "binary_sha256": "56de280b5b7e225f0ebbdb2a501bbd630dbbc753a37f85e3f43ff387fdcf6fc2",
+        "samples": 999780,
+        "max_abs_t": 1.2998351288684233,
+        "detected": false,
+        "trace": "erase.bin",
+        "primary_member": "results.json"
+      }
+    },
+    {
+      "artifact_id": 16840428472,
+      "run_id": 49456461223,
+      "assurance_commit": "804b585c193126100baf4b081d59e33087aec1f6",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-timing-clang-1",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16840428472.zip",
+      "observation": {
+        "id": "QSA-13A-CT-005",
+        "name": "erase",
+        "status": "no_timing_difference_detected",
+        "binary_sha256": "a16169446eea4ac184c8af36b59caf692f14b59cfa38b343fe81859d49a58ae1",
+        "samples": 999780,
+        "max_abs_t": 0.9875899045006061,
+        "detected": false,
+        "trace": "erase.bin",
+        "primary_member": "results.json"
+      }
+    }
+  ]
+}

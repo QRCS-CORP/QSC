@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-13B",
+  "component": "SystemUtilities",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "branch": "assurance/qsa-13b-system-utilities",
+  "phase": "prepare_and_launch",
+  "status": "initial_matrix_prepared_pending_execution",
+  "source_directory": "Source/QSC",
+  "source_modules": [
+    "arrayutils.c",
+    "collection.c",
+    "list.c",
+    "queue.c",
+    "qsort.c",
+    "stringutils.c",
+    "fileutils.c",
+    "folderutils.c",
+    "consoleutils.c",
+    "sysutils.c",
+    "winutils.c",
+    "timestamp.c",
+    "timerex.c"
+  ],
+  "additional_headers": [],
+  "inventory_basis": "QSA-INF-03 work package and Source/cmake/QSCSources.cmake at source_commit; header/API inventory and individual applicability decisions pending",
+  "acceptance_dependencies": [
+    "QSA-13A"
+  ],
+  "qualification_scope": [
+    "independent array/container/sort models",
+    "documented capacity, growth, ownership and cleanup",
+    "isolated temporary file and folder operations; platform and time contracts",
+    "selected bounded contracts, supported concurrency and public-input coverage"
+  ],
+  "common_preflight": {
+    "branch": "assurance/qsa-13a-utilities",
+    "workflow": ".github/workflows/assurance-foundation-preflight.yml",
+    "status": "embedded_in_each_job",
+    "evidence_scope": "Build infrastructure only; no component qualification claims"
+  },
+  "constraints": [
+    "No changes to production code, original tests, build settings or shared assurance catalogue",
+    "GitHub-hosted execution; public synthetic fixtures only",
+    "Record exact compiler/platform/configuration; accepted evidence must include primary artifacts",
+    "Component-specific test IDs, harnesses and applicability register required before acceptance"
+  ],
+  "results": [],
+  "initial_matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "static"
+    },
+    {
+      "os": "macos-14",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    }
+  ],
+  "workflow": ".github/workflows/assurance-qsa-13b-system-utilities.yml",
+  "harnesses": [
+    "foundation_test.c",
+    "qsa_core.c",
+    "qualification.c (Debug only)"
+  ],
+  "open_acceptance_scope": [
+    "Complete per-API applicability and coverage reconciliation; bounded formal verification, timing where applicable and semantic binary review remain pending.",
+    "Expand named property tests for remaining owned APIs."
+  ],
+  "publication_disposition": "scoped_evidence_retained_full_acceptance_held",
+  "publication_results": "../Results/results.json"
+}

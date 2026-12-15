@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-13A-allocation_resize",
+  "subject_id": "Utilities",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16830282879,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830282879.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830263000,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-BASELINE-static",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830263000.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830036957,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830036957.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829822272,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-AVX-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829822272.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829787272,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829787272.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829558045,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-windows-2022-msvc-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829558045.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829239555,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829239555.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16828743942,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-AVX512-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16828743942.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16828214221,
+      "run_id": 49433119454,
+      "assurance_commit": "a078b09f2af57af0dd350032ec7d34b8ff1a83ea",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-ubuntu-24.04-gcc-AVX2-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16828214221.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16833068742,
+      "run_id": 49438272373,
+      "assurance_commit": "adfb3026d86ae488ec672f5fefc3769bf12a9f32",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-macos-15-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16833068742.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 19,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16831944769,
+      "run_id": 49438272373,
+      "assurance_commit": "adfb3026d86ae488ec672f5fefc3769bf12a9f32",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-13A-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16831944769.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "QSA-13A-allocation_resize",
+        "line": 21,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}

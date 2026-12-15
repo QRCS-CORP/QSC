@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "HardwareProviders",
+      "upstream": "Utilities",
+      "property": "Shared foundation contracts",
+      "record": "Components/Utilities/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "HardwareProviders",
+      "upstream": "Threading",
+      "property": "Shared foundation contracts",
+      "record": "Components/Threading/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "HardwareProviders",
+      "upstream": "Networking",
+      "property": "Shared foundation contracts",
+      "record": "Components/Networking/Results/claims.json",
+      "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "initial_review": {
+    "configuration": "Linux GCC 13.3.0, Debug, BASELINE",
+    "primary_artifact_id": 16830036957,
+    "source": "evidence/coverage/gcov-summary.txt",
+    "modules": [
+      {
+        "module": "memutils.c",
+        "lines": 356,
+        "line_percent": 27.25,
+        "branches": 318,
+        "branch_executed_percent": 38.99,
+        "branch_taken_percent": 20.75,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "intutils.c",
+        "lines": 359,
+        "line_percent": 20.06,
+        "branches": 182,
+        "branch_executed_percent": 16.48,
+        "branch_taken_percent": 9.89,
+        "status": "partially_exercised"
+      },
+      {
+        "module": "donna128.c",
+        "lines": 94,
+        "line_percent": 0,
+        "branches": 66,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "transpose.c",
+        "lines": 57,
+        "line_percent": 0,
+        "branches": 78,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      },
+      {
+        "module": "cpuidex.c",
+        "lines": 283,
+        "line_percent": 0,
+        "branches": 138,
+        "branch_executed_percent": 0,
+        "branch_taken_percent": 0,
+        "status": "not_exercised"
+      }
+    ]
+  },
+  "supplemental_review": {
+    "profile": "GCC Debug BASELINE, supplemental standalone harness; not combined with initial coverage",
+    "artifact_id": 16840675062,
+    "archive_sha256_verified": true,
+    "line_percent": {
+      "memutils": 8.71,
+      "intutils": 7.52,
+      "donna128": 78.72,
+      "transpose": 77.19,
+      "cpuidex": 67.14
+    }
+  },
+  "primary_records": [
+    {
+      "artifact_id": 16830036957,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "50a5190e87362f584b9e6dce70315e5574a39d332e1f5a1434e72516d806ae13",
+      "selection": "current"
+    },
+    {
+      "artifact_id": 16840675062,
+      "member": "evidence/coverage/gcov-summary.txt",
+      "sha256": "97058fd05166e6d69797a5bb0f516f7e77ab05cd9076467afe76131f47a52ea9",
+      "selection": "current"
+    }
+  ],
+  "scope": "Separate measured configurations; no synthetic aggregate coverage."
+}

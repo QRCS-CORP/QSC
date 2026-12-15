@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-14C-LEGACY-6bbc00eafe7c433e",
+  "subject_id": "HardwareProviders",
+  "acceptance": "scoped_result_recorded",
+  "executions": [
+    {
+      "artifact_id": 16830550392,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-ubuntu-24.04-gcc-BASELINE-static",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830550392.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16830325504,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-ubuntu-24.04-gcc-BASELINE-tsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16830325504.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829932346,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829932346.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829832456,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-ubuntu-24.04-gcc-BASELINE-coverage",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829832456.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829787472,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-windows-2022-msvc-BASELINE-native",
+      "selection": "superseded",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829787472.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16829448390,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-ubuntu-24.04-gcc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16829448390.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16828878733,
+      "run_id": 49433181864,
+      "assurance_commit": "1236e612add7e56a1498ce421f614e92c6cf14e5",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-ubuntu-24.04-clang-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16828878733.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    },
+    {
+      "artifact_id": 16832461946,
+      "run_id": 49438287219,
+      "assurance_commit": "8af13c9f53d65cd0f6cd41f9f78eebf5ac6d2574",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "source_exception": null,
+      "profile": "QSA-14C-windows-2022-msvc-BASELINE-native",
+      "selection": "current",
+      "primary_archive": "Results/Archives/github-actions-artifact-16832461946.zip",
+      "observation": {
+        "status": "PASS",
+        "label": "HW Stage1 unsupported operation isolation",
+        "line": 25,
+        "primary_member": "evidence/tests.txt"
+      }
+    }
+  ]
+}
