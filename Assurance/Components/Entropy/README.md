@@ -33,3 +33,7 @@ Use [provider harness](Harness/provider_qualification.c) and [qualification runn
 ## Supplemental evidence
 
 [Contract and performance results](Results/supplemental-results.json) · [Performance](Results/performance.json) · [Extended analytical review](Extended-Analysis/README.md). Synthetic provider responses do not establish native entropy quality.
+
+## Final-gate evidence
+
+The isolated Windows CSP request/failure-status and macOS request/guard contracts completed successfully in release and instrumented builds. macOS exposes a void-returning native API, so the status-failure case is not applicable to that backend. [Final-gate register](Results/final-gate-progress.json). The upstream foundation workflow results do not establish full inherited acceptance; physical external-source qualification remains conditional.
