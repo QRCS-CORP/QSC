@@ -17,6 +17,6 @@ The tested foundation contracts have positive implementation evidence at the ide
 
 ## Source remediation
 
-The event-disposal guard was qualified across seven supplemental profiles. Earlier evidence remains bound to the original source. The separate [offline CAVP run](https://github.com/QRCS-CORP/QSC/actions/runs/49465618634) failed during SLH-DSA parameter compilation and is outside the foundation execution totals.
+The event-disposal guard was qualified across seven supplemental profiles. Earlier evidence remains bound to the original source. The separate [offline CAVP run](https://github.com/QRCS-CORP/QSC/actions/runs/49465618634) failed during SLH-DSA parameter compilation because the offline source inventory included retired signature compilation units. The [source-inventory correction](https://github.com/QRCS-CORP/QSC/commit/0049add30e774eda6f4e6a38e5930ded142a036d) resolved the compilation failure. All six replacement platform and security-class configurations and the consolidated report [passed](https://github.com/QRCS-CORP/QSC/actions/runs/49474615679), with the recorded verdict OFFLINE PASS WITH COVERAGE GAPS. These offline runs are outside the foundation execution totals.
 
 [Initial review](collective-review.json) | [Supplemental review](supplemental-review.json) | [Primary evidence](../Results/README.md)

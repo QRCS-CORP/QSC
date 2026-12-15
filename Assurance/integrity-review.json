@@ -454,7 +454,23 @@
     "separate_cavp": {
       "run": 49465618634,
       "status": "failed",
-      "finding": "SLH-DSA parameter macros missing in offline CAVP compilation; not a foundation regression result; separate remediation required."
+      "finding": "SLH-DSA parameter macros missing in offline CAVP compilation; not a foundation regression result; separate remediation required.",
+      "resolution": {
+        "status": "regression_passed",
+        "source_commit": "0049add30e774eda6f4e6a38e5930ded142a036d",
+        "replacement_run": 49474615679,
+        "platform_classes_passed": 6,
+        "platform_classes_total": 6,
+        "consolidation": "success",
+        "verdict": "OFFLINE PASS WITH COVERAGE GAPS",
+        "missing_artifacts": 0,
+        "failed_or_unreadable_results": 0,
+        "uniform_source_revision": true,
+        "live_nist_acvp": "not_run",
+        "consolidated_artifact_id": 16849998651,
+        "consolidated_artifact_digest_reported_by_github": "sha256:d233b2770a6593003b3b70919cd0e805c635c685ce6b82fdf0c6632ad104c309",
+        "artifact_location": "GitHub Actions run; not added to the retained foundation archives"
+      }
     },
     "scope": "All retained archive digests and member hashes checked; internal manifests checked where supplied. Remaining acceptance obligations remain explicit."
   }
