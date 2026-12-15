@@ -29,4 +29,8 @@ Scalar GCC coverage: 126/136 lines, 88/152 branches, 9/10 functions. GCC analyze
 
 [Harness](Harness/generator_qualification.c) · [Independent reference](References/reference.py) · [Timing harness](Harness/generator_timing.c) · [Timing runner](Runners/timing.py) · [Formal harness](Harness/generator_contract.c) · [Formal configuration](Configurations/formal.json)
 
-The independent Python model uses SHAKE256 and the implementation's documented operation encoding. Reference equivalence is evidence of implementation behavior, not a security proof of the candidate construction. Full acceptance awaits candidate-specification/design reconciliation, applicable additional state and fault cases, semantic machine-code review and inherited SHAKE256/entropy/utility evidence.
+The independent Python model uses SHAKE256 and the implementation's documented operation encoding. Reference equivalence is evidence of implementation behavior, not a security proof of the candidate construction. The extended review reconciles the selected candidate construction and records additional state/failure contracts and disposal-leaf machine-code inspection. Full acceptance awaits the remaining API, broader binary and inherited dependency obligations.
+
+## Supplemental evidence
+
+QSA-CSG-FAULT-001 and QSA-CSG-STATE-001 passed GCC and Clang release and sanitizer builds. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
