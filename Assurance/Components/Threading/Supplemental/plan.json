@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14A",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "stage": "supplemental_qualification",
+  "status": "prepared_pending_execution",
+  "test_ids": [
+    {
+      "id": "QSA-14A-S01",
+      "name": "event_lifecycle",
+      "contract": "Event registration, duplicate rejection, lookup, clear and disposal",
+      "applicability": "selected platforms"
+    },
+    {
+      "id": "QSA-14A-S02",
+      "name": "event_concurrency",
+      "contract": "Joined concurrent registration with distinct names and orderly cleanup",
+      "applicability": "selected platforms"
+    },
+    {
+      "id": "QSA-14A-S03",
+      "name": "mutex_lifecycle",
+      "contract": "Mutex creation, lock, unlock and destruction",
+      "applicability": "selected platforms"
+    }
+  ],
+  "matrix": [
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "windows-2022",
+      "compiler": "msvc",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "asan-ubsan"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "coverage"
+    },
+    {
+      "os": "ubuntu-24.04",
+      "compiler": "gcc",
+      "isa": "BASELINE",
+      "instrumentation": "tsan"
+    },
+    {
+      "os": "macos-15",
+      "compiler": "clang",
+      "isa": "BASELINE",
+      "instrumentation": "native"
+    }
+  ],
+  "open": [
+    "Cancellation, failure injection, complete lifecycle and state/ownership proofs."
+  ]
+}
