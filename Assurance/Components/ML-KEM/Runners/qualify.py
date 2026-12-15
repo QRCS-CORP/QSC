@@ -131,8 +131,10 @@ def main():
                 notes = sorted(out.glob(name+"-*.gcno"))
                 if not notes:
                     raise RuntimeError("Missing coverage instrumentation")
+                coverage_dir = out / (name+"-coverage")
+                coverage_dir.mkdir()
                 for n in notes:
-                    run(["gcov-14","-b","-c",n.name],"coverage-"+n.stem)
+                    run(["gcov-14","-b","-c","-l","-p",n],"coverage-"+n.stem,cwd=coverage_dir)
         build("qualified", SETS, [SRC / f"kyber{p}.c" for p in SETS], [])
         for p, level in ((512,1),(768,3),(1024,5)):
             build(f"selected-{p}",(p,),[SRC/"kyber.c",SRC/"kyberbase.c",SRC/"kyberbase_avx2.c"],
