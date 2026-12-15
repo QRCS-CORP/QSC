@@ -1,0 +1,32 @@
+name: QSA-16 and QSA-05B/C evidence retention and catalogue integration
+on:
+  push:
+    branches: [assurance/integrate-qsa-16-05bc]
+    paths: ['.github/workflows/assurance-integrate-qsa16-05bc.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qsa16-05bc-publication
+  cancel-in-progress: false
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Verify and retain original evidence
+        run: python3 Assurance/Common/Runners/archive_qsa16_05bc.py
+      - name: Commit scoped evidence to integration branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Assurance
+          git diff --cached --name-only
+          git diff --cached --exit-code -- Source CMakeLists.txt
+          git commit -m "Integrate QSA-16 and QSA-05B/C retained scoped qualification evidence"
+          git push origin HEAD:assurance/integrate-qsa-16-05bc
