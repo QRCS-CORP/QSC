@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "supplemental_execution_complete_full_acceptance_held",
+  "campaigns": [
+    {
+      "run_id": 49437955003,
+      "tested_commit": "c10b9facde8ce1de36c352f1b0cfa5df0625f8a2",
+      "jobs": 2,
+      "passed": 36,
+      "test_ids": [
+        "QSA-CSP-FAULT-001",
+        "QSA-CSP-FAULT-002",
+        "QSA-ACP-FAULT-001",
+        "QSA-CSG-FAULT-001",
+        "QSA-HCG-FAULT-001",
+        "QSA-CSG-STATE-001",
+        "QSA-HCG-STATE-001",
+        "QSA-ETR-FAULT-001",
+        "QSA-SECURERANDOM-FUNC-002"
+      ],
+      "configurations": [
+        "GCC release",
+        "GCC ASan/UBSan",
+        "Clang release",
+        "Clang ASan/UBSan"
+      ]
+    },
+    {
+      "run_id": 49438315311,
+      "tested_commit": "74031a52b23af38b3243d2d8855eecac3780da7d",
+      "jobs": 2,
+      "passed": 12,
+      "test_ids": [
+        "QSA-RDP-FAULT-001",
+        "QSA-RDP-FAULT-002",
+        "QSA-RDP-FAULT-003"
+      ],
+      "configurations": [
+        "GCC release",
+        "GCC ASan/UBSan",
+        "Clang release",
+        "Clang ASan/UBSan"
+      ]
+    },
+    {
+      "run_id": 49438626789,
+      "tested_commit": "9d26bba10398bf3fc158d80700d5e59af7fe500f",
+      "jobs": 5,
+      "successful_target_host_pairs": 37,
+      "unavailable_target_host_pairs": 3,
+      "measurements": 74,
+      "batches": 370
+    }
+  ],
+  "summary": {
+    "jobs_passed": 9,
+    "jobs_total": 9,
+    "new_test_ids": 12,
+    "contract_groups_passed": 48,
+    "contract_groups_failed": 0,
+    "performance_target_host_pairs_passed": 37,
+    "performance_target_host_pairs_unavailable": 3,
+    "archives": 9,
+    "internal_manifest_entries_verified": 106
+  },
+  "artifacts": [
+    {
+      "artifact_id": 16831919473,
+      "name": "qsa06-contracts-gcc-49437955003-1",
+      "run_id": 49437955003,
+      "job_id": 152179699040,
+      "sha256": "0e1b13f2cf2c7ddbd4352f2f8e288135a0cfca8f15d826589fc6afb6b59ea037",
+      "size_bytes": 866210,
+      "manifest_entries": 11,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49437955003/artifacts/16831919473"
+    },
+    {
+      "artifact_id": 16831882595,
+      "name": "qsa06-contracts-clang-49437955003-1",
+      "run_id": 49437955003,
+      "job_id": 152179698578,
+      "sha256": "a79699b54003307eb233f1d5053ff620daadaeef9ab76683834015d6f4af1d77",
+      "size_bytes": 1000835,
+      "manifest_entries": 11,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49437955003/artifacts/16831882595"
+    },
+    {
+      "artifact_id": 16832541559,
+      "name": "qsa06-rdp-gcc-49438315311-1",
+      "run_id": 49438315311,
+      "job_id": 152180942831,
+      "sha256": "4622523068f844808bcd31343fc7de782b00f33eaab7a44216c966ddfb238a5f",
+      "size_bytes": 120513,
+      "manifest_entries": 15,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438315311/artifacts/16832541559"
+    },
+    {
+      "artifact_id": 16832885314,
+      "name": "qsa06-rdp-clang-49438315311-1",
+      "run_id": 49438315311,
+      "job_id": 152180943308,
+      "sha256": "def39169e2fb86b53469d8cc960703c06afd0e4c6522cb89b24491db34a930b8",
+      "size_bytes": 594689,
+      "manifest_entries": 15,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438315311/artifacts/16832885314"
+    },
+    {
+      "artifact_id": 16832387604,
+      "name": "qsa06-perf-apple-clang-native-49438626789-1",
+      "run_id": 49438626789,
+      "job_id": 152182033748,
+      "sha256": "f3ab62a7bc4a65bdf9b7d4cc10aa1e9893d9a25df30db58427e153ff526e8fe7",
+      "size_bytes": 49359,
+      "manifest_entries": 7,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438626789/artifacts/16832387604"
+    },
+    {
+      "artifact_id": 16832945608,
+      "name": "qsa06-perf-clang-avx2-49438626789-1",
+      "run_id": 49438626789,
+      "job_id": 152182033546,
+      "sha256": "b93ffaaf0e6cde51c2c4a54243231960dc30482cc3fc8f0fea8e9975ff2b4d28",
+      "size_bytes": 52952,
+      "manifest_entries": 7,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438626789/artifacts/16832945608"
+    },
+    {
+      "artifact_id": 16831049037,
+      "name": "qsa06-perf-gcc-arm-49438626789-1",
+      "run_id": 49438626789,
+      "job_id": 152182033565,
+      "sha256": "cb9f2bc0e528b1fc7566813daf49d29ba76ce5ff47b3c3ed5f0b159184815e1c",
+      "size_bytes": 46573,
+      "manifest_entries": 7,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438626789/artifacts/16831049037"
+    },
+    {
+      "artifact_id": 16832562076,
+      "name": "qsa06-perf-gcc-rdrand-49438626789-1",
+      "run_id": 49438626789,
+      "job_id": 152182033295,
+      "sha256": "60cd4a0f1ef0679ce736982c2e2722449e1216670a0e8c9828e5f6124d40d570",
+      "size_bytes": 53707,
+      "manifest_entries": 7,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438626789/artifacts/16832562076"
+    },
+    {
+      "artifact_id": 16832865737,
+      "name": "qsa06-perf-msvc-scalar-49438626789-1",
+      "run_id": 49438626789,
+      "job_id": 152182033513,
+      "sha256": "9506a16699d46403a0ef105237e1a64949b3c025ce33594dcd531b4c8c73c34b",
+      "size_bytes": 293367,
+      "manifest_entries": 26,
+      "conclusion": "success",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49438626789/artifacts/16832865737"
+    }
+  ],
+  "binary_review": "../Extended-Analysis/binary-review.json",
+  "dependency_source_identity": "../Extended-Analysis/dependency-source-identity.json",
+  "performance": "performance.json",
+  "limits": [
+    "Synthetic fixtures are not raw entropy data or production backends.",
+    "Performance is host-specific.",
+    "Full acceptance and dependency gates remain open."
+  ]
+}
