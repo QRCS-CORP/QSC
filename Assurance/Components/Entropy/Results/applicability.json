@@ -39,13 +39,13 @@
     },
     {
       "discipline": "binary",
-      "status": "partially_reviewed",
-      "scope": "Selected erasure/disposal inspection previously completed; four scoped BINSEC generation/reseed/update jobs submitted, provisioning at review; relational results not yet accepted."
+      "status": "scoped_verification_complete",
+      "scope": "Selected erasure/disposal review across 18 release executables; four deterministic GCC scalar BINSEC generation/reseed/update targets verified with eight qualified control executions. Exact model and binary identity retained; accelerated and other runtime models are not covered by these relational proofs."
     },
     {
       "discipline": "provider fault seams",
-      "status": "partially_reviewed",
-      "scope": "Previously completed Linux CSP/ACP, synthetic RDP and ETR contracts; Windows CSP native API success and failure-status clearing passed isolated release/ASan. Darwin void-returning native API contract queued; other untested platform paths remain conditional."
+      "status": "scoped_verification_complete",
+      "scope": "Linux CSP/ACP and synthetic RDP/ETR contracts passed; Windows CSP request and failure status clearing passed release/ASan; macOS CSP exact request and guards passed release/ASan/UBSan. Failure-status test not applicable to Darwin void-returning API. Unexercised platform paths and physical ETR remain conditional."
     },
     {
       "discipline": "entropy estimation",
@@ -59,8 +59,8 @@
     },
     {
       "discipline": "extended assurance",
-      "status": "partially_reviewed",
-      "scope": "Extended API boundaries, lifecycle concurrency, public property corpus (20,480 cases) and instrumented bounded fuzzing (50,000 runs) completed. Broader universal API and backend coverage is not claimed; native and relational gates remain pending."
+      "status": "scoped_verification_complete",
+      "scope": "Extended API boundaries, independent-context and SecureRandom lifecycle concurrency, 20,480 deterministic property corpus cases, and 50,000 instrumented fuzz executions passed their recorded acceptance criteria. No universal API or backend coverage is asserted."
     },
     {
       "discipline": "performance",
@@ -68,5 +68,9 @@
       "scope": "Five host profiles, 37 successful and three unavailable target/host pairs; 74 request-size measurements, 370 timed batches."
     }
   ],
-  "final_gate_progress": "final-gate-progress.json"
+  "final_gate_progress": "final-gate-progress.json",
+  "transitive_acceptance": {
+    "status": "held",
+    "reason": "Upstream QSA-13A, QSA-14A and QSA-14B scoped workflows passed, but published component property/configuration acceptance has not been established."
+  }
 }
