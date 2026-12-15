@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "campaign_id": "QSA-14B",
+  "review_date": "2026-12-14",
+  "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+  "status": "supplemental_regression_passed_scope_review_open",
+  "runs": [
+    {
+      "run_id": 49456340494,
+      "jobs": [
+        {
+          "job_id": 152242197029,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242197313,
+          "name": "ubuntu-24.04 / gcc / BASELINE / tsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242197374,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242197460,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242197461,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242197512,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152242197607,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16840915835,
+          "name": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:115a2387b94645e531e0bca4c6bb01465c0c89df530fbaea421c326c723530e6",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        },
+        {
+          "id": 16840855596,
+          "name": "QSA-14B-supplemental-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:9d057c82e0e46aec370abfe8050dcb5cd92f8a1d21b5812a40f5dde984b4b9e2",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        },
+        {
+          "id": 16840725911,
+          "name": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:10979ee538dac5ab30636092dc9efc85179fb7ba2f6d90a0b7c763b10167627e",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        },
+        {
+          "id": 16840591059,
+          "name": "QSA-14B-supplemental-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:297ff6f20c3ec00faaf425a0e12f7332f664090ad0f0a1b3bd5d31e73a81f550",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        },
+        {
+          "id": 16840029295,
+          "name": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-tsan",
+          "sha256": "sha256:c2f1310ca9b3f56a693fa50dbe316667b373052457e20ddfa6c13d880fa5929b",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        },
+        {
+          "id": 16840004781,
+          "name": "QSA-14B-supplemental-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:dc9f6c1ca41ca674f063377d51c5ea7eb9a1954d62d319d72fcae0ed078d1eec",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        },
+        {
+          "id": 16839364332,
+          "name": "QSA-14B-supplemental-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:df6c3ba40dd4b014d5065b43e8defebae934955bcc449c71844876b8e8bd8cf7",
+          "expired": false,
+          "expires_at": "2027-03-15T03:36:23Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49456864137,
+      "jobs": [
+        {
+          "job_id": 152243957696,
+          "name": "ubuntu-24.04 / gcc / BASELINE / tsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243957985,
+          "name": "ubuntu-24.04 / gcc / BASELINE / coverage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243957998,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "cancelled"
+        },
+        {
+          "job_id": 152243958028,
+          "name": "ubuntu-24.04 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243958029,
+          "name": "ubuntu-24.04 / gcc / BASELINE / asan-ubsan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152243958185,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "job_id": 152243958282,
+          "name": "ubuntu-24.04 / gcc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16841775088,
+          "name": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-native",
+          "sha256": "sha256:7adba9689653b03f5921d63958a2d5762a61c96a23ca13078497d1bc19413af6",
+          "expired": false,
+          "expires_at": "2027-03-15T03:40:21Z"
+        },
+        {
+          "id": 16841650783,
+          "name": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-asan-ubsan",
+          "sha256": "sha256:758195cfc31d3fe8a10cdada7fde770bf0d629283fc21c5b338b285668ef4686",
+          "expired": false,
+          "expires_at": "2027-03-15T03:40:21Z"
+        },
+        {
+          "id": 16841560634,
+          "name": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-tsan",
+          "sha256": "sha256:e7b2fdd780192fc4c354f8d191e5fb1822814ad53f228d0d624c02e8bbfc9a6b",
+          "expired": false,
+          "expires_at": "2027-03-15T03:40:21Z"
+        },
+        {
+          "id": 16841270325,
+          "name": "QSA-14B-transport-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:eb0f6619784b7387af9676004175ea0fc5fc0f3715f260c2807237bad4d9b61f",
+          "expired": false,
+          "expires_at": "2027-03-15T03:40:21Z"
+        },
+        {
+          "id": 16840464079,
+          "name": "QSA-14B-transport-ubuntu-24.04-gcc-BASELINE-coverage",
+          "sha256": "sha256:b24fdeabbd7f2410ff12d178fbc24b35143d2cd08277d0a9a2a65e5ba3c028aa",
+          "expired": false,
+          "expires_at": "2027-03-15T03:40:21Z"
+        },
+        {
+          "id": 16840059584,
+          "name": "QSA-14B-transport-ubuntu-24.04-clang-BASELINE-native",
+          "sha256": "sha256:0b81f97dbab6a0eb5a544f9a5403e3a50ea0bd9a4d8f5bb11eac10da0d56affe",
+          "expired": false,
+          "expires_at": "2027-03-15T03:40:21Z"
+        }
+      ]
+    },
+    {
+      "run_id": 49465622724,
+      "jobs": [
+        {
+          "job_id": 152273205540,
+          "name": "windows-2022 / msvc / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "job_id": 152273206845,
+          "name": "macos-15 / clang / BASELINE / native",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16844468677,
+          "name": "QSA-14B-transport-macos-15-clang-BASELINE-native",
+          "sha256": "sha256:1531cf0fcb1820e5706abe4984697f64dbd9db9dc1499170d75fa7a275bef3d4",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:59Z"
+        },
+        {
+          "id": 16843538644,
+          "name": "QSA-14B-transport-windows-2022-msvc-BASELINE-native",
+          "sha256": "sha256:3741d195d239a71d505d7715cb173c495226f67c31a0bfd4908c3bff972b16cd",
+          "expired": false,
+          "expires_at": "2027-03-15T04:45:59Z"
+        }
+      ]
+    }
+  ],
+  "remediation": {
+    "commit": "718db7ea627cb3ccf6be317b61c102fe90216aa1",
+    "file": "Assurance/Components/Networking/Transport/transport.c",
+    "blob": "dcd4a1b8b8f4821de611a2c52188545814171dac",
+    "status": "regression_passed",
+    "finding": "QSA-14B-HARNESS-001",
+    "original_failure_job": 152243958185,
+    "original_cancelled_job": 152243957998,
+    "regression_run": 49465622724,
+    "scope": "Add Ws2tcpip.h on Windows, retry Windows and cancelled macOS; production source unchanged."
+  },
+  "coverage": [
+    {
+      "artifact_id": 16840725911,
+      "profile": "GCC Debug IPv4 and wakeup",
+      "line_percent": {
+        "ipinfo": 0.75,
+        "netutils": 3.28,
+        "socket": null,
+        "socketbase": 30.88,
+        "socketclient": 0,
+        "socketserver": 0
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    },
+    {
+      "artifact_id": 16840464079,
+      "profile": "GCC Debug IPv6 and ownership",
+      "line_percent": {
+        "ipinfo": 4.5,
+        "netutils": 0,
+        "socket": null,
+        "socketbase": 23.42,
+        "socketclient": 0,
+        "socketserver": 0
+      },
+      "archive_sha256_verified": true,
+      "scope": "Separate harness and compiled configuration; no aggregation with initial coverage."
+    }
+  ],
+  "findings": [
+    "All fourteen distinct configuration targets have a passing result after targeted retry. Windows IPv6, failed listen/caller close and IOCP idle wake/destroy tests passed; AppleClang IPv6 and caller cleanup tests passed.",
+    "GCC qsc_socket_listen descriptor diagnostic is consistent with caller ownership: the const socket is borrowed, the function acquires no new descriptor, and the tested failed-listen caller closes successfully. Scope: low-level listen only; no blanket wrapper-lifetime guarantee.",
+    "Linux eventfd read return-value warning not established as a runtime defect; wakeup contract tested, but interrupted/error read paths are unverified. Existing qsc_async_launch_thread joins before returning, so the POSIX wake fixture does not establish simultaneous wait/wake behaviour."
+  ],
+  "outstanding": [
+    "IOCP overlapped send/receive/cancellation, concurrent wait/wake and socket lifecycle, socketclient/socketserver/netutils residual coverage and fault injection remain open.",
+    "Resolve eventfd fault handling disposition with further targeted review; no unsupported clean-static-analysis claim.",
+    "Durable primary archive and central acceptance catalogue pending."
+  ]
+}
