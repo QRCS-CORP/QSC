@@ -22,6 +22,12 @@ The 12 intended core jobs completed successfully after one targeted infrastructu
 
 All 17 original/retry archives were downloaded and their SHA-256 values matched the GitHub digests; 459 internal manifest entries verified. The preflight archive has no internal checksum manifest. Raw results and command records remain unchanged inside those archives.
 
+## Supplemental execution and review
+
+The supplemental contract and RDP campaigns passed 48 additional named test-group executions in four compiler/mode combinations, covering 12 new test IDs. Five performance jobs passed, with 37 successful and three unavailable target/host pairs, 74 request-size measurements and 370 timed batches. Nine supplemental archives and 106 internal manifest entries were verified. Combined core and supplemental functional totals: 348 group executions, 336 passed, 12 unavailable, zero failed. Performance observations are counted separately. Selected binary inspection covered 18 release executables, 36 symbol instances and 426 matching disassembly rows; full relational verification remains open.
+
+[Supplemental register](supplemental-results.json) · [Performance](performance.json) · [Extended analytical review](../Extended-Analysis/README.md)
+
 ## Navigation
 
 [Entropy](../README.md) · [CSG](../../CSG/README.md) · [HCG](../../HCG/README.md) · [SecureRandom](../../SecureRandom/README.md)
