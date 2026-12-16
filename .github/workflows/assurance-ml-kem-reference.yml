@@ -1,0 +1,63 @@
+name: QSA-07A independent Kyber-1280 reference
+on:
+  push:
+    branches: ['assurance/qsa-07a-r1-qualification']
+    paths: ['.github/workflows/assurance-ml-kem-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    name: '${{ matrix.backend }} independent reference'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, flags: '-march=x86-64 -mno-avx', os: ubuntu-24.04}
+          - {backend: avx2, flags: '-mavx2 -mbmi2', os: ubuntu-24.04}
+          - {backend: arm, flags: '', os: ubuntu-24.04-arm}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: GiacomoPope/kyber-py
+          ref: c44e96cbec11ff3a47d83aeed9e6eae988be6e53
+          path: independent-reference
+          persist-credentials: false
+      - name: Independent public-fixture comparison
+        env:
+          QSA_BACKEND: ${{ matrix.backend }}
+          QSA_FLAGS: ${{ matrix.flags }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qsa07a-reference"
+          mkdir -p "$out"
+          git diff --exit-code 737eefa77d2a0f59a0fdf7efc10e85a132ac8c92 HEAD -- Source CMakeLists.txt cmake
+          if [ "$QSA_BACKEND" = avx2 ]; then
+            grep -qw avx2 /proc/cpuinfo
+            grep -qw bmi2 /proc/cpuinfo
+          fi
+          gcc --version > "$out/compiler.log"
+          cat /proc/cpuinfo > "$out/cpuinfo.log"
+          root="$PWD/Assurance/Components/ML-KEM"
+          python3 "$root/References/prepare_vectors.py" "$out" 2>&1 | tee "$out/nist-fixture-preparation.log"
+          python3 "$root/Extended/prepare_1280_reference.py" "$PWD/independent-reference" "$out" 2>&1 | tee "$out/reference-preparation.log"
+          src="$PWD/Source/QSC"
+          gcc -std=gnu11 -O2 -g -DNDEBUG -ffunction-sections -fdata-sections $QSA_FLAGS -I"$src" "$root/Extended/kyber1280_reference.c" "$src/kyber1280.c" "$src/sha3.c" "$src/memutils.c" "$src/intutils.c" -pthread -lm -ldl -Wl,--gc-sections -o "$out/kyber1280-reference" 2>&1 | tee "$out/build.log"
+          (cd "$out"; ./kyber1280-reference 2>&1 | tee execution.log)
+          grep -Fx 'PASS QSA-MLKEM-1280-REF-001 16' "$out/execution.log"
+          printf '%s\n' '737eefa77d2a0f59a0fdf7efc10e85a132ac8c92' > "$out/source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$out/assurance-commit.txt"
+          (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Retain primary evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa07a-1280-reference-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa07a-reference/
+          if-no-files-found: warn
