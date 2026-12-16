@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-07A-R1",
+  "source_commit": "737eefa77d2a0f59a0fdf7efc10e85a132ac8c92",
+  "original_source_commit": "d1d0ae13568e8afe80981ce0dad483c2fd0cad7f",
+  "original_run_id": 49603742566,
+  "original_failures": {
+    "gcc_avx2_sanitizer": "superseded_by_passing_corrected_source",
+    "clang_avx2_sanitizer": "superseded_by_passing_corrected_source",
+    "gcc_arm_sanitizer": "superseded_by_passing_corrected_source",
+    "apple_clang_arm_sanitizer": "cancelled_original_retry_passed_corrected_source_passed"
+  },
+  "status": "core_regression_and_reference_complete_extended_acceptance_held",
+  "summary": {
+    "core_jobs": 21,
+    "independent_reference_jobs": 3,
+    "core_named_groups": 810,
+    "reference_named_groups": 3,
+    "acvp_case_executions": 9600,
+    "roundtrip_cases": 8960,
+    "performance_operation_executions": 53760,
+    "performance_measurements": 210,
+    "reference_extension_cases": 48,
+    "reference_calibration_case_executions": 540,
+    "static_warning_count": 0,
+    "archives_verified": 24,
+    "internal_manifest_entries_verified": 1153
+  },
+  "jobs": [
+    {
+      "run_id": 49694835701,
+      "job_id": 153077350684,
+      "name": "preflight",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789201,
+      "name": "msvc-scalar-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789216,
+      "name": "gcc-scalar-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789220,
+      "name": "msvc-scalar-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789230,
+      "name": "clang-avx2-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789245,
+      "name": "gcc-avx512-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789248,
+      "name": "gcc-arm-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789255,
+      "name": "gcc-avx2-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789287,
+      "name": "gcc-avx2-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789289,
+      "name": "apple-clang-arm-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789305,
+      "name": "clang-avx512-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789306,
+      "name": "apple-clang-arm-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789307,
+      "name": "clang-scalar-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789342,
+      "name": "msvc-avx2-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789356,
+      "name": "msvc-avx2-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789363,
+      "name": "gcc-scalar-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789427,
+      "name": "clang-avx2-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077789429,
+      "name": "gcc-arm-sanitizer",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077791431,
+      "name": "gcc-scalar-coverage",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077791665,
+      "name": "gcc-scalar-static",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49694835701,
+      "job_id": 153077796968,
+      "name": "clang-scalar-release",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49695199257,
+      "job_id": 153078591611,
+      "name": "scalar independent reference",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49695199257,
+      "job_id": 153078591746,
+      "name": "avx2 independent reference",
+      "conclusion": "success",
+      "status": "completed"
+    },
+    {
+      "run_id": 49695199257,
+      "job_id": 153078591887,
+      "name": "arm independent reference",
+      "conclusion": "success",
+      "status": "completed"
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16953050180,
+      "name": "qsa07a-apple-clang-arm-sanitizer-49694835701-1",
+      "sha256": "84c303374b2346061048f1e5e8ebd4fcade99495bf0ff198214c2a6ee4f38dcf",
+      "size_bytes": 1893649,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16953050180"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952966253,
+      "name": "qsa07a-gcc-arm-sanitizer-49694835701-1",
+      "sha256": "e9fce728b1af80ba1e682f07dbf908987f86a778f1a2e74aa1171bcb0ba4746c",
+      "size_bytes": 2578184,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952966253"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952927711,
+      "name": "qsa07a-msvc-scalar-release-49694835701-1",
+      "sha256": "5a76339501a7b4dba9f5eb131a7ca90e453c7c87dd165d0690286da37848f9f9",
+      "size_bytes": 6257790,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952927711"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952911172,
+      "name": "qsa07a-clang-avx2-release-49694835701-1",
+      "sha256": "7f4eb21127f78591827d0ad054367ed7c19ddd68360b9a9c3f54c9bd24a0fb28",
+      "size_bytes": 2860996,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952911172"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952891626,
+      "name": "qsa07a-clang-avx2-sanitizer-49694835701-1",
+      "sha256": "d6fb35acd731c3884ffe19925f278aa2d772825e5fb8cd2edf500a4ae23787ec",
+      "size_bytes": 4151948,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952891626"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952641860,
+      "name": "qsa07a-clang-avx512-release-49694835701-1",
+      "sha256": "839bbf651ab3663c60b7c33380feb325fb6c950ab5d28a92f0e15531b137e732",
+      "size_bytes": 2997930,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952641860"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952603960,
+      "name": "qsa07a-gcc-avx2-sanitizer-49694835701-1",
+      "sha256": "dc4d41c0c2c9d633bad6cb5960db01d2607f314fa179dce958cf2ef11b4deba8",
+      "size_bytes": 3290321,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952603960"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952509557,
+      "name": "qsa07a-gcc-scalar-sanitizer-49694835701-1",
+      "sha256": "5a0740abfb33026e0af3e77ed8305d5e24df21475faf6b32f10ca9e02ada09ed",
+      "size_bytes": 2412815,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952509557"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952337069,
+      "name": "qsa07a-msvc-avx2-sanitizer-49694835701-1",
+      "sha256": "124d6c03b02439c6d6d808e88a5a1af5aba6a4905b6271dc693653ed911d850f",
+      "size_bytes": 6126161,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952337069"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952337065,
+      "name": "qsa07a-msvc-scalar-sanitizer-49694835701-1",
+      "sha256": "1e47fdeea81cf5deca5874b6d6878eec08edaae9a119538f8d6d89cbd8b96e92",
+      "size_bytes": 5902333,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952337065"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952044872,
+      "name": "qsa07a-msvc-avx2-release-49694835701-1",
+      "sha256": "00cd703e19dd90e3bd18d8b06e093f42c98df367a63540e4618964d990d752ad",
+      "size_bytes": 6366357,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952044872"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16952027236,
+      "name": "qsa07a-gcc-avx2-release-49694835701-1",
+      "sha256": "93df5e4530654abc34320f60eadd09cafcbb26fa5e23a279c20924c1a3b68e79",
+      "size_bytes": 2764392,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16952027236"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951974594,
+      "name": "qsa07a-clang-scalar-release-49694835701-1",
+      "sha256": "01684c73821869ac52ec7b17b1d8560e4dbb936499b04bff67045096ec57cdc7",
+      "size_bytes": 2327929,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951974594"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951832688,
+      "name": "qsa07a-gcc-scalar-release-49694835701-1",
+      "sha256": "fe8731cf6d8146922ea4882675773d6a71fb29a427c4aac2a7daa34e08882d4c",
+      "size_bytes": 2245722,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951832688"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951798004,
+      "name": "qsa07a-gcc-scalar-coverage-49694835701-1",
+      "sha256": "a1fd917a938cd7d474429604c15c45d385730d9a96fc53a17df6613d4f26407b",
+      "size_bytes": 2260334,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951798004"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951748254,
+      "name": "qsa07a-gcc-scalar-static-49694835701-1",
+      "sha256": "76d54e440ef1e59e1029f2aa5ae9cdbba55901418583fbe39ac2bd90466572c2",
+      "size_bytes": 1991762,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951748254"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951723725,
+      "name": "qsa07a-gcc-arm-release-49694835701-1",
+      "sha256": "70dc63a6920b8831d47dcdf51878ae69bf271e530f3256b10bc6d957dcf8479e",
+      "size_bytes": 2218888,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951723725"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951718750,
+      "name": "qsa07a-gcc-avx512-release-49694835701-1",
+      "sha256": "d94544e0779d81726571b8492ec09140406e1ed9ac6188f9f4c45302d3ba2969",
+      "size_bytes": 2802017,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951718750"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951554331,
+      "name": "qsa07a-clang-scalar-sanitizer-49694835701-1",
+      "sha256": "7d599ba6ee58d607bf6084c87a96ce8fb4cf477ab863f1ebe686637aa64b54ae",
+      "size_bytes": 3771686,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951554331"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16951538993,
+      "name": "qsa07a-apple-clang-arm-release-49694835701-1",
+      "sha256": "5a0a56194b6fa95daaa1b33a70d38e586ca42f011cd6b327b750f903912d1cbd",
+      "size_bytes": 2052999,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16951538993"
+    },
+    {
+      "run_id": 49694835701,
+      "artifact_id": 16950754621,
+      "name": "qsa07a-preflight-49694835701-1",
+      "sha256": "3b29489002a73de50c466709f9411b3fc00f00e38aa4b0b9b46bd15dfa8ced77",
+      "size_bytes": 1219503,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49694835701/artifacts/16950754621"
+    },
+    {
+      "run_id": 49695199257,
+      "artifact_id": 16953180087,
+      "name": "qsa07a-1280-reference-arm-49695199257-1",
+      "sha256": "7a1113e1e2432d5389a6a4e23c23e9317c96704da913ddb502bdabd6a9cb3350",
+      "size_bytes": 1481906,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49695199257/artifacts/16953180087"
+    },
+    {
+      "run_id": 49695199257,
+      "artifact_id": 16951947441,
+      "name": "qsa07a-1280-reference-scalar-49695199257-1",
+      "sha256": "d96f358eee8e5f90c05e1eb22304a1fe839a928d2b91e1cbe61d0d705b40d555",
+      "size_bytes": 1480148,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49695199257/artifacts/16951947441"
+    },
+    {
+      "run_id": 49695199257,
+      "artifact_id": 16951798058,
+      "name": "qsa07a-1280-reference-avx2-49695199257-1",
+      "sha256": "a3c4b55c1b2192ac1eb71a7a8f5fb84f12b0ef853eb562a956412d7ba04d9519",
+      "size_bytes": 1547326,
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49695199257/artifacts/16951798058"
+    }
+  ],
+  "remaining": [
+    "CBMC implementation contracts",
+    "BINSEC relational verification",
+    "Dudect statistical timing",
+    "coverage-guided fuzzing",
+    "full semantic machine-code review",
+    "inherited property acceptance"
+  ],
+  "notes": [
+    "Counts are repeated case executions across the stated profiles and interfaces, not distinct NIST vectors.",
+    "Core named groups include performance groups; performance observations are not statistical timing-leakage evidence.",
+    "All archive digests and 1153 available internal manifest entries independently verified; preflight archive has no internal manifest.",
+    "No production source modifications in this assurance branch."
+  ]
+}
