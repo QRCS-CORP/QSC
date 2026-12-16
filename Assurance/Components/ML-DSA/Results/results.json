@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-08A",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "status": "qualification_review_open",
+  "counts": {
+    "success": 21,
+    "in_progress": 6,
+    "queued": 1,
+    "failure": 1
+  },
+  "jobs": [
+    {
+      "run_id": 49879216902,
+      "job_id": 153709964052,
+      "name": "preflight",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587105,
+      "name": "gcc-avx2-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587109,
+      "name": "msvc-scalar-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587145,
+      "name": "gcc-avx512-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587159,
+      "name": "msvc-avx2-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587195,
+      "name": "clang-scalar-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587196,
+      "name": "clang-scalar-sanitizer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587204,
+      "name": "gcc-scalar-sanitizer",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587208,
+      "name": "gcc-scalar-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587228,
+      "name": "apple-clang-arm-sanitizer",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587229,
+      "name": "gcc-arm-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587237,
+      "name": "gcc-avx2-sanitizer",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587238,
+      "name": "apple-clang-arm-release",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587248,
+      "name": "msvc-scalar-sanitizer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587251,
+      "name": "gcc-arm-sanitizer",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587253,
+      "name": "gcc-scalar-coverage",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587271,
+      "name": "clang-avx512-release",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587273,
+      "name": "clang-avx2-release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587286,
+      "name": "clang-avx2-sanitizer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587323,
+      "name": "gcc-scalar-static",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879216902,
+      "job_id": 153710587441,
+      "name": "msvc-avx2-sanitizer",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879569631,
+      "job_id": 153711218603,
+      "name": "GCC avx2 Reference Correspondence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49879569631,
+      "job_id": 153711219156,
+      "name": "GCC scalar Reference Correspondence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49880084853,
+      "job_id": 153713011103,
+      "name": "BINSEC QSA-MLDSA-BINSEC-001",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run_id": 49880084853,
+      "job_id": 153713011592,
+      "name": "Dudect gcc scalar polynomial representation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49880084853,
+      "job_id": 153713011629,
+      "name": "Dudect clang scalar polynomial representation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49880084853,
+      "job_id": 153713011670,
+      "name": "scalar Public Fixture Analysis",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "run_id": 49880084853,
+      "job_id": 153713011702,
+      "name": "CBMC bounded polynomial contracts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49880084853,
+      "job_id": 153713011886,
+      "name": "avx2 Public Fixture Analysis",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17038920104,
+      "name": "qsa08a-gcc-scalar-release-49879216902-1",
+      "sha256": "9b05266ec4038ef9b604e1015f92929d0c8bc1aed96cd2c3613cbed2add07af6",
+      "size_bytes": 10554567
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17038640536,
+      "name": "qsa08a-gcc-scalar-static-49879216902-1",
+      "sha256": "ff28d2ba37ad3be14293573d40deba18929cc8ab7e0272931a7b32165ba29c5f",
+      "size_bytes": 9838286
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17038600392,
+      "name": "qsa08a-preflight-49879216902-1",
+      "sha256": "d7ad6809bcf0c88e037311f12cd6efa1144457d1f8a1b63a2db9dc46b35bc6e8",
+      "size_bytes": 8169146
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17038430331,
+      "name": "qsa08a-msvc-scalar-release-49879216902-1",
+      "sha256": "b1186c046c60789f1ad8493fa30478b81a1d6cfc42ba0b8c8d972c2968e75c0c",
+      "size_bytes": 18229438
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17038113136,
+      "name": "qsa08a-gcc-scalar-coverage-49879216902-1",
+      "sha256": "27e2f909ff12706ffb8493358c55b2f67a17db213d8745c88441b70fc7ebb4b1",
+      "size_bytes": 10424675
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037703903,
+      "name": "qsa08a-clang-scalar-sanitizer-49879216902-1",
+      "sha256": "a2ef2feb1ffc28a572c9f852d833c73ba6db620f885d83b08df00ac8a008780e",
+      "size_bytes": 13530774
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037613577,
+      "name": "qsa08a-gcc-avx2-release-49879216902-1",
+      "sha256": "2eeed41111a3c21913468a0b0fe3b1ba85637b77fac9210e25d9674fc5700547",
+      "size_bytes": 11442153
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037557660,
+      "name": "qsa08a-msvc-avx2-sanitizer-49879216902-1",
+      "sha256": "9a9258e0d6f1856743cd2a6a895a9d963b573e3a718a2c197ad8e19e2ccdd7f2",
+      "size_bytes": 17608938
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037532419,
+      "name": "qsa08a-gcc-arm-release-49879216902-1",
+      "sha256": "719c06bceb438c6ab28f9a8d37970eb4c9a31a5cbc486cd043128e846218e8ba",
+      "size_bytes": 10374239
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037522632,
+      "name": "qsa08a-msvc-scalar-sanitizer-49879216902-1",
+      "sha256": "4f5cbbbcd65eafd48b53fda819f23e506409462ec20dd12d488350681319240f",
+      "size_bytes": 17335010
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037472595,
+      "name": "qsa08a-clang-avx2-sanitizer-49879216902-1",
+      "sha256": "381ba6b58ad9680bc8e55bb75c64a3f2b6c642d2332fcf296798a7eab1abe087",
+      "size_bytes": 14229243
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037407710,
+      "name": "qsa08a-gcc-arm-sanitizer-49879216902-1",
+      "sha256": "2c8607b787c87a93c315e26b0f7e95ceb49596af14b3cdffb8dbb3c47e41ec3b",
+      "size_bytes": 8726397
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17037207702,
+      "name": "qsa08a-clang-avx2-release-49879216902-1",
+      "sha256": "3beadbebece5607e53fb33245608e37602a9ea4466cd0fa2af344aaae0934021",
+      "size_bytes": 11450065
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17036973334,
+      "name": "qsa08a-gcc-avx512-release-49879216902-1",
+      "sha256": "ccb5866f5eaddb11a8492c6c6f1f68d44c07c8decc6b36be10bc35a4f52b47e4",
+      "size_bytes": 11619061
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17035444861,
+      "name": "qsa08a-clang-scalar-release-49879216902-1",
+      "sha256": "7c569e4eb3697e6010113dc6a6c52f8d68219ad9077fdef9fa6f97bd292ebe76",
+      "size_bytes": 10658176
+    },
+    {
+      "run_id": 49879216902,
+      "artifact_id": 17035444821,
+      "name": "qsa08a-msvc-avx2-release-49879216902-1",
+      "sha256": "b43f78839136eaf4f4eda60f6c9a126c6f9dfd37ff9c69d5f287857ff877b0b7",
+      "size_bytes": 18456779
+    },
+    {
+      "run_id": 49879569631,
+      "artifact_id": 17037487522,
+      "name": "qsa08a-reference-avx2-49879569631-1",
+      "sha256": "eb1a8e6d546895bec17abddfeae5055bedcb69c39a889acdc85009b0c5bb98d7",
+      "size_bytes": 8256257
+    },
+    {
+      "run_id": 49879569631,
+      "artifact_id": 17036114201,
+      "name": "qsa08a-reference-scalar-49879569631-1",
+      "sha256": "10c902dcfc07fd8097da301d174d7d574907c8b83d7e58e81b88e3cae879d973",
+      "size_bytes": 8081532
+    },
+    {
+      "run_id": 49880084853,
+      "artifact_id": 17038860168,
+      "name": "qsa08a-timing-clang-49880084853-1",
+      "sha256": "6182e11a242e6458f45a803a8ff5afe2733838bc42461b84000b7cb0831cfaa0",
+      "size_bytes": 4048038
+    },
+    {
+      "run_id": 49880084853,
+      "artifact_id": 17037659103,
+      "name": "qsa08a-cbmc-49880084853-1",
+      "sha256": "6176e1338c2609546d4913c7b79569812ade4149312e201d90f1bf8633bd5736",
+      "size_bytes": 698104
+    },
+    {
+      "run_id": 49880084853,
+      "artifact_id": 17037463048,
+      "name": "qsa08a-public-fixtures-avx2-49880084853-1",
+      "sha256": "b8e6130325270b5c6a43a5cf298da37fc4954160982143247a408bd4fbdc51f3",
+      "size_bytes": 1456623
+    },
+    {
+      "run_id": 49880084853,
+      "artifact_id": 17036224198,
+      "name": "qsa08a-timing-gcc-49880084853-1",
+      "sha256": "5ee5033f556238b1ea50b0702fccae67c15c96a34af25013f46d824ef09ccfbf",
+      "size_bytes": 2539030
+    }
+  ],
+  "verified_collection": {
+    "archives": 22,
+    "internal_manifest_entries": 1569,
+    "core_passing_named_groups": 672,
+    "core_passing_case_executions": 11928,
+    "reference_passing_groups": 48,
+    "reference_unique_cases": 210,
+    "reference_calibration_cases_per_job": 12,
+    "cbmc_targets_verified": 2,
+    "dudect_targets_passed": 4,
+    "dudect_samples_per_target": 1049769,
+    "public_fixture_avx2_fuzzer_invocations": 10000,
+    "performance_avx2_groups": 3,
+    "static_warning_count": 0
+  },
+  "findings": [
+    {
+      "id": "QSA-08A-OBS-001",
+      "scope": "GCC 14 ARM64 UBSan",
+      "file": "Source/QSC/dilithiumbase.c",
+      "function": "dilithium_fqmul_arm",
+      "line": 219,
+      "observation": "Signed multiplication overflow reported by vmulq_n_s32; intentional modulo-2^32 multiplication requires explicit unsigned representation and regression qualification.",
+      "disposition": "owner_review_required",
+      "job_id": 153710587251
+    }
+  ],
+  "limitations": [
+    "Records reflect collected evidence and job states at publication; outstanding executions are not counted as verified.",
+    "Formal and timing targets cover selected default scalar polynomial codec compositions, not whole signing.",
+    "Semantic binary review, broader API contracts, configuration-specific and dependency acceptance remain open.",
+    "No production changes."
+  ]
+}
