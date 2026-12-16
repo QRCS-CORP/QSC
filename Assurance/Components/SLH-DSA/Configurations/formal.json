@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "component": "QSA-08B",
+  "profile": "Assurance/Components/SLH-DSA/Configurations/formal-profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/SLH-DSA/Extended/address_contract.c",
+    "unwind": 40,
+    "verification_scope": "SHAKE-128f actual native address setters and keypair copy, bounded 32-byte address model.",
+    "tests": [
+      [
+        "QSA-SLHDSA-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSA-SLHDSA-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSA-SLHDSA-CBMC-001",
+        "qsa_cbmc_encoding",
+        "verified"
+      ],
+      [
+        "QSA-SLHDSA-CBMC-002",
+        "qsa_cbmc_copy",
+        "verified"
+      ]
+    ],
+    "required_properties": {
+      "qsa_cbmc_encoding": [
+        "single-byte fields",
+        "tree big endian",
+        "keypair big endian",
+        "index big endian",
+        "reserved bytes preserved"
+      ],
+      "qsa_cbmc_copy": [
+        "keypair copy field isolation"
+      ]
+    }
+  },
+  "binsec": {
+    "version": "0.11.3",
+    "harness": "Assurance/Components/SLH-DSA/Extended/address_contract.c",
+    "secret_global": "qsa_input",
+    "halt_symbol": "qsa_ct_done",
+    "depth": 1000000,
+    "timeout": 600,
+    "verification_scope": "SHAKE-128f scalar address serialization on synthetic symbolic 32-bit words; address fields are normally public. No full signing or SHAKE proof.",
+    "tests": [
+      [
+        "QSA-SLHDSA-BINSEC-CONTROL-001",
+        "qsa_ct_positive",
+        "insecure"
+      ],
+      [
+        "QSA-SLHDSA-BINSEC-CONTROL-002",
+        "qsa_ct_negative",
+        "secure"
+      ],
+      [
+        "QSA-SLHDSA-BINSEC-001",
+        "qsa_ct_encoding",
+        "secure"
+      ]
+    ],
+    "solver": "bitwuzla:native",
+    "capture_runtime_dispatch": true,
+    "glibc_tunables": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "x86_64_abi": {
+      "fs_base": "0x0000600000000000",
+      "stack_guard_offset": "0x28",
+      "public_stack_guard": "0x7bd24f369ac81500",
+      "direction_flag": 0,
+      "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+    },
+    "forbidden_dispatch_substrings": [
+      "_rtm"
+    ]
+  }
+}

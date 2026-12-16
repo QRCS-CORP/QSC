@@ -1,0 +1,170 @@
+name: QSA-08B SLH-DSA Implementation Analysis
+run-name: QSA-08B SLH-DSA Implementation Analysis
+on:
+  push:
+    branches: ['assurance/qsa-08b-slh-dsa']
+    paths:
+      - '.github/workflows/assurance-slh-dsa-extended.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cbmc:
+    name: CBMC bounded address contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision verified CBMC tool package
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/qsa-cbmc-tools" "$RUNNER_TEMP/qsa-gcc"
+          if ! command -v gcc-14 >/dev/null; then
+            sudo apt-get update -o Acquire::Retries=3
+            sudo apt-get install -y gcc-14
+          fi
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c | tee "$RUNNER_TEMP/qsa-cbmc-tools/package-check.log"
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version | tee "$RUNNER_TEMP/qsa-cbmc-tools/version.log"
+      - name: Verify address contracts using established formal runner
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python3 Assurance/Components/SHA2/Runners/formal.py Assurance/Components/SLH-DSA/Configurations/formal.json cbmc "$RUNNER_TEMP/qsa08b-formal" core
+      - name: Retain primary verification results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa08b-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa08b-formal/
+            ${{ runner.temp }}/qsa-cbmc-tools/
+          if-no-files-found: error
+  timing:
+    name: Dudect ${{ matrix.compiler }} scalar keyed hashing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned Dudect
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Execute timing qualification
+        run: python3 Assurance/Components/SLH-DSA/Extended/timing.py '${{ matrix.compiler }}' hash "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa08b-timing"
+      - name: Retain primary timing results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa08b-timing-${{ matrix.compiler }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa08b-timing/
+          if-no-files-found: error
+
+  binsec:
+    if: github.ref == 'refs/heads/assurance/qsa-08b-slh-dsa' 
+    name: 'BINSEC ${{ matrix.target }}'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [QSA-SLHDSA-BINSEC-001]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision BINSEC 0.11.3 and solver
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa-binsec-tools"
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y gcc-14 opam z3 gdb libgmp-dev pkg-config
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-base-compiler.4.14.2 --yes
+          opam install --switch=qsa --yes unisim_archisec.0.0.14 bitwuzla.1.0.6 binsec.0.11.3
+          opam list --switch=qsa --installed | tee "$RUNNER_TEMP/qsa-binsec-tools/packages.log"
+          opam exec --switch=qsa -- binsec -version | tee "$RUNNER_TEMP/qsa-binsec-tools/version.log"
+      - name: Execute relational binary verification
+        env:
+          QSA_BINSEC_TARGETS: '${{ matrix.target }}'
+          QSA_BINSEC_WORKERS: '1'
+        run: opam exec --switch=qsa -- python3 Assurance/Components/SHA2/Runners/formal.py Assurance/Components/SLH-DSA/Configurations/formal.json binsec "$RUNNER_TEMP/qsa-binsec" core
+      - name: Retain BINSEC evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa08b-binsec-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa-binsec/
+            ${{ runner.temp }}/qsa-binsec-tools/
+          if-no-files-found: error
+
+
+  public-fixtures:
+    name: '${{ matrix.backend }} Instrumented Verification Fuzzing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, flags: '-march=x86-64 -mno-avx'}
+          - {backend: avx2, flags: '-mavx2 -mbmi2'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Execute instrumented malformed verification
+        env:
+          QSA_BACKEND: ${{ matrix.backend }}
+          QSA_FLAGS: ${{ matrix.flags }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code 0b0971465700d73aa1bc27854e97826b07871cbf HEAD -- Source CMakeLists.txt cmake
+          out="$RUNNER_TEMP/qsa08b-fuzz"
+          mkdir -p "$out/corpus"
+          if [ "$QSA_BACKEND" = avx2 ]; then
+            grep -qw avx2 /proc/cpuinfo
+            grep -qw bmi2 /proc/cpuinfo
+          fi
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y clang-18
+          clang-18 --version > "$out/compiler.log"
+          cat /proc/cpuinfo > "$out/cpuinfo.log"
+          python3 - "$out/corpus" <<'PY'
+          import pathlib, sys
+          for i in range(4):
+              (pathlib.Path(sys.argv[1])/str(i)).write_bytes(bytes([i, 0, 0]))
+          PY
+          src="$PWD/Source/QSC"
+          clang-18 -std=gnu11 -O1 -g -DNDEBUG -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all $QSA_FLAGS -I"$src" Assurance/Components/SLH-DSA/Extended/public_fixture_fuzz.c "$src/sphincsplus_shake128f.c" "$src/sha2.c" "$src/sha3.c" "$src/memutils.c" "$src/intutils.c" -lm -pthread -o "$out/fuzz" 2>&1 | tee "$out/build.log"
+          export ASAN_OPTIONS=halt_on_error=1:detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1
+          (cd "$out"; ./fuzz -runs=2000 -max_len=3 -seed=1809 corpus 2>&1 | tee execution.log)
+          grep -E 'DONE.*' "$out/execution.log"
+          printf '%s\n' "$GITHUB_SHA" > "$out/assurance-commit.txt"
+          printf '%s\n' '0b0971465700d73aa1bc27854e97826b07871cbf' > "$out/source-commit.txt"
+          (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Retain qualification evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa08b-fuzz-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa08b-fuzz/
+          if-no-files-found: warn
