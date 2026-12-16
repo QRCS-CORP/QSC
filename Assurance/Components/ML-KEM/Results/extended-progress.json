@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-07A",
+  "source_commit": "737eefa77d2a0f59a0fdf7efc10e85a132ac8c92",
+  "status": "extended_execution_started_acceptance_held",
+  "workflow_run_id": 49703126925,
+  "core_result": "r1-results.json",
+  "scope": {
+    "cbmc": "bounded scalar polynomial representation contracts",
+    "binsec": "selected scalar polynomial encode and packing/message composition",
+    "dudect": "scalar polynomial representation screening with controls",
+    "fuzz": "valid synthetic public fixtures, scalar and AVX2"
+  },
+  "binary_inventory": {
+    "release_binaries_sha256_and_independent_decode_verified": 40,
+    "decoded_instruction_rows": 653079,
+    "semantic_review": "not completed"
+  },
+  "jobs": [
+    {
+      "job_id": 153105079870,
+      "name": "BINSEC QSA-MLKEM-BINSEC-001",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "job_id": 153105080179,
+      "name": "Valid public fixture fuzz - scalar",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "job_id": 153105080271,
+      "name": "CBMC bounded polynomial contracts",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "job_id": 153105080290,
+      "name": "Dudect gcc scalar polynomial representation",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "job_id": 153105080363,
+      "name": "Dudect clang scalar polynomial representation",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "job_id": 153105080413,
+      "name": "BINSEC QSA-MLKEM-BINSEC-002",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "job_id": 153105080471,
+      "name": "Valid public fixture fuzz - avx2",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "limitations": [
+    "Extended jobs not accepted until primary execution evidence is reviewed.",
+    "Selected verification targets do not establish whole-KEM relational or statistical timing properties.",
+    "Full semantic review and inherited property acceptance remain open."
+  ]
+}
