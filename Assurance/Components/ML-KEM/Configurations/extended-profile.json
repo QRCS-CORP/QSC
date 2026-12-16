@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "component": "QSA-07A",
+  "source_commit": "737eefa77d2a0f59a0fdf7efc10e85a132ac8c92",
+  "compiler": "gcc-14",
+  "sources": [
+    "sha3.c",
+    "memutils.c",
+    "intutils.c"
+  ]
+}
