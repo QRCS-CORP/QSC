@@ -74,7 +74,8 @@ static int16x8_t kyber_fqmul_arm(int16x8_t a, int16x8_t b)
 
 	lo = vmull_s16(vget_low_s16(a), vget_low_s16(b));
 	hi = vmull_s16(vget_high_s16(a), vget_high_s16(b));
-	t = vmulq_n_s16(vcombine_s16(vmovn_s32(lo), vmovn_s32(hi)), (int16_t)KYBER_QINV);
+	t = vcombine_s16(vmovn_s32(lo), vmovn_s32(hi));
+	t = vreinterpretq_s16_u16(vmulq_n_u16(vreinterpretq_u16_s16(t), (uint16_t)KYBER_QINV));
 	lo = vsubq_s32(lo, vmull_n_s16(vget_low_s16(t), QSC_KYBER_Q));
 	hi = vsubq_s32(hi, vmull_n_s16(vget_high_s16(t), QSC_KYBER_Q));
 
