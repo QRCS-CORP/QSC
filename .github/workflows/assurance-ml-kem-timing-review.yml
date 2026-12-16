@@ -1,4 +1,5 @@
-name: QSA-07A R2 Clang nonvectorizing timing regression
+name: QSA-07A ML-KEM Timing Analysis
+run-name: QSA-07A ML-KEM Timing Analysis
 on:
   push:
     branches: ['assurance/qsa-07a-r2-qualification']
@@ -7,6 +8,7 @@ permissions:
   contents: read
 jobs:
   timing:
+    name: Clang Scalar Timing Analysis
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -21,12 +23,12 @@ jobs:
           git init "$RUNNER_TEMP/dudect"
           git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
           git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
-      - name: Repeat original nonvectorizing timing profile
+      - name: Execute Clang scalar timing analysis
         run: python3 Assurance/Components/ML-KEM/Runners/timing.py clang polynomial "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa07a-timing-release"
       - name: Retain complete evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: qsa07a-timing-clang-release-${{ github.run_id }}-${{ github.run_attempt }}
+          name: qsa07a-timing-clang-scalar-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qsa07a-timing-release/
           if-no-files-found: warn
