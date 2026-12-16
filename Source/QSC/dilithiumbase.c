@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "dilithiumbase.h"
 #include "memutils.h"
 #include "sha3.h"
@@ -204,9 +255,9 @@ static int32_t dilithium_caddq(int32_t a)
  * \param a: [int32x4_t] First coefficient vector, within the scalar NTT bounds.
  * \param b: [int32x4_t] Second coefficient vector, within the scalar NTT bounds.
  * \return Four products multiplied by 2^-32 modulo 8380417, with scalar representatives.
- * \note Reentrant; owns no storage. Follows pq-crystals/dilithium ref/reduce.c
- * at commit d35ba3fe5449bee3e6d43e1f296c3ca818bd36be.
- * https://github.com/pq-crystals/dilithium/tree/d35ba3fe5449bee3e6d43e1f296c3ca818bd36be/ref
+ * \note The low-word multiplication by DILITHIUM_QINV is modulo 2^32.
+ * The signed correction uses the same bit pattern as the scalar reduction.
+ * This function is reentrant and owns no storage.
  */
 static int32x4_t dilithium_fqmul_arm(int32x4_t a, int32x4_t b)
 {
@@ -216,7 +267,8 @@ static int32x4_t dilithium_fqmul_arm(int32x4_t a, int32x4_t b)
 
 	lo = vmull_s32(vget_low_s32(a), vget_low_s32(b));
 	hi = vmull_s32(vget_high_s32(a), vget_high_s32(b));
-	t = vmulq_n_s32(vcombine_s32(vmovn_s64(lo), vmovn_s64(hi)), DILITHIUM_QINV);
+	t = vcombine_s32(vmovn_s64(lo), vmovn_s64(hi));
+	t = vreinterpretq_s32_u32(vmulq_n_u32(vreinterpretq_u32_s32(t), (uint32_t)DILITHIUM_QINV));
 	lo = vsubq_s64(lo, vmull_n_s32(vget_low_s32(t), DILITHIUM_Q));
 	hi = vsubq_s64(hi, vmull_n_s32(vget_high_s32(t), DILITHIUM_Q));
 
