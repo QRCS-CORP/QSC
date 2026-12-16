@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "campaign": "QSA-07A",
   "source_commit": "737eefa77d2a0f59a0fdf7efc10e85a132ac8c92",
-  "status": "extended_execution_started_acceptance_held",
+  "status": "review_required_acceptance_held",
   "workflow_run_id": 49703126925,
   "core_result": "r1-results.json",
   "scope": {
@@ -26,26 +26,26 @@
     {
       "job_id": 153105080179,
       "name": "Valid public fixture fuzz - scalar",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     },
     {
       "job_id": 153105080271,
       "name": "CBMC bounded polynomial contracts",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     },
     {
       "job_id": 153105080290,
       "name": "Dudect gcc scalar polynomial representation",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     },
     {
       "job_id": 153105080363,
       "name": "Dudect clang scalar polynomial representation",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "failure"
     },
     {
       "job_id": 153105080413,
@@ -56,13 +56,71 @@
     {
       "job_id": 153105080471,
       "name": "Valid public fixture fuzz - avx2",
-      "status": "in_progress",
-      "conclusion": null
+      "status": "completed",
+      "conclusion": "success"
     }
   ],
   "limitations": [
     "Extended jobs not accepted until primary execution evidence is reviewed.",
     "Selected verification targets do not establish whole-KEM relational or statistical timing properties.",
     "Full semantic review and inherited property acceptance remain open."
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 16956910097,
+      "name": "qsa07a-timing-gcc-49703126925-1",
+      "sha256": "5077005e60ffa0c8c3061b6d079e58db216d304fbe62d9b75f6413790642af8a",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49703126925/artifacts/16956910097"
+    },
+    {
+      "artifact_id": 16956676216,
+      "name": "qsa07a-fuzz-avx2-49703126925-1",
+      "sha256": "e5558e6b0c9219f43431166be23cf3fea1f6da8691cfc23fa0da2a1c3cf6c6f2",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49703126925/artifacts/16956676216"
+    },
+    {
+      "artifact_id": 16956656338,
+      "name": "qsa07a-fuzz-scalar-49703126925-1",
+      "sha256": "54951526c6ca7c12fd556329161b353b3d9531c8209e93a1e073129ae155f75a",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49703126925/artifacts/16956656338"
+    },
+    {
+      "artifact_id": 16955542897,
+      "name": "qsa07a-timing-clang-49703126925-1",
+      "sha256": "dbf3feaeee9cd5da6293f5aafac27260bf8c36864f6fe5752a3accbb44b8b585",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49703126925/artifacts/16955542897"
+    },
+    {
+      "artifact_id": 16954699955,
+      "name": "qsa07a-cbmc-49703126925-1",
+      "sha256": "c07b9032cbb2371d11dde69e0105d2007762573d2b77da15d0bb1ddb2b024f4f",
+      "uri": "https://github.com/QRCS-CORP/QSC/actions/runs/49703126925/artifacts/16954699955"
+    }
+  ],
+  "verified_manifest_entries": 249,
+  "results": {
+    "cbmc": {
+      "verified": 2,
+      "controls": 2
+    },
+    "fuzz": {
+      "successful_jobs": 2,
+      "executions": 100000,
+      "scope": "fuzzer invocations on valid public fixtures; unsupported sizes skipped"
+    },
+    "dudect": {
+      "gcc": "two scoped targets passed",
+      "clang": "two scoped targets require review",
+      "controls": "qualified on both compilers"
+    },
+    "binsec": {
+      "status": "not accepted",
+      "infrastructure_failure": "One job failed during package provisioning: HTTP 403 from package repository; retry rejected while parent workflow active"
+    }
+  },
+  "remaining": [
+    "Reconcile Clang timing observations and measurement validity",
+    "Complete relational verification",
+    "Complete semantic binary review and inherited property acceptance"
   ]
 }
