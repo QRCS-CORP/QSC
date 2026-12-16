@@ -1,0 +1,32 @@
+name: QSA-07A Clang release-profile timing comparison
+on:
+  push:
+    branches: ['assurance/qsa-07a-r1-qualification']
+    paths: ['.github/workflows/assurance-ml-kem-timing-review.yml']
+permissions:
+  contents: read
+jobs:
+  timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Clang and pinned measurement tool
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Compare timing under release optimization flags
+        run: python3 Assurance/Components/ML-KEM/Runners/timing.py clang polynomial-release "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa07a-timing-release"
+      - name: Retain complete evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa07a-timing-clang-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa07a-timing-release/
+          if-no-files-found: warn
