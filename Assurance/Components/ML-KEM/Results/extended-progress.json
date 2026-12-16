@@ -114,13 +114,15 @@
       "controls": "qualified on both compilers"
     },
     "binsec": {
-      "status": "not accepted",
-      "infrastructure_failure": "One job failed during package provisioning: HTTP 403 from package repository; retry rejected while parent workflow active"
+      "target_001": "verified",
+      "target_002": "infrastructure_failure_retry_started",
+      "retry_job_id": 153666675232
     }
   },
   "remaining": [
-    "Reconcile Clang timing observations and measurement validity",
-    "Complete relational verification",
-    "Complete semantic binary review and inherited property acceptance"
-  ]
+    "Clang nonvectorizing profile finding and release-profile timing comparison",
+    "BINSEC target 002 retry",
+    "Semantic binary review and inherited property acceptance"
+  ],
+  "timing_review": "timing-review.json"
 }
