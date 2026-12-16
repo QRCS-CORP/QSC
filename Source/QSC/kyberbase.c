@@ -1,3 +1,54 @@
+/* 2020-2026 Quantum Resistant Cryptographic Solutions Corporation
+ * All Rights Reserved.
+ *
+ * NOTICE:
+ * This software and all accompanying materials are the exclusive property of
+ * Quantum Resistant Cryptographic Solutions Corporation (QRCS). The intellectual
+ * and technical concepts contained herein are proprietary to QRCS and are
+ * protected under applicable Canadian, U.S., and international copyright,
+ * patent, and trade secret laws.
+ *
+ * CRYPTOGRAPHIC ALGORITHMS AND IMPLEMENTATIONS:
+ * - This software includes implementations of cryptographic primitives and
+ *   algorithms that are standardized or in the public domain, such as AES
+ *   and SHA-3, which are not proprietary to QRCS.
+ * - This software also includes cryptographic primitives, constructions, and
+ *   algorithms designed by QRCS, including but not limited to RCS, SCB, CSX, QMAC, and
+ *   related components, which are proprietary to QRCS.
+ * - All source code, implementations, protocol compositions, optimizations,
+ *   parameter selections, and engineering work contained in this software are
+ *   original works of QRCS and are protected under this license.
+ *
+ * LICENSE AND USE RESTRICTIONS:
+ * - This software is licensed under the Quantum Resistant Cryptographic Solutions
+ *   Public Research and Evaluation License (QRCS-PREL), 2025-2026.
+ * - Permission is granted solely for non-commercial evaluation, academic research,
+ *   cryptographic analysis, interoperability testing, and feasibility assessment.
+ * - Commercial use, production deployment, commercial redistribution, or
+ *   integration into products or services is strictly prohibited without a
+ *   separate written license agreement executed with QRCS.
+ * - Licensing and authorized distribution are solely at the discretion of QRCS.
+ *
+ * EXPERIMENTAL CRYPTOGRAPHY NOTICE:
+ * Portions of this software may include experimental, novel, or evolving
+ * cryptographic designs. Use of this software is entirely at the user's risk.
+ *
+ * DISCLAIMER:
+ * THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+ * FOR A PARTICULAR PURPOSE, SECURITY, OR NON-INFRINGEMENT. QRCS DISCLAIMS ALL
+ * LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ * ARISING FROM THE USE OR MISUSE OF THIS SOFTWARE.
+ *
+ * FULL LICENSE:
+ * This software is subject to the Quantum Resistant Cryptographic Solutions
+ * Public Research and Evaluation License (QRCS-PREL), 2025-2026. The complete license terms
+ * are provided in the accompanying LICENSE file or at https://www.qrcscorp.ca.
+ *
+ * Written by: John G. Underhill
+ * Contact: contact@qrcscorp.ca
+ */
+
 #include "kyberbase.h"
 #include "intutils.h"
 #include "memutils.h"
@@ -62,9 +113,8 @@ static int16_t kyber_barrett_reduce(int16_t a)
  * \param a: [int16x8_t] First coefficient vector.
  * \param b: [int16x8_t] Second coefficient vector.
  * \return Eight products multiplied by 2^-16 modulo 3329, with scalar representatives.
- * \note Reentrant; owns no storage. Uses the arithmetic of pq-crystals/kyber
- * ref/reduce.c at commit 3edd5af5991927164edd4aacebfcbee00b8064e7.
- * https://github.com/pq-crystals/kyber/tree/3edd5af5991927164edd4aacebfcbee00b8064e7/ref
+ * \note Reentrant; owns no storage. Uses the scalar CRYSTALS-Kyber
+ * Montgomery reduction arithmetic.
  */
 static int16x8_t kyber_fqmul_arm(int16x8_t a, int16x8_t b)
 {
@@ -446,18 +496,33 @@ static void kyber_poly_from_bytes(qsc_kyber_poly* r, const uint8_t a[QSC_KYBER_P
     }
 }
 
+/**
+ * \brief Map the bits of a message to polynomial coefficients.
+ * \param r: [qsc_kyber_poly*] Writable polynomial containing QSC_KYBER_N coefficients.
+ * \param msg: [const uint8_t*] Input of QSC_KYBER_SYMBYTES bytes.
+ * \note The buffers must be valid and non-overlapping. Reentrant; owns no storage.
+ * The value barrier prevents optimization of the mask selection into a branch
+ * on GCC and Clang. Other compilers use a volatile mask; generated code requires qualification.
+ */
 static void kyber_poly_from_msg(qsc_kyber_poly* r, const uint8_t msg[QSC_KYBER_SYMBYTES])
 {
-    int16_t mask;
+#if defined(__GNUC__) || defined(__clang__)
+	uint16_t mask;
+#else
+	volatile uint16_t mask;
+#endif
 
-    for (size_t i = 0U; i < QSC_KYBER_N / 8U; ++i)
-    {
-        for (size_t j = 0U; j < 8U; ++j)
-        {
-            mask = -(int16_t)((msg[i] >> j) & 1);
-            r->coeffs[(8U * i) + j] = mask & ((int16_t)(QSC_KYBER_Q + 1U) / 2U);
-        }
-    }
+	for (size_t i = 0U; i < QSC_KYBER_N / 8U; ++i)
+	{
+		for (size_t j = 0U; j < 8U; ++j)
+		{
+			mask = (uint16_t)(0U - (((uint32_t)msg[i] >> j) & 1U));
+#if defined(__GNUC__) || defined(__clang__)
+			__asm__ volatile ("" : "+r"(mask));
+#endif
+			r->coeffs[(8U * i) + j] = (int16_t)(mask & ((QSC_KYBER_Q + 1U) / 2U));
+		}
+	}
 }
 
 static void kyber_poly_to_msg(uint8_t msg[QSC_KYBER_SYMBYTES], const qsc_kyber_poly* a)
