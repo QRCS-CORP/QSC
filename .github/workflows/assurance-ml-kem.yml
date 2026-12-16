@@ -1,4 +1,5 @@
-name: QSA-07A R1 ML-KEM corrected-source qualification
+name: QSA-07A ML-KEM Native Qualification
+run-name: QSA-07A ML-KEM Native Qualification
 on:
   push:
     branches: ['assurance/qsa-07a-r2-qualification']
