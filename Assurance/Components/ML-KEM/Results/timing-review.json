@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-07A",
+  "source_commit": "737eefa77d2a0f59a0fdf7efc10e85a132ac8c92",
+  "original_run_id": 49703126925,
+  "status": "review_required",
+  "clang": {
+    "version": "18.1.3",
+    "profile": "scalar O2 with -fno-vectorize -fno-slp-vectorize",
+    "controls": "qualified",
+    "tests": [
+      {
+        "id": "QSA-MLKEM-CT-001",
+        "samples": 49989,
+        "max_abs_t": 2729.212154256649,
+        "status": "review_required"
+      },
+      {
+        "id": "QSA-MLKEM-CT-002",
+        "samples": 49989,
+        "max_abs_t": 2807.8800209743777,
+        "status": "review_required"
+      }
+    ],
+    "binary_observation": "Independently decoded retained timing ELF. Both polynomial timing paths inline kyber_poly_from_msg; compiler generates input-bit-dependent conditional branches. This is not merely timing noise."
+  },
+  "gcc": {
+    "tests": [
+      {
+        "id": "QSA-MLKEM-CT-001",
+        "samples": 1049769,
+        "max_abs_t": 0.6303375540563698
+      },
+      {
+        "id": "QSA-MLKEM-CT-002",
+        "samples": 1049769,
+        "max_abs_t": 1.3700532647202823
+      }
+    ],
+    "status": "no_timing_difference_detected"
+  },
+  "release_binary_review": {
+    "run_id": 49694835701,
+    "compiler": "Clang 18",
+    "profile": "scalar release O2, default vectorization permitted",
+    "scope": "Observed kyber_poly_from_msg inlined regions in all four retained release binaries: seven instances, only fixed-count loop conditional jumps in those regions; not whole-KEM analysis.",
+    "binaries": {
+      "selected-512": "4e439996c405c0655dba55abbc3be77bc5c38518c917a09a4ddf448f4ca96f7f",
+      "selected-768": "26f482ab623e2ddf03c2d19b6b23fc0d873750ad1d2ee1d7badde4b61453163e",
+      "selected-1024": "318310d83ea75a15a7564de66c627759397399713e951b5e47190563553f576d",
+      "qualified": "9d2a0fb83b4ae4e5fdb6e108f8f734beb1a2e39f13ca6700df814c52d3367c17"
+    }
+  },
+  "followup": {
+    "release_timing_run_id": 49867084477,
+    "status": "in_progress",
+    "note": "Additional profile; original observation remains open."
+  },
+  "binsec": {
+    "target_001": "verified",
+    "target_002_original": "package provisioning HTTP 403, no verification executed",
+    "target_002_retry_job_id": 153666675232,
+    "target_002_retry_status": "in_progress"
+  },
+  "production_changes": false
+}
