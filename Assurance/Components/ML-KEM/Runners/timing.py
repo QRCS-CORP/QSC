@@ -15,7 +15,7 @@ BASE="737eefa77d2a0f59a0fdf7efc10e85a132ac8c92"
 
 def main():
     compiler,profile,dudect,dest=sys.argv[1:5]
-    if profile != "polynomial":
+    if profile not in ("polynomial", "polynomial-release"):
         raise ValueError("Unknown timing shard")
     out=Path(dest).resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -37,8 +37,12 @@ def main():
         run([cc,"--version"],"compiler")
         exe=out/"timing"
         flags=["-std=gnu11","-O2","-DNDEBUG","-march=x86-64","-mno-aes","-mno-avx","-mno-avx2","-mno-avx512f","-I"+str(SRC),"-I"+str(Path(dudect).resolve()/"src")]
-        flags+=["-fno-tree-vectorize"] if compiler=="gcc" else ["-fno-vectorize","-fno-slp-vectorize"]
-        run([cc,*flags,str(HERE/"Extended/polynomial_timing.c"),*[str(SRC/s) for s in ("sha3.c","memutils.c","intutils.c")],"-lm","-pthread","-o",str(exe)],"build")
+        if profile == "polynomial":
+            flags+=["-fno-tree-vectorize"] if compiler=="gcc" else ["-fno-vectorize","-fno-slp-vectorize"]
+        else:
+            flags=["-std=gnu11","-O2","-g","-DNDEBUG","-ffunction-sections","-fdata-sections","-march=x86-64","-mno-avx","-I"+str(SRC),"-I"+str(Path(dudect).resolve()/"src")]
+        run([cc,*flags,str(HERE/"Extended/polynomial_timing.c"),*[str(SRC/s) for s in ("sha3.c","memutils.c","intutils.c")],"-lm","-pthread",*(["-Wl,--gc-sections","-ldl"] if profile=="polynomial-release" else []),"-o",str(exe)],"build")
+        run(["objdump","-d","-w",str(exe)],"disassembly")
         for target,name in ((0,"positive-control"),(1,"negative-control"),(2,"encode-pack"),(3,"encode-decode")):
             trace=out/(name+".bin")
             log=run([str(exe),str(target),str(trace)],name)
