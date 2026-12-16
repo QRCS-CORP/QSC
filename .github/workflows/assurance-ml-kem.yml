@@ -1,0 +1,100 @@
+name: QSA-07A R1 ML-KEM corrected-source qualification
+on:
+  push:
+    branches: ['assurance/qsa-07a-r2-qualification']
+    paths:
+      - '.github/workflows/assurance-ml-kem.yml'
+      - 'Assurance/Components/ML-KEM/Harness/**'
+      - 'Assurance/Components/ML-KEM/Runners/**'
+      - 'Assurance/Components/ML-KEM/References/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate protected source and fixture preparation
+        run: |
+          set -euo pipefail
+          git diff --exit-code c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7 HEAD -- Source CMakeLists.txt cmake
+          python3 -m py_compile Assurance/Components/ML-KEM/Runners/qualify.py Assurance/Components/ML-KEM/References/prepare_vectors.py
+          python3 Assurance/Components/ML-KEM/References/prepare_vectors.py "$RUNNER_TEMP/qsa07a-preflight"
+      - name: Retain vector provenance
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa07a-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa07a-preflight/
+          if-no-files-found: warn
+  qualify:
+    needs: preflight
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, profile: release, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: release, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, profile: release, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: release, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: release, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx512, profile: release, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, profile: release, os: ubuntu-24.04-arm}
+          - {compiler: apple-clang, backend: arm, profile: release, os: macos-15}
+          - {compiler: msvc, backend: scalar, profile: release, os: windows-2022}
+          - {compiler: msvc, backend: avx2, profile: release, os: windows-2022}
+          - {compiler: gcc, backend: scalar, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: gcc, backend: arm, profile: sanitizer, os: ubuntu-24.04-arm}
+          - {compiler: apple-clang, backend: arm, profile: sanitizer, os: macos-15}
+          - {compiler: msvc, backend: scalar, profile: sanitizer, os: windows-2022}
+          - {compiler: msvc, backend: avx2, profile: sanitizer, os: windows-2022}
+          - {compiler: gcc, backend: scalar, profile: coverage, os: ubuntu-24.04}
+          - {compiler: gcc, backend: scalar, profile: static, os: ubuntu-24.04}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Linux compilers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 clang-18 binutils
+      - name: Execute POSIX qualification
+        if: runner.os != 'Windows'
+        run: |
+          python3 Assurance/Components/ML-KEM/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa07a"
+      - name: Execute Windows qualification
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ('${{ matrix.backend }}' -eq 'avx2' -and (!$([System.Runtime.Intrinsics.X86.Avx2]::IsSupported) -or !$([System.Runtime.Intrinsics.X86.Bmi2]::IsSupported))) {
+            throw 'Required AVX2 and BMI2 capabilities are unavailable'
+          }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/ML-KEM/Runners/qualify.py msvc '${{ matrix.backend }}' '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa07a"
+          exit $LASTEXITCODE
+      - name: Retain primary evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa07a-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa07a/
+          if-no-files-found: warn
