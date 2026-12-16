@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-BINSEC-CONTROL-002",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "binsec",
+      "observation": {
+        "id": "QSA-MLKEM-BINSEC-CONTROL-002",
+        "entry": "qsa_ct_negative",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "script": "QSA-MLKEM-BINSEC-CONTROL-002.ini",
+        "log": "QSA-MLKEM-BINSEC-CONTROL-002.log",
+        "stats": "QSA-MLKEM-BINSEC-CONTROL-002.toml"
+      },
+      "provenance": {
+        "artifact_id": 17037032173,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-001-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037032173.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037032173.zip",
+        "member": "qsa-binsec/results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17037032173/qsa-binsec/results.json"
+    },
+    {
+      "discipline": "binsec",
+      "observation": {
+        "id": "QSA-MLKEM-BINSEC-CONTROL-002",
+        "entry": "qsa_ct_negative",
+        "expected": "secure",
+        "tool_status": "secure",
+        "status": "control_qualified",
+        "exit_code": 0,
+        "script": "QSA-MLKEM-BINSEC-CONTROL-002.ini",
+        "log": "QSA-MLKEM-BINSEC-CONTROL-002.log",
+        "stats": "QSA-MLKEM-BINSEC-CONTROL-002.toml"
+      },
+      "provenance": {
+        "artifact_id": 17037940503,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-002-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037940503.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037940503.zip",
+        "member": "qsa-binsec/results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17037940503/qsa-binsec/results.json"
+    }
+  ]
+}

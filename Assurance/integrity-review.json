@@ -473,5 +473,64 @@
       }
     },
     "scope": "All retained archive digests and member hashes checked; internal manifests checked where supplied. Remaining acceptance obligations remain explicit."
+  },
+  "qsa07a_08a": {
+    "date": "2026-12-16",
+    "master_source": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+    "components": {
+      "ML-KEM": {
+        "internal_manifest_entries_verified": 1502,
+        "archive_members_hashed": 1559,
+        "native_functional_groups": 740,
+        "native_functional_cases": 18560,
+        "native_performance_groups": 70,
+        "native_performance_cases": 53760,
+        "sanitizer_groups": 296,
+        "static_warnings": 0,
+        "timing_controls": 6,
+        "timing_target_observations": 6,
+        "timing_target_samples": 6298614,
+        "fuzz_invocations": 100000,
+        "cbmc_control_qualified": 2,
+        "cbmc_verified": 2,
+        "binsec_control_qualified": 4,
+        "binsec_verified": 2,
+        "independent_reference_case_executions": 48,
+        "independent_reference_distinct_cases": 16,
+        "successful_jobs": 32,
+        "workflows": 4,
+        "original_archives": 32,
+        "native_profiles": 20,
+        "stable_test_ids": 41,
+        "indexed_observations": 850
+      },
+      "ML-DSA": {
+        "internal_manifest_entries_verified": 2228,
+        "archive_members_hashed": 2279,
+        "native_functional_groups": 960,
+        "native_functional_cases": 17040,
+        "sanitizer_groups": 384,
+        "static_warnings": 0,
+        "independent_reference_case_executions": 852,
+        "independent_reference_distinct_cases": 210,
+        "timing_controls": 4,
+        "timing_target_observations": 4,
+        "timing_target_samples": 4199076,
+        "fuzz_invocations": 20000,
+        "supplemental_performance_groups": 6,
+        "supplemental_performance_operations": 2304,
+        "cbmc_control_qualified": 2,
+        "cbmc_verified": 2,
+        "binsec_control_qualified": 2,
+        "binsec_verified": 1,
+        "successful_jobs": 29,
+        "workflows": 3,
+        "original_archives": 29,
+        "native_profiles": 20,
+        "stable_test_ids": 32,
+        "indexed_observations": 1000
+      }
+    },
+    "scope": "Original archive hashes matched GitHub digests; every archive member hashed and supplied internal manifests independently checked. Both preflight artifacts lack an internal manifest; their archive and member hashes are retained."
   }
 }

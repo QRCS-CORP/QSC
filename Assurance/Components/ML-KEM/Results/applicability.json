@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "binary",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-BINARY-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-BINSEC-001",
+        "QSA-MLKEM-BINSEC-002",
+        "QSA-MLKEM-BINSEC-CONTROL-001",
+        "QSA-MLKEM-BINSEC-CONTROL-002"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-CBMC-001",
+        "QSA-MLKEM-CBMC-002",
+        "QSA-MLKEM-CBMC-CONTROL-001",
+        "QSA-MLKEM-CBMC-CONTROL-002"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-COVERAGE-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-1024-ACVP-001",
+        "QSA-MLKEM-1024-ACVP-002",
+        "QSA-MLKEM-1024-ACVP-003",
+        "QSA-MLKEM-1024-ACVP-004",
+        "QSA-MLKEM-1024-ACVP-005",
+        "QSA-MLKEM-1024-FUNC-001",
+        "QSA-MLKEM-1280-FUNC-001",
+        "QSA-MLKEM-512-ACVP-001",
+        "QSA-MLKEM-512-ACVP-002",
+        "QSA-MLKEM-512-ACVP-003",
+        "QSA-MLKEM-512-ACVP-004",
+        "QSA-MLKEM-512-ACVP-005",
+        "QSA-MLKEM-512-FUNC-001",
+        "QSA-MLKEM-768-ACVP-001",
+        "QSA-MLKEM-768-ACVP-002",
+        "QSA-MLKEM-768-ACVP-003",
+        "QSA-MLKEM-768-ACVP-004",
+        "QSA-MLKEM-768-ACVP-005",
+        "QSA-MLKEM-768-FUNC-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "fuzz",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-FUZZ-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "independent_reference",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-1280-REF-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "performance",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-1024-PERF-001",
+        "QSA-MLKEM-1280-PERF-001",
+        "QSA-MLKEM-512-PERF-001",
+        "QSA-MLKEM-768-PERF-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "provenance",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-PREFLIGHT-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "static",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-STATIC-001"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLKEM-CT-001",
+        "QSA-MLKEM-CT-002",
+        "QSA-MLKEM-CT-CONTROL-001",
+        "QSA-MLKEM-CT-CONTROL-002"
+      ]
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "full_interprocedural_semantic",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Selected target proofs and release disassembly require complete semantic reconciliation.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "transitive_dependencies",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Compatibility of upstream source, binary/model assumptions and operating configurations remains subject to acceptance.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "ML-KEM",
+      "discipline": "full_service_leakage",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Local polynomial representation screens do not establish all-operation leakage resistance.",
+      "test_ids": []
+    }
+  ]
+}

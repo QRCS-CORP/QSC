@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "method": "Union of executable source-line identities across the scalar GCC coverage configurations. Inactive SIMD paths and noninstrumented code are outside this measure.",
+  "modules": [
+    {
+      "module": "intutils.c",
+      "executed_lines": 24,
+      "instrumented_lines": 323
+    },
+    {
+      "module": "kyber.c",
+      "executed_lines": 42,
+      "instrumented_lines": 47
+    },
+    {
+      "module": "kyberbase.c",
+      "executed_lines": 449,
+      "instrumented_lines": 460
+    },
+    {
+      "module": "memutils.c",
+      "executed_lines": 25,
+      "instrumented_lines": 293
+    },
+    {
+      "module": "sha3.c",
+      "executed_lines": 332,
+      "instrumented_lines": 3024
+    }
+  ],
+  "raw_members": [
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber1024.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber1024.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber1280.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber1280.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber512.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber512.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber768.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-kyber768.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "qualified-coverage/#home#runner#work#_temp#qsa07a#qualified-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-1024-coverage/#home#runner#work#_temp#qsa07a#selected-1024-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-1024-coverage/#home#runner#work#_temp#qsa07a#selected-1024-kyber.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-1024-coverage/#home#runner#work#_temp#qsa07a#selected-1024-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-1024-coverage/#home#runner#work#_temp#qsa07a#selected-1024-kyberbase.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-1024-coverage/#home#runner#work#_temp#qsa07a#selected-1024-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-512-coverage/#home#runner#work#_temp#qsa07a#selected-512-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-512-coverage/#home#runner#work#_temp#qsa07a#selected-512-kyber.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-512-coverage/#home#runner#work#_temp#qsa07a#selected-512-kyberbase.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-512-coverage/#home#runner#work#_temp#qsa07a#selected-512-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-512-coverage/#home#runner#work#_temp#qsa07a#selected-512-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-768-coverage/#home#runner#work#_temp#qsa07a#selected-768-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-768-coverage/#home#runner#work#_temp#qsa07a#selected-768-kyber.gcno###home#runner#work#QSC#QSC#Source#QSC#kyber.c.gcov",
+      "module": "kyber.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-768-coverage/#home#runner#work#_temp#qsa07a#selected-768-kyberbase.gcno###home#runner#work#QSC#QSC#Source#QSC#kyberbase.c.gcov",
+      "module": "kyberbase.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-768-coverage/#home#runner#work#_temp#qsa07a#selected-768-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17037107784,
+      "member": "selected-768-coverage/#home#runner#work#_temp#qsa07a#selected-768-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    }
+  ]
+}

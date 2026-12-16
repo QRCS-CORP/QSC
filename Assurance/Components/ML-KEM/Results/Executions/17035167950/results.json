@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+  "compiler": "gcc",
+  "shard": "polynomial",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-tree-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/ML-KEM/Extended/polynomial_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa07a-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa07a-timing/timing"
+      ],
+      "log": "disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07a-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa07a-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07a-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa07a-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07a-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa07a-timing/encode-pack.bin"
+      ],
+      "log": "encode-pack.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07a-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa07a-timing/encode-decode.bin"
+      ],
+      "log": "encode-decode.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-MLKEM-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25075,
+        24914
+      ],
+      "selected_statistic_class_counts": [
+        25074,
+        24739
+      ],
+      "max_abs_t": 2408.4655206355874,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-MLKEM-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        171978,
+        171387
+      ],
+      "max_abs_t": 1.3303457559250247,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-MLKEM-CT-001",
+      "name": "encode-pack",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        515414,
+        514355
+      ],
+      "max_abs_t": 1.0402928834823042,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-pack.bin"
+    },
+    {
+      "id": "QSA-MLKEM-CT-002",
+      "name": "encode-decode",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        17145,
+        17041
+      ],
+      "max_abs_t": 1.5459688603751751,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-decode.bin"
+    }
+  ],
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "e7a1975909bf81b864aaf12ad6082cfd3f99772a84d6ec986a7989e3d8d48116",
+    "disassembly.log": "8110a5de89b6a457c138ae14c8588554ed8dca322d3f3a1d82010cc1badf3977",
+    "encode-decode.bin": "ff935a020f5c6bfb0334ea162408d50807bff621ba99627a461cfeb627080603",
+    "encode-decode.log": "9ac6810ea58dd7f2bb615a6b29faed50b6222c75991747b815f2617fb70c7300",
+    "encode-pack.bin": "fa40974bd216cddf3857f8fea6f980904373e56d33439455ffc27a2b9a96267c",
+    "encode-pack.log": "386c04fb6fcd90fa1622762511ec76027e57dac566c82e69770f1d252a7f02fa",
+    "negative-control.bin": "bd561770d6f38dcc4d444909f53e4a8dc8ed11ae6684fc7db2e8dffb257c92ea",
+    "negative-control.log": "4ff4fbfeb13ebdb54fab408287fb7b91745073ae69daf30b301e0c0e075cbb4a",
+    "positive-control.bin": "03df33def74da963ea027b6022e95194e86481d8e216d9fda80349958b5d4f85",
+    "positive-control.log": "89b21e4ada4027ee481635c002e6e7dbc00abeee1273e54680ba2417256c9124",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "5bfabecaa4fbb0acb3b08941c89fccce9cde32acd012051ca29b3b1dda9dc298"
+  }
+}

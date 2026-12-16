@@ -36,6 +36,9 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | Networking and socket services | IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP | 8/8 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/Networking/README.md) · [Test index](Components/Networking/Results/README.md) |
 | Hardware providers and PKCS#11 | Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters | 7/7 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/HardwareProviders/README.md) · [Test index](Components/HardwareProviders/Results/README.md) |
 
+| ML-KEM (Kyber) key encapsulation | ML-KEM-512/768/1024, Kyber-1280 extension; qualified and selected APIs; scalar, AVX2, AVX-512 and ARM64 | 32/32 jobs successful; scoped evidence retained | [Report](Components/ML-KEM/README.md) · [Test index](Components/ML-KEM/Results/README.md) |
+| ML-DSA (Dilithium) digital signatures | ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/ML-DSA/README.md) · [Test index](Components/ML-DSA/Results/README.md) |
+
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
 ## Technical security assessments
@@ -214,3 +217,14 @@ QSA-13A/B and QSA-14A/B/C recorded 40 initial and 67 supplemental passing target
 | [Hardware providers and PKCS#11](Components/HardwareProviders/README.md) | 7/7 | 14/14 | [Archive register](Components/HardwareProviders/Results/artifacts.json) |
 
 The independent offline CAVP workflow triggered by the event source correction reported SLH-DSA compilation errors because the offline build included retired signature compilation units. The [source-inventory correction](https://github.com/QRCS-CORP/QSC/commit/0049add30e774eda6f4e6a38e5930ded142a036d) aligns the offline build with the native QSC inventory. The [replacement CAVP regression](https://github.com/QRCS-CORP/QSC/actions/runs/49474615679) completed all six Linux and Windows security-class 1, 3 and 5 configurations successfully, with a passing consolidated report. The reported verdict is OFFLINE PASS WITH COVERAGE GAPS; live NIST ACVP execution is outside this offline regression. Neither the original nor replacement CAVP run is counted in these foundation qualification targets. See the [threading assessment](Components/Threading/Analysis/README.md).
+
+## Post-quantum KEM and signature qualification
+
+ML-KEM and ML-DSA completed the source-pinned native, independent-reference and selected implementation-analysis campaigns. ML-KEM includes the separate Kyber-1280 extension; ML-DSA covers all three pure-message parameter sets and signing modes.
+
+| Component | Successful jobs | Original archives | Indexed test IDs |
+|---|---:|---:|---:|
+| [ML-KEM](Components/ML-KEM/README.md) | 32 | 32 | 41 |
+| [ML-DSA](Components/ML-DSA/README.md) | 29 | 29 | 32 |
+
+The component reports identify selected formal and timing properties, retained compiler profiles, and outstanding semantic and dependency acceptance.

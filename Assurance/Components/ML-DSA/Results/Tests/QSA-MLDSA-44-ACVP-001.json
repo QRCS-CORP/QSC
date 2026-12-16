@@ -1,0 +1,1928 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLDSA-44-ACVP-001",
+  "subject_id": "ML-DSA",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "observations": [
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042514854,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042514854/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042514854,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042514854/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042514854,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042514854/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042514854,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042514854.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042514854/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042744470,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042744470/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042744470,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042744470/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042744470,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042744470/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17042744470,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17042744470.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17042744470/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043749913,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043749913/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043749913,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043749913/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043749913,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043749913/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043749913,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043749913.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043749913/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043759955,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043759955/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043759955,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043759955/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043759955,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043759955/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17043759955,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17043759955.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17043759955/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044208585,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-coverage-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "coverage",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044208585/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044208585,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-coverage-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "coverage",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044208585/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044208585,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-coverage-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "coverage",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044208585/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044208585,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-coverage-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "coverage",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044208585/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044673629,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044673629/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044673629,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044673629/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044673629,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044673629/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17044673629,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044673629.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17044673629/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045105930,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045105930/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045105930,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045105930/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045105930,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045105930/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045105930,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045105930.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045105930/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045156239,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045156239/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045156239,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045156239/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045156239,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045156239/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045156239,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045156239.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045156239/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045187176,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045187176/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045187176,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045187176/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045187176,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045187176/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045187176,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045187176.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045187176/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045202280,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045202280/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045202280,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045202280/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045202280,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045202280/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045202280,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045202280.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045202280/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045412730,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-static-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "static",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045412730/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045412730,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-static-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "static",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045412730/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045412730,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-static-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "static",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045412730/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045412730,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-static-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "static",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045412730/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045461535,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045461535/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045461535,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045461535/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045461535,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045461535/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045461535,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045461535.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045461535/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045492186,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045492186/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045492186,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045492186/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045492186,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045492186/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045492186,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-msvc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045492186.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045492186/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045600818,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045600818/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045600818,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045600818/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045600818,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045600818/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045600818,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045600818.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045600818/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045646761,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045646761/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045646761,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045646761/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045646761,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045646761/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045646761,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045646761.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045646761/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045890534,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045890534/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045890534,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045890534/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045890534,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045890534/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17045890534,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-apple-clang-arm-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045890534.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17045890534/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046195374,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046195374/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046195374,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046195374/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046195374,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046195374/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046195374,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-scalar-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046195374.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046195374/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046350212,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046350212/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046350212,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046350212/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046350212,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046350212/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046350212,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-clang-avx512-release-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046350212.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "release",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046350212/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046380259,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046380259/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046380259,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046380259/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046380259,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046380259/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046380259,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-avx2-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046380259.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046380259/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046530084,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip",
+        "member": "deterministic-qualified-run.log"
+      },
+      "interface": "deterministic-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046530084/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046530084,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip",
+        "member": "deterministic-selected-44-run.log"
+      },
+      "interface": "deterministic-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046530084/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046530084,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip",
+        "member": "hedged-qualified-run.log"
+      },
+      "interface": "hedged-qualified",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046530084/results.json"
+    },
+    {
+      "discipline": "functional",
+      "observation": {
+        "id": "QSA-MLDSA-44-ACVP-001",
+        "status": "pass",
+        "cases": 25,
+        "expected_cases": 25
+      },
+      "provenance": {
+        "artifact_id": 17046530084,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-arm-sanitizer-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17046530084.zip",
+        "member": "hedged-selected-44-run.log"
+      },
+      "interface": "hedged-selected-44",
+      "profile": "sanitizer",
+      "raw_result": "Components/ML-DSA/Results/Executions/17046530084/results.json"
+    }
+  ]
+}

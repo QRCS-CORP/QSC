@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-08A-BINARY",
+      "subject_id": "ML-DSA",
+      "statement": "Release disassembly is retained for semantic review.",
+      "property": "binary",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-BINARY-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-BINSEC",
+      "subject_id": "ML-DSA",
+      "statement": "Selected scalar relational binary targets verified under recorded runtime assumptions.",
+      "property": "binsec",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-BINSEC-001",
+        "QSA-MLDSA-BINSEC-CONTROL-001",
+        "QSA-MLDSA-BINSEC-CONTROL-002"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-CBMC",
+      "subject_id": "ML-DSA",
+      "statement": "Selected bounded polynomial representation targets verified with qualified controls.",
+      "property": "cbmc",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-CBMC-001",
+        "QSA-MLDSA-CBMC-002",
+        "QSA-MLDSA-CBMC-CONTROL-001",
+        "QSA-MLDSA-CBMC-CONTROL-002"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-COVERAGE",
+      "subject_id": "ML-DSA",
+      "statement": "Scalar coverage observations are recorded by module and source-line identity.",
+      "property": "coverage",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-COVERAGE-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-FUNCTIONAL",
+      "subject_id": "ML-DSA",
+      "statement": "Functional execution evidence recorded in the identified scope.",
+      "property": "functional",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-44-ACVP-001",
+        "QSA-MLDSA-44-ACVP-002",
+        "QSA-MLDSA-44-ACVP-003",
+        "QSA-MLDSA-44-FUNC-001",
+        "QSA-MLDSA-65-ACVP-001",
+        "QSA-MLDSA-65-ACVP-002",
+        "QSA-MLDSA-65-ACVP-003",
+        "QSA-MLDSA-65-FUNC-001",
+        "QSA-MLDSA-87-ACVP-001",
+        "QSA-MLDSA-87-ACVP-002",
+        "QSA-MLDSA-87-ACVP-003",
+        "QSA-MLDSA-87-FUNC-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-FUZZ",
+      "subject_id": "ML-DSA",
+      "statement": "Fuzz execution evidence recorded in the identified scope.",
+      "property": "fuzz",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-FUZZ-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-INDEPENDENT-REFERENCE",
+      "subject_id": "ML-DSA",
+      "statement": "Independent reference execution evidence recorded in the identified scope.",
+      "property": "independent_reference",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-REF-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-PERFORMANCE",
+      "subject_id": "ML-DSA",
+      "statement": "Performance execution evidence recorded in the identified scope.",
+      "property": "performance",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-44-PERF-001",
+        "QSA-MLDSA-65-PERF-001",
+        "QSA-MLDSA-87-PERF-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-PROVENANCE",
+      "subject_id": "ML-DSA",
+      "statement": "Provenance execution evidence recorded in the identified scope.",
+      "property": "provenance",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-PREFLIGHT-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-STATIC",
+      "subject_id": "ML-DSA",
+      "statement": "Static execution evidence recorded in the identified scope.",
+      "property": "static",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-STATIC-001"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08A-TIMING",
+      "subject_id": "ML-DSA",
+      "statement": "Selected scalar polynomial representation screens completed with qualified controls and no detected target timing difference.",
+      "property": "timing",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-MLDSA-CT-001",
+        "QSA-MLDSA-CT-002",
+        "QSA-MLDSA-CT-CONTROL-001",
+        "QSA-MLDSA-CT-CONTROL-002"
+      ],
+      "record": "Components/ML-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    }
+  ]
+}

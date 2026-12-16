@@ -333,6 +333,54 @@
       "property": "Shared foundation contracts",
       "record": "Components/Networking/Results/claims.json",
       "condition": "Exact source and relevant configuration/contract must match; no transitive acceptance implied."
+    },
+    {
+      "subject": "ML-KEM",
+      "upstream": "SHAKE",
+      "property": "Keccak SHAKE expansion and hashing",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7"
+    },
+    {
+      "subject": "ML-KEM",
+      "upstream": "Utilities",
+      "property": "Memory and integer arithmetic",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7"
+    },
+    {
+      "subject": "ML-KEM",
+      "upstream": "SecureRandom",
+      "property": "Production random callback and entropy service",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7"
+    },
+    {
+      "subject": "ML-DSA",
+      "upstream": "SHAKE",
+      "property": "Keccak SHAKE expansion and hashing",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa"
+    },
+    {
+      "subject": "ML-DSA",
+      "upstream": "Utilities",
+      "property": "Memory and integer arithmetic",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa"
+    },
+    {
+      "subject": "ML-DSA",
+      "upstream": "SecureRandom",
+      "property": "Production random callback and entropy service",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa"
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",

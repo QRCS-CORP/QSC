@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLDSA-CBMC-CONTROL-001",
+  "subject_id": "ML-DSA",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "observations": [
+    {
+      "discipline": "cbmc",
+      "observation": {
+        "id": "QSA-MLDSA-CBMC-CONTROL-001",
+        "entry": "qsa_cbmc_positive",
+        "expected": "counterexample",
+        "status": "control_qualified",
+        "exit_code": 10,
+        "log": "QSA-MLDSA-CBMC-CONTROL-001.log",
+        "unwind": 260,
+        "unwindset": {},
+        "property_count": 7658,
+        "successful_properties": 7657,
+        "failed_properties": 1,
+        "other_properties": 0,
+        "tool_status": [
+          "FAILURE"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17044885881,
+        "run_id": 49895574647,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-cbmc-49895574647-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044885881.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044885881.zip",
+        "member": "qsa08a-formal/results.json"
+      },
+      "raw_result": "Components/ML-DSA/Results/Executions/17044885881/qsa08a-formal/results.json"
+    }
+  ]
+}

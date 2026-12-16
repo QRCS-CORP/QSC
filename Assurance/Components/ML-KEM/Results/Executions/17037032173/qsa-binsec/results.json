@@ -1,0 +1,350 @@
+{
+  "schema_version": "0.1",
+  "component": "QSA-07A",
+  "engine": "binsec",
+  "engine_version_requested": "0.11.3",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+  "workflow_run_id": "49875717339",
+  "workflow_run_attempt": "1",
+  "timestamp": "2026-12-16T18:53:17.429536+00:00",
+  "environment": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "backend": "scalar",
+  "defines": [
+    "NDEBUG"
+  ],
+  "harness_sha256": "913d5305c4d3ec935f58b8c378dce7b8cf68f38fa39e437e8a8670dc95fbc571",
+  "status": "selected_verified",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "protected-source-check.log",
+      "stderr": "protected-source-check.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.002
+    },
+    {
+      "argv": [
+        "binsec",
+        "-version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binsec-version.log",
+      "stderr": "binsec-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008
+    },
+    {
+      "argv": [
+        "z3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "z3-version.log",
+      "stderr": "z3-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gcc-version.log",
+      "stderr": "gcc-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.001
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-march=x86-64",
+        "-mtune=generic",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-mno-aes",
+        "-fno-tree-vectorize",
+        "-fno-pie",
+        "-no-pie",
+        "-static",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-DNDEBUG",
+        "/home/runner/work/QSC/QSC/Assurance/Components/ML-KEM/Extended/polynomial_contract.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-build.log",
+      "stderr": "binary-build.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 1.317
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "-w",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "binary-disassembly.log",
+      "stderr": "binary-disassembly.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.114
+    },
+    {
+      "argv": [
+        "readelf",
+        "-rW",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-relocations.log",
+      "stderr": "runtime-relocations.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.071
+    },
+    {
+      "argv": [
+        "nm",
+        "-S",
+        "--defined-only",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-symbols.log",
+      "stderr": "runtime-symbols.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032
+    },
+    {
+      "argv": [
+        "gdb",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "gdb-version.log",
+      "stderr": "gdb-version.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.164
+    },
+    {
+      "argv": [
+        "gdb",
+        "--batch",
+        "--nx",
+        "--quiet",
+        "-ex",
+        "set disable-randomization off",
+        "-ex",
+        "set environment GLIBC_TUNABLES glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+        "-ex",
+        "start",
+        "-ex",
+        "source /home/runner/work/_temp/qsa-binsec/runtime-capture.py",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "runtime-capture.log",
+      "stderr": "runtime-capture.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSA-MLKEM-BINSEC-CONTROL-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSA-MLKEM-BINSEC-CONTROL-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-001.log",
+      "stderr": "QSA-MLKEM-BINSEC-CONTROL-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSA-MLKEM-BINSEC-CONTROL-002.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSA-MLKEM-BINSEC-CONTROL-002.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-002.log",
+      "stderr": "QSA-MLKEM-BINSEC-CONTROL-002.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    },
+    {
+      "argv": [
+        "binsec",
+        "-sse",
+        "-checkct",
+        "-smt-solver",
+        "bitwuzla:native",
+        "-sse-depth",
+        "1000000",
+        "-sse-timeout",
+        "600",
+        "-sse-script",
+        "/home/runner/work/_temp/qsa-binsec/QSA-MLKEM-BINSEC-001.ini",
+        "-checkct-stats-file",
+        "/home/runner/work/_temp/qsa-binsec/QSA-MLKEM-BINSEC-001.toml",
+        "/home/runner/work/_temp/qsa-binsec/ct-verification"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa-binsec",
+      "log": "QSA-MLKEM-BINSEC-001.log",
+      "stderr": "QSA-MLKEM-BINSEC-001.stderr",
+      "exit_code": 0,
+      "elapsed_seconds": 0.064
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-MLKEM-BINSEC-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-CONTROL-001.ini",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-001.log",
+      "stats": "QSA-MLKEM-BINSEC-CONTROL-001.toml"
+    },
+    {
+      "id": "QSA-MLKEM-BINSEC-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-CONTROL-002.ini",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-002.log",
+      "stats": "QSA-MLKEM-BINSEC-CONTROL-002.toml"
+    },
+    {
+      "id": "QSA-MLKEM-BINSEC-001",
+      "entry": "qsa_ct_encoding",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-001.ini",
+      "log": "QSA-MLKEM-BINSEC-001.log",
+      "stats": "QSA-MLKEM-BINSEC-001.toml"
+    }
+  ],
+  "registered_targets": [
+    "QSA-MLKEM-BINSEC-001",
+    "QSA-MLKEM-BINSEC-002"
+  ],
+  "selected_targets": [
+    "QSA-MLKEM-BINSEC-001"
+  ],
+  "selection_scope": "subset",
+  "source_sha256": {
+    "sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6"
+  },
+  "binary_sha256": "721c1bf5e821910556be28e46657a9de83d270ec4b0f3f4ff73add240466e4da",
+  "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification.",
+  "runtime_dispatch": {
+    "configuration": "glibc.cpu.hwcaps=-AVX512F,-AVX512VL,-AVX512BW,-AVX,-AVX2,-ERMS,-FSRM,-RTM",
+    "capture": "runtime-dispatch.json",
+    "captured_dispatch_slots": 22,
+    "captured_public_scalars": 9
+  },
+  "x86_64_abi": {
+    "fs_base": "0x0000600000000000",
+    "stack_guard_offset": "0x28",
+    "public_stack_guard": "0x7bd24f369ac81500",
+    "direction_flag": 0,
+    "scope": "Concrete synthetic thread-local storage disjoint from static ELF and modeled stack; same public guard for both relational executions; SysV ABI direction flag clear"
+  },
+  "target_workers": 1,
+  "controls_qualified": true,
+  "artifacts": {
+    "QSA-MLKEM-BINSEC-001.ini": "fb86a0eba62bcac26d74bd9e28f04c7783f077746c52dceaf1bdd6877f245da3",
+    "QSA-MLKEM-BINSEC-001.log": "138a61ddec96313d10204aade82e7d32e1e413e116593c8a4b365cd32712ecf3",
+    "QSA-MLKEM-BINSEC-001.result.json": "114559f38e9e2632e0c499c82c564e7cc53306cf76ae76e1dd7554f3dd88c8ab",
+    "QSA-MLKEM-BINSEC-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-MLKEM-BINSEC-001.toml": "2dd76351dff4e9b95619063a113b3dbd2cfde3d58edc4056795e6ada2a27a557",
+    "QSA-MLKEM-BINSEC-CONTROL-001.ini": "9969c73a52c4642dc9dec30f9219f1184eed43404186301c65508c0989b9a04b",
+    "QSA-MLKEM-BINSEC-CONTROL-001.log": "431ed11c856872d4291d9de5dfefe739b0230abb5788d1722a8c35eb91c82176",
+    "QSA-MLKEM-BINSEC-CONTROL-001.result.json": "d8936a3fdbb4c0d4417cbd2fbfaf1e607e51865c4d100f1a9fe7d944f91ebd4f",
+    "QSA-MLKEM-BINSEC-CONTROL-001.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-MLKEM-BINSEC-CONTROL-001.toml": "f0df6a2853c91469fd7f424c2eb404b5dbbd7438452a06e9c226904c8f5ac569",
+    "QSA-MLKEM-BINSEC-CONTROL-002.ini": "e6e6bf293f5ea6369a9224b17b59b6feb737f23a39c08d84aaf869907aaad4f4",
+    "QSA-MLKEM-BINSEC-CONTROL-002.log": "17900ffebaf6330278e6d038256e1826ca7720816911ee9183eb03ce9d911c74",
+    "QSA-MLKEM-BINSEC-CONTROL-002.result.json": "c8007b37216fcac150f45a209d7e725c0005587e54bb27e84eb25ce98466e9bb",
+    "QSA-MLKEM-BINSEC-CONTROL-002.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QSA-MLKEM-BINSEC-CONTROL-002.toml": "edaa19ddca5a439eb70a7fbf3b82337293e54c20f640243ca83afc058344927b",
+    "binary-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binary-disassembly.log": "caa05e8389724d002074026e89ea1534cb5d430aa7e8ef1674597c323179a5a6",
+    "binary-disassembly.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binsec-version.log": "273c9ad1a47c7dac068b49cb62d30efff13ef5a7a7412f3c3ddb102d4c269b93",
+    "binsec-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ct-verification": "721c1bf5e821910556be28e46657a9de83d270ec4b0f3f4ff73add240466e4da",
+    "gcc-version.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "gcc-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gdb-version.log": "ba629d43b60066f7f75fa61fd28746eabedfd1527ba5f40516d4057243583846",
+    "gdb-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "protected-source-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-capture.log": "d120a1b90a1cea6d6f1540125d887d59dc2055bcded3026351c5d98de26fa123",
+    "runtime-capture.py": "13d4bb67382448f43b2a69b873059b516140cf26b131a8e6db4a1331b6a694e7",
+    "runtime-capture.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-dispatch.json": "ae6e11fc3d5994316137fb32a0fe8d877f9fce471364f1c169d85e0fac6f5d78",
+    "runtime-relocations.log": "ea779e991f9ce9ab0d7acabd66125611f66b62eec9b65a977910e139840c2bac",
+    "runtime-relocations.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-symbols.log": "a6f8c667815e8351a41c7fc28f2508c5148d2d8bf08764238dd079ad3985706b",
+    "runtime-symbols.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "z3-version.log": "703d116fa674f2212151f3253e1325e3f94564d83e39b1870430a4df254bf5bd",
+    "z3-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

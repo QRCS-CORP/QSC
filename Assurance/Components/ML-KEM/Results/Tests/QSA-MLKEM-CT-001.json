@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-CT-001",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLKEM-CT-001",
+        "name": "encode-pack",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          319106,
+          318290
+        ],
+        "max_abs_t": 1.0512370376996398,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "encode-pack.bin"
+      },
+      "provenance": {
+        "artifact_id": 17034524368,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-timing-clang-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17034524368/results.json"
+    },
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLKEM-CT-001",
+        "name": "encode-pack",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          515414,
+          514355
+        ],
+        "max_abs_t": 1.0402928834823042,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "encode-pack.bin"
+      },
+      "provenance": {
+        "artifact_id": 17035167950,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-timing-gcc-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17035167950/results.json"
+    },
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLKEM-CT-001",
+        "name": "encode-pack",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          268884,
+          268470
+        ],
+        "max_abs_t": 2.002424203262216,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "encode-pack.bin"
+      },
+      "provenance": {
+        "artifact_id": 17037771474,
+        "run_id": 49878405660,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+        "profile": "qsa07a-timing-clang-scalar-49878405660-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17037771474/results.json"
+    }
+  ]
+}

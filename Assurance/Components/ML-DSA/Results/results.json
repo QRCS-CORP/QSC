@@ -1,0 +1,1216 @@
+{
+  "schema_version": "1.0",
+  "component": "ML-DSA",
+  "campaign": "QSA-08A",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+  "status": "scoped_evidence_integrated_final_acceptance_held",
+  "summary": {
+    "internal_manifest_entries_verified": 2228,
+    "archive_members_hashed": 2279,
+    "native_functional_groups": 960,
+    "native_functional_cases": 17040,
+    "sanitizer_groups": 384,
+    "static_warnings": 0,
+    "independent_reference_case_executions": 852,
+    "independent_reference_distinct_cases": 210,
+    "timing_controls": 4,
+    "timing_target_observations": 4,
+    "timing_target_samples": 4199076,
+    "fuzz_invocations": 20000,
+    "supplemental_performance_groups": 6,
+    "supplemental_performance_operations": 2304,
+    "cbmc_control_qualified": 2,
+    "cbmc_verified": 2,
+    "binsec_control_qualified": 2,
+    "binsec_verified": 1,
+    "successful_jobs": 29,
+    "workflows": 3,
+    "original_archives": 29,
+    "native_profiles": 20,
+    "stable_test_ids": 32,
+    "indexed_observations": 1000
+  },
+  "runs": [
+    {
+      "id": 49895574483,
+      "name": "QSA-08A ML-DSA Native Qualification",
+      "conclusion": "success",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 153767806666,
+          "name": "preflight",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:13Z",
+          "completed_at": "2026-12-16T20:21:18Z"
+        },
+        {
+          "id": 153768652284,
+          "name": "gcc-avx512-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:21Z",
+          "completed_at": "2026-12-16T20:23:30Z"
+        },
+        {
+          "id": 153768652329,
+          "name": "gcc-scalar-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:20Z",
+          "completed_at": "2026-12-16T20:23:02Z"
+        },
+        {
+          "id": 153768652338,
+          "name": "gcc-avx2-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:20Z",
+          "completed_at": "2026-12-16T20:23:21Z"
+        },
+        {
+          "id": 153768652339,
+          "name": "clang-avx2-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:20Z",
+          "completed_at": "2026-12-16T20:23:25Z"
+        },
+        {
+          "id": 153768652347,
+          "name": "msvc-scalar-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:20Z",
+          "completed_at": "2026-12-16T20:22:51Z"
+        },
+        {
+          "id": 153768652372,
+          "name": "clang-avx2-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:22:53Z",
+          "completed_at": "2026-12-16T20:25:05Z"
+        },
+        {
+          "id": 153768652381,
+          "name": "gcc-avx2-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:22Z",
+          "completed_at": "2026-12-16T20:23:49Z"
+        },
+        {
+          "id": 153768652390,
+          "name": "msvc-avx2-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:20Z",
+          "completed_at": "2026-12-16T20:22:54Z"
+        },
+        {
+          "id": 153768652397,
+          "name": "msvc-avx2-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:23:06Z",
+          "completed_at": "2026-12-16T20:24:43Z"
+        },
+        {
+          "id": 153768652410,
+          "name": "clang-scalar-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:20Z",
+          "completed_at": "2026-12-16T20:23:49Z"
+        },
+        {
+          "id": 153768652428,
+          "name": "gcc-scalar-coverage",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:23:23Z",
+          "completed_at": "2026-12-16T20:24:44Z"
+        },
+        {
+          "id": 153768652429,
+          "name": "gcc-arm-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:23Z",
+          "completed_at": "2026-12-16T20:23:05Z"
+        },
+        {
+          "id": 153768652431,
+          "name": "msvc-scalar-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:23:04Z",
+          "completed_at": "2026-12-16T20:24:30Z"
+        },
+        {
+          "id": 153768652436,
+          "name": "gcc-arm-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:22:59Z",
+          "completed_at": "2026-12-16T20:25:07Z"
+        },
+        {
+          "id": 153768652461,
+          "name": "gcc-scalar-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:21Z",
+          "completed_at": "2026-12-16T20:22:57Z"
+        },
+        {
+          "id": 153768652478,
+          "name": "clang-scalar-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:22:43Z",
+          "completed_at": "2026-12-16T20:24:08Z"
+        },
+        {
+          "id": 153768652479,
+          "name": "apple-clang-arm-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:22Z",
+          "completed_at": "2026-12-16T20:22:41Z"
+        },
+        {
+          "id": 153768652527,
+          "name": "clang-avx512-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:21:21Z",
+          "completed_at": "2026-12-16T20:24:06Z"
+        },
+        {
+          "id": 153768652543,
+          "name": "gcc-scalar-static",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:23:27Z",
+          "completed_at": "2026-12-16T20:26:13Z"
+        },
+        {
+          "id": 153768652780,
+          "name": "apple-clang-arm-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:23:00Z",
+          "completed_at": "2026-12-16T20:24:42Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17046530084,
+          "name": "qsa08a-gcc-arm-sanitizer-49895574483-1",
+          "size_in_bytes": 11326707,
+          "digest": "sha256:c34679e5fa9f5e569e3b6b8e3de242da4b0986d772970290d7704d92b456475d",
+          "expired": false
+        },
+        {
+          "id": 17046380259,
+          "name": "qsa08a-gcc-avx2-sanitizer-49895574483-1",
+          "size_in_bytes": 12435175,
+          "digest": "sha256:d1a3fc94df9b645314cf6aa2d06db2a0757f4439503cbae04155a8ab28f27828",
+          "expired": false
+        },
+        {
+          "id": 17046350212,
+          "name": "qsa08a-clang-avx512-release-49895574483-1",
+          "size_in_bytes": 11874566,
+          "digest": "sha256:01c4a4c18e8e6338efb212b07ad3e75d52b4f4adede4574c51124aad226c266b",
+          "expired": false
+        },
+        {
+          "id": 17046195374,
+          "name": "qsa08a-clang-scalar-sanitizer-49895574483-1",
+          "size_in_bytes": 13530921,
+          "digest": "sha256:fd2e7a97742590439bfff87bf8b9314737480ce55c9aa2b66cdde1274360c06b",
+          "expired": false
+        },
+        {
+          "id": 17045890534,
+          "name": "qsa08a-apple-clang-arm-release-49895574483-1",
+          "size_in_bytes": 10335326,
+          "digest": "sha256:e39972385b032c3a71772aa86092e8cf3074c43337a0b254b945eda2ab558765",
+          "expired": false
+        },
+        {
+          "id": 17045646761,
+          "name": "qsa08a-clang-scalar-release-49895574483-1",
+          "size_in_bytes": 10658726,
+          "digest": "sha256:ca905a0a8f119dd14209abd3c5584efdd1d965bb1f0c57f84f311f6b81be32c7",
+          "expired": false
+        },
+        {
+          "id": 17045600818,
+          "name": "qsa08a-gcc-scalar-sanitizer-49895574483-1",
+          "size_in_bytes": 11030621,
+          "digest": "sha256:113040149938bb4a3051c2cec79c8e9139258010c08cd44593fdfb1c68b46052",
+          "expired": false
+        },
+        {
+          "id": 17045492186,
+          "name": "qsa08a-msvc-scalar-sanitizer-49895574483-1",
+          "size_in_bytes": 17378106,
+          "digest": "sha256:755d10d849ca3cff6e8443a0c5bd4e49f903ad46336ef62fff93e5dd5ea8f467",
+          "expired": false
+        },
+        {
+          "id": 17045461535,
+          "name": "qsa08a-gcc-scalar-release-49895574483-1",
+          "size_in_bytes": 10554621,
+          "digest": "sha256:5d2ba52f42d82914a9871cf3481c68ae8c83a15dc23e88ec8186ca1c3b39c999",
+          "expired": false
+        },
+        {
+          "id": 17045412730,
+          "name": "qsa08a-gcc-scalar-static-49895574483-1",
+          "size_in_bytes": 9838459,
+          "digest": "sha256:1c813f860fe4cfdb530ec6a06f4107b488e9e3b93e4b7289a37028370a6262dc",
+          "expired": false
+        },
+        {
+          "id": 17045202280,
+          "name": "qsa08a-clang-avx2-sanitizer-49895574483-1",
+          "size_in_bytes": 14229202,
+          "digest": "sha256:de75cc5f2113fc4eda7372a61bae62428edf28e89a36e91705a4f2db7ea1b469",
+          "expired": false
+        },
+        {
+          "id": 17045187176,
+          "name": "qsa08a-apple-clang-arm-sanitizer-49895574483-1",
+          "size_in_bytes": 9806256,
+          "digest": "sha256:c3057f043324a04108dfdd46107e2c2275992bcef6cf35d6d81fc45357f1f5a1",
+          "expired": false
+        },
+        {
+          "id": 17045156239,
+          "name": "qsa08a-gcc-arm-release-49895574483-1",
+          "size_in_bytes": 10374744,
+          "digest": "sha256:477586fff76848deb278c4fd055f3d534c1500665577ea8a3376292583c49a8a",
+          "expired": false
+        },
+        {
+          "id": 17045105930,
+          "name": "qsa08a-msvc-scalar-release-49895574483-1",
+          "size_in_bytes": 18221175,
+          "digest": "sha256:95d4300751f181fef4fb760bf3b1086bca1bba5aeca51c5f72f5bf0d52e1837a",
+          "expired": false
+        },
+        {
+          "id": 17045047307,
+          "name": "qsa08a-preflight-49895574483-1",
+          "size_in_bytes": 8169146,
+          "digest": "sha256:1af2b3894b0183975d6912aed7272ca227dd0f44319e4864e1c349e01da68ef6",
+          "expired": false
+        },
+        {
+          "id": 17044673629,
+          "name": "qsa08a-msvc-avx2-sanitizer-49895574483-1",
+          "size_in_bytes": 17588317,
+          "digest": "sha256:1bafa850feebed7e3ca3cf187fe88dcf65b2b6345661416ffef8f89fa776577c",
+          "expired": false
+        },
+        {
+          "id": 17044208585,
+          "name": "qsa08a-gcc-scalar-coverage-49895574483-1",
+          "size_in_bytes": 10444346,
+          "digest": "sha256:a363725d47ef25e5afea6b7f76c19881746ef12b1a418beef4ed048cca973b94",
+          "expired": false
+        },
+        {
+          "id": 17043759955,
+          "name": "qsa08a-gcc-avx512-release-49895574483-1",
+          "size_in_bytes": 11619085,
+          "digest": "sha256:8039c073dd10c50542f4cfa7c98015264c5ca27196dfed356ea9a678fd31be30",
+          "expired": false
+        },
+        {
+          "id": 17043749913,
+          "name": "qsa08a-clang-avx2-release-49895574483-1",
+          "size_in_bytes": 11450111,
+          "digest": "sha256:0bfdbe7921cbb62995fa5067e3dcc210362f097457bc393e777ace6e8ca1cfbf",
+          "expired": false
+        },
+        {
+          "id": 17042744470,
+          "name": "qsa08a-msvc-avx2-release-49895574483-1",
+          "size_in_bytes": 18470332,
+          "digest": "sha256:f41d1ae0da0f64b615fe763ece4fe92e15481b38e85a33b2c503541eeaacccc7",
+          "expired": false
+        },
+        {
+          "id": 17042514854,
+          "name": "qsa08a-gcc-avx2-release-49895574483-1",
+          "size_in_bytes": 11442126,
+          "digest": "sha256:157401860e173615070ccbe525e2e4235b8ab0fd0866d59b2be2bed5bbfe4e5f",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 49895574453,
+      "name": "QSA-08A ML-DSA Independent Reference",
+      "conclusion": "success",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 153767806509,
+          "name": "GCC avx2 Reference Correspondence",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:13Z",
+          "completed_at": "2026-12-16T20:21:19Z"
+        },
+        {
+          "id": 153767807069,
+          "name": "GCC scalar Reference Correspondence",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:13Z",
+          "completed_at": "2026-12-16T20:21:10Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17046120043,
+          "name": "qsa08a-reference-scalar-49895574453-1",
+          "size_in_bytes": 8081562,
+          "digest": "sha256:8d84c665dacb6ce43a745563a600efbf94e1fd53819385dbe21604bcf73664a6",
+          "expired": false
+        },
+        {
+          "id": 17045615546,
+          "name": "qsa08a-reference-avx2-49895574453-1",
+          "size_in_bytes": 8256325,
+          "digest": "sha256:014dd1d3c1a8b3976c9fcb85626c2beafded7961d0c8190daa1d276f79642fca",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 49895574647,
+      "name": "QSA-08A ML-DSA Implementation Analysis",
+      "conclusion": "success",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "attempt": 2,
+      "jobs": [
+        {
+          "id": 153776622901,
+          "name": "Dudect gcc scalar polynomial representation",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:32:00Z",
+          "completed_at": "2026-12-16T20:33:17Z"
+        },
+        {
+          "id": 153776624917,
+          "name": "scalar Public Fixture Analysis",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:14Z",
+          "completed_at": "2026-12-16T20:22:37Z"
+        },
+        {
+          "id": 153776690124,
+          "name": "Dudect clang scalar polynomial representation",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:13Z",
+          "completed_at": "2026-12-16T20:21:19Z"
+        },
+        {
+          "id": 153776709255,
+          "name": "CBMC bounded polynomial contracts",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:14Z",
+          "completed_at": "2026-12-16T20:21:19Z"
+        },
+        {
+          "id": 153776717022,
+          "name": "avx2 Public Fixture Analysis",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:14Z",
+          "completed_at": "2026-12-16T20:22:49Z"
+        },
+        {
+          "id": 153776750997,
+          "name": "BINSEC QSA-MLDSA-BINSEC-001",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:20:14Z",
+          "completed_at": "2026-12-16T20:30:54Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17045638189,
+          "name": "qsa08a-binsec-QSA-MLDSA-BINSEC-001-49895574647-1",
+          "size_in_bytes": 1971049,
+          "digest": "sha256:b18cda78895dddd8d8c4585a4aa2d01bc375419cfa2ef5bd3f2b378da0ad0971",
+          "expired": false
+        },
+        {
+          "id": 17045486489,
+          "name": "qsa08a-public-fixtures-scalar-49895574647-1",
+          "size_in_bytes": 1281240,
+          "digest": "sha256:ad4443053e53913c7f277d21c7c8f4a623c4e676dbd278ff767578f875acd602",
+          "expired": false
+        },
+        {
+          "id": 17044885881,
+          "name": "qsa08a-cbmc-49895574647-1",
+          "size_in_bytes": 698045,
+          "digest": "sha256:09a1e4ada36e82590a9f207ddab60a67083af5497c7bebcee76dcddd0fccce82",
+          "expired": false
+        },
+        {
+          "id": 17044678198,
+          "name": "qsa08a-public-fixtures-avx2-49895574647-1",
+          "size_in_bytes": 1454851,
+          "digest": "sha256:baa50fbdb917d85fbe698386d73144fe94c28d9769e56e57942f5bd703d8fd6b",
+          "expired": false
+        },
+        {
+          "id": 17044647586,
+          "name": "qsa08a-timing-gcc-49895574647-2",
+          "size_in_bytes": 1626386,
+          "digest": "sha256:2c89c1966839eb14b62f6562b85c246bbd4c1d8ee3082e344e84425989e156db",
+          "expired": false
+        },
+        {
+          "id": 17044617575,
+          "name": "qsa08a-timing-clang-49895574647-1",
+          "size_in_bytes": 2489952,
+          "digest": "sha256:a891b1517eb9220d104248f1378d5eb060b3dafa49e077da557cca3b29a6f271",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "artifact_id": 17042514854,
+      "compiler": "gcc",
+      "backend": "avx2",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "avx2",
+        "deterministic-selected-44": "avx2",
+        "deterministic-selected-65": "avx2",
+        "deterministic-selected-87": "avx2",
+        "hedged-qualified": "avx2",
+        "hedged-selected-44": "avx2",
+        "hedged-selected-65": "avx2",
+        "hedged-selected-87": "avx2"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17042514854/results.json"
+    },
+    {
+      "artifact_id": 17042744470,
+      "compiler": "msvc",
+      "backend": "avx2",
+      "profile": "release",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-DSA/Results/Executions/17042744470/results.json"
+    },
+    {
+      "artifact_id": 17043749913,
+      "compiler": "clang",
+      "backend": "avx2",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "avx2",
+        "deterministic-selected-44": "avx2",
+        "deterministic-selected-65": "avx2",
+        "deterministic-selected-87": "avx2",
+        "hedged-qualified": "avx2",
+        "hedged-selected-44": "avx2",
+        "hedged-selected-65": "avx2",
+        "hedged-selected-87": "avx2"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17043749913/results.json"
+    },
+    {
+      "artifact_id": 17043759955,
+      "compiler": "gcc",
+      "backend": "avx512",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "avx2",
+        "deterministic-selected-44": "avx2",
+        "deterministic-selected-65": "avx2",
+        "deterministic-selected-87": "avx2",
+        "hedged-qualified": "avx2",
+        "hedged-selected-44": "avx2",
+        "hedged-selected-65": "avx2",
+        "hedged-selected-87": "avx2"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17043759955/results.json"
+    },
+    {
+      "artifact_id": 17044208585,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "coverage",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17044208585/results.json"
+    },
+    {
+      "artifact_id": 17044673629,
+      "compiler": "msvc",
+      "backend": "avx2",
+      "profile": "sanitizer",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-DSA/Results/Executions/17044673629/results.json"
+    },
+    {
+      "artifact_id": 17045105930,
+      "compiler": "msvc",
+      "backend": "scalar",
+      "profile": "release",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-DSA/Results/Executions/17045105930/results.json"
+    },
+    {
+      "artifact_id": 17045156239,
+      "compiler": "gcc",
+      "backend": "arm",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045156239/results.json"
+    },
+    {
+      "artifact_id": 17045187176,
+      "compiler": "apple-clang",
+      "backend": "arm",
+      "profile": "sanitizer",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045187176/results.json"
+    },
+    {
+      "artifact_id": 17045202280,
+      "compiler": "clang",
+      "backend": "avx2",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "avx2",
+        "deterministic-selected-44": "avx2",
+        "deterministic-selected-65": "avx2",
+        "deterministic-selected-87": "avx2",
+        "hedged-qualified": "avx2",
+        "hedged-selected-44": "avx2",
+        "hedged-selected-65": "avx2",
+        "hedged-selected-87": "avx2"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045202280/results.json"
+    },
+    {
+      "artifact_id": 17045412730,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "static",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045412730/results.json"
+    },
+    {
+      "artifact_id": 17045461535,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045461535/results.json"
+    },
+    {
+      "artifact_id": 17045492186,
+      "compiler": "msvc",
+      "backend": "scalar",
+      "profile": "sanitizer",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-DSA/Results/Executions/17045492186/results.json"
+    },
+    {
+      "artifact_id": 17045600818,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045600818/results.json"
+    },
+    {
+      "artifact_id": 17045646761,
+      "compiler": "clang",
+      "backend": "scalar",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045646761/results.json"
+    },
+    {
+      "artifact_id": 17045890534,
+      "compiler": "apple-clang",
+      "backend": "arm",
+      "profile": "release",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17045890534/results.json"
+    },
+    {
+      "artifact_id": 17046195374,
+      "compiler": "clang",
+      "backend": "scalar",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17046195374/results.json"
+    },
+    {
+      "artifact_id": 17046350212,
+      "compiler": "clang",
+      "backend": "avx512",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "avx2",
+        "deterministic-selected-44": "avx2",
+        "deterministic-selected-65": "avx2",
+        "deterministic-selected-87": "avx2",
+        "hedged-qualified": "avx2",
+        "hedged-selected-44": "avx2",
+        "hedged-selected-65": "avx2",
+        "hedged-selected-87": "avx2"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17046350212/results.json"
+    },
+    {
+      "artifact_id": 17046380259,
+      "compiler": "gcc",
+      "backend": "avx2",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "deterministic-qualified": "avx2",
+        "deterministic-selected-44": "avx2",
+        "deterministic-selected-65": "avx2",
+        "deterministic-selected-87": "avx2",
+        "hedged-qualified": "avx2",
+        "hedged-selected-44": "avx2",
+        "hedged-selected-65": "avx2",
+        "hedged-selected-87": "avx2"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17046380259/results.json"
+    },
+    {
+      "artifact_id": 17046530084,
+      "compiler": "gcc",
+      "backend": "arm",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "compiled_backends": {
+        "deterministic-qualified": "reference",
+        "deterministic-selected-44": "reference",
+        "deterministic-selected-65": "reference",
+        "deterministic-selected-87": "reference",
+        "hedged-qualified": "reference",
+        "hedged-selected-44": "reference",
+        "hedged-selected-65": "reference",
+        "hedged-selected-87": "reference"
+      },
+      "result": "Components/ML-DSA/Results/Executions/17046530084/results.json"
+    }
+  ],
+  "timing": [
+    {
+      "artifact_id": 17044617575,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-clang-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044617575.zip",
+      "id": "QSA-MLDSA-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25066,
+        24923
+      ],
+      "selected_statistic_class_counts": [
+        21176,
+        20900
+      ],
+      "max_abs_t": 86.98160213673873,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044617575,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-clang-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044617575.zip",
+      "id": "QSA-MLDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        418720,
+        418340
+      ],
+      "max_abs_t": 1.890456699759265,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044617575,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-clang-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044617575.zip",
+      "id": "QSA-MLDSA-CT-001",
+      "name": "eta-pack",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        514774,
+        515121
+      ],
+      "max_abs_t": 2.109765158699075,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "eta-pack.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044617575,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-clang-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044617575.zip",
+      "id": "QSA-MLDSA-CT-002",
+      "name": "eta-roundtrip",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        494099,
+        494247
+      ],
+      "max_abs_t": 2.040083573216099,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "eta-roundtrip.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044647586,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-gcc-49895574647-2",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044647586.zip",
+      "id": "QSA-MLDSA-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25066,
+        24923
+      ],
+      "selected_statistic_class_counts": [
+        24665,
+        23662
+      ],
+      "max_abs_t": 464.3578018420025,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044647586,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-gcc-49895574647-2",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044647586.zip",
+      "id": "QSA-MLDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        524774,
+        524995
+      ],
+      "max_abs_t": 2.2759428181611496,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044647586,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-gcc-49895574647-2",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044647586.zip",
+      "id": "QSA-MLDSA-CT-001",
+      "name": "eta-pack",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        374090,
+        374310
+      ],
+      "max_abs_t": 2.1028106311017454,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "eta-pack.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17044647586,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-timing-gcc-49895574647-2",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044647586.zip",
+      "id": "QSA-MLDSA-CT-002",
+      "name": "eta-roundtrip",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        523488,
+        523665
+      ],
+      "max_abs_t": 1.3718408759353644,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "eta-roundtrip.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    }
+  ],
+  "formal": [
+    {
+      "artifact_id": 17044885881,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-cbmc-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044885881.zip",
+      "id": "QSA-MLDSA-CBMC-CONTROL-001",
+      "entry": "qsa_cbmc_positive",
+      "expected": "counterexample",
+      "status": "control_qualified",
+      "exit_code": 10,
+      "log": "QSA-MLDSA-CBMC-CONTROL-001.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 7658,
+      "successful_properties": 7657,
+      "failed_properties": 1,
+      "other_properties": 0,
+      "tool_status": [
+        "FAILURE"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Default ML-DSA-87 scalar eta and t1 packing with repeated symbolic groups, exact output dimensions."
+    },
+    {
+      "artifact_id": 17044885881,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-cbmc-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044885881.zip",
+      "id": "QSA-MLDSA-CBMC-CONTROL-002",
+      "entry": "qsa_cbmc_negative",
+      "expected": "verified",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "log": "QSA-MLDSA-CBMC-CONTROL-002.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 7658,
+      "successful_properties": 7658,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Default ML-DSA-87 scalar eta and t1 packing with repeated symbolic groups, exact output dimensions."
+    },
+    {
+      "artifact_id": 17044885881,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-cbmc-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044885881.zip",
+      "id": "QSA-MLDSA-CBMC-001",
+      "entry": "qsa_cbmc_eta",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSA-MLDSA-CBMC-001.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 7658,
+      "successful_properties": 7658,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Default ML-DSA-87 scalar eta and t1 packing with repeated symbolic groups, exact output dimensions."
+    },
+    {
+      "artifact_id": 17044885881,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-cbmc-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044885881.zip",
+      "id": "QSA-MLDSA-CBMC-002",
+      "entry": "qsa_cbmc_t1",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSA-MLDSA-CBMC-002.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 7658,
+      "successful_properties": 7658,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Default ML-DSA-87 scalar eta and t1 packing with repeated symbolic groups, exact output dimensions."
+    },
+    {
+      "artifact_id": 17045638189,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-binsec-QSA-MLDSA-BINSEC-001-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045638189.zip",
+      "id": "QSA-MLDSA-BINSEC-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLDSA-BINSEC-CONTROL-001.ini",
+      "log": "QSA-MLDSA-BINSEC-CONTROL-001.log",
+      "stats": "QSA-MLDSA-BINSEC-CONTROL-001.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated default ML-DSA-87 scalar GCC executable; eta codec composition and synthetic input mapping only; no full signing claim."
+    },
+    {
+      "artifact_id": 17045638189,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-binsec-QSA-MLDSA-BINSEC-001-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045638189.zip",
+      "id": "QSA-MLDSA-BINSEC-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLDSA-BINSEC-CONTROL-002.ini",
+      "log": "QSA-MLDSA-BINSEC-CONTROL-002.log",
+      "stats": "QSA-MLDSA-BINSEC-CONTROL-002.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated default ML-DSA-87 scalar GCC executable; eta codec composition and synthetic input mapping only; no full signing claim."
+    },
+    {
+      "artifact_id": 17045638189,
+      "run_id": 49895574647,
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+      "profile": "qsa08a-binsec-QSA-MLDSA-BINSEC-001-49895574647-1",
+      "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045638189.zip",
+      "id": "QSA-MLDSA-BINSEC-001",
+      "entry": "qsa_ct_eta",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSA-MLDSA-BINSEC-001.ini",
+      "log": "QSA-MLDSA-BINSEC-001.log",
+      "stats": "QSA-MLDSA-BINSEC-001.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated default ML-DSA-87 scalar GCC executable; eta codec composition and synthetic input mapping only; no full signing claim."
+    }
+  ],
+  "test_index": {
+    "QSA-MLDSA-44-ACVP-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-44-ACVP-001.json",
+    "QSA-MLDSA-44-ACVP-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-44-ACVP-002.json",
+    "QSA-MLDSA-44-ACVP-003": "Components/ML-DSA/Results/Tests/QSA-MLDSA-44-ACVP-003.json",
+    "QSA-MLDSA-44-FUNC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-44-FUNC-001.json",
+    "QSA-MLDSA-44-PERF-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-44-PERF-001.json",
+    "QSA-MLDSA-65-ACVP-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-65-ACVP-001.json",
+    "QSA-MLDSA-65-ACVP-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-65-ACVP-002.json",
+    "QSA-MLDSA-65-ACVP-003": "Components/ML-DSA/Results/Tests/QSA-MLDSA-65-ACVP-003.json",
+    "QSA-MLDSA-65-FUNC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-65-FUNC-001.json",
+    "QSA-MLDSA-65-PERF-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-65-PERF-001.json",
+    "QSA-MLDSA-87-ACVP-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-87-ACVP-001.json",
+    "QSA-MLDSA-87-ACVP-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-87-ACVP-002.json",
+    "QSA-MLDSA-87-ACVP-003": "Components/ML-DSA/Results/Tests/QSA-MLDSA-87-ACVP-003.json",
+    "QSA-MLDSA-87-FUNC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-87-FUNC-001.json",
+    "QSA-MLDSA-87-PERF-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-87-PERF-001.json",
+    "QSA-MLDSA-BINARY-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINARY-001.json",
+    "QSA-MLDSA-BINSEC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-001.json",
+    "QSA-MLDSA-BINSEC-CONTROL-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-CONTROL-001.json",
+    "QSA-MLDSA-BINSEC-CONTROL-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-CONTROL-002.json",
+    "QSA-MLDSA-CBMC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CBMC-001.json",
+    "QSA-MLDSA-CBMC-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CBMC-002.json",
+    "QSA-MLDSA-CBMC-CONTROL-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CBMC-CONTROL-001.json",
+    "QSA-MLDSA-CBMC-CONTROL-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CBMC-CONTROL-002.json",
+    "QSA-MLDSA-COVERAGE-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-COVERAGE-001.json",
+    "QSA-MLDSA-CT-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CT-001.json",
+    "QSA-MLDSA-CT-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CT-002.json",
+    "QSA-MLDSA-CT-CONTROL-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CT-CONTROL-001.json",
+    "QSA-MLDSA-CT-CONTROL-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CT-CONTROL-002.json",
+    "QSA-MLDSA-FUZZ-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-FUZZ-001.json",
+    "QSA-MLDSA-PREFLIGHT-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-PREFLIGHT-001.json",
+    "QSA-MLDSA-REF-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-REF-001.json",
+    "QSA-MLDSA-STATIC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-STATIC-001.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-PREFLIGHT-001",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "provenance",
+      "observation": {
+        "id": "QSA-MLKEM-PREFLIGHT-001",
+        "status": "pass"
+      },
+      "provenance": {
+        "artifact_id": 17036842137,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-preflight-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036842137.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036842137.zip",
+        "member": "vector-provenance.json"
+      }
+    }
+  ]
+}

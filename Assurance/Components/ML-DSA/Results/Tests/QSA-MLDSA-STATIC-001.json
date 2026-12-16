@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLDSA-STATIC-001",
+  "subject_id": "ML-DSA",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "observations": [
+    {
+      "discipline": "static",
+      "observation": {
+        "id": "QSA-MLDSA-STATIC-001",
+        "status": "completed",
+        "warnings": 0,
+        "logs": [
+          "deterministic-qualified-build.log",
+          "deterministic-selected-44-build.log",
+          "deterministic-selected-65-build.log",
+          "deterministic-selected-87-build.log",
+          "hedged-qualified-build.log",
+          "hedged-selected-44-build.log",
+          "hedged-selected-65-build.log",
+          "hedged-selected-87-build.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17045412730,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-static-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17045412730.zip",
+        "member": "results.json"
+      }
+    }
+  ]
+}

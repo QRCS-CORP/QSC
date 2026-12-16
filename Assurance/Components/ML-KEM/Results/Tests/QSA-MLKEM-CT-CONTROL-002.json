@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-CT-CONTROL-002",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLKEM-CT-CONTROL-002",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          127991,
+          127279
+        ],
+        "max_abs_t": 0.9716751575669731,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "provenance": {
+        "artifact_id": 17034524368,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-timing-clang-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17034524368/results.json"
+    },
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLKEM-CT-CONTROL-002",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          171978,
+          171387
+        ],
+        "max_abs_t": 1.3303457559250247,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "provenance": {
+        "artifact_id": 17035167950,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-timing-gcc-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17035167950/results.json"
+    },
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLKEM-CT-CONTROL-002",
+        "name": "negative-control",
+        "samples": 1049769,
+        "class_counts": [
+          525414,
+          524355
+        ],
+        "selected_statistic_class_counts": [
+          517619,
+          516463
+        ],
+        "max_abs_t": 2.3299601210976277,
+        "detected": false,
+        "status": "control_qualified",
+        "trace": "negative-control.bin"
+      },
+      "provenance": {
+        "artifact_id": 17037771474,
+        "run_id": 49878405660,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+        "profile": "qsa07a-timing-clang-scalar-49878405660-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-KEM/Results/Executions/17037771474/results.json"
+    }
+  ]
+}

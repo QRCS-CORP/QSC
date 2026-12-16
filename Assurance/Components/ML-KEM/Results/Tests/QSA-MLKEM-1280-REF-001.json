@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-1280-REF-001",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "independent_reference",
+      "observation": {
+        "id": "QSA-MLKEM-1280-REF-001",
+        "status": "pass",
+        "cases": 16
+      },
+      "provenance": {
+        "artifact_id": 17041859455,
+        "run_id": 49893759286,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "0ffb8cba4b8dd2f368909d3d8b1ed86921b7cab3",
+        "profile": "qsa07a-1280-reference-avx2-49893759286-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17041859455.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17041859455.zip",
+        "member": "execution.log"
+      }
+    },
+    {
+      "discipline": "independent_reference",
+      "observation": {
+        "id": "QSA-MLKEM-1280-REF-001",
+        "status": "pass",
+        "cases": 16
+      },
+      "provenance": {
+        "artifact_id": 17044194669,
+        "run_id": 49893759286,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "0ffb8cba4b8dd2f368909d3d8b1ed86921b7cab3",
+        "profile": "qsa07a-1280-reference-scalar-49893759286-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17044194669.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17044194669.zip",
+        "member": "execution.log"
+      }
+    },
+    {
+      "discipline": "independent_reference",
+      "observation": {
+        "id": "QSA-MLKEM-1280-REF-001",
+        "status": "pass",
+        "cases": 16
+      },
+      "provenance": {
+        "artifact_id": 17044675936,
+        "run_id": 49893759286,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "0ffb8cba4b8dd2f368909d3d8b1ed86921b7cab3",
+        "profile": "qsa07a-1280-reference-arm-49893759286-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17044675936.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17044675936.zip",
+        "member": "execution.log"
+      }
+    }
+  ]
+}

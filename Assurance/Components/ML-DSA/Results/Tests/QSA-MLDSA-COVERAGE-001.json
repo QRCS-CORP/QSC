@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLDSA-COVERAGE-001",
+  "subject_id": "ML-DSA",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "observations": [
+    {
+      "discipline": "coverage",
+      "observation": {
+        "id": "QSA-MLDSA-COVERAGE-001",
+        "status": "recorded",
+        "source_members": 48
+      },
+      "provenance": {
+        "artifact_id": 17044208585,
+        "run_id": 49895574483,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-gcc-scalar-coverage-49895574483-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044208585.zip",
+        "member": "results.json"
+      }
+    }
+  ]
+}

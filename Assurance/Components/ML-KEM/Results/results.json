@@ -1,0 +1,1371 @@
+{
+  "schema_version": "1.0",
+  "component": "ML-KEM",
+  "campaign": "QSA-07A",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "assurance_commit": "0ffb8cba4b8dd2f368909d3d8b1ed86921b7cab3",
+  "status": "scoped_evidence_integrated_final_acceptance_held",
+  "summary": {
+    "internal_manifest_entries_verified": 1502,
+    "archive_members_hashed": 1559,
+    "native_functional_groups": 740,
+    "native_functional_cases": 18560,
+    "native_performance_groups": 70,
+    "native_performance_cases": 53760,
+    "sanitizer_groups": 296,
+    "static_warnings": 0,
+    "timing_controls": 6,
+    "timing_target_observations": 6,
+    "timing_target_samples": 6298614,
+    "fuzz_invocations": 100000,
+    "cbmc_control_qualified": 2,
+    "cbmc_verified": 2,
+    "binsec_control_qualified": 4,
+    "binsec_verified": 2,
+    "independent_reference_case_executions": 48,
+    "independent_reference_distinct_cases": 16,
+    "successful_jobs": 32,
+    "workflows": 4,
+    "original_archives": 32,
+    "native_profiles": 20,
+    "stable_test_ids": 41,
+    "indexed_observations": 850
+  },
+  "runs": [
+    {
+      "id": 49878394454,
+      "name": "QSA-07A ML-KEM Native Qualification",
+      "conclusion": "success",
+      "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+      "attempt": 2,
+      "jobs": [
+        {
+          "id": 153725676727,
+          "name": "preflight",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:58:12Z",
+          "completed_at": "2026-12-16T18:58:58Z"
+        },
+        {
+          "id": 153725678732,
+          "name": "clang-scalar-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:01Z",
+          "completed_at": "2026-12-16T19:00:54Z"
+        },
+        {
+          "id": 153725679076,
+          "name": "clang-avx512-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:01Z",
+          "completed_at": "2026-12-16T19:00:39Z"
+        },
+        {
+          "id": 153725679287,
+          "name": "apple-clang-arm-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:23:05Z",
+          "completed_at": "2026-12-16T19:24:25Z"
+        },
+        {
+          "id": 153725679448,
+          "name": "gcc-arm-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:03Z",
+          "completed_at": "2026-12-16T19:00:13Z"
+        },
+        {
+          "id": 153725679755,
+          "name": "msvc-avx2-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:00:22Z",
+          "completed_at": "2026-12-16T19:01:55Z"
+        },
+        {
+          "id": 153725679787,
+          "name": "gcc-arm-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:01:08Z",
+          "completed_at": "2026-12-16T19:02:40Z"
+        },
+        {
+          "id": 153725679798,
+          "name": "gcc-avx2-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:00:41Z",
+          "completed_at": "2026-12-16T19:02:35Z"
+        },
+        {
+          "id": 153725680043,
+          "name": "msvc-scalar-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:00:15Z",
+          "completed_at": "2026-12-16T19:01:40Z"
+        },
+        {
+          "id": 153725680175,
+          "name": "clang-avx2-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:00:56Z",
+          "completed_at": "2026-12-16T19:02:44Z"
+        },
+        {
+          "id": 153725680429,
+          "name": "gcc-scalar-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:00:38Z",
+          "completed_at": "2026-12-16T19:02:25Z"
+        },
+        {
+          "id": 153725680540,
+          "name": "clang-scalar-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:00:48Z",
+          "completed_at": "2026-12-16T19:02:56Z"
+        },
+        {
+          "id": 153725681488,
+          "name": "msvc-scalar-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:01:57Z",
+          "completed_at": "2026-12-16T19:03:20Z"
+        },
+        {
+          "id": 153725681864,
+          "name": "msvc-avx2-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:02:27Z",
+          "completed_at": "2026-12-16T19:03:31Z"
+        },
+        {
+          "id": 153725681957,
+          "name": "apple-clang-arm-sanitizer",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:01:42Z",
+          "completed_at": "2026-12-16T19:04:06Z"
+        },
+        {
+          "id": 153725682251,
+          "name": "gcc-scalar-static",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:02:42Z",
+          "completed_at": "2026-12-16T19:04:45Z"
+        },
+        {
+          "id": 153725682281,
+          "name": "gcc-scalar-coverage",
+          "conclusion": "success",
+          "started_at": "2026-12-16T19:02:38Z",
+          "completed_at": "2026-12-16T19:03:54Z"
+        },
+        {
+          "id": 153725749258,
+          "name": "gcc-avx2-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:01Z",
+          "completed_at": "2026-12-16T19:01:04Z"
+        },
+        {
+          "id": 153725750431,
+          "name": "gcc-avx512-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:01Z",
+          "completed_at": "2026-12-16T19:00:36Z"
+        },
+        {
+          "id": 153725777520,
+          "name": "gcc-scalar-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:01Z",
+          "completed_at": "2026-12-16T19:00:20Z"
+        },
+        {
+          "id": 153725798100,
+          "name": "clang-avx2-release",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:59:01Z",
+          "completed_at": "2026-12-16T19:00:45Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17038505154,
+          "name": "qsa07a-clang-avx2-release-49878394454-1",
+          "size_in_bytes": 2860987,
+          "digest": "sha256:e99e3d690f0e3c188d7281981435cc90dfb6300419677ade28c125a8256b1b44",
+          "expired": false
+        },
+        {
+          "id": 17038452955,
+          "name": "qsa07a-apple-clang-arm-release-49878394454-2",
+          "size_in_bytes": 2033389,
+          "digest": "sha256:b0d2cc5731a73042836535f7c196b7961be5d2e7913f3edcee35d3a2a77b7b0c",
+          "expired": false
+        },
+        {
+          "id": 17038176070,
+          "name": "qsa07a-clang-avx2-sanitizer-49878394454-1",
+          "size_in_bytes": 4152467,
+          "digest": "sha256:94f6aaeb2dda706fb93c84575d4f0a848edf15a2a2ff7df1777c6302986c4837",
+          "expired": false
+        },
+        {
+          "id": 17038081283,
+          "name": "qsa07a-msvc-scalar-release-49878394454-1",
+          "size_in_bytes": 6256286,
+          "digest": "sha256:4c87501ef9517343e037bff7adf13f7e3a6a58d0c77b6841c161a2e0d743a7c4",
+          "expired": false
+        },
+        {
+          "id": 17038036808,
+          "name": "qsa07a-apple-clang-arm-sanitizer-49878394454-1",
+          "size_in_bytes": 1895497,
+          "digest": "sha256:5357310ea2edf1b5da0493a054838c9e502dad04be81cbe84029cb0a6a6f90c7",
+          "expired": false
+        },
+        {
+          "id": 17037991526,
+          "name": "qsa07a-gcc-avx2-sanitizer-49878394454-1",
+          "size_in_bytes": 3290319,
+          "digest": "sha256:2e568bf96b59ddc078379b542bd5da0f9915a97f547a3a3c178e839ea605ba60",
+          "expired": false
+        },
+        {
+          "id": 17037698090,
+          "name": "qsa07a-gcc-arm-sanitizer-49878394454-1",
+          "size_in_bytes": 2577888,
+          "digest": "sha256:45cfa966f16c5b7677119ddccacaf1e370525c0898c3c0c270299296f91e5acf",
+          "expired": false
+        },
+        {
+          "id": 17037623041,
+          "name": "qsa07a-clang-scalar-sanitizer-49878394454-1",
+          "size_in_bytes": 3772997,
+          "digest": "sha256:81980b159f6911cfe4398aba73e7560c8aaaab2d50e6a90630b4adc1f8ec34b8",
+          "expired": false
+        },
+        {
+          "id": 17037616628,
+          "name": "qsa07a-clang-avx512-release-49878394454-1",
+          "size_in_bytes": 2998136,
+          "digest": "sha256:6bf712c8e1c2b50e981dcbddb532ca69c37686cb192249357914d47106fad4de",
+          "expired": false
+        },
+        {
+          "id": 17037591970,
+          "name": "qsa07a-msvc-avx2-sanitizer-49878394454-1",
+          "size_in_bytes": 6127509,
+          "digest": "sha256:17e179a8a924375de78e4c7c3969700cd7ac6ca1adeaf8e2365fcb6669a02802",
+          "expired": false
+        },
+        {
+          "id": 17037426998,
+          "name": "qsa07a-gcc-avx2-release-49878394454-1",
+          "size_in_bytes": 2764068,
+          "digest": "sha256:154ceb429118af6daf0b09c9683794dd1dd3c8602ffcd05dc49512b204fa427a",
+          "expired": false
+        },
+        {
+          "id": 17037276946,
+          "name": "qsa07a-gcc-scalar-release-49878394454-1",
+          "size_in_bytes": 2244933,
+          "digest": "sha256:6cd7e00027be2f2e82d9995b325cd375a7919a4c4d1c72b34a88dc9755e844b1",
+          "expired": false
+        },
+        {
+          "id": 17037107784,
+          "name": "qsa07a-gcc-scalar-coverage-49878394454-1",
+          "size_in_bytes": 2273262,
+          "digest": "sha256:53263d640f24047032c2b2f3ec9526072e4c2b4ae68cfc1f30bbf628087d1953",
+          "expired": false
+        },
+        {
+          "id": 17037102300,
+          "name": "qsa07a-clang-scalar-release-49878394454-1",
+          "size_in_bytes": 2321913,
+          "digest": "sha256:c40334370317c206281a23fe71f9c789664d3be79de6e221decc403a309062c0",
+          "expired": false
+        },
+        {
+          "id": 17037012391,
+          "name": "qsa07a-gcc-arm-release-49878394454-1",
+          "size_in_bytes": 2218303,
+          "digest": "sha256:b8cd2448b4f4abad5c34965bb5000f4edec695f956d8e69c6d23eb7fd1a91ecc",
+          "expired": false
+        },
+        {
+          "id": 17036968793,
+          "name": "qsa07a-gcc-avx512-release-49878394454-1",
+          "size_in_bytes": 2801839,
+          "digest": "sha256:1d93e7e61f28812ba52c6d12e0b2a0f64835fdac4d8fd915e94cf2437e9d60db",
+          "expired": false
+        },
+        {
+          "id": 17036842137,
+          "name": "qsa07a-preflight-49878394454-1",
+          "size_in_bytes": 1219503,
+          "digest": "sha256:0814341805a70e325f7327e4f26d9dd291ad3edc8e2b42f1661fbf3634b8dbf8",
+          "expired": false
+        },
+        {
+          "id": 17036824595,
+          "name": "qsa07a-gcc-scalar-sanitizer-49878394454-1",
+          "size_in_bytes": 2412442,
+          "digest": "sha256:6aaac9f0821a9e488706943f8c06eaff9718eaf47be86efcd0004a0b523709e1",
+          "expired": false
+        },
+        {
+          "id": 17036634048,
+          "name": "qsa07a-gcc-scalar-static-49878394454-1",
+          "size_in_bytes": 1991365,
+          "digest": "sha256:ca542db33e1e74a5b41821f5e9c29be81094110b34294c87997e052836f91abf",
+          "expired": false
+        },
+        {
+          "id": 17036413103,
+          "name": "qsa07a-msvc-scalar-sanitizer-49878394454-1",
+          "size_in_bytes": 5927395,
+          "digest": "sha256:9aff34863cb24c45b4f146cfaafab497254d541dbd267757b61f1346a348a670",
+          "expired": false
+        },
+        {
+          "id": 17036143514,
+          "name": "qsa07a-msvc-avx2-release-49878394454-1",
+          "size_in_bytes": 6392399,
+          "digest": "sha256:a53b8a9506e3721febedb7ed1a1a98f9fcb10ad98bc7b8f4504e93492e2e6531",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 49875717339,
+      "name": "QSA-07A extended qualification",
+      "conclusion": "success",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 153697648544,
+          "name": "CBMC bounded polynomial contracts",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:23Z",
+          "completed_at": "2026-12-16T18:46:32Z"
+        },
+        {
+          "id": 153697649025,
+          "name": "BINSEC QSA-MLKEM-BINSEC-001",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:23Z",
+          "completed_at": "2026-12-16T18:53:22Z"
+        },
+        {
+          "id": 153697649029,
+          "name": "Dudect gcc scalar polynomial representation",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:23Z",
+          "completed_at": "2026-12-16T18:46:46Z"
+        },
+        {
+          "id": 153697649036,
+          "name": "Valid public fixture fuzz - scalar",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:23Z",
+          "completed_at": "2026-12-16T18:46:44Z"
+        },
+        {
+          "id": 153697649313,
+          "name": "BINSEC QSA-MLKEM-BINSEC-002",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:23Z",
+          "completed_at": "2026-12-16T18:55:37Z"
+        },
+        {
+          "id": 153697649336,
+          "name": "Valid public fixture fuzz - avx2",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:23Z",
+          "completed_at": "2026-12-16T18:46:39Z"
+        },
+        {
+          "id": 153697649584,
+          "name": "Dudect clang scalar polynomial representation",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:45:24Z",
+          "completed_at": "2026-12-16T18:46:41Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17037940503,
+          "name": "qsa07a-binsec-QSA-MLKEM-BINSEC-002-49875717339-1",
+          "size_in_bytes": 1945247,
+          "digest": "sha256:0c63bd8fdaa9150a06648686ea686cae581df86e56499201dc39302ed37c4790",
+          "expired": false
+        },
+        {
+          "id": 17037032173,
+          "name": "qsa07a-binsec-QSA-MLKEM-BINSEC-001-49875717339-1",
+          "size_in_bytes": 1945183,
+          "digest": "sha256:52346f7ef2885a682e37b8c230f519d919de2f0dc951c3ad68ebeda251d0341f",
+          "expired": false
+        },
+        {
+          "id": 17035589421,
+          "name": "qsa07a-fuzz-scalar-49875717339-1",
+          "size_in_bytes": 952719,
+          "digest": "sha256:3d7ecc95c340d241c3d0c05fb4c4e19f4137b7dfacc58fe0d1c114d2cc261831",
+          "expired": false
+        },
+        {
+          "id": 17035167950,
+          "name": "qsa07a-timing-gcc-49875717339-1",
+          "size_in_bytes": 2689546,
+          "digest": "sha256:63728d6f726f35ce6980fe72d1d685bf95afb37d60cff5cd3df6b9e33d605168",
+          "expired": false
+        },
+        {
+          "id": 17035033145,
+          "name": "qsa07a-cbmc-49875717339-1",
+          "size_in_bytes": 570223,
+          "digest": "sha256:5c2d22ace7b586a3c9932f682ca18fb75b9c0b7fb51ebb23589970e79e8a8a9b",
+          "expired": false
+        },
+        {
+          "id": 17034749223,
+          "name": "qsa07a-fuzz-avx2-49875717339-1",
+          "size_in_bytes": 1061834,
+          "digest": "sha256:d79599a0e3be0438863e63e02214447d79768a4e07093bb4a531db213dd74346",
+          "expired": false
+        },
+        {
+          "id": 17034524368,
+          "name": "qsa07a-timing-clang-49875717339-1",
+          "size_in_bytes": 2856164,
+          "digest": "sha256:0b34decc6348bc33ea7ad95c8c87de2f4ac3843bcb49210a1d653745efd6e548",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 49878405660,
+      "name": "QSA-07A ML-KEM Timing Analysis",
+      "conclusion": "success",
+      "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 153707111063,
+          "name": "Clang Scalar Timing Analysis",
+          "conclusion": "success",
+          "started_at": "2026-12-16T18:58:16Z",
+          "completed_at": "2026-12-16T19:00:39Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17037771474,
+          "name": "qsa07a-timing-clang-scalar-49878405660-1",
+          "size_in_bytes": 2935498,
+          "digest": "sha256:d19ff9d94bf561dc89f8f20686793012de4ee05edf61f00dcff74a8758bb0409",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 49893759286,
+      "name": "QSA-07A Kyber-1280 Independent Reference",
+      "conclusion": "success",
+      "assurance_commit": "0ffb8cba4b8dd2f368909d3d8b1ed86921b7cab3",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 153761404423,
+          "name": "arm independent reference",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:11:39Z",
+          "completed_at": "2026-12-16T20:12:56Z"
+        },
+        {
+          "id": 153761404902,
+          "name": "scalar independent reference",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:11:36Z",
+          "completed_at": "2026-12-16T20:12:24Z"
+        },
+        {
+          "id": 153761405056,
+          "name": "avx2 independent reference",
+          "conclusion": "success",
+          "started_at": "2026-12-16T20:11:37Z",
+          "completed_at": "2026-12-16T20:12:36Z"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 17044675936,
+          "name": "qsa07a-1280-reference-arm-49893759286-1",
+          "size_in_bytes": 1481885,
+          "digest": "sha256:eadc6bc49f68ff2384509648a3df13b85ea04544dbbee1815e653253cfc9a31e",
+          "expired": false
+        },
+        {
+          "id": 17044194669,
+          "name": "qsa07a-1280-reference-scalar-49893759286-1",
+          "size_in_bytes": 1480018,
+          "digest": "sha256:c03dada457a32a53479f68ac745ab542007b270abd49446d007df6af3ca30084",
+          "expired": false
+        },
+        {
+          "id": 17041859455,
+          "name": "qsa07a-1280-reference-avx2-49893759286-1",
+          "size_in_bytes": 1547399,
+          "digest": "sha256:a955579d852ffc267f7931f203f1bf79fe01fc5d5231a167aad8bbd665b73999",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "artifact_id": 17036143514,
+      "compiler": "msvc",
+      "backend": "avx2",
+      "profile": "release",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-KEM/Results/Executions/17036143514/results.json"
+    },
+    {
+      "artifact_id": 17036413103,
+      "compiler": "msvc",
+      "backend": "scalar",
+      "profile": "sanitizer",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-KEM/Results/Executions/17036413103/results.json"
+    },
+    {
+      "artifact_id": 17036634048,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "static",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17036634048/results.json"
+    },
+    {
+      "artifact_id": 17036824595,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17036824595/results.json"
+    },
+    {
+      "artifact_id": 17036968793,
+      "compiler": "gcc",
+      "backend": "avx512",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "avx2",
+        "selected-512": "avx2",
+        "selected-768": "avx2",
+        "selected-1024": "avx2"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17036968793/results.json"
+    },
+    {
+      "artifact_id": 17037012391,
+      "compiler": "gcc",
+      "backend": "arm",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037012391/results.json"
+    },
+    {
+      "artifact_id": 17037102300,
+      "compiler": "clang",
+      "backend": "scalar",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037102300/results.json"
+    },
+    {
+      "artifact_id": 17037107784,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "coverage",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037107784/results.json"
+    },
+    {
+      "artifact_id": 17037276946,
+      "compiler": "gcc",
+      "backend": "scalar",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037276946/results.json"
+    },
+    {
+      "artifact_id": 17037426998,
+      "compiler": "gcc",
+      "backend": "avx2",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "avx2",
+        "selected-512": "avx2",
+        "selected-768": "avx2",
+        "selected-1024": "avx2"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037426998/results.json"
+    },
+    {
+      "artifact_id": 17037591970,
+      "compiler": "msvc",
+      "backend": "avx2",
+      "profile": "sanitizer",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-KEM/Results/Executions/17037591970/results.json"
+    },
+    {
+      "artifact_id": 17037616628,
+      "compiler": "clang",
+      "backend": "avx512",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "avx2",
+        "selected-512": "avx2",
+        "selected-768": "avx2",
+        "selected-1024": "avx2"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037616628/results.json"
+    },
+    {
+      "artifact_id": 17037623041,
+      "compiler": "clang",
+      "backend": "scalar",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037623041/results.json"
+    },
+    {
+      "artifact_id": 17037698090,
+      "compiler": "gcc",
+      "backend": "arm",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "architecture": "aarch64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037698090/results.json"
+    },
+    {
+      "artifact_id": 17037991526,
+      "compiler": "gcc",
+      "backend": "avx2",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "avx2",
+        "selected-512": "avx2",
+        "selected-768": "avx2",
+        "selected-1024": "avx2"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17037991526/results.json"
+    },
+    {
+      "artifact_id": 17038036808,
+      "compiler": "apple-clang",
+      "backend": "arm",
+      "profile": "sanitizer",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17038036808/results.json"
+    },
+    {
+      "artifact_id": 17038081283,
+      "compiler": "msvc",
+      "backend": "scalar",
+      "profile": "release",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "compiled_backends": null,
+      "result": "Components/ML-KEM/Results/Executions/17038081283/results.json"
+    },
+    {
+      "artifact_id": 17038176070,
+      "compiler": "clang",
+      "backend": "avx2",
+      "profile": "sanitizer",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "avx2",
+        "selected-512": "avx2",
+        "selected-768": "avx2",
+        "selected-1024": "avx2"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17038176070/results.json"
+    },
+    {
+      "artifact_id": 17038452955,
+      "compiler": "apple-clang",
+      "backend": "arm",
+      "profile": "release",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64",
+      "compiled_backends": {
+        "qualified": "reference",
+        "selected-512": "reference",
+        "selected-768": "reference",
+        "selected-1024": "reference"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17038452955/results.json"
+    },
+    {
+      "artifact_id": 17038505154,
+      "compiler": "clang",
+      "backend": "avx2",
+      "profile": "release",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "compiled_backends": {
+        "qualified": "avx2",
+        "selected-512": "avx2",
+        "selected-768": "avx2",
+        "selected-1024": "avx2"
+      },
+      "result": "Components/ML-KEM/Results/Executions/17038505154/results.json"
+    }
+  ],
+  "timing": [
+    {
+      "artifact_id": 17034524368,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-clang-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip",
+      "id": "QSA-MLKEM-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25075,
+        24914
+      ],
+      "selected_statistic_class_counts": [
+        25072,
+        24152
+      ],
+      "max_abs_t": 1835.481144412197,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17034524368,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-clang-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip",
+      "id": "QSA-MLKEM-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        127991,
+        127279
+      ],
+      "max_abs_t": 0.9716751575669731,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17034524368,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-clang-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip",
+      "id": "QSA-MLKEM-CT-001",
+      "name": "encode-pack",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        319106,
+        318290
+      ],
+      "max_abs_t": 1.0512370376996398,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-pack.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17034524368,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-clang-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034524368.zip",
+      "id": "QSA-MLKEM-CT-002",
+      "name": "encode-decode",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        525414,
+        524355
+      ],
+      "max_abs_t": 1.2652601733303328,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-decode.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17035167950,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-gcc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip",
+      "id": "QSA-MLKEM-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25075,
+        24914
+      ],
+      "selected_statistic_class_counts": [
+        25074,
+        24739
+      ],
+      "max_abs_t": 2408.4655206355874,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17035167950,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-gcc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip",
+      "id": "QSA-MLKEM-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        171978,
+        171387
+      ],
+      "max_abs_t": 1.3303457559250247,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17035167950,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-gcc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip",
+      "id": "QSA-MLKEM-CT-001",
+      "name": "encode-pack",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        515414,
+        514355
+      ],
+      "max_abs_t": 1.0402928834823042,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-pack.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17035167950,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-timing-gcc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035167950.zip",
+      "id": "QSA-MLKEM-CT-002",
+      "name": "encode-decode",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        17145,
+        17041
+      ],
+      "max_abs_t": 1.5459688603751751,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-decode.bin",
+      "compiler": "gcc",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17037771474,
+      "run_id": 49878405660,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+      "profile": "qsa07a-timing-clang-scalar-49878405660-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip",
+      "id": "QSA-MLKEM-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25075,
+        24914
+      ],
+      "selected_statistic_class_counts": [
+        25074,
+        24517
+      ],
+      "max_abs_t": 2116.9582086136343,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17037771474,
+      "run_id": 49878405660,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+      "profile": "qsa07a-timing-clang-scalar-49878405660-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip",
+      "id": "QSA-MLKEM-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        517619,
+        516463
+      ],
+      "max_abs_t": 2.3299601210976277,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17037771474,
+      "run_id": 49878405660,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+      "profile": "qsa07a-timing-clang-scalar-49878405660-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip",
+      "id": "QSA-MLKEM-CT-001",
+      "name": "encode-pack",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        268884,
+        268470
+      ],
+      "max_abs_t": 2.002424203262216,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-pack.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    },
+    {
+      "artifact_id": 17037771474,
+      "run_id": 49878405660,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "f55ce6d10721ebedd3cf8ee28297ad8f0d27cbee",
+      "profile": "qsa07a-timing-clang-scalar-49878405660-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037771474.zip",
+      "id": "QSA-MLKEM-CT-002",
+      "name": "encode-decode",
+      "samples": 1049769,
+      "class_counts": [
+        525414,
+        524355
+      ],
+      "selected_statistic_class_counts": [
+        129853,
+        129452
+      ],
+      "max_abs_t": 1.4905023835622966,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "encode-decode.bin",
+      "compiler": "clang",
+      "shard": "polynomial"
+    }
+  ],
+  "formal": [
+    {
+      "artifact_id": 17035033145,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-cbmc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035033145.zip",
+      "id": "QSA-MLKEM-CBMC-CONTROL-001",
+      "entry": "qsa_cbmc_positive",
+      "expected": "counterexample",
+      "status": "control_qualified",
+      "exit_code": 10,
+      "log": "QSA-MLKEM-CBMC-CONTROL-001.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 6253,
+      "successful_properties": 6252,
+      "failed_properties": 1,
+      "other_properties": 0,
+      "tool_status": [
+        "FAILURE"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Actual scalar polynomial packing and message round trip, bounded repeated symbolic coefficient pair or repeated symbolic byte. Not full KEM proof."
+    },
+    {
+      "artifact_id": 17035033145,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-cbmc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035033145.zip",
+      "id": "QSA-MLKEM-CBMC-CONTROL-002",
+      "entry": "qsa_cbmc_negative",
+      "expected": "verified",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "log": "QSA-MLKEM-CBMC-CONTROL-002.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 6253,
+      "successful_properties": 6253,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Actual scalar polynomial packing and message round trip, bounded repeated symbolic coefficient pair or repeated symbolic byte. Not full KEM proof."
+    },
+    {
+      "artifact_id": 17035033145,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-cbmc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035033145.zip",
+      "id": "QSA-MLKEM-CBMC-001",
+      "entry": "qsa_cbmc_encoding",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSA-MLKEM-CBMC-001.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 6253,
+      "successful_properties": 6253,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Actual scalar polynomial packing and message round trip, bounded repeated symbolic coefficient pair or repeated symbolic byte. Not full KEM proof."
+    },
+    {
+      "artifact_id": 17035033145,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-cbmc-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035033145.zip",
+      "id": "QSA-MLKEM-CBMC-002",
+      "entry": "qsa_cbmc_message",
+      "expected": "verified",
+      "status": "verified",
+      "exit_code": 0,
+      "log": "QSA-MLKEM-CBMC-002.log",
+      "unwind": 260,
+      "unwindset": {},
+      "property_count": 6253,
+      "successful_properties": 6253,
+      "failed_properties": 0,
+      "other_properties": 0,
+      "tool_status": [
+        "SUCCESS"
+      ],
+      "engine": "cbmc",
+      "verification_scope": "Actual scalar polynomial packing and message round trip, bounded repeated symbolic coefficient pair or repeated symbolic byte. Not full KEM proof."
+    },
+    {
+      "artifact_id": 17037032173,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-001-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037032173.zip",
+      "id": "QSA-MLKEM-BINSEC-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-CONTROL-001.ini",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-001.log",
+      "stats": "QSA-MLKEM-BINSEC-CONTROL-001.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification."
+    },
+    {
+      "artifact_id": 17037032173,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-001-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037032173.zip",
+      "id": "QSA-MLKEM-BINSEC-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-CONTROL-002.ini",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-002.log",
+      "stats": "QSA-MLKEM-BINSEC-CONTROL-002.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification."
+    },
+    {
+      "artifact_id": 17037032173,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-001-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037032173.zip",
+      "id": "QSA-MLKEM-BINSEC-001",
+      "entry": "qsa_ct_encoding",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-001.ini",
+      "log": "QSA-MLKEM-BINSEC-001.log",
+      "stats": "QSA-MLKEM-BINSEC-001.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification."
+    },
+    {
+      "artifact_id": 17037940503,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-002-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037940503.zip",
+      "id": "QSA-MLKEM-BINSEC-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-CONTROL-001.ini",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-001.log",
+      "stats": "QSA-MLKEM-BINSEC-CONTROL-001.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification."
+    },
+    {
+      "artifact_id": 17037940503,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-002-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037940503.zip",
+      "id": "QSA-MLKEM-BINSEC-CONTROL-002",
+      "entry": "qsa_ct_negative",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-CONTROL-002.ini",
+      "log": "QSA-MLKEM-BINSEC-CONTROL-002.log",
+      "stats": "QSA-MLKEM-BINSEC-CONTROL-002.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification."
+    },
+    {
+      "artifact_id": 17037940503,
+      "run_id": 49875717339,
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+      "profile": "qsa07a-binsec-QSA-MLKEM-BINSEC-002-49875717339-1",
+      "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037940503.zip",
+      "id": "QSA-MLKEM-BINSEC-002",
+      "entry": "qsa_ct_message",
+      "expected": "secure",
+      "tool_status": "secure",
+      "status": "verified",
+      "exit_code": 0,
+      "script": "QSA-MLKEM-BINSEC-002.ini",
+      "log": "QSA-MLKEM-BINSEC-002.log",
+      "stats": "QSA-MLKEM-BINSEC-002.toml",
+      "engine": "binsec",
+      "verification_scope": "Dedicated GCC scalar executable; fixed-length synthetic polynomial message encoding, packing and message round-trip composition only. Not complete KEM verification."
+    }
+  ],
+  "test_index": {
+    "QSA-MLKEM-1024-ACVP-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-ACVP-001.json",
+    "QSA-MLKEM-1024-ACVP-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-ACVP-002.json",
+    "QSA-MLKEM-1024-ACVP-003": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-ACVP-003.json",
+    "QSA-MLKEM-1024-ACVP-004": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-ACVP-004.json",
+    "QSA-MLKEM-1024-ACVP-005": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-ACVP-005.json",
+    "QSA-MLKEM-1024-FUNC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-FUNC-001.json",
+    "QSA-MLKEM-1024-PERF-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1024-PERF-001.json",
+    "QSA-MLKEM-1280-FUNC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1280-FUNC-001.json",
+    "QSA-MLKEM-1280-PERF-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1280-PERF-001.json",
+    "QSA-MLKEM-1280-REF-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-1280-REF-001.json",
+    "QSA-MLKEM-512-ACVP-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-ACVP-001.json",
+    "QSA-MLKEM-512-ACVP-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-ACVP-002.json",
+    "QSA-MLKEM-512-ACVP-003": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-ACVP-003.json",
+    "QSA-MLKEM-512-ACVP-004": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-ACVP-004.json",
+    "QSA-MLKEM-512-ACVP-005": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-ACVP-005.json",
+    "QSA-MLKEM-512-FUNC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-FUNC-001.json",
+    "QSA-MLKEM-512-PERF-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-512-PERF-001.json",
+    "QSA-MLKEM-768-ACVP-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-ACVP-001.json",
+    "QSA-MLKEM-768-ACVP-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-ACVP-002.json",
+    "QSA-MLKEM-768-ACVP-003": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-ACVP-003.json",
+    "QSA-MLKEM-768-ACVP-004": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-ACVP-004.json",
+    "QSA-MLKEM-768-ACVP-005": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-ACVP-005.json",
+    "QSA-MLKEM-768-FUNC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-FUNC-001.json",
+    "QSA-MLKEM-768-PERF-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-768-PERF-001.json",
+    "QSA-MLKEM-BINARY-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-BINARY-001.json",
+    "QSA-MLKEM-BINSEC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-BINSEC-001.json",
+    "QSA-MLKEM-BINSEC-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-BINSEC-002.json",
+    "QSA-MLKEM-BINSEC-CONTROL-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-BINSEC-CONTROL-001.json",
+    "QSA-MLKEM-BINSEC-CONTROL-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-BINSEC-CONTROL-002.json",
+    "QSA-MLKEM-CBMC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CBMC-001.json",
+    "QSA-MLKEM-CBMC-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CBMC-002.json",
+    "QSA-MLKEM-CBMC-CONTROL-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CBMC-CONTROL-001.json",
+    "QSA-MLKEM-CBMC-CONTROL-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CBMC-CONTROL-002.json",
+    "QSA-MLKEM-COVERAGE-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-COVERAGE-001.json",
+    "QSA-MLKEM-CT-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CT-001.json",
+    "QSA-MLKEM-CT-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CT-002.json",
+    "QSA-MLKEM-CT-CONTROL-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CT-CONTROL-001.json",
+    "QSA-MLKEM-CT-CONTROL-002": "Components/ML-KEM/Results/Tests/QSA-MLKEM-CT-CONTROL-002.json",
+    "QSA-MLKEM-FUZZ-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-FUZZ-001.json",
+    "QSA-MLKEM-PREFLIGHT-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-PREFLIGHT-001.json",
+    "QSA-MLKEM-STATIC-001": "Components/ML-KEM/Results/Tests/QSA-MLKEM-STATIC-001.json"
+  }
+}

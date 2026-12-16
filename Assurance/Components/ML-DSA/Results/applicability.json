@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "binary",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-BINARY-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "binsec",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-BINSEC-001",
+        "QSA-MLDSA-BINSEC-CONTROL-001",
+        "QSA-MLDSA-BINSEC-CONTROL-002"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "cbmc",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-CBMC-001",
+        "QSA-MLDSA-CBMC-002",
+        "QSA-MLDSA-CBMC-CONTROL-001",
+        "QSA-MLDSA-CBMC-CONTROL-002"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "coverage",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-COVERAGE-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "functional",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-44-ACVP-001",
+        "QSA-MLDSA-44-ACVP-002",
+        "QSA-MLDSA-44-ACVP-003",
+        "QSA-MLDSA-44-FUNC-001",
+        "QSA-MLDSA-65-ACVP-001",
+        "QSA-MLDSA-65-ACVP-002",
+        "QSA-MLDSA-65-ACVP-003",
+        "QSA-MLDSA-65-FUNC-001",
+        "QSA-MLDSA-87-ACVP-001",
+        "QSA-MLDSA-87-ACVP-002",
+        "QSA-MLDSA-87-ACVP-003",
+        "QSA-MLDSA-87-FUNC-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "fuzz",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-FUZZ-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "independent_reference",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-REF-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "performance",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-44-PERF-001",
+        "QSA-MLDSA-65-PERF-001",
+        "QSA-MLDSA-87-PERF-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "provenance",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-PREFLIGHT-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "static",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-STATIC-001"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "timing",
+      "classification": "required_or_selected",
+      "evidence_status": "scoped_recorded",
+      "reason": "See the exact execution profile, test record and primary evidence.",
+      "test_ids": [
+        "QSA-MLDSA-CT-001",
+        "QSA-MLDSA-CT-002",
+        "QSA-MLDSA-CT-CONTROL-001",
+        "QSA-MLDSA-CT-CONTROL-002"
+      ]
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "full_interprocedural_semantic",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Selected target proofs and release disassembly require complete semantic reconciliation.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "transitive_dependencies",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Compatibility of upstream source, binary/model assumptions and operating configurations remains subject to acceptance.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "full_service_leakage",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Local polynomial representation screens do not establish all-operation leakage resistance.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "ML-DSA",
+      "discipline": "prehash_and_internal_mu",
+      "classification": "outside_native_api_scope",
+      "evidence_status": "not_applicable_to_tested_api",
+      "reason": "Pure-message external interface is the evaluated scope.",
+      "test_ids": []
+    }
+  ]
+}

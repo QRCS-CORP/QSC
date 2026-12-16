@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "ML-KEM",
+      "upstream": "SHAKE",
+      "property": "Keccak SHAKE expansion and hashing",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7"
+    },
+    {
+      "subject": "ML-KEM",
+      "upstream": "Utilities",
+      "property": "Memory and integer arithmetic",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7"
+    },
+    {
+      "subject": "ML-KEM",
+      "upstream": "SecureRandom",
+      "property": "Production random callback and entropy service",
+      "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
+      "status": "held",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7"
+    }
+  ]
+}

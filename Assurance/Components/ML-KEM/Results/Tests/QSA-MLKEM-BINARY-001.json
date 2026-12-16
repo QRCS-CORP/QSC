@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-BINARY-001",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17036143514,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-msvc-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036143514.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036143514.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17036968793,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-avx512-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036968793.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036968793.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17037012391,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-arm-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037012391.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037012391.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17037102300,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037102300.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037102300.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17037276946,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037276946.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037276946.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17037426998,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037426998.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037426998.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17037616628,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-avx512-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037616628.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037616628.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17038081283,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-msvc-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038081283.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038081283.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17038452955,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-apple-clang-arm-release-49878394454-2",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038452955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038452955.zip",
+        "member": "results.json"
+      }
+    },
+    {
+      "discipline": "binary",
+      "observation": {
+        "id": "QSA-MLKEM-BINARY-001",
+        "status": "disassembly_retained_review_pending",
+        "members": [
+          "qualified-disassembly.log",
+          "selected-1024-disassembly.log",
+          "selected-512-disassembly.log",
+          "selected-768-disassembly.log"
+        ]
+      },
+      "provenance": {
+        "artifact_id": 17038505154,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038505154.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038505154.zip",
+        "member": "results.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-768-PERF-001",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17036143514,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-msvc-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036143514.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036143514.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17036143514/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17036143514,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-msvc-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036143514.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036143514.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17036143514/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17036968793,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-avx512-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036968793.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036968793.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17036968793/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17036968793,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-avx512-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036968793.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17036968793.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17036968793/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037012391,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-arm-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037012391.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037012391.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037012391/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037012391,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-arm-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037012391.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037012391.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037012391/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037102300,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037102300.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037102300.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037102300/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037102300,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037102300.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037102300.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037102300/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037276946,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037276946.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037276946.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037276946/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037276946,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037276946.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037276946.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037276946/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037426998,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037426998.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037426998.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037426998/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037426998,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-gcc-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037426998.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037426998.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037426998/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037616628,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-avx512-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037616628.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037616628.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037616628/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17037616628,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-avx512-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037616628.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17037616628.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17037616628/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17038081283,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-msvc-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038081283.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038081283.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17038081283/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17038081283,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-msvc-scalar-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038081283.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038081283.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17038081283/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17038452955,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-apple-clang-arm-release-49878394454-2",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038452955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038452955.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17038452955/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17038452955,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-apple-clang-arm-release-49878394454-2",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038452955.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038452955.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17038452955/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17038505154,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038505154.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038505154.zip",
+        "member": "qualified-run.log"
+      },
+      "interface": "qualified",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17038505154/results.json"
+    },
+    {
+      "discipline": "performance",
+      "observation": {
+        "id": "QSA-MLKEM-768-PERF-001",
+        "status": "pass",
+        "cases": 768,
+        "expected_cases": 768
+      },
+      "provenance": {
+        "artifact_id": 17038505154,
+        "run_id": 49878394454,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "f95d713cf6f70237013c41417832926e21743076",
+        "profile": "qsa07a-clang-avx2-release-49878394454-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038505154.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17038505154.zip",
+        "member": "selected-768-run.log"
+      },
+      "interface": "selected-768",
+      "profile": "release",
+      "raw_result": "Components/ML-KEM/Results/Executions/17038505154/results.json"
+    }
+  ]
+}

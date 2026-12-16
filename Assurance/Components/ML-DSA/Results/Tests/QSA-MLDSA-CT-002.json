@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLDSA-CT-002",
+  "subject_id": "ML-DSA",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "observations": [
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLDSA-CT-002",
+        "name": "eta-roundtrip",
+        "samples": 1049769,
+        "class_counts": [
+          524774,
+          524995
+        ],
+        "selected_statistic_class_counts": [
+          494099,
+          494247
+        ],
+        "max_abs_t": 2.040083573216099,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "eta-roundtrip.bin"
+      },
+      "provenance": {
+        "artifact_id": 17044617575,
+        "run_id": 49895574647,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-timing-clang-49895574647-1",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044617575.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044617575.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-DSA/Results/Executions/17044617575/results.json"
+    },
+    {
+      "discipline": "timing",
+      "observation": {
+        "id": "QSA-MLDSA-CT-002",
+        "name": "eta-roundtrip",
+        "samples": 1049769,
+        "class_counts": [
+          524774,
+          524995
+        ],
+        "selected_statistic_class_counts": [
+          523488,
+          523665
+        ],
+        "max_abs_t": 1.3718408759353644,
+        "detected": false,
+        "status": "no_timing_difference_detected",
+        "trace": "eta-roundtrip.bin"
+      },
+      "provenance": {
+        "artifact_id": 17044647586,
+        "run_id": 49895574647,
+        "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+        "profile": "qsa08a-timing-gcc-49895574647-2",
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044647586.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-DSA/Results/Archives/github-actions-artifact-17044647586.zip",
+        "member": "results.json"
+      },
+      "raw_result": "Components/ML-DSA/Results/Executions/17044647586/results.json"
+    }
+  ]
+}

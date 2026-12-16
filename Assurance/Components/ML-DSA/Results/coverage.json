@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "method": "Union of executable source-line identities across the scalar GCC coverage configurations. Inactive SIMD paths and noninstrumented code are outside this measure.",
+  "modules": [
+    {
+      "module": "dilithium.c",
+      "executed_lines": 14,
+      "instrumented_lines": 29
+    },
+    {
+      "module": "dilithium_parameter_impl.h",
+      "executed_lines": 20,
+      "instrumented_lines": 41
+    },
+    {
+      "module": "dilithiumbase.c",
+      "executed_lines": 804,
+      "instrumented_lines": 851
+    },
+    {
+      "module": "intutils.c",
+      "executed_lines": 12,
+      "instrumented_lines": 323
+    },
+    {
+      "module": "memutils.c",
+      "executed_lines": 34,
+      "instrumented_lines": 293
+    },
+    {
+      "module": "sha3.c",
+      "executed_lines": 399,
+      "instrumented_lines": 3024
+    }
+  ],
+  "raw_members": [
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-dilithium44.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium_parameter_impl.h.gcov",
+      "module": "dilithium_parameter_impl.h"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-dilithium44.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-dilithium65.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium_parameter_impl.h.gcov",
+      "module": "dilithium_parameter_impl.h"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-dilithium65.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-dilithium87.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium_parameter_impl.h.gcov",
+      "module": "dilithium_parameter_impl.h"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-dilithium87.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-qualified-coverage/#home#runner#work#_temp#qsa08a#deterministic-qualified-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-44-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-44-dilithium.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium.c.gcov",
+      "module": "dilithium.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-44-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-44-dilithiumbase.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-44-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-44-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-44-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-44-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-44-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-44-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-65-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-65-dilithium.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium.c.gcov",
+      "module": "dilithium.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-65-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-65-dilithiumbase.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-65-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-65-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-65-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-65-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-65-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-65-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-87-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-87-dilithium.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium.c.gcov",
+      "module": "dilithium.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-87-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-87-dilithiumbase.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-87-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-87-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-87-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-87-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "deterministic-selected-87-coverage/#home#runner#work#_temp#qsa08a#deterministic-selected-87-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-dilithium44.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium_parameter_impl.h.gcov",
+      "module": "dilithium_parameter_impl.h"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-dilithium65.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium_parameter_impl.h.gcov",
+      "module": "dilithium_parameter_impl.h"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-dilithium44.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-dilithium65.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-dilithium87.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium_parameter_impl.h.gcov",
+      "module": "dilithium_parameter_impl.h"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-dilithium87.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-qualified-coverage/#home#runner#work#_temp#qsa08a#hedged-qualified-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-44-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-44-dilithium.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium.c.gcov",
+      "module": "dilithium.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-44-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-44-dilithiumbase.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-44-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-44-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-44-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-44-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-44-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-44-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-65-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-65-dilithium.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium.c.gcov",
+      "module": "dilithium.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-65-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-65-dilithiumbase.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-65-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-65-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-65-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-65-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-65-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-65-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-87-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-87-dilithium.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithium.c.gcov",
+      "module": "dilithium.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-87-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-87-dilithiumbase.gcno###home#runner#work#QSC#QSC#Source#QSC#dilithiumbase.c.gcov",
+      "module": "dilithiumbase.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-87-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-87-intutils.gcno###home#runner#work#QSC#QSC#Source#QSC#intutils.c.gcov",
+      "module": "intutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-87-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-87-memutils.gcno###home#runner#work#QSC#QSC#Source#QSC#memutils.c.gcov",
+      "module": "memutils.c"
+    },
+    {
+      "artifact": 17044208585,
+      "member": "hedged-selected-87-coverage/#home#runner#work#_temp#qsa08a#hedged-selected-87-sha3.gcno###home#runner#work#QSC#QSC#Source#QSC#sha3.c.gcov",
+      "module": "sha3.c"
+    }
+  ]
+}

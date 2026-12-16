@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
+  "compiler": "gcc",
+  "shard": "polynomial",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-tree-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/ML-DSA/Extended/polynomial_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa08a-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08a-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa08a-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08a-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa08a-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08a-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa08a-timing/eta-pack.bin"
+      ],
+      "log": "eta-pack.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08a-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa08a-timing/eta-roundtrip.bin"
+      ],
+      "log": "eta-roundtrip.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-MLDSA-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        25066,
+        24923
+      ],
+      "selected_statistic_class_counts": [
+        24665,
+        23662
+      ],
+      "max_abs_t": 464.3578018420025,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-MLDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        524774,
+        524995
+      ],
+      "max_abs_t": 2.2759428181611496,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-MLDSA-CT-001",
+      "name": "eta-pack",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        374090,
+        374310
+      ],
+      "max_abs_t": 2.1028106311017454,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "eta-pack.bin"
+    },
+    {
+      "id": "QSA-MLDSA-CT-002",
+      "name": "eta-roundtrip",
+      "samples": 1049769,
+      "class_counts": [
+        524774,
+        524995
+      ],
+      "selected_statistic_class_counts": [
+        523488,
+        523665
+      ],
+      "max_abs_t": 1.3718408759353644,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "eta-roundtrip.bin"
+    }
+  ],
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "a7947ff83e77ff7f0e3e61a6f21479f6ae40137e23a38f07517854f1785ec6f5",
+    "eta-pack.bin": "3eb9d13bb11c481064cc4565f25201b5780e35ad9331ce8e8fd2820a165cf30e",
+    "eta-pack.log": "1d320389e0237bfa4a936e95e3daa7fdbcf79608f340cb75631173128af290c3",
+    "eta-roundtrip.bin": "8e14b185c884bf1aa110eb98cbd1ae137f5e15f2b71df05fa7e2c1ca55e34f9c",
+    "eta-roundtrip.log": "6be2c25a6480a36dfc3749545e739c52a7ff0422942faead5644034c38184e1f",
+    "negative-control.bin": "09871b64ae72b29a73d01a68c40d50da429f7984a417659577495254df3849cc",
+    "negative-control.log": "49123d787094b3755fd5d50035bb3b4c545d90d71d019fc1a62001e084a429b2",
+    "positive-control.bin": "37f0421f15cb0156d65edf23b389f54683be7b9f283f0e583b0422368b3d415b",
+    "positive-control.log": "3e3f7289a3beb443ea58090b96312b2d7669ae04af0413bf5fa32528399f4296",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timing": "213811e369d5fe3890869ee01a05a0608b6cd589d9cebd5f26989331e5fc7199"
+  }
+}

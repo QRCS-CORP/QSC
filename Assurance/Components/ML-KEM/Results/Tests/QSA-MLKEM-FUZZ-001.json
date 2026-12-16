@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-MLKEM-FUZZ-001",
+  "subject_id": "ML-KEM",
+  "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+  "observations": [
+    {
+      "discipline": "fuzz",
+      "observation": {
+        "id": "QSA-MLKEM-FUZZ-001",
+        "status": "pass",
+        "runs": 50000
+      },
+      "provenance": {
+        "artifact_id": 17034749223,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-fuzz-avx2-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034749223.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17034749223.zip",
+        "member": "execution.log"
+      }
+    },
+    {
+      "discipline": "fuzz",
+      "observation": {
+        "id": "QSA-MLKEM-FUZZ-001",
+        "status": "pass",
+        "runs": 50000
+      },
+      "provenance": {
+        "artifact_id": 17035589421,
+        "run_id": 49875717339,
+        "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+        "assurance_commit": "53e2e46fc7e680baa3c36bd123c17b2237e0a067",
+        "profile": "qsa07a-fuzz-scalar-49875717339-1",
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035589421.zip"
+      },
+      "primary_evidence": {
+        "archive": "Components/ML-KEM/Results/Archives/github-actions-artifact-17035589421.zip",
+        "member": "execution.log"
+      }
+    }
+  ]
+}
