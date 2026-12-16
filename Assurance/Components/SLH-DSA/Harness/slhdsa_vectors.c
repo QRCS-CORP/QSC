@@ -227,6 +227,7 @@ static bool signature_test(void)
 	size_t slen;
 	size_t completed;
 	bool res;
+	bool policy;
 
 	stream = fopen("sign.bin", "rb");
 	completed = 0U;
@@ -240,6 +241,13 @@ static bool signature_test(void)
 				read_u32(stream, &mlen) && read_u32(stream, &clen) && mlen <= sizeof(msg) && clen <= 255U &&
 				read_bytes(stream, sk, sizeof(sk)) && read_bytes(stream, randomizer, QSA_N) &&
 				read_bytes(stream, msg, mlen) && read_bytes(stream, ctx, clen) && read_bytes(stream, expected_sig, QSA_SIG);
+			policy = res && QSA_N > 16U && (alg == 1U || alg == 3U);
+			if (!res)
+			{
+				printf("Signature fixture read failed at index %u\n", (unsigned int)i);
+				break;
+			}
+
 			randomizer_length = QSA_N;
 			slen = 0U;
 			qsc_memutils_set_value(sig + QSA_SIG, QSA_GUARD, 0xA5U);
@@ -273,7 +281,16 @@ static bool signature_test(void)
 				res = false;
 			}
 
-			res = res && slen == QSA_SIG && check_guard(sig + QSA_SIG) && qsc_memutils_are_equal(sig, expected_sig, QSA_SIG);
+			if (policy)
+			{
+				res = !res && slen == 0U && check_guard(sig + QSA_SIG);
+				printf("PREHASH-POLICY %s SIGN fixture %u algorithm %u deterministic %u expected rejection\n",
+					res ? "PASS" : "FAIL", (unsigned int)tc, (unsigned int)alg, (unsigned int)det);
+			}
+			else
+			{
+				res = res && slen == QSA_SIG && check_guard(sig + QSA_SIG) && qsc_memutils_are_equal(sig, expected_sig, QSA_SIG);
+			}
 
 			if (!res)
 			{
@@ -292,7 +309,7 @@ static bool signature_test(void)
 		fclose(stream);
 	}
 
-	return report("ACVP-SIGN-001", completed, res);
+	return report("SIGN-FIXTURES-001", completed, res);
 }
 
 /*! \brief Compare external verification with public positive and negative fixtures. \return True when all decisions agree. */
@@ -308,6 +325,7 @@ static bool verification_test(void)
 	size_t completed;
 	bool res;
 	bool actual;
+	bool policy;
 
 	stream = fopen("verify.bin", "rb");
 	completed = 0U;
@@ -321,6 +339,13 @@ static bool verification_test(void)
 				read_u32(stream, &mlen) && read_u32(stream, &clen) && mlen <= sizeof(msg) && clen <= 255U &&
 				read_bytes(stream, pk, sizeof(pk)) && read_bytes(stream, msg, mlen) &&
 				read_bytes(stream, ctx, clen) && read_bytes(stream, sig, QSA_SIG);
+			policy = res && QSA_N > 16U && (alg == 1U || alg == 3U);
+			if (!res)
+			{
+				printf("Verification fixture read failed at index %u\n", (unsigned int)i);
+				break;
+			}
+
 			actual = false;
 
 			if (res && alg == 0U)
@@ -338,7 +363,13 @@ static bool verification_test(void)
 				res = false;
 			}
 
-			res = res && actual == (passed != 0U);
+			res = res && actual == (!policy && passed != 0U);
+
+			if (policy)
+			{
+				printf("PREHASH-POLICY %s VERIFY fixture %u algorithm %u corpus decision %u expected rejection\n",
+					res ? "PASS" : "FAIL", (unsigned int)tc, (unsigned int)alg, (unsigned int)passed);
+			}
 
 			if (!res)
 			{
@@ -357,7 +388,7 @@ static bool verification_test(void)
 		fclose(stream);
 	}
 
-	return report("ACVP-VERIFY-001", completed, res);
+	return report("VERIFY-FIXTURES-001", completed, res);
 }
 #endif
 

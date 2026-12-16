@@ -105,13 +105,18 @@ def main():
             expected={f"QSA-SLHDSA-{label}-LIFECYCLE-001":1,f"QSA-SLHDSA-{label}-ATTACHED-001":1}
             if not selected and p!="512s":
                 for k,suffix in (("keygen","KEYGEN"),("sign","SIGN"),("verify","VERIFY")):
-                    expected[f"QSA-SLHDSA-{label}-ACVP-{suffix}-001"]=provenance["fixtures"][p][k]["count"]
+                    expected[f"QSA-SLHDSA-{label}-"+("ACVP-KEYGEN" if suffix=="KEYGEN" else suffix+"-FIXTURES")+"-001"]=provenance["fixtures"][p][k]["count"]
             if {t["id"]:t["cases"] for t in tests}!=expected or "SUMMARY 0 failed" not in log:raise RuntimeError("Named test count mismatch")
-            record["results"].append(dict(interface=name,binary=str(exe.relative_to(out)),binary_sha256=sha(exe),log=name+"-run.log",tests=tests,performance=re.findall(r"^PERF (.*)$",log,re.M)))
+            policy_lines=re.findall(r"^PREHASH-POLICY PASS (.*)$",log,re.M)
+            if not selected and p!="512s":
+                expected_policy=sum(c["expected_qsc_outcome"]=="policy_rejection" for k in ("sign","verify") for c in provenance["fixtures"][p][k]["cases"])
+                if len(policy_lines)!=expected_policy:
+                    raise RuntimeError("Prehash policy case count mismatch")
+            record["results"].append(dict(policy_rejections=policy_lines,interface=name,binary=str(exe.relative_to(out)),binary_sha256=sha(exe),log=name+"-run.log",tests=tests,performance=re.findall(r"^PERF (.*)$",log,re.M)))
             if profile=="coverage":
                 gcov_dir=work/"coverage";gcov_dir.mkdir()
                 for gcno in sorted(work.glob("*.gcno")):
-                    run(["gcov","-b","-c","-p",gcno],name+"-coverage-"+gcno.stem,cwd=gcov_dir)
+                    run(["gcov-14","-b","-c","-p",gcno],name+"-coverage-"+gcno.stem,cwd=gcov_dir)
         # Isolate expensive extension and selected API evidence to representative native configurations.
         for p in SETS:
             if p=="512s" and not (profile=="release" or (profile=="sanitizer" and backend in ("scalar","arm"))):continue

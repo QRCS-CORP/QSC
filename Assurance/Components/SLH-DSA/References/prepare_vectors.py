@@ -103,7 +103,9 @@ def main():
                         if selected.get(k,0)>=1:continue
                         raw=struct.pack("<5I",tc,alg,valid,len(message),len(context))+hex_field(row,"pk",2*n)+message+context+signature
                         kind="verify"
-                records[p][kind].append((raw,dict(tcId=tc,tgId=g["tgId"],algorithm=alg,deterministic=det,expected_valid=valid)))
+                policy=(alg in (1,3) and n>16)
+                records[p][kind].append((raw,dict(tcId=tc,tgId=g["tgId"],algorithm=alg,deterministic=det,
+                                                 corpus_expected_valid=valid,expected_qsc_outcome="policy_rejection" if policy else "corpus_agreement")))
                 selected[k]=selected.get(k,0)+1
     manifest={}
     for p,groups in records.items():
@@ -117,7 +119,7 @@ def main():
         require(selected.get((p,"sign",0,True),0)>0,f"Missing deterministic pure signature {p}")
         require(selected.get((p,"verify",0,True),0)>0 and selected.get((p,"verify",0,False),0)>0,f"Missing pure decision group {p}")
     report=dict(revision=REV,sources=sources,fixtures=manifest,exclusions=excluded,
-                scope="Bounded representative sample per SHAKE profile, mode and supported prehash algorithm; internal interfaces, SHA2 profiles, unsupported prehash algorithms and over-bound messages excluded.")
+                scope="Bounded representative sample per SHAKE profile, mode and prehash algorithm; SHA-256 and SHAKE128 fixtures for category 3/5 require explicit policy rejection under FIPS 205 section 10.2.2; internal interfaces, SHA2 profiles, unsupported prehash algorithms and over-bound messages excluded.")
     (out/"fixture-provenance.json").write_text(json.dumps(report,indent=2)+"\n")
     (out/"SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out).as_posix()}\n" for p in sorted(out.rglob("*")) if p.is_file() and p.name!="SHA256SUMS"))
     print(json.dumps({p:{k:v["count"] for k,v in g.items()} for p,g in manifest.items()},indent=2),flush=True)
