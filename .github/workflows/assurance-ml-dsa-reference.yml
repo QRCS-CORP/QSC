@@ -1,0 +1,66 @@
+name: QSA-08A ML-DSA Independent Reference
+run-name: QSA-08A ML-DSA Independent Reference
+on:
+  push:
+    branches: ['assurance/qsa-08a-ml-dsa']
+    paths: ['.github/workflows/assurance-ml-dsa-reference.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    name: 'GCC ${{ matrix.backend }} Reference Correspondence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {backend: scalar, flags: '-march=x86-64 -mno-avx'}
+          - {backend: avx2, flags: '-mavx2 -mbmi2'}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: GiacomoPope/dilithium-py
+          ref: 9a462683e14f00bfde14e7c885569b52253cabc8
+          path: independent-reference
+          persist-credentials: false
+      - name: Execute Independent Reference Qualification
+        env:
+          QSA_BACKEND: ${{ matrix.backend }}
+          QSA_FLAGS: ${{ matrix.flags }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/qsa08a-reference"
+          mkdir -p "$out"
+          git diff --exit-code c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7 HEAD -- Source CMakeLists.txt cmake
+          if [ "$QSA_BACKEND" = avx2 ]; then
+            grep -qw avx2 /proc/cpuinfo
+            grep -qw bmi2 /proc/cpuinfo
+          fi
+          gcc --version > "$out/compiler.log"
+          cat /proc/cpuinfo > "$out/cpuinfo.log"
+          root="$PWD/Assurance/Components/ML-DSA"
+          python3 "$root/References/prepare_vectors.py" "$out"
+          python3 "$root/Extended/prepare_independent.py" "$PWD/independent-reference" "$out" 2>&1 | tee "$out/reference-preparation.log"
+          src="$PWD/Source/QSC"
+          for mode in deterministic hedged; do
+            defines=""
+            if [ "$mode" = hedged ]; then defines="-DQSC_DILITHIUM_RANDOMIZED_SIGNING"; fi
+            gcc -std=gnu11 -O2 -g -DNDEBUG -ffunction-sections -fdata-sections $QSA_FLAGS $defines -I"$src" "$root/Harness/mldsa_vectors.c" "$src/dilithium44.c" "$src/dilithium65.c" "$src/dilithium87.c" "$src/sha3.c" "$src/memutils.c" "$src/intutils.c" -pthread -lm -ldl -Wl,--gc-sections -o "$out/$mode" 2>&1 | tee "$out/$mode-build.log"
+            (cd "$out"; "./$mode" 2>&1 | tee "$mode-run.log")
+            test "$(grep -c '^PASS QSA-MLDSA-' "$out/$mode-run.log")" = 12
+          done
+          printf '%s\n' 'c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7' > "$out/source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$out/assurance-commit.txt"
+          (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Retain Qualification Evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa08a-reference-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa08a-reference/
+          if-no-files-found: warn
