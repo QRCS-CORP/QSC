@@ -1279,7 +1279,7 @@ uint32_t kyber_rej_uniform_avx2(int16_t* restrict r, const uint8_t* restrict buf
     ctr = 0;
     pos = 0;
 
-    while (ctr <= QSC_KYBER_N - 32 && pos <= QSC_AVX_REJ_UNIFORM_BUFLEN - 48)
+    while (ctr <= QSC_KYBER_N - 32 && pos <= QSC_AVX_REJ_UNIFORM_BUFLEN - 56U)
     {
         f0 = _mm256_loadu_si256((const __m256i*)&buf[pos]);
         f1 = _mm256_loadu_si256((const __m256i*)&buf[pos + 24U]);
@@ -1320,7 +1320,7 @@ uint32_t kyber_rej_uniform_avx2(int16_t* restrict r, const uint8_t* restrict buf
         ctr += _mm_popcnt_u32((good >> 24) & 0xFF);
     }
 
-    while (ctr <= QSC_KYBER_N - 8U && pos <= QSC_AVX_REJ_UNIFORM_BUFLEN - 12U)
+    while (ctr <= QSC_KYBER_N - 8U && pos <= QSC_AVX_REJ_UNIFORM_BUFLEN - 16U)
     {
         f = _mm_loadu_si128((const __m128i*)&buf[pos]);
         f = _mm_shuffle_epi8(f, _mm256_castsi256_si128(idx8));
