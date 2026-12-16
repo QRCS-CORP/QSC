@@ -1,0 +1,43 @@
+name: QSA-07A and QSA-08A Evidence Publication
+run-name: QSA-07A and QSA-08A Evidence Publication
+on:
+  push:
+    branches: ['assurance/pqc-publication']
+    paths:
+      - '.github/workflows/assurance-pqc-publication.yml'
+      - 'Assurance/Common/Configurations/qsa-07a-08a-publication.json'
+      - 'Assurance/Common/Runners/archive_pqc.py'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    name: Verified post-quantum evidence publication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Retain primary evidence and regenerate catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Assurance/Common/Runners/archive_pqc.py
+      - name: Validate and commit scoped package
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add Assurance README.md .github/workflows
+          git diff --cached --name-only '20bf169bd9d64af6b904e633bc97cb7674ca31fa' -- Source CMakeLists.txt cmake | tee "$RUNNER_TEMP/source-diff.txt"
+          test ! -s "$RUNNER_TEMP/source-diff.txt"
+          git config user.name 'QRCS assurance publication'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Integrate ML-KEM and ML-DSA qualification evidence'
+          git push origin HEAD:refs/heads/assurance/pqc-publication
+      - name: Publish to master
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/master | cut -f1)" = '20bf169bd9d64af6b904e633bc97cb7674ca31fa'
+          git push origin HEAD:refs/heads/master

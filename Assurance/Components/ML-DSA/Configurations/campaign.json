@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-08A",
+  "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+  "status": "native_execution_in_progress",
+  "reference": {
+    "repository": "usnistgov/ACVP-Server",
+    "revision": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "applicable_unique_cases": 210,
+    "excluded_cases": 405,
+    "scope": "pure external message interface; all standardized sets; deterministic and hedged"
+  },
+  "matrix": {
+    "native_jobs": 20,
+    "preflight_jobs": 1,
+    "signing_modes": [
+      "deterministic",
+      "hedged"
+    ],
+    "interfaces": [
+      "qualified",
+      "selected"
+    ],
+    "parameter_sets": [
+      44,
+      65,
+      87
+    ]
+  },
+  "dependencies": [
+    "QSA-01",
+    "QSA-06A/QSA-06B",
+    "QSA-13A"
+  ],
+  "remaining": [
+    "bounded formal targets",
+    "relational verification",
+    "timing screening with rejection-loop threat model",
+    "coverage-guided fuzzing",
+    "performance",
+    "semantic binary review",
+    "dependency acceptance",
+    "evidence integration"
+  ]
+}
