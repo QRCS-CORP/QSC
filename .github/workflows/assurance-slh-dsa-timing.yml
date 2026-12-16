@@ -1,0 +1,42 @@
+name: QSA-08B SLH-DSA Timing Qualification
+run-name: QSA-08B SLH-DSA Timing Qualification
+on:
+  push:
+    branches: ['assurance/qsa-08b-slh-dsa']
+    paths:
+      - '.github/workflows/assurance-slh-dsa-timing.yml'
+      - 'Assurance/Components/SLH-DSA/Extended/hash_timing.c'
+      - 'Assurance/Components/SLH-DSA/Extended/timing.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  timing:
+    name: Dudect ${{ matrix.compiler }} scalar keyed hashing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision compiler and pinned Dudect
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y gcc-14 clang-18 binutils
+          git init "$RUNNER_TEMP/dudect"
+          git -C "$RUNNER_TEMP/dudect" fetch --depth 1 https://github.com/oreparaz/dudect.git dc269651fb2567e46755cfb2a13d3875592968b5
+          git -C "$RUNNER_TEMP/dudect" checkout --detach FETCH_HEAD
+      - name: Execute timing qualification
+        run: python3 Assurance/Components/SLH-DSA/Extended/timing.py '${{ matrix.compiler }}' hash "$RUNNER_TEMP/dudect" "$RUNNER_TEMP/qsa08b-timing"
+      - name: Retain primary timing results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa08b-timing-${{ matrix.compiler }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa08b-timing/
+          if-no-files-found: error

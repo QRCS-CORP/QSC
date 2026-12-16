@@ -116,7 +116,7 @@ uint8_t do_one_computation(uint8_t* data)
 {
 	spx_ctx ctx = { 0U };
 	uint32_t addr[8U] = { 0U };
-	uint8_t out[SPX_N];
+	uint8_t out[QSC_SPHINCSPLUS_SHAKE128F_SIGN_RANDOM_SIZE];
 	uint8_t res;
 
 	switch (target)
@@ -147,7 +147,7 @@ uint8_t do_one_computation(uint8_t* data)
 		}
 		case 2U:
 		{
-			qsc_memutils_copy(ctx.sk_seed, data, SPX_N);
+			qsc_memutils_copy(ctx.sk_seed, data, QSC_SPHINCSPLUS_SHAKE128F_SIGN_RANDOM_SIZE);
 			sphincsplus_prf_addr(out, &ctx, addr);
 			__asm__ volatile ("" : : "m"(out) : "memory");
 			res = out[0U];
@@ -193,7 +193,7 @@ int main(int argc, char** argv)
 	}
 
 	target = (unsigned int)(argv[1U][0U] - '0');
-	config.chunk_size = SPX_N;
+	config.chunk_size = QSC_SPHINCSPLUS_SHAKE128F_SIGN_RANDOM_SIZE;
 	config.number_measurements = 50000U;
 	fp = fopen(argv[2U], "wb");
 
