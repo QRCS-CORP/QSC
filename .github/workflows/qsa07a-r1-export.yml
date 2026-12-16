@@ -1,0 +1,30 @@
+name: QSA-07A R1 changed-file export
+on:
+  push:
+    branches: ['assurance/qsa-07a-r1-review']
+    paths: ['.github/workflows/qsa07a-r1-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify and export only two proposed source files
+        run: |
+          set -euo pipefail
+          base=d1d0ae13568e8afe80981ce0dad483c2fd0cad7f
+          test "$(git diff --name-only "$base" HEAD -- Source)" = "$(printf 'Source/QSC/kyberbase.c\nSource/QSC/kyberbase_avx2.c')"
+          git diff --check "$base" HEAD -- Source
+          git diff "$base" HEAD -- Source
+          mkdir -p "$RUNNER_TEMP/qsa07a-r1/Source/QSC"
+          cp Source/QSC/kyberbase.c Source/QSC/kyberbase_avx2.c "$RUNNER_TEMP/qsa07a-r1/Source/QSC/"
+      - name: Upload changed source files
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: QSA-07A-R1-changed-files
+          path: ${{ runner.temp }}/qsa07a-r1/
+          if-no-files-found: error
