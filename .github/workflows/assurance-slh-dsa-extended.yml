@@ -5,6 +5,9 @@ on:
     branches: ['assurance/qsa-08b-slh-dsa']
     paths:
       - '.github/workflows/assurance-slh-dsa-extended.yml'
+      - 'Assurance/Components/SLH-DSA/Configurations/formal*.json'
+      - 'Assurance/Components/SLH-DSA/Extended/address_contract.c'
+      - 'Assurance/Components/SLH-DSA/Extended/public_fixture_fuzz.c'
   workflow_dispatch:
 permissions:
   contents: read
