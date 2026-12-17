@@ -1,0 +1,52 @@
+name: QSA-11A/B Encoding and X.509 Qualification
+run-name: QSA-11A/B Encoding and X.509 Qualification
+on:
+  push:
+    branches: ['assurance/qsa-11-encoding-x509']
+    paths:
+      - '.github/workflows/assurance-qsa11-native.yml'
+      - 'Assurance/Components/Encoding/Runners/**'
+      - 'Assurance/Components/X509/Runners/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - { name: gcc-linux-release-p1, os: ubuntu-24.04, compiler: gcc, profile: release, pq: '1', openssl: '--openssl' }
+          - { name: gcc-linux-release-p3, os: ubuntu-24.04, compiler: gcc, profile: release, pq: '3', openssl: '--openssl' }
+          - { name: gcc-linux-release-p5, os: ubuntu-24.04, compiler: gcc, profile: release, pq: '5', openssl: '--openssl' }
+          - { name: clang-linux-release-p1, os: ubuntu-24.04, compiler: clang, profile: release, pq: '1', openssl: '--openssl' }
+          - { name: msvc-windows-release-p1, os: windows-2022, compiler: msvc, profile: release, pq: '1', openssl: '' }
+          - { name: apple-clang-macos-release-p1, os: macos-14, compiler: apple-clang, profile: release, pq: '1', openssl: '' }
+          - { name: gcc-linux-sanitizer-p1, os: ubuntu-24.04, compiler: gcc, profile: sanitizer, pq: '1', openssl: '--openssl' }
+          - { name: clang-linux-sanitizer-p1, os: ubuntu-24.04, compiler: clang, profile: sanitizer, pq: '1', openssl: '--openssl' }
+          - { name: gcc-linux-coverage-p1, os: ubuntu-24.04, compiler: gcc, profile: coverage, pq: '1', openssl: '--openssl' }
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Linux conformance dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y cmake gcc clang libssl-dev gcovr
+      - name: Execute source-pinned fixed regression suites
+        shell: bash
+        run: |
+          python Assurance/Components/Encoding/Runners/qualify.py --compiler "${{ matrix.compiler }}" --profile "${{ matrix.profile }}" --pq-profile "${{ matrix.pq }}" ${{ matrix.openssl }} --output "$RUNNER_TEMP/qsa11-evidence"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa11-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa11-evidence/
+          if-no-files-found: warn
