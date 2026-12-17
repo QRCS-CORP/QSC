@@ -1,0 +1,247 @@
+{
+  "campaign": "QSA-07B",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "assurance_commit": "f295ee0dce36a2c336673f4f4149ae2ef2aee210",
+  "compiler": "msvc",
+  "backend": "scalar",
+  "profile": "release",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "architecture": "AMD64",
+  "vectors_per_parameter": 100,
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "D:\\a\\QSC\\QSC",
+        "diff",
+        "--exit-code",
+        "0b0971465700d73aa1bc27854e97826b07871cbf",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt",
+        "cmake"
+      ],
+      "log": "protected-source.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "systeminfo"
+      ],
+      "log": "host-inventory.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/Bv"
+      ],
+      "log": "compiler-version.log",
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/Gy",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSCTest",
+        "/ID:\\a\\_temp\\qsa07b",
+        "/DQSA_EXPECT_SCALAR",
+        "/DQSA_KAT_COUNT=100",
+        "/DQSC_FRODO_S5N1344",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\FrodoKEM\\Harness\\functional.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodo.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_avx2.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_avx512.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_neon.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\nistrng.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\testutils.c",
+        "/Fe:D:\\a\\_temp\\qsa07b\\qualified-and-generic-1344\\qualify.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "Bcrypt.lib",
+        "Advapi32.lib"
+      ],
+      "log": "qualified-and-generic-1344-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa07b\\qualified-and-generic-1344\\qualify.exe"
+      ],
+      "log": "qualified-and-generic-1344-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/Gy",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSCTest",
+        "/ID:\\a\\_temp\\qsa07b",
+        "/DQSA_EXPECT_SCALAR",
+        "/DQSA_KAT_COUNT=100",
+        "/DQSC_FRODO_S1N640",
+        "/DQSA_GENERIC_ONLY",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\FrodoKEM\\Harness\\functional.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodo.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_avx2.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_avx512.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_neon.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\nistrng.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\testutils.c",
+        "/Fe:D:\\a\\_temp\\qsa07b\\generic-640\\qualify.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "Bcrypt.lib",
+        "Advapi32.lib"
+      ],
+      "log": "generic-640-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa07b\\generic-640\\qualify.exe"
+      ],
+      "log": "generic-640-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/Gy",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSCTest",
+        "/ID:\\a\\_temp\\qsa07b",
+        "/DQSA_EXPECT_SCALAR",
+        "/DQSA_KAT_COUNT=100",
+        "/DQSC_FRODO_S3N976",
+        "/DQSA_GENERIC_ONLY",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\FrodoKEM\\Harness\\functional.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodo.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_avx2.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_avx512.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\frodobase_neon.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\nistrng.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\testutils.c",
+        "/Fe:D:\\a\\_temp\\qsa07b\\generic-976\\qualify.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "Bcrypt.lib",
+        "Advapi32.lib"
+      ],
+      "log": "generic-976-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa07b\\generic-976\\qualify.exe"
+      ],
+      "log": "generic-976-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "configuration": "qualified-and-generic-1344",
+      "binary_sha256": "0a9d604ebae009aef3adfe1b6ff87cd1dbb51197d624a54de1baff0663549daa",
+      "tests": [
+        [
+          "QSA-FRODO-640-KAT-001",
+          "1.328"
+        ],
+        [
+          "QSA-FRODO-976-KAT-001",
+          "2.940"
+        ],
+        [
+          "QSA-FRODO-1344-KAT-001",
+          "5.441"
+        ],
+        [
+          "QSA-FRODO-GENERIC-KAT-001",
+          "0.090"
+        ]
+      ]
+    },
+    {
+      "configuration": "generic-640",
+      "binary_sha256": "b582a663801f9fd185417ff40a3e2880c5119965fe420018ab9250a9a225f3c3",
+      "tests": [
+        [
+          "QSA-FRODO-GENERIC-KAT-001",
+          "0.022"
+        ]
+      ]
+    },
+    {
+      "configuration": "generic-976",
+      "binary_sha256": "8a5f6a61c96b70fa06629b8e638dca1c397803551e664d94091fd4e3bbd6ffc3",
+      "tests": [
+        [
+          "QSA-FRODO-GENERIC-KAT-001",
+          "0.048"
+        ]
+      ]
+    }
+  ],
+  "source_sha256": {
+    "Assurance\\Components\\FrodoKEM\\Harness\\functional.c": "d11942dc3cf1b93f4689c14ab3f7d6d94c99fdb558a2a3e06a8cd3c4ead43f7c",
+    "Assurance\\Components\\FrodoKEM\\Runners\\qualify.py": "7174a8efb7fd87ccc35eb3a0ee24622fde8da3a715e98c29e00e7c2146de09a3",
+    "Source\\QSC\\frodo.c": "77c1722fa8af60ec8dce8188e626cc3b83dba9faf2e5582f1903a9f242cb16d8",
+    "Source\\QSC\\frodobase_avx2.c": "5546cb862ca21dfc55bafbce60478c5d67b6b269010857b9a604db4644755ba8",
+    "Source\\QSC\\frodobase_avx512.c": "f4f6e54bdd00e25b01cdad8ada8947adb10a9d9eee99822bbba20fbc50ef0f59",
+    "Source\\QSC\\frodobase_neon.c": "0c85148c6f5c0de8e2eef261f48c5464b07551aa00a77aaa98c7efebcdcf2286",
+    "Source\\QSC\\sha3.c": "12ea33ae5f45b668a6ba37f2c2c222821432a7f0f45f04703d3ac1d299b36edc",
+    "Source\\QSC\\intutils.c": "ab8b24194b2307d08af6401b8cf3b31675d56c7ac6b62b937e57687534a31e7b",
+    "Source\\QSC\\memutils.c": "b79ce8735039e068d3d38bd19e756d5c382d9c18ec255855ca91a35d1a885157",
+    "Source\\QSC\\aes.c": "18fc660da3dde9406f0e6b5fc3c3b13ada72e16bfdd44fe6e589c052a7842adb",
+    "Source\\QSCTest\\nistrng.c": "b25f28d34bb137141c675ea67388d9ab9c256919e6d2ba78e005d87f5550d640",
+    "Source\\QSCTest\\testutils.c": "ea91f1c29de7f37df40929a1d21c2c106a9ae4844d309dcebebea68df133623a",
+    "Source\\QSCTest\\frodo_test.c": "a56a38e9a085a0ef5e6cae57f99c72eb14ecd8ae8447502436a9cd680477934b",
+    "Source\\QSC\\frodo.h": "836a86eef133945fe0eedec8d075fa4807d7542d0ebaf8443c674c1dbcaf9844",
+    "Source\\QSC\\frodo_multi.h": "aafb36d13ba0329342021de006802140b6a3c5f8fa66323f68c1af4af2fcb8b8",
+    "Source\\QSC\\frodobase_avx2.h": "83c50af1d5718bfc72199133afb3b4df6bdc2fd0c19e08e164e55850f41d1781",
+    "Source\\QSC\\frodobase_avx512.h": "ddef25f220b6d4a7c402b9e604a5f846126c223c40be0d0b3ebbf667603c4265",
+    "Source\\QSC\\frodobase_neon.h": "c66a32a4806f5ed108f81bf7e38e41989dc72b1585e7a66f09fb1cb6c62b80c6"
+  },
+  "kat_include_sha256": "7c07773d3d669a7172e5cb1aab1a8381f38f054bf2260b698586e32ba80da338",
+  "artifact_id": 17065066314,
+  "archive": "Components/FrodoKEM/Results/Archives/github-actions-artifact-17065066314.zip",
+  "selection": "current",
+  "run_id": 49940506409,
+  "attempt": 1
+}

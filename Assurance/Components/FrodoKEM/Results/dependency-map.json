@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "FrodoKEM",
+      "upstream": "Keccak",
+      "property": "SHAKE/SHA3",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "SecureRandom",
+      "property": "Production RNG callback and entropy service",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "IntUtils",
+      "property": "Integer and conversion primitives",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "MemUtils",
+      "property": "Memory operations",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    }
+  ]
+}

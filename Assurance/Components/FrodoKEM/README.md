@@ -48,8 +48,8 @@ See [native runner](Runners/qualify.py), [functional harness](Harness/functional
 | Indexed observations | 108 |
 | Original accepted evidence archives | 18 |
 | Superseded host preflight archives | 2 |
-| Archive members hashed | @MEMBERS@ |
-| Internal manifest entries verified | @MANIFEST@ |
+| Archive members hashed | 442 |
+| Internal manifest entries verified | 422 |
 
 ### 3.1 Workflow execution
 

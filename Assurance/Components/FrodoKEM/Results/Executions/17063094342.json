@@ -1,0 +1,246 @@
+{
+  "campaign": "QSA-07B",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "assurance_commit": "f295ee0dce36a2c336673f4f4149ae2ef2aee210",
+  "compiler": "gcc",
+  "backend": "scalar",
+  "profile": "release",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "vectors_per_parameter": 100,
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "0b0971465700d73aa1bc27854e97826b07871cbf",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt",
+        "cmake"
+      ],
+      "log": "protected-source.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/QSC/QSC/Source/QSCTest",
+        "-I/home/runner/work/_temp/qsa07b",
+        "-march=x86-64",
+        "-mno-avx",
+        "-DQSA_EXPECT_SCALAR",
+        "-DQSA_KAT_COUNT=100",
+        "-DQSC_FRODO_S5N1344",
+        "/home/runner/work/QSC/QSC/Assurance/Components/FrodoKEM/Harness/functional.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodo.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_avx2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_avx512.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_neon.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa07b/qualified-and-generic-1344/qualify"
+      ],
+      "log": "qualified-and-generic-1344-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07b/qualified-and-generic-1344/qualify"
+      ],
+      "log": "qualified-and-generic-1344-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/QSC/QSC/Source/QSCTest",
+        "-I/home/runner/work/_temp/qsa07b",
+        "-march=x86-64",
+        "-mno-avx",
+        "-DQSA_EXPECT_SCALAR",
+        "-DQSA_KAT_COUNT=100",
+        "-DQSC_FRODO_S1N640",
+        "-DQSA_GENERIC_ONLY",
+        "/home/runner/work/QSC/QSC/Assurance/Components/FrodoKEM/Harness/functional.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodo.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_avx2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_avx512.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_neon.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa07b/generic-640/qualify"
+      ],
+      "log": "generic-640-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07b/generic-640/qualify"
+      ],
+      "log": "generic-640-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/QSC/QSC/Source/QSCTest",
+        "-I/home/runner/work/_temp/qsa07b",
+        "-march=x86-64",
+        "-mno-avx",
+        "-DQSA_EXPECT_SCALAR",
+        "-DQSA_KAT_COUNT=100",
+        "-DQSC_FRODO_S3N976",
+        "-DQSA_GENERIC_ONLY",
+        "/home/runner/work/QSC/QSC/Assurance/Components/FrodoKEM/Harness/functional.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodo.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_avx2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_avx512.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/frodobase_neon.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa07b/generic-976/qualify"
+      ],
+      "log": "generic-976-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa07b/generic-976/qualify"
+      ],
+      "log": "generic-976-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "configuration": "qualified-and-generic-1344",
+      "binary_sha256": "99f1d098c77fcbf02ec33b40f9c6162faf3306c7b0831ab2670ec40f501e70a5",
+      "tests": [
+        [
+          "QSA-FRODO-640-KAT-001",
+          "0.926"
+        ],
+        [
+          "QSA-FRODO-976-KAT-001",
+          "2.024"
+        ],
+        [
+          "QSA-FRODO-1344-KAT-001",
+          "3.642"
+        ],
+        [
+          "QSA-FRODO-GENERIC-KAT-001",
+          "0.060"
+        ]
+      ]
+    },
+    {
+      "configuration": "generic-640",
+      "binary_sha256": "6945fa3a45871246401ff930647230c7d899a9cbac21802a0e9482bca090266f",
+      "tests": [
+        [
+          "QSA-FRODO-GENERIC-KAT-001",
+          "0.016"
+        ]
+      ]
+    },
+    {
+      "configuration": "generic-976",
+      "binary_sha256": "f255743bfbc61cc2baddfd30b43afb22962c8bac1420d8b67bc754fc66ae74b5",
+      "tests": [
+        [
+          "QSA-FRODO-GENERIC-KAT-001",
+          "0.035"
+        ]
+      ]
+    }
+  ],
+  "source_sha256": {
+    "Assurance/Components/FrodoKEM/Harness/functional.c": "0e3ee16647ae2ad620b605c7a11bc5e3fffef45b75e51bac3f2102df760f8893",
+    "Assurance/Components/FrodoKEM/Runners/qualify.py": "1ec9c7b597dd31b9ce2720057bc1c289c27efe954d0073c6dfb06008eb885b5e",
+    "Source/QSC/frodo.c": "5d5590dc0e6e22e674d6ff7bb54509c1d57b9acb4a8eee0de71bb7c503f86159",
+    "Source/QSC/frodobase_avx2.c": "6233802bd08c99ce0704b239c5e23781bbc992f8190946f2ddb29e57d6bae154",
+    "Source/QSC/frodobase_avx512.c": "2bb8cf529a2f4a9b2be07e558ecdcd79ee428f849fdb81254c60b83c05b80a50",
+    "Source/QSC/frodobase_neon.c": "68392d667fafa1f9b97e2136a69b6e9381cf9e930db2c43442a3005848e28cee",
+    "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "Source/QSC/memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "Source/QSC/aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+    "Source/QSCTest/nistrng.c": "d7f0f724b3728d0b6558737594b694218e0bc0a8c957ba23387b6cf5b60976f9",
+    "Source/QSCTest/testutils.c": "79d4f800e99498b9f1a605574980ea270e4f2d0a065442d75abff8695c66b852",
+    "Source/QSCTest/frodo_test.c": "5a701f36cc45cc6336934930d29a5c11a8d230fd7aa69d97beb840df69ea75ce",
+    "Source/QSC/frodo.h": "413ef7643bd404694f826de4747bc3929b2240f9e849dfbc0b5018619b628894",
+    "Source/QSC/frodo_multi.h": "733885ce10196670dacd3923f975e9fd68cbc6e6603fd9998b4fc00ca664ca87",
+    "Source/QSC/frodobase_avx2.h": "5fa3ec217acf6c198fe8486b71db3d4bb756b150342fd0ebbc454f8ca323efae",
+    "Source/QSC/frodobase_avx512.h": "42fe591a7a8bf4e1fced923377804bb4d74fb055ba09edeec9306b1e10a8fe23",
+    "Source/QSC/frodobase_neon.h": "05c6cddc09eaa1bb53adb3bdf52b403561e484a0c0318ce11abe6f955a8abc9e"
+  },
+  "kat_include_sha256": "0b98a66a1ce57f87358963be80b2a5d6effacebf88eca446c622bad7ea35cde9",
+  "artifact_id": 17063094342,
+  "archive": "Components/FrodoKEM/Results/Archives/github-actions-artifact-17063094342.zip",
+  "selection": "current",
+  "run_id": 49940506409,
+  "attempt": 1
+}

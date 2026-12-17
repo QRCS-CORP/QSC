@@ -36,6 +36,7 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | Hardware providers and PKCS#11 | Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters | 7/7 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/HardwareProviders/README.md) · [Test index](Components/HardwareProviders/Results/README.md) |
 | ML-KEM (Kyber) key encapsulation | ML-KEM-512/768/1024, Kyber-1280 extension; qualified and selected APIs; scalar, AVX2, AVX-512 and ARM64 | 32/32 jobs successful; scoped evidence retained | [Report](Components/ML-KEM/README.md) · [Test index](Components/ML-KEM/Results/README.md) |
 | ML-DSA (Dilithium) digital signatures | ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/ML-DSA/README.md) · [Test index](Components/ML-DSA/Results/README.md) |
+| FrodoKEM key encapsulation | FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64 | 18/18 accepted native jobs successful; extended acceptance held | [Report](Components/FrodoKEM/README.md) · [Test index](Components/FrodoKEM/Results/README.md) |
 
 
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
@@ -227,3 +228,7 @@ ML-KEM and ML-DSA completed the source-pinned native, independent-reference and 
 | [ML-DSA](Components/ML-DSA/README.md) | 29 | 29 | 32 |
 
 The component reports identify selected formal and timing properties, retained compiler profiles, and outstanding semantic and dependency acceptance.
+
+### FrodoKEM native conformance (QSA-07B)
+
+[FrodoKEM](Components/FrodoKEM/README.md) completed 18 native release and sanitizer profiles, comprising 108 named functional group observations and 3,294 reference-derived record executions across all three SHAKE parameter sets. The 18 accepted archives and two superseded host preflight records are retained with integrity manifests. Extended analysis and inherited dependency acceptance remain held.

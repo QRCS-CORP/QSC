@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-07B-NATIVE-KAT",
+      "subject_id": "FrodoKEM",
+      "statement": "All 18 accepted native profiles matched the retained reference-derived known-answer digests and passed implemented functional guards.",
+      "property": "functional_conformance",
+      "scope": "FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-FRODO-640-KAT-001",
+        "QSA-FRODO-976-KAT-001",
+        "QSA-FRODO-1344-KAT-001",
+        "QSA-FRODO-GENERIC-KAT-001"
+      ],
+      "record": "Components/FrodoKEM/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-07B-SANITIZER",
+      "subject_id": "FrodoKEM",
+      "statement": "Eight sanitizer profiles completed all exercised groups with zero reported sanitizer failures.",
+      "property": "dynamic_analysis",
+      "scope": "FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-FRODO-640-KAT-001",
+        "QSA-FRODO-976-KAT-001",
+        "QSA-FRODO-1344-KAT-001",
+        "QSA-FRODO-GENERIC-KAT-001"
+      ],
+      "record": "Components/FrodoKEM/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    }
+  ]
+}

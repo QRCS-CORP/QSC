@@ -539,6 +539,25 @@
       "dependencies": "Components/ML-DSA/Results/dependency-map.json",
       "integrity": "Components/ML-DSA/SHA256SUMS",
       "record_path_base": "Components/ML-DSA/"
+    },
+    {
+      "id": "FrodoKEM",
+      "name": "FrodoKEM key encapsulation",
+      "aliases": "FrodoKEM-640/976/1344-SHAKE",
+      "scope": "FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+      "assurance_commit": "f295ee0dce36a2c336673f4f4149ae2ef2aee210",
+      "publication_status": "native_functional_conformance_complete_extended_acceptance_held",
+      "record_path_base": "Components/FrodoKEM/",
+      "readme": "Components/FrodoKEM/README.md",
+      "results": "Components/FrodoKEM/Results/results.json",
+      "test_index": "Components/FrodoKEM/Results/README.md",
+      "claims": "Components/FrodoKEM/Results/claims.json",
+      "artifacts": "Components/FrodoKEM/Results/artifacts.json",
+      "applicability": "Components/FrodoKEM/Results/applicability.json",
+      "analysis": "Components/FrodoKEM/Analysis/README.md",
+      "dependencies": "Components/FrodoKEM/Results/dependency-map.json",
+      "integrity": "Components/FrodoKEM/SHA256SUMS"
     }
   ],
   "families": [
@@ -1494,7 +1513,11 @@
     "QSA-MLDSA-CBMC-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-CBMC-002.json",
     "QSA-MLDSA-BINSEC-CONTROL-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-CONTROL-001.json",
     "QSA-MLDSA-BINSEC-CONTROL-002": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-CONTROL-002.json",
-    "QSA-MLDSA-BINSEC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-001.json"
+    "QSA-MLDSA-BINSEC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-BINSEC-001.json",
+    "QSA-FRODO-1344-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-1344-KAT-001.json",
+    "QSA-FRODO-640-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-640-KAT-001.json",
+    "QSA-FRODO-976-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-976-KAT-001.json",
+    "QSA-FRODO-GENERIC-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-GENERIC-KAT-001.json"
   },
   "claims": "claims.json",
   "applicability": "applicability.json",
@@ -1897,6 +1920,26 @@
       "native_profiles": 20,
       "stable_test_ids": 32,
       "indexed_observations": 1000
+    },
+    "FrodoKEM": {
+      "archive_members_hashed": 442,
+      "internal_manifest_entries_verified": 422,
+      "native_functional_groups": 108,
+      "native_functional_cases": 3294,
+      "successful_jobs": 18,
+      "release_profiles": 10,
+      "successful_builds": 54,
+      "sanitizer_groups": 48,
+      "sanitizer_cases": 264,
+      "sanitizer_profiles": 8,
+      "superseded_host_preflights": 2,
+      "original_archives": 20,
+      "accepted_archives": 18,
+      "native_profiles": 18,
+      "stable_test_ids": 4,
+      "indexed_observations": 108,
+      "distinct_reference_derived_records": 300,
+      "workflows": 1
     }
   },
   "source_commit_scope": "Legacy AES and Keccak baseline; individual component source_commit fields govern applicability.",
@@ -1926,7 +1969,8 @@
     "Networking": "4889ff080750cbbe490b18253040201a38863736",
     "HardwareProviders": "4889ff080750cbbe490b18253040201a38863736",
     "ML-KEM": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
-    "ML-DSA": "20bf169bd9d64af6b904e633bc97cb7674ca31fa"
+    "ML-DSA": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+    "FrodoKEM": "0b0971465700d73aa1bc27854e97826b07871cbf"
   },
   "legacy_primary_delivery_manifest": "legacy-primary-delivery.SHA256SUMS",
   "foundation_publication": {
@@ -1997,6 +2041,32 @@
         "native_profiles": 20,
         "stable_test_ids": 32,
         "indexed_observations": 1000
+      }
+    }
+  },
+  "pqc_qsa07b": {
+    "status": "native_functional_conformance_complete_extended_acceptance_held",
+    "master_source": "0b0971465700d73aa1bc27854e97826b07871cbf",
+    "components": {
+      "FrodoKEM": {
+        "archive_members_hashed": 442,
+        "internal_manifest_entries_verified": 422,
+        "native_functional_groups": 108,
+        "native_functional_cases": 3294,
+        "successful_jobs": 18,
+        "release_profiles": 10,
+        "successful_builds": 54,
+        "sanitizer_groups": 48,
+        "sanitizer_cases": 264,
+        "sanitizer_profiles": 8,
+        "superseded_host_preflights": 2,
+        "original_archives": 20,
+        "accepted_archives": 18,
+        "native_profiles": 18,
+        "stable_test_ids": 4,
+        "indexed_observations": 108,
+        "distinct_reference_derived_records": 300,
+        "workflows": 1
       }
     }
   }

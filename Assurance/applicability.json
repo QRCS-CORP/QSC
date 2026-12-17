@@ -3158,6 +3158,75 @@
       "evidence_status": "not_applicable_to_tested_api",
       "reason": "Pure-message external interface is the evaluated scope.",
       "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "independent_reference",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Reproduce the original public KAT corpus with an independent implementation.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "static_analysis_and_coverage",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Execute and retain static analysis and source coverage observations.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "api_lifecycle_concurrency",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Extend API, lifecycle and concurrency qualification beyond the exercised callbacks.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "targeted_fuzzing_and_native_faults",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Execute targeted robustness and platform-native fault qualification.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "timing_and_formal_verification",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Complete timing, bounded and relational machine-code verification and semantic review.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "transitive_dependencies",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Accept inherited dependency properties for matching configuration and revision.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "native_functional_conformance",
+      "classification": "in_scope",
+      "evidence_status": "executed_reviewed",
+      "reason": "All accepted release and sanitizer groups completed.",
+      "test_ids": [
+        "QSA-FRODO-640-KAT-001",
+        "QSA-FRODO-976-KAT-001",
+        "QSA-FRODO-1344-KAT-001",
+        "QSA-FRODO-GENERIC-KAT-001"
+      ]
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "discipline": "frodo_aes_variants",
+      "classification": "outside_native_api_scope",
+      "evidence_status": "not_applicable_to_tested_api",
+      "reason": "This campaign covers the SHAKE variants.",
+      "test_ids": []
     }
   ]
 }

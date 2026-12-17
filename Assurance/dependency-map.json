@@ -381,6 +381,38 @@
       "condition": "Matching source, configuration, relevant binary/model assumptions and lifecycle contract; final inherited acceptance held.",
       "status": "held",
       "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "Keccak",
+      "property": "SHAKE/SHA3",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "SecureRandom",
+      "property": "Production RNG callback and entropy service",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "IntUtils",
+      "property": "Integer and conversion primitives",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "FrodoKEM",
+      "upstream": "MemUtils",
+      "property": "Memory operations",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",
