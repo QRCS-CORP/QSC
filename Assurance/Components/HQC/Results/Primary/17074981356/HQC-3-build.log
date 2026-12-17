@@ -1,0 +1,46 @@
+functional.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqc.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqcbase.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqcbase_avx2.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqc1.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqc3.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqc5.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+sha3.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+intutils.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+memutils.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+csp.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+aes.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+hqc_test.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+nistrng.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+testutils.c
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): warning C4005: 'QSC_HQC_S3N4602': macro redefinition
+D:\a\QSC\QSC\Source\QSC\qsccommon.h(1420): note: 'QSC_HQC_S3N4602' previously declared on the command line
+Generating Code...

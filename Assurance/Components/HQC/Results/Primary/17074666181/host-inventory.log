@@ -1,0 +1,2 @@
+hw.machine: arm64
+hw.optional.neon: 1

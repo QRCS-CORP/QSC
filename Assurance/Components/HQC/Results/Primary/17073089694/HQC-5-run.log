@@ -1,0 +1,10 @@
+QSA-17B HQC native conformance | HQC-5 | 100 operations per generic test
+PASS QSA-HQC-GENERIC-KAT-001 QSC-local seeded regression
+PASS QSA-HQC-GENERIC-FUNC-001 key generation, encapsulation and decapsulation
+PASS QSA-HQC-1-FUNC-001 explicit HQC-1 API regression
+PASS QSA-HQC-3-FUNC-001 explicit HQC-3 API regression
+PASS QSA-HQC-5-FUNC-001 explicit HQC-5 API regression
+PASS QSA-HQC-GENERIC-FUNC-002 private-key integrity regression
+PASS QSA-HQC-GENERIC-FUNC-003 public-key integrity regression
+PASS QSA-HQC-GENERIC-FUNC-004 ciphertext rejection regression
+SUMMARY 0 failed

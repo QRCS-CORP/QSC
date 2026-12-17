@@ -1,0 +1,47 @@
+
+Host Name:                 runnervm7itno
+OS Name:                   Microsoft Windows Server 2022 Datacenter
+OS Version:                10.0.20348 N/A Build 20348
+OS Manufacturer:           Microsoft Corporation
+OS Configuration:          Standalone Server
+OS Build Type:             Multiprocessor Free
+Registered Owner:          N/A
+Registered Organization:   N/A
+Product ID:                00454-60000-00001-AA561
+Original Install Date:     12/8/2026, 2:40:39 AM
+System Boot Time:          12/17/2026, 2:39:54 AM
+System Manufacturer:       Microsoft Corporation
+System Model:              Virtual Machine
+System Type:               x64-based PC
+Processor(s):              1 Processor(s) Installed.
+                           [01]: AMD64 Family 25 Model 1 Stepping 1 AuthenticAMD ~2445 Mhz
+BIOS Version:              Microsoft Corporation Hyper-V UEFI Release v4.1, 4/22/2026
+Windows Directory:         C:\Windows
+System Directory:          C:\Windows\system32
+Boot Device:               \Device\HarddiskVolume3
+System Locale:             en-us;English (United States)
+Input Locale:              en-us;English (United States)
+Time Zone:                 (UTC) Coordinated Universal Time
+Total Physical Memory:     16,379 MB
+Available Physical Memory: 13,427 MB
+Virtual Memory: Max Size:  19,323 MB
+Virtual Memory: Available: 16,927 MB
+Virtual Memory: In Use:    2,396 MB
+Page File Location(s):     D:\pagefile.sys
+Domain:                    WORKGROUP
+Logon Server:              \\runnervm7itno
+Hotfix(s):                 5 Hotfix(s) Installed.
+                           [01]: KB5127693
+                           [02]: KB5127687
+                           [03]: KB5011048
+                           [04]: KB5131090
+                           [05]: KB5131089
+Network Card(s):           1 NIC(s) Installed.
+                           [01]: Microsoft Hyper-V Network Adapter
+                                 Connection Name: Ethernet 3
+                                 DHCP Enabled:    Yes
+                                 DHCP Server:     168.63.129.16
+                                 IP address(es)
+                                 [01]: 10.1.0.218
+                                 [02]: fe80::cd53:97da:9267:4a7b
+Hyper-V Requirements:      A hypervisor has been detected. Features required for Hyper-V will not be displayed.

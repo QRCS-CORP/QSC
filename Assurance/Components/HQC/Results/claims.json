@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-17B-NATIVE-FUNC",
+      "subject_id": "HQC",
+      "statement": "All 18 native profiles passed all exercised QSC-local seeded, functional and negative regression groups across all three generic selectors and explicit parameter APIs.",
+      "property": "functional_conformance",
+      "scope": "HQC-1/3/5 compact-key generic and parameter-qualified APIs; reference and AVX2/PCLMUL backends",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ],
+      "record": "Components/HQC/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-17B-SANITIZER",
+      "subject_id": "HQC",
+      "statement": "Eight sanitizer profiles completed their selected regression groups with no reported sanitizer failure.",
+      "property": "dynamic_analysis",
+      "scope": "HQC-1/3/5 compact-key generic and parameter-qualified APIs; reference and AVX2/PCLMUL backends",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ],
+      "record": "Components/HQC/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    }
+  ]
+}

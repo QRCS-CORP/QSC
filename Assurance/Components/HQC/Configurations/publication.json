@@ -1,0 +1,439 @@
+{
+  "artifacts": [
+    {
+      "id": 17075205051,
+      "name": "qsa17b-gcc-avx2-sanitizer-49961472169-1",
+      "size_in_bytes": 2740065,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17075205051",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17075205051/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:44:21Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:44:21Z",
+      "digest": "sha256:fe1029d13f2f2add2e45a92d2b7d694a2a2616aa55ec7208047e1830529dd8e8",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17075131437,
+      "name": "qsa17b-apple-clang-arm64-sanitizer-49961472169-1",
+      "size_in_bytes": 806465,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17075131437",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17075131437/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:46:01Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:46:01Z",
+      "digest": "sha256:04a5e0583140a387e53f559427ffab42e702e0703155e57063eb299bc497bb69",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17075076081,
+      "name": "qsa17b-clang-scalar-release-49961472169-1",
+      "size_in_bytes": 775794,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17075076081",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17075076081/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:32Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:32Z",
+      "digest": "sha256:a7fcc7e4d9a541d1e0089d67d21cf35c732f65d251eec18bbb5dccab309207d2",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074981356,
+      "name": "qsa17b-msvc-scalar-release-49961472169-1",
+      "size_in_bytes": 1131255,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074981356",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074981356/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:54Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:54Z",
+      "digest": "sha256:ba18f83395fcd1f5265cd79183ac6da8c430b096812adfc6a0af99d8b42db95e",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074685779,
+      "name": "qsa17b-clang-avx2-sanitizer-49961472169-1",
+      "size_in_bytes": 2717635,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074685779",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074685779/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:45:49Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:45:49Z",
+      "digest": "sha256:3f4115d14ec4bd56f006c079025f6e99d4d1d107c1d535d171755301c124222e",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074666181,
+      "name": "qsa17b-apple-clang-arm64-release-49961472169-1",
+      "size_in_bytes": 492606,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074666181",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074666181/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:44:55Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:44:55Z",
+      "digest": "sha256:8253b25b7aebf7a624167008d22b9f7e84e11bd6617d566adc5d58d67f9fe669",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074550621,
+      "name": "qsa17b-gcc-avx2-release-49961472169-1",
+      "size_in_bytes": 1375633,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074550621",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074550621/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:33Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:33Z",
+      "digest": "sha256:46c9aba1296647c0c58f3025a5655a02c82c0814292787c360399442f2bbe8c5",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074506453,
+      "name": "qsa17b-msvc-avx2-sanitizer-49961472169-1",
+      "size_in_bytes": 5608905,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074506453",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074506453/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:45:35Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:45:35Z",
+      "digest": "sha256:6f41351be6c63c2114e42c6f837b90b7a591b8d530dd10786ea1733b2e133251",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074496657,
+      "name": "qsa17b-gcc-arm64-sanitizer-49961472169-1",
+      "size_in_bytes": 2131059,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074496657",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074496657/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:45:52Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:45:52Z",
+      "digest": "sha256:be5b6b0c3bae421a02448d4ec7ed479bb34cd564396d91bef1fe66719b77979f",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074268686,
+      "name": "qsa17b-clang-scalar-sanitizer-49961472169-1",
+      "size_in_bytes": 2534078,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074268686",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074268686/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:45:14Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:45:14Z",
+      "digest": "sha256:9cff05a08be2e46921388d8f0672b0f08b48444adb99935a4857389d1083eb22",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074251428,
+      "name": "qsa17b-gcc-scalar-sanitizer-49961472169-1",
+      "size_in_bytes": 2166133,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074251428",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074251428/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:44:01Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:44:01Z",
+      "digest": "sha256:a51c556910d4a0797f87f0b7e3fd8a011b9724d8978d13c73d9bf4f1d5920fca",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17074009262,
+      "name": "qsa17b-clang-avx2-release-49961472169-1",
+      "size_in_bytes": 935287,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074009262",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17074009262/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:16Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:16Z",
+      "digest": "sha256:3fb939633e44f5ea7d26add6c413c2853408bd3ea9a9fa230160720d8cfa6401",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17073984535,
+      "name": "qsa17b-gcc-avx512-release-49961472169-1",
+      "size_in_bytes": 1411168,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073984535",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073984535/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:40Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:40Z",
+      "digest": "sha256:7c245d037854e8034b17d5a06767f0ca155ce86c70e65187a957a2d64abcb89f",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17073768208,
+      "name": "qsa17b-gcc-scalar-release-49961472169-1",
+      "size_in_bytes": 972260,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073768208",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073768208/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:37Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:37Z",
+      "digest": "sha256:f2bb1ab929e00cbb0291ae8d981ee4082e2bbf597d70da5caa4819f46d734415",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17073507910,
+      "name": "qsa17b-msvc-avx2-release-49961472169-1",
+      "size_in_bytes": 1211197,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073507910",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073507910/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:44:12Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:44:12Z",
+      "digest": "sha256:1e30ec1ab8a367fc3748ef9f5c00af6a08bb508aa77251841a27fd5d64aedba8",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17073263866,
+      "name": "qsa17b-clang-avx512-release-49961472169-1",
+      "size_in_bytes": 1005161,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073263866",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073263866/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:58Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:58Z",
+      "digest": "sha256:ddfebec90d0e33a14b49b57efdff2184bf3b99fcdaed9bc1e61292aa4770d51b",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17073089694,
+      "name": "qsa17b-msvc-scalar-sanitizer-49961472169-1",
+      "size_in_bytes": 5307542,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073089694",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073089694/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:45:58Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:45:58Z",
+      "digest": "sha256:a72aa915fc3ef1bd0a3a7ee1ea03f5abb7d67ece7afb50f174cb8a75a66b7415",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    },
+    {
+      "id": 17073034954,
+      "name": "qsa17b-gcc-arm64-release-49961472169-1",
+      "size_in_bytes": 889388,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073034954",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17073034954/zip",
+      "expired": false,
+      "created_at": "2026-12-17T02:43:38Z",
+      "expires_at": "2027-03-17T02:42:07Z",
+      "updated_at": "2026-12-17T02:43:38Z",
+      "digest": "sha256:7a1fc286469bc720cd2b82ca608c1e17a718217b894059615b176e66a5e5bf4b",
+      "workflow_run": {
+        "id": 49961472169,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-17b-hqc",
+        "head_sha": "7c58c342dd0036c75b444df2ff394752f26a7e81"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 153997539042,
+      "name": "gcc-arm64-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539199,
+      "name": "gcc-avx2-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539244,
+      "name": "msvc-avx2-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539251,
+      "name": "gcc-avx512-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539252,
+      "name": "clang-avx512-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539268,
+      "name": "gcc-arm64-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539290,
+      "name": "apple-clang-arm64-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539308,
+      "name": "clang-avx2-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539313,
+      "name": "gcc-scalar-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539328,
+      "name": "clang-avx2-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539330,
+      "name": "gcc-avx2-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539344,
+      "name": "gcc-scalar-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539361,
+      "name": "msvc-avx2-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539395,
+      "name": "msvc-scalar-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539444,
+      "name": "clang-scalar-sanitizer",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539485,
+      "name": "apple-clang-arm64-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539603,
+      "name": "msvc-scalar-release",
+      "conclusion": "success"
+    },
+    {
+      "id": 153997539652,
+      "name": "clang-scalar-release",
+      "conclusion": "success"
+    }
+  ],
+  "run_id": 49961472169
+}

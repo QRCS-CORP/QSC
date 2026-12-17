@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "component": "HQC",
+  "campaign": "QSA-17B",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+  "status": "native_functional_conformance_complete_extended_acceptance_held",
+  "summary": {
+    "archive_members_hashed": 462,
+    "internal_manifest_entries_verified": 444,
+    "native_functional_groups": 432,
+    "sanitizer_groups": 192,
+    "generic_kem_roundtrips": 5400,
+    "sanitizer_generic_kem_roundtrips": 2400,
+    "successful_builds": 54,
+    "successful_jobs": 18,
+    "sanitizer_profiles": 8,
+    "release_profiles": 10,
+    "original_archives": 18,
+    "stable_test_ids": 8,
+    "indexed_observations": 432
+  },
+  "runs": [
+    {
+      "id": 49961472169,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/49961472169",
+      "attempt": 1,
+      "successful_jobs": 18,
+      "executions": [
+        {
+          "artifact_id": 17075205051,
+          "profile": "gcc-avx2-sanitizer",
+          "job_id": 153997539330,
+          "record": "Components/HQC/Results/Executions/17075205051.json"
+        },
+        {
+          "artifact_id": 17075131437,
+          "profile": "apple-clang-arm64-sanitizer",
+          "job_id": 153997539290,
+          "record": "Components/HQC/Results/Executions/17075131437.json"
+        },
+        {
+          "artifact_id": 17075076081,
+          "profile": "clang-scalar-release",
+          "job_id": 153997539652,
+          "record": "Components/HQC/Results/Executions/17075076081.json"
+        },
+        {
+          "artifact_id": 17074981356,
+          "profile": "msvc-scalar-release",
+          "job_id": 153997539603,
+          "record": "Components/HQC/Results/Executions/17074981356.json"
+        },
+        {
+          "artifact_id": 17074685779,
+          "profile": "clang-avx2-sanitizer",
+          "job_id": 153997539308,
+          "record": "Components/HQC/Results/Executions/17074685779.json"
+        },
+        {
+          "artifact_id": 17074666181,
+          "profile": "apple-clang-arm64-release",
+          "job_id": 153997539485,
+          "record": "Components/HQC/Results/Executions/17074666181.json"
+        },
+        {
+          "artifact_id": 17074550621,
+          "profile": "gcc-avx2-release",
+          "job_id": 153997539199,
+          "record": "Components/HQC/Results/Executions/17074550621.json"
+        },
+        {
+          "artifact_id": 17074506453,
+          "profile": "msvc-avx2-sanitizer",
+          "job_id": 153997539244,
+          "record": "Components/HQC/Results/Executions/17074506453.json"
+        },
+        {
+          "artifact_id": 17074496657,
+          "profile": "gcc-arm64-sanitizer",
+          "job_id": 153997539042,
+          "record": "Components/HQC/Results/Executions/17074496657.json"
+        },
+        {
+          "artifact_id": 17074268686,
+          "profile": "clang-scalar-sanitizer",
+          "job_id": 153997539444,
+          "record": "Components/HQC/Results/Executions/17074268686.json"
+        },
+        {
+          "artifact_id": 17074251428,
+          "profile": "gcc-scalar-sanitizer",
+          "job_id": 153997539344,
+          "record": "Components/HQC/Results/Executions/17074251428.json"
+        },
+        {
+          "artifact_id": 17074009262,
+          "profile": "clang-avx2-release",
+          "job_id": 153997539328,
+          "record": "Components/HQC/Results/Executions/17074009262.json"
+        },
+        {
+          "artifact_id": 17073984535,
+          "profile": "gcc-avx512-release",
+          "job_id": 153997539251,
+          "record": "Components/HQC/Results/Executions/17073984535.json"
+        },
+        {
+          "artifact_id": 17073768208,
+          "profile": "gcc-scalar-release",
+          "job_id": 153997539313,
+          "record": "Components/HQC/Results/Executions/17073768208.json"
+        },
+        {
+          "artifact_id": 17073507910,
+          "profile": "msvc-avx2-release",
+          "job_id": 153997539361,
+          "record": "Components/HQC/Results/Executions/17073507910.json"
+        },
+        {
+          "artifact_id": 17073263866,
+          "profile": "clang-avx512-release",
+          "job_id": 153997539252,
+          "record": "Components/HQC/Results/Executions/17073263866.json"
+        },
+        {
+          "artifact_id": 17073089694,
+          "profile": "msvc-scalar-sanitizer",
+          "job_id": 153997539395,
+          "record": "Components/HQC/Results/Executions/17073089694.json"
+        },
+        {
+          "artifact_id": 17073034954,
+          "profile": "gcc-arm64-release",
+          "job_id": 153997539268,
+          "record": "Components/HQC/Results/Executions/17073034954.json"
+        }
+      ]
+    }
+  ],
+  "test_index": {
+    "QSA-HQC-1-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-1-FUNC-001.json",
+    "QSA-HQC-3-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-3-FUNC-001.json",
+    "QSA-HQC-5-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-5-FUNC-001.json",
+    "QSA-HQC-GENERIC-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-001.json",
+    "QSA-HQC-GENERIC-FUNC-002": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-002.json",
+    "QSA-HQC-GENERIC-FUNC-003": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-003.json",
+    "QSA-HQC-GENERIC-FUNC-004": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-004.json",
+    "QSA-HQC-GENERIC-KAT-001": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-KAT-001.json"
+  }
+}
