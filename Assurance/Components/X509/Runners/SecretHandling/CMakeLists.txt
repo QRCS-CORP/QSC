@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.21)
+project(QSA11Cleanup LANGUAGES C)
+
+get_filename_component(QSC_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../.." ABSOLUTE)
+set(QSC_PROFILE FULL CACHE STRING "Native library profile" FORCE)
+set(QSC_ENABLE_QSCTEST OFF CACHE BOOL "Disable interactive console" FORCE)
+set(QSC_INSTALL_SDK OFF CACHE BOOL "Disable install targets" FORCE)
+set(QSC_BUILD_SHARED OFF CACHE BOOL "Build static library" FORCE)
+add_subdirectory("${QSC_ROOT}" "${CMAKE_BINARY_DIR}/qsc-native")
+target_compile_definitions(qsc PUBLIC QSC_DILITHIUM_S1P44 QSC_KYBER_S1K2P512)
+
+add_executable(qsa11_cleanup qsa11_cleanup.c)
+target_link_libraries(qsa11_cleanup PRIVATE QSC::QSC)
+set_target_properties(qsa11_cleanup PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
+enable_testing()
+add_test(NAME qsa11_cleanup COMMAND qsa11_cleanup)
