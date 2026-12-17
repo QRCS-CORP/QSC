@@ -25,7 +25,7 @@ jobs:
           - { name: gcc-linux-release-p5, os: ubuntu-24.04, compiler: gcc, profile: release, pq: '5', openssl: '--openssl' }
           - { name: clang-linux-release-p1, os: ubuntu-24.04, compiler: clang, profile: release, pq: '1', openssl: '--openssl' }
           - { name: msvc-windows-release-p1, os: windows-2022, compiler: msvc, profile: release, pq: '1', openssl: '' }
-          - { name: apple-clang-macos-release-p1, os: macos-14, compiler: apple-clang, profile: release, pq: '1', openssl: '' }
+          - { name: apple-clang-macos-release-p1, os: macos-15, compiler: apple-clang, profile: release, pq: '1', openssl: '' }
           - { name: gcc-linux-sanitizer-p1, os: ubuntu-24.04, compiler: gcc, profile: sanitizer, pq: '1', openssl: '--openssl' }
           - { name: clang-linux-sanitizer-p1, os: ubuntu-24.04, compiler: clang, profile: sanitizer, pq: '1', openssl: '--openssl' }
           - { name: gcc-linux-coverage-p1, os: ubuntu-24.04, compiler: gcc, profile: coverage, pq: '1', openssl: '--openssl' }
