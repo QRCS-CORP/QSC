@@ -578,6 +578,25 @@
       "analysis": "Components/SLH-DSA/Analysis/README.md",
       "dependencies": "Components/SLH-DSA/Results/dependency-map.json",
       "integrity": "Components/SLH-DSA/SHA256SUMS"
+    },
+    {
+      "id": "HQC",
+      "name": "Hamming Quasi-Cyclic (HQC) key encapsulation",
+      "aliases": "HQC-1/3/5",
+      "scope": "HQC-1/3/5 compact-key generic and parameter-qualified APIs; reference and AVX2/PCLMUL backends",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+      "publication_status": "native_functional_conformance_complete_extended_acceptance_held",
+      "record_path_base": "Components/HQC/",
+      "readme": "Components/HQC/README.md",
+      "results": "Components/HQC/Results/results.json",
+      "test_index": "Components/HQC/Results/README.md",
+      "claims": "Components/HQC/Results/claims.json",
+      "artifacts": "Components/HQC/Results/artifacts.json",
+      "applicability": "Components/HQC/Results/applicability.json",
+      "analysis": "Components/HQC/Analysis/README.md",
+      "dependencies": "Components/HQC/Results/dependency-map.json",
+      "integrity": "Components/HQC/SHA256SUMS"
     }
   ],
   "families": [
@@ -1589,7 +1608,15 @@
     "QSA-SLHDSA-SELECTED-256S-ATTACHED-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-256S-ATTACHED-001.json",
     "QSA-SLHDSA-SELECTED-256S-LIFECYCLE-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-256S-LIFECYCLE-001.json",
     "QSA-SLHDSA-SELECTED-512S-ATTACHED-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-512S-ATTACHED-001.json",
-    "QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001.json"
+    "QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001.json",
+    "QSA-HQC-1-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-1-FUNC-001.json",
+    "QSA-HQC-3-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-3-FUNC-001.json",
+    "QSA-HQC-5-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-5-FUNC-001.json",
+    "QSA-HQC-GENERIC-FUNC-001": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-001.json",
+    "QSA-HQC-GENERIC-FUNC-002": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-002.json",
+    "QSA-HQC-GENERIC-FUNC-003": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-003.json",
+    "QSA-HQC-GENERIC-FUNC-004": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-004.json",
+    "QSA-HQC-GENERIC-KAT-001": "Components/HQC/Results/Tests/QSA-HQC-GENERIC-KAT-001.json"
   },
   "claims": "claims.json",
   "applicability": "applicability.json",
@@ -2058,6 +2085,21 @@
       "workflows": 3,
       "stable_test_ids": 52,
       "indexed_observations": 719
+    },
+    "HQC": {
+      "archive_members_hashed": 462,
+      "internal_manifest_entries_verified": 444,
+      "native_functional_groups": 432,
+      "sanitizer_groups": 192,
+      "generic_kem_roundtrips": 5400,
+      "sanitizer_generic_kem_roundtrips": 2400,
+      "successful_builds": 54,
+      "successful_jobs": 18,
+      "sanitizer_profiles": 8,
+      "release_profiles": 10,
+      "original_archives": 18,
+      "stable_test_ids": 8,
+      "indexed_observations": 432
     }
   },
   "source_commit_scope": "Legacy AES and Keccak baseline; individual component source_commit fields govern applicability.",
@@ -2089,7 +2131,8 @@
     "ML-KEM": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
     "ML-DSA": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
     "FrodoKEM": "0b0971465700d73aa1bc27854e97826b07871cbf",
-    "SLH-DSA": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    "SLH-DSA": "0b0971465700d73aa1bc27854e97826b07871cbf",
+    "HQC": "edaab8bed402a08d1c2716492545553abf59afb0"
   },
   "legacy_primary_delivery_manifest": "legacy-primary-delivery.SHA256SUMS",
   "foundation_publication": {
@@ -2238,6 +2281,27 @@
         "workflows": 3,
         "stable_test_ids": 52,
         "indexed_observations": 719
+      }
+    }
+  },
+  "pqc_qsa17b": {
+    "status": "native_functional_conformance_complete_extended_acceptance_held",
+    "master_source": "edaab8bed402a08d1c2716492545553abf59afb0",
+    "components": {
+      "HQC": {
+        "archive_members_hashed": 462,
+        "internal_manifest_entries_verified": 444,
+        "native_functional_groups": 432,
+        "sanitizer_groups": 192,
+        "generic_kem_roundtrips": 5400,
+        "sanitizer_generic_kem_roundtrips": 2400,
+        "successful_builds": 54,
+        "successful_jobs": 18,
+        "sanitizer_profiles": 8,
+        "release_profiles": 10,
+        "original_archives": 18,
+        "stable_test_ids": 8,
+        "indexed_observations": 432
       }
     }
   }

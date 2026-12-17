@@ -37,6 +37,7 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | ML-KEM (Kyber) key encapsulation | ML-KEM-512/768/1024, Kyber-1280 extension; qualified and selected APIs; scalar, AVX2, AVX-512 and ARM64 | 32/32 jobs successful; scoped evidence retained | [Report](Components/ML-KEM/README.md) · [Test index](Components/ML-KEM/Results/README.md) |
 | ML-DSA (Dilithium) digital signatures | ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/ML-DSA/README.md) · [Test index](Components/ML-DSA/Results/README.md) |
 | FrodoKEM key encapsulation | FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64 | 18/18 accepted native jobs successful; extended acceptance held | [Report](Components/FrodoKEM/README.md) · [Test index](Components/FrodoKEM/Results/README.md) |
+| Hamming Quasi-Cyclic (HQC) key encapsulation | HQC-1/3/5 compact-key generic and parameter-qualified APIs; reference and AVX2/PCLMUL backends | 18/18 native jobs successful; extended acceptance held | [Report](Components/HQC/README.md) · [Test index](Components/HQC/Results/README.md) |
 | SLH-DSA digital signatures | SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/SLH-DSA/README.md) · [Test index](Components/SLH-DSA/Results/README.md) |
 
 
@@ -237,3 +238,7 @@ The component reports identify selected formal and timing properties, retained c
 ### SLH-DSA qualification (QSA-08B)
 
 [SLH-DSA](Components/SLH-DSA/README.md) recorded 29 successful jobs; 694 native groups and 2,394 native case executions; 103 distinct public fixtures and 2,060 fixture executions, selected timing and formal observations, and 4,000 instrumented verification mutations. Extended semantic and inherited dependency acceptance remain held.
+
+### HQC native conformance (QSA-17B)
+
+[HQC](Components/HQC/README.md) completed 18 native profiles (10 release, eight sanitizer), 54 build configurations and 432 named group observations across all three parameter sets; all passed. Eight stable test identifiers trace to the 18 integrity-verified original archives; extracted primary records are retained in the repository. The generic operation tests completed 5,400 KEM roundtrips. The QSC-local seeded regressions are distinct from independent upstream KAT qualification. Extended analysis and inherited dependency acceptance remain held.

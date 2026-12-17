@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "HQC",
+      "discipline": "independent_reference",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Independent comparison with the applicable upstream HQC specification revision and vectors, including exact compact-key serialization correspondence.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "HQC",
+      "discipline": "static_analysis_and_coverage",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Dedicated static analysis, source and branch coverage.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "HQC",
+      "discipline": "api_lifecycle_concurrency",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Extended API boundary, lifecycle and concurrent-context qualification.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "HQC",
+      "discipline": "fuzzing_and_faults",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Dedicated fuzz and native fault qualification.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "HQC",
+      "discipline": "timing_and_formal_verification",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Targeted timing, formal, binary relational and interprocedural semantic review.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "HQC",
+      "discipline": "transitive_dependencies",
+      "classification": "required_review",
+      "evidence_status": "held",
+      "reason": "Acceptance of shared SHAKE, SHA-3, memory, arithmetic and random-provider dependencies for matching revisions and configurations.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "HQC",
+      "discipline": "native_functional_conformance",
+      "classification": "in_scope",
+      "evidence_status": "executed_reviewed",
+      "reason": "All native release and sanitizer groups completed.",
+      "test_ids": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "campaign": "QSA-17B",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+  "compiler": "clang",
+  "host_profile": "avx2",
+  "hqc_backend": "avx2-pclmul",
+  "build_profile": "release",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "fixture_provenance": "QSC-local regression; not official upstream KAT",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "edaab8bed402a08d1c2716492545553abf59afb0",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt",
+        "cmake"
+      ],
+      "log": "protected-source.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "log": "compiler-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/QSC/QSC/Source/QSCTest",
+        "-mavx2",
+        "-mpclmul",
+        "-mbmi2",
+        "-DQSA_EXPECT_AVX2",
+        "/home/runner/work/QSC/QSC/Assurance/Components/HQC/Harness/functional.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqcbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqcbase_avx2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc5.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/csp.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/hqc_test.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa17b/HQC-1/qualify"
+      ],
+      "log": "HQC-1-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa17b/HQC-1/qualify"
+      ],
+      "log": "HQC-1-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/QSC/QSC/Source/QSCTest",
+        "-mavx2",
+        "-mpclmul",
+        "-mbmi2",
+        "-DQSA_EXPECT_AVX2",
+        "-DQSC_HQC_S3N4602",
+        "/home/runner/work/QSC/QSC/Assurance/Components/HQC/Harness/functional.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqcbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqcbase_avx2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc5.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/csp.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/hqc_test.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa17b/HQC-3/qualify"
+      ],
+      "log": "HQC-3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa17b/HQC-3/qualify"
+      ],
+      "log": "HQC-3-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/QSC/QSC/Source/QSCTest",
+        "-mavx2",
+        "-mpclmul",
+        "-mbmi2",
+        "-DQSA_EXPECT_AVX2",
+        "-DQSC_HQC_S5N7333",
+        "/home/runner/work/QSC/QSC/Assurance/Components/HQC/Harness/functional.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqcbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqcbase_avx2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc1.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/hqc5.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/csp.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/aes.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/hqc_test.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c",
+        "/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa17b/HQC-5/qualify"
+      ],
+      "log": "HQC-5-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa17b/HQC-5/qualify"
+      ],
+      "log": "HQC-5-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "configuration": "HQC-1",
+      "status": "pass",
+      "binary_sha256": "cd8136e98660e2323afeb52cb06ff3d433b1140e4249bbf20bc901f90c9f2263",
+      "tests": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    },
+    {
+      "configuration": "HQC-3",
+      "status": "pass",
+      "binary_sha256": "6a23ef3847ef03ede3ccb473b4d227176edb095d499fe103cb790ccd999f02d6",
+      "tests": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    },
+    {
+      "configuration": "HQC-5",
+      "status": "pass",
+      "binary_sha256": "f8865187b33761ee43fb7411b8651329eb0c0a1e693b6c29faf90c7b4efb8503",
+      "tests": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "Assurance/Components/HQC/Harness/functional.c": "9911a16e2919f3ae72ae09991ff1be4ecc7deae8f6d9481187431ec005c54a7d",
+    "Assurance/Components/HQC/Runners/qualify.py": "09e51123cf3abae6ad9b6eadca27323695ce9160b1add6edab223182bd6f5b6d",
+    "Source/QSC/hqc.c": "124d7287ed5928db1c3c077882bdbd164e0866605f446128dd0f7e3267471d9b",
+    "Source/QSC/hqcbase.c": "cb47f45c1435aa096648dcc395e5757a15f15edbee32aa34a32684240cffdadc",
+    "Source/QSC/hqcbase_avx2.c": "3c05da9f44f1fc52a04993e9208ce6ed3057deb7be269655fc8439997ec8f364",
+    "Source/QSC/hqc1.c": "f68db3c8cf2c4549f31829d186460154a8cf250bc344135e08533c22dc66d630",
+    "Source/QSC/hqc3.c": "2a3d054a7a1d2a695d00e8fbc56c8d58852ccd31b24078c37d539d37b70378bc",
+    "Source/QSC/hqc5.c": "f25467925077243cc59ba4cb97cdd9a9baec61ff0e877ccc6ceb5923ad8fc9c5",
+    "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "Source/QSC/memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "Source/QSC/csp.c": "8cea9b38e96865e245414a44782540bb5b366eae20529b367d58480985cd15c7",
+    "Source/QSC/aes.c": "9f23478e17c5fafefacbc6af4b0e63d9f5ec98b9202e424e1d71bb584edd9f65",
+    "Source/QSCTest/hqc_test.c": "dde59cc24589db5c5624b68f411c81e659ac3054a3d2058a16d8690253052eed",
+    "Source/QSCTest/nistrng.c": "d7f0f724b3728d0b6558737594b694218e0bc0a8c957ba23387b6cf5b60976f9",
+    "Source/QSCTest/testutils.c": "79d4f800e99498b9f1a605574980ea270e4f2d0a065442d75abff8695c66b852",
+    "Source/QSC/hqc.h": "a8acb85a38ce1d80a5b829aefeff42e03b6729dd99166d861168930312102e28",
+    "Source/QSC/hqc_multi.h": "9037dd99613c88d12f77c1b588ddc1ca310f1c3e2c4540b7f843a8445206849c",
+    "Source/QSC/hqcbase.h": "d84f72ab4137d9edd67b6c98ee086a3be8a09a9f4f6988da489ebf340863724b",
+    "Source/QSC/hqcbase_avx2.h": "0f43dd332e364260f28058ed40ff40ae0b7834842e2e551aa3e1e2030a5cc896",
+    "Source/QSC/hqcprivatesample.inc": "63d8bf0aecdc4e72287a67344b047b7e670fbaf223e201fdf1b491dbf13c5c1d",
+    "Source/QSC/qsccommon.h": "60caa08d63c15e713198157b88161ebc8e35117b89ff457a37e186718491fc43",
+    "Source/QSCTest/hqc_test.h": "6cd2b95a2d1bb0afb8f3a132bc613b6d4c5fd6c620d2a2cd46f233d25d98f1c2"
+  },
+  "instrumentation": [],
+  "artifact_id": 17074009262,
+  "run_id": 49961472169,
+  "job_id": 153997539328,
+  "archive_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49961472169/artifacts/17074009262",
+  "primary_records": "Components/HQC/Results/Primary/17074009262/"
+}

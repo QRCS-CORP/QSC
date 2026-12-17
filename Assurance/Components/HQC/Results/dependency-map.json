@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "HQC",
+      "upstream": "Keccak",
+      "property": "SHAKE and SHA3",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "HQC",
+      "upstream": "SecureRandom",
+      "property": "Production RNG callback and entropy service",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "HQC",
+      "upstream": "IntUtils",
+      "property": "Integer and conversion primitives",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "HQC",
+      "upstream": "MemUtils",
+      "property": "Memory operations",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "campaign": "QSA-17B",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+  "compiler": "msvc",
+  "host_profile": "avx2",
+  "hqc_backend": "avx2-pclmul",
+  "build_profile": "release",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "architecture": "AMD64",
+  "fixture_provenance": "QSC-local regression; not official upstream KAT",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "D:\\a\\QSC\\QSC",
+        "diff",
+        "--exit-code",
+        "edaab8bed402a08d1c2716492545553abf59afb0",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt",
+        "cmake"
+      ],
+      "log": "protected-source.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "systeminfo"
+      ],
+      "log": "host-inventory.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/Bv"
+      ],
+      "log": "compiler-version.log",
+      "exit_code": 2
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/Gy",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSCTest",
+        "/arch:AVX2",
+        "/DQSA_EXPECT_AVX2",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\HQC\\Harness\\functional.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqcbase.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqcbase_avx2.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc1.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc5.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\csp.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\hqc_test.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\nistrng.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\testutils.c",
+        "/Fe:D:\\a\\_temp\\qsa17b\\HQC-1\\qualify.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "/STACK:8388608",
+        "Bcrypt.lib",
+        "Advapi32.lib"
+      ],
+      "log": "HQC-1-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa17b\\HQC-1\\qualify.exe"
+      ],
+      "log": "HQC-1-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/Gy",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSCTest",
+        "/arch:AVX2",
+        "/DQSA_EXPECT_AVX2",
+        "/DQSC_HQC_S3N4602",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\HQC\\Harness\\functional.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqcbase.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqcbase_avx2.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc1.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc5.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\csp.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\hqc_test.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\nistrng.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\testutils.c",
+        "/Fe:D:\\a\\_temp\\qsa17b\\HQC-3\\qualify.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "/STACK:8388608",
+        "Bcrypt.lib",
+        "Advapi32.lib"
+      ],
+      "log": "HQC-3-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa17b\\HQC-3\\qualify.exe"
+      ],
+      "log": "HQC-3-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cl",
+        "/nologo",
+        "/std:c11",
+        "/O2",
+        "/DNDEBUG",
+        "/D_CRT_SECURE_NO_WARNINGS",
+        "/Gy",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSC",
+        "/ID:\\a\\QSC\\QSC\\Source\\QSCTest",
+        "/arch:AVX2",
+        "/DQSA_EXPECT_AVX2",
+        "/DQSC_HQC_S5N7333",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\HQC\\Harness\\functional.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqcbase.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqcbase_avx2.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc1.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\hqc5.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\sha3.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\intutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\memutils.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\csp.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSC\\aes.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\hqc_test.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\nistrng.c",
+        "D:\\a\\QSC\\QSC\\Source\\QSCTest\\testutils.c",
+        "/Fe:D:\\a\\_temp\\qsa17b\\HQC-5\\qualify.exe",
+        "/link",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "/STACK:8388608",
+        "Bcrypt.lib",
+        "Advapi32.lib"
+      ],
+      "log": "HQC-5-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\a\\_temp\\qsa17b\\HQC-5\\qualify.exe"
+      ],
+      "log": "HQC-5-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "configuration": "HQC-1",
+      "status": "pass",
+      "binary_sha256": "d9bce3996fceaaf615fcccdb8798633d7811118849521a55052c106653f05896",
+      "tests": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    },
+    {
+      "configuration": "HQC-3",
+      "status": "pass",
+      "binary_sha256": "5d92fc224ea74fe64875f7781e05ea600e272b1fb1d538797c960542ffd3a7ab",
+      "tests": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    },
+    {
+      "configuration": "HQC-5",
+      "status": "pass",
+      "binary_sha256": "3e1e3de3eac0c824886fda29c9230b74afe718668b79a4c86eb8c3deea33c8a0",
+      "tests": [
+        "QSA-HQC-GENERIC-KAT-001",
+        "QSA-HQC-GENERIC-FUNC-001",
+        "QSA-HQC-1-FUNC-001",
+        "QSA-HQC-3-FUNC-001",
+        "QSA-HQC-5-FUNC-001",
+        "QSA-HQC-GENERIC-FUNC-002",
+        "QSA-HQC-GENERIC-FUNC-003",
+        "QSA-HQC-GENERIC-FUNC-004"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "Assurance\\Components\\HQC\\Harness\\functional.c": "dd05a732bab5fb38b3f3372bb1ff25ba531c1fd46a2bdb9c1bd9288dab70e410",
+    "Assurance\\Components\\HQC\\Runners\\qualify.py": "3c387475bc183e1fc2deb8594273d5ade68d18fa2ce175c4feaee597d066fd60",
+    "Source\\QSC\\hqc.c": "65bc3bf58eebb6ca59addf618e74b4ac05f4875cd6a9337bcd7e3eab4f3888aa",
+    "Source\\QSC\\hqcbase.c": "24ffe0f4929c156a31621c6758ffaf6ce14ebdbb8d56da4f07d86446ad8ef3cf",
+    "Source\\QSC\\hqcbase_avx2.c": "1b67dd34bcdde0494cb6a5d6c8332ae925f40c7a2b07db35b51c366b6572230d",
+    "Source\\QSC\\hqc1.c": "511d7909ff329e8454e831cf3b0b3eac65ca473276c3f4923cf6a1777d2df94d",
+    "Source\\QSC\\hqc3.c": "825d48b7b94802a2cf93efabb9e296c872148b7beaa8a814462c9ba486b2edd9",
+    "Source\\QSC\\hqc5.c": "8f25ae23026ad00b10f663c0d4b7410a27f30418009a25a875ee73d03dec51b0",
+    "Source\\QSC\\sha3.c": "12ea33ae5f45b668a6ba37f2c2c222821432a7f0f45f04703d3ac1d299b36edc",
+    "Source\\QSC\\intutils.c": "ab8b24194b2307d08af6401b8cf3b31675d56c7ac6b62b937e57687534a31e7b",
+    "Source\\QSC\\memutils.c": "b79ce8735039e068d3d38bd19e756d5c382d9c18ec255855ca91a35d1a885157",
+    "Source\\QSC\\csp.c": "60c55043441e8d7f29079584a3d4f9c8f32a6fcf07578d300289360b92c3dae2",
+    "Source\\QSC\\aes.c": "18fc660da3dde9406f0e6b5fc3c3b13ada72e16bfdd44fe6e589c052a7842adb",
+    "Source\\QSCTest\\hqc_test.c": "f3356fca3581429f94cee012800bde22dc4a4c86ecfeec0f7e4d5d4408a716d6",
+    "Source\\QSCTest\\nistrng.c": "b25f28d34bb137141c675ea67388d9ab9c256919e6d2ba78e005d87f5550d640",
+    "Source\\QSCTest\\testutils.c": "ea91f1c29de7f37df40929a1d21c2c106a9ae4844d309dcebebea68df133623a",
+    "Source\\QSC\\hqc.h": "f3f03da54fa4680cb1df8caaf007b595ba5fd3ee45b8e192919f43ccf031721e",
+    "Source\\QSC\\hqc_multi.h": "55333f744a03b90707a5cdd4ed19ded057c18aa97a74e33f9f6483938cf1aedc",
+    "Source\\QSC\\hqcbase.h": "c2fdda411309158fbc7397d8458798c3a9d387c8293380249afad8f13b45bb1b",
+    "Source\\QSC\\hqcbase_avx2.h": "73b1f224ab197dc03707a3a076f6c9c4bd82ed12d3bea768e92d8edda6dfc353",
+    "Source\\QSC\\hqcprivatesample.inc": "018d8e46ff40e4abdbea210ee482566557c6bafa943feca8a7192ae3c93464d5",
+    "Source\\QSC\\qsccommon.h": "2f6af1b5b73306842d3443b8e526aa3ddd9391f520e2cc6e50a8a22d1de2ce61",
+    "Source\\QSCTest\\hqc_test.h": "01d4e4378920d4524c33e83512cd501a7b72263872a287d1a2fc75a40406b027"
+  },
+  "instrumentation": [],
+  "artifact_id": 17073507910,
+  "run_id": 49961472169,
+  "job_id": 153997539361,
+  "archive_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49961472169/artifacts/17073507910",
+  "primary_records": "Components/HQC/Results/Primary/17073507910/"
+}

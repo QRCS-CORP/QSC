@@ -1,0 +1,94 @@
+In file included from /home/runner/work/QSC/QSC/Source/QSCTest/qsctestcommon.h:57,
+                 from /home/runner/work/QSC/QSC/Source/QSCTest/hqc_test.h:55,
+                 from /home/runner/work/QSC/QSC/Assurance/Components/HQC/Harness/functional.c:52:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/hqc.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSC/hqc.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/hqcbase.h:76,
+                 from /home/runner/work/QSC/QSC/Source/QSC/hqcbase.c:52:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/hqcbase_avx2.h:76,
+                 from /home/runner/work/QSC/QSC/Source/QSC/hqcbase_avx2.c:52:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/hqc1.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/hqc3.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/hqc5.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/sha3.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSC/sha3.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/intutils.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSC/intutils.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/memutils.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSC/memutils.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/csp.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSC/csp.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSC/aes.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSC/aes.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSCTest/qsctestcommon.h:57,
+                 from /home/runner/work/QSC/QSC/Source/QSCTest/hqc_test.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSCTest/hqc_test.c:52:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSCTest/nistrng.h:62,
+                 from /home/runner/work/QSC/QSC/Source/QSCTest/nistrng.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+In file included from /home/runner/work/QSC/QSC/Source/QSCTest/qsctestcommon.h:57,
+                 from /home/runner/work/QSC/QSC/Source/QSCTest/testutils.h:55,
+                 from /home/runner/work/QSC/QSC/Source/QSCTest/testutils.c:1:
+/home/runner/work/QSC/QSC/Source/QSC/qsccommon.h:1428:9: warning: "QSC_HQC_S5N7333" redefined
+ 1428 | #define QSC_HQC_S5N7333
+      |         ^~~~~~~~~~~~~~~
+<command-line>: note: this is the location of the previous definition
+/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c: In function ‘qsctest_get_char’:
+/home/runner/work/QSC/QSC/Source/QSCTest/testutils.c:280:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  280 |         fgets(line, sizeof(line), stdin);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
