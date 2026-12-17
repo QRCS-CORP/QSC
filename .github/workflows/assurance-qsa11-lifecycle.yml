@@ -1,0 +1,58 @@
+name: QSA-11 fixed fixture and storage lifecycle
+on:
+  push:
+    branches: ['assurance/qsa-11-encoding-x509']
+    paths:
+      - '.github/workflows/assurance-qsa11-lifecycle.yml'
+      - 'Assurance/Components/X509/Harness/QSA11Lifecycle/**'
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    name: lifecycle-${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gcc-release, os: ubuntu-24.04, type: Release, flags: '' }
+          - { name: gcc-sanitizer, os: ubuntu-24.04, type: Debug, flags: '-fsanitize=address,undefined -fno-omit-frame-pointer' }
+          - { name: gcc-coverage, os: ubuntu-24.04, type: Debug, flags: '--coverage -O0 -g' }
+          - { name: msvc-release, os: windows-2022, type: Release, flags: '' }
+          - { name: apple-clang-release, os: macos-15, type: Release, flags: '' }
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm pinned source
+        shell: bash
+        run: git diff --exit-code 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef HEAD -- Source CMakeLists.txt
+      - name: Execute fixed fixture and lifecycle checks
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa11-lifecycle-evidence"
+          cmake -S Assurance/Components/X509/Harness/QSA11Lifecycle -B "$RUNNER_TEMP/qsa11-lifecycle-build" -DCMAKE_BUILD_TYPE=${{ matrix.type }} -DCMAKE_C_FLAGS="${{ matrix.flags }}" -DCMAKE_EXE_LINKER_FLAGS="${{ matrix.flags }}"
+          cmake --build "$RUNNER_TEMP/qsa11-lifecycle-build" --config ${{ matrix.type }} --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/qsa11-lifecycle-build" -C ${{ matrix.type }} --output-on-failure --verbose | tee "$RUNNER_TEMP/qsa11-lifecycle-evidence/test.log"
+          git rev-parse HEAD > "$RUNNER_TEMP/qsa11-lifecycle-evidence/assurance-commit.txt"
+      - name: Retain aggregate selected-module coverage
+        if: matrix.name == 'gcc-coverage'
+        shell: bash
+        run: |
+          find "$RUNNER_TEMP/qsa11-lifecycle-build" \( -name 'asn1.c.gcno' -o -name 'encoding.c.gcno' -o -name 'x509key.c.gcno' -o -name 'x509keywrite.c.gcno' -o -name 'x509pkcs12.c.gcno' -o -name 'memutils.c.gcno' \) -print | while IFS= read -r note; do gcov -b -n "$note"; done > "$RUNNER_TEMP/qsa11-lifecycle-evidence/coverage.txt"
+      - name: Capture scoped optimized cleanup symbols
+        if: matrix.name == 'gcc-release'
+        shell: bash
+        run: |
+          objdump --version > "$RUNNER_TEMP/qsa11-lifecycle-evidence/objdump-version.txt"
+          objdump -d --disassemble=qsc_x509_pkcs12_clear "$RUNNER_TEMP/qsa11-lifecycle-build/qsa11_lifecycle" > "$RUNNER_TEMP/qsa11-lifecycle-evidence/pkcs12-clear.txt"
+          objdump -d --disassemble=qsc_memutils_secure_free "$RUNNER_TEMP/qsa11-lifecycle-build/qsa11_lifecycle" > "$RUNNER_TEMP/qsa11-lifecycle-evidence/secure-free.txt"
+          sha256sum "$RUNNER_TEMP/qsa11-lifecycle-build/qsa11_lifecycle" > "$RUNNER_TEMP/qsa11-lifecycle-evidence/binary.sha256"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa11-lifecycle-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa11-lifecycle-evidence/
+          if-no-files-found: error
