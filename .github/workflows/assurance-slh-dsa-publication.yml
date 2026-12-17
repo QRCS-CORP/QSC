@@ -1,0 +1,38 @@
+name: QSA-08B Evidence Publication
+on:
+  push:
+    branches:
+      - assurance/qsa-08b-publication
+    paths:
+      - '.github/workflows/assurance-slh-dsa-publication.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    name: Verify and integrate SLH-DSA evidence
+    if: github.ref == 'refs/heads/assurance/qsa-08b-publication'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+      - name: Review retained assurance revision
+        run: |
+          git fetch origin master refs/heads/assurance/qsa-08b-slh-dsa
+          git checkout 05fa459bc58777ac3f7212fb7c73f097aed7ebcd -- Assurance/Components/SLH-DSA .github/workflows/assurance-slh-dsa.yml .github/workflows/assurance-slh-dsa-timing.yml .github/workflows/assurance-slh-dsa-extended.yml
+          cp Assurance/Common/SLH-DSA-report.md Assurance/Components/SLH-DSA/README.md
+          mv Assurance/Common/SLH-DSA-publication.json Assurance/Components/SLH-DSA/Configurations/publication.json
+          git rm Assurance/Common/SLH-DSA-report.md
+      - name: Validate retained evidence and catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B Assurance/Common/Runners/archive_slhdsa.py
+      - name: Publish verified assurance records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Assurance README.md .github/workflows
+          git commit -m "Publish QSA-08B SLH-DSA qualification evidence"
+          git push origin HEAD:refs/heads/master
