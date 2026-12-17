@@ -3,6 +3,7 @@
 import argparse
 import collections
 import hashlib
+import gzip
 import json
 import os
 import pathlib
@@ -11,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 BASE = "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
@@ -67,6 +69,48 @@ def execute_group(executable, expected):
         return {"status": "resource_limit", "groups": [{"test_id": name, "status": "not_completed"} for name in expected]}
 
 
+def collect_coverage(build):
+    """Aggregate GCOV line and branch counts without retaining per-line reports."""
+    source_name = re.compile(r"(asn1|encoding|oid|x509[^/]*)\.c")
+    totals = {"line_covered": 0, "line_total": 0, "branch_covered": 0, "branch_total": 0}
+    recorded = set()
+    notes = sorted(
+        note for note in build.rglob("*.gcno")
+        if "qsc.dir" in note.parts and source_name.fullmatch(note.name.removesuffix(".gcno"))
+    )
+    if not notes:
+        return {"status": "no_coverage_objects"}
+    with tempfile.TemporaryDirectory(prefix="qsa11-gcov-") as scratch:
+        for note in notes:
+            result = subprocess.run(
+                ["gcov", "--json-format", "--branch-probabilities", "--branch-counts", str(note)],
+                cwd=scratch, capture_output=True, text=True, timeout=180,
+            )
+            if result.returncode != 0:
+                return {"status": "not_recorded", "return_code": result.returncode}
+            reports = list(pathlib.Path(scratch).glob("*.gcov.json.gz"))
+            if len(reports) != 1:
+                return {"status": "unexpected_report_count"}
+            report = reports[0]
+            with gzip.open(report, "rt", encoding="utf-8") as stream:
+                payload = json.load(stream)
+            report.unlink()
+            for item in payload["files"]:
+                name = pathlib.Path(item["file"]).name
+                if name != note.name.removesuffix(".gcno") or name in recorded:
+                    continue
+                recorded.add(name)
+                for line in item["lines"]:
+                    totals["line_total"] += 1
+                    totals["line_covered"] += int(line["count"] > 0)
+                    for branch in line.get("branches", []):
+                        totals["branch_total"] += 1
+                        totals["branch_covered"] += int(branch["count"] > 0)
+    if not {"asn1.c", "encoding.c", "oid.c", "x509.c"}.issubset(recorded):
+        return {"status": "incomplete_source_inventory"}
+    return {**totals, "source_files": len(recorded)}
+
+
 def main():
     """Configure the source-pinned build, run the fixed suites, and retain a receipt."""
     parser = argparse.ArgumentParser()
@@ -118,18 +162,7 @@ def main():
         record["results"]["encoding"] = execute_group(build / "bin" / ("qsa11_encoding" + suffix), encoding_expected)
         record["results"]["x509"] = execute_group(build / "bin" / ("qsa11_x509" + suffix), X509_IDS)
         if args.profile == "coverage":
-            coverage_file = build / "qsa11-coverage-summary.json"
-            result = subprocess.run(
-                ["gcovr", "--root", str(ROOT), "--object-directory", str(build),
-                 "--filter", r".*Source/QSC/(asn1|encoding|oid|x509[^/]*)\.c",
-                 "--json-summary", "-o", str(coverage_file)],
-                cwd=ROOT, capture_output=True, text=True, timeout=180,
-            )
-            if result.returncode == 0 and coverage_file.is_file():
-                summary = json.loads(coverage_file.read_text())
-                record["coverage"] = {key: summary[key] for key in ("line_covered", "line_total", "branch_covered", "branch_total") if key in summary}
-            else:
-                record["coverage"] = {"status": "not_recorded", "return_code": result.returncode}
+            record["coverage"] = collect_coverage(build)
         coverage_recorded = (
             args.profile != "coverage"
             or (record.get("coverage", {}).get("line_total", 0) > 0

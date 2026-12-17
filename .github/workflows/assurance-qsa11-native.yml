@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y cmake gcc clang libssl-dev gcovr
+          sudo apt-get install -y cmake gcc clang libssl-dev
       - name: Execute source-pinned fixed regression suites
         shell: bash
         run: |
