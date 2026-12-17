@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-10-CT-AGGREGATE",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "artifact_register": "../artifacts.json",
+  "discipline": "timing",
+  "scope": "20 operations, 11 hosted profiles; 512 balanced synthetic pairs per screen; absolute Welch threshold 4.5",
+  "result": {
+    "screens": 220,
+    "no_threshold_crossing": 220,
+    "fixture_pairs": 112640,
+    "measured_operations": 225280
+  },
+  "run": 49980704154
+}

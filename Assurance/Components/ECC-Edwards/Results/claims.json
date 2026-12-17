@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-10-ECC-Edwards-FUNC",
+      "subject_id": "ECC-Edwards",
+      "statement": "864 hosted native named group executions and 144 independent reference comparisons completed in 18 configurations.",
+      "property": "functional_reference",
+      "scope": "X25519, X448, Ed25519 and Ed448",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-ED448-FIELD-CARRY-CARRY-001",
+        "QSA-ED448-FIELD-NEGATIVE-MUL-001",
+        "QSA-ED448-FIELD-POSITIVE-MUL-001",
+        "QSA-EDDH-GENERIC-KAT-001",
+        "QSA-EDDH-GENERIC-OPER-001",
+        "QSA-EDDH-GENERIC-PRIV-001",
+        "QSA-EDDH-GENERIC-PUB-001",
+        "QSA-EDDH-X25519-KAT-001",
+        "QSA-EDDH-X25519-OPER-001",
+        "QSA-EDDH-X25519-REF-FIXTURE-001",
+        "QSA-EDDH-X448-KAT-001",
+        "QSA-EDDH-X448-OPER-001",
+        "QSA-EDDH-X448-REF-FIXTURE-001",
+        "QSA-EDDSA-ED25519-EMPTY-001",
+        "QSA-EDDSA-ED25519-KAT-001",
+        "QSA-EDDSA-ED25519-REF-FIXTURE-001",
+        "QSA-EDDSA-ED448-EMPTY-001",
+        "QSA-EDDSA-ED448-KAT-001",
+        "QSA-EDDSA-ED448-REF-FIXTURE-001",
+        "QSA-EDDSA-GENERIC-KAT-001",
+        "QSA-EDDSA-GENERIC-PRIV-001",
+        "QSA-EDDSA-GENERIC-PUB-001",
+        "QSA-EDDSA-GENERIC-SIG-001",
+        "QSA-EDDSA-GENERIC-STRESS-001",
+        "QSA-REF-ED25519-001",
+        "QSA-REF-ED448-001",
+        "QSA-REF-X25519-001",
+        "QSA-REF-X448-001"
+      ],
+      "record": "Components/ECC-P/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-10-ECC-Edwards-FORMAL",
+      "subject_id": "ECC-Edwards",
+      "statement": "Shared bounded models, timing screens and selected helper evidence recorded; complete implementation-level proofs remain held.",
+      "property": "bounded_formal_and_timing",
+      "scope": "X25519, X448, Ed25519 and Ed448",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-10-CT-AGGREGATE",
+        "QSA-10-SMT-AGGREGATE",
+        "QSA-10-CBMC-AGGREGATE",
+        "QSA-10-BINSEC-AGGREGATE",
+        "QSA-10-BINARY-SCREEN-AGGREGATE"
+      ],
+      "record": "Components/ECC-P/Results/results.json",
+      "review_status": "whole_implementation_acceptance_held"
+    }
+  ]
+}

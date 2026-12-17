@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "SHA3",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "SHA2",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "Entropy",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "Utilities",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    }
+  ]
+}

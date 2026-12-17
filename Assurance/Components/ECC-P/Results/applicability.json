@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "subject_id": "ECC-P",
+      "discipline": "native_and_reference",
+      "classification": "in_scope",
+      "evidence_status": "executed_reviewed",
+      "reason": "18 hosted release/sanitizer configurations; fixed public synthetic fixtures.",
+      "test_ids": [
+        "QSA-ECDH-GENERIC-KAT-001",
+        "QSA-ECDH-GENERIC-OPER-001",
+        "QSA-ECDH-GENERIC-PRIV-001",
+        "QSA-ECDH-GENERIC-PUB-001",
+        "QSA-ECDH-P256-AGREE-001",
+        "QSA-ECDH-P256-INVALID-001",
+        "QSA-ECDH-P256-KAT-001",
+        "QSA-ECDH-P256-REF-FIXTURE-001",
+        "QSA-ECDH-P384-AGREE-001",
+        "QSA-ECDH-P384-INVALID-001",
+        "QSA-ECDH-P384-KAT-001",
+        "QSA-ECDH-P384-REF-FIXTURE-001",
+        "QSA-ECDH-P521-AGREE-001",
+        "QSA-ECDH-P521-INVALID-001",
+        "QSA-ECDH-P521-KAT-001",
+        "QSA-ECDH-P521-REF-FIXTURE-001",
+        "QSA-ECDSA-GENERIC-KAT-001",
+        "QSA-ECDSA-GENERIC-PRIV-001",
+        "QSA-ECDSA-GENERIC-PUB-001",
+        "QSA-ECDSA-GENERIC-SEC1-001",
+        "QSA-ECDSA-GENERIC-SIG-001",
+        "QSA-ECDSA-GENERIC-STRESS-001",
+        "QSA-ECDSA-P256-API-001",
+        "QSA-ECDSA-P256-KAT-001",
+        "QSA-ECDSA-P256-REF-MODES-001",
+        "QSA-ECDSA-P384-API-001",
+        "QSA-ECDSA-P384-KAT-001",
+        "QSA-ECDSA-P384-REF-MODES-001",
+        "QSA-ECDSA-P521-API-001",
+        "QSA-ECDSA-P521-KAT-001",
+        "QSA-ECDSA-P521-REF-MODES-001",
+        "QSA-REF-ECDH-P256-001",
+        "QSA-REF-ECDH-P384-001",
+        "QSA-REF-ECDH-P521-001",
+        "QSA-REF-ECDSA-P256-001",
+        "QSA-REF-ECDSA-P384-001",
+        "QSA-REF-ECDSA-P521-001"
+      ]
+    },
+    {
+      "subject_id": "ECC-P",
+      "discipline": "timing_and_bounded_formal",
+      "classification": "selective",
+      "evidence_status": "scoped_execution_reviewed",
+      "reason": "Bounded shared models and screens; whole-call analysis did not discharge the proof obligations.",
+      "test_ids": [
+        "QSA-10-CT-AGGREGATE",
+        "QSA-10-SMT-AGGREGATE",
+        "QSA-10-BINARY-SCREEN-AGGREGATE",
+        "QSA-10-CBMC-AGGREGATE",
+        "QSA-10-BINSEC-AGGREGATE"
+      ]
+    },
+    {
+      "subject_id": "ECC-P",
+      "discipline": "coverage_static_fuzz_design_and_transitive_acceptance",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "Dedicated line/branch coverage, static-analysis, fuzz and full design/semantic qualification not established by this campaign.",
+      "test_ids": []
+    }
+  ]
+}

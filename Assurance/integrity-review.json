@@ -612,5 +612,53 @@
       }
     },
     "scope": "Original archive digests and sizes matched; archive members hashed, internal entries verified, and four solver tool-inventory members independently hashed. Superseded host preflight retained separately."
+  },
+  "qsa10": {
+    "date": "2026-12-17",
+    "tested_source": "edaab8bed402a08d1c2716492545553abf59afb0",
+    "assurance_commit": "b4ba88df0b212149768d5cada3d843fe79a83869",
+    "components": [
+      "ECC-P",
+      "ECC-Edwards"
+    ],
+    "metrics": {
+      "current_workflow_jobs": 39,
+      "functional_jobs": 18,
+      "release_profiles": 11,
+      "sanitizer_profiles": 7,
+      "analysis_jobs": 12,
+      "cbmc_jobs": 6,
+      "corrected_binary_jobs": 3,
+      "native_group_executions": 2538,
+      "independent_reference_comparisons": 468,
+      "prime_native_group_executions": 1674,
+      "prime_reference_comparisons": 324,
+      "edwards_native_group_executions": 864,
+      "edwards_reference_comparisons": 144,
+      "distinct_functional_test_ids": 65,
+      "timing_screens": 220,
+      "timing_fixture_pairs": 112640,
+      "timing_measured_operations": 225280,
+      "timing_no_threshold_crossing": 220,
+      "bounded_smt_obligations": 18,
+      "bounded_smt_unsat": 18,
+      "binary_helper_screens_passed": 14,
+      "binary_helper_screens_not_executed": 4,
+      "cbmc_helper_proof_completions": 4,
+      "cbmc_whole_call_attempts": 25,
+      "cbmc_whole_call_proofs_completed": 0,
+      "corrected_binary_whole_call_attempts": 60,
+      "corrected_binary_whole_call_proofs_completed": 0,
+      "corrected_binary_positive_controls": 3,
+      "binary_review_required_not_proved": 15,
+      "binary_tool_incomplete_or_not_proved": 38,
+      "binary_resource_limit": 7,
+      "primary_archives": 43,
+      "current_selected_archives": 39,
+      "superseded_archives": 4,
+      "archive_members": 3132,
+      "internal_manifest_entries_verified": 3070
+    },
+    "scope": "All 43 available primary ZIP digests, archive-member integrity and 3,070 internal manifest entries verified; source-pinned scoped evidence integrated. Historical decoder and parser calibration failures retained separately; complete-call proof acceptance held."
   }
 }

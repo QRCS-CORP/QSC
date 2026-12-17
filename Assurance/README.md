@@ -38,7 +38,8 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | ML-DSA (Dilithium) digital signatures | ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/ML-DSA/README.md) · [Test index](Components/ML-DSA/Results/README.md) |
 | FrodoKEM key encapsulation | FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64 | 18/18 accepted native jobs successful; extended acceptance held | [Report](Components/FrodoKEM/README.md) · [Test index](Components/FrodoKEM/Results/README.md) |
 | SLH-DSA digital signatures | SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/SLH-DSA/README.md) · [Test index](Components/SLH-DSA/Results/README.md) |
-
+| Prime-field elliptic curves (ECDH and ECDSA) | P-256, P-384, P-521; generic and explicit APIs; native, portable and accelerated profiles | 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held | [Report](Components/ECC-P/README.md) · [Test index](Components/ECC-P/Results/README.md) |
+| Edwards and Montgomery elliptic curves (EdDH and EdDSA) | X25519, X448, Ed25519, Ed448; generic and explicit APIs; assessed native profiles | 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held | [Report](Components/ECC-Edwards/README.md) · [Test index](Components/ECC-P/Results/README.md) |
 
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
@@ -237,3 +238,21 @@ The component reports identify selected formal and timing properties, retained c
 ### SLH-DSA qualification (QSA-08B)
 
 [SLH-DSA](Components/SLH-DSA/README.md) recorded 29 successful jobs; 694 native groups and 2,394 native case executions; 103 distinct public fixtures and 2,060 fixture executions, selected timing and formal observations, and 4,000 instrumented verification mutations. Extended semantic and inherited dependency acceptance remain held.
+
+### Elliptic curve qualification (QSA-10A / QSA-10B)
+
+[Prime-field ECDH and ECDSA](Components/ECC-P/README.md) and [Edwards and Montgomery EdDH and EdDSA](Components/ECC-Edwards/README.md) completed the shared native qualification matrix and selected extended-analysis campaign at production revision [`edaab8bed402a08d1c2716492545553abf59afb0`](https://github.com/QRCS-CORP/QSC/commit/edaab8bed402a08d1c2716492545553abf59afb0).
+
+| Recorded measure | Outcome |
+|---|---:|
+| Current workflow jobs completed | 39/39 |
+| Native named group executions / independent reference comparisons | 2,538 / 468 |
+| Hosted timing screens without threshold crossing | 220 / 220 |
+| Bounded SMT model counterexample queries resolved UNSAT | 18 / 18 |
+| CBMC completed helper/control proofs | 4 |
+| CBMC complete-call obligations | 25; resource limits reached |
+| Corrected BINSEC bounded positive controls | 3/3 |
+| Corrected whole-call binary proof attempts | 60; no complete proofs |
+| Hosted primary archive digests / internal manifest entries verified | 43 / 3,070 |
+
+Counts are shared across the two components and retain original units. Successful workflow execution is distinct from proof completion. Scope-specific language and aggregate incomplete-proof dispositions are documented in the [technical assessment](Components/ECC-P/Analysis/README.md), [result register](Components/ECC-P/Results/results.json) and [primary evidence archive register](Components/ECC-P/Results/artifacts.json). Full source-level formal verification, complete binary noninterference, and inherited dependency acceptance remain held.
