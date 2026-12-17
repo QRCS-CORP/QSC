@@ -23,7 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch origin master
-          python3 Assurance/Common/Runners/archive_frodokem.py
+          python3 -B Assurance/Common/Runners/archive_frodokem.py
       - name: Publish verified assurance records
         run: |
           git config user.name "github-actions[bot]"
