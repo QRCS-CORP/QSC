@@ -1,0 +1,11 @@
+{
+  "status": "fixture_preflight_reviewed",
+  "fixture_provenance": "Components/SLH-DSA/Results/fixture-provenance.json",
+  "fixture_count": 103,
+  "artifact_id": 17050286638,
+  "run_id": 49908344266,
+  "assurance_commit": "ce4d3d8e06c214010589b0e8cc7bb24b42bc86a2",
+  "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17050286638.zip",
+  "execution_record": "Components/SLH-DSA/Results/Executions/17050286638.json",
+  "selection": "current"
+}

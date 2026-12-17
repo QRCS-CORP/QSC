@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SLHDSA-FUZZ-001",
+  "subject_id": "SLH-DSA",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "observations": [
+    {
+      "artifact_id": 17062165105,
+      "run_id": 49933030369,
+      "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17062165105.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17062165105.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-FUZZ-001",
+      "status": "pass",
+      "runs": 2000,
+      "backend": "avx2",
+      "discipline": "fuzz",
+      "member": "execution.log"
+    },
+    {
+      "artifact_id": 17061688328,
+      "run_id": 49933030369,
+      "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17061688328.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17061688328.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-FUZZ-001",
+      "status": "pass",
+      "runs": 2000,
+      "backend": "scalar",
+      "discipline": "fuzz",
+      "member": "execution.log"
+    }
+  ]
+}

@@ -1,0 +1,1104 @@
+{
+  "revision": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+  "sources": [
+    {
+      "path": "SLH-DSA-keyGen-FIPS205/prompt.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SLH-DSA-keyGen-FIPS205/prompt.json",
+      "git_blob": "61c63ac44f5bc016b7ee72d30ab99df5fce71d53",
+      "sha256": "20a6614abc77fb6e9a6046727e07eddcd1d49bfad6d9b2cd6b8f01b5e05c2dc6",
+      "size": 32454
+    },
+    {
+      "path": "SLH-DSA-keyGen-FIPS205/expectedResults.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SLH-DSA-keyGen-FIPS205/expectedResults.json",
+      "git_blob": "cdf0e928821ded5f7886abb00874a12318f63da2",
+      "sha256": "d3f5ba0b5e729b1dfe7907ef8fd600b6318e98c2879baec73dbad8c1e55ad092",
+      "size": 45192
+    },
+    {
+      "path": "SLH-DSA-sigGen-FIPS205/prompt.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SLH-DSA-sigGen-FIPS205/prompt.json",
+      "git_blob": "8509e4f99b526e57d3d86fcebf0ba45b2412ff64",
+      "sha256": "b261941fdb250fa3f8613a1109b344d40fc96907afc327b0517780b387d4ed8a",
+      "size": 5570836
+    },
+    {
+      "path": "SLH-DSA-sigGen-FIPS205/expectedResults.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SLH-DSA-sigGen-FIPS205/expectedResults.json",
+      "git_blob": "3858421eacd65b5c71d22c57f343aaf6b0adcdda",
+      "sha256": "4e0954ddcb751fd081ac46dcf96333cffb628ac6d1fcf1302804cd685b5cdeaf",
+      "size": 32595492
+    },
+    {
+      "path": "SLH-DSA-sigVer-FIPS205/prompt.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SLH-DSA-sigVer-FIPS205/prompt.json",
+      "git_blob": "185b8cba519cabe418998124bc3b1f18dfb6e839",
+      "sha256": "42c00dcb860901b310ab6b3b3e25c6cb18d473306cb6a173a8675e93c88245ad",
+      "size": 30579590
+    },
+    {
+      "path": "SLH-DSA-sigVer-FIPS205/expectedResults.json",
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SLH-DSA-sigVer-FIPS205/expectedResults.json",
+      "git_blob": "b076938898379fb81a2ffcd218f681ee6a9f5419",
+      "sha256": "f7a5744806df55bd603fbefc637f438756246f963cd5160c5596ec3c7919d3fe",
+      "size": 39216
+    }
+  ],
+  "fixtures": {
+    "128s": {
+      "keygen": {
+        "count": 2,
+        "sha256": "363886d27849347aae739245f9e141d76757ef78097da6ab0757e3059e3bf114",
+        "cases": [
+          {
+            "tcId": 11,
+            "tgId": 2,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 12,
+            "tgId": 2,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "sign": {
+        "count": 10,
+        "sha256": "7576e8de7ec1505531503be6b0c7cdf03ebd07aa4673f2faea2b9e37acd1f9bf",
+        "cases": [
+          {
+            "tcId": 214,
+            "tgId": 25,
+            "algorithm": 0,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 221,
+            "tgId": 26,
+            "algorithm": 2,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 223,
+            "tgId": 26,
+            "algorithm": 3,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 230,
+            "tgId": 26,
+            "algorithm": 4,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 232,
+            "tgId": 26,
+            "algorithm": 1,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 526,
+            "tgId": 61,
+            "algorithm": 0,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 539,
+            "tgId": 62,
+            "algorithm": 2,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 540,
+            "tgId": 62,
+            "algorithm": 4,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 543,
+            "tgId": 62,
+            "algorithm": 3,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 544,
+            "tgId": 62,
+            "algorithm": 1,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "verify": {
+        "count": 5,
+        "sha256": "015397b4136cb50e40e9ea62dcc248e84be885032ad7422f757e163d9db42f24",
+        "cases": [
+          {
+            "tcId": 337,
+            "tgId": 25,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 338,
+            "tgId": 25,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 352,
+            "tgId": 26,
+            "algorithm": 1,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 353,
+            "tgId": 26,
+            "algorithm": 2,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 363,
+            "tgId": 26,
+            "algorithm": 3,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      }
+    },
+    "128f": {
+      "keygen": {
+        "count": 2,
+        "sha256": "ff796a462b12073c233b92677d5538992c28d5498f9d010ad70fe43bea55302f",
+        "cases": [
+          {
+            "tcId": 31,
+            "tgId": 4,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 32,
+            "tgId": 4,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "sign": {
+        "count": 10,
+        "sha256": "408087a41017f28fc89aa05ead793650a035b91ec08d181896abda6bffe53d41",
+        "cases": [
+          {
+            "tcId": 58,
+            "tgId": 7,
+            "algorithm": 0,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 65,
+            "tgId": 8,
+            "algorithm": 3,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 71,
+            "tgId": 8,
+            "algorithm": 1,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 74,
+            "tgId": 8,
+            "algorithm": 2,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 75,
+            "tgId": 8,
+            "algorithm": 4,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 370,
+            "tgId": 43,
+            "algorithm": 0,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 380,
+            "tgId": 44,
+            "algorithm": 1,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 381,
+            "tgId": 44,
+            "algorithm": 3,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 382,
+            "tgId": 44,
+            "algorithm": 2,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 385,
+            "tgId": 44,
+            "algorithm": 4,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "verify": {
+        "count": 5,
+        "sha256": "830b2d2d310ae7b03869fbe6c95dd45d7467bfeb437e901ee1df379285d72d8e",
+        "cases": [
+          {
+            "tcId": 85,
+            "tgId": 7,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 88,
+            "tgId": 7,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 99,
+            "tgId": 8,
+            "algorithm": 2,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 107,
+            "tgId": 8,
+            "algorithm": 3,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 110,
+            "tgId": 8,
+            "algorithm": 1,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      }
+    },
+    "192s": {
+      "keygen": {
+        "count": 2,
+        "sha256": "c1d851be6645bb64d264adac2a1ce82821821d1da6db7c2840878d9331b49952",
+        "cases": [
+          {
+            "tcId": 51,
+            "tgId": 6,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 52,
+            "tgId": 6,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "sign": {
+        "count": 10,
+        "sha256": "aefc8c4fa12a2ca470559ce33a10723be39eccdf38a2df255203fc64af7c3f58",
+        "cases": [
+          {
+            "tcId": 233,
+            "tgId": 27,
+            "algorithm": 0,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 242,
+            "tgId": 28,
+            "algorithm": 4,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 248,
+            "tgId": 28,
+            "algorithm": 3,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 250,
+            "tgId": 28,
+            "algorithm": 1,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 251,
+            "tgId": 28,
+            "algorithm": 2,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 545,
+            "tgId": 63,
+            "algorithm": 0,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 554,
+            "tgId": 64,
+            "algorithm": 2,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 556,
+            "tgId": 64,
+            "algorithm": 4,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 557,
+            "tgId": 64,
+            "algorithm": 1,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 560,
+            "tgId": 64,
+            "algorithm": 3,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          }
+        ]
+      },
+      "verify": {
+        "count": 5,
+        "sha256": "b6ea2613377f6d4987dc66da3120bc6df97e81ec517e646128a6d1fe1ca24cc5",
+        "cases": [
+          {
+            "tcId": 365,
+            "tgId": 27,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 368,
+            "tgId": 27,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 381,
+            "tgId": 28,
+            "algorithm": 1,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 385,
+            "tgId": 28,
+            "algorithm": 2,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 388,
+            "tgId": 28,
+            "algorithm": 4,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      }
+    },
+    "192f": {
+      "keygen": {
+        "count": 2,
+        "sha256": "dde7052b1620f033f953d4f2b5e49532c510a9a2e7c50888109c1f3556fc1fbd",
+        "cases": [
+          {
+            "tcId": 71,
+            "tgId": 8,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 72,
+            "tgId": 8,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "sign": {
+        "count": 10,
+        "sha256": "1e98de554fdbd1fd38c21e8d55278a89df99970ccfec248e6870a36d1aef1a29",
+        "cases": [
+          {
+            "tcId": 77,
+            "tgId": 9,
+            "algorithm": 0,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 86,
+            "tgId": 10,
+            "algorithm": 4,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 88,
+            "tgId": 10,
+            "algorithm": 1,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 93,
+            "tgId": 10,
+            "algorithm": 3,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 95,
+            "tgId": 10,
+            "algorithm": 2,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 389,
+            "tgId": 45,
+            "algorithm": 0,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 396,
+            "tgId": 46,
+            "algorithm": 3,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 397,
+            "tgId": 46,
+            "algorithm": 1,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 401,
+            "tgId": 46,
+            "algorithm": 4,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 404,
+            "tgId": 46,
+            "algorithm": 2,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "verify": {
+        "count": 5,
+        "sha256": "00b443772ecfdc6f41ecd0cca9ac2f9c117fc48c7edb250115f76aeeb357367a",
+        "cases": [
+          {
+            "tcId": 114,
+            "tgId": 9,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 120,
+            "tgId": 9,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 131,
+            "tgId": 10,
+            "algorithm": 2,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 133,
+            "tgId": 10,
+            "algorithm": 1,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 134,
+            "tgId": 10,
+            "algorithm": 3,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "policy_rejection"
+          }
+        ]
+      }
+    },
+    "256s": {
+      "keygen": {
+        "count": 2,
+        "sha256": "51f7a44d679c3f91d0ce4ac73cda551c5edc4d303d65c98469cc105678520805",
+        "cases": [
+          {
+            "tcId": 91,
+            "tgId": 10,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 92,
+            "tgId": 10,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "sign": {
+        "count": 10,
+        "sha256": "25c6190f77fcba1fd07200ce5c1fa9ae4f3f9af8bc9d4607942ecebd49f5f5dc",
+        "cases": [
+          {
+            "tcId": 252,
+            "tgId": 29,
+            "algorithm": 0,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 263,
+            "tgId": 30,
+            "algorithm": 3,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 264,
+            "tgId": 30,
+            "algorithm": 2,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 268,
+            "tgId": 30,
+            "algorithm": 1,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 270,
+            "tgId": 30,
+            "algorithm": 4,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 564,
+            "tgId": 65,
+            "algorithm": 0,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 571,
+            "tgId": 66,
+            "algorithm": 4,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 573,
+            "tgId": 66,
+            "algorithm": 1,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 576,
+            "tgId": 66,
+            "algorithm": 2,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 580,
+            "tgId": 66,
+            "algorithm": 3,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          }
+        ]
+      },
+      "verify": {
+        "count": 6,
+        "sha256": "74027176e46afd6d5727169e7b37c12d1b4e358e1ca07f5513ae085d7f4be733",
+        "cases": [
+          {
+            "tcId": 394,
+            "tgId": 29,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 398,
+            "tgId": 29,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 410,
+            "tgId": 30,
+            "algorithm": 1,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 411,
+            "tgId": 30,
+            "algorithm": 4,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 415,
+            "tgId": 30,
+            "algorithm": 2,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 417,
+            "tgId": 30,
+            "algorithm": 3,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "policy_rejection"
+          }
+        ]
+      }
+    },
+    "256f": {
+      "keygen": {
+        "count": 2,
+        "sha256": "34fa8c15da6398d72e756c47e672479e398517013dad74252dbb42a94f211f11",
+        "cases": [
+          {
+            "tcId": 111,
+            "tgId": 12,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 112,
+            "tgId": 12,
+            "algorithm": null,
+            "deterministic": null,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "sign": {
+        "count": 10,
+        "sha256": "dfe7d95cc7a261c5eeb0ffef2624e86a640971acec92d85a04fc0d444b9043a8",
+        "cases": [
+          {
+            "tcId": 96,
+            "tgId": 11,
+            "algorithm": 0,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 105,
+            "tgId": 12,
+            "algorithm": 4,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 106,
+            "tgId": 12,
+            "algorithm": 3,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 108,
+            "tgId": 12,
+            "algorithm": 2,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 111,
+            "tgId": 12,
+            "algorithm": 1,
+            "deterministic": true,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 408,
+            "tgId": 47,
+            "algorithm": 0,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 415,
+            "tgId": 48,
+            "algorithm": 3,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 422,
+            "tgId": 48,
+            "algorithm": 4,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 423,
+            "tgId": 48,
+            "algorithm": 1,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "policy_rejection"
+          },
+          {
+            "tcId": 424,
+            "tgId": 48,
+            "algorithm": 2,
+            "deterministic": false,
+            "corpus_expected_valid": null,
+            "expected_qsc_outcome": "corpus_agreement"
+          }
+        ]
+      },
+      "verify": {
+        "count": 5,
+        "sha256": "45a7560c2a2213b5bb1bc74eef06b6fef2343a34fde55578573d5428940ccccc",
+        "cases": [
+          {
+            "tcId": 142,
+            "tgId": 11,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 146,
+            "tgId": 11,
+            "algorithm": 0,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 158,
+            "tgId": 12,
+            "algorithm": 2,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 163,
+            "tgId": 12,
+            "algorithm": 4,
+            "deterministic": null,
+            "corpus_expected_valid": false,
+            "expected_qsc_outcome": "corpus_agreement"
+          },
+          {
+            "tcId": 165,
+            "tgId": 12,
+            "algorithm": 1,
+            "deterministic": null,
+            "corpus_expected_valid": true,
+            "expected_qsc_outcome": "policy_rejection"
+          }
+        ]
+      }
+    }
+  },
+  "exclusions": [
+    {
+      "operation": "sigGen",
+      "parameter": "128f",
+      "group": 16,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "192f",
+      "group": 17,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "256f",
+      "group": 18,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "128s",
+      "group": 34,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "192s",
+      "group": 35,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "256s",
+      "group": 36,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "128f",
+      "group": 52,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "192f",
+      "group": 53,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "256f",
+      "group": 54,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "128s",
+      "group": 70,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "192s",
+      "group": 71,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigGen",
+      "parameter": "256s",
+      "group": 72,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigVer",
+      "parameter": "128f",
+      "group": 16,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigVer",
+      "parameter": "192f",
+      "group": 17,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigVer",
+      "parameter": "256f",
+      "group": 18,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigVer",
+      "parameter": "128s",
+      "group": 34,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigVer",
+      "parameter": "192s",
+      "group": 35,
+      "reason": "Internal interface outside public API"
+    },
+    {
+      "operation": "sigVer",
+      "parameter": "256s",
+      "group": 36,
+      "reason": "Internal interface outside public API"
+    }
+  ],
+  "scope": "Bounded representative sample per SHAKE profile, mode and prehash algorithm; SHA-256 and SHAKE128 fixtures for category 3/5 require explicit policy rejection under FIPS 205 section 10.2.2; internal interfaces, SHA2 profiles, unsupported prehash algorithms and over-bound messages excluded."
+}

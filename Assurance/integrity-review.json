@@ -559,5 +559,58 @@
       }
     },
     "scope": "Artifact API SHA-256 and size matched; every archive member hashed and internal manifest verified. Accepted and superseded host preflight records are explicitly separated."
+  },
+  "qsa08b": {
+    "date": "2026-12-16",
+    "master_source": "61a1e54e7cddcd2f9bc6fff4e582ff93014a7970",
+    "components": {
+      "SLH-DSA": {
+        "original_archives": 30,
+        "accepted_archives": 29,
+        "archive_members_hashed": 1924,
+        "internal_manifest_entries_verified": 1890,
+        "external_tool_inventory_members_hashed": 4,
+        "distinct_public_fixtures": 103,
+        "excluded_fixture_groups": 18,
+        "native_profiles": 20,
+        "release_profiles": 10,
+        "successful_builds": 167,
+        "release_builds": 102,
+        "native_functional_groups": 694,
+        "native_functional_cases": 2394,
+        "release_groups": 384,
+        "release_cases": 1234,
+        "public_fixture_executions": 2060,
+        "policy_rejection_executions": 440,
+        "release_disassembly_logs": 80,
+        "sanitizer_profiles": 8,
+        "sanitizer_builds": 53,
+        "sanitizer_groups": 250,
+        "sanitizer_cases": 930,
+        "binsec_control_qualified": 2,
+        "binsec_verified": 1,
+        "cbmc_control_qualified": 2,
+        "cbmc_verified": 2,
+        "superseded_host_preflights": 1,
+        "fuzz_invocations": 4000,
+        "coverage_profiles": 1,
+        "coverage_builds": 6,
+        "coverage_groups": 30,
+        "coverage_cases": 115,
+        "static_profiles": 1,
+        "static_builds": 6,
+        "static_groups": 30,
+        "static_cases": 115,
+        "static_warnings": 0,
+        "timing_controls": 8,
+        "timing_target_observations": 8,
+        "timing_target_samples": 8398152,
+        "successful_jobs": 29,
+        "workflows": 3,
+        "stable_test_ids": 52,
+        "indexed_observations": 719
+      }
+    },
+    "scope": "Original archive digests and sizes matched; archive members hashed, internal entries verified, and four solver tool-inventory members independently hashed. Superseded host preflight retained separately."
   }
 }

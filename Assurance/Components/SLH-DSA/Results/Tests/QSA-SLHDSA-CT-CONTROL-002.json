@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SLHDSA-CT-CONTROL-002",
+  "subject_id": "SLH-DSA",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "observations": [
+    {
+      "artifact_id": 17048989165,
+      "run_id": 49908480185,
+      "assurance_commit": "4c1cdc14c1b0a901dd1a5ae0eb8cdc165917afa4",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17048989165.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17048989165.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        382153,
+        383133
+      ],
+      "max_abs_t": 1.9295100925342887,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "discipline": "timing",
+      "member": "negative-control.bin",
+      "compiler": "clang"
+    },
+    {
+      "artifact_id": 17060527583,
+      "run_id": 49933030369,
+      "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17060527583.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17060527583.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        522814,
+        523687
+      ],
+      "max_abs_t": 1.6532561314317928,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "discipline": "timing",
+      "member": "negative-control.bin",
+      "compiler": "clang"
+    },
+    {
+      "artifact_id": 17050398402,
+      "run_id": 49908480185,
+      "assurance_commit": "4c1cdc14c1b0a901dd1a5ae0eb8cdc165917afa4",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17050398402.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17050398402.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        524315,
+        525292
+      ],
+      "max_abs_t": 1.971010700039139,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "discipline": "timing",
+      "member": "negative-control.bin",
+      "compiler": "gcc"
+    },
+    {
+      "artifact_id": 17060373448,
+      "run_id": 49933030369,
+      "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17060373448.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17060373448.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        524328,
+        525312
+      ],
+      "max_abs_t": 2.898263113085692,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin",
+      "discipline": "timing",
+      "member": "negative-control.bin",
+      "compiler": "gcc"
+    }
+  ]
+}

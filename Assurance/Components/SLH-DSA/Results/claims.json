@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "claim_id": "QSA-08B-FUNCTIONAL",
+      "subject_id": "SLH-DSA",
+      "statement": "Native public-fixture correspondence, policy rejection and lifecycle groups completed in the recorded configurations.",
+      "property": "functional",
+      "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-SLHDSA-128F-ACVP-KEYGEN-001",
+        "QSA-SLHDSA-128F-ATTACHED-001",
+        "QSA-SLHDSA-128F-LIFECYCLE-001",
+        "QSA-SLHDSA-128F-SIGN-FIXTURES-001",
+        "QSA-SLHDSA-128F-VERIFY-FIXTURES-001",
+        "QSA-SLHDSA-128S-ACVP-KEYGEN-001",
+        "QSA-SLHDSA-128S-ATTACHED-001",
+        "QSA-SLHDSA-128S-LIFECYCLE-001",
+        "QSA-SLHDSA-128S-SIGN-FIXTURES-001",
+        "QSA-SLHDSA-128S-VERIFY-FIXTURES-001",
+        "QSA-SLHDSA-192F-ACVP-KEYGEN-001",
+        "QSA-SLHDSA-192F-ATTACHED-001",
+        "QSA-SLHDSA-192F-LIFECYCLE-001",
+        "QSA-SLHDSA-192F-SIGN-FIXTURES-001",
+        "QSA-SLHDSA-192F-VERIFY-FIXTURES-001",
+        "QSA-SLHDSA-192S-ACVP-KEYGEN-001",
+        "QSA-SLHDSA-192S-ATTACHED-001",
+        "QSA-SLHDSA-192S-LIFECYCLE-001",
+        "QSA-SLHDSA-192S-SIGN-FIXTURES-001",
+        "QSA-SLHDSA-192S-VERIFY-FIXTURES-001",
+        "QSA-SLHDSA-256F-ACVP-KEYGEN-001",
+        "QSA-SLHDSA-256F-ATTACHED-001",
+        "QSA-SLHDSA-256F-LIFECYCLE-001",
+        "QSA-SLHDSA-256F-SIGN-FIXTURES-001",
+        "QSA-SLHDSA-256F-VERIFY-FIXTURES-001",
+        "QSA-SLHDSA-256S-ACVP-KEYGEN-001",
+        "QSA-SLHDSA-256S-ATTACHED-001",
+        "QSA-SLHDSA-256S-LIFECYCLE-001",
+        "QSA-SLHDSA-256S-SIGN-FIXTURES-001",
+        "QSA-SLHDSA-256S-VERIFY-FIXTURES-001",
+        "QSA-SLHDSA-512S-ATTACHED-001",
+        "QSA-SLHDSA-512S-LIFECYCLE-001",
+        "QSA-SLHDSA-SELECTED-128S-ATTACHED-001",
+        "QSA-SLHDSA-SELECTED-128S-LIFECYCLE-001",
+        "QSA-SLHDSA-SELECTED-192S-ATTACHED-001",
+        "QSA-SLHDSA-SELECTED-192S-LIFECYCLE-001",
+        "QSA-SLHDSA-SELECTED-256S-ATTACHED-001",
+        "QSA-SLHDSA-SELECTED-256S-LIFECYCLE-001",
+        "QSA-SLHDSA-SELECTED-512S-ATTACHED-001",
+        "QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001"
+      ],
+      "record": "Components/SLH-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08B-TIMING",
+      "subject_id": "SLH-DSA",
+      "statement": "Selected scalar keyed-hash timing screens completed with qualified controls and no detected target difference.",
+      "property": "timing",
+      "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-SLHDSA-CT-001",
+        "QSA-SLHDSA-CT-002",
+        "QSA-SLHDSA-CT-CONTROL-001",
+        "QSA-SLHDSA-CT-CONTROL-002"
+      ],
+      "record": "Components/SLH-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08B-CBMC",
+      "subject_id": "SLH-DSA",
+      "statement": "Two bounded address-field and copy contracts verified with qualified controls.",
+      "property": "cbmc",
+      "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-SLHDSA-CBMC-001",
+        "QSA-SLHDSA-CBMC-002",
+        "QSA-SLHDSA-CBMC-CONTROL-001",
+        "QSA-SLHDSA-CBMC-CONTROL-002"
+      ],
+      "record": "Components/SLH-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08B-BINSEC",
+      "subject_id": "SLH-DSA",
+      "statement": "Selected scalar address serialization relational target verified under recorded synthetic model assumptions.",
+      "property": "binsec",
+      "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-SLHDSA-BINSEC-001",
+        "QSA-SLHDSA-BINSEC-CONTROL-001",
+        "QSA-SLHDSA-BINSEC-CONTROL-002"
+      ],
+      "record": "Components/SLH-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    },
+    {
+      "claim_id": "QSA-08B-FUZZ",
+      "subject_id": "SLH-DSA",
+      "statement": "Instrumented scalar and AVX2 verification mutation invocations completed.",
+      "property": "fuzz",
+      "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-SLHDSA-FUZZ-001"
+      ],
+      "record": "Components/SLH-DSA/Results/results.json",
+      "review_status": "scoped_execution_reviewed"
+    }
+  ]
+}

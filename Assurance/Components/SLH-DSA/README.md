@@ -61,13 +61,13 @@ All 20 profiles exercise the six standard parameter sets. The SHAKE-512s extensi
 | Timing controls | 8 |
 | CBMC verified targets / controls | 2 / 2 |
 | BINSEC verified targets / controls | 1 / 2 |
-| Release disassembly logs | @RELEASE_DISASSEMBLY_LOGS@ |
+| Release disassembly logs | 80 |
 | Stable test identifiers | 52 |
 | Indexed observations | 719 |
 | Original accepted evidence archives | 29 |
 | Superseded host preflight archive | 1 |
-| Archive members hashed | @ARCHIVE_MEMBERS_HASHED@ |
-| Internal manifest entries verified | @INTERNAL_MANIFEST_ENTRIES_VERIFIED@ |
+| Archive members hashed | 1,924 |
+| Internal manifest entries verified | 1,890 |
 
 ### 3.1 Workflow execution
 

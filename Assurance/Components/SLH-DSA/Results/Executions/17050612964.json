@@ -1,0 +1,1299 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-08B",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "assurance_commit": "ce4d3d8e06c214010589b0e8cc7bb24b42bc86a2",
+  "workflow_run_id": "49908344266",
+  "workflow_run_attempt": "1",
+  "compiler": "clang",
+  "backend": "avx2",
+  "profile": "release",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "status": "executed_review_pending",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "0b0971465700d73aa1bc27854e97826b07871cbf",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt",
+        "cmake"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b",
+      "log": "source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b",
+      "log": "compiler-version.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake128f",
+        "-DQSA_N=16U",
+        "-DQSA_SIG=17088U",
+        "-DQSA_LABEL=\"128F\"",
+        "-DQSA_PREHASH=1",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128f",
+      "log": "qualified-128f-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake128f",
+        "-DQSA_N=16U",
+        "-DQSA_SIG=17088U",
+        "-DQSA_LABEL=\"128F\"",
+        "-DQSA_PREHASH=1",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake128f.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-128f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128f",
+      "log": "qualified-128f-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-128f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128f",
+      "log": "qualified-128f-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-128f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128f",
+      "log": "qualified-128f-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake192f",
+        "-DQSA_N=24U",
+        "-DQSA_SIG=35664U",
+        "-DQSA_LABEL=\"192F\"",
+        "-DQSA_PREHASH=1",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192f",
+      "log": "qualified-192f-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake192f",
+        "-DQSA_N=24U",
+        "-DQSA_SIG=35664U",
+        "-DQSA_LABEL=\"192F\"",
+        "-DQSA_PREHASH=1",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake192f.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-192f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192f",
+      "log": "qualified-192f-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-192f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192f",
+      "log": "qualified-192f-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-192f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192f",
+      "log": "qualified-192f-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake256f",
+        "-DQSA_N=32U",
+        "-DQSA_SIG=49856U",
+        "-DQSA_LABEL=\"256F\"",
+        "-DQSA_PREHASH=1",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256f",
+      "log": "qualified-256f-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake256f",
+        "-DQSA_N=32U",
+        "-DQSA_SIG=49856U",
+        "-DQSA_LABEL=\"256F\"",
+        "-DQSA_PREHASH=1",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake256f.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-256f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256f",
+      "log": "qualified-256f-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-256f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256f",
+      "log": "qualified-256f-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-256f/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256f",
+      "log": "qualified-256f-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake128s",
+        "-DQSA_N=16U",
+        "-DQSA_SIG=7856U",
+        "-DQSA_LABEL=\"128S\"",
+        "-DQSA_PREHASH=1",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128s",
+      "log": "qualified-128s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake128s",
+        "-DQSA_N=16U",
+        "-DQSA_SIG=7856U",
+        "-DQSA_LABEL=\"128S\"",
+        "-DQSA_PREHASH=1",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake128s.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-128s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128s",
+      "log": "qualified-128s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-128s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128s",
+      "log": "qualified-128s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-128s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-128s",
+      "log": "qualified-128s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake192s",
+        "-DQSA_N=24U",
+        "-DQSA_SIG=16224U",
+        "-DQSA_LABEL=\"192S\"",
+        "-DQSA_PREHASH=1",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192s",
+      "log": "qualified-192s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake192s",
+        "-DQSA_N=24U",
+        "-DQSA_SIG=16224U",
+        "-DQSA_LABEL=\"192S\"",
+        "-DQSA_PREHASH=1",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake192s.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-192s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192s",
+      "log": "qualified-192s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-192s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192s",
+      "log": "qualified-192s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-192s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-192s",
+      "log": "qualified-192s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake256s",
+        "-DQSA_N=32U",
+        "-DQSA_SIG=29792U",
+        "-DQSA_LABEL=\"256S\"",
+        "-DQSA_PREHASH=1",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256s",
+      "log": "qualified-256s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake256s",
+        "-DQSA_N=32U",
+        "-DQSA_SIG=29792U",
+        "-DQSA_LABEL=\"256S\"",
+        "-DQSA_PREHASH=1",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake256s.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-256s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256s",
+      "log": "qualified-256s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-256s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256s",
+      "log": "qualified-256s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-256s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-256s",
+      "log": "qualified-256s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake512s",
+        "-DQSA_N=64U",
+        "-DQSA_SIG=113344U",
+        "-DQSA_LABEL=\"512S\"",
+        "-DQSA_PREHASH=0",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-512s",
+      "log": "qualified-512s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus_shake512s",
+        "-DQSA_N=64U",
+        "-DQSA_SIG=113344U",
+        "-DQSA_LABEL=\"512S\"",
+        "-DQSA_PREHASH=0",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus_shake512s.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/qualified-512s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-512s",
+      "log": "qualified-512s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/qualified-512s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-512s",
+      "log": "qualified-512s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/qualified-512s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/qualified-512s",
+      "log": "qualified-512s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=16U",
+        "-DQSA_SIG=7856U",
+        "-DQSA_LABEL=\"SELECTED-128S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S1S128SHAKERS",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-128s",
+      "log": "selected-128s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=16U",
+        "-DQSA_SIG=7856U",
+        "-DQSA_LABEL=\"SELECTED-128S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S1S128SHAKERS",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplusbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/selected-128s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-128s",
+      "log": "selected-128s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/selected-128s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-128s",
+      "log": "selected-128s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/selected-128s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-128s",
+      "log": "selected-128s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=24U",
+        "-DQSA_SIG=16224U",
+        "-DQSA_LABEL=\"SELECTED-192S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S3S192SHAKERS",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-192s",
+      "log": "selected-192s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=24U",
+        "-DQSA_SIG=16224U",
+        "-DQSA_LABEL=\"SELECTED-192S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S3S192SHAKERS",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplusbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/selected-192s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-192s",
+      "log": "selected-192s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/selected-192s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-192s",
+      "log": "selected-192s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/selected-192s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-192s",
+      "log": "selected-192s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=32U",
+        "-DQSA_SIG=29792U",
+        "-DQSA_LABEL=\"SELECTED-256S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S5S256SHAKERS",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-256s",
+      "log": "selected-256s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=32U",
+        "-DQSA_SIG=29792U",
+        "-DQSA_LABEL=\"SELECTED-256S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S5S256SHAKERS",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplusbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/selected-256s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-256s",
+      "log": "selected-256s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/selected-256s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-256s",
+      "log": "selected-256s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/selected-256s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-256s",
+      "log": "selected-256s-run.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=64U",
+        "-DQSA_SIG=113344U",
+        "-DQSA_LABEL=\"SELECTED-512S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S6S512SHAKERS",
+        "-dM",
+        "-E",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-512s",
+      "log": "selected-512s-macros.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "clang-18",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-DNDEBUG",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-mavx2",
+        "-mbmi2",
+        "-DQSA_PREFIX=qsc_sphincsplus",
+        "-DQSA_N=64U",
+        "-DQSA_SIG=113344U",
+        "-DQSA_LABEL=\"SELECTED-512S\"",
+        "-DQSA_PREHASH=0",
+        "-DQSA_SELECTED=1",
+        "-DQSC_SPHINCSPLUS_S6S512SHAKERS",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplus.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sphincsplusbase.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-pthread",
+        "-lm",
+        "-Wl,--gc-sections",
+        "-ldl",
+        "-o",
+        "/home/runner/work/_temp/qsa08b/selected-512s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-512s",
+      "log": "selected-512s-build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "objdump",
+        "-d",
+        "/home/runner/work/_temp/qsa08b/selected-512s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-512s",
+      "log": "selected-512s-disassembly.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b/selected-512s/qualify"
+      ],
+      "cwd": "/home/runner/work/_temp/qsa08b/selected-512s",
+      "log": "selected-512s-run.log",
+      "exit_code": 0
+    }
+  ],
+  "results": [
+    {
+      "policy_rejections": [],
+      "interface": "qualified-128f",
+      "binary": "qualified-128f/qualify",
+      "binary_sha256": "1a710bd44889602ce7ce242c2c3ae6e15ad06c285f66cefc9d769bca6afbd138",
+      "log": "qualified-128f-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-128F-ACVP-KEYGEN-001",
+          "status": "pass",
+          "cases": 2
+        },
+        {
+          "id": "QSA-SLHDSA-128F-SIGN-FIXTURES-001",
+          "status": "pass",
+          "cases": 10
+        },
+        {
+          "id": "QSA-SLHDSA-128F-VERIFY-FIXTURES-001",
+          "status": "pass",
+          "cases": 5
+        },
+        {
+          "id": "QSA-SLHDSA-128F-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-128F-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "128F sign_ms 23.710 verify_ms 2.503"
+      ]
+    },
+    {
+      "policy_rejections": [
+        "SIGN fixture 88 algorithm 1 deterministic 1 expected rejection",
+        "SIGN fixture 93 algorithm 3 deterministic 1 expected rejection",
+        "SIGN fixture 396 algorithm 3 deterministic 0 expected rejection",
+        "SIGN fixture 397 algorithm 1 deterministic 0 expected rejection",
+        "VERIFY fixture 133 algorithm 1 corpus decision 0 expected rejection",
+        "VERIFY fixture 134 algorithm 3 corpus decision 0 expected rejection"
+      ],
+      "interface": "qualified-192f",
+      "binary": "qualified-192f/qualify",
+      "binary_sha256": "829fd0954b144b21ae3531ff02ee3077923aea4edfd6940dce5ed32a7c3384a9",
+      "log": "qualified-192f-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-192F-ACVP-KEYGEN-001",
+          "status": "pass",
+          "cases": 2
+        },
+        {
+          "id": "QSA-SLHDSA-192F-SIGN-FIXTURES-001",
+          "status": "pass",
+          "cases": 10
+        },
+        {
+          "id": "QSA-SLHDSA-192F-VERIFY-FIXTURES-001",
+          "status": "pass",
+          "cases": 5
+        },
+        {
+          "id": "QSA-SLHDSA-192F-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-192F-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "192F sign_ms 41.407 verify_ms 3.827"
+      ]
+    },
+    {
+      "policy_rejections": [
+        "SIGN fixture 106 algorithm 3 deterministic 1 expected rejection",
+        "SIGN fixture 111 algorithm 1 deterministic 1 expected rejection",
+        "SIGN fixture 415 algorithm 3 deterministic 0 expected rejection",
+        "SIGN fixture 423 algorithm 1 deterministic 0 expected rejection",
+        "VERIFY fixture 165 algorithm 1 corpus decision 1 expected rejection"
+      ],
+      "interface": "qualified-256f",
+      "binary": "qualified-256f/qualify",
+      "binary_sha256": "446845ab8b889bcbf14594a4621255e3ddd81702f9140bb4778e23b0bfa034a8",
+      "log": "qualified-256f-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-256F-ACVP-KEYGEN-001",
+          "status": "pass",
+          "cases": 2
+        },
+        {
+          "id": "QSA-SLHDSA-256F-SIGN-FIXTURES-001",
+          "status": "pass",
+          "cases": 10
+        },
+        {
+          "id": "QSA-SLHDSA-256F-VERIFY-FIXTURES-001",
+          "status": "pass",
+          "cases": 5
+        },
+        {
+          "id": "QSA-SLHDSA-256F-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-256F-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "256F sign_ms 84.407 verify_ms 3.919"
+      ]
+    },
+    {
+      "policy_rejections": [],
+      "interface": "qualified-128s",
+      "binary": "qualified-128s/qualify",
+      "binary_sha256": "c68d1aef8c5627b0886e4612f8e2d6eda237d04097514ea76400e13c028d0017",
+      "log": "qualified-128s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-128S-ACVP-KEYGEN-001",
+          "status": "pass",
+          "cases": 2
+        },
+        {
+          "id": "QSA-SLHDSA-128S-SIGN-FIXTURES-001",
+          "status": "pass",
+          "cases": 10
+        },
+        {
+          "id": "QSA-SLHDSA-128S-VERIFY-FIXTURES-001",
+          "status": "pass",
+          "cases": 5
+        },
+        {
+          "id": "QSA-SLHDSA-128S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-128S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "128S sign_ms 447.022 verify_ms 0.900"
+      ]
+    },
+    {
+      "policy_rejections": [
+        "SIGN fixture 248 algorithm 3 deterministic 1 expected rejection",
+        "SIGN fixture 250 algorithm 1 deterministic 1 expected rejection",
+        "SIGN fixture 557 algorithm 1 deterministic 0 expected rejection",
+        "SIGN fixture 560 algorithm 3 deterministic 0 expected rejection",
+        "VERIFY fixture 381 algorithm 1 corpus decision 0 expected rejection"
+      ],
+      "interface": "qualified-192s",
+      "binary": "qualified-192s/qualify",
+      "binary_sha256": "876641dac0f5d0fcbe20cbdab51b37c0a1814012770101dcd7ee10d3680ed37f",
+      "log": "qualified-192s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-192S-ACVP-KEYGEN-001",
+          "status": "pass",
+          "cases": 2
+        },
+        {
+          "id": "QSA-SLHDSA-192S-SIGN-FIXTURES-001",
+          "status": "pass",
+          "cases": 10
+        },
+        {
+          "id": "QSA-SLHDSA-192S-VERIFY-FIXTURES-001",
+          "status": "pass",
+          "cases": 5
+        },
+        {
+          "id": "QSA-SLHDSA-192S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-192S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "192S sign_ms 900.599 verify_ms 1.295"
+      ]
+    },
+    {
+      "policy_rejections": [
+        "SIGN fixture 263 algorithm 3 deterministic 1 expected rejection",
+        "SIGN fixture 268 algorithm 1 deterministic 1 expected rejection",
+        "SIGN fixture 573 algorithm 1 deterministic 0 expected rejection",
+        "SIGN fixture 580 algorithm 3 deterministic 0 expected rejection",
+        "VERIFY fixture 410 algorithm 1 corpus decision 1 expected rejection",
+        "VERIFY fixture 417 algorithm 3 corpus decision 0 expected rejection"
+      ],
+      "interface": "qualified-256s",
+      "binary": "qualified-256s/qualify",
+      "binary_sha256": "f105470fab9de19816a7d1d752a7919864a82bbe4688d1d358654f8739697cc0",
+      "log": "qualified-256s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-256S-ACVP-KEYGEN-001",
+          "status": "pass",
+          "cases": 2
+        },
+        {
+          "id": "QSA-SLHDSA-256S-SIGN-FIXTURES-001",
+          "status": "pass",
+          "cases": 10
+        },
+        {
+          "id": "QSA-SLHDSA-256S-VERIFY-FIXTURES-001",
+          "status": "pass",
+          "cases": 6
+        },
+        {
+          "id": "QSA-SLHDSA-256S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-256S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "256S sign_ms 921.672 verify_ms 1.869"
+      ]
+    },
+    {
+      "policy_rejections": [],
+      "interface": "qualified-512s",
+      "binary": "qualified-512s/qualify",
+      "binary_sha256": "d01acb28c53f71a0f9e1679086d1070ab055735997448217b4ff0f1cc59c56d2",
+      "log": "qualified-512s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-512S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-512S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "512S sign_ms 3038.161 verify_ms 7.985"
+      ]
+    },
+    {
+      "policy_rejections": [],
+      "interface": "selected-128s",
+      "binary": "selected-128s/qualify",
+      "binary_sha256": "9bc17fd86181ac50098f5416d165c009c7e713ebf084bb14f38f18bb63bb55e5",
+      "log": "selected-128s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-SELECTED-128S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-SELECTED-128S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "SELECTED-128S sign_ms 868.957 verify_ms 0.884"
+      ]
+    },
+    {
+      "policy_rejections": [],
+      "interface": "selected-192s",
+      "binary": "selected-192s/qualify",
+      "binary_sha256": "fc31748babd14fe57ebb2b0218f0b183759deac608efbdc71eaaf3de85cdc657",
+      "log": "selected-192s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-SELECTED-192S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-SELECTED-192S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "SELECTED-192S sign_ms 1525.056 verify_ms 1.250"
+      ]
+    },
+    {
+      "policy_rejections": [],
+      "interface": "selected-256s",
+      "binary": "selected-256s/qualify",
+      "binary_sha256": "2fee6b8c6f659128f6b87a32833778ab39d8ef6ceb32f6ba26ebf0f94c4c7b4c",
+      "log": "selected-256s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-SELECTED-256S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-SELECTED-256S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "SELECTED-256S sign_ms 1318.450 verify_ms 1.799"
+      ]
+    },
+    {
+      "policy_rejections": [],
+      "interface": "selected-512s",
+      "binary": "selected-512s/qualify",
+      "binary_sha256": "c9014f436535bbd51c800918c2db356a6c3530b395c07338809993f3dbc80d67",
+      "log": "selected-512s-run.log",
+      "tests": [
+        {
+          "id": "QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001",
+          "status": "pass",
+          "cases": 1
+        },
+        {
+          "id": "QSA-SLHDSA-SELECTED-512S-ATTACHED-001",
+          "status": "pass",
+          "cases": 1
+        }
+      ],
+      "performance": [
+        "SELECTED-512S sign_ms 3045.004 verify_ms 7.985"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "Source/QSC/sphincsplus.c": "49b861229fa6d914d61a8dd3d2e38ade8a2b2d6637495901daab08ac4abb9204",
+    "Source/QSC/sphincsplus.h": "ac0f9207f5de73d8879aca951ac3943d8399a8a001dce3ad59dd29fcab2f032f",
+    "Source/QSC/sphincsplus_shake128f.c": "7901c0bb70bbcae035b6471f16dbf6d061bd2cc4e3e1fd5d399dd57c1d46ca09",
+    "Source/QSC/sphincsplus_shake128s.c": "29649ad36764dca6ca9bd6f888a0784db0bd57e6730a554cec5a28a32bac5994",
+    "Source/QSC/sphincsplus_shake192f.c": "535a65259501e58e247604e143c9e3f55ab453c8d51de29cc0fb0b04601fdd4a",
+    "Source/QSC/sphincsplus_shake192s.c": "63398320d784fdc472e1fe12feb410dd1d9f9e13470804e6e5ef3d4de8db5715",
+    "Source/QSC/sphincsplus_shake256f.c": "d09be1000dc7230e4fedf6e34e5f002cade680b6dba3dd0809d1c54ded6c1c3c",
+    "Source/QSC/sphincsplus_shake256s.c": "7a514f9277e709ed269f41d095cff829807575c7eed655634f625f0ee12338ea",
+    "Source/QSC/sphincsplus_shake512s.c": "2a1fe74499590e83016d1221c13be2ce853fd54790fecbbb035aff873aa92b9d",
+    "Source/QSC/sphincsplus_shake_api.inc": "a5610c5a794eedc7d9b097d8ac46e021735b8257bb809412c3bb4542673f7e28",
+    "Source/QSC/sphincsplus_shake_core.inc": "b01bb584b5b6c39394a50de79befff1432e8e2320dcaad8670f148d5659e4c05",
+    "Source/QSC/sphincsplusbase.c": "66f092635d8f2af99197ce08fda7cc1ea196a74d2399f0b38787c63c6fb9e661",
+    "Source/QSC/sphincsplusbase.h": "e833223a2b0dd4a29a3675de141c0931a634556289e2bf2481e899fe805750a1",
+    "Source/QSC/sphincsplusbase_avx2.c": "9a575643fa0dcd68d96de6ac122c028dee2c50c0807d2e5da27bd8ca5a8306d7",
+    "Source/QSC/sphincsplusbase_avx2.h": "5c3332b75c7bac887249fc820b868b0d660137e41904fa995b3325176868cede",
+    "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "Source/QSC/sha2.c": "d8129b0274fab5a67b64de6fd8310a13a8bc98b8a2ddda92671ac291b7c932e1",
+    "Source/QSC/memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "Assurance/Components/SLH-DSA/Harness/slhdsa_vectors.c": "72d715f8844966b71466b15183e7c0dad4ea95efd4fbfd62edb349b18aa2c306",
+    "Assurance/Components/SLH-DSA/Runners/qualify.py": "033b859cca0b4502388941d5a164c34e669ca45c7435e85d6595af0d55dd40b1",
+    "Assurance/Components/SLH-DSA/References/prepare_vectors.py": "309cd8dd8adafd302a69dfd37e9757017950af9601ebef0dcea1b40330348ce8"
+  },
+  "artifact_id": 17050612964,
+  "run_id": 49908344266,
+  "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17050612964.zip",
+  "execution_record": "Components/SLH-DSA/Results/Executions/17050612964.json",
+  "selection": "current"
+}

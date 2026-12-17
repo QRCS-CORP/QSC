@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
+  "compiler": "gcc",
+  "shard": "hash",
+  "backend": "scalar",
+  "status": "screening_completed",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/runner/work/QSC/QSC",
+        "diff",
+        "--exit-code",
+        "0b0971465700d73aa1bc27854e97826b07871cbf",
+        "HEAD",
+        "--",
+        "Source",
+        "CMakeLists.txt"
+      ],
+      "log": "protected-source-check.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "--version"
+      ],
+      "log": "compiler.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "gcc-14",
+        "-std=gnu11",
+        "-O2",
+        "-DNDEBUG",
+        "-march=x86-64",
+        "-mno-aes",
+        "-mno-avx",
+        "-mno-avx2",
+        "-mno-avx512f",
+        "-I/home/runner/work/QSC/QSC/Source/QSC",
+        "-I/home/runner/work/_temp/dudect/src",
+        "-fno-tree-vectorize",
+        "/home/runner/work/QSC/QSC/Assurance/Components/SLH-DSA/Extended/hash_timing.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha2.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/sha3.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/memutils.c",
+        "/home/runner/work/QSC/QSC/Source/QSC/intutils.c",
+        "-lm",
+        "-pthread",
+        "-o",
+        "/home/runner/work/_temp/qsa08b-timing/timing"
+      ],
+      "log": "build.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b-timing/timing",
+        "0",
+        "/home/runner/work/_temp/qsa08b-timing/positive-control.bin"
+      ],
+      "log": "positive-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b-timing/timing",
+        "1",
+        "/home/runner/work/_temp/qsa08b-timing/negative-control.bin"
+      ],
+      "log": "negative-control.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b-timing/timing",
+        "2",
+        "/home/runner/work/_temp/qsa08b-timing/address-prf.bin"
+      ],
+      "log": "address-prf.log",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/runner/work/_temp/qsa08b-timing/timing",
+        "3",
+        "/home/runner/work/_temp/qsa08b-timing/thash-x1.bin"
+      ],
+      "log": "thash-x1.log",
+      "exit_code": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "QSA-SLHDSA-CT-CONTROL-001",
+      "name": "positive-control",
+      "samples": 49989,
+      "class_counts": [
+        24972,
+        25017
+      ],
+      "selected_statistic_class_counts": [
+        24969,
+        24977
+      ],
+      "max_abs_t": 2370.395660707061,
+      "detected": true,
+      "status": "control_qualified",
+      "trace": "positive-control.bin"
+    },
+    {
+      "id": "QSA-SLHDSA-CT-CONTROL-002",
+      "name": "negative-control",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        524328,
+        525312
+      ],
+      "max_abs_t": 2.898263113085692,
+      "detected": false,
+      "status": "control_qualified",
+      "trace": "negative-control.bin"
+    },
+    {
+      "id": "QSA-SLHDSA-CT-001",
+      "name": "address-prf",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        134987,
+        135248
+      ],
+      "max_abs_t": 1.5823988978700996,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "address-prf.bin"
+    },
+    {
+      "id": "QSA-SLHDSA-CT-002",
+      "name": "thash-x1",
+      "samples": 1049769,
+      "class_counts": [
+        524396,
+        525373
+      ],
+      "selected_statistic_class_counts": [
+        88272,
+        88636
+      ],
+      "max_abs_t": 1.3057049226308493,
+      "detected": false,
+      "status": "no_timing_difference_detected",
+      "trace": "thash-x1.bin"
+    }
+  ],
+  "artifacts": {
+    "address-prf.bin": "2cb7b60ce57e6fd54b9c30741793a5558ce0edd8d8275d62e790a76e430284d7",
+    "address-prf.log": "381b1398068389fa4cc7f08a35e60da613c4c1a3baaa6a4ee6669d8429f02a3d",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.log": "09acc4283a3faa7da1dff1d9b089b971efa24988ba723e364573ae9c9a97c4a8",
+    "cpuinfo.log": "f1f4e93df9d5646d5137c07b968f4b2bbb42ee0a87f9c84d0977ce08c5115af8",
+    "negative-control.bin": "5fcb67bdbfa810544d25c809ba5084e6fc87cbb5722c88fb999bdd2b4b9e1e01",
+    "negative-control.log": "cfc5d0283b56477f723e7437d9e772e2dbb4b6a44ce5f2ed644959dc0dfb1d26",
+    "positive-control.bin": "fda5d2fca28b80e40031db4ac09ba479bdf29f1436255b770ab55a8fc942bc33",
+    "positive-control.log": "f61fb40ab49b8b1f072d904a4ed9daad3d1cc12db4570822711f4c0da0c6e808",
+    "protected-source-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "thash-x1.bin": "fd20d199b5b8cee8e0dd99deec1862464350202dffa39c2d92703a5e5da209f4",
+    "thash-x1.log": "7913eb6bedf2784a32c77bf7bbcb9e59c2f57152e8752393a339d6fc10ac11a1",
+    "timing": "b9eaa2379c484a632bfdc0830d799b94e8ed3fa9fd2ad7612042fc9b6f6e72f2"
+  },
+  "artifact_id": 17060373448,
+  "run_id": 49933030369,
+  "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17060373448.zip",
+  "execution_record": "Components/SLH-DSA/Results/Executions/17060373448.json",
+  "selection": "current"
+}

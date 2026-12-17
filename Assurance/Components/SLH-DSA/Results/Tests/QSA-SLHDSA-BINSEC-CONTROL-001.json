@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "id": "QSA-SLHDSA-BINSEC-CONTROL-001",
+  "subject_id": "SLH-DSA",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "observations": [
+    {
+      "artifact_id": 17061742949,
+      "run_id": 49933030369,
+      "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
+      "archive": "Components/SLH-DSA/Results/Archives/github-actions-artifact-17061742949.zip",
+      "execution_record": "Components/SLH-DSA/Results/Executions/17061742949.json",
+      "selection": "current",
+      "id": "QSA-SLHDSA-BINSEC-CONTROL-001",
+      "entry": "qsa_ct_positive",
+      "expected": "insecure",
+      "tool_status": "insecure",
+      "status": "control_qualified",
+      "exit_code": 0,
+      "script": "QSA-SLHDSA-BINSEC-CONTROL-001.ini",
+      "log": "QSA-SLHDSA-BINSEC-CONTROL-001.log",
+      "stats": "QSA-SLHDSA-BINSEC-CONTROL-001.toml",
+      "discipline": "binsec",
+      "member": "qsa-binsec/QSA-SLHDSA-BINSEC-CONTROL-001.log"
+    }
+  ]
+}

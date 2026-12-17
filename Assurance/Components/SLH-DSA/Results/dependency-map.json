@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "dependencies": [
+    {
+      "subject": "SLH-DSA",
+      "upstream": "Keccak",
+      "property": "SHAKE",
+      "condition": "Matching source, configuration and relevant binary/model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "SLH-DSA",
+      "upstream": "SHA2",
+      "property": "Prehash",
+      "condition": "Matching source, configuration and relevant binary/model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "SLH-DSA",
+      "upstream": "SecureRandom",
+      "property": "Random callback service",
+      "condition": "Matching source, configuration and relevant binary/model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "SLH-DSA",
+      "upstream": "IntUtils",
+      "property": "Integer and conversion primitives",
+      "condition": "Matching source, configuration and relevant binary/model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "SLH-DSA",
+      "upstream": "MemUtils",
+      "property": "Memory operations",
+      "condition": "Matching source, configuration and relevant binary/model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    }
+  ]
+}
