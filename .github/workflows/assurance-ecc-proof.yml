@@ -1,0 +1,83 @@
+name: QSA-10A and QSA-10B Whole-Call Proof Attempts
+run-name: QSA-10A and QSA-10B Whole-Call Proof Attempts
+on:
+  push:
+    branches: ['assurance/qsa-10-elliptic-curves']
+    paths:
+      - '.github/workflows/assurance-ecc-proof.yml'
+      - 'Assurance/Components/ECC-P/Proof/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cbmc:
+    name: 'cbmc-${{ matrix.group }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        group: [controls, p256, p384, p521, 25519, 448]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install checksum-pinned CBMC 6.10.0
+        run: |
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.10.0/ubuntu-24.04-cbmc-6.10.0-Linux.deb
+          echo "d716c219c5318a54f5298f9d5f66766d599e2e37bede33224437a8ad487fc504  $RUNNER_TEMP/cbmc.deb" | sha256sum -c -
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          cbmc --version
+          goto-cc --version
+      - name: Execute complete-source bounded obligations
+        run: |
+          if [ '${{ matrix.group }}' = controls ]; then
+            python3 Assurance/Components/ECC-P/Proof/run_proofs.py controls portable "$RUNNER_TEMP/qsa-proof" --seconds 120
+          else
+            python3 Assurance/Components/ECC-P/Proof/run_proofs.py cbmc portable "$RUNNER_TEMP/qsa-proof" --group '${{ matrix.group }}' --seconds 90
+          fi
+      - name: Retain aggregate proof evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa10-cbmc-${{ matrix.group }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa-proof/
+          if-no-files-found: warn
+  binsec:
+    name: 'binsec-${{ matrix.backend }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        backend: [native, portable, accelerated]
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision bounded relational analyzer
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y opam ocaml libgmp-dev pkg-config m4 z3 gcc-14
+          opam init --bare --disable-sandboxing --yes
+          opam switch create qsa ocaml-system --yes
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/binsec.tbz" https://github.com/binsec/binsec/releases/download/0.11.3/binsec-0.11.3.tbz
+          echo "93f6fe439d486b166062ef6dd92c4ce3aa0947b5e18b1c3aa7de2fc3003aa6d9  $RUNNER_TEMP/binsec.tbz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/binsec-source"
+          tar -xf "$RUNNER_TEMP/binsec.tbz" -C "$RUNNER_TEMP/binsec-source" --strip-components=1
+          opam pin add --switch=qsa --yes binsec.0.11.3 "$RUNNER_TEMP/binsec-source"
+          opam exec --switch=qsa -- binsec -version
+      - name: Execute whole-call relational proof attempts
+        run: |
+          opam exec --switch=qsa -- python3 Assurance/Components/ECC-P/Proof/run_proofs.py binsec '${{ matrix.backend }}' "$RUNNER_TEMP/qsa-proof" --seconds 90
+      - name: Retain aggregate proof evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa10-binsec-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa-proof/
+          if-no-files-found: warn

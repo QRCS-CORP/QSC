@@ -1,0 +1,137 @@
+[
+  {
+    "test_id": "QSA-ECDH-P256-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_ecdh_p256_public",
+    "group": "p256"
+  },
+  {
+    "test_id": "QSA-ECDH-P256-CBMC-AGREE-001",
+    "entry": "qsa_cbmc_ecdh_p256_agree",
+    "group": "p256"
+  },
+  {
+    "test_id": "QSA-ECDSA-P256-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_ecdsa_p256_public",
+    "group": "p256"
+  },
+  {
+    "test_id": "QSA-ECDSA-P256-CBMC-SIGN-001",
+    "entry": "qsa_cbmc_ecdsa_p256_sign",
+    "group": "p256"
+  },
+  {
+    "test_id": "QSA-ECDSA-P256-CBMC-VERIFY-001",
+    "entry": "qsa_cbmc_ecdsa_p256_verify",
+    "group": "p256"
+  },
+  {
+    "test_id": "QSA-ECDH-P384-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_ecdh_p384_public",
+    "group": "p384"
+  },
+  {
+    "test_id": "QSA-ECDH-P384-CBMC-AGREE-001",
+    "entry": "qsa_cbmc_ecdh_p384_agree",
+    "group": "p384"
+  },
+  {
+    "test_id": "QSA-ECDSA-P384-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_ecdsa_p384_public",
+    "group": "p384"
+  },
+  {
+    "test_id": "QSA-ECDSA-P384-CBMC-SIGN-001",
+    "entry": "qsa_cbmc_ecdsa_p384_sign",
+    "group": "p384"
+  },
+  {
+    "test_id": "QSA-ECDSA-P384-CBMC-VERIFY-001",
+    "entry": "qsa_cbmc_ecdsa_p384_verify",
+    "group": "p384"
+  },
+  {
+    "test_id": "QSA-ECDH-P521-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_ecdh_p521_public",
+    "group": "p521"
+  },
+  {
+    "test_id": "QSA-ECDH-P521-CBMC-AGREE-001",
+    "entry": "qsa_cbmc_ecdh_p521_agree",
+    "group": "p521"
+  },
+  {
+    "test_id": "QSA-ECDSA-P521-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_ecdsa_p521_public",
+    "group": "p521"
+  },
+  {
+    "test_id": "QSA-ECDSA-P521-CBMC-SIGN-001",
+    "entry": "qsa_cbmc_ecdsa_p521_sign",
+    "group": "p521"
+  },
+  {
+    "test_id": "QSA-ECDSA-P521-CBMC-VERIFY-001",
+    "entry": "qsa_cbmc_ecdsa_p521_verify",
+    "group": "p521"
+  },
+  {
+    "test_id": "QSA-X25519-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_x25519_public",
+    "group": "25519"
+  },
+  {
+    "test_id": "QSA-X25519-CBMC-AGREE-001",
+    "entry": "qsa_cbmc_x25519_agree",
+    "group": "25519"
+  },
+  {
+    "test_id": "QSA-ED25519-CBMC-KEYGEN-001",
+    "entry": "qsa_cbmc_ed25519_keygen",
+    "group": "25519"
+  },
+  {
+    "test_id": "QSA-ED25519-CBMC-SIGN-001",
+    "entry": "qsa_cbmc_ed25519_sign",
+    "group": "25519"
+  },
+  {
+    "test_id": "QSA-ED25519-CBMC-VERIFY-001",
+    "entry": "qsa_cbmc_ed25519_verify",
+    "group": "25519"
+  },
+  {
+    "test_id": "QSA-X448-CBMC-PUBLIC-001",
+    "entry": "qsa_cbmc_x448_public",
+    "group": "448"
+  },
+  {
+    "test_id": "QSA-X448-CBMC-AGREE-001",
+    "entry": "qsa_cbmc_x448_agree",
+    "group": "448"
+  },
+  {
+    "test_id": "QSA-ED448-CBMC-KEYGEN-001",
+    "entry": "qsa_cbmc_ed448_keygen",
+    "group": "448"
+  },
+  {
+    "test_id": "QSA-ED448-CBMC-SIGN-001",
+    "entry": "qsa_cbmc_ed448_sign",
+    "group": "448"
+  },
+  {
+    "test_id": "QSA-ED448-CBMC-VERIFY-001",
+    "entry": "qsa_cbmc_ed448_verify",
+    "group": "448"
+  },
+  {
+    "test_id": "QSA-25519-CBMC-CLAMP-001",
+    "entry": "qsa_cbmc_clamp25519",
+    "group": "25519"
+  },
+  {
+    "test_id": "QSA-448-CBMC-CLAMP-001",
+    "entry": "qsa_cbmc_clamp448",
+    "group": "448"
+  }
+]

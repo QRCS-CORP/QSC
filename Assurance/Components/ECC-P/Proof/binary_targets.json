@@ -1,0 +1,82 @@
+[
+  {
+    "test_id": "QSA-ECDH-P256-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_ecdh_p256_public"
+  },
+  {
+    "test_id": "QSA-ECDH-P256-BIN-FULL-AGREE-001",
+    "entry": "qsa_bin_ecdh_p256_agree"
+  },
+  {
+    "test_id": "QSA-ECDSA-P256-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_ecdsa_p256_public"
+  },
+  {
+    "test_id": "QSA-ECDSA-P256-BIN-FULL-SIGN-001",
+    "entry": "qsa_bin_ecdsa_p256_sign"
+  },
+  {
+    "test_id": "QSA-ECDH-P384-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_ecdh_p384_public"
+  },
+  {
+    "test_id": "QSA-ECDH-P384-BIN-FULL-AGREE-001",
+    "entry": "qsa_bin_ecdh_p384_agree"
+  },
+  {
+    "test_id": "QSA-ECDSA-P384-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_ecdsa_p384_public"
+  },
+  {
+    "test_id": "QSA-ECDSA-P384-BIN-FULL-SIGN-001",
+    "entry": "qsa_bin_ecdsa_p384_sign"
+  },
+  {
+    "test_id": "QSA-ECDH-P521-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_ecdh_p521_public"
+  },
+  {
+    "test_id": "QSA-ECDH-P521-BIN-FULL-AGREE-001",
+    "entry": "qsa_bin_ecdh_p521_agree"
+  },
+  {
+    "test_id": "QSA-ECDSA-P521-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_ecdsa_p521_public"
+  },
+  {
+    "test_id": "QSA-ECDSA-P521-BIN-FULL-SIGN-001",
+    "entry": "qsa_bin_ecdsa_p521_sign"
+  },
+  {
+    "test_id": "QSA-X25519-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_x25519_public"
+  },
+  {
+    "test_id": "QSA-X25519-BIN-FULL-AGREE-001",
+    "entry": "qsa_bin_x25519_agree"
+  },
+  {
+    "test_id": "QSA-ED25519-BIN-FULL-KEYGEN-001",
+    "entry": "qsa_bin_ed25519_keygen"
+  },
+  {
+    "test_id": "QSA-ED25519-BIN-FULL-SIGN-001",
+    "entry": "qsa_bin_ed25519_sign"
+  },
+  {
+    "test_id": "QSA-X448-BIN-FULL-PUBLIC-001",
+    "entry": "qsa_bin_x448_public"
+  },
+  {
+    "test_id": "QSA-X448-BIN-FULL-AGREE-001",
+    "entry": "qsa_bin_x448_agree"
+  },
+  {
+    "test_id": "QSA-ED448-BIN-FULL-KEYGEN-001",
+    "entry": "qsa_bin_ed448_keygen"
+  },
+  {
+    "test_id": "QSA-ED448-BIN-FULL-SIGN-001",
+    "entry": "qsa_bin_ed448_sign"
+  }
+]
