@@ -1,0 +1,13 @@
+{
+  "run_id": 50156756060,
+  "job_id": 154668598080,
+  "status": "completed",
+  "conclusion": "success",
+  "artifact": {
+    "name": "qsa11-lifecycle-apple-clang-release-50156756060-1",
+    "id": 17165006000,
+    "digest": "sha256:24891a73cf5492c422083c9b16b4fd25bd9c9a2cd536afb297725684eb0feccf",
+    "size_bytes": 752
+  },
+  "verified_archive_sha256": "24891a73cf5492c422083c9b16b4fd25bd9c9a2cd536afb297725684eb0feccf"
+}

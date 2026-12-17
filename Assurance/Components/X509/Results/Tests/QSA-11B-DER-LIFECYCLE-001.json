@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-11B-DER-LIFECYCLE-001",
+  "subject_id": "X509",
+  "description": "PKCS #8 DER",
+  "scope": "Synthetic key-format DER round trip.",
+  "discipline": "lifecycle",
+  "path_base": "Assurance/",
+  "executions": [
+    {
+      "stage": "lifecycle",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "run_id": 50156756060,
+      "artifact_id": 17165006000,
+      "profile": "qsa11-lifecycle-apple-clang-release-50156756060-1",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-apple-clang-release-50156756060-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-lifecycle-apple-clang-release-50156756060-1/test.log",
+      "status": "pass"
+    },
+    {
+      "stage": "lifecycle",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "run_id": 50156756060,
+      "artifact_id": 17164352306,
+      "profile": "qsa11-lifecycle-gcc-coverage-50156756060-1",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-gcc-coverage-50156756060-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-coverage-50156756060-1/test.log",
+      "status": "pass"
+    },
+    {
+      "stage": "lifecycle",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "run_id": 50156756060,
+      "artifact_id": 17164485684,
+      "profile": "qsa11-lifecycle-gcc-release-50156756060-1",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-gcc-release-50156756060-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-release-50156756060-1/test.log",
+      "status": "pass"
+    },
+    {
+      "stage": "lifecycle",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "run_id": 50156756060,
+      "artifact_id": 17164192641,
+      "profile": "qsa11-lifecycle-gcc-sanitizer-50156756060-1",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-gcc-sanitizer-50156756060-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-sanitizer-50156756060-1/test.log",
+      "status": "pass"
+    },
+    {
+      "stage": "lifecycle",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "run_id": 50156756060,
+      "artifact_id": 17164505755,
+      "profile": "qsa11-lifecycle-msvc-release-50156756060-1",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-msvc-release-50156756060-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-lifecycle-msvc-release-50156756060-1/test.log",
+      "status": "pass"
+    }
+  ]
+}

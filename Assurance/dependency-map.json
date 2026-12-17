@@ -509,6 +509,94 @@
       "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
       "status": "held",
       "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "Encoding",
+      "upstream": "Utilities",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "Encoding",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "SHA2",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "HMAC",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "PBMAC1",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "ML-KEM",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "ML-DSA",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "SLH-DSA",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "ECC-P",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "ECC-Edwards",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
+    },
+    {
+      "subject": "X509",
+      "upstream": "Utilities",
+      "property": "Applicable codec, cryptographic or foundational contract",
+      "condition": "Matching tested source, native configuration and claim assumptions; no automatic inheritance.",
+      "status": "held",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",

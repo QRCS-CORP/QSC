@@ -1,0 +1,119 @@
+{
+  "campaign": "QSA-11A/QSA-11B",
+  "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+  "profile": "sanitizer",
+  "compiler_family": "clang",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "pq_profile": "1",
+  "openssl_requested": true,
+  "status": "pass",
+  "results": {
+    "encoding": {
+      "status": "pass",
+      "return_code": 0,
+      "binary_sha256": "33227c497d4d9ee86708eb83bb105325c1ab7d7abd249ba76358041b52ff7988",
+      "groups": [
+        {
+          "test_id": "QSA-11A-BASE64-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-BER-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-DER-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-HEX-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-PEM-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-REFERENCE-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-OID-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-OPENSSL-001",
+          "status": "pass"
+        }
+      ],
+      "oid_count": 73
+    },
+    "x509": {
+      "status": "pass",
+      "return_code": 0,
+      "binary_sha256": "ea8f07fc612dc45e2040c716d43c9f753073c274a9bdccc863769d936f688a78",
+      "groups": [
+        {
+          "test_id": "QSA-11B-CORE-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-CSR-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-PEM-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-CRL-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-POLICY-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-INTEROP-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-ENCODING-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-PQC-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-ECDSA-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-SLH-DSA-001",
+          "status": "pass"
+        }
+      ],
+      "oid_count": null
+    }
+  },
+  "configure_command": [
+    "cmake",
+    "-S",
+    "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+    "-B",
+    "/home/runner/work/_temp/qsa11-evidence-build",
+    "-DCMAKE_BUILD_TYPE=Debug",
+    "-DQSA11_PQ_PROFILE=1",
+    "-DQSA11_OPENSSL=ON",
+    "-DCMAKE_C_COMPILER=clang",
+    "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+    "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+  ],
+  "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+  "group_counts": {
+    "pass": 18
+  }
+}

@@ -41,6 +41,9 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 | Prime-field elliptic curves (ECDH and ECDSA) | P-256, P-384, P-521; generic and explicit APIs; native, portable and accelerated profiles | 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held | [Report](Components/ECC-P/README.md) · [Test index](Components/ECC-P/Results/README.md) |
 | Edwards and Montgomery elliptic curves (EdDH and EdDSA) | X25519, X448, Ed25519, Ed448; generic and explicit APIs; assessed native profiles | 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held | [Report](Components/ECC-Edwards/README.md) · [Test index](Components/ECC-P/Results/README.md) |
 
+| Encoding, ASN.1 and object identifiers | Base64, hexadecimal, BER/DER, PEM, OID and selected capacity/fixture contracts | Scoped native, reference and bounded contract evidence integrated; full acceptance held | [Report](Components/Encoding/README.md) · [Test index](Components/Encoding/Results/README.md) |
+| X.509 certificate and key infrastructure | Certificate, CSR, CRL, validation policy, PKCS #8/#12, classical and selected PQ signature profiles; cleanup and storage lifecycle | Scoped regression, lifecycle and bounded erasure evidence integrated; full acceptance held | [Report](Components/X509/README.md) · [Test index](Components/X509/Results/README.md) |
+
 [Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
 
 ## Technical security assessments
@@ -256,3 +259,27 @@ The component reports identify selected formal and timing properties, retained c
 | Hosted primary archive digests / internal manifest entries verified | 43 / 3,070 |
 
 Counts are shared across the two components and retain original units. Successful workflow execution is distinct from proof completion. Scope-specific language and aggregate incomplete-proof dispositions are documented in the [technical assessment](Components/ECC-P/Analysis/README.md), [result register](Components/ECC-P/Results/results.json) and [primary evidence archive register](Components/ECC-P/Results/artifacts.json). Full source-level formal verification, complete binary noninterference, and inherited dependency acceptance remain held.
+
+
+### Encoding, ASN.1 and X.509 qualification (QSA-11A / QSA-11B)
+
+[Encoding, ASN.1 and OIDs](Components/Encoding/README.md) and [X.509 certificate infrastructure](Components/X509/README.md) share a source-pinned campaign at production revision [`71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef`](https://github.com/QRCS-CORP/QSC/commit/71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef).
+
+| Recorded measure | Outcome |
+|---|---:|
+| Original native profiles / groups | 9/9; 160 (70 Encoding, 90 X.509) |
+| Retained native regression profiles / groups | 8; 143 (63 Encoding, 80 X.509) |
+| Synthetic cleanup profiles / groups | 3/3; 6 |
+| Public-fixture native builds / groups | 3/3; 9 |
+| Fixed public codec fixtures | 64 Base64 and 64 hex per build; 384 fixture executions |
+| Lifecycle profiles / groups | 5/5; 25 |
+| Production-bound CBMC targets / successful property-check outcomes | 2/2; 10,118 |
+| CBMC controls qualified | 2/2 |
+| Abstract capacity cases / lifecycle transitions | 18,513 / 4,374 |
+| Joint GCC baseline coverage (28 files) | 7,617/14,960 lines; 4,743/13,483 branches |
+| Original hosted archive digests / embedded manifest entries verified | 29 / 37 |
+| Stable test IDs (including model and control records) | 34 |
+
+The original native matrix includes Linux GCC/Clang (P1/P3/P5 where recorded), Windows MSVC and Apple Clang arm64. OpenSSL 3.0.13 correspondence is recorded on Linux, ASan/UBSan on the selected Linux builds, and selected GCC x86-64 erasure inspection provides binary-level evidence. The later native macOS rerun did not yield a retained result; subsequent cleanup and lifecycle macOS profiles passed, including the recovered final lifecycle artifact. Counts identify different execution units and overlapping campaigns; they are not combined as unique tests.
+
+[Shared results](Components/X509/Results/results.json) · [Coverage](Components/X509/Results/coverage.json) · [Primary evidence](Components/X509/Results/artifacts.json) · [Technical assessment](Components/X509/Analysis/README.md). Scoped evidence is integrated; full parser fuzz, exported-API coverage disposition, comprehensive secret-flow/semantic analysis and dependency acceptance remain held. TLS 1.3 is qualified separately under QSA-12. No new cryptographic execution is represented by the publication consolidation.

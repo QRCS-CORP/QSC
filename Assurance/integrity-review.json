@@ -660,5 +660,25 @@
       "internal_manifest_entries_verified": 3070
     },
     "scope": "All 43 available primary ZIP digests, archive-member integrity and 3,070 internal manifest entries verified; source-pinned scoped evidence integrated. Historical decoder and parser calibration failures retained separately; complete-call proof acceptance held."
+  },
+  "qsa11ab": {
+    "integration_date": "2026-12-17",
+    "tested_source": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+    "original_package_manifest_entries_verified": 104,
+    "hosted_archive_digests_verified": 29,
+    "embedded_manifest_entries_verified": 37,
+    "recovered_final_macos_lifecycle_artifact": {
+      "name": "qsa11-lifecycle-apple-clang-release-50156756060-1",
+      "id": 17165006000,
+      "digest": "sha256:24891a73cf5492c422083c9b16b4fd25bd9c9a2cd536afb297725684eb0feccf",
+      "size_bytes": 752
+    },
+    "stable_test_ids": 34,
+    "archive_register": "Components/X509/Results/artifacts.json",
+    "component_manifests": [
+      "Components/Encoding/SHA256SUMS",
+      "Components/X509/SHA256SUMS"
+    ],
+    "scope": "Reconciled retained originals and recovered final macOS lifecycle evidence. No new implementation execution. Prior unrelated manifest entries retained."
   }
 }

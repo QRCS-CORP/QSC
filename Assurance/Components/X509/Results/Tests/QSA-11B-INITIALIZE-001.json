@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-11B-INITIALIZE-001",
+  "subject_id": "X509",
+  "description": "Private-key initialization",
+  "scope": "Fixed synthetic key-storage initialization postcondition.",
+  "discipline": "lifecycle",
+  "path_base": "Assurance/",
+  "executions": [
+    {
+      "stage": "fixed",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "run_id": 50154469535,
+      "artifact_id": 17163305837,
+      "profile": "qsa11-fixed-coverage-50154469535-1",
+      "archive": "Components/X509/Results/Archives/qsa11-fixed-coverage-50154469535-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-fixed-coverage-50154469535-1/test.log",
+      "status": "pass"
+    },
+    {
+      "stage": "fixed",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "run_id": 50154469535,
+      "artifact_id": 17163490142,
+      "profile": "qsa11-fixed-release-50154469535-1",
+      "archive": "Components/X509/Results/Archives/qsa11-fixed-release-50154469535-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-fixed-release-50154469535-1/test.log",
+      "status": "pass"
+    },
+    {
+      "stage": "fixed",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "run_id": 50154469535,
+      "artifact_id": 17162414282,
+      "profile": "qsa11-fixed-sanitizer-50154469535-1",
+      "archive": "Components/X509/Results/Archives/qsa11-fixed-sanitizer-50154469535-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-fixed-sanitizer-50154469535-1/test.log",
+      "status": "pass"
+    }
+  ]
+}

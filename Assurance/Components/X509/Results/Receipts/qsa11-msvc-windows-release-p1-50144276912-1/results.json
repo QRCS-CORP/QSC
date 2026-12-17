@@ -1,0 +1,113 @@
+{
+  "campaign": "QSA-11A/QSA-11B",
+  "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+  "profile": "release",
+  "compiler_family": "msvc",
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "architecture": "AMD64",
+  "pq_profile": "1",
+  "openssl_requested": false,
+  "status": "pass",
+  "results": {
+    "encoding": {
+      "status": "pass",
+      "return_code": 0,
+      "binary_sha256": "d715d26e29a51a78a3e1dc5426c14a3eef0ebc6d482113aa54dcb41e3de4cafa",
+      "groups": [
+        {
+          "test_id": "QSA-11A-BASE64-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-BER-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-DER-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-HEX-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-PEM-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-REFERENCE-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11A-OID-001",
+          "status": "pass"
+        }
+      ],
+      "oid_count": 73
+    },
+    "x509": {
+      "status": "pass",
+      "return_code": 0,
+      "binary_sha256": "9094f5ad5e04278195f81bf77ce68a4f74266b5a2f35ab8f96ebe29db7040315",
+      "groups": [
+        {
+          "test_id": "QSA-11B-CORE-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-CSR-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-PEM-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-CRL-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-POLICY-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-INTEROP-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-ENCODING-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-PQC-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-ECDSA-001",
+          "status": "pass"
+        },
+        {
+          "test_id": "QSA-11B-SLH-DSA-001",
+          "status": "pass"
+        }
+      ],
+      "oid_count": null
+    }
+  },
+  "configure_command": [
+    "cmake",
+    "-S",
+    "D:\\a\\QSC\\QSC\\Assurance\\Components\\Encoding\\Runners",
+    "-B",
+    "D:\\a\\_temp\\qsa11-evidence-build",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DQSA11_PQ_PROFILE=1",
+    "-DQSA11_OPENSSL=OFF",
+    "-A",
+    "x64"
+  ],
+  "group_counts": {
+    "pass": 17
+  }
+}

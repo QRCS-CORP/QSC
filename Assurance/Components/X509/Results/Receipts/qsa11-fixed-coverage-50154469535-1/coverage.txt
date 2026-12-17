@@ -1,0 +1,18 @@
+File '/home/runner/work/QSC/QSC/Source/QSC/encoding.c'
+Lines executed:12.84% of 1067
+Branches executed:15.21% of 1144
+Taken at least once:9.44% of 1144
+Calls executed:6.36% of 220
+Lines executed:12.84% of 1067
+File '/home/runner/work/QSC/QSC/Source/QSC/memutils.c'
+Lines executed:16.57% of 356
+Branches executed:18.87% of 318
+Taken at least once:10.69% of 318
+Calls executed:2.15% of 93
+Lines executed:16.57% of 356
+File '/home/runner/work/QSC/QSC/Source/QSC/x509key.c'
+Lines executed:0.62% of 806
+Branches executed:0.51% of 782
+Taken at least once:0.26% of 782
+Calls executed:0.47% of 214
+Lines executed:0.62% of 806

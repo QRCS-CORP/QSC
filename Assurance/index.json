@@ -620,6 +620,48 @@
       "integrity": "Components/ECC-Edwards/SHA256SUMS",
       "record_path_base": "Components/ECC-Edwards/",
       "shared_campaign": "QSA-10A/QSA-10B"
+    },
+    {
+      "id": "Encoding",
+      "name": "Encoding, ASN.1 and object identifiers",
+      "aliases": "Base64, hex, PEM, BER, DER, OID",
+      "scope": "Recorded codec and ASN.1 regression and bounded capacity",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "readme": "Components/Encoding/README.md",
+      "results": "Components/Encoding/Results/results.json",
+      "test_index": "Components/Encoding/Results/README.md",
+      "claims": "Components/Encoding/Results/claims.json",
+      "applicability": "Components/Encoding/Results/applicability.json",
+      "coverage": "Components/X509/Results/coverage.json",
+      "artifacts": "Components/X509/Results/artifacts.json",
+      "dependencies": "Components/Encoding/Results/dependency-map.json",
+      "analysis": "Components/X509/Analysis/README.md",
+      "integrity": "Components/Encoding/SHA256SUMS",
+      "record_path_base": "Assurance/",
+      "shared_campaign": "QSA-11A/QSA-11B"
+    },
+    {
+      "id": "X509",
+      "name": "X.509 certificate infrastructure",
+      "aliases": "X.509, CSR, CRL, PKCS #8, PKCS #12",
+      "scope": "Selected certificate/key formats, validation policy and synthetic lifecycle; bounded erasure",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "readme": "Components/X509/README.md",
+      "results": "Components/X509/Results/results.json",
+      "test_index": "Components/X509/Results/README.md",
+      "claims": "Components/X509/Results/claims.json",
+      "applicability": "Components/X509/Results/applicability.json",
+      "coverage": "Components/X509/Results/coverage.json",
+      "artifacts": "Components/X509/Results/artifacts.json",
+      "dependencies": "Components/X509/Results/dependency-map.json",
+      "analysis": "Components/X509/Analysis/README.md",
+      "integrity": "Components/X509/SHA256SUMS",
+      "record_path_base": "Assurance/",
+      "shared_campaign": "QSA-11A/QSA-11B"
     }
   ],
   "families": [
@@ -690,6 +732,16 @@
       ],
       "archive_status": "verified_retained_separately",
       "archive_index": "Components/ECC-P/Results/artifacts.json"
+    },
+    {
+      "id": "Encoding-X509",
+      "readme": "README.md#encoding-asn1-and-x509-qualification-qsa-11a--qsa-11b",
+      "components": [
+        "Encoding",
+        "X509"
+      ],
+      "archive_status": "verified_retained_separately",
+      "archive_index": "Components/X509/Results/artifacts.json"
     }
   ],
   "tests": {
@@ -1711,7 +1763,41 @@
     "QSA-REF-ED25519-001": "Components/ECC-P/Results/Tests/QSA-REF-ED25519-001.json",
     "QSA-REF-ED448-001": "Components/ECC-P/Results/Tests/QSA-REF-ED448-001.json",
     "QSA-REF-X25519-001": "Components/ECC-P/Results/Tests/QSA-REF-X25519-001.json",
-    "QSA-REF-X448-001": "Components/ECC-P/Results/Tests/QSA-REF-X448-001.json"
+    "QSA-REF-X448-001": "Components/ECC-P/Results/Tests/QSA-REF-X448-001.json",
+    "QSA-11-CBMC-CONTROL-001": "Components/X509/Results/Tests/QSA-11-CBMC-CONTROL-001.json",
+    "QSA-11-CBMC-CONTROL-002": "Components/X509/Results/Tests/QSA-11-CBMC-CONTROL-002.json",
+    "QSA-11A-BASE64-001": "Components/Encoding/Results/Tests/QSA-11A-BASE64-001.json",
+    "QSA-11A-BER-001": "Components/Encoding/Results/Tests/QSA-11A-BER-001.json",
+    "QSA-11A-CBMC-001": "Components/Encoding/Results/Tests/QSA-11A-CBMC-001.json",
+    "QSA-11A-DER-001": "Components/Encoding/Results/Tests/QSA-11A-DER-001.json",
+    "QSA-11A-DER-FIXTURE-001": "Components/Encoding/Results/Tests/QSA-11A-DER-FIXTURE-001.json",
+    "QSA-11A-HEX-001": "Components/Encoding/Results/Tests/QSA-11A-HEX-001.json",
+    "QSA-11A-MODEL-001": "Components/Encoding/Results/Tests/QSA-11A-MODEL-001.json",
+    "QSA-11A-OID-001": "Components/Encoding/Results/Tests/QSA-11A-OID-001.json",
+    "QSA-11A-OPENSSL-001": "Components/Encoding/Results/Tests/QSA-11A-OPENSSL-001.json",
+    "QSA-11A-PEM-001": "Components/Encoding/Results/Tests/QSA-11A-PEM-001.json",
+    "QSA-11A-PUBLIC-BASE64-001": "Components/Encoding/Results/Tests/QSA-11A-PUBLIC-BASE64-001.json",
+    "QSA-11A-PUBLIC-HEX-001": "Components/Encoding/Results/Tests/QSA-11A-PUBLIC-HEX-001.json",
+    "QSA-11A-REFERENCE-001": "Components/Encoding/Results/Tests/QSA-11A-REFERENCE-001.json",
+    "QSA-11B-CBMC-001": "Components/X509/Results/Tests/QSA-11B-CBMC-001.json",
+    "QSA-11B-CLEANUP-001": "Components/X509/Results/Tests/QSA-11B-CLEANUP-001.json",
+    "QSA-11B-CORE-001": "Components/X509/Results/Tests/QSA-11B-CORE-001.json",
+    "QSA-11B-CRL-001": "Components/X509/Results/Tests/QSA-11B-CRL-001.json",
+    "QSA-11B-CSR-001": "Components/X509/Results/Tests/QSA-11B-CSR-001.json",
+    "QSA-11B-DER-LIFECYCLE-001": "Components/X509/Results/Tests/QSA-11B-DER-LIFECYCLE-001.json",
+    "QSA-11B-ECDSA-001": "Components/X509/Results/Tests/QSA-11B-ECDSA-001.json",
+    "QSA-11B-ENCODING-001": "Components/X509/Results/Tests/QSA-11B-ENCODING-001.json",
+    "QSA-11B-ERASE-001": "Components/X509/Results/Tests/QSA-11B-ERASE-001.json",
+    "QSA-11B-INITIALIZE-001": "Components/X509/Results/Tests/QSA-11B-INITIALIZE-001.json",
+    "QSA-11B-INTEROP-001": "Components/X509/Results/Tests/QSA-11B-INTEROP-001.json",
+    "QSA-11B-MODEL-001": "Components/X509/Results/Tests/QSA-11B-MODEL-001.json",
+    "QSA-11B-OWNERSHIP-001": "Components/X509/Results/Tests/QSA-11B-OWNERSHIP-001.json",
+    "QSA-11B-PEM-001": "Components/X509/Results/Tests/QSA-11B-PEM-001.json",
+    "QSA-11B-PEM-LIFECYCLE-001": "Components/X509/Results/Tests/QSA-11B-PEM-LIFECYCLE-001.json",
+    "QSA-11B-POLICY-001": "Components/X509/Results/Tests/QSA-11B-POLICY-001.json",
+    "QSA-11B-PQC-001": "Components/X509/Results/Tests/QSA-11B-PQC-001.json",
+    "QSA-11B-SECURE-STORAGE-001": "Components/X509/Results/Tests/QSA-11B-SECURE-STORAGE-001.json",
+    "QSA-11B-SLH-DSA-001": "Components/X509/Results/Tests/QSA-11B-SLH-DSA-001.json"
   },
   "claims": "claims.json",
   "applicability": "applicability.json",
@@ -2251,7 +2337,9 @@
     "FrodoKEM": "0b0971465700d73aa1bc27854e97826b07871cbf",
     "SLH-DSA": "0b0971465700d73aa1bc27854e97826b07871cbf",
     "ECC-P": "edaab8bed402a08d1c2716492545553abf59afb0",
-    "ECC-Edwards": "edaab8bed402a08d1c2716492545553abf59afb0"
+    "ECC-Edwards": "edaab8bed402a08d1c2716492545553abf59afb0",
+    "Encoding": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+    "X509": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef"
   },
   "legacy_primary_delivery_manifest": "legacy-primary-delivery.SHA256SUMS",
   "foundation_publication": {
@@ -2449,5 +2537,44 @@
       "archive_members": 3132,
       "internal_manifest_entries_verified": 3070
     }
+  },
+  "qsa11ab": {
+    "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+    "assurance_revisions": [
+      "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0"
+    ],
+    "results": "Components/X509/Results/results.json",
+    "metrics": {
+      "hosted_archive_digests_verified": 29,
+      "internal_manifest_entries_verified": 37,
+      "original_package_manifest_entries_verified": 104,
+      "native_profiles": 9,
+      "native_groups": 160,
+      "native_encoding_groups": 70,
+      "native_x509_groups": 90,
+      "regression_profiles": 8,
+      "regression_groups": 143,
+      "regression_encoding_groups": 63,
+      "regression_x509_groups": 80,
+      "cleanup_profiles": 3,
+      "cleanup_groups": 6,
+      "fixed_native_profiles": 3,
+      "fixed_group_executions": 9,
+      "fixed_base64_fixtures_per_build": 64,
+      "fixed_hex_fixtures_per_build": 64,
+      "lifecycle_profiles": 5,
+      "lifecycle_group_executions": 25,
+      "cbmc_jobs": 1,
+      "cbmc_targets_verified": 2,
+      "cbmc_target_properties_successful": 10118,
+      "cbmc_controls_qualified": 2,
+      "abstract_capacity_cases": 18513,
+      "abstract_lifecycle_transitions": 4374,
+      "stable_test_ids": 34
+    },
+    "publication_status": "scoped_evidence_integrated_final_acceptance_held"
   }
 }

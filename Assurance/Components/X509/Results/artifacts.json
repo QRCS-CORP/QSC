@@ -1,0 +1,702 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-11A/QSA-11B",
+  "path_base": "Assurance/",
+  "archives": [
+    {
+      "artifact_id": 17151898127,
+      "name": "qsa11-apple-clang-macos-release-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-apple-clang-macos-release-p1-50131785530-1.zip",
+      "sha256": "b96e783d09958dfc01ceb6521fd2aa4ab0ae73ad79cb51f307b3e062093e5cd7",
+      "size_bytes": 1073,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-apple-clang-macos-release-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17153326194,
+      "name": "qsa11-clang-linux-release-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-clang-linux-release-p1-50131785530-1.zip",
+      "sha256": "e9297f881a2bbea86b1052bd14bc36884390df68b9adde82335112943b7fe6be",
+      "size_bytes": 1124,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-clang-linux-release-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17153170413,
+      "name": "qsa11-clang-linux-sanitizer-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-clang-linux-sanitizer-p1-50131785530-1.zip",
+      "sha256": "8df98cd2d47cde2e409df1f99d41609e2042185604cbcbd407eb432b0b324b4c",
+      "size_bytes": 1181,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-clang-linux-sanitizer-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17150569550,
+      "name": "qsa11-gcc-linux-coverage-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-coverage-p1-50131785530-1.zip",
+      "sha256": "9c71634657cd0ceb38ccbb0aa0d0c5b6174cb14f5784a217182d937ec9a74f9c",
+      "size_bytes": 1212,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-coverage-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17153225184,
+      "name": "qsa11-gcc-linux-release-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-release-p1-50131785530-1.zip",
+      "sha256": "36fd78cd189c77b0c3ba731731b596002cc4d1d09a47ba8f647a2b322da1fd9d",
+      "size_bytes": 1125,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17152223160,
+      "name": "qsa11-gcc-linux-release-p3-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-release-p3-50131785530-1.zip",
+      "sha256": "89fe969bbdb3f3ea302a0ff4eee1aaaa58994ca082100cca211c7c921e9043a6",
+      "size_bytes": 1122,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p3-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17150109951,
+      "name": "qsa11-gcc-linux-release-p5-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-release-p5-50131785530-1.zip",
+      "sha256": "4fddead0a2814883942809a712921b76700efc47b1f726e811831ed4668563f1",
+      "size_bytes": 1121,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p5-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17153206785,
+      "name": "qsa11-gcc-linux-sanitizer-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-sanitizer-p1-50131785530-1.zip",
+      "sha256": "4f01c9bc21caf3898f1eb10162725ead3f76573a7fc12222a3d298f08162657e",
+      "size_bytes": 1178,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-sanitizer-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17151508206,
+      "name": "qsa11-msvc-windows-release-p1-50131785530-1",
+      "run_id": 50131785530,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50131785530",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+      "stage": "native",
+      "archive": "Components/X509/Results/Archives/qsa11-msvc-windows-release-p1-50131785530-1.zip",
+      "sha256": "649d10bcdf4cc8736fe9a9aeaece3403d4d397a0f339950d75f674a0e87a3705",
+      "size_bytes": 1070,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "results.json",
+        "SHA256SUMS"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-msvc-windows-release-p1-50131785530-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17159136117,
+      "name": "qsa11-clang-linux-release-p1-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-clang-linux-release-p1-50144276912-1.zip",
+      "sha256": "0d419d5bd27bd5e87fa3f3f226666563086f68d6c72ba0aaf154af3a7ca344e1",
+      "size_bytes": 1125,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-clang-linux-release-p1-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17158700939,
+      "name": "qsa11-clang-linux-sanitizer-p1-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-clang-linux-sanitizer-p1-50144276912-1.zip",
+      "sha256": "67b0f5f58354b40a84fc767451054c6e1a9698a22f800188679483d8fa9bbf33",
+      "size_bytes": 1184,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-clang-linux-sanitizer-p1-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17158253142,
+      "name": "qsa11-gcc-linux-coverage-p1-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-coverage-p1-50144276912-1.zip",
+      "sha256": "e70906f75567979a6b2f99f83f042925b5e870363bb978f248bea244a4194aec",
+      "size_bytes": 1213,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-coverage-p1-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17159260787,
+      "name": "qsa11-gcc-linux-release-p1-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-release-p1-50144276912-1.zip",
+      "sha256": "4de71d46d3f802c807de526e5d16c2ca00b53a37f15895ebd4b6d609ab30ecea",
+      "size_bytes": 1125,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p1-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17158008192,
+      "name": "qsa11-gcc-linux-release-p3-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-release-p3-50144276912-1.zip",
+      "sha256": "adddd2c7d5b89b5b0950b357c6c28aec7fa2f66162294090e10fbc17b0eda19f",
+      "size_bytes": 1122,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p3-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17158890497,
+      "name": "qsa11-gcc-linux-release-p5-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-release-p5-50144276912-1.zip",
+      "sha256": "cff64460aedff4ffe0cfd903f2777866e3207e94a2bbe311334d80e67cfe9606",
+      "size_bytes": 1122,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "results.json",
+        "SHA256SUMS"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p5-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17156278735,
+      "name": "qsa11-gcc-linux-sanitizer-p1-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-gcc-linux-sanitizer-p1-50144276912-1.zip",
+      "sha256": "74da4b4bddcadb8c30d74940ed911e69485964c0af914d2084c4e7073c9f574f",
+      "size_bytes": 1179,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "SHA256SUMS",
+        "results.json"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-gcc-linux-sanitizer-p1-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17157928453,
+      "name": "qsa11-msvc-windows-release-p1-50144276912-1",
+      "run_id": 50144276912,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144276912",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "regression",
+      "archive": "Components/X509/Results/Archives/qsa11-msvc-windows-release-p1-50144276912-1.zip",
+      "sha256": "10ba6b12231d516115a19a23a839e97f4043af74acc8e35df78ac049d2e63479",
+      "size_bytes": 1070,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "results.json",
+        "SHA256SUMS"
+      ],
+      "embedded_manifest_entries_verified": 1,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-msvc-windows-release-p1-50144276912-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17161140402,
+      "name": "qsa11-cleanup-apple-clang-50144277075-2",
+      "run_id": 50144277075,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144277075",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "cleanup",
+      "archive": "Components/X509/Results/Archives/qsa11-cleanup-apple-clang-50144277075-2.zip",
+      "sha256": "ddd2b1933abd124e40428344c45fa6787c307cd3e4135d102d57ca8b63528f9b",
+      "size_bytes": 829,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "cleanup.log",
+        "model.json"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-cleanup-apple-clang-50144277075-2/cleanup.log",
+        "Components/X509/Results/Receipts/qsa11-cleanup-apple-clang-50144277075-2/model.json"
+      ]
+    },
+    {
+      "artifact_id": 17158103037,
+      "name": "qsa11-cleanup-gcc-linux-50144277075-1",
+      "run_id": 50144277075,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144277075",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "cleanup",
+      "archive": "Components/X509/Results/Archives/qsa11-cleanup-gcc-linux-50144277075-1.zip",
+      "sha256": "05aab9ee00afdae8141324bdac29c1ba9a0aca086b0d131dd447dcfa0cfd121d",
+      "size_bytes": 863,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "model.json",
+        "cleanup.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-cleanup-gcc-linux-50144277075-1/model.json",
+        "Components/X509/Results/Receipts/qsa11-cleanup-gcc-linux-50144277075-1/cleanup.log"
+      ]
+    },
+    {
+      "artifact_id": 17157128889,
+      "name": "qsa11-cleanup-msvc-windows-50144277075-1",
+      "run_id": 50144277075,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50144277075",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "stage": "cleanup",
+      "archive": "Components/X509/Results/Archives/qsa11-cleanup-msvc-windows-50144277075-1.zip",
+      "sha256": "769c1100d2b5862b3feef18d01de2bbd44a5ec671a57ca483e28cb8844cd52a5",
+      "size_bytes": 873,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "cleanup.log",
+        "model.json"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-cleanup-msvc-windows-50144277075-1/cleanup.log",
+        "Components/X509/Results/Receipts/qsa11-cleanup-msvc-windows-50144277075-1/model.json"
+      ]
+    },
+    {
+      "artifact_id": 17162359581,
+      "name": "qsa11-cbmc-50154469535-1",
+      "run_id": 50154469535,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50154469535",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "stage": "fixed",
+      "archive": "Components/X509/Results/Archives/qsa11-cbmc-50154469535-1.zip",
+      "sha256": "5936df07b686b78ae829abb77148371f58442b62ab32f3d6da780a1335a0b899",
+      "size_bytes": 474568,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "qsa11-cbmc/QSA-11-CBMC-CONTROL-001.stderr",
+        "qsa11-cbmc/QSA-11-CBMC-CONTROL-002.log",
+        "qsa11-cbmc/QSA-11-CBMC-CONTROL-001.result.json",
+        "qsa11-cbmc/QSA-11-CBMC-CONTROL-001.log",
+        "qsa11-cbmc/QSA-11-CBMC-CONTROL-002.stderr",
+        "qsa11-cbmc/QSA-11-CBMC-CONTROL-002.result.json",
+        "qsa11-cbmc/QSA-11A-CBMC-001.log",
+        "qsa11-cbmc/QSA-11A-CBMC-001.result.json",
+        "qsa11-cbmc/QSA-11A-CBMC-001.stderr",
+        "qsa11-cbmc/QSA-11B-CBMC-001.log",
+        "qsa11-cbmc/QSA-11B-CBMC-001.result.json",
+        "qsa11-cbmc/QSA-11B-CBMC-001.stderr",
+        "qsa11-cbmc/SHA256SUMS",
+        "qsa11-cbmc/README.md",
+        "qsa11-cbmc/cbmc-version.log",
+        "qsa11-cbmc/cbmc-version.stderr",
+        "qsa11-cbmc/preprocessor-version.log",
+        "qsa11-cbmc/preprocessor-version.stderr",
+        "qsa11-cbmc/protected-source-check.log",
+        "qsa11-cbmc/protected-source-check.stderr",
+        "qsa11-cbmc/results.json",
+        "qsa11-tools/version.txt"
+      ],
+      "embedded_manifest_entries_verified": 20,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-cbmc-50154469535-1/cbmc-version.log",
+        "Components/X509/Results/Receipts/qsa11-cbmc-50154469535-1/results.json"
+      ]
+    },
+    {
+      "artifact_id": 17163305837,
+      "name": "qsa11-fixed-coverage-50154469535-1",
+      "run_id": 50154469535,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50154469535",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "stage": "fixed",
+      "archive": "Components/X509/Results/Archives/qsa11-fixed-coverage-50154469535-1.zip",
+      "sha256": "792db408d93af0000254c81d126cc3307d01a845ed6703194c1b97d9ba09b632",
+      "size_bytes": 1455,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "binary.sha256",
+        "coverage.txt",
+        "compiler.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-fixed-coverage-50154469535-1/binary.sha256",
+        "Components/X509/Results/Receipts/qsa11-fixed-coverage-50154469535-1/coverage.txt",
+        "Components/X509/Results/Receipts/qsa11-fixed-coverage-50154469535-1/compiler.txt",
+        "Components/X509/Results/Receipts/qsa11-fixed-coverage-50154469535-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17163490142,
+      "name": "qsa11-fixed-release-50154469535-1",
+      "run_id": 50154469535,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50154469535",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "stage": "fixed",
+      "archive": "Components/X509/Results/Archives/qsa11-fixed-release-50154469535-1.zip",
+      "sha256": "2fd006a6d34ae1c2b2efa4d4c3159f292034ad67a8c3ef3d8a5b41af5b3a9d58",
+      "size_bytes": 1958,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "compiler.txt",
+        "binary.sha256",
+        "erase-disassembly.txt",
+        "objdump-version.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-fixed-release-50154469535-1/compiler.txt",
+        "Components/X509/Results/Receipts/qsa11-fixed-release-50154469535-1/binary.sha256",
+        "Components/X509/Results/Receipts/qsa11-fixed-release-50154469535-1/objdump-version.txt",
+        "Components/X509/Results/Receipts/qsa11-fixed-release-50154469535-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17162414282,
+      "name": "qsa11-fixed-sanitizer-50154469535-1",
+      "run_id": 50154469535,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50154469535",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+      "stage": "fixed",
+      "archive": "Components/X509/Results/Archives/qsa11-fixed-sanitizer-50154469535-1.zip",
+      "sha256": "b954e8ca4282824c3743155e7ec51f445511be3f1e934643b20d1e3435a5b2f8",
+      "size_bytes": 1112,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "binary.sha256",
+        "compiler.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-fixed-sanitizer-50154469535-1/binary.sha256",
+        "Components/X509/Results/Receipts/qsa11-fixed-sanitizer-50154469535-1/compiler.txt",
+        "Components/X509/Results/Receipts/qsa11-fixed-sanitizer-50154469535-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17165006000,
+      "name": "qsa11-lifecycle-apple-clang-release-50156756060-1",
+      "run_id": 50156756060,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50156756060",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "stage": "lifecycle",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-apple-clang-release-50156756060-1.zip",
+      "sha256": "24891a73cf5492c422083c9b16b4fd25bd9c9a2cd536afb297725684eb0feccf",
+      "size_bytes": 752,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "assurance-commit.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-lifecycle-apple-clang-release-50156756060-1/assurance-commit.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-apple-clang-release-50156756060-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17164352306,
+      "name": "qsa11-lifecycle-gcc-coverage-50156756060-1",
+      "run_id": 50156756060,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50156756060",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "stage": "lifecycle",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-gcc-coverage-50156756060-1.zip",
+      "sha256": "32e22bd7f93f1ee9d6d5ddf072c462c0bf2933c35c955b131f62463e1db5e060",
+      "size_bytes": 1244,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "assurance-commit.txt",
+        "coverage.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-coverage-50156756060-1/assurance-commit.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-coverage-50156756060-1/coverage.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-coverage-50156756060-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17164485684,
+      "name": "qsa11-lifecycle-gcc-release-50156756060-1",
+      "run_id": 50156756060,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50156756060",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "stage": "lifecycle",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-gcc-release-50156756060-1.zip",
+      "sha256": "7426e7d47fe566f5c3962b9d4a5c79e349af3f6df0e8333004eb36d4cd072c89",
+      "size_bytes": 3009,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "binary.sha256",
+        "objdump-version.txt",
+        "pkcs12-clear.txt",
+        "assurance-commit.txt",
+        "secure-free.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-release-50156756060-1/binary.sha256",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-release-50156756060-1/objdump-version.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-release-50156756060-1/assurance-commit.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-release-50156756060-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17164192641,
+      "name": "qsa11-lifecycle-gcc-sanitizer-50156756060-1",
+      "run_id": 50156756060,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50156756060",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "stage": "lifecycle",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-gcc-sanitizer-50156756060-1.zip",
+      "sha256": "87016a6505d17716d2ab8b3fcd5460445d8eb4c3fe623c89cef48925fd434ef2",
+      "size_bytes": 785,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "assurance-commit.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-sanitizer-50156756060-1/assurance-commit.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-sanitizer-50156756060-1/test.log"
+      ]
+    },
+    {
+      "artifact_id": 17164505755,
+      "name": "qsa11-lifecycle-msvc-release-50156756060-1",
+      "run_id": 50156756060,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50156756060",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+      "stage": "lifecycle",
+      "archive": "Components/X509/Results/Archives/qsa11-lifecycle-msvc-release-50156756060-1.zip",
+      "sha256": "d0c90d157f21877659c4724aa5298a03ac3c7fa57d514d41ea2ba66f2d2c2bc8",
+      "size_bytes": 791,
+      "github_digest_verified": true,
+      "path_base": "Assurance/",
+      "archive_members": [
+        "assurance-commit.txt",
+        "test.log"
+      ],
+      "embedded_manifest_entries_verified": 0,
+      "receipts": [
+        "Components/X509/Results/Receipts/qsa11-lifecycle-msvc-release-50156756060-1/assurance-commit.txt",
+        "Components/X509/Results/Receipts/qsa11-lifecycle-msvc-release-50156756060-1/test.log"
+      ]
+    }
+  ],
+  "integrity": {
+    "digests_verified": 29,
+    "embedded_manifest_entries_verified": 37,
+    "original_package_manifest_entries_verified": 104
+  },
+  "notes": "Original ZIP bytes retained. Receipt copies are exact members of those archives. Local abstract model retained separately. The final macOS lifecycle archive supplements the interim lifecycle metadata."
+}

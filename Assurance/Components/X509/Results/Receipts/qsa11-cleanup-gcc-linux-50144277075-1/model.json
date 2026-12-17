@@ -1,0 +1,17 @@
+{
+  "campaign": "QSA-11A/QSA-11B",
+  "discipline": "abstract finite-domain contract model",
+  "implementation_binding": false,
+  "results": [
+    {
+      "test_id": "QSA-11A-MODEL-001",
+      "cases": 18513,
+      "status": "pass"
+    },
+    {
+      "test_id": "QSA-11B-MODEL-001",
+      "cases": 4374,
+      "status": "pass"
+    }
+  ]
+}

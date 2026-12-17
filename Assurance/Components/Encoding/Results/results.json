@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-11A",
+  "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "qualification_status": "scoped_evidence_integrated_final_acceptance_held",
+  "path_base": "Assurance/",
+  "shared_results": "Components/X509/Results/results.json",
+  "test_index": {
+    "QSA-11A-BASE64-001": "Components/Encoding/Results/Tests/QSA-11A-BASE64-001.json",
+    "QSA-11A-BER-001": "Components/Encoding/Results/Tests/QSA-11A-BER-001.json",
+    "QSA-11A-CBMC-001": "Components/Encoding/Results/Tests/QSA-11A-CBMC-001.json",
+    "QSA-11A-DER-001": "Components/Encoding/Results/Tests/QSA-11A-DER-001.json",
+    "QSA-11A-DER-FIXTURE-001": "Components/Encoding/Results/Tests/QSA-11A-DER-FIXTURE-001.json",
+    "QSA-11A-HEX-001": "Components/Encoding/Results/Tests/QSA-11A-HEX-001.json",
+    "QSA-11A-MODEL-001": "Components/Encoding/Results/Tests/QSA-11A-MODEL-001.json",
+    "QSA-11A-OID-001": "Components/Encoding/Results/Tests/QSA-11A-OID-001.json",
+    "QSA-11A-OPENSSL-001": "Components/Encoding/Results/Tests/QSA-11A-OPENSSL-001.json",
+    "QSA-11A-PEM-001": "Components/Encoding/Results/Tests/QSA-11A-PEM-001.json",
+    "QSA-11A-PUBLIC-BASE64-001": "Components/Encoding/Results/Tests/QSA-11A-PUBLIC-BASE64-001.json",
+    "QSA-11A-PUBLIC-HEX-001": "Components/Encoding/Results/Tests/QSA-11A-PUBLIC-HEX-001.json",
+    "QSA-11A-REFERENCE-001": "Components/Encoding/Results/Tests/QSA-11A-REFERENCE-001.json"
+  },
+  "metrics": {
+    "native_encoding_groups": 70,
+    "regression_encoding_groups": 63,
+    "fixed_codec_groups": 6,
+    "lifecycle_der_groups": 5,
+    "bounded_cbmc_targets": 1,
+    "abstract_capacity_cases": 18513
+  },
+  "coverage": "Components/X509/Results/coverage.json",
+  "artifacts": "Components/X509/Results/artifacts.json",
+  "gates": [
+    "Complete exported API inventory and canonicality contract review",
+    "Coverage-guided parser fuzzing and broad negative/boundary coverage",
+    "Full source/static coverage disposition; no union of separate coverage runs",
+    "Comprehensive optimized secret-flow and timing assessment; selected erasure inspection only",
+    "Full production-bound parser and certificate path-policy proof; only two bounded contracts verified",
+    "Configuration-specific dependency, design and integration acceptance (TLS is QSA-12)"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "run": 50156756060,
+  "source": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
+  "artifacts": [
+    {
+      "id": 17164505755,
+      "name": "qsa11-lifecycle-msvc-release-50156756060-1",
+      "digest": "sha256:d0c90d157f21877659c4724aa5298a03ac3c7fa57d514d41ea2ba66f2d2c2bc8"
+    },
+    {
+      "id": 17164485684,
+      "name": "qsa11-lifecycle-gcc-release-50156756060-1",
+      "digest": "sha256:7426e7d47fe566f5c3962b9d4a5c79e349af3f6df0e8333004eb36d4cd072c89"
+    },
+    {
+      "id": 17164352306,
+      "name": "qsa11-lifecycle-gcc-coverage-50156756060-1",
+      "digest": "sha256:32e22bd7f93f1ee9d6d5ddf072c462c0bf2933c35c955b131f62463e1db5e060"
+    },
+    {
+      "id": 17164192641,
+      "name": "qsa11-lifecycle-gcc-sanitizer-50156756060-1",
+      "digest": "sha256:87016a6505d17716d2ab8b3fcd5460445d8eb4c3fe623c89cef48925fd434ef2"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "lifecycle-apple-clang-release",
+      "status": "queued",
+      "conclusion": null,
+      "id": 154668598080
+    },
+    {
+      "name": "lifecycle-gcc-sanitizer",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 154668598693
+    },
+    {
+      "name": "lifecycle-msvc-release",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 154668598711
+    },
+    {
+      "name": "lifecycle-gcc-coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 154668598730
+    },
+    {
+      "name": "lifecycle-gcc-release",
+      "status": "completed",
+      "conclusion": "success",
+      "id": 154668598991
+    }
+  ]
+}

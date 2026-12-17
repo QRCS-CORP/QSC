@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-11B-MODEL-001",
+  "subject_id": "X509",
+  "description": "Lifecycle model",
+  "scope": "Abstract initialized/owned/cleared finite-domain transitions; no production-C binding.",
+  "discipline": "abstract_model",
+  "path_base": "Assurance/",
+  "executions": [
+    {
+      "stage": "local_abstract_model",
+      "status": "pass",
+      "implementation_binding": false,
+      "cases": 4374,
+      "receipt": "Components/X509/Results/Receipts/local-model.json"
+    }
+  ]
+}

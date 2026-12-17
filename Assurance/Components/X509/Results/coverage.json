@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-11A/QSA-11B",
+  "path_base": "Assurance/",
+  "measurements": [
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-coverage-p1-50131785530-1/results.json",
+      "coverage": {
+        "line_covered": 7617,
+        "line_total": 14960,
+        "branch_covered": 4743,
+        "branch_total": 13483,
+        "source_files": 28
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-coverage-p1-50144276912-1/results.json",
+      "coverage": {
+        "line_covered": 7617,
+        "line_total": 14960,
+        "branch_covered": 4743,
+        "branch_total": 13483,
+        "source_files": 28
+      }
+    },
+    {
+      "stage": "fixed",
+      "run_id": 50154469535,
+      "receipt": "Components/X509/Results/Receipts/qsa11-fixed-coverage-50154469535-1/coverage.txt",
+      "scope": "separate selected-file gcov output; not merged with baseline"
+    },
+    {
+      "stage": "lifecycle",
+      "run_id": 50156756060,
+      "receipt": "Components/X509/Results/Receipts/qsa11-lifecycle-gcc-coverage-50156756060-1/coverage.txt",
+      "scope": "separate selected-file gcov output; not merged with baseline"
+    }
+  ],
+  "interpretation": "Joint baseline/regression counts include 28 source files. Supplemental gcov records are distinct configurations with distinct file denominators; no union or component-specific aggregate is asserted."
+}

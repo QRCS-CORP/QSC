@@ -1,0 +1,28 @@
+Internal ctest changing into directory: D:/a/_temp/qsa11-lifecycle-build
+UpdateCTestConfiguration  from :D:/a/_temp/qsa11-lifecycle-build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :D:/a/_temp/qsa11-lifecycle-build/DartConfiguration.tcl
+Test project D:/a/_temp/qsa11-lifecycle-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: qsa11_lifecycle
+
+1: Test command: D:\a\_temp\qsa11-lifecycle-build\Release\qsa11_lifecycle.exe
+1: Working Directory: D:/a/QSC/QSC/Source/QSCTest
+1: Test timeout computed to be: 10000000
+1: QSA11 public fixture and storage lifecycle qualification
+1: QSA11 PASS QSA-11A-DER-FIXTURE-001
+1: QSA11 PASS QSA-11B-OWNERSHIP-001
+1: QSA11 PASS QSA-11B-DER-LIFECYCLE-001
+1: QSA11 PASS QSA-11B-PEM-LIFECYCLE-001
+1: QSA11 PASS QSA-11B-SECURE-STORAGE-001
+1: QSA11 summary: 5/5 passed
+1/1 Test #1: qsa11_lifecycle ..................   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.23 sec

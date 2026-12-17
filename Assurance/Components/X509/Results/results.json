@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-11A/QSA-11B",
+  "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "assurance_revisions": [
+    "7e9a6dd849d60a41079c2b4ab81b399c96ed6ab3",
+    "293abad498ea27d3560059e21a9f3718e3f6453e",
+    "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+    "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0"
+  ],
+  "qualification_status": "scoped_evidence_integrated_final_acceptance_held",
+  "path_base": "Assurance/",
+  "metrics": {
+    "hosted_archive_digests_verified": 29,
+    "internal_manifest_entries_verified": 37,
+    "original_package_manifest_entries_verified": 104,
+    "native_profiles": 9,
+    "native_groups": 160,
+    "native_encoding_groups": 70,
+    "native_x509_groups": 90,
+    "regression_profiles": 8,
+    "regression_groups": 143,
+    "regression_encoding_groups": 63,
+    "regression_x509_groups": 80,
+    "cleanup_profiles": 3,
+    "cleanup_groups": 6,
+    "fixed_native_profiles": 3,
+    "fixed_group_executions": 9,
+    "fixed_base64_fixtures_per_build": 64,
+    "fixed_hex_fixtures_per_build": 64,
+    "lifecycle_profiles": 5,
+    "lifecycle_group_executions": 25,
+    "cbmc_jobs": 1,
+    "cbmc_targets_verified": 2,
+    "cbmc_target_properties_successful": 10118,
+    "cbmc_controls_qualified": 2,
+    "abstract_capacity_cases": 18513,
+    "abstract_lifecycle_transitions": 4374,
+    "stable_test_ids": 34
+  },
+  "profile_matrix": [
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17151898127,
+      "receipt": "Components/X509/Results/Receipts/qsa11-apple-clang-macos-release-p1-50131785530-1/results.json",
+      "compiler_family": "apple-clang",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": null,
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/Users/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/Users/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=OFF",
+        "-DCMAKE_C_COMPILER=clang"
+      ],
+      "group_counts": {
+        "pass": 17
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17153326194,
+      "receipt": "Components/X509/Results/Receipts/qsa11-clang-linux-release-p1-50131785530-1/results.json",
+      "compiler_family": "clang",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=clang"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17153170413,
+      "receipt": "Components/X509/Results/Receipts/qsa11-clang-linux-sanitizer-p1-50131785530-1/results.json",
+      "compiler_family": "clang",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "sanitizer",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17150569550,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-coverage-p1-50131785530-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "coverage",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_C_FLAGS=--coverage -O0 -g",
+        "-DCMAKE_EXE_LINKER_FLAGS=--coverage"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17153225184,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p1-50131785530-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17152223160,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p3-50131785530-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "3",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=3",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17150109951,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p5-50131785530-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "5",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=5",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17153206785,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-sanitizer-p1-50131785530-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "sanitizer",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "native",
+      "run_id": 50131785530,
+      "artifact_id": 17151508206,
+      "receipt": "Components/X509/Results/Receipts/qsa11-msvc-windows-release-p1-50131785530-1/results.json",
+      "compiler_family": "msvc",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": null,
+      "configure_command": [
+        "cmake",
+        "-S",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\Encoding\\Runners",
+        "-B",
+        "D:\\a\\_temp\\qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=OFF",
+        "-A",
+        "x64"
+      ],
+      "group_counts": {
+        "pass": 17
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17159136117,
+      "receipt": "Components/X509/Results/Receipts/qsa11-clang-linux-release-p1-50144276912-1/results.json",
+      "compiler_family": "clang",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=clang"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17158700939,
+      "receipt": "Components/X509/Results/Receipts/qsa11-clang-linux-sanitizer-p1-50144276912-1/results.json",
+      "compiler_family": "clang",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "sanitizer",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=clang",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17158253142,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-coverage-p1-50144276912-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "coverage",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_C_FLAGS=--coverage -O0 -g",
+        "-DCMAKE_EXE_LINKER_FLAGS=--coverage"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17159260787,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p1-50144276912-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17158008192,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p3-50144276912-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "3",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=3",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17158890497,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-release-p5-50144276912-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "release",
+      "pq_profile": "5",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=5",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17156278735,
+      "receipt": "Components/X509/Results/Receipts/qsa11-gcc-linux-sanitizer-p1-50144276912-1/results.json",
+      "compiler_family": "gcc",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "profile": "sanitizer",
+      "pq_profile": "1",
+      "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+      "configure_command": [
+        "cmake",
+        "-S",
+        "/home/runner/work/QSC/QSC/Assurance/Components/Encoding/Runners",
+        "-B",
+        "/home/runner/work/_temp/qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=ON",
+        "-DCMAKE_C_COMPILER=gcc",
+        "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "-DCMAKE_EXE_LINKER_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer"
+      ],
+      "group_counts": {
+        "pass": 18
+      }
+    },
+    {
+      "stage": "regression",
+      "run_id": 50144276912,
+      "artifact_id": 17157928453,
+      "receipt": "Components/X509/Results/Receipts/qsa11-msvc-windows-release-p1-50144276912-1/results.json",
+      "compiler_family": "msvc",
+      "platform": "Windows-2022Server-10.0.20348-SP0",
+      "architecture": "AMD64",
+      "profile": "release",
+      "pq_profile": "1",
+      "openssl": null,
+      "configure_command": [
+        "cmake",
+        "-S",
+        "D:\\a\\QSC\\QSC\\Assurance\\Components\\Encoding\\Runners",
+        "-B",
+        "D:\\a\\_temp\\qsa11-evidence-build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DQSA11_PQ_PROFILE=1",
+        "-DQSA11_OPENSSL=OFF",
+        "-A",
+        "x64"
+      ],
+      "group_counts": {
+        "pass": 17
+      }
+    }
+  ],
+  "test_index": {
+    "QSA-11-CBMC-CONTROL-001": "Components/X509/Results/Tests/QSA-11-CBMC-CONTROL-001.json",
+    "QSA-11-CBMC-CONTROL-002": "Components/X509/Results/Tests/QSA-11-CBMC-CONTROL-002.json",
+    "QSA-11A-BASE64-001": "Components/Encoding/Results/Tests/QSA-11A-BASE64-001.json",
+    "QSA-11A-BER-001": "Components/Encoding/Results/Tests/QSA-11A-BER-001.json",
+    "QSA-11A-CBMC-001": "Components/Encoding/Results/Tests/QSA-11A-CBMC-001.json",
+    "QSA-11A-DER-001": "Components/Encoding/Results/Tests/QSA-11A-DER-001.json",
+    "QSA-11A-DER-FIXTURE-001": "Components/Encoding/Results/Tests/QSA-11A-DER-FIXTURE-001.json",
+    "QSA-11A-HEX-001": "Components/Encoding/Results/Tests/QSA-11A-HEX-001.json",
+    "QSA-11A-MODEL-001": "Components/Encoding/Results/Tests/QSA-11A-MODEL-001.json",
+    "QSA-11A-OID-001": "Components/Encoding/Results/Tests/QSA-11A-OID-001.json",
+    "QSA-11A-OPENSSL-001": "Components/Encoding/Results/Tests/QSA-11A-OPENSSL-001.json",
+    "QSA-11A-PEM-001": "Components/Encoding/Results/Tests/QSA-11A-PEM-001.json",
+    "QSA-11A-PUBLIC-BASE64-001": "Components/Encoding/Results/Tests/QSA-11A-PUBLIC-BASE64-001.json",
+    "QSA-11A-PUBLIC-HEX-001": "Components/Encoding/Results/Tests/QSA-11A-PUBLIC-HEX-001.json",
+    "QSA-11A-REFERENCE-001": "Components/Encoding/Results/Tests/QSA-11A-REFERENCE-001.json",
+    "QSA-11B-CBMC-001": "Components/X509/Results/Tests/QSA-11B-CBMC-001.json",
+    "QSA-11B-CLEANUP-001": "Components/X509/Results/Tests/QSA-11B-CLEANUP-001.json",
+    "QSA-11B-CORE-001": "Components/X509/Results/Tests/QSA-11B-CORE-001.json",
+    "QSA-11B-CRL-001": "Components/X509/Results/Tests/QSA-11B-CRL-001.json",
+    "QSA-11B-CSR-001": "Components/X509/Results/Tests/QSA-11B-CSR-001.json",
+    "QSA-11B-DER-LIFECYCLE-001": "Components/X509/Results/Tests/QSA-11B-DER-LIFECYCLE-001.json",
+    "QSA-11B-ECDSA-001": "Components/X509/Results/Tests/QSA-11B-ECDSA-001.json",
+    "QSA-11B-ENCODING-001": "Components/X509/Results/Tests/QSA-11B-ENCODING-001.json",
+    "QSA-11B-ERASE-001": "Components/X509/Results/Tests/QSA-11B-ERASE-001.json",
+    "QSA-11B-INITIALIZE-001": "Components/X509/Results/Tests/QSA-11B-INITIALIZE-001.json",
+    "QSA-11B-INTEROP-001": "Components/X509/Results/Tests/QSA-11B-INTEROP-001.json",
+    "QSA-11B-MODEL-001": "Components/X509/Results/Tests/QSA-11B-MODEL-001.json",
+    "QSA-11B-OWNERSHIP-001": "Components/X509/Results/Tests/QSA-11B-OWNERSHIP-001.json",
+    "QSA-11B-PEM-001": "Components/X509/Results/Tests/QSA-11B-PEM-001.json",
+    "QSA-11B-PEM-LIFECYCLE-001": "Components/X509/Results/Tests/QSA-11B-PEM-LIFECYCLE-001.json",
+    "QSA-11B-POLICY-001": "Components/X509/Results/Tests/QSA-11B-POLICY-001.json",
+    "QSA-11B-PQC-001": "Components/X509/Results/Tests/QSA-11B-PQC-001.json",
+    "QSA-11B-SECURE-STORAGE-001": "Components/X509/Results/Tests/QSA-11B-SECURE-STORAGE-001.json",
+    "QSA-11B-SLH-DSA-001": "Components/X509/Results/Tests/QSA-11B-SLH-DSA-001.json"
+  },
+  "archive_register": "Components/X509/Results/artifacts.json",
+  "coverage": "Components/X509/Results/coverage.json",
+  "gates": [
+    "Complete exported API inventory and canonicality contract review",
+    "Coverage-guided parser fuzzing and broad negative/boundary coverage",
+    "Full source/static coverage disposition; no union of separate coverage runs",
+    "Comprehensive optimized secret-flow and timing assessment; selected erasure inspection only",
+    "Full production-bound parser and certificate path-policy proof; only two bounded contracts verified",
+    "Configuration-specific dependency, design and integration acceptance (TLS is QSA-12)"
+  ],
+  "regression_macos": "Original baseline passed. Later native rerun cancelled/unavailable; no rerun result claimed. Separate cleanup and lifecycle macOS profiles passed.",
+  "counting": "Historical original and regression executions remain separate; properties, case counts, profiles, archives and observations are different units."
+}

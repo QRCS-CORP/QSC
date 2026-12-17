@@ -4627,6 +4627,131 @@
       ],
       "record": "Components/ECC-P/Results/results.json",
       "review_status": "whole_implementation_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11A-FUNC",
+      "subject_id": "Encoding",
+      "statement": "The retained native and supplemental fixed-fixture regression groups passed on their recorded configurations.",
+      "property": "functional_reference",
+      "scope": "Recorded fixed synthetic/public fixtures and identified model bounds at 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11A-BASE64-001",
+        "QSA-11A-BER-001",
+        "QSA-11A-DER-001",
+        "QSA-11A-HEX-001",
+        "QSA-11A-PEM-001",
+        "QSA-11A-REFERENCE-001",
+        "QSA-11A-OID-001",
+        "QSA-11A-OPENSSL-001",
+        "QSA-11A-PUBLIC-BASE64-001",
+        "QSA-11A-PUBLIC-HEX-001",
+        "QSA-11A-DER-FIXTURE-001"
+      ],
+      "record": "Components/Encoding/Results/results.json",
+      "review_status": "full_campaign_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11A-MODEL",
+      "subject_id": "Encoding",
+      "statement": "The finite-domain abstract reference model passed within its enumerated domain; no production-C proof is inferred.",
+      "property": "abstract_model",
+      "scope": "Recorded fixed synthetic/public fixtures and identified model bounds at 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11A-MODEL-001"
+      ],
+      "record": "Components/Encoding/Results/results.json",
+      "review_status": "full_campaign_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11A-CBMC",
+      "subject_id": "Encoding",
+      "statement": "The selected production-C contract was verified under the recorded CBMC bounds and qualified controls.",
+      "property": "bounded_c_contract",
+      "scope": "Recorded fixed synthetic/public fixtures and identified model bounds at 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11A-CBMC-001"
+      ],
+      "record": "Components/Encoding/Results/results.json",
+      "review_status": "full_campaign_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11B-FUNC",
+      "subject_id": "X509",
+      "statement": "The retained native and supplemental fixed-fixture regression groups passed on their recorded configurations.",
+      "property": "functional_reference",
+      "scope": "Recorded fixed synthetic/public fixtures and identified model bounds at 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11B-CORE-001",
+        "QSA-11B-CSR-001",
+        "QSA-11B-PEM-001",
+        "QSA-11B-CRL-001",
+        "QSA-11B-POLICY-001",
+        "QSA-11B-INTEROP-001",
+        "QSA-11B-ENCODING-001",
+        "QSA-11B-PQC-001",
+        "QSA-11B-ECDSA-001",
+        "QSA-11B-SLH-DSA-001",
+        "QSA-11B-ERASE-001",
+        "QSA-11B-CLEANUP-001",
+        "QSA-11B-INITIALIZE-001",
+        "QSA-11B-OWNERSHIP-001",
+        "QSA-11B-DER-LIFECYCLE-001",
+        "QSA-11B-PEM-LIFECYCLE-001",
+        "QSA-11B-SECURE-STORAGE-001"
+      ],
+      "record": "Components/X509/Results/results.json",
+      "review_status": "full_campaign_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11B-MODEL",
+      "subject_id": "X509",
+      "statement": "The finite-domain abstract reference model passed within its enumerated domain; no production-C proof is inferred.",
+      "property": "abstract_model",
+      "scope": "Recorded fixed synthetic/public fixtures and identified model bounds at 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11B-MODEL-001"
+      ],
+      "record": "Components/X509/Results/results.json",
+      "review_status": "full_campaign_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11B-CBMC",
+      "subject_id": "X509",
+      "statement": "The selected production-C contract was verified under the recorded CBMC bounds and qualified controls.",
+      "property": "bounded_c_contract",
+      "scope": "Recorded fixed synthetic/public fixtures and identified model bounds at 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11B-CBMC-001"
+      ],
+      "record": "Components/X509/Results/results.json",
+      "review_status": "full_campaign_acceptance_held"
+    },
+    {
+      "claim_id": "QSA-11B-BINARY",
+      "subject_id": "X509",
+      "statement": "Selected optimized GCC x86-64 routines retain explicit erasure and erase-before-release behavior in the recorded binary inspection.",
+      "property": "selected_binary_inspection",
+      "scope": "Selected GCC release routine inspection only",
+      "evidence_class": "executed",
+      "status": "scoped_result_recorded",
+      "supporting_test_ids": [
+        "QSA-11B-ERASE-001",
+        "QSA-11B-SECURE-STORAGE-001"
+      ],
+      "record": "Components/X509/Results/results.json",
+      "review_status": "whole_implementation_acceptance_held"
     }
   ]
 }

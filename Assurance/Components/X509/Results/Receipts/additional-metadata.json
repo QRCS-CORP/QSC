@@ -1,0 +1,32 @@
+{
+  "run_id": 50154469535,
+  "assurance_commit": "3ed8e27b28d09a484c69eb7a58d2472c0c139d30",
+  "source": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "artifacts": [
+    {
+      "name": "qsa11-fixed-release-50154469535-1",
+      "id": 17163490142,
+      "digest": "sha256:2fd006a6d34ae1c2b2efa4d4c3159f292034ad67a8c3ef3d8a5b41af5b3a9d58"
+    },
+    {
+      "name": "qsa11-fixed-coverage-50154469535-1",
+      "id": 17163305837,
+      "digest": "sha256:792db408d93af0000254c81d126cc3307d01a845ed6703194c1b97d9ba09b632"
+    },
+    {
+      "name": "qsa11-fixed-sanitizer-50154469535-1",
+      "id": 17162414282,
+      "digest": "sha256:b954e8ca4282824c3743155e7ec51f445511be3f1e934643b20d1e3435a5b2f8"
+    },
+    {
+      "name": "qsa11-cbmc-50154469535-1",
+      "id": 17162359581,
+      "digest": "sha256:5936df07b686b78ae829abb77148371f58442b62ab32f3d6da780a1335a0b899"
+    }
+  ],
+  "cleanup_macos": {
+    "id": 17161140402,
+    "name": "qsa11-cleanup-apple-clang-50144277075-2",
+    "digest": "sha256:ddd2b1933abd124e40428344c45fa6787c307cd3e4135d102d57ca8b63528f9b"
+  }
+}

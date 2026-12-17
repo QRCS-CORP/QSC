@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-11B-CLEANUP-001",
+  "subject_id": "X509",
+  "description": "PKCS #12 cleanup",
+  "scope": "Initialized synthetic PKCS #12 bundle cleanup postcondition.",
+  "discipline": "lifecycle",
+  "path_base": "Assurance/",
+  "executions": [
+    {
+      "stage": "cleanup",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "run_id": 50144277075,
+      "artifact_id": 17161140402,
+      "profile": "qsa11-cleanup-apple-clang-50144277075-2",
+      "archive": "Components/X509/Results/Archives/qsa11-cleanup-apple-clang-50144277075-2.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-cleanup-apple-clang-50144277075-2/cleanup.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cleanup",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "run_id": 50144277075,
+      "artifact_id": 17158103037,
+      "profile": "qsa11-cleanup-gcc-linux-50144277075-1",
+      "archive": "Components/X509/Results/Archives/qsa11-cleanup-gcc-linux-50144277075-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-cleanup-gcc-linux-50144277075-1/cleanup.log",
+      "status": "pass"
+    },
+    {
+      "stage": "cleanup",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "assurance_commit": "293abad498ea27d3560059e21a9f3718e3f6453e",
+      "run_id": 50144277075,
+      "artifact_id": 17157128889,
+      "profile": "qsa11-cleanup-msvc-windows-50144277075-1",
+      "archive": "Components/X509/Results/Archives/qsa11-cleanup-msvc-windows-50144277075-1.zip",
+      "receipt": "Components/X509/Results/Receipts/qsa11-cleanup-msvc-windows-50144277075-1/cleanup.log",
+      "status": "pass"
+    }
+  ]
+}

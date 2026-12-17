@@ -3455,6 +3455,152 @@
       "evidence_status": "held",
       "reason": "Dedicated line/branch coverage, static-analysis, fuzz and full design/semantic qualification not established by this campaign.",
       "test_ids": []
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "functional_reference",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "Fixed synthetic/public regression profiles passed; coverage does not imply every API or policy option.",
+      "test_ids": [
+        "QSA-11A-BASE64-001",
+        "QSA-11A-BER-001",
+        "QSA-11A-DER-001",
+        "QSA-11A-HEX-001",
+        "QSA-11A-PEM-001",
+        "QSA-11A-REFERENCE-001",
+        "QSA-11A-OID-001",
+        "QSA-11A-OPENSSL-001",
+        "QSA-11A-PUBLIC-BASE64-001",
+        "QSA-11A-PUBLIC-HEX-001",
+        "QSA-11A-DER-FIXTURE-001"
+      ]
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "memory_instrumentation",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "Recorded Linux ASan/UBSan profiles only.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "coverage",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "Joint and selected-file coverage retained; no merged denominator.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "bounded_cbmc",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "One selected production-C contract; explicit bounds and controls.",
+      "test_ids": [
+        "QSA-11A-CBMC-001"
+      ]
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "fuzz_static_api_inventory",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "Coverage-guided fuzzing, full static assurance and exported-API coverage disposition not established.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "secret_flow_binary_and_design",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "No whole-call timing, binary noninterference or complete design/policy acceptance.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "Encoding",
+      "discipline": "dependency_integration",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "Matching upstream versions, configurations and property acceptance required; TLS is distinct.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "functional_reference",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "Fixed synthetic/public regression profiles passed; coverage does not imply every API or policy option.",
+      "test_ids": [
+        "QSA-11B-CORE-001",
+        "QSA-11B-CSR-001",
+        "QSA-11B-PEM-001",
+        "QSA-11B-CRL-001",
+        "QSA-11B-POLICY-001",
+        "QSA-11B-INTEROP-001",
+        "QSA-11B-ENCODING-001",
+        "QSA-11B-PQC-001",
+        "QSA-11B-ECDSA-001",
+        "QSA-11B-SLH-DSA-001",
+        "QSA-11B-ERASE-001",
+        "QSA-11B-CLEANUP-001",
+        "QSA-11B-INITIALIZE-001",
+        "QSA-11B-OWNERSHIP-001",
+        "QSA-11B-DER-LIFECYCLE-001",
+        "QSA-11B-PEM-LIFECYCLE-001",
+        "QSA-11B-SECURE-STORAGE-001"
+      ]
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "memory_instrumentation",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "Recorded Linux ASan/UBSan profiles only.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "coverage",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "Joint and selected-file coverage retained; no merged denominator.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "bounded_cbmc",
+      "classification": "in_scope",
+      "evidence_status": "scoped_result_recorded",
+      "reason": "One selected production-C contract; explicit bounds and controls.",
+      "test_ids": [
+        "QSA-11B-CBMC-001"
+      ]
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "fuzz_static_api_inventory",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "Coverage-guided fuzzing, full static assurance and exported-API coverage disposition not established.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "secret_flow_binary_and_design",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "No whole-call timing, binary noninterference or complete design/policy acceptance.",
+      "test_ids": []
+    },
+    {
+      "subject_id": "X509",
+      "discipline": "dependency_integration",
+      "classification": "in_scope",
+      "evidence_status": "held",
+      "reason": "Matching upstream versions, configurations and property acceptance required; TLS is distinct.",
+      "test_ids": []
     }
   ]
 }
