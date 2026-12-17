@@ -1,11 +1,6 @@
 name: QSA-10 BINSEC Proof Tool Calibration
 run-name: QSA-10 BINSEC Proof Tool Calibration
 on:
-  push:
-    branches: ['assurance/qsa-10-elliptic-curves']
-    paths:
-      - '.github/workflows/assurance-ecc-proof-calibration.yml'
-      - 'Assurance/Components/ECC-P/Calibration/**'
   workflow_dispatch:
 permissions:
   contents: read

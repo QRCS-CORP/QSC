@@ -1,11 +1,6 @@
 name: QSA-10A and QSA-10B Whole-Call Proof Attempts
 run-name: QSA-10A and QSA-10B Whole-Call Proof Attempts
 on:
-  push:
-    branches: ['assurance/qsa-10-elliptic-curves']
-    paths:
-      - '.github/workflows/assurance-ecc-proof.yml'
-      - 'Assurance/Components/ECC-P/Proof/**'
   workflow_dispatch:
 permissions:
   contents: read

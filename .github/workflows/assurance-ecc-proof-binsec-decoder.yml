@@ -23,6 +23,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Validate aggregate result parser
+        run: python3 Assurance/Components/ECC-P/Calibration/test_binsec_status.py
       - name: Provision bounded relational analyzer
         run: |
           sudo apt-get update -o Acquire::Retries=3
@@ -52,4 +54,3 @@ jobs:
             ${{ runner.temp }}/qsa-proof/
             ${{ runner.temp }}/qsa-calibration/
           if-no-files-found: warn
-

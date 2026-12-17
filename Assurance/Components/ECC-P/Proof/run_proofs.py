@@ -13,6 +13,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from binsec_status import complete_binary_proof
+
 ROOT = Path(__file__).resolve().parents[4]
 SRC = ROOT / "Source/QSC"
 HERE = Path(__file__).resolve().parent
@@ -43,12 +45,11 @@ def result_entry(target,code,log,expired,kind):
     # Strict proof gate: a complete successful solver status, no missing models or unsupported operations.
     incomplete = bool(re.search(r"(?i)(unwinding assertion.*fail|unresolved|no body for|missing function body|unsupported (instruction|operation)|unexplored paths.*[1-9]|incomplete exploration|solver.*unknown|maximum depth reached|exploration cut|execution aborted)",log))
     nonvacuous_cbmc = bool(re.search(r"(?i)0 of [1-9][0-9]* failed",log))
-    nonvacuous_binary = bool(re.search(r"(?i)[1-9][0-9]* visited paths",log)) and bool(re.search(r"(?i)[1-9][0-9]* / [1-9][0-9]* (memory access|control flow) checks pass",log))
     if expired:
         status="resource_limit"
     elif kind=="cbmc" and code==0 and "VERIFICATION SUCCESSFUL" in log and nonvacuous_cbmc and not incomplete:
         status="bounded_proof_completed"
-    elif kind=="binsec" and code==0 and re.search(r"Program status is\s*:\s*secure\b",log,re.I) and nonvacuous_binary and not incomplete:
+    elif kind=="binsec" and complete_binary_proof(code,log) and not incomplete:
         status="bounded_binary_proof_completed"
     elif "VERIFICATION FAILED" in log or re.search(r"Program status is\s*:\s*insecure\b",log,re.I):
         status="review_required_not_proved"

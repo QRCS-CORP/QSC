@@ -9,6 +9,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "Proof"))
+from binsec_status import complete_binary_proof
+
 ROOT=pathlib.Path(__file__).resolve().parents[4]
 OUT=pathlib.Path(sys.argv[1]).resolve()
 OUT.mkdir(parents=True,exist_ok=False)
@@ -56,12 +59,12 @@ log=r.stdout+r.stderr
 # No counterexample data or instruction addresses are necessary to calibrate the tool.
 diagnostic=[]
 for line in log.splitlines():
-    if re.search(r"(?i)(syntax error|unknown option|unrecognized option|solver|unsupported|unhandled|exception|fatal|error|Program status is|visited paths|checks pass|complete)",line):
+    if re.search(r"(?i)(syntax error|unknown option|unrecognized option|solver|unsupported|unhandled|exception|fatal|error|Program status is|visited paths?|checks pass|complete|total paths|pending paths|discontinued paths|failed assertions)",line):
         if not re.search(r"(?i)(secret[12]|insecurity model|counterexample|0x[0-9a-f]{7,})",line):
             diagnostic.append(line[:500])
 safe_log="\n".join(diagnostic)
 (OUT/"control.log").write_text(safe_log+"\n")
-record=dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),binary_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),return_code=r.returncode,complete_proof=bool(r.returncode==0 and re.search(r"Program status is\s*:\s*secure\b",log,re.I) and re.search(r"[1-9][0-9]* visited paths",log) and re.search(r"[1-9][0-9]* / [1-9][0-9]* (memory access|control flow) checks pass",log)),scope="standalone scalar-mask positive control")
+record=dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),binary_sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),return_code=r.returncode,complete_proof=complete_binary_proof(r.returncode,log),scope="standalone scalar-mask positive control")
 (OUT/"results.json").write_text(json.dumps(record,indent=2)+"\n")
 print("CALIBRATION",json.dumps(record),flush=True)
 print(safe_log,flush=True)
