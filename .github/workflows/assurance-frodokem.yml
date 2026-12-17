@@ -1,0 +1,77 @@
+name: QSA-07B FrodoKEM Native Conformance
+run-name: QSA-07B FrodoKEM Native Conformance
+on:
+  push:
+    branches: ['assurance/qsa-07b-frodokem']
+    paths:
+      - '.github/workflows/assurance-frodokem.yml'
+      - 'Assurance/Components/FrodoKEM/Harness/**'
+      - 'Assurance/Components/FrodoKEM/Runners/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    name: '${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {compiler: gcc, backend: scalar, profile: release, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: release, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx512, profile: release, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: release, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: release, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx512, profile: release, os: ubuntu-24.04}
+          - {compiler: gcc, backend: neon, profile: release, os: ubuntu-24.04-arm}
+          - {compiler: apple-clang, backend: neon, profile: release, os: macos-15}
+          - {compiler: msvc, backend: scalar, profile: release, os: windows-2022}
+          - {compiler: msvc, backend: avx2, profile: release, os: windows-2022}
+          - {compiler: gcc, backend: scalar, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: gcc, backend: avx2, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: clang, backend: scalar, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: clang, backend: avx2, profile: sanitizer, os: ubuntu-24.04}
+          - {compiler: gcc, backend: neon, profile: sanitizer, os: ubuntu-24.04-arm}
+          - {compiler: apple-clang, backend: neon, profile: sanitizer, os: macos-15}
+          - {compiler: msvc, backend: scalar, profile: sanitizer, os: windows-2022}
+          - {compiler: msvc, backend: avx2, profile: sanitizer, os: windows-2022}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Linux compilers
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v gcc-14 >/dev/null || ! command -v clang-18 >/dev/null; then
+            sudo apt-get update -o Acquire::Retries=3
+            sudo apt-get install -y gcc-14 clang-18 binutils
+          fi
+      - name: Execute POSIX conformance
+        if: runner.os != 'Windows'
+        run: python3 Assurance/Components/FrodoKEM/Runners/qualify.py '${{ matrix.compiler }}' '${{ matrix.backend }}' '${{ matrix.profile }}' "$RUNNER_TEMP/qsa07b"
+      - name: Execute Windows conformance
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ('${{ matrix.backend }}' -eq 'avx2' -and (!$([System.Runtime.Intrinsics.X86.Avx2]::IsSupported) -or !$([System.Runtime.Intrinsics.X86.Bmi2]::IsSupported))) {
+            throw 'Required AVX2 and BMI2 capabilities are unavailable'
+          }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/FrodoKEM/Runners/qualify.py msvc '${{ matrix.backend }}' '${{ matrix.profile }}' "$env:RUNNER_TEMP/qsa07b"
+          exit $LASTEXITCODE
+      - name: Retain primary conformance evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa07b-${{ matrix.compiler }}-${{ matrix.backend }}-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa07b/
+          if-no-files-found: warn
