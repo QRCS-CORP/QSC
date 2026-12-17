@@ -74,6 +74,10 @@ def collect_coverage(build):
     source_name = re.compile(r"(asn1|encoding|oid|x509[^/]*)\.c")
     totals = {"line_covered": 0, "line_total": 0, "branch_covered": 0, "branch_total": 0}
     recorded = set()
+    expected = {
+        source.name for source in (ROOT / "Source" / "QSC").glob("*.c")
+        if source_name.fullmatch(source.name)
+    }
     notes = sorted(
         note for note in build.rglob("*.gcno")
         if "qsc.dir" in note.parts and source_name.fullmatch(note.name.removesuffix(".gcno"))
@@ -106,7 +110,7 @@ def collect_coverage(build):
                     for branch in line.get("branches", []):
                         totals["branch_total"] += 1
                         totals["branch_covered"] += int(branch["count"] > 0)
-    if not {"asn1.c", "encoding.c", "oid.c", "x509.c"}.issubset(recorded):
+    if not expected or recorded != expected:
         return {"status": "incomplete_source_inventory"}
     return {**totals, "source_files": len(recorded)}
 
