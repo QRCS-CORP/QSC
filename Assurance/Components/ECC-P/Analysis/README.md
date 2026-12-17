@@ -1,0 +1,31 @@
+# QSA-10A / QSA-10B extended implementation assessment
+
+[Prime-field component](../README.md) · [Edwards and Montgomery component](../../ECC-Edwards/README.md) · [Result register](../Results/results.json) · [Primary evidence](../Results/artifacts.json)
+
+## Scoped implementation evidence
+
+The evaluated production revision is `edaab8bed402a08d1c2716492545553abf59afb0`. The native results establish reference correspondence and scoped regression across 18 hosted native and instrumented configurations. The source-pinned Z3 models establish 13 manually translated source-derived contracts and five abstract field range/congruence obligations under the specified assumptions. They are not an automatic proof of the compiled implementation. CBMC 6.10.0 discharged four scalar-mask helper/control obligations; these represent two distinct helper contracts tested by two methods. Complete-call obligations used actual source, symbolic synthetic inputs, bounded public sizes, pointer, bounds and arithmetic checks, explicit unwinding assertions and a 90-second cap. All 25 reached the resource limit; no whole-call C-model proof is asserted.
+
+The timing campaign registered 220 hosted screens across 11 configurations, each using 512 balanced synthetic fixture pairs and an absolute Welch t threshold of 4.5. No threshold crossing was recorded. This evidence is specific to the recorded operations and virtualized host conditions. Fourteen standalone fixed-control-and-address binary helper screens passed; four unsupported configurations were not executed. The separate local campaign retained 60 timing screens and six standalone binary helper screens. No threshold non-detection or standalone helper result constitutes a complete constant-time proof.
+
+## Corrected BINSEC execution
+
+The original full-call relational attempt had an unavailable x86-64 decoder. The subsequent decoder-enabled workflow reached the bounded positive control but its output parser rejected the report due to the path-count format. The final version-qualified parser accepts singular/plural path counts, requires reconciled exploration counts, no pending/discontinued paths, nonvacuous consistent checks and a complete secure status. Thirteen parser regressions passed in each of three hosted jobs, and three standalone bounded positive-control proofs completed.
+
+| Final corrected relational campaign | Count |
+|---|---:|
+| Successful workflow executions | 3 |
+| Bounded positive controls completed | 3 |
+| Whole-call attempts | 60 |
+| Whole-call proofs completed | 0 |
+| Not proved or tool incomplete | 38 |
+| Review required, not proved | 15 |
+| Resource limit | 7 |
+
+An aggregate review-required disposition is not evidence of exploitability. These outcomes identify incomplete proof acceptance, not established defects. Diagnostic or individual secret-input trace data is not part of the public publication. The original execution instructions, statuses and evidence digests are retained by the campaign. A successful workflow status denotes execution and evidence retention.
+
+## Design and inherited acceptance
+
+P-256/P-384/P-521 ECDH and ECDSA employ their standardized domain parameters and interfaces. X25519/X448 and Ed25519/Ed448 implement their respective standardized Montgomery and Edwards interfaces. The design basis comprises the applicable NIST elliptic curve and signature standards, RFC 7748 and RFC 8032; implementation conformance does not replace mathematical security assumptions or a composition argument. Whole-call binary verification, remaining source-level property proofs, source coverage, dedicated static and fuzz analysis, full semantic review, and exact matching upstream SHA-2, SHAKE, randomness and utility acceptance are held.
+
+Reproduction records remain pinned in the [qualification workflow](https://github.com/QRCS-CORP/QSC/blob/f8fc36b0568f532c33b5e67fc1ac9de8a0a5d94e/.github/workflows/assurance-ecc.yml), [analysis workflow](https://github.com/QRCS-CORP/QSC/blob/aeebd6f3b1510dc0411a4c14d0ba5ce770bca725/.github/workflows/assurance-ecc-analysis.yml) and original GitHub Actions runs in the [test index](../Results/README.md).

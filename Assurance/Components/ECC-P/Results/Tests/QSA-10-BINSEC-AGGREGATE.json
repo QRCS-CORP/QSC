@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-10-BINSEC-AGGREGATE",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "artifact_register": "../artifacts.json",
+  "discipline": "relational_binary_verification",
+  "scope": "60 bounded whole-call attempts across three x64 arithmetic profiles; aggregate disposition, no diagnostic or trace material",
+  "result": {
+    "positive_controls_completed": 3,
+    "whole_call_attempts": 60,
+    "whole_call_proofs_completed": 0,
+    "not_proved_or_tool_incomplete": 38,
+    "review_required_not_proved": 15,
+    "resource_limit": 7
+  },
+  "run": 49986589073
+}

@@ -453,6 +453,62 @@
       "condition": "Matching source, configuration and relevant binary/model assumptions; inherited acceptance held.",
       "status": "held",
       "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf"
+    },
+    {
+      "subject": "ECC-P",
+      "upstream": "SHA2",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-P",
+      "upstream": "Entropy",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-P",
+      "upstream": "Utilities",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "SHA3",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "SHA2",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "Entropy",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
+    },
+    {
+      "subject": "ECC-Edwards",
+      "upstream": "Utilities",
+      "property": "Applicable maintained cryptographic or foundational service contracts",
+      "condition": "Matching source, native configuration and model assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0"
     }
   ],
   "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",

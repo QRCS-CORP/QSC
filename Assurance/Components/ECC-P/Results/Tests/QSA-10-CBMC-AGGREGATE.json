@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "test_id": "QSA-10-CBMC-AGGREGATE",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "artifact_register": "../artifacts.json",
+  "discipline": "bounded_cbmc",
+  "scope": "actual-source fixed public inputs; resource limit 90 s per whole-call obligation; separate helper controls",
+  "result": {
+    "bounded_scalar_helper_proof_completions": 4,
+    "whole_call_resource_limit": 25,
+    "whole_call_proofs_completed": 0
+  },
+  "run": 49982946532
+}
