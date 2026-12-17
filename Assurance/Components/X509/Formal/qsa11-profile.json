@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "component": "QSA-11A/B",
+  "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+  "compiler": "gcc-14",
+  "sources": [
+    "encoding.c",
+    "memutils.c",
+    "intutils.c",
+    "donna128.c"
+  ]
+}

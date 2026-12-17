@@ -1,0 +1,128 @@
+name: QSA-11 additional fixed regression and bounded contracts
+on:
+  push:
+    branches: ['assurance/qsa-11-encoding-x509']
+    paths:
+      - '.github/workflows/assurance-qsa11-additional.yml'
+      - 'Assurance/Components/X509/Harness/QSA11Additional/**'
+      - 'Assurance/Components/X509/Formal/qsa11-*'
+permissions:
+  contents: read
+jobs:
+  fixed:
+    name: fixed-${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { profile: release, type: Release, flags: '' }
+          - { profile: sanitizer, type: Debug, flags: '-fsanitize=address,undefined -fno-omit-frame-pointer' }
+          - { profile: coverage, type: Debug, flags: '--coverage -O0 -g' }
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm source identity
+        run: git diff --exit-code 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef HEAD -- Source CMakeLists.txt
+      - name: Execute fixed public-data and cleanup regressions
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/qsa11-additional"
+          cmake -S Assurance/Components/X509/Harness/QSA11Additional -B "$RUNNER_TEMP/qsa11-build" -DCMAKE_BUILD_TYPE=${{ matrix.type }} -DCMAKE_C_COMPILER=gcc -DCMAKE_C_FLAGS="${{ matrix.flags }}" -DCMAKE_EXE_LINKER_FLAGS="${{ matrix.flags }}"
+          cmake --build "$RUNNER_TEMP/qsa11-build" --config ${{ matrix.type }} --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/qsa11-build" --output-on-failure --verbose | tee "$RUNNER_TEMP/qsa11-additional/test.log"
+          gcc --version > "$RUNNER_TEMP/qsa11-additional/compiler.txt"
+          sha256sum "$RUNNER_TEMP/qsa11-build/qsa11_additional" > "$RUNNER_TEMP/qsa11-additional/binary.sha256"
+      - name: Record aggregate coverage on selected modules
+        if: matrix.profile == 'coverage'
+        shell: bash
+        run: |
+          find "$RUNNER_TEMP/qsa11-build" -name '*.gcno' | grep -E '/(encoding|x509key|memutils)\.c\.gcno
+        if: matrix.profile == 'release'
+        run: |
+          objdump --version > "$RUNNER_TEMP/qsa11-additional/objdump-version.txt"
+          objdump -d --disassemble=qsc_memutils_secure_erase "$RUNNER_TEMP/qsa11-build/qsa11_additional" > "$RUNNER_TEMP/qsa11-additional/erase-disassembly.txt"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa11-fixed-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa11-additional/
+          if-no-files-found: error
+  cbmc:
+    name: bounded-source-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm source identity
+        run: git diff --exit-code 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef HEAD -- Source CMakeLists.txt
+      - name: Provision pinned CBMC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14
+          mkdir -p "$RUNNER_TEMP/qsa-gcc"
+          ln -s "$(command -v gcc-14)" "$RUNNER_TEMP/qsa-gcc/gcc"
+          echo "$RUNNER_TEMP/qsa-gcc" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          mkdir -p "$RUNNER_TEMP/qsa11-tools"
+          cbmc --version > "$RUNNER_TEMP/qsa11-tools/version.txt"
+      - name: Verify selected source contracts
+        run: python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/X509/Formal/qsa11-cbmc.json cbmc "$RUNNER_TEMP/qsa11-cbmc" default
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa11-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa11-cbmc/
+            ${{ runner.temp }}/qsa11-tools/
+          if-no-files-found: error
+ | while IFS= read -r note; do gcov -b -n "$note"; done > "$RUNNER_TEMP/qsa11-additional/coverage.txt"
+      - name: Capture scoped optimized erase disassembly
+        if: matrix.profile == 'release'
+        run: |
+          objdump --version > "$RUNNER_TEMP/qsa11-additional/objdump-version.txt"
+          objdump -d --disassemble=qsc_memutils_secure_erase "$RUNNER_TEMP/qsa11-build/qsa11_additional" > "$RUNNER_TEMP/qsa11-additional/erase-disassembly.txt"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa11-fixed-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa11-additional/
+          if-no-files-found: error
+  cbmc:
+    name: bounded-source-contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm source identity
+        run: git diff --exit-code 71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef HEAD -- Source CMakeLists.txt
+      - name: Provision pinned CBMC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14
+          curl --fail --location --retry 3 --output "$RUNNER_TEMP/cbmc.deb" https://github.com/diffblue/cbmc/releases/download/cbmc-6.8.0/ubuntu-24.04-cbmc-6.8.0-Linux.deb
+          echo "5c38bc8da449566b6ad1c8275b2f8119b86dfb7a965cb8a0505a0b4688647eb0  $RUNNER_TEMP/cbmc.deb" | sha256sum -c
+          sudo apt-get install -y "$RUNNER_TEMP/cbmc.deb"
+          mkdir -p "$RUNNER_TEMP/qsa11-tools"
+          cbmc --version > "$RUNNER_TEMP/qsa11-tools/version.txt"
+      - name: Verify selected source contracts
+        run: python3 Assurance/Components/CSX/Runners/binsec.py Assurance/Components/X509/Formal/qsa11-cbmc.json cbmc "$RUNNER_TEMP/qsa11-cbmc" default
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: qsa11-cbmc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qsa11-cbmc/
+            ${{ runner.temp }}/qsa11-tools/
+          if-no-files-found: error

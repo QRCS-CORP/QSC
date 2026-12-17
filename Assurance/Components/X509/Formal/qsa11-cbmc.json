@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "component": "QSA-11A/B",
+  "profile": "Assurance/Components/X509/Formal/qsa11-profile.json",
+  "cbmc": {
+    "version": "6.8.0",
+    "harness": "Assurance/Components/X509/Formal/qsa11-contract.c",
+    "unwind": 12,
+    "verification_scope": "Actual QSC C, public Base64 length 0..64 and allocated 8-byte storage erasure",
+    "tests": [
+      [
+        "QSA-11-CBMC-CONTROL-001",
+        "qsa_cbmc_positive",
+        "counterexample"
+      ],
+      [
+        "QSA-11-CBMC-CONTROL-002",
+        "qsa_cbmc_negative",
+        "verified"
+      ],
+      [
+        "QSA-11A-CBMC-001",
+        "qsa_cbmc_base64_size",
+        "verified"
+      ],
+      [
+        "QSA-11B-CBMC-001",
+        "qsa_cbmc_erase",
+        "verified"
+      ]
+    ],
+    "required_properties": {
+      "qsa_cbmc_base64_size": [
+        "public encoded length"
+      ],
+      "qsa_cbmc_erase": [
+        "explicit storage cleared"
+      ]
+    }
+  }
+}
