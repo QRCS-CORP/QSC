@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-07B",
+  "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+  "assurance_commit": "f295ee0dce36a2c336673f4f4149ae2ef2aee210",
+  "run_id": 49940506409,
+  "artifacts": [
+    {
+      "id": 17065920708,
+      "name": "qsa07b-gcc-avx512-release-49940506409-2",
+      "size_in_bytes": 952165,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17065920708",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17065920708/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:27:13Z",
+      "expires_at": "2027-03-17T00:26:13Z",
+      "updated_at": "2026-12-17T00:27:13Z",
+      "digest": "sha256:e26512d64ac1c5b25742c3c429af949cf6b24d62651040d18e854c8bbb1f8ae5",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17065870227,
+      "name": "qsa07b-apple-clang-neon-sanitizer-49940506409-1",
+      "size_in_bytes": 385631,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17065870227",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17065870227/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:24:51Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:24:51Z",
+      "digest": "sha256:5ffcabfaa8441a03e9fda1cdac6f00274462f29d34f5c2a488fd776560ab443e",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17065066314,
+      "name": "qsa07b-msvc-scalar-release-49940506409-1",
+      "size_in_bytes": 774761,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17065066314",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17065066314/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:49Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:49Z",
+      "digest": "sha256:1b65bbba3665ce1e00acdffed8872979f80ac59d4ba18283020915415cc8f005",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064982265,
+      "name": "qsa07b-apple-clang-neon-release-49940506409-1",
+      "size_in_bytes": 243945,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064982265",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064982265/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:20Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:20Z",
+      "digest": "sha256:383255bf487bcdf16ea727da3e5ca11da5d7882615a93d3ded01306160bd57cd",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064953987,
+      "name": "qsa07b-clang-avx2-sanitizer-49940506409-1",
+      "size_in_bytes": 2173485,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064953987",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064953987/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:16Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:16Z",
+      "digest": "sha256:654198799d59d469ca0877778d3de569285ffbf461c5bf0a35ddc6f54bcd1495",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064567695,
+      "name": "qsa07b-msvc-avx2-sanitizer-49940506409-1",
+      "size_in_bytes": 4250995,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064567695",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064567695/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:24:00Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:24:00Z",
+      "digest": "sha256:51431ce3d201bf2a91012ee414f7dde82e1a8f1259b35c69f0e9ac5ba00b9493",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064484171,
+      "name": "qsa07b-clang-avx2-release-49940506409-1",
+      "size_in_bytes": 586608,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064484171",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064484171/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:38Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:38Z",
+      "digest": "sha256:ec0f1c25c0f8c36994af7f52030d9bd3a759b5fe324d7ee119b6a2ede8422fe3",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064457925,
+      "name": "qsa07b-gcc-neon-sanitizer-49940506409-1",
+      "size_in_bytes": 1248335,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064457925",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064457925/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:43Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:43Z",
+      "digest": "sha256:881342b0d14e6bb2435217e37d9472be81433976611f85c31ad69fbd70e9b2d4",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064442639,
+      "name": "qsa07b-clang-scalar-release-49940506409-1",
+      "size_in_bytes": 540778,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064442639",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064442639/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:29Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:29Z",
+      "digest": "sha256:52a3891ca1cad36b7e496a42ba8ca68302ca5bf0c27cd937309a473273a2bd40",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064414831,
+      "name": "qsa07b-gcc-avx2-sanitizer-49940506409-1",
+      "size_in_bytes": 1558138,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064414831",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064414831/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:28Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:28Z",
+      "digest": "sha256:0db01c8a05963d1d28b7e11130ea765e7f981237a71e60fba879395d36c8980b",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064384256,
+      "name": "qsa07b-gcc-avx512-release-49940506409-1",
+      "size_in_bytes": 19293,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064384256",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064384256/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:13Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:13Z",
+      "digest": "sha256:8fd3688a07d5b3bd38465a032a4fea3c047ddddf951e465ac226ac8d42496f21",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064339418,
+      "name": "qsa07b-gcc-scalar-sanitizer-49940506409-1",
+      "size_in_bytes": 1206243,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064339418",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064339418/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:32Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:32Z",
+      "digest": "sha256:bafb554b3182942c4c46a6184bca5910253c6e916678f266653cf0f5e2b39fe1",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064114052,
+      "name": "qsa07b-clang-avx512-release-49940506409-2",
+      "size_in_bytes": 630651,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064114052",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064114052/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:27:38Z",
+      "expires_at": "2027-03-17T00:26:13Z",
+      "updated_at": "2026-12-17T00:27:38Z",
+      "digest": "sha256:bd4d739818b460a7e80c232c72a5e8b8c074fca122103f3b5b15b9cb0dfd2810",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064098711,
+      "name": "qsa07b-msvc-scalar-sanitizer-49940506409-1",
+      "size_in_bytes": 4213862,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064098711",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064098711/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:40Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:40Z",
+      "digest": "sha256:2a27add0b64b18271710a000b3a50e13d0f629a6a2b6f43cf531cd6b15355eed",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17064078602,
+      "name": "qsa07b-msvc-avx2-release-49940506409-1",
+      "size_in_bytes": 773921,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064078602",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17064078602/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:05Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:05Z",
+      "digest": "sha256:3960c4aaa1a3ed0ab1293599b1299bac01a978c7f8eaf6847cd6d23d22f770f0",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17063838320,
+      "name": "qsa07b-clang-scalar-sanitizer-49940506409-1",
+      "size_in_bytes": 2083042,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063838320",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063838320/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:23Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:23Z",
+      "digest": "sha256:b4f5a56a5e4b3eb71fd784640eaac73e8c0dce80e308cd8434398fe3386d5848",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17063493898,
+      "name": "qsa07b-gcc-neon-release-49940506409-1",
+      "size_in_bytes": 693275,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063493898",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063493898/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:23:33Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:23:33Z",
+      "digest": "sha256:bde558b0ddd3e9194a0d33d7eb6cc8ffa2b53844ed90dcc1b29f11d02cbec0eb",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17063364740,
+      "name": "qsa07b-clang-avx512-release-49940506409-1",
+      "size_in_bytes": 19294,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063364740",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063364740/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:13Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:13Z",
+      "digest": "sha256:8cfaecef157f1038f57dcdeaf68925a7143d74a88cbf49b3da33e7ba37c939f3",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17063134376,
+      "name": "qsa07b-gcc-avx2-release-49940506409-1",
+      "size_in_bytes": 875494,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063134376",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063134376/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:27Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:27Z",
+      "digest": "sha256:d137a230ae60da9abb53365628d6123f4e146e2a5600aab765f3719b228af859",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    },
+    {
+      "id": 17063094342,
+      "name": "qsa07b-gcc-scalar-release-49940506409-1",
+      "size_in_bytes": 738855,
+      "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063094342",
+      "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17063094342/zip",
+      "expired": false,
+      "created_at": "2026-12-17T00:22:29Z",
+      "expires_at": "2027-03-17T00:21:21Z",
+      "updated_at": "2026-12-17T00:22:29Z",
+      "digest": "sha256:77d8db185cb8b7b90f82fc9bc90f8b2ded4ff133cac5b73073de17d6ab5161c4",
+      "workflow_run": {
+        "id": 49940506409,
+        "repository_id": 116304546,
+        "head_repository_id": 116304546,
+        "head_branch": "assurance/qsa-07b-frodokem",
+        "head_sha": "f295ee0dce36a2c336673f4f4149ae2ef2aee210"
+      }
+    }
+  ]
+}
