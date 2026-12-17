@@ -1,0 +1,96 @@
+name: QSA-10A and QSA-10B Bounded ECC Analysis
+run-name: QSA-10A and QSA-10B Bounded ECC Analysis
+on:
+  push:
+    branches: ['assurance/qsa-10-elliptic-curves']
+    paths:
+      - '.github/workflows/assurance-ecc-analysis.yml'
+      - 'Assurance/Components/ECC-P/Runners/formal_ecc.py'
+      - 'Assurance/Components/ECC-P/Runners/timing_ecc.py'
+      - 'Assurance/Components/ECC-P/Harness/timing_ecc.c'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install bounded SMT solver
+        run: |
+          if ! ldconfig -p | grep -q 'libz3.so'; then
+            sudo apt-get update -o Acquire::Retries=3
+            sudo apt-get install -y libz3-4
+          fi
+      - name: Execute bounded ECC contracts
+        run: |
+          git diff --exit-code edaab8bed402a08d1c2716492545553abf59afb0 HEAD -- Source CMakeLists.txt cmake
+          python3 Assurance/Components/ECC-P/Runners/formal_ecc.py "$RUNNER_TEMP/qsa10form"
+      - name: Retain proof models and solver outcomes
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa10-formal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa10form/
+          if-no-files-found: error
+  timing:
+    name: '${{ matrix.compiler }}-${{ matrix.arch }}-${{ matrix.backend }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        include:
+          - {compiler: gcc, arch: x64, backend: native, os: ubuntu-24.04}
+          - {compiler: gcc, arch: x64, backend: portable, os: ubuntu-24.04}
+          - {compiler: gcc, arch: x64, backend: accelerated, os: ubuntu-24.04}
+          - {compiler: clang, arch: x64, backend: native, os: ubuntu-24.04}
+          - {compiler: clang, arch: x64, backend: portable, os: ubuntu-24.04}
+          - {compiler: clang, arch: x64, backend: accelerated, os: ubuntu-24.04}
+          - {compiler: msvc, arch: x64, backend: native, os: windows-2022}
+          - {compiler: msvc, arch: x64, backend: portable, os: windows-2022}
+          - {compiler: msvc, arch: x64, backend: accelerated, os: windows-2022}
+          - {compiler: gcc, arch: arm64, backend: native, os: ubuntu-24.04-arm}
+          - {compiler: apple-clang, arch: arm64, backend: native, os: macos-15}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Provision Linux compilers
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v gcc-14 >/dev/null || ! command -v clang-18 >/dev/null; then
+            sudo apt-get update -o Acquire::Retries=3
+            sudo apt-get install -y gcc-14 clang-18 binutils
+          fi
+      - name: Execute synthetic POSIX screening
+        if: runner.os != 'Windows'
+        run: python3 Assurance/Components/ECC-P/Runners/timing_ecc.py '${{ matrix.compiler }}' '${{ matrix.backend }}' "$RUNNER_TEMP/qsa10analysis"
+      - name: Execute synthetic Windows screening
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ('${{ matrix.backend }}' -eq 'accelerated' -and (!$([System.Runtime.Intrinsics.X86.Avx2]::IsSupported) -or !$([System.Runtime.Intrinsics.X86.Bmi2]::IsSupported) -or !$([System.Runtime.Intrinsics.X86.Pclmulqdq]::IsSupported))) {
+            throw 'Required AVX2, PCLMUL and BMI2 capabilities are unavailable'
+          }
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC installation not found' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          python Assurance/Components/ECC-P/Runners/timing_ecc.py msvc '${{ matrix.backend }}' "$env:RUNNER_TEMP/qsa10analysis"
+          exit $LASTEXITCODE
+      - name: Retain bounded screening evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qsa10-analysis-${{ matrix.compiler }}-${{ matrix.arch }}-${{ matrix.backend }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa10analysis/
+          if-no-files-found: error
