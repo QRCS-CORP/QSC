@@ -53,7 +53,7 @@
  * \brief QSA-07B functional conformance using the existing FrodoKEM KAT corpus.
  * \details Public deterministic fixture seeds only. Sequential, process-local tests.
  */
-#include "frodo_test.c"
+#include "frodo_kat.inc"
 #include <time.h>
 
 #if defined(QSA_EXPECT_AVX512) && !defined(QSC_FRODO_AVX512_ENABLED)
@@ -114,7 +114,7 @@ int main(void)
 #endif
 	printf("Configured generic profile: %s\n", QSC_FRODO_ALGNAME);
 	start = clock();
-	if (!qsa_report("QSA-FRODO-GENERIC-KAT-001", frodo_generic_test(), start))
+	if (!qsa_report("QSA-FRODO-GENERIC-KAT-001", frodo_test_kat(&frodo_generic_profile, 1U), start))
 	{
 		status = false;
 	}

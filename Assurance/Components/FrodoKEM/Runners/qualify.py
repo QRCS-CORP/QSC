@@ -65,6 +65,18 @@ def main():
         run(["git", "-C", ROOT, "diff", "--exit-code", BASE, "HEAD", "--", "Source", "CMakeLists.txt", "cmake"], "protected-source")
         record["source_sha256"] = {str(p.relative_to(ROOT)): sha(p) for p in
                                    [harness, Path(__file__), *source, TEST / "frodo_test.c", *sorted(SRC.glob("frodo*.h"))]}
+        # Retain the original, source-pinned KAT definitions and helpers only.
+        # Do not depend on link-time removal of unrelated QSCTest entry points.
+        fixture_text = (TEST / "frodo_test.c").read_text(encoding="utf-8")
+        boundary = r"/*! \brief Verify a modified ciphertext produces exactly SHAKE(ct || s)."
+        if fixture_text.count(boundary) != 1:
+            raise RuntimeError("Pinned KAT source boundary not found uniquely")
+        fixture_prefix = fixture_text.split(boundary, 1)[0]
+        if "static bool frodo_test_kat(" not in fixture_prefix or "static bool frodo_test_concurrent(" in fixture_prefix:
+            raise RuntimeError("Unexpected KAT source slice")
+        kat_include = out / "frodo_kat.inc"
+        kat_include.write_text(fixture_prefix, encoding="utf-8")
+        record["kat_include_sha256"] = sha(kat_include)
         if linux:
             cpu = Path("/proc/cpuinfo").read_text()
             (out / "cpuinfo.log").write_text(cpu)
@@ -81,7 +93,7 @@ def main():
         os.environ["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
         if win:
             flags = [cc, "/nologo", "/std:c11", "/O2", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS", "/Gy",
-                     "/I" + str(SRC), "/I" + str(TEST)]
+                     "/I" + str(SRC), "/I" + str(TEST), "/I" + str(out)]
             if backend == "avx2":
                 flags += ["/arch:AVX2"]
             if profile == "sanitizer":
@@ -89,7 +101,7 @@ def main():
             linker = ["/link", "/INCREMENTAL:NO", "/OPT:REF", "Bcrypt.lib", "Advapi32.lib"]
         else:
             flags = [cc, "-std=gnu11", "-O2", "-g", "-DNDEBUG", "-ffunction-sections", "-fdata-sections",
-                     "-I" + str(SRC), "-I" + str(TEST), *FLAGS[backend]]
+                     "-I" + str(SRC), "-I" + str(TEST), "-I" + str(out), *FLAGS[backend]]
             linker = ["-pthread", "-lm", "-Wl,--gc-sections", "-ldl"] if linux else ["-pthread", "-lm", "-Wl,-dead_strip"]
             if profile == "sanitizer":
                 flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
