@@ -1,12 +1,12 @@
 # QSA-08A test and primary evidence index
 
-**ML-DSA | Publication revision 1.0 (QSA-PUB-02) | Scoped evidence integrated; final acceptance held**
+**ML-DSA | Publication revision 1.1 (QSA-PUB-02) | Scoped evidence integrated; final acceptance held**
 
 [Component report](../README.md) · [Results register](results.json) · [Claims](claims.json) · [Applicability](applicability.json) · [Dependencies](dependency-map.json) · [Archive register](artifacts.json) · [Manifest](../SHA256SUMS)
 
 ## 1. Reading the evidence
 
-This index describes all 32 stable test IDs and 1,000 recorded observations. The linked JSON is authoritative; this presentation does not change raw statuses or select new evidence. A test ID denotes a group, not a unique test vector. Positive controls are expected to produce a detection or counterexample; their qualified outcomes are not product failures. Disassembly retention and source coverage are recorded evidence, not proofs.
+This index describes all 32 stable test IDs and 1,000 recorded observations. The linked JSON is authoritative; this presentation does not change raw statuses or select new evidence. A test ID denotes a group, not a unique test vector. Synthetic test-harness controls qualify the measurement and verification procedures through expected detections, counterexamples and baseline outcomes. Production operations are evaluated separately.
 
 For machine traversal: open [claims.json](claims.json), follow supporting_test_ids via test_index in [results.json](results.json), then the observation primary_evidence.archive and primary_evidence.member. Paths in JSON are relative to Assurance/. Match provenance.artifact_id to the archives array in [artifacts.json](artifacts.json); match the exact member path to members[].path and its SHA-256. The archive register also provides original workflow artifact URLs and digests. The execution records linked below provide commands, profile, source hashes and binary hashes when extracted.
 
@@ -33,17 +33,17 @@ The observed totals below are derived from the individual records. Functional gr
 | [QSA-MLDSA-87-PERF-001](Tests/QSA-MLDSA-87-PERF-001.json) | Measure key generation, signing and verification over 128 repetitions each per backend. | All 384 operations complete | 768 operations / 2 groups | 2 | EXECUTION_SUCCESS |
 | [QSA-MLDSA-BINARY-001](Tests/QSA-MLDSA-BINARY-001.json) | Retain release binary disassembly for subsequent semantic review. | Eight disassemblies per release profile | 10 profiles; 80 listed disassembly members | 10 | REVIEW_PENDING |
 | [QSA-MLDSA-BINSEC-001](Tests/QSA-MLDSA-BINSEC-001.json) | Relational check of selected scalar eta codec under recorded model and bounds. | Secure classification within model | Tool: secure; exit 0 | 1 | SCOPED_VERIFIED |
-| [QSA-MLDSA-BINSEC-CONTROL-001](Tests/QSA-MLDSA-BINSEC-CONTROL-001.json) | Positive relational control validates detection capability. | Insecure classification | Tool: insecure; exit 0 | 1 | CONTROL_QUALIFIED |
-| [QSA-MLDSA-BINSEC-CONTROL-002](Tests/QSA-MLDSA-BINSEC-CONTROL-002.json) | Negative relational control validates baseline. | Secure classification | Tool: secure; exit 0 | 1 | CONTROL_QUALIFIED |
+| [QSA-MLDSA-BINSEC-CONTROL-001](Tests/QSA-MLDSA-BINSEC-CONTROL-001.json) | Synthetic positive relational control validates detection capability. | Insecure classification | Tool: insecure; exit 0 | 1 | CONTROL_QUALIFIED |
+| [QSA-MLDSA-BINSEC-CONTROL-002](Tests/QSA-MLDSA-BINSEC-CONTROL-002.json) | Synthetic negative relational control validates baseline. | Secure classification | Tool: secure; exit 0 | 1 | CONTROL_QUALIFIED |
 | [QSA-MLDSA-CBMC-001](Tests/QSA-MLDSA-CBMC-001.json) | Bounded eta coefficient roundtrip contract. | All model properties successful | 7,658/7,658 successful; 0 failed; 0 other; exit 0 | 1 | SCOPED_VERIFIED |
 | [QSA-MLDSA-CBMC-002](Tests/QSA-MLDSA-CBMC-002.json) | Bounded t1 coefficient roundtrip contract. | All model properties successful | 7,658/7,658 successful; 0 failed; 0 other; exit 0 | 1 | SCOPED_VERIFIED |
-| [QSA-MLDSA-CBMC-CONTROL-001](Tests/QSA-MLDSA-CBMC-CONTROL-001.json) | Positive bounded-check control validates counterexample detection. | Expected counterexample | 7,657/7,658 successful; 1 failed; 0 other; exit 10 | 1 | CONTROL_QUALIFIED |
-| [QSA-MLDSA-CBMC-CONTROL-002](Tests/QSA-MLDSA-CBMC-CONTROL-002.json) | Negative bounded-check control validates successful proof outcome. | All model properties successful | 7,658/7,658 successful; 0 failed; 0 other; exit 0 | 1 | CONTROL_QUALIFIED |
+| [QSA-MLDSA-CBMC-CONTROL-001](Tests/QSA-MLDSA-CBMC-CONTROL-001.json) | Synthetic positive bounded-check control validates counterexample detection. | Expected counterexample | 7,657/7,658 successful; 1 failed; 0 other; exit 10 | 1 | CONTROL_QUALIFIED |
+| [QSA-MLDSA-CBMC-CONTROL-002](Tests/QSA-MLDSA-CBMC-CONTROL-002.json) | Synthetic negative bounded-check control validates successful proof outcome. | All model properties successful | 7,658/7,658 successful; 0 failed; 0 other; exit 0 | 1 | CONTROL_QUALIFIED |
 | [QSA-MLDSA-COVERAGE-001](Tests/QSA-MLDSA-COVERAGE-001.json) | Record union of executable scalar source-line identities. | Coverage data retained; no threshold claimed | 48 source coverage members; 6 modules | 1 | RECORDED |
 | [QSA-MLDSA-CT-001](Tests/QSA-MLDSA-CT-001.json) | Statistical timing screen for eta packing. | No difference detected under configured criteria | clang: abs(t)=2.110, n=1,049,769; gcc: abs(t)=2.103, n=1,049,769 | 2 | NO_DIFFERENCE_DETECTED |
 | [QSA-MLDSA-CT-002](Tests/QSA-MLDSA-CT-002.json) | Statistical timing screen for eta roundtrip. | No difference detected under configured criteria | clang: abs(t)=2.040, n=1,049,769; gcc: abs(t)=1.372, n=1,049,769 | 2 | NO_DIFFERENCE_DETECTED |
-| [QSA-MLDSA-CT-CONTROL-001](Tests/QSA-MLDSA-CT-CONTROL-001.json) | Positive timing control checks detection sensitivity. | Difference detected | clang: abs(t)=86.982, n=49,989; gcc: abs(t)=464.358, n=49,989 | 2 | CONTROL_QUALIFIED |
-| [QSA-MLDSA-CT-CONTROL-002](Tests/QSA-MLDSA-CT-CONTROL-002.json) | Negative timing control checks baseline. | No difference detected | clang: abs(t)=1.890, n=1,049,769; gcc: abs(t)=2.276, n=1,049,769 | 2 | CONTROL_QUALIFIED |
+| [QSA-MLDSA-CT-CONTROL-001](Tests/QSA-MLDSA-CT-CONTROL-001.json) | Synthetic positive timing control checks detection sensitivity. | Difference detected | clang: abs(t)=86.982, n=49,989; gcc: abs(t)=464.358, n=49,989 | 2 | CONTROL_QUALIFIED |
+| [QSA-MLDSA-CT-CONTROL-002](Tests/QSA-MLDSA-CT-CONTROL-002.json) | Synthetic negative timing control checks baseline. | No difference detected | clang: abs(t)=1.890, n=1,049,769; gcc: abs(t)=2.276, n=1,049,769 | 2 | CONTROL_QUALIFIED |
 | [QSA-MLDSA-FUZZ-001](Tests/QSA-MLDSA-FUZZ-001.json) | Public-fixture fuzz harness, scalar and AVX2. | Complete scheduled invocations without reported failure | 20,000 invocations / 2 observations | 2 | PASS |
 | [QSA-MLDSA-PREFLIGHT-001](Tests/QSA-MLDSA-PREFLIGHT-001.json) | Validate preparation and campaign provenance before native jobs. | Preflight succeeds | 1/1 preflight observation passed | 1 | PASS |
 | [QSA-MLDSA-REF-001](Tests/QSA-MLDSA-REF-001.json) | Independent dilithium-py checks with scalar and AVX2, deterministic and hedged. | Reference correspondence and functional checks pass | 852 case executions / 4 observations | 4 | PASS |
@@ -116,4 +116,4 @@ For each example, the test JSON identifies the observation, profile, source/assu
 
 ## 6. Exceptions and scope
 
-The accepted index contains no unexpected failed functional group. The CBMC positive control contains one expected failed property; binary semantic review is explicitly pending. Prehash and internal-mu interfaces are outside the native API scope; full interprocedural semantic review, dependency acceptance and full-service leakage acceptance remain held. The [applicability register](applicability.json) and [component assessment](../README.md#final-technical-security-assessment) define the boundaries. No raw tests or results were changed by this publication revision.
+The accepted index contains no unexpected failed functional group. The synthetic CBMC positive control qualified counterexample detection; release binary semantic review remains pending. Prehash and internal-mu interfaces are outside the native API scope; full interprocedural semantic review, dependency acceptance and full-service leakage acceptance remain held. The [applicability register](applicability.json) and [component assessment](../README.md#final-technical-security-assessment) define the boundaries. No raw tests or results were changed by this publication revision.

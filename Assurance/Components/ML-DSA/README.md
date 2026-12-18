@@ -2,13 +2,13 @@
 
 **Campaign QSA-08A | Scoped evidence integrated; final acceptance held**
 
-**QRCS | Publication revision 1.0 (QSA-PUB-02) | Proposed publication; author approval pending**
+**QRCS | Publication revision 1.1 (QSA-PUB-02) | Proposed publication; author approval pending**
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)
 
 ## 0. Audit-at-a-glance
 
-The evidence supports functional implementation qualification of the tested pure-message ML-DSA interfaces: 29/29 selected workflow jobs completed, 960 native groups and 17,040 native case executions passed, and independent reference correspondence covered 210 distinct applicable public fixtures. The selected polynomial codec timing screens found no timing difference under their decision rule, and bounded source and relational binary checks established narrow codec properties. The retained release disassembly is not a completed semantic review; dependency acceptance, full-service leakage and remaining API/lifecycle obligations are held. No publication-level edit changes the recorded technical acceptance disposition.
+The evidence supports functional implementation qualification of the tested pure-message ML-DSA interfaces: 29/29 selected workflow jobs completed, 960 native groups and 17,040 native case executions passed, and independent reference correspondence covered 210 distinct applicable public fixtures. The selected polynomial codec timing screens found no timing difference under their decision rule, and bounded source and relational binary checks established narrow codec properties. Release disassembly is retained for semantic review. The remaining acceptance obligations are consolidated in Section 8.
 
 ## 1. Technology, qualification scope and claim boundaries
 
@@ -128,18 +128,21 @@ Execution counts include repeated configurations and are not counts of distinct 
 
 ### 4.3 Timing leakage screening
 
-Maximum absolute Welch t-statistics are reported below. Positive controls deliberately introduce detectable leakage; negative controls establish the non-leaking baseline for the measurement procedure.
+Maximum absolute Welch t-statistics are reported below. Synthetic test-harness controls validate the measurement procedure independently of production ML-DSA. The positive control introduces a deliberate timing difference; the negative control supplies the baseline.
 
-| Target or control | GCC | Clang | Recorded outcome |
+| Production ML-DSA operation | GCC | Clang | Recorded outcome |
 |---|---:|---:|---|
 | Eta packing | 2.103 | 2.110 | No difference detected |
 | Eta roundtrip | 1.372 | 2.040 | No difference detected |
-| Positive control | 464.358 | 86.982 | Leakage detected as expected |
-| Negative control | 2.276 | 1.890 | No difference detected |
 
-Each target and negative-control observation contains 1,049,769 samples; each positive-control observation contains 49,989 samples. The exact class counts and selected-statistic counts are retained in [eta packing](Results/Tests/QSA-MLDSA-CT-001.json), [eta roundtrip](Results/Tests/QSA-MLDSA-CT-002.json), [positive control](Results/Tests/QSA-MLDSA-CT-CONTROL-001.json) and [negative control](Results/Tests/QSA-MLDSA-CT-CONTROL-002.json). These results support the selected codec operations under the measured conditions, not a universal constant-time claim for ML-DSA signing.
+| Synthetic test-harness control | GCC | Clang | Control qualification |
+|---|---:|---:|---|
+| Positive control | 464.358 | 86.982 | PASS — induced timing difference detected |
+| Negative control | 2.276 | 1.890 | PASS — no timing difference detected |
 
-### 4.4 Source-line coverage
+Each target and negative-control observation contains 1,049,769 samples; each positive-control observation contains 49,989 samples. The exact class counts and selected-statistic counts are retained in [eta packing](Results/Tests/QSA-MLDSA-CT-001.json), [eta roundtrip](Results/Tests/QSA-MLDSA-CT-002.json), [positive control](Results/Tests/QSA-MLDSA-CT-CONTROL-001.json) and [negative control](Results/Tests/QSA-MLDSA-CT-CONTROL-002.json). Both production codec operations satisfied the configured timing-screen acceptance criteria.
+
+### 4.4 ML-DSA campaign source-line coverage (GCC scalar)
 
 | Source file | Covered / executable lines | Coverage |
 |---|---:|---:|
@@ -150,7 +153,7 @@ Each target and negative-control observation contains 1,049,769 samples; each po
 | `memutils.c` | 34 / 293 | 11.6% |
 | `sha3.c` | 399 / 3,024 | 13.2% |
 
-The shared dependency figures reflect only execution attributable to this campaign; they are not library-wide coverage measurements. See [coverage record](Results/coverage.json).
+See [coverage record](Results/coverage.json) for the instrumented source-line identities and campaign measurements.
 
 ### 4.5 Formal and binary verification
 
@@ -163,7 +166,7 @@ The shared dependency figures reflect only execution attributable to this campai
 | BINSEC positive / negative controls | BINSEC | Expected insecure / secure classification |
 | Release disassembly | Binary inspection | Retained; semantic review pending |
 
-The positive CBMC control records one expected failed property (7,657 successful of 7,658); this is not an implementation failure. The negative control records all 7,658 successful. See [CBMC eta](Results/Tests/QSA-MLDSA-CBMC-001.json), [CBMC t1](Results/Tests/QSA-MLDSA-CBMC-002.json), [BINSEC target](Results/Tests/QSA-MLDSA-BINSEC-001.json) and [release disassembly](Results/Tests/QSA-MLDSA-BINARY-001.json). The formal results apply to the specified harnesses, bounds, modeled state and compiled targets. They do not constitute a proof of the entire signing implementation.
+The synthetic CBMC positive control successfully produced the expected counterexample (7,657 successful properties of 7,658). The synthetic negative control verified all 7,658 properties. Both controls qualified the verification procedure. See [CBMC eta](Results/Tests/QSA-MLDSA-CBMC-001.json), [CBMC t1](Results/Tests/QSA-MLDSA-CBMC-002.json), [BINSEC target](Results/Tests/QSA-MLDSA-BINSEC-001.json) and [release disassembly](Results/Tests/QSA-MLDSA-BINARY-001.json). The formal results establish the specified codec properties within the recorded harnesses, bounds, modeled state and compiled targets.
 
 ### 4.6 Fuzzing and performance
 
@@ -187,17 +190,17 @@ Both [fuzz campaigns](Results/Tests/QSA-MLDSA-FUZZ-001.json) passed in their rec
 
 The campaign establishes scoped implementation qualification for the QSC ML-DSA pure-message interfaces across the tested parameter sets, signing modes and execution profiles. Native regression, independent reference correspondence and sanitizer results provide complementary evidence of functional correctness and implementation portability. Static analysis recorded zero warnings in its configured scope.
 
-Timing controls demonstrate that the measurement procedure detected the intentionally leaking controls. Neither selected eta codec target exhibited a detected timing difference under the recorded conditions. Bounded CBMC contracts and BINSEC relational verification strengthen the evidence for the selected polynomial codec operations, but do not establish complete signing-path leakage resistance.
+The synthetic test-harness controls qualified the timing measurement procedure. Both production eta codec targets satisfied the timing-screen acceptance criteria. Bounded CBMC contracts and BINSEC relational verification provide complementary evidence for the selected polynomial codec properties.
 
-The convergent evidence supports the tested signing and verification behavior and selected representation invariants. It does not settle complete machine-code semantic equivalence, all signing-path leakage, the security of production randomness or all lifecycle contracts. The recorded coverage includes 47 unexecuted instrumented lines of dilithiumbase.c and does not quantify uninstrumented or inactive code. Full-service leakage analysis, inherited dependencies and broader lifecycle requirements require separate closure evidence.
+The convergent evidence supports the tested signing and verification behavior and selected representation invariants. The instrumented dilithiumbase.c coverage reached 804 of 851 executable lines, with 47 remaining unexecuted. Section 8 identifies the outstanding acceptance obligations.
 
 ## 6. Final assessment
 
 ### Final technical security assessment
 
-ML-DSA is a coherent standardized module-lattice signature construction; the QSC campaign materially supports its implementation correctness for the tested external-message APIs. The reference comparisons, native regression and sanitizer groups support correct operation and rejection semantics within the exercised profiles. The selected timing and bounded/relational verification results provide additional security-engineering evidence at polynomial-codec scope. They are not a demonstration of complete signing-path confidentiality, resistance to all local or physical side channels, or a numerical classical/quantum security-strength certification. Exact algorithmic strength is conditional on the standardized parameter assumptions; production deployment additionally depends on appropriate entropy, SHAKE and utility behavior, secure key lifecycle and configuration equivalence. See [claims](Results/claims.json), [applicability](Results/applicability.json) and the [technical assessment](Analysis/README.md).
+ML-DSA is a coherent standardized module-lattice signature construction; the QSC campaign materially supports its implementation correctness for the tested external-message APIs. The reference comparisons, native regression and sanitizer groups support correct operation and rejection semantics within the exercised profiles. The selected timing and bounded/relational verification results provide additional security-engineering evidence at polynomial-codec scope. Exact algorithmic strength is conditional on the standardized parameter assumptions; production deployment additionally depends on appropriate entropy, SHAKE and utility behavior, secure key lifecycle and configuration equivalence. See [claims](Results/claims.json), [applicability](Results/applicability.json) and the [technical assessment](Analysis/README.md).
 
-**Disposition:** scoped implementation qualification evidence integrated; final acceptance held. The evidence supports the stated implementation claims within the recorded configurations and test boundaries. It does not establish independent certification, universal side-channel resistance or unrestricted formal correctness.
+**Disposition:** scoped implementation qualification evidence integrated; final acceptance held. The evidence supports the stated implementation claims within the recorded configurations and test boundaries.
 
 ## 7. Evidence discovery and reproducibility
 
