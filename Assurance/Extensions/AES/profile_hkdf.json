@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "component": "AES",
-  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "source_commit": "637a6c2966bcd36a8c2480e52ff0bc044b753925",
   "compiler": "gcc-14",
   "architecture": "x86_64",
   "backend": "scalar",

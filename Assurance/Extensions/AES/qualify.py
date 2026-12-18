@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 SRC = ROOT / "Source/QSC"
-BASE = "9f152147ba5cec62b443753dad9df3e1886da880"
+BASE = "637a6c2966bcd36a8c2480e52ff0bc044b753925"
 EXPECTED = {f"QSC-AES-FUNC-{i:03d}" for i in range(1, 15)} | {"QSC-AES-EXT-001", "QSC-AES-EXT-002"}
 SOURCES = ["aes.c", "sha3.c", "intutils.c", "memutils.c", "sha2.c"]
 X86 = ["-march=x86-64", "-mtune=generic"]
