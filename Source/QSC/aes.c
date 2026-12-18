@@ -1955,7 +1955,7 @@ void qsc_aes_cbc_decrypt(qsc_aes_state* ctx, uint8_t* output, size_t* outlen, co
 #if UINTPTR_MAX > UINT32_MAX
 		if (length > 64U)
 		{
-			uint64_t keys[15U][8U];
+			uint64_t keys[15U][8U] = { 0U };
 
 			aes_bitslice_prepare_keys(ctx, keys);
 
@@ -3121,7 +3121,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 #if defined(QSC_SYSTEM_AESNI_ENABLED) && defined(QSC_SYSTEM_HAS_VAES512)
 		while ((length - pos) >= 256U)
 		{
-			__m512i blocks[4U];
+			__m512i blocks[4U] = { 0 };
 			__m512i rk;
 
 			for (j = 0U; j < 4U; ++j)
@@ -3167,7 +3167,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 #elif defined(QSC_SYSTEM_AESNI_ENABLED) && defined(__VAES__) && defined(__AVX2__)
 		while ((length - pos) >= 128U)
 		{
-			__m256i blocks[4U];
+			__m256i blocks[4U] = { 0 };
 			__m256i rk;
 
 			rk = _mm256_broadcastsi128_si256(ctx->roundkeys[0U]);
@@ -3216,7 +3216,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 #if defined(QSC_SYSTEM_AESNI_ENABLED)
 		while ((length - pos) >= 128U)
 		{
-			__m128i blocks[8U];
+			__m128i blocks[8U] = { 0 };
 			__m128i rk;
 
 			rk = ctx->roundkeys[0U];
@@ -3716,7 +3716,7 @@ bool qsc_aes_hba256_transform(qsc_aes_hba256_state* ctx, uint8_t* output, const 
 typedef struct
 {
 	const qsc_aes_state* aes; /*!< Borrowed expanded AES encryption keys. */
-	__m128i powers[QSC_GCM_INTRINSICS_BATCH_BLOCKS]; /*!< GHASH powers H^batch through H^1, byte-reversed. */
+	__m128i powers[QSC_GCM_INTRINSICS_BATCH_BLOCKS] = { 0 }; /*!< GHASH powers H^batch through H^1, byte-reversed. */
 	size_t remaining; /*!< Unconsumed bounded input length in bytes. */
 	bool initialized; /*!< True once key, powers, and byte budget are valid. */
 } qsc_gcm_intrinsics_state;
@@ -3851,8 +3851,8 @@ static bool qsc_gcm_intrinsics_initialize_bounded(qsc_gcm_intrinsics_state* stat
 static bool qsc_gcm_intrinsics_transform(qsc_gcm_intrinsics_state* state, uint8_t counter[16U], uint8_t hash[16U], uint8_t* output, const uint8_t* input, size_t length, size_t offset, bool decrypt)
 {
 	/* encrypt or decrypt full AES-GCM blocks and advance GHASH/counter */
-	__m128i blocks[QSC_GCM_INTRINSICS_BATCH_BLOCKS];
-	__m128i ciphertext[QSC_GCM_INTRINSICS_BATCH_BLOCKS];
+	__m128i blocks[QSC_GCM_INTRINSICS_BATCH_BLOCKS] = { 0 };
+	__m128i ciphertext[QSC_GCM_INTRINSICS_BATCH_BLOCKS] = { 0 };
 	__m128i running;
 	__m128i low;
 	__m128i high;
@@ -3889,8 +3889,8 @@ static bool qsc_gcm_intrinsics_transform(qsc_gcm_intrinsics_state* state, uint8_
 #if defined(QSC_SYSTEM_HAS_VAES512) && defined(__VPCLMULQDQ__)
 			if (count == 16U)
 			{
-				__m512i wide_state[4U];
-				__m512i wide_cipher[4U];
+				__m512i wide_state[4U] = { 0 };
+				__m512i wide_cipher[4U] = { 0 };
 				__m512i wide_low;
 				__m512i wide_high;
 				__m512i wide_mask;
@@ -3978,8 +3978,8 @@ static bool qsc_gcm_intrinsics_transform(qsc_gcm_intrinsics_state* state, uint8_
 			if (count == 8U)
 			{
 				/* Eight independent counters in four YMM registers; one GHASH reduction per fold. */
-				__m256i vstate[4U];
-				__m256i vcipher[4U];
+				__m256i vstate[4U] = { 0 };
+				__m256i vcipher[4U] = { 0 };
 				__m256i vlow;
 				__m256i vhigh;
 				__m256i vmask;
