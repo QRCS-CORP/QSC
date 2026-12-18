@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1",
+  "component": "AES",
+  "profile": "Assurance/Components/AES/profile.json",
+  "harness": "Assurance/Components/AES/Harness/aes_timing.c",
+  "dudect_commit": "dc269651fb2567e46755cfb2a13d3875592968b5",
+  "prior_run": null,
+  "prior_artifact": null,
+  "prior_artifact_id": null,
+  "binary_symbols": [
+    "qsc_aes_initialize",
+    "qsc_aes_dispose",
+    "qsc_aes_ecb_encrypt_block",
+    "qsc_aes_ecb_decrypt_block",
+    "qsc_aes_ecb_encrypt_blocks",
+    "qsc_aes_ecb_decrypt_blocks",
+    "qsc_aes_cbc_encrypt",
+    "qsc_aes_cbc_decrypt",
+    "qsc_aes_cbc_encrypt_block",
+    "qsc_aes_cbc_decrypt_block",
+    "qsc_pkcs7_add_padding",
+    "qsc_pkcs7_padding_length",
+    "qsc_aes_ctrbe_transform",
+    "qsc_aes_ctrle_transform",
+    "qsc_aes_gcm128_initialize",
+    "qsc_aes_gcm128_set_associated",
+    "qsc_aes_gcm128_encrypt",
+    "qsc_aes_gcm128_decrypt",
+    "qsc_aes_gcm128_transform",
+    "qsc_aes_gcm128_dispose",
+    "qsc_aes_gcm256_initialize",
+    "qsc_aes_gcm256_set_associated",
+    "qsc_aes_gcm256_encrypt",
+    "qsc_aes_gcm256_decrypt",
+    "qsc_aes_gcm256_transform",
+    "qsc_aes_gcm256_dispose",
+    "qsc_aes_hba256_initialize",
+    "qsc_aes_hba256_set_associated",
+    "qsc_aes_hba256_transform",
+    "qsc_aes_hba256_dispose"
+  ],
+  "optional_binary_prefixes": [
+    "aes_ct_sbox",
+    "aes_ct_isbox",
+    "aes_ct_ortho",
+    "aes_standard_expand",
+    "aes_bitslice_prepare_keys",
+    "aes_ecb_scalar_four_precomputed",
+    "gcm_mult",
+    "gcm_mult_precomputed",
+    "qsc_intutils_verify"
+  ],
+  "tests": [
+    {
+      "id": "QSC-AES-TIMING-CONTROL-001",
+      "target": 0,
+      "name": "Class-dependent workload"
+    },
+    {
+      "id": "QSC-AES-TIMING-CONTROL-002",
+      "target": 1,
+      "name": "Fixed workload"
+    },
+    {
+      "id": "QSC-AES-TIMING-001",
+      "target": 2,
+      "name": "AES128 key expansion and encrypt block"
+    },
+    {
+      "id": "QSC-AES-TIMING-002",
+      "target": 3,
+      "name": "AES256 key expansion and encrypt block"
+    },
+    {
+      "id": "QSC-AES-TIMING-003",
+      "target": 4,
+      "name": "AES256 key expansion and decrypt block"
+    },
+    {
+      "id": "QSC-AES-TIMING-004",
+      "target": 5,
+      "name": "AES256 four-block bitsliced encryption"
+    },
+    {
+      "id": "QSC-AES-TIMING-005",
+      "target": 6,
+      "name": "AES256 CTR-LE bulk and partial block"
+    },
+    {
+      "id": "QSC-AES-TIMING-006",
+      "target": 7,
+      "name": "AES256 CBC padded encryption"
+    },
+    {
+      "id": "QSC-AES-TIMING-007",
+      "target": 8,
+      "name": "AES256 GCM encryption and GHASH"
+    },
+    {
+      "id": "QSC-AES-TIMING-008",
+      "target": 9,
+      "name": "HBA256 KMAC-mode encryption"
+    }
+  ],
+  "raw_batch_size": 49999,
+  "maximum_batches": 21,
+  "threshold": 10,
+  "pending": [
+    "binary_review",
+    "publication"
+  ]
+}

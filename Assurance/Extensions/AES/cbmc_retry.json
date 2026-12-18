@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "component": "AES",
+  "campaign": "QSA-03B-CBMC-retry",
+  "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "tool_version": "6.8.0",
+  "sources": [
+    "aes.c",
+    "sha2.c",
+    "intutils.c",
+    "memutils.c"
+  ],
+  "harness": "Assurance/Extensions/AES/aes_hkdf_cbmc.c",
+  "defines": [
+    "QSC_HBA_HKDF_EXTENSION"
+  ],
+  "timeout_seconds": 600,
+  "global_unwind": 272,
+  "unwindset": {
+    "qsc_memutils_secure_erase.0": 497,
+    "qsa_cbmc_is_zero.0": 497,
+    "qsc_hkdf256_expand.0": 3,
+    "qsc_hkdf256_expand.1": 3,
+    "qsc_sha256_update.0": 3
+  },
+  "bound_rationale": {
+    "global_unwind": "Fixed 17-byte message, 7-byte AAD, 32-byte key, no customization; public scalar state and byte-copy loops up to 256 bytes, with specific exceptions.",
+    "qsc_memutils_secure_erase.0": "496-byte scalar AES round-key array; fixed 17-byte CTR path never reaches 960-byte four-block temporary. One extra unwind for exit.",
+    "qsa_cbmc_is_zero.0": "Largest checked field is 496-byte round-key array.",
+    "qsc_hkdf256_expand.0": "At most one 32-byte output block in short branch.",
+    "qsc_hkdf256_expand.1": "At most two 32-byte output blocks in long branch.",
+    "qsc_sha256_update.0": "Each update is at most 64 bytes; at most one full block per loop."
+  },
+  "tests": [
+    [
+      "QSC-AES-EXT-CBMC-CONTROL-001",
+      "qsa_cbmc_positive",
+      "counterexample"
+    ],
+    [
+      "QSC-AES-EXT-CBMC-CONTROL-002",
+      "qsa_cbmc_negative",
+      "verified"
+    ],
+    [
+      "QSC-AES-EXT-CBMC-006",
+      "qsa_cbmc_hba256",
+      "verified"
+    ]
+  ],
+  "required_properties": [
+    "HBA cipher initialized",
+    "HBA initial state",
+    "HBA AAD accounted",
+    "HBA encryption succeeds",
+    "HBA message accounting",
+    "HBA CTR nonce advanced",
+    "HBA disposed metadata",
+    "HBA disposed cipher state",
+    "HBA disposed round keys",
+    "HBA disposed MAC key",
+    "HBA disposed customization",
+    "HBA disposed HMAC pads",
+    "HBA disposed SHA state"
+  ]
+}
