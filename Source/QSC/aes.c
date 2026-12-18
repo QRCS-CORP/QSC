@@ -800,7 +800,7 @@ static QSC_NO_INLINE void aes_ctr_fullwidth(qsc_aes_state* ctx, uint8_t* output,
 static void aes_ctr_transform_batched(qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, size_t length, bool be)
 {
 	/* AES-NI/VAES CTR-BE or CTR-LE using prechecked 64-bit counter lanes */
-    uint8_t counters[QSC_AES_BLOCK_SIZE];
+    uint8_t counters[QSC_AES_BLOCK_SIZE] = { 0U };
     uint8_t stream[QSC_AES_BLOCK_SIZE] = { 0U };
     uint64_t low;
     uint64_t advanced;
@@ -1662,7 +1662,7 @@ static void aes_shift_rows(uint8_t* ctx)
 static void aes_decrypt_block(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input)
 {
 	const uint8_t* buf;
-	uint8_t s[16U];
+	uint8_t s[16U] = { 0U };
 
 	buf = input;
 	qsc_memutils_copy(s, buf, QSC_AES_BLOCK_SIZE);
@@ -1897,19 +1897,19 @@ void qsc_aes_initialize(qsc_aes_state* ctx, const qsc_aes_keyparams* keyparams, 
 
 /* CBC mode */
 
-#	if UINTPTR_MAX > UINT32_MAX
-		static void aes_bitslice_prepare_keys(const qsc_aes_state* ctx, uint64_t keys[15U][8U]);
-		static void aes_ecb_scalar_four_precomputed(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool encryption, uint64_t keys[15U][8U]);
-		static void aes_cbc_scalar_one_precomputed(qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, uint64_t keys[15U][8U]);
-#	endif
+#if UINTPTR_MAX > UINT32_MAX
+	static void aes_bitslice_prepare_keys(const qsc_aes_state* ctx, uint64_t keys[15U][8U]);
+	static void aes_ecb_scalar_four_precomputed(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool encryption, uint64_t keys[15U][8U]);
+	static void aes_cbc_scalar_one_precomputed(qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, uint64_t keys[15U][8U]);
+#endif
 
 #if UINTPTR_MAX > UINT32_MAX
 
 static void aes_cbc_scalar_four(qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, uint64_t keys[15U][8U])
 {
 	/* decrypt four chained CBC blocks using the portable four-block AES kernel */
-	uint8_t cipher[64U];
-	uint8_t plain[64U];
+	uint8_t cipher[64U] = { 0U };
+	uint8_t plain[64U] = { 0U };
 	size_t i;
 	size_t j;
 
@@ -2038,7 +2038,7 @@ void qsc_aes_cbc_encrypt(qsc_aes_state* ctx, uint8_t* output, const uint8_t* inp
 #if UINTPTR_MAX > UINT32_MAX && !defined(QSC_SYSTEM_ARM_AES_ENABLED)
 		if (length >= 64U)
 		{
-			uint64_t keys[15U][8U];
+			uint64_t keys[15U][8U] = { 0U };
 
 			aes_bitslice_prepare_keys(ctx, keys);
 
@@ -2128,8 +2128,8 @@ void qsc_aes_cbc_encrypt_block(qsc_aes_state* ctx, uint8_t* output, const uint8_
 static void aes_ctr_scalar_four(qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool be, uint64_t keys[15U][8U])
 {
 	/* process four portable AES-CTR blocks using the 64-bit bitsliced S-box */
-	uint8_t counters[64U];
-	uint8_t keystream[64U];
+	uint8_t counters[64U] = { 0U };
+	uint8_t keystream[64U] = { 0U };
 	size_t i;
 
 	for (i = 0U; i < 4U; ++i)
@@ -2176,7 +2176,7 @@ void qsc_aes_ctrbe_transform(qsc_aes_state* ctx, uint8_t* output, const uint8_t*
 #if UINTPTR_MAX > UINT32_MAX
 		if (length >= 64U)
 		{
-			uint64_t keys[15U][8U];
+			uint64_t keys[15U][8U] = { 0U };
 
 			aes_bitslice_prepare_keys(ctx, keys);
 
@@ -2240,7 +2240,7 @@ void qsc_aes_ctrle_transform(qsc_aes_state* ctx, uint8_t* output, const uint8_t*
 #if UINTPTR_MAX > UINT32_MAX
 		if (length >= 64U)
 		{
-			uint64_t keys[15U][8U];
+			uint64_t keys[15U][8U] = { 0U };
 
 			aes_bitslice_prepare_keys(ctx, keys);
 
@@ -2853,8 +2853,8 @@ static void aes_bitslice_unpack(uint8_t output[64U], uint64_t q[8U])
 static void aes_bitslice_addkey(uint64_t q[8U], const uint32_t* words)
 {
 	/* xor  the expanded AES round key into four parallel bitsliced states */
-	uint8_t block[16U];
-	uint64_t keyplanes[8U];
+	uint8_t block[16U] = { 0U };
+	uint64_t keyplanes[8U] = { 0U };
 	uint64_t pair;
 	size_t i;
 
@@ -2895,11 +2895,12 @@ static void aes_bitslice_prepare_keys(const qsc_aes_state* ctx, uint64_t keys[15
 static void aes_ecb_scalar_four_precomputed(const qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, bool encryption, uint64_t keys[15U][8U])
 {
 	/* encrypt or decrypt four blocks through persistent 64-bit AES bitplanes */
-	uint64_t q[8U];
-	uint64_t scratch[8U];
+	uint64_t q[8U] = { 0U };
+	uint64_t scratch[8U] = { 0U };
 	size_t round;
 
 	aes_bitslice_pack(q, input);
+
 	for (round = 0U; round < 8U; ++round)
 	{
 		q[round] ^= keys[encryption ? 0U : ctx->rounds][round];
@@ -3037,9 +3038,9 @@ static void aes_bitslice_mixcolumns32(uint32_t q[8U], uint32_t differences[8U])
 static void aes_cbc_scalar_one_precomputed(qsc_aes_state* ctx, uint8_t* output, const uint8_t* input, uint64_t keys[15U][8U])
 {
 	/* encrypt one chained CBC block using a 32-bit persistent bitslice schedule */
-	uint32_t q[8U];
-	uint32_t scratch[8U];
-	uint8_t block[QSC_AES_BLOCK_SIZE];
+	uint32_t q[8U] = { 0U };
+	uint32_t scratch[8U] = { 0U };
+	uint8_t block[QSC_AES_BLOCK_SIZE] = { 0U };
 	size_t i;
 	size_t round;
 
@@ -3104,7 +3105,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 	/* transform multiple independent AES-ECB blocks with the existing expanded key */
 	size_t pos;
 #if !defined(QSC_SYSTEM_AESNI_ENABLED) && UINTPTR_MAX > UINT32_MAX
-	uint64_t keys[15U][8U];
+	uint64_t keys[15U][8U] = { 0U };
 #endif
 #if defined(QSC_SYSTEM_AESNI_ENABLED)
 	size_t r;
@@ -3697,9 +3698,9 @@ bool qsc_aes_hba256_transform(qsc_aes_hba256_state* ctx, uint8_t* output, const 
  * otherwise 8 for VAES-256 or the AES-NI/PCLMUL fallback.
  */
 #if defined(QSC_SYSTEM_HAS_VAES512) && defined(__VPCLMULQDQ__)
-#define QSC_GCM_INTRINSICS_BATCH_BLOCKS 16U
+#	define QSC_GCM_INTRINSICS_BATCH_BLOCKS 16U
 #else
-#define QSC_GCM_INTRINSICS_BATCH_BLOCKS 8U
+#	define QSC_GCM_INTRINSICS_BATCH_BLOCKS 8U
 #endif
 
 /*! \def QSC_GCM_INTRINSICS_BLOCK_SIZE
@@ -4333,8 +4334,8 @@ static void gcm_mult_precomputed(const uint8_t x[16U], const uint64_t hhigh[4U],
 static void gcm_mult(const uint8_t* x, const uint8_t* y, uint8_t* result)
 {
 	/* multiply two GHASH elements using a temporary, securely erased subkey expansion */
-	uint64_t hhigh[4U];
-	uint64_t hlow[4U];
+	uint64_t hhigh[4U] = { 0U };
+	uint64_t hlow[4U] = { 0U };
 
 	gcm_prepare_multiples(y, hhigh, hlow);
 	gcm_mult_precomputed(x, hhigh, hlow, result);
@@ -4545,8 +4546,8 @@ static void aes_gcm128_finalize(qsc_aes_gcm128_state* ctx, uint8_t* tag)
 static void gcm_public_scalar_four(const qsc_aes_state* aes, uint8_t counter[16U], uint8_t hash[16U], const uint64_t hhigh[4U], const uint64_t hlow[4U], uint8_t* output, const uint8_t* input, bool decrypt, uint64_t keys[15U][8U])
 {
 	/* transform and authenticate four GCM blocks using portable batched AES */
-	uint8_t counters[64U];
-	uint8_t stream[64U];
+	uint8_t counters[64U] = { 0U };
+	uint8_t stream[64U] = { 0U };
 	size_t i;
 	size_t j;
 
@@ -4555,7 +4556,9 @@ static void gcm_public_scalar_four(const qsc_aes_state* aes, uint8_t counter[16U
 		qsc_memutils_copy(counters + (i * QSC_AES_BLOCK_SIZE), counter, QSC_AES_BLOCK_SIZE);
 		gcm_increment(counter);
 	}
+
 	aes_ecb_scalar_four_precomputed(aes, stream, counters, true, keys);
+
 	for (i = 0U; i < 4U; ++i)
 	{
 		if (decrypt == true)
@@ -4617,9 +4620,9 @@ bool qsc_aes_gcm128_decrypt(qsc_aes_gcm128_state* ctx, uint8_t* output, const ui
 #if !defined(QSC_SYSTEM_AESNI_ENABLED) && !defined(QSC_SYSTEM_ARM_AES_ENABLED) && !defined(QSC_SYSTEM_HAS_PCLMUL) && UINTPTR_MAX > UINT32_MAX
 		if ((clen - i) >= 64U)
 		{
-			uint64_t keys[15U][8U];
-			uint64_t hhigh[4U];
-			uint64_t hlow[4U];
+			uint64_t keys[15U][8U] = { 0U };
+			uint64_t hhigh[4U] = { 0U };
+			uint64_t hlow[4U] = { 0U };
 
 			aes_bitslice_prepare_keys(&ctx->cstate, keys);
 			gcm_prepare_multiples(ctx->H, hhigh, hlow);
@@ -4738,17 +4741,19 @@ void qsc_aes_gcm128_encrypt(qsc_aes_gcm128_state* ctx, uint8_t* output, const ui
 #if !defined(QSC_SYSTEM_AESNI_ENABLED) && !defined(QSC_SYSTEM_ARM_AES_ENABLED) && !defined(QSC_SYSTEM_HAS_PCLMUL) && UINTPTR_MAX > UINT32_MAX
 		if ((length - i) >= 64U)
 		{
-			uint64_t keys[15U][8U];
-			uint64_t hhigh[4U];
-			uint64_t hlow[4U];
+			uint64_t keys[15U][8U] = { 0U };
+			uint64_t hhigh[4U] = { 0U };
+			uint64_t hlow[4U] = { 0U };
 
 			aes_bitslice_prepare_keys(&ctx->cstate, keys);
 			gcm_prepare_multiples(ctx->H, hhigh, hlow);
+
 			while ((length - i) >= 64U)
 			{
 				gcm_public_scalar_four(&ctx->cstate, ctx->C, ctx->S, hhigh, hlow, output + i, input + i, false, keys);
 				i += 64U;
 			}
+
 			qsc_memutils_secure_erase(hhigh, sizeof(hhigh));
 			qsc_memutils_secure_erase(hlow, sizeof(hlow));
 			qsc_memutils_secure_erase(keys, sizeof(keys));
@@ -4834,9 +4839,9 @@ void qsc_aes_gcm128_initialize(qsc_aes_gcm128_state* ctx, const qsc_aes_keyparam
 		{
 			/* non-standard nonce length: derive J0 via GHASH */
 			uint64_t ivbits;
-			size_t   numblk;
-			size_t   buflen;
-			uint8_t  ivbuf[3U * QSC_AES_BLOCK_SIZE] = { 0U };
+			size_t numblk;
+			size_t buflen;
+			uint8_t ivbuf[3U * QSC_AES_BLOCK_SIZE] = { 0U };
 
 			if (keyparams->noncelen <= QSC_GCM_MAX_NONCE_SIZE)
 			{
@@ -4988,9 +4993,9 @@ bool qsc_aes_gcm256_decrypt(qsc_aes_gcm256_state* ctx, uint8_t* output, const ui
 #if !defined(QSC_SYSTEM_AESNI_ENABLED) && !defined(QSC_SYSTEM_ARM_AES_ENABLED) && !defined(QSC_SYSTEM_HAS_PCLMUL) && UINTPTR_MAX > UINT32_MAX
 		if ((clen - i) >= 64U)
 		{
-			uint64_t keys[15U][8U];
-			uint64_t hhigh[4U];
-			uint64_t hlow[4U];
+			uint64_t keys[15U][8U] = { 0U };
+			uint64_t hhigh[4U] = { 0U };
+			uint64_t hlow[4U] = { 0U };
 
 			aes_bitslice_prepare_keys(&ctx->cstate, keys);
 			gcm_prepare_multiples(ctx->H, hhigh, hlow);
@@ -5108,9 +5113,9 @@ void qsc_aes_gcm256_encrypt(qsc_aes_gcm256_state* ctx, uint8_t* output, const ui
 #if !defined(QSC_SYSTEM_AESNI_ENABLED) && !defined(QSC_SYSTEM_ARM_AES_ENABLED) && !defined(QSC_SYSTEM_HAS_PCLMUL) && UINTPTR_MAX > UINT32_MAX
 		if ((length - i) >= 64U)
 		{
-			uint64_t keys[15U][8U];
-			uint64_t hhigh[4U];
-			uint64_t hlow[4U];
+			uint64_t keys[15U][8U] = { 0U };
+			uint64_t hhigh[4U] = { 0U };
+			uint64_t hlow[4U] = { 0U };
 
 			aes_bitslice_prepare_keys(&ctx->cstate, keys);
 			gcm_prepare_multiples(ctx->H, hhigh, hlow);
