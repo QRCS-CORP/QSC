@@ -2,7 +2,7 @@
 
 QRCS Corporation maintains a traceable cryptographic implementation assurance programme for QSC. Independent reference testing, memory and arithmetic instrumentation, source coverage, static analysis, statistical timing measurements, bounded C-model verification and relational machine-code verification establish complementary evidence about each evaluated implementation. Every component report identifies the exact scope, method, settings, result and primary evidence, with direct access to the original execution artifacts.
 
-**Qualification sources:** AES and the Keccak family: [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); RCS: [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914); CSX: [`023889ab3573c1be6fb4bb340aa5bbe59f4fa407`](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Individual component records identify the executed assurance revisions and applicable configurations.
+**Qualification sources:** AES current: [`59c71450e00eb0d336fd5fe373176447df57e377`](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377); historical AES and Keccak family: [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); RCS: [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914); CSX: [`023889ab3573c1be6fb4bb340aa5bbe59f4fa407`](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Individual component records identify the executed assurance revisions and applicable configurations.
 
 [Machine-readable catalogue](index.json) · [Claim register](claims.json) · [Applicability](applicability.json) · [Dependencies](dependency-map.json) · [Integrity review](integrity-review.json) · [SHA-256 manifest](SHA256SUMS)
 
@@ -10,7 +10,7 @@ QRCS Corporation maintains a traceable cryptographic implementation assurance pr
 
 | Primitive or family | Evaluated scope | Campaign status | Detailed evidence |
 |---|---|---|---|
-| Advanced Encryption Standard and associated modes | AES-128, AES-256, ECB, CBC, CTR-BE, CTR-LE, GCM, HBA-256, PKCS#7 | 21/21 extended jobs successful; publication review open | [Report](Components/AES/README.md) · [Test index](Components/AES/Results/README.md) |
+| Advanced Encryption Standard and associated modes | AES-128, AES-256, ECB, CBC, CTR-BE, CTR-LE, GCM, HBA-256, PKCS#7 | 26/26 current jobs successful; scoped analytical review | [Report](Components/AES/README.md) · [Test index](Components/AES/Results/README.md) |
 | SHA-3 and Keccak-f[1600] | SHA3-256, SHA3-512, SHA3-128 extension, Keccak-f[1600] | QSA-01E archive accepted; publication approval pending | [Report](Components/SHA3/README.md) · [Test index](Components/SHA3/Results/README.md) |
 | SHAKE extendable-output functions | SHAKE128, SHAKE256, SHAKE512 extension, scalar x4/x8 | QSA-01E archive accepted; publication approval pending | [Report](Components/SHAKE/README.md) · [Test index](Components/SHAKE/Results/README.md) |
 | cSHAKE customizable extendable-output functions | cSHAKE128, cSHAKE256, cSHAKE512 extension | QSA-01E archive accepted; publication approval pending | [Report](Components/CSHAKE/README.md) · [Test index](Components/CSHAKE/Results/README.md) |
@@ -70,6 +70,14 @@ The [SCB](Components/SCB/README.md) and [QMAC](Components/QMAC/README.md) public
 | Consolidated extended total jobs | Not comparable | 21/21 |
 
 AES also recorded 9,369 extended coverage reference-record executions. Across the original seven component pages, 307 stable test identifiers resolve to 1,885 indexed execution records; the shared QSA-02 campaign adds 52 stable identifiers and 741 indexed evidence records, including controls, repeated profiles, superseded executions and analysis records. RCS contributes 45 stable identifiers and 446 indexed execution records (409 current-selected, 37 superseded). CSX contributes 30 stable identifiers and 311 indexed evidence records. Counts retain their original units. Case executions, test groups, timing observations, proof properties and CI jobs are not combined into a synthetic test total. The six original AES CBMC target outcomes are recovered from the retained CI transcript; their original solver archive was unavailable.
+
+### AES current qualification (QSA-03)
+
+The current source-pinned campaign completed six workflows and 26 intended jobs across eleven compiler/backend profiles. All 764 release and sanitizer named group executions passed. All 58 production timing target/profile executions remained below threshold 10 (maximum absolute t-statistic 3.621476); all 18 synthetic timing controls qualified. Eight distinct CBMC and eight distinct BINSEC production target IDs have verified results. The current GCC core and extended scalar analyzer executions recorded zero diagnostics.
+
+[Component report](Components/AES/README.md) · [Current workflow evidence](Components/AES/Results/README.md#current-qualification-executions) · [Technical assessment](Components/AES/Analysis/README.md)
+
+The preceding comparative table retains historical campaign counts; the current results are not added to those counts.
 
 ### RCS qualification (QSA-04)
 
@@ -203,7 +211,7 @@ Select a component report, individual test ID, or the complete execution index t
 
 The [integrity register](integrity-review.json) records independent archive digest and source-manifest verification. From the Assurance directory, `sha256sum -c SHA256SUMS` verifies the repository-present evidence manifest. The separate [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) identifies the previously omitted paths and expected hashes. The original RCS package's 776 manifest entries were independently verified before the integration README updates; its archive registers preserve 1,030 checked internal manifest entries. The [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) additionally preserves ten original substantive files and the original manifest; all eleven file identities were reconciled during integration. The CSX retention campaign verified 43 archive digests and 807 internal manifest entries; the component manifest and original archive blob identities were reconciled for integration. Each original artifact has an independent digest and its result/member references. Large artifacts can instead be retained as immutable release assets after reconciling the links and registers.
 
-QSA-01E records an accepted scalar archive. AES completed its consolidated extended execution matrix; the static diagnostic, semantic machine-code review, original core CBMC archive gap and current-release reconciliation remain publication review items. RCS implementation and targeted supplemental execution are complete; its original and supplemental evidence is integrated with final design acceptance and full transitive machine-code review held. CSX implementation qualification and targeted execution are complete; scoped evidence is integrated with the remaining formal-design and transitive obligations held. No additional cryptographic execution is asserted by this publication operation.
+QSA-01E records an accepted scalar archive. AES completed the current source-pinned execution matrix with 26 successful jobs, clean current analyzer results and retained current CBMC evidence. Comprehensive machine-code semantic review, historical evidence reconciliation and current-release dependency applicability remain analytical obligations. RCS implementation and targeted supplemental execution are complete; its original and supplemental evidence is integrated with final design acceptance and full transitive machine-code review held. CSX implementation qualification and targeted execution are complete; scoped evidence is integrated with the remaining formal-design and transitive obligations held. No additional cryptographic execution is asserted by this publication operation.
 
 ## Related technical documentation
 
