@@ -2,7 +2,27 @@
 
 [Assurance catalogue](../../README.md) · [Execution evidence](Results/README.md) · [Technical assessment](Analysis/README.md) · [Claims](Results/claims.json)
 
-## 1. Qualification overview
+## Current qualification baseline
+
+The source-pinned requalification completed six workflows and all 26 intended jobs. The accepted execution matrix covers eleven compiler/backend profiles, with both HBA configurations in the extended functional campaign.
+
+| Current evidence | Outcome |
+|---|---:|
+| Workflows / jobs | 6/6 / 26/26 |
+| Release and sanitizer named group executions | 764/764 |
+| Production timing target/profile executions | 58/58 without threshold crossing |
+| Maximum production absolute t-statistic | 3.621476 |
+| Timing controls | 18/18 qualified |
+| CBMC / BINSEC distinct verified production target IDs | 8 / 8 |
+| Downloaded primary archives, including superseded attempt | 27 |
+
+Production revision: [59c71450e00eb0d336fd5fe373176447df57e377](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377). Qualification revision: [1a46e3ef649212280127b6856efc821c581a1b43](https://github.com/QRCS-CORP/QSC/commit/1a46e3ef649212280127b6856efc821c581a1b43).
+
+[Current execution evidence](Results/README.md#current-qualification-executions) · [Technical assessment](Analysis/README.md)
+
+The following historical measurements retain their original source and execution identities. They are not added to the current requalification counts.
+
+## 1. Historical qualification overview
 
 | Measurement | Result |
 |---|---:|
@@ -49,11 +69,11 @@ Core reference generation used Python cryptography 41.0.7 and OpenSSL 3.0.13. Ex
 
 ## 4. Results by discipline
 
-### Functional correctness and robustness
+### Functional
 
 The core campaign recorded 6,198 reference-record executions across release and sanitizer builds. The extended campaign recorded 206,118 across eleven profiles and both HBA configurations, with a further 9,369 in coverage runs. These are execution counts, including repeated inputs across profiles. The extended campaign completed all 21 jobs successfully. The two Clang scalar fuzz campaigns completed 100,000 executions each.
 
-### Statistical timing
+### Timing
 
 | Production measurement | Result |
 |---|---:|
@@ -64,9 +84,13 @@ The core campaign recorded 6,198 reference-record executions across release and 
 
 No timing difference was detected under the recorded conditions. Dudect used seed `0x243f6a8885a308d3`, 50,000 requested measurements per batch, up to 21 batches, one warm-up batch and one repetition per target. Synthetic measurement controls are indexed separately from production results in the [timing execution table](Results/Executions-timing.md).
 
-### Formal implementation verification
+### CBMC
 
-CBMC recorded eight verified target IDs and 96,464 successful property-check outcomes across the verified target executions. The models cover selected key expansion, CTR/CBC, GCM, HBA, disposal and padding contracts. BINSEC recorded eight verified target IDs covering selected scalar key expansion, block operations, bulk bitslice, GCM/HBA encryption and padding inspection, including the alternate HBA configuration. The recorded models use fixed public lengths and initialized runtime assumptions.
+CBMC recorded eight verified target IDs and 96,464 successful property-check outcomes across the verified target executions. The models cover selected key expansion, CTR/CBC, GCM, HBA, disposal and padding contracts.
+
+### BINSEC
+
+BINSEC recorded eight verified target IDs covering selected scalar key expansion, block operations, bulk bitslice, GCM/HBA encryption and padding inspection, including the alternate HBA configuration. The recorded models use fixed public lengths and initialized runtime assumptions.
 
 ### Coverage
 
@@ -77,6 +101,18 @@ CBMC recorded eight verified target IDs and 96,464 successful property-check out
 | Extended HKDF translation unit | 99.75% of 2,038 | 74.32% of 584 outcomes taken |
 
 [Coverage register](Results/coverage.json) · [Coverage executions](Results/Executions-coverage.md)
+
+### Static
+
+The current GCC core analyzer and both extended GCC scalar HBA configurations recorded zero diagnostics. [Static evidence](Results/Executions-static.md) preserves the earlier observations; the current run is identified in the execution index.
+
+### Binary
+
+Release disassembly and instruction inventories identify the compiled implementation paths. Selected scalar relational properties were verified; comprehensive semantic review remains an analytical obligation.
+
+### Fuzz
+
+The two Clang scalar HBA configurations each completed 100,000 coverage-guided executions in the historical campaign. [Fuzz evidence](Results/Executions-fuzz.md).
 
 ## 5. Technical security assessment
 
