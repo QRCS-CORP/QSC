@@ -3716,7 +3716,7 @@ bool qsc_aes_hba256_transform(qsc_aes_hba256_state* ctx, uint8_t* output, const 
 typedef struct
 {
 	const qsc_aes_state* aes; /*!< Borrowed expanded AES encryption keys. */
-	__m128i powers[QSC_GCM_INTRINSICS_BATCH_BLOCKS] = { 0 }; /*!< GHASH powers H^batch through H^1, byte-reversed. */
+	__m128i powers[QSC_GCM_INTRINSICS_BATCH_BLOCKS]; /*!< GHASH powers H^batch through H^1, byte-reversed. */
 	size_t remaining; /*!< Unconsumed bounded input length in bytes. */
 	bool initialized; /*!< True once key, powers, and byte budget are valid. */
 } qsc_gcm_intrinsics_state;
