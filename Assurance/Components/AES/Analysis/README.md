@@ -2,7 +2,15 @@
 
 [Component report](../README.md) · [Execution evidence](../Results/README.md) · [Claims](../Results/claims.json)
 
-## Implementation assessment
+## Current analytical assessment
+
+The current source-pinned campaign completed six workflows and 26 intended jobs across eleven compiler/backend profiles. All 764 release and sanitizer named group executions passed. All 58 production timing target/profile executions remained below threshold 10 (maximum absolute t-statistic 3.621476); all 18 synthetic timing controls qualified. Eight distinct CBMC and eight distinct BINSEC production target IDs have verified results. The current GCC core and extended scalar analyzer executions recorded zero diagnostics.
+
+The current core CBMC workflow retains replacement solver evidence for seven core target IDs; the alternate HBA verification retains the eighth. The earlier round-key diagnostic was not reproduced in the current analyzer executions. Historical records preserve their original identities.
+
+[Current workflow evidence](../Results/README.md#current-qualification-executions)
+
+## Historical implementation assessment
 
 The recorded qualification combines independent reference comparisons, instrumented execution, coverage, statistical timing, bounded verification and relational executable verification. Functional agreement is established for the registered mode and backend contracts. The timing campaign recorded a maximum absolute production t-statistic of 4.583 against a threshold of 10. Eight CBMC and eight BINSEC target IDs have verified results within their respective recorded models.
 
@@ -22,12 +30,12 @@ The standardized AES design and mode references are FIPS 197, SP 800-38A and SP 
 
 | Item | Recorded disposition | Required closure |
 |---|---|---|
-| GCC round-key diagnostic at `aes.c:2905` | Original diagnostic and three repeated diagnostics in each extended scalar HBA configuration retained; technical disposition open | Reconcile initialization contracts and analyzer findings against the applicable source. |
-| Original CBMC solver artifacts | Six core targets have retained CI transcript results; corrected CTR artifact retained | Recover original artifacts or retain explicitly identified supplemental verification. |
+| GCC round-key diagnostic at `aes.c:2905` | Historical diagnostic retained; zero diagnostics in current analyzer executions | Reconcile initialization contracts and analyzer findings against the applicable source. |
+| Original CBMC solver artifacts | Current core verification retains replacement solver evidence; historical transcripts preserved | Recover original artifacts or retain explicitly identified supplemental verification. |
 | Historical evidence paths | 25 AES paths absent at their registered locations in the forensic inventory | Recover or supersede with traceable evidence. |
 | Release binary semantics | Disassembly and selected relational verification retained | Complete applicable semantic review. |
 | Current-release inheritance | Source/header/build dependency reconciliation outstanding | Establish correspondence and dependency acceptance for the release. |
 
-The analyzer diagnostic remains unresolved; it is not classified as a confirmed defect or a false positive. No production change or suppression is recorded by this publication revision.
+Current automated execution is accepted. Comprehensive release-binary semantic review, historical evidence reconciliation and current-release dependency applicability remain analytical obligations.
 
 [Central integrity register](../../../integrity-review.json) · [Historical checksum register](../../../legacy-primary-delivery.SHA256SUMS) · [Dependency register](../../../dependency-map.json)
