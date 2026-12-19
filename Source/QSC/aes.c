@@ -3121,7 +3121,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 #if defined(QSC_SYSTEM_AESNI_ENABLED) && defined(QSC_SYSTEM_HAS_VAES512)
 		while ((length - pos) >= 256U)
 		{
-			__m512i blocks[4U] = { 0 };
+			__m512i blocks[4U];
 			__m512i rk;
 
 			for (j = 0U; j < 4U; ++j)
@@ -3167,7 +3167,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 #elif defined(QSC_SYSTEM_AESNI_ENABLED) && defined(__VAES__) && defined(__AVX2__)
 		while ((length - pos) >= 128U)
 		{
-			__m256i blocks[4U] = { 0 };
+			__m256i blocks[4U];
 			__m256i rk;
 
 			rk = _mm256_broadcastsi128_si256(ctx->roundkeys[0U]);
@@ -3216,7 +3216,7 @@ static void aes_ecb_transform_blocks(const qsc_aes_state* ctx, uint8_t* output, 
 #if defined(QSC_SYSTEM_AESNI_ENABLED)
 		while ((length - pos) >= 128U)
 		{
-			__m128i blocks[8U] = { 0 };
+			__m128i blocks[8U];
 			__m128i rk;
 
 			rk = ctx->roundkeys[0U];
