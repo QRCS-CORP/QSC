@@ -1,0 +1,175 @@
+name: Assurance - Keccak supplemental qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Qualification profiles
+        type: choice
+        options:
+          - core
+          - optional
+          - all
+        default: core
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - id: select
+        shell: bash
+        env:
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          python - <<'PY'
+          import json, os
+          with open("Assurance/Extensions/Keccak/profile.json", encoding="utf-8") as stream:
+              profiles = json.load(stream)["profiles"]
+          scope = os.environ["SCOPE"]
+          matrix = {
+              "include": [
+                  {"profile": name, "runner": item["runner"], "compiler": item["compiler"]}
+                  for name, item in profiles.items()
+                  if scope == "all" or (scope == "optional") == item["optional"]
+              ]
+          }
+          assert matrix["include"]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              stream.write("matrix=" + json.dumps(matrix, separators=(",", ":")) + "\n")
+          PY
+
+  qualification:
+    needs: plan
+    name: ${{ matrix.profile }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Preserve committed source bytes on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Install GCC 14 and integration tools
+        if: matrix.compiler == 'gcc'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 binutils cmake ninja-build
+      - name: Install Clang 18 and integration tools
+        if: matrix.compiler == 'clang'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 libclang-rt-18-dev binutils cmake ninja-build
+      - name: Select MSVC x64 tools
+        if: matrix.compiler == 'msvc'
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Run named qualification groups and applicable integration build
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python Assurance/Extensions/Keccak/qualify.py --profile "$PROFILE" --out keccak-evidence --integrate
+      - name: Retain original results, logs and member checksums
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: keccak-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: keccak-evidence
+          if-no-files-found: warn
+          retention-days: 90
+          compression-level: 6
+
+  visual-studio-configuration:
+    if: inputs.scope != 'optional'
+    name: MSBuild compile-only - ${{ matrix.configuration }}
+    runs-on: windows-2025
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration:
+          - Release-AVX-AESNI
+          - Release-AVX2-AESNI
+          - Release-AVX512-AESNI
+    steps:
+      - shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Audit actual compiler invocation, without executing native code
+        shell: pwsh
+        env:
+          CONFIGURATION: ${{ matrix.configuration }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $pwd 'keccak-vs-evidence'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $manifest = Get-Content Assurance/Extensions/Keccak/profile.json -Raw | ConvertFrom-Json
+          $tree = (git rev-parse HEAD:Source).Trim()
+          $commit = (git rev-parse HEAD).Trim()
+          if ($tree -ne $manifest.source_tree_sha) { throw "Source tree differs from manifest" }
+          $project = 'Source/QSC/QSC.vcxproj'
+          $projectHash = (Get-FileHash $project -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($projectHash -ne $manifest.source_identity.$project) { throw "Project identity differs from manifest" }
+          $build = Join-Path $env:RUNNER_TEMP "keccak-vs-$env:CONFIGURATION"
+          $log = Join-Path $dir 'msbuild.log'
+          $msbuild = (Get-Command msbuild.exe).Source
+          & $msbuild $project /nologo /t:ClCompile "/p:Configuration=$env:CONFIGURATION" /p:Platform=x64 "/p:IntDir=$build\obj\" "/p:OutDir=$build\out\" /m:1 /v:minimal /fl "/flp:logfile=$log;verbosity=diagnostic"
+          $exit = $LASTEXITCODE
+          $result = [ordered]@{
+            schema_version = '1.0'
+            campaign = 'KECCAK-FINAL-04'
+            configuration = $env:CONFIGURATION
+            platform = 'x64'
+            scope = 'compile-only configuration audit; not native functional execution'
+            checkout_commit = $commit
+            source_tree_sha = $tree
+            project_sha256 = $projectHash
+            msbuild_path = $msbuild
+            msbuild_version = (Get-Item $msbuild).VersionInfo.FileVersion
+            exit_code = $exit
+            status = $(if ($exit -eq 0) { 'compile_only_completed' } else { 'compile_incomplete' })
+          }
+          $result | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $dir 'results.json') -Encoding utf8
+          Get-ChildItem $dir -File | Sort-Object Name | ForEach-Object {
+            '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+          } | Set-Content (Join-Path $dir 'SHA256SUMS') -Encoding utf8
+          exit $exit
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: keccak-msbuild-${{ matrix.configuration }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: keccak-vs-evidence
+          if-no-files-found: warn
+          retention-days: 90

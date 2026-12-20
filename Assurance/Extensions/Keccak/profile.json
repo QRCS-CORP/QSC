@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.0",
+  "campaign": "KECCAK-FINAL-04",
+  "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "release_baseline_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
+  "source_tree_sha": "531d76a3e833d86118f33921566a02800de1e86b",
+  "source_identity": {
+    "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+    "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0",
+    "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+    "Source/QSC/intutils.h": "9fa10e5b0e6f97b2f0155353bcc679f26b3940a5e34e32030f21070f9883cbd7",
+    "Source/QSC/memutils.c": "4a506f44ce8014b62470b8dab7c07c6e3e74a49293c5863987fcbed50a30bc9e",
+    "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a",
+    "Source/QSC/qsccommon.h": "60caa08d63c15e713198157b88161ebc8e35117b89ff457a37e186718491fc43",
+    "Source/QSC/intrinsics.h": "0c9d1d05b71562bf30a6828aa9e1280bd6615454b1d3db3fb6a42ec6da42eb79",
+    "Source/QSC/cpuidex.c": "cf2179b25682bbebff2f49c298d25e796ab3f31328879677ab96a2c9c2c41697",
+    "Source/QSC/cpuidex.h": "dc9c24bd4cf19d7cd05357d9e1d5deccbc88fda026206af940e44a11f27f16c9",
+    "CMakeLists.txt": "4ea3a9e97c226125f88fc3980eb5c425d1fc886ad3b693f2f26d084f57234b48",
+    "Source/CMakeLists.txt": "d7145c75e613636e2d1417174ccbe03350c3b4c5958cd92655a308e35ddecf11",
+    "Source/cmake/QSCCompiler.cmake": "eeafb7ecc338db0b6bb1619180d4c98830ba5f2f1bb195f9d2536dc9b05b4123",
+    "Source/QSC/QSC.vcxproj": "6bd07b7e1f9da0a9182ec0856944a41bd9cd488704730add3ebbba5707f353f9",
+    "Source/QSCTest/QSCTest.vcxproj": "e21bae2019168cae8afb08a4939c0f8cc5c32abdccfb4c744f62fff2d78d52a8"
+  },
+  "components": {
+    "SHA3": {
+      "assurance_revision": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a",
+      "harness": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/Harness/sha3_coverage_closeout.c",
+      "harness_sha256": "9b36d06aeae2f4285af15e8fdbeb62e81cbc49febaee6908167a0d04e07dce1c",
+      "reference": "6f6981ca9796b4fd821c2ece3bd7d77691a6b75a/Assurance/Components/SHA3/References/generate.py",
+      "reference_sha256": "69f25817b195b4f87781792813ded3b23845b75092083ec6ef75374159c312c0",
+      "shared_reference_sha256": "69f25817b195b4f87781792813ded3b23845b75092083ec6ef75374159c312c0",
+      "fixtures": {
+        "permutation.bin": "2df9c5872b7a5b290ef31211950a8b831448eca68758cb48e052d8f7a768e8cb",
+        "sha128.bin": "4c53691654d2b69fa34384c598d81cfd63239fba1bdbfc9be0a542c7a3a840ad",
+        "sha256.bin": "143736497ec1302f9dff495f0b7f22dd8cfa4e0cb358dccdc0930ecdb9da222b",
+        "sha512.bin": "7af3fe5a116cee9633c998621e88a227b3238af9b8e1d02631a7568f7cd866a0"
+      },
+      "expected_group_ids": [
+        "QSC-SHA3-FUNC-001",
+        "QSC-SHA3-FUNC-002",
+        "QSC-SHA3-FUNC-003",
+        "QSC-SHA3-FUNC-004",
+        "QSC-SHA3-FUNC-005",
+        "QSC-SHA3-FUNC-006",
+        "QSC-SHA3-FUNC-007",
+        "QSC-SHA3-FUNC-008",
+        "QSC-SHA3-FUNC-009",
+        "QSC-SHA3-FUNC-010",
+        "QSC-SHA3-FUNC-011",
+        "QSC-SHA3-FUNC-012"
+      ],
+      "historical_banner": "QSA-01A"
+    },
+    "SHAKE": {
+      "assurance_revision": "ca6d63c42153af979e0e6f9d01ea5118da0c084b",
+      "harness": "ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/Harness/shake_qualification.c",
+      "harness_sha256": "161ad6b7ac5613b89c38b5253aac9fe47a4a72fe5c5683123620a4bb81bba7fb",
+      "reference": "ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/References/generate.py",
+      "reference_sha256": "4edcd8b4d20751b0d75388f90f189064328a35a5f68593d9ab46ad2dc3e09376",
+      "shared_reference_sha256": "69f25817b195b4f87781792813ded3b23845b75092083ec6ef75374159c312c0",
+      "fixtures": {
+        "shake128.bin": "456f09b75fbea4c401354ae612207106a02e7a0e5c7c029efe48e2842cba00b0",
+        "shake256.bin": "e271977b487a2d17ab7f4b995b535b75c02d976b3f84d27169af4eda330ac849",
+        "shake512.bin": "be3a0d98ff9616f82632c94636c8de8e65d5a69761c981c484d171c87ecaaa65"
+      },
+      "expected_group_ids": [
+        "QSC-SHAKE-FUNC-001",
+        "QSC-SHAKE-FUNC-002",
+        "QSC-SHAKE-FUNC-003",
+        "QSC-SHAKE-FUNC-004",
+        "QSC-SHAKE-FUNC-005",
+        "QSC-SHAKE-FUNC-006",
+        "QSC-SHAKE-FUNC-007",
+        "QSC-SHAKE-FUNC-008",
+        "QSC-SHAKE-FUNC-009",
+        "QSC-SHAKE-FUNC-010",
+        "QSC-SHAKE-FUNC-011",
+        "QSC-SHAKE-FUNC-012",
+        "QSC-SHAKE-FUNC-013",
+        "QSC-SHAKE-FUNC-014",
+        "QSC-SHAKE-FUNC-015",
+        "QSC-SHAKE-FUNC-016",
+        "QSC-SHAKE-FUNC-017",
+        "QSC-SHAKE-FUNC-018"
+      ],
+      "historical_banner": "QSA-01B"
+    },
+    "CSHAKE": {
+      "assurance_revision": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f",
+      "harness": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/Harness/cshake_qualification.c",
+      "harness_sha256": "3a82d48a6c12e94e2fdaba76c03bbc4356016e5fb7c0bdbaebca9d6a78fef773",
+      "reference": "d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/References/generate.py",
+      "reference_sha256": "f43388d33289c5dba3180dbb374a4554c43c1e32e9a43d20a1050224b5c70c5f",
+      "shared_reference_sha256": "69f25817b195b4f87781792813ded3b23845b75092083ec6ef75374159c312c0",
+      "fixtures": {
+        "cshake128.bin": "971637bc68e5578773024e983d1990fc98140edd1d41d0899c677382e169c564",
+        "cshake128_update.bin": "9face0237cc2452a84c775b5e51d8541d9da0c3b4bac96cb9614f68fe615a7a2",
+        "cshake256.bin": "b5c42adfb0ac18661e151752158d9146cd21b69893dcc4e03a82978581b67104",
+        "cshake256_update.bin": "c1983c4e85a5b1f12ddc6a7c506b39bcdfa4cf2de488652a0afec98027709b84",
+        "cshake512.bin": "cc3be74bb0175c7366d746908530cb6a8952c43cc29ee1d41073566c07d4cf4b",
+        "cshake512_update.bin": "69eba64996be4240f9d5a3a918750ef8e16ed53bbf9ef2cdd054af7ebeca3c5d"
+      },
+      "expected_group_ids": [
+        "QSC-CSHAKE-FUNC-001",
+        "QSC-CSHAKE-FUNC-002",
+        "QSC-CSHAKE-FUNC-003",
+        "QSC-CSHAKE-FUNC-004",
+        "QSC-CSHAKE-FUNC-005",
+        "QSC-CSHAKE-FUNC-006",
+        "QSC-CSHAKE-FUNC-007",
+        "QSC-CSHAKE-FUNC-008",
+        "QSC-CSHAKE-FUNC-009"
+      ],
+      "historical_banner": "QSA-01C"
+    },
+    "KMAC": {
+      "assurance_revision": "1a64835225a6cf91b81f86c92a5eb891133c4cef",
+      "harness": "1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/Harness/kmac_qualification.c",
+      "harness_sha256": "8eb42e0c91dc177574b5b58a8b2163042f8ac859ab7ca20802ff982c37bdfc2f",
+      "reference": "1a64835225a6cf91b81f86c92a5eb891133c4cef/Assurance/Components/KMAC/References/generate.py",
+      "reference_sha256": "0c53f32cba7ce3e2752bfdaf0be30d3a542a6b488287a682e7a1b5e8454ce888",
+      "shared_reference_sha256": "69f25817b195b4f87781792813ded3b23845b75092083ec6ef75374159c312c0",
+      "fixtures": {
+        "kmac128.bin": "6eae3922ca50fd212741c33a5ed7672599a5aadbfb42625483c285b4433e6a02",
+        "kmac256.bin": "793dcd23aedc651f26db3249f455c1bfa3950df5a18d24544bbaeeba0a62c820",
+        "kmac512.bin": "e4f7b92a71130898e0b30093c7ae6586ea324d41c5dbfb2be0185a6d943b2d01"
+      },
+      "expected_group_ids": [
+        "QSC-KMAC-FUNC-001",
+        "QSC-KMAC-FUNC-002",
+        "QSC-KMAC-FUNC-003",
+        "QSC-KMAC-FUNC-004",
+        "QSC-KMAC-FUNC-005",
+        "QSC-KMAC-FUNC-006",
+        "QSC-KMAC-FUNC-007",
+        "QSC-KMAC-FUNC-008",
+        "QSC-KMAC-FUNC-009",
+        "QSC-KMAC-FUNC-010",
+        "QSC-KMAC-FUNC-011",
+        "QSC-KMAC-FUNC-012",
+        "QSC-KMAC-FUNC-013",
+        "QSC-KMAC-FUNC-014",
+        "QSC-KMAC-FUNC-015",
+        "QSC-KMAC-FUNC-016",
+        "QSC-KMAC-FUNC-017",
+        "QSC-KMAC-FUNC-018",
+        "QSC-KMAC-FUNC-019",
+        "QSC-KMAC-FUNC-020"
+      ],
+      "historical_banner": "QSA-01D"
+    }
+  },
+  "profiles": {
+    "linux-x86_64-gcc-avx2": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "compiler": "gcc",
+      "compiler_command": "gcc-14",
+      "required_version_major": 14,
+      "backend": "AVX2",
+      "isa_flags": [
+        "-mavx2",
+        "-maes",
+        "-mpclmul",
+        "-mbmi2"
+      ],
+      "cpu_features": [
+        "avx",
+        "avx2",
+        "aes",
+        "pclmulqdq",
+        "bmi2"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan",
+        "coverage"
+      ],
+      "integration_cpu_target": "AVX2",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04",
+      "optional": false
+    },
+    "linux-x86_64-gcc-avx512": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "compiler": "gcc",
+      "compiler_command": "gcc-14",
+      "required_version_major": 14,
+      "backend": "AVX512",
+      "isa_flags": [
+        "-mavx512f",
+        "-mavx512bw",
+        "-mavx512dq",
+        "-mavx512vl",
+        "-mavx2",
+        "-maes",
+        "-mpclmul",
+        "-mbmi2"
+      ],
+      "cpu_features": [
+        "avx",
+        "avx2",
+        "avx512f",
+        "avx512bw",
+        "avx512dq",
+        "avx512vl",
+        "aes",
+        "pclmulqdq",
+        "bmi2"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan",
+        "coverage"
+      ],
+      "integration_cpu_target": "AVX512",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04",
+      "optional": false
+    },
+    "linux-x86_64-clang-baseline": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "compiler": "clang",
+      "compiler_command": "clang-18",
+      "required_version_major": 18,
+      "backend": "BASELINE",
+      "isa_flags": [],
+      "cpu_features": [],
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04",
+      "optional": false
+    },
+    "linux-x86_64-clang-avx2": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "compiler": "clang",
+      "compiler_command": "clang-18",
+      "required_version_major": 18,
+      "backend": "AVX2",
+      "isa_flags": [
+        "-mavx2",
+        "-maes",
+        "-mpclmul",
+        "-mbmi2"
+      ],
+      "cpu_features": [
+        "avx",
+        "avx2",
+        "aes",
+        "pclmulqdq",
+        "bmi2"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "integration_cpu_target": "AVX2",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04",
+      "optional": false
+    },
+    "linux-x86_64-clang-avx512": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "compiler": "clang",
+      "compiler_command": "clang-18",
+      "required_version_major": 18,
+      "backend": "AVX512",
+      "isa_flags": [
+        "-mavx512f",
+        "-mavx512bw",
+        "-mavx512dq",
+        "-mavx512vl",
+        "-mavx2",
+        "-maes",
+        "-mpclmul",
+        "-mbmi2"
+      ],
+      "cpu_features": [
+        "avx",
+        "avx2",
+        "avx512f",
+        "avx512bw",
+        "avx512dq",
+        "avx512vl",
+        "aes",
+        "pclmulqdq",
+        "bmi2"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "integration_cpu_target": "AVX512",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04",
+      "optional": false
+    },
+    "windows-x86_64-msvc-baseline": {
+      "os": "Windows",
+      "architecture": "x86_64",
+      "compiler": "msvc",
+      "compiler_command": "cl",
+      "required_version_major": 19,
+      "backend": "BASELINE",
+      "isa_flags": [],
+      "cpu_features": [],
+      "modes": [
+        "release",
+        "asan"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": false,
+      "runner": "windows-2025",
+      "optional": false
+    },
+    "windows-x86_64-msvc-avx2": {
+      "os": "Windows",
+      "architecture": "x86_64",
+      "compiler": "msvc",
+      "compiler_command": "cl",
+      "required_version_major": 19,
+      "backend": "AVX2",
+      "isa_flags": [
+        "/arch:AVX2"
+      ],
+      "cpu_features": [
+        "avx",
+        "avx2",
+        "aes",
+        "pclmulqdq",
+        "bmi2"
+      ],
+      "modes": [
+        "release",
+        "asan"
+      ],
+      "integration_cpu_target": "AVX2",
+      "full_integration_requested": true,
+      "runner": "windows-2025",
+      "optional": false
+    },
+    "windows-x86_64-msvc-avx512": {
+      "os": "Windows",
+      "architecture": "x86_64",
+      "compiler": "msvc",
+      "compiler_command": "cl",
+      "required_version_major": 19,
+      "backend": "AVX512",
+      "isa_flags": [
+        "/arch:AVX512"
+      ],
+      "cpu_features": [
+        "avx",
+        "avx2",
+        "avx512f",
+        "avx512bw",
+        "avx512dq",
+        "avx512vl",
+        "aes",
+        "pclmulqdq",
+        "bmi2"
+      ],
+      "modes": [
+        "release",
+        "asan"
+      ],
+      "integration_cpu_target": "AVX512",
+      "full_integration_requested": true,
+      "runner": "windows-2025",
+      "optional": false
+    },
+    "linux-aarch64-gcc-neon": {
+      "os": "Linux",
+      "architecture": "aarch64",
+      "compiler": "gcc",
+      "compiler_command": "gcc-14",
+      "required_version_major": 14,
+      "backend": "NEON",
+      "isa_flags": [
+        "-march=armv8-a+simd"
+      ],
+      "cpu_features": [
+        "asimd"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan",
+        "coverage"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04-arm",
+      "optional": false
+    },
+    "linux-aarch64-gcc-arm-sha3": {
+      "os": "Linux",
+      "architecture": "aarch64",
+      "compiler": "gcc",
+      "compiler_command": "gcc-14",
+      "required_version_major": 14,
+      "backend": "ARM-SHA3",
+      "isa_flags": [
+        "-march=armv8.2-a+sha3"
+      ],
+      "cpu_features": [
+        "asimd",
+        "sha3"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan",
+        "coverage"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04-arm",
+      "optional": true
+    },
+    "linux-aarch64-clang-neon": {
+      "os": "Linux",
+      "architecture": "aarch64",
+      "compiler": "clang",
+      "compiler_command": "clang-18",
+      "required_version_major": 18,
+      "backend": "NEON",
+      "isa_flags": [
+        "-march=armv8-a+simd"
+      ],
+      "cpu_features": [
+        "asimd"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04-arm",
+      "optional": false
+    },
+    "linux-aarch64-clang-arm-sha3": {
+      "os": "Linux",
+      "architecture": "aarch64",
+      "compiler": "clang",
+      "compiler_command": "clang-18",
+      "required_version_major": 18,
+      "backend": "ARM-SHA3",
+      "isa_flags": [
+        "-march=armv8.2-a+sha3"
+      ],
+      "cpu_features": [
+        "asimd",
+        "sha3"
+      ],
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": true,
+      "runner": "ubuntu-24.04-arm",
+      "optional": true
+    },
+    "linux-x86_64-gcc-unrolled": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "compiler": "gcc",
+      "compiler_command": "gcc-14",
+      "required_version_major": 14,
+      "backend": "UNROLLED",
+      "isa_flags": [
+        "-DQSC_KECCAK_UNROLLED_PERMUTATION=1"
+      ],
+      "cpu_features": [],
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "integration_cpu_target": "BASELINE",
+      "full_integration_requested": false,
+      "runner": "ubuntu-24.04",
+      "optional": true
+    }
+  },
+  "timeout_seconds": {
+    "reference": 180,
+    "compile": 180,
+    "execute": 180,
+    "integration_configure": 180,
+    "integration_build": 900,
+    "integration_smoke": 180
+  },
+  "coverage_policy": "GCC compilation with -O0 --coverage, separate native profile per artifact. Sum/union only from matching instrumentation layout. No coverage percentage is declared until execution.",
+  "timing_policy": "Retain established scalar targets. New native timing cases pending applicability review and FINAL-05 authorization; no repeated measurement or presumption of constant time. For new measurements record calibration, full tool identity, class counts, seed, thresholds, and executable hash.",
+  "formal_policy": "Retain existing bounded 25 CBMC and 23 BINSEC target results within scope; no newly claimed target or new proof. Historical configured unwind 202/520. Require scope/model/bounds and solver completion on any subsequently approved supplemental target.",
+  "workflow_python_version": "3.12.10"
+}
