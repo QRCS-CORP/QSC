@@ -1,0 +1,44 @@
+name: QSA-12 TLS existing functional regression
+
+on:
+  push:
+    branches: [assurance/qsa-12-01a]
+    paths:
+      - 'Assurance/Components/TLS13/Harness/**'
+      - '.github/workflows/assurance-qsa12-tls-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Configure
+        run: cmake -S Assurance/Components/TLS13/Harness -B build-qsa12 -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF
+      - name: Build
+        run: cmake --build build-qsa12 --target qsa12_tls_regression
+      - name: Run existing regression
+        run: ctest --test-dir build-qsa12 --no-tests=error --verbose --output-log qsa12-regression.log
+      - name: Retain test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qsa12-regression-${{ matrix.os }}
+          path: |
+            qsa12-regression.log
+            build-qsa12/Testing/Temporary/LastTest.log
+            build-qsa12/CMakeCache.txt
+          if-no-files-found: warn
