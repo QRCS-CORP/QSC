@@ -1,0 +1,4885 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "KMAC",
+  "path_base": "Assurance/",
+  "acceptance": {
+    "campaign": "Keccak family final qualification",
+    "status": "accepted_within_qualified_scope",
+    "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "corrected_workflow_run_id": 50665139699,
+    "group_executions": {
+      "passed": 460,
+      "expected": 460
+    },
+    "supporting_record": "Components/KMAC/Results/supplemental-qualification.json",
+    "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+  },
+  "historical_summary": {
+    "subject": "KMAC",
+    "stable_ids": 52,
+    "historical_indexed_executions": 74,
+    "unique_named_groups": 20,
+    "historical_registered_subcases": 11092,
+    "timing_targets": 8,
+    "cbmc_targets": 8,
+    "cbmc_property_outcomes": 40200,
+    "binsec_targets": 8,
+    "hosted_passed": 460,
+    "hosted_expected": 460,
+    "disposition": "accepted_within_qualified_scope"
+  },
+  "current_core_profiles": [
+    {
+      "profile": "linux-aarch64-clang-neon",
+      "artifact_id": 17381659299,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "aarch64",
+        "required": [
+          "asimd"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "asimd",
+          "asimddp",
+          "asimdfhm",
+          "asimdhp",
+          "asimdrdm",
+          "atomics",
+          "bf16",
+          "cpuid",
+          "crc32",
+          "dcpodp",
+          "dcpop",
+          "evtstrm",
+          "fcma",
+          "flagm",
+          "flagm2",
+          "fp",
+          "fphp",
+          "frint",
+          "i8mm",
+          "ilrcpc",
+          "jscvt",
+          "lrcpc",
+          "paca",
+          "pacg",
+          "pmull",
+          "sb",
+          "sha1",
+          "sha2",
+          "sha3",
+          "sha512",
+          "sm3",
+          "sm4",
+          "sve",
+          "sve2",
+          "sveaes",
+          "svebf16",
+          "svebitperm",
+          "svei8mm",
+          "svesha3",
+          "svesm4",
+          "uscat"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-march=armv8-a+simd"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-clang-neon-50665139699-1.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "685ae470b40954761eedfbc8f35d9060ca744b37187990504290330836d0b405",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "0f7ed380dcd7005c4beec67a8253e80b55a164493794f56c3fa391d4b5c15e9b",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-aarch64-gcc-neon",
+      "artifact_id": 17381737984,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 14,
+      "actual_compiler_version_log": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "aarch64",
+        "required": [
+          "asimd"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "asimd",
+          "asimddp",
+          "asimdfhm",
+          "asimdhp",
+          "asimdrdm",
+          "atomics",
+          "bf16",
+          "cpuid",
+          "crc32",
+          "dcpodp",
+          "dcpop",
+          "evtstrm",
+          "fcma",
+          "flagm",
+          "flagm2",
+          "fp",
+          "fphp",
+          "frint",
+          "i8mm",
+          "ilrcpc",
+          "jscvt",
+          "lrcpc",
+          "paca",
+          "pacg",
+          "pmull",
+          "sb",
+          "sha1",
+          "sha2",
+          "sha3",
+          "sha512",
+          "sm3",
+          "sm4",
+          "sve",
+          "sve2",
+          "sveaes",
+          "svebf16",
+          "svebitperm",
+          "svei8mm",
+          "svesha3",
+          "svesm4",
+          "uscat"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-march=armv8-a+simd"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-gcc-neon-50665139699-1.zip",
+      "component_named_groups_expected": 60,
+      "component_named_groups_passed": 60,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "6ab788ff65e00ea312d653b01ddce009060ca0f91f4cee6c425c10547c14433c",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "1eb07d009fb0b9688ddc00a8a52650ca399e3910f4127afdefa8ba0d50dc259d",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        },
+        {
+          "mode": "coverage",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O0",
+            "-g",
+            "--coverage"
+          ],
+          "symbol_evidence": "pass",
+          "coverage": {
+            "functions": [
+              69,
+              69
+            ],
+            "lines": [
+              3542,
+              3549
+            ],
+            "branches": [
+              851,
+              1488
+            ],
+            "raw_sha256": "772beeb8a159304d57dc1689287453a7ee08151c868c3edd9f192537de618384",
+            "gcov_version": "14.2.0"
+          },
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "718bafba521e5fcc21b7263a11fe5fed67489c765d3c9fea917b8e5edeb7a46c",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-clang-avx2",
+      "artifact_id": 17381743008,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "clzero",
+          "cmov",
+          "cmp_legacy",
+          "constant_tsc",
+          "cpuid",
+          "cr8_legacy",
+          "cx16",
+          "cx8",
+          "de",
+          "decodeassists",
+          "erms",
+          "extd_apicid",
+          "f16c",
+          "flushbyasid",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fsrm",
+          "fxsr",
+          "fxsr_opt",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "misalignsse",
+          "mmx",
+          "mmxext",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "npt",
+          "nrip_save",
+          "nx",
+          "osvw",
+          "pae",
+          "pat",
+          "pausefilter",
+          "pcid",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pfthreshold",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdpru",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "sha_ni",
+          "smap",
+          "smep",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "sse4a",
+          "ssse3",
+          "svm",
+          "syscall",
+          "topoext",
+          "tsc",
+          "tsc_known_freq",
+          "tsc_reliable",
+          "tsc_scale",
+          "umip",
+          "user_shstk",
+          "v_vmsave_vmload",
+          "vaes",
+          "vmcb_clean",
+          "vme",
+          "vmmcall",
+          "vpclmulqdq",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveerptr",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx2-50665139699-1.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "036b64f56b6a930f7d0a38e67acfc954974d7acb6fe576990d15ca97aa0b6092",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "905f85133c4d38fbb4cf5da2d10038e3f8d4c95f683e39578c744323a7e50fb6",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-clang-avx512",
+      "artifact_id": 17384327903,
+      "attempt": 2,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vp2intersect",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "clzero",
+          "cmov",
+          "cmp_legacy",
+          "constant_tsc",
+          "cpuid",
+          "cr8_legacy",
+          "cx16",
+          "cx8",
+          "de",
+          "decodeassists",
+          "erms",
+          "extd_apicid",
+          "f16c",
+          "flushbyasid",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fsrm",
+          "fxsr",
+          "fxsr_opt",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "misalignsse",
+          "mmx",
+          "mmxext",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "npt",
+          "nrip_save",
+          "nx",
+          "osvw",
+          "pae",
+          "pat",
+          "pausefilter",
+          "pcid",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pfthreshold",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdpru",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "sha_ni",
+          "smap",
+          "smep",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "sse4a",
+          "ssse3",
+          "svm",
+          "syscall",
+          "topoext",
+          "tsc",
+          "tsc_known_freq",
+          "tsc_reliable",
+          "tsc_scale",
+          "umip",
+          "user_shstk",
+          "v_vmsave_vmload",
+          "vaes",
+          "vmcb_clean",
+          "vme",
+          "vmmcall",
+          "vpclmulqdq",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveerptr",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx512f",
+          "-mavx512bw",
+          "-mavx512dq",
+          "-mavx512vl",
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx512-50665139699-2.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "3ea5642e7c109c75f2826013df41dd1cb052259953949bfacd5e96593e397a15",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "6b22e04d2e12232d90959858e7c0784427c31051cfa312c1f1f43c3f3b94eae9",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-clang-baseline",
+      "artifact_id": 17381981614,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "ept",
+          "ept_ad",
+          "erms",
+          "f16c",
+          "flexpriority",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tme",
+          "tpr_shadow",
+          "tsc",
+          "tsc_adjust",
+          "tsc_deadline_timer",
+          "tsc_known_freq",
+          "umip",
+          "vaes",
+          "vme",
+          "vmx",
+          "vnmi",
+          "vpclmulqdq",
+          "vpid",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": []
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-baseline-50665139699-1.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9de2b7b1b082e647b678ba8fc726183354af37abd776968f77f86ccf2b00ff23",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "4ac225b26ea85574fa5c904e4a1b42e7dada3ad45a9a7bbe06c880ceb2963546",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-gcc-avx2",
+      "artifact_id": 17381364182,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 14,
+      "actual_compiler_version_log": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "ept",
+          "ept_ad",
+          "erms",
+          "f16c",
+          "flexpriority",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tme",
+          "tpr_shadow",
+          "tsc",
+          "tsc_adjust",
+          "tsc_deadline_timer",
+          "tsc_known_freq",
+          "umip",
+          "vaes",
+          "vme",
+          "vmx",
+          "vnmi",
+          "vpclmulqdq",
+          "vpid",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx2-50665139699-1.zip",
+      "component_named_groups_expected": 60,
+      "component_named_groups_passed": 60,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "23a3250335384a380f959a14a910ec8fb2147e2728674dfe33f7c28126862b5e",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "fe3c700c9e3f0de4df7e7c4cd6e921cc3249f7bbe07c66b787ff7fd9145e4263",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        },
+        {
+          "mode": "coverage",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O0",
+            "-g",
+            "--coverage"
+          ],
+          "symbol_evidence": "pass",
+          "coverage": {
+            "functions": [
+              69,
+              69
+            ],
+            "lines": [
+              3727,
+              3735
+            ],
+            "branches": [
+              922,
+              1584
+            ],
+            "raw_sha256": "87165080e351f48587845e0a93d441d39135270611189fb4fd7b395741a70bf4",
+            "gcov_version": "14.2.0"
+          },
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "ef43b8576f0bc26b60ad482535c24fbfcd1eee378a8f9b738392e06ddeda4a4d",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-gcc-avx512",
+      "artifact_id": 17381099247,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 14,
+      "actual_compiler_version_log": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "ept",
+          "ept_ad",
+          "erms",
+          "f16c",
+          "flexpriority",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tme",
+          "tpr_shadow",
+          "tsc",
+          "tsc_adjust",
+          "tsc_deadline_timer",
+          "tsc_known_freq",
+          "umip",
+          "vaes",
+          "vme",
+          "vmx",
+          "vnmi",
+          "vpclmulqdq",
+          "vpid",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx512f",
+          "-mavx512bw",
+          "-mavx512dq",
+          "-mavx512vl",
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx512-50665139699-1.zip",
+      "component_named_groups_expected": 60,
+      "component_named_groups_passed": 60,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9eba4a6c15266718806314a0f02fe34bce05113abdc648bc6c5f16a14627bd36",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "f99312cd110a307c4aaa6acb4d024f4b521ad3fda196dfa11d21be66306e23f1",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        },
+        {
+          "mode": "coverage",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O0",
+            "-g",
+            "--coverage"
+          ],
+          "symbol_evidence": "pass",
+          "coverage": {
+            "functions": [
+              76,
+              76
+            ],
+            "lines": [
+              4351,
+              4360
+            ],
+            "branches": [
+              1032,
+              1736
+            ],
+            "raw_sha256": "749ee4c6f4d692e015b706cfdb12da926dd411e73b2f09cacb449a83c03d2a42",
+            "gcov_version": "14.2.0"
+          },
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "4ea79fe770dad19793684dd7b5e467b4ded58339864de9fb546a59ce18929d40",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        }
+      ]
+    },
+    {
+      "profile": "windows-x86_64-msvc-avx2",
+      "artifact_id": 17381542957,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 19,
+      "actual_compiler_version_log": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\nCompiler Passes:\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.EXE:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c2.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe:      Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.52.37032.0\r\n\r\ncl : Command line error D8003 : missing source filename",
+      "cpu_preflight": {
+        "os": "Windows",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "/arch:AVX2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx2-50665139699-1.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX2"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "5c05ad4295f6cb10f9b914e0cd21f0bc59c8326ed4ed965a5da5dbfa2cdfc11c",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX2",
+            "/fsanitize=address",
+            "/Zi"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9b469d8cd9d7536703a669ba0d87756b24d940dd46113660ed9da3e0726e315e",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "windows-x86_64-msvc-avx512",
+      "artifact_id": 17383943887,
+      "attempt": 3,
+      "status": "pass",
+      "compiler_major": 19,
+      "actual_compiler_version_log": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\nCompiler Passes:\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.EXE:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c2.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe:      Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.52.37032.0\r\n\r\ncl : Command line error D8003 : missing source filename",
+      "cpu_preflight": {
+        "os": "Windows",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "/arch:AVX512"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-3.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX512"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9494703634a3992926a2a4b636f343daad9f6dc1bcc8c2c7b9890dc610e6bdad",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX512",
+            "/fsanitize=address",
+            "/Zi"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9fc21fd6110ac89a948511b2fb087da63d90a020cd6ee05229c0b922cd824169",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "windows-x86_64-msvc-baseline",
+      "artifact_id": 17380759967,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 19,
+      "actual_compiler_version_log": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\nCompiler Passes:\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.EXE:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c2.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe:      Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.52.37032.0\r\n\r\ncl : Command line error D8003 : missing source filename",
+      "cpu_preflight": {
+        "os": "Windows",
+        "architecture": "x86_64",
+        "required": [],
+        "cpu_check": "available",
+        "observed": [],
+        "missing": []
+      },
+      "integration": {
+        "status": "not_requested"
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-baseline-50665139699-1.zip",
+      "component_named_groups_expected": 40,
+      "component_named_groups_passed": 40,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "f411317c149e49ec51f10ecb4fa8eca8f5caa929ea91ab2ce0cebeedc870b6fe",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/fsanitize=address",
+            "/Zi"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "KMAC",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-KMAC-FUNC-001",
+              "QSC-KMAC-FUNC-002",
+              "QSC-KMAC-FUNC-003",
+              "QSC-KMAC-FUNC-004",
+              "QSC-KMAC-FUNC-005",
+              "QSC-KMAC-FUNC-006",
+              "QSC-KMAC-FUNC-007",
+              "QSC-KMAC-FUNC-008",
+              "QSC-KMAC-FUNC-009",
+              "QSC-KMAC-FUNC-010",
+              "QSC-KMAC-FUNC-011",
+              "QSC-KMAC-FUNC-012",
+              "QSC-KMAC-FUNC-013",
+              "QSC-KMAC-FUNC-014",
+              "QSC-KMAC-FUNC-015",
+              "QSC-KMAC-FUNC-016",
+              "QSC-KMAC-FUNC-017",
+              "QSC-KMAC-FUNC-018",
+              "QSC-KMAC-FUNC-019",
+              "QSC-KMAC-FUNC-020"
+            ],
+            "named_groups_passed": 20,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-001",
+                "name": "KMAC128 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-002",
+                "name": "KMAC256 NIST known-answer vector"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-003",
+                "name": "KMAC128 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-004",
+                "name": "KMAC128 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-005",
+                "name": "KMAC128 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-006",
+                "name": "KMAC128 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-007",
+                "name": "KMAC128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-008",
+                "name": "KMAC128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-009",
+                "name": "KMAC256 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-010",
+                "name": "KMAC256 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-011",
+                "name": "KMAC256 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-012",
+                "name": "KMAC256 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-013",
+                "name": "KMAC256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-014",
+                "name": "KMAC256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-015",
+                "name": "KMAC512 fixed-output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-016",
+                "name": "KMAC512 full incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-017",
+                "name": "KMAC512 fragmented incremental update"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-018",
+                "name": "KMAC512 KMACXOF output matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-019",
+                "name": "KMAC512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-KMAC-FUNC-020",
+                "name": "KMAC512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "aaadae2ae77b059bdfea3fa5542d300ed387ff5f0266b6463e52b0e07a092ac9",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "shared_coverage_inventory": [
+    {
+      "profile": "historical GCC scalar",
+      "functions": [
+        61,
+        61
+      ],
+      "lines": [
+        3266,
+        3273
+      ],
+      "branches": [
+        828,
+        1464
+      ]
+    },
+    {
+      "profile": "hosted GCC AVX2",
+      "functions": [
+        69,
+        69
+      ],
+      "lines": [
+        3727,
+        3735
+      ],
+      "branches": [
+        922,
+        1584
+      ]
+    },
+    {
+      "profile": "hosted GCC AVX512",
+      "functions": [
+        76,
+        76
+      ],
+      "lines": [
+        4351,
+        4360
+      ],
+      "branches": [
+        1032,
+        1736
+      ]
+    },
+    {
+      "profile": "hosted GCC ARM64 NEON",
+      "functions": [
+        69,
+        69
+      ],
+      "lines": [
+        3542,
+        3549
+      ],
+      "branches": [
+        851,
+        1488
+      ]
+    }
+  ],
+  "shared_scope_and_limits": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+  "shared_original_archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+  "historical_source_scope": "KMAC128/256 and KMACXOF128/256 (SP 800-185); QSC KMAC512 and KMACXOF512 extensions."
+}

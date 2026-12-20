@@ -29,7 +29,7 @@
       "aliases": "SHA3-256, SHA3-512, SHA3-128 extension, Keccak-f[1600]",
       "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "archive_accepted_publication_approval_pending",
+      "publication_status": "accepted_within_qualified_scope",
       "readme": "Components/SHA3/README.md",
       "results": "Components/SHA3/Results/results.json",
       "test_index": "Components/SHA3/Results/README.md",
@@ -37,15 +37,32 @@
       "coverage": "Components/SHA3/Results/coverage.json",
       "artifacts": "Components/SHA3/Results/artifacts.json",
       "applicability": "Components/SHA3/Results/applicability.json",
-      "analysis": "Components/SHA3/Analysis/README.md"
+      "analysis": "Components/SHA3/Analysis/README.md",
+      "historical_publication_status": "archive_accepted_publication_approval_pending",
+      "supplemental_qualification": {
+        "campaign": "Keccak family final qualification",
+        "status": "accepted_within_qualified_scope",
+        "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+        "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+        "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "corrected_workflow_run_id": 50665139699,
+        "group_executions": {
+          "passed": 276,
+          "expected": 276
+        },
+        "supporting_record": "Components/SHA3/Results/supplemental-qualification.json",
+        "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+        "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+        "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      }
     },
     {
       "id": "SHAKE",
       "name": "SHAKE extendable-output functions",
-      "aliases": "SHAKE128, SHAKE256, SHAKE512 extension, scalar x4/x8",
+      "aliases": "SHAKE128, SHAKE256, SHAKE512 extension, applicable scalar/native x4/x8",
       "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "archive_accepted_publication_approval_pending",
+      "publication_status": "accepted_within_qualified_scope",
       "readme": "Components/SHAKE/README.md",
       "results": "Components/SHAKE/Results/results.json",
       "test_index": "Components/SHAKE/Results/README.md",
@@ -53,7 +70,24 @@
       "coverage": "Components/SHAKE/Results/coverage.json",
       "artifacts": "Components/SHAKE/Results/artifacts.json",
       "applicability": "Components/SHAKE/Results/applicability.json",
-      "analysis": "Components/SHAKE/Analysis/README.md"
+      "analysis": "Components/SHAKE/Analysis/README.md",
+      "historical_publication_status": "archive_accepted_publication_approval_pending",
+      "supplemental_qualification": {
+        "campaign": "Keccak family final qualification",
+        "status": "accepted_within_qualified_scope",
+        "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+        "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+        "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "corrected_workflow_run_id": 50665139699,
+        "group_executions": {
+          "passed": 414,
+          "expected": 414
+        },
+        "supporting_record": "Components/SHAKE/Results/supplemental-qualification.json",
+        "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+        "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+        "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      }
     },
     {
       "id": "CSHAKE",
@@ -61,7 +95,7 @@
       "aliases": "cSHAKE128, cSHAKE256, cSHAKE512 extension",
       "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "archive_accepted_publication_approval_pending",
+      "publication_status": "accepted_within_qualified_scope",
       "readme": "Components/CSHAKE/README.md",
       "results": "Components/CSHAKE/Results/results.json",
       "test_index": "Components/CSHAKE/Results/README.md",
@@ -69,15 +103,32 @@
       "coverage": "Components/CSHAKE/Results/coverage.json",
       "artifacts": "Components/CSHAKE/Results/artifacts.json",
       "applicability": "Components/CSHAKE/Results/applicability.json",
-      "analysis": "Components/CSHAKE/Analysis/README.md"
+      "analysis": "Components/CSHAKE/Analysis/README.md",
+      "historical_publication_status": "archive_accepted_publication_approval_pending",
+      "supplemental_qualification": {
+        "campaign": "Keccak family final qualification",
+        "status": "accepted_within_qualified_scope",
+        "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+        "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+        "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "corrected_workflow_run_id": 50665139699,
+        "group_executions": {
+          "passed": 207,
+          "expected": 207
+        },
+        "supporting_record": "Components/CSHAKE/Results/supplemental-qualification.json",
+        "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+        "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+        "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      }
     },
     {
       "id": "KMAC",
       "name": "KMAC and KMACXOF message authentication",
-      "aliases": "KMAC128/256/512, KMACXOF128/256/512, scalar x4/x8",
+      "aliases": "KMAC128/256/512, KMACXOF128/256/512, applicable scalar/native fixed-output x4/x8",
       "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "archive_accepted_publication_approval_pending",
+      "publication_status": "accepted_within_qualified_scope",
       "readme": "Components/KMAC/README.md",
       "results": "Components/KMAC/Results/results.json",
       "test_index": "Components/KMAC/Results/README.md",
@@ -85,7 +136,24 @@
       "coverage": "Components/KMAC/Results/coverage.json",
       "artifacts": "Components/KMAC/Results/artifacts.json",
       "applicability": "Components/KMAC/Results/applicability.json",
-      "analysis": "Components/KMAC/Analysis/README.md"
+      "analysis": "Components/KMAC/Analysis/README.md",
+      "historical_publication_status": "archive_accepted_publication_approval_pending",
+      "supplemental_qualification": {
+        "campaign": "Keccak family final qualification",
+        "status": "accepted_within_qualified_scope",
+        "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+        "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+        "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "corrected_workflow_run_id": 50665139699,
+        "group_executions": {
+          "passed": 460,
+          "expected": 460
+        },
+        "supporting_record": "Components/KMAC/Results/supplemental-qualification.json",
+        "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+        "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+        "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      }
     },
     {
       "id": "RCS",
@@ -675,7 +743,16 @@
         "KMAC"
       ],
       "archive_status": "accepted",
-      "archive_index": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+      "archive_index": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json",
+      "supplemental_qualification": {
+        "status": "accepted_within_qualified_scope",
+        "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+        "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+        "core_profiles": 10,
+        "group_executions_passed": 1357,
+        "group_executions_expected": 1357,
+        "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf"
+      }
     },
     {
       "id": "SHA2-family",
@@ -2576,5 +2653,190 @@
       "stable_test_ids": 34
     },
     "publication_status": "scoped_evidence_integrated_final_acceptance_held"
+  },
+  "keccak_final_qualification": {
+    "source_reconciliation": {
+      "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "inspected_release_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+      "current_master_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+      "current_source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+      "current_root_tree": "f56aea161212f6566af9a6d2c8d6efa36d7763ce",
+      "historical_source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+      "identical_relevant_source_header_blobs": 10,
+      "note": "Historical source-specific evidence retained; configuration-specific current runtime and flags independently verified."
+    },
+    "status": "accepted_within_qualified_scope",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "historical_summary": {
+      "stable_test_ids": 165,
+      "indexed_executions": 231,
+      "original_archives": 19,
+      "raw_results": 23,
+      "artifact_digest_rechecks": 834,
+      "primary_member_link_rechecks": 290,
+      "evidence_check_assertions": 2157,
+      "failed_evidence_check_assertions": 0,
+      "fixture_files": 16,
+      "fixture_matches": 16,
+      "reference_sample_recheck_count": 2,
+      "named_group_executions": 118,
+      "functional_case_executions_registry": 34558,
+      "production_timing_targets": 25,
+      "production_timing_raw_observations": 24994500,
+      "production_timing_selected_observations": 18568861,
+      "timing_traces_matched": 33,
+      "production_cbmc_targets": 25,
+      "cbmc_production_successful_property_check_outcomes": 123990,
+      "production_binsec_targets": 23,
+      "distinct_control_ids": 24,
+      "control_executions": 28,
+      "scalar_coverage_union": {
+        "functions": [
+          61,
+          61
+        ],
+        "lines": [
+          3266,
+          3273
+        ],
+        "branches": [
+          828,
+          1464
+        ]
+      },
+      "gap_count": 10,
+      "gap_priority_counts": {
+        "high": 2,
+        "medium": 6,
+        "low": 2
+      }
+    },
+    "core_summary": {
+      "profiles_observed": 10,
+      "passing_profiles": 10,
+      "incomplete_profiles": 0,
+      "named_groups_passed": 1357,
+      "named_groups_expected": 1357,
+      "groups_not_executed": 0,
+      "artifact_archives_verified": 16,
+      "manifest_member_verifications": 1001,
+      "reference_fixture_verifications": 160,
+      "compile_only_audits": 3,
+      "optional_profiles_not_run": 3,
+      "new_production_test_failures_observed": 0
+    },
+    "component_counts": [
+      {
+        "subject": "SHA3",
+        "stable_ids": 31,
+        "historical_indexed_executions": 46,
+        "unique_named_groups": 12,
+        "historical_registered_subcases": 534,
+        "timing_targets": 4,
+        "cbmc_targets": 4,
+        "cbmc_property_outcomes": 19080,
+        "binsec_targets": 2,
+        "hosted_passed": 276,
+        "hosted_expected": 276,
+        "disposition": "accepted_within_qualified_scope"
+      },
+      {
+        "subject": "SHAKE",
+        "stable_ids": 47,
+        "historical_indexed_executions": 67,
+        "unique_named_groups": 18,
+        "historical_registered_subcases": 4704,
+        "timing_targets": 7,
+        "cbmc_targets": 7,
+        "cbmc_property_outcomes": 34644,
+        "binsec_targets": 7,
+        "hosted_passed": 414,
+        "hosted_expected": 414,
+        "disposition": "accepted_within_qualified_scope"
+      },
+      {
+        "subject": "CSHAKE",
+        "stable_ids": 35,
+        "historical_indexed_executions": 44,
+        "unique_named_groups": 9,
+        "historical_registered_subcases": 18228,
+        "timing_targets": 6,
+        "cbmc_targets": 6,
+        "cbmc_property_outcomes": 30066,
+        "binsec_targets": 6,
+        "hosted_passed": 207,
+        "hosted_expected": 207,
+        "disposition": "accepted_within_qualified_scope"
+      },
+      {
+        "subject": "KMAC",
+        "stable_ids": 52,
+        "historical_indexed_executions": 74,
+        "unique_named_groups": 20,
+        "historical_registered_subcases": 11092,
+        "timing_targets": 8,
+        "cbmc_targets": 8,
+        "cbmc_property_outcomes": 40200,
+        "binsec_targets": 8,
+        "hosted_passed": 460,
+        "hosted_expected": 460,
+        "disposition": "accepted_within_qualified_scope"
+      }
+    ],
+    "original_artifacts_retained": 29,
+    "historical_primary_paths_restored": 207,
+    "scope_dispositions": [
+      {
+        "id": "K03-G01",
+        "disposition": "accepted",
+        "rationale": "Native core runtime and sanitizer groups passed on compatible CPUs. Optional profiles separately dispositioned."
+      },
+      {
+        "id": "K03-G02",
+        "disposition": "accepted_core_incomplete_visual_studio",
+        "rationale": "Nine core CMake integration builds and current baseline build evidence accepted. Three named MSBuild audits compiled but did not record explicit accelerated architecture switches; accelerated MSBuild claims remain incomplete."
+      },
+      {
+        "id": "K03-G03",
+        "disposition": "accepted_measured_coverage_deferred_exhaustive_disposition",
+        "rationale": "Four separate compiled inventories verified. Full remaining branch and path feasibility disposition is not complete; coverage is measured, not a proof."
+      },
+      {
+        "id": "K03-G04",
+        "disposition": "accepted_scoped_incomplete_broader_semantics",
+        "rationale": "Historical scalar lifecycle plus five linked x64 inspections, three COFF object inspections and two ARM64 relocation checks support lifecycle erasure. Broader operation-specific semantic proof and full ARM64 instruction and Windows linked-image inspection remain incomplete."
+      },
+      {
+        "id": "K03-G05",
+        "disposition": "accepted_historical_deferred_native",
+        "rationale": "25 historical timing screens accepted within measured scope. Native statistical timing and additional repetitions not executed; full calibration metadata for exact trace replay not retained."
+      },
+      {
+        "id": "K03-G06",
+        "disposition": "accepted_bounded_and_relational_deferred_broader_proof",
+        "rationale": "Historical 25 CBMC and 23 BINSEC scoped results accepted. No new formal analysis or compositional/backend-wide proof."
+      },
+      {
+        "id": "K03-G07",
+        "disposition": "accepted_supported_contract_deferred_fuzzing",
+        "rationale": "Deterministic boundary, lifecycle and sanitizer evidence accepted for supported interfaces. Dedicated fuzz execution not established."
+      },
+      {
+        "id": "K03-G08",
+        "disposition": "accepted",
+        "rationale": "Reference fixture equivalence and standards applicability accepted; QSC extensions separately identified."
+      },
+      {
+        "id": "K03-G09",
+        "disposition": "accepted_local_unrolled_deferred_optional_hosted",
+        "rationale": "Local GCC unrolled 118/118 passed; hosted unrolled and both ARM-SHA3 profiles not dispatched. No blanket optional backend claim."
+      },
+      {
+        "id": "K03-G10",
+        "disposition": "accepted_scoped",
+        "rationale": "Historical shared SHA3 static analyzer evidence accepted for inspected source and analyzer scope; not whole-library static analysis."
+      }
+    ]
   }
 }

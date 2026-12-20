@@ -418,5 +418,71 @@
       }
     }
   ],
-  "note": "Do not aggregate overlapping component coverage or different denominators."
+  "note": "Do not aggregate overlapping component coverage or different denominators.",
+  "supplemental_shared_compiled_inventories": {
+    "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "profiles": [
+      {
+        "profile": "historical GCC scalar",
+        "functions": [
+          61,
+          61
+        ],
+        "lines": [
+          3266,
+          3273
+        ],
+        "branches": [
+          828,
+          1464
+        ]
+      },
+      {
+        "profile": "hosted GCC AVX2",
+        "functions": [
+          69,
+          69
+        ],
+        "lines": [
+          3727,
+          3735
+        ],
+        "branches": [
+          922,
+          1584
+        ]
+      },
+      {
+        "profile": "hosted GCC AVX512",
+        "functions": [
+          76,
+          76
+        ],
+        "lines": [
+          4351,
+          4360
+        ],
+        "branches": [
+          1032,
+          1736
+        ]
+      },
+      {
+        "profile": "hosted GCC ARM64 NEON",
+        "functions": [
+          69,
+          69
+        ],
+        "lines": [
+          3542,
+          3549
+        ],
+        "branches": [
+          851,
+          1488
+        ]
+      }
+    ],
+    "scope": "Shared compiled sha3.c inventory; separate denominators. Historical construction-selected records remain unchanged."
+  }
 }

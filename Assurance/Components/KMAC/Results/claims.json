@@ -644,6 +644,55 @@
       ],
       "record": "Components/KMAC/Results/Tests/QSC-KMAC-TIMING-008.json",
       "review_status": "archive_accepted"
+    },
+    {
+      "claim_id": "KMAC-CORE-QUALIFICATION",
+      "subject_id": "KMAC",
+      "statement": "460/460 expected corrected hosted named group executions passed; core scoped engineering acceptance.",
+      "property": "implementation_qualification",
+      "scope": "KMAC128/256 and KMACXOF128/256 (SP 800-185); QSC KMAC512 and KMACXOF512 extensions. Fixed-output and XOF reference correspondence, incremental processing, supported key/customization/output matrices and equal-length fixed-output four- and eight-lane equivalence. No parallel KMACXOF export is claimed.",
+      "evidence_class": "executed_and_reviewed",
+      "status": "accepted_within_qualified_scope",
+      "supporting_test_ids": [
+        "QSC-KMAC-FUNC-001",
+        "QSC-KMAC-FUNC-002",
+        "QSC-KMAC-FUNC-003",
+        "QSC-KMAC-FUNC-004",
+        "QSC-KMAC-FUNC-005",
+        "QSC-KMAC-FUNC-006",
+        "QSC-KMAC-FUNC-007",
+        "QSC-KMAC-FUNC-008",
+        "QSC-KMAC-FUNC-009",
+        "QSC-KMAC-FUNC-010",
+        "QSC-KMAC-FUNC-011",
+        "QSC-KMAC-FUNC-012",
+        "QSC-KMAC-FUNC-013",
+        "QSC-KMAC-FUNC-014",
+        "QSC-KMAC-FUNC-015",
+        "QSC-KMAC-FUNC-016",
+        "QSC-KMAC-FUNC-017",
+        "QSC-KMAC-FUNC-018",
+        "QSC-KMAC-FUNC-019",
+        "QSC-KMAC-FUNC-020"
+      ],
+      "record": "Components/KMAC/Results/supplemental-qualification.json",
+      "review_status": "accepted_scoped"
     }
-  ]
+  ],
+  "supplemental_qualification": {
+    "campaign": "Keccak family final qualification",
+    "status": "accepted_within_qualified_scope",
+    "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "corrected_workflow_run_id": 50665139699,
+    "group_executions": {
+      "passed": 460,
+      "expected": 460
+    },
+    "supporting_record": "Components/KMAC/Results/supplemental-qualification.json",
+    "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+  }
 }

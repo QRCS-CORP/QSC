@@ -48,5 +48,22 @@
         "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/results.json"
       ]
     }
-  ]
+  ],
+  "supplemental_archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+  "supplemental_qualification": {
+    "campaign": "Keccak family final qualification",
+    "status": "accepted_within_qualified_scope",
+    "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "corrected_workflow_run_id": 50665139699,
+    "group_executions": {
+      "passed": 207,
+      "expected": 207
+    },
+    "supporting_record": "Components/CSHAKE/Results/supplemental-qualification.json",
+    "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+  }
 }

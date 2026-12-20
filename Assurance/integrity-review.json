@@ -680,5 +680,20 @@
       "Components/X509/SHA256SUMS"
     ],
     "scope": "Reconciled retained originals and recovered final macOS lifecycle evidence. No new implementation execution. Prior unrelated manifest entries retained."
+  },
+  "keccak_final_publication": {
+    "status": "byte_verified_scope_qualified",
+    "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "historical_recovered_paths_restored": 207,
+    "legacy_manifest_preserved": true,
+    "remaining_legacy_AES_paths_outside_scope": 25,
+    "original_hosted_archives": 29,
+    "corrected_hosted_archives": 16,
+    "initial_hosted_archives": 13,
+    "corrected_manifest_member_checks": 1001,
+    "initial_manifest_member_checks": 971,
+    "publication_executes_new_cryptographic_tests": false
   }
 }

@@ -134,5 +134,73 @@
       "reason": "Standard reference basis is distinct from a new formal design proof.",
       "test_ids": []
     }
+  ],
+  "supplemental_qualification": {
+    "campaign": "Keccak family final qualification",
+    "status": "accepted_within_qualified_scope",
+    "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "corrected_workflow_run_id": 50665139699,
+    "group_executions": {
+      "passed": 207,
+      "expected": 207
+    },
+    "supporting_record": "Components/CSHAKE/Results/supplemental-qualification.json",
+    "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+  },
+  "supplemental_scope_dispositions": [
+    {
+      "id": "K03-G01",
+      "disposition": "accepted",
+      "rationale": "Native core runtime and sanitizer groups passed on compatible CPUs. Optional profiles separately dispositioned."
+    },
+    {
+      "id": "K03-G02",
+      "disposition": "accepted_core_incomplete_visual_studio",
+      "rationale": "Nine core CMake integration builds and current baseline build evidence accepted. Three named MSBuild audits compiled but did not record explicit accelerated architecture switches; accelerated MSBuild claims remain incomplete."
+    },
+    {
+      "id": "K03-G03",
+      "disposition": "accepted_measured_coverage_deferred_exhaustive_disposition",
+      "rationale": "Four separate compiled inventories verified. Full remaining branch and path feasibility disposition is not complete; coverage is measured, not a proof."
+    },
+    {
+      "id": "K03-G04",
+      "disposition": "accepted_scoped_incomplete_broader_semantics",
+      "rationale": "Historical scalar lifecycle plus five linked x64 inspections, three COFF object inspections and two ARM64 relocation checks support lifecycle erasure. Broader operation-specific semantic proof and full ARM64 instruction and Windows linked-image inspection remain incomplete."
+    },
+    {
+      "id": "K03-G05",
+      "disposition": "accepted_historical_deferred_native",
+      "rationale": "25 historical timing screens accepted within measured scope. Native statistical timing and additional repetitions not executed; full calibration metadata for exact trace replay not retained."
+    },
+    {
+      "id": "K03-G06",
+      "disposition": "accepted_bounded_and_relational_deferred_broader_proof",
+      "rationale": "Historical 25 CBMC and 23 BINSEC scoped results accepted. No new formal analysis or compositional/backend-wide proof."
+    },
+    {
+      "id": "K03-G07",
+      "disposition": "accepted_supported_contract_deferred_fuzzing",
+      "rationale": "Deterministic boundary, lifecycle and sanitizer evidence accepted for supported interfaces. Dedicated fuzz execution not established."
+    },
+    {
+      "id": "K03-G08",
+      "disposition": "accepted",
+      "rationale": "Reference fixture equivalence and standards applicability accepted; QSC extensions separately identified."
+    },
+    {
+      "id": "K03-G09",
+      "disposition": "accepted_local_unrolled_deferred_optional_hosted",
+      "rationale": "Local GCC unrolled 118/118 passed; hosted unrolled and both ARM-SHA3 profiles not dispatched. No blanket optional backend claim."
+    },
+    {
+      "id": "K03-G10",
+      "disposition": "accepted_scoped",
+      "rationale": "Historical shared SHA3 static analyzer evidence accepted for inspected source and analyzer scope; not whole-library static analysis."
+    }
   ]
 }

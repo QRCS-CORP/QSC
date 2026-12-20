@@ -1,0 +1,1329 @@
+{
+  "schema_version": "1.0",
+  "path_base": "Assurance/",
+  "campaign": "Keccak family supplemental qualification",
+  "historical_archive_index": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json",
+  "archives": [
+    {
+      "id": 17380353647,
+      "name": "keccak-linux-aarch64-clang-neon-50662253191-1",
+      "size_in_bytes": 5225463,
+      "digest": "sha256:84d2426f7fff382b16b409bc11c807cfa08c0cdc47de3469b37844f154aa5ea3",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "e0e5aded4da34292bd5b8b482e85778d83cedc1264e37c6996a9db0460badc87",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380353647",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-aarch64-clang-neon-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380583533,
+      "name": "keccak-linux-aarch64-gcc-neon-50662253191-1",
+      "size_in_bytes": 4827708,
+      "digest": "sha256:d67a2c2029f5d13e2eca85b3a7e7eaf54d175c9fc233b707f141379558921287",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 128,
+      "manifest_sha256": "d7d896fa9c790ed478840150bae7fb047090ea016c5db9d1452306c3b31a3531",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380583533",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-aarch64-gcc-neon-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380961821,
+      "name": "keccak-linux-x86_64-clang-avx2-50662253191-1",
+      "size_in_bytes": 5306042,
+      "digest": "sha256:9056f9c9cdd8034b289a786e632231aa5264abdade4b75d96fff6a87e514a353",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "2e27d972b12f356f46eb90595c70643186a200018aaf43e3904b0356b6d35cf7",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380961821",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-x86_64-clang-avx2-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17379539964,
+      "name": "keccak-linux-x86_64-clang-avx512-50662253191-1",
+      "size_in_bytes": 5565696,
+      "digest": "sha256:c20cf4615b8e42d48dcf2c8570e35223b1666bf2bf7c7ee61d979aece909ba10",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "f39ea291432866fb76e5275211dc9d81cb7bdfd062c6e7b2ef39ab8b78b8cc8a",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17379539964",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-x86_64-clang-avx512-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380661778,
+      "name": "keccak-linux-x86_64-clang-baseline-50662253191-1",
+      "size_in_bytes": 5034452,
+      "digest": "sha256:46d245af6e13404e54a5ad7f7631e92af18008550779b63c0aee527d1176ce5c",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "662939ead02d374b08cb532a36a20a73fc3731921b483e34d6eacff8506496ee",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380661778",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-x86_64-clang-baseline-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380976914,
+      "name": "keccak-linux-x86_64-gcc-avx2-50662253191-1",
+      "size_in_bytes": 5636616,
+      "digest": "sha256:712960ba6b71b76c0d5c20401ac73f73812f6babcfda92865ff2b298186ff5b3",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 128,
+      "manifest_sha256": "1f6c093eb02543d6738d8d072a7abdfa70c7e6fdce7164a2cd391a052283f866",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380976914",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-x86_64-gcc-avx2-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380921042,
+      "name": "keccak-linux-x86_64-gcc-avx512-50662253191-1",
+      "size_in_bytes": 6587809,
+      "digest": "sha256:8ff24a474fd3230b807f8520d00780ff0a3f762c98f0bf5cbc7ea98a59000e9d",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 128,
+      "manifest_sha256": "6f587dff4de902531d7f212d868f0f97d1c5b6c4376818cfb74341e75b95d7d0",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380921042",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-linux-x86_64-gcc-avx512-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17379694487,
+      "name": "keccak-msbuild-Release-AVX-AESNI-50662253191-1",
+      "size_in_bytes": 84596,
+      "digest": "sha256:eb489e3356f7ca198685b13d283e7312eef038e1670517513d9b71ca79920a1d",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "550ddfc17bcb33a348920c9eb618b45406fbf9ffc98483eaf56db98713885ab0",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17379694487",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-msbuild-Release-AVX-AESNI-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17379754369,
+      "name": "keccak-msbuild-Release-AVX2-AESNI-50662253191-1",
+      "size_in_bytes": 85413,
+      "digest": "sha256:67553119ce167fcfa0caaf37a3a628bc03da174a823c96bc8ab83fe4d609b919",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "efdb9883ab955410d2b288d295177f7e123e10da84894390e22cfcabff32b4b4",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17379754369",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-msbuild-Release-AVX2-AESNI-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380925721,
+      "name": "keccak-msbuild-Release-AVX512-AESNI-50662253191-1",
+      "size_in_bytes": 83535,
+      "digest": "sha256:610c3c9fdcc31c9f8acade1a100beab133df369cdb4726ee53d6302f049ac530",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "d81af752f4ecc0b6a1723cfe776c4857eb6dd155adca525fb9d1b83d6a9fb74b",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380925721",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-msbuild-Release-AVX512-AESNI-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17381051579,
+      "name": "keccak-windows-x86_64-msvc-avx2-50662253191-1",
+      "size_in_bytes": 2548784,
+      "digest": "sha256:18f06c6d98673ef9dc3e7c9debf81e18981308f5945ac593572cf091ac98035e",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 82,
+      "manifest_sha256": "bb54702a9c8c5e77197d108346dd35389cadfc55f0b77f2910124f85fbfb35b5",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17381051579",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-windows-x86_64-msvc-avx2-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17379879281,
+      "name": "keccak-windows-x86_64-msvc-avx512-50662253191-1",
+      "size_in_bytes": 2605157,
+      "digest": "sha256:ed75db1cbe8d2c7830f902683b5db9e9ab1f7704450002e3e406604fa8d530b5",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 82,
+      "manifest_sha256": "32a70c1212c0c950d07dba47699d9f9731350f0300e4409a6b77c99c5bc5da9c",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17379879281",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-windows-x86_64-msvc-avx512-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17380751782,
+      "name": "keccak-windows-x86_64-msvc-baseline-50662253191-1",
+      "size_in_bytes": 2499139,
+      "digest": "sha256:371a02e5bd5912d851bcd9f9f52d305d89610c53366f6db2abe38b8e40c25aa4",
+      "expiry": "2027-03-20T18:19:14Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 77,
+      "manifest_sha256": "4049ee3f5a893c48820df32f476a40db516dc82d34f6b2a319929f1e7ae515c1",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662253191/artifacts/17380751782",
+      "run_id": 50662253191,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50662253191/keccak-windows-x86_64-msvc-baseline-50662253191-1.zip",
+      "disposition": "initial_attempt_retained"
+    },
+    {
+      "id": 17381659299,
+      "name": "keccak-linux-aarch64-clang-neon-50665139699-1",
+      "size_in_bytes": 5225466,
+      "digest": "sha256:afa067c9420d581479af5e8a143ae75f4cb8201dbdb4f17dd88a012a7b385721",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "7bd8b3e78146df8d9481d48e6087ba77b528642865b114a18b4555a78daa4f97",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381659299",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-clang-neon-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381737984,
+      "name": "keccak-linux-aarch64-gcc-neon-50665139699-1",
+      "size_in_bytes": 4827723,
+      "digest": "sha256:f98c2391226fdb01c57f105356958946b28326179baaf1e03a736ea4cba61f14",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 128,
+      "manifest_sha256": "8b6354209d0d2a725a774f66570907e30895fe8d64fa2d751e073dce7dc432cf",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381737984",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-gcc-neon-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381743008,
+      "name": "keccak-linux-x86_64-clang-avx2-50665139699-1",
+      "size_in_bytes": 5306049,
+      "digest": "sha256:84dd7200ba54d9981e8f596b19a07932f98215fba8a52221069a9627b3f68738",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "07993de7b20baa0e2a632257683cba469239c95da7c1a26d5c355236c420e035",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381743008",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx2-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381044894,
+      "name": "keccak-linux-x86_64-clang-avx512-50665139699-1",
+      "size_in_bytes": 3370,
+      "digest": "sha256:e050a1bef24cbfcb4fc1be905c8503b69812cb0c84c986c8ce5c77a53ce3456b",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "53a6b1679b96a29afac0e0e7a86060d9726b794a6784cd4acc0e63764146c1da",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381044894",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx512-50665139699-1.zip",
+      "disposition": "cpu_unavailable"
+    },
+    {
+      "id": 17384327903,
+      "name": "keccak-linux-x86_64-clang-avx512-50665139699-2",
+      "size_in_bytes": 5565715,
+      "digest": "sha256:25a18ae59a9981e3783f9a52167d217d33095338151976dad0a9c88c674cacff",
+      "expiry": "2027-03-20T19:50:27Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "75fb95690f75d2609be32d5a050fb676bbd151ca52efc14cb6b513a773ac7239",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17384327903",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx512-50665139699-2.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381981614,
+      "name": "keccak-linux-x86_64-clang-baseline-50665139699-1",
+      "size_in_bytes": 5034672,
+      "digest": "sha256:055057ae2bfcb51c66d572f0bf651c84aaedd517f2424133d6191d0314c64193",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "c08cad683242bde4f109a98524d7fe8ed533bd05d15e2392ec38bfdce5ec0889",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381981614",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-baseline-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381364182,
+      "name": "keccak-linux-x86_64-gcc-avx2-50665139699-1",
+      "size_in_bytes": 5636646,
+      "digest": "sha256:ba0d3fc02cc13cf137652ded6c2ef54825656ad770534c1002a97cb33e340dc1",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 128,
+      "manifest_sha256": "8d51de8a49da8c2ffc7a7706e5be1dc54060a9e5e49cc96c1c48deabc7573f7b",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381364182",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx2-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381099247,
+      "name": "keccak-linux-x86_64-gcc-avx512-50665139699-1",
+      "size_in_bytes": 6587830,
+      "digest": "sha256:b20c4a47fa22942458d1b02a4dee2cbd13af4f875df03ae137b3889930771728",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 128,
+      "manifest_sha256": "18afaf13cd66d9b9518a40f72814018f9193939834db5b04abd486c10bb1431e",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381099247",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx512-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17381871718,
+      "name": "keccak-msbuild-Release-AVX-AESNI-50665139699-1",
+      "size_in_bytes": 84368,
+      "digest": "sha256:a847f45b35fff9c470d2bdd14f004ef0bc7b6066da7cc7063320c1c0d389e8c0",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "d256ad98aa44497cb0bbc754685e6a8ca41136c4bdee1ab5709d0c2550af581e",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381871718",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-msbuild-Release-AVX-AESNI-50665139699-1.zip",
+      "disposition": "compile_only_audit"
+    },
+    {
+      "id": 17381502677,
+      "name": "keccak-msbuild-Release-AVX2-AESNI-50665139699-1",
+      "size_in_bytes": 85614,
+      "digest": "sha256:592ae2e1f493462778aca3f7771a93aa3c1dd69f5b795a53311a7315281c3be4",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "a26c358396f4cfa98c391462a0f41fb56f941ad004b0ea4d65ba3064b4e5753a",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381502677",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-msbuild-Release-AVX2-AESNI-50665139699-1.zip",
+      "disposition": "compile_only_audit"
+    },
+    {
+      "id": 17381692666,
+      "name": "keccak-msbuild-Release-AVX512-AESNI-50665139699-1",
+      "size_in_bytes": 83533,
+      "digest": "sha256:a55070420c0787189fc3013c2fc595f6046b863fe6bc7f39c5279769f3cf23e9",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "d0720cfb6abb7c5ca9183430a750521370230cd4df8075b1a07dd951e123d078",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381692666",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-msbuild-Release-AVX512-AESNI-50665139699-1.zip",
+      "disposition": "compile_only_audit"
+    },
+    {
+      "id": 17381542957,
+      "name": "keccak-windows-x86_64-msvc-avx2-50665139699-1",
+      "size_in_bytes": 2806735,
+      "digest": "sha256:7edaab3029eea99d60840e8e3dd293e695dc447a1545b5528db92e713ada4131",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 90,
+      "manifest_sha256": "45665de3cf0a7c511f2d9c028f31b68798ca568d5e66f6491c07edf7b4ad4b64",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17381542957",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx2-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17382017523,
+      "name": "keccak-windows-x86_64-msvc-avx512-50665139699-1",
+      "size_in_bytes": 2096,
+      "digest": "sha256:9b7f36a7accc4f616aba4c2460fc207e3354d9a127c4cd803d1f53838b4c6cba",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "84b38398255be8693ed171262401d7898bf5aad017e0104a1f9b91a8540259c8",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17382017523",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-1.zip",
+      "disposition": "cpu_unavailable"
+    },
+    {
+      "id": 17385020588,
+      "name": "keccak-windows-x86_64-msvc-avx512-50665139699-2",
+      "size_in_bytes": 2094,
+      "digest": "sha256:7cf015a5d9d778a8cdf3bcd347e18e9129cc706d332d52fa74bd294fc9a49387",
+      "expiry": "2027-03-20T19:50:27Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 2,
+      "manifest_sha256": "f6d7601141c2f31f7ab4a1feffc0bdad9725ce425e711e9461bbbf637cdcdb61",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17385020588",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-2.zip",
+      "disposition": "cpu_unavailable"
+    },
+    {
+      "id": 17383943887,
+      "name": "keccak-windows-x86_64-msvc-avx512-50665139699-3",
+      "size_in_bytes": 2863048,
+      "digest": "sha256:ddfd73ca55f5b9806ff9d9921125ff3723525ab69133156562b7a035d85d6144",
+      "expiry": "2027-03-20T19:55:51Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 90,
+      "manifest_sha256": "54f1ea90117669d34432666332e116a83806d6676e660275621d5cef3c4d3c0c",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17383943887",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-3.zip",
+      "disposition": "accepted_profile"
+    },
+    {
+      "id": 17380759967,
+      "name": "keccak-windows-x86_64-msvc-baseline-50665139699-1",
+      "size_in_bytes": 2762590,
+      "digest": "sha256:cf9690e34a05f83b640f411cf80f07200b4d2f89e16704adea822bd47d743dbd",
+      "expiry": "2027-03-20T18:45:59Z",
+      "expired": false,
+      "outer_sha256_verified": true,
+      "zip_integrity_verified": true,
+      "verified_manifest_members": 85,
+      "manifest_sha256": "7a884aafd7b02f01e3d7a415ba12972a37ea1c7a3d30b2a38c72a0a82f97e1ee",
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50665139699/artifacts/17380759967",
+      "run_id": 50665139699,
+      "repository_path": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-baseline-50665139699-1.zip",
+      "disposition": "accepted_profile"
+    }
+  ],
+  "local_evidence": {
+    "filename": "KECCAK-FINAL-04-local-evidence.tar.xz",
+    "bytes": 10971460,
+    "sha256": "cae25230006ebd023b38eda8d985ad0a3a2cd77ad40fd39a5916010d8f407dd2",
+    "repository_path": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-04-local-evidence.tar.xz"
+  },
+  "compact_records": [
+    {
+      "repository_path": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-05-attempt-01-records.zip",
+      "sha256": "b8ea2edbfff1821c257dcb4d1db4d670faaeeaad590213dcd6a55549048e1db6",
+      "size_in_bytes": 1073404
+    },
+    {
+      "repository_path": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-hosted-records.zip",
+      "sha256": "69a808ad92fe1c29b08f6f75d2dbf0856f32dbe6f3a0aadd4ec5b0e5f90c8b34",
+      "size_in_bytes": 774472
+    },
+    {
+      "repository_path": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-04-local-evidence.tar.xz",
+      "sha256": "cae25230006ebd023b38eda8d985ad0a3a2cd77ad40fd39a5916010d8f407dd2",
+      "size_in_bytes": 10971460
+    }
+  ],
+  "historical_restoration": {
+    "count": 207,
+    "sha256_manifest": "legacy-primary-delivery.SHA256SUMS",
+    "paths": [
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/original-artifact.zip",
+        "sha256": "542a7cc65d1169b1983630e04f33af0983a441d5a1848aa10af6dc10b6025021"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/ct-verification",
+        "sha256": "dd39ef4f944665e1b23123af667698c9ad6decb7126770b657c1c894fd633795"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/cbmc/original-artifact.zip",
+        "sha256": "c0d1b0dcda8e3f461c16e097616bf1713e3284340416e7d3cf631ad8b3143bef"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/original-artifact.zip",
+        "sha256": "38d07b1c39a96f3abcd33b3e3054280d93f883a4c9964d1f0873e1f33c030db0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage",
+        "sha256": "641b16a50c85cde33db6b2f066ba1dda43d696451ef8d4f5b999fd7534a69647"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-harness.gcda",
+        "sha256": "dcdef0829d9b1a4e88906c03f031a85ecb36b5f83e0972cf9155411f336ea58a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-harness.gcno",
+        "sha256": "a0c6e92f0e08424e44c9b44bf74cfefa47a4a72ea0b4cd435d511ba8e61f05bb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-harness.o",
+        "sha256": "a5b6807f206bb06578c4c26e6e354718b3c06d8aacaf90d19159b4170417f0a3"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-intutils.gcda",
+        "sha256": "c1db5e2b334adfc5d87b636bd80912cb2c094b018de905c51f988136d4bcaedb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-intutils.gcno",
+        "sha256": "7aec5cedbfd3a231c030ac97a19a55122cbd5c5c71a4b611a444f7b09471a1ec"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-intutils.o",
+        "sha256": "1b5a98ecb3f30136189e53879998a326d8372b97d132d8efe13b0f94eaab05a6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-memutils.gcda",
+        "sha256": "9ea354d7fa8537b32afc68d2fb2bfc9e9e58c829a1e6661da146d218680f5526"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-memutils.gcno",
+        "sha256": "e4d049da6dc5687971460f737c43c9039a2c833ca2e199e19d7f86756ec8ce70"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-memutils.o",
+        "sha256": "7712f8e029e6a19bfbf46023bfef629f87be52927523f2e96524bf9d5faf2f99"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-sha3.gcda",
+        "sha256": "a8b865ca3127a8c14144ad78b44d4edab3f809b60b42b58d534d76bd9c666303"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-sha3.gcno",
+        "sha256": "4cd5f326ff08294793ded34047096ef9349ff5e10d1ad3f7dedd5adfa4667459"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-sha3.gcov.json.gz",
+        "sha256": "c9511fa95a052785ed14722000f3fbc57750c5c870e7f74821702bd64dda5037"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/coverage-sha3.o",
+        "sha256": "aadae1d5a2bd2eb2746d9d4aaa73b0b0073d993398efa00a70af236203283107"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/cshake128.bin",
+        "sha256": "971637bc68e5578773024e983d1990fc98140edd1d41d0899c677382e169c564"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/cshake128_update.bin",
+        "sha256": "9face0237cc2452a84c775b5e51d8541d9da0c3b4bac96cb9614f68fe615a7a2"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/cshake256.bin",
+        "sha256": "b5c42adfb0ac18661e151752158d9146cd21b69893dcc4e03a82978581b67104"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/cshake256_update.bin",
+        "sha256": "c1983c4e85a5b1f12ddc6a7c506b39bcdfa4cf2de488652a0afec98027709b84"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/cshake512.bin",
+        "sha256": "cc3be74bb0175c7366d746908530cb6a8952c43cc29ee1d41073566c07d4cf4b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/cshake512_update.bin",
+        "sha256": "69eba64996be4240f9d5a3a918750ef8e16ed53bbf9ef2cdd054af7ebeca3c5d"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/release",
+        "sha256": "09609514ff6a0d50ee09f717b59ef231788fea98278151783b4cde79aa18f733"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/release-harness.o",
+        "sha256": "fef6a75fd00aa740e26cf79805a12ab96185086fdaf84c9a91766dcaf6b08151"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/release-intutils.o",
+        "sha256": "a15fb056c427cd54b6fec57d1a2baf976abdb8f252f175477ea7c8d1ae315edc"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/release-memutils.o",
+        "sha256": "f488dfe90934011b0d91df2cecc7c968ed1879a9774202aa885261825854804c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/release-sha3.o",
+        "sha256": "af8b81c96167d77aa0c6abd5802fb71fc086d59ef65ae4108e7ab2d7b301b590"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/asan-ubsan",
+        "sha256": "17ae4928df688d055c87c1f5478eae06d4338e030d00f4a1e638dafde66de5b7"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/cshake128.bin",
+        "sha256": "971637bc68e5578773024e983d1990fc98140edd1d41d0899c677382e169c564"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/cshake128_update.bin",
+        "sha256": "9face0237cc2452a84c775b5e51d8541d9da0c3b4bac96cb9614f68fe615a7a2"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/cshake256.bin",
+        "sha256": "b5c42adfb0ac18661e151752158d9146cd21b69893dcc4e03a82978581b67104"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/cshake256_update.bin",
+        "sha256": "c1983c4e85a5b1f12ddc6a7c506b39bcdfa4cf2de488652a0afec98027709b84"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/cshake512.bin",
+        "sha256": "cc3be74bb0175c7366d746908530cb6a8952c43cc29ee1d41073566c07d4cf4b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/cshake512_update.bin",
+        "sha256": "69eba64996be4240f9d5a3a918750ef8e16ed53bbf9ef2cdd054af7ebeca3c5d"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/release",
+        "sha256": "5c4b8262765c56a9e336d63593dda01f8847917689a97fb5fc169d03d67b97c1"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-001.bin",
+        "sha256": "3db5cb4f9151742c83a38c548c13787272c3848a810c60e84a702bc40fef91f1"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-002.bin",
+        "sha256": "583b00e2999176378ad2ea4e95293acefdd4d4abc140eabceb8147b3e9584cb2"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-003.bin",
+        "sha256": "99c970c07f5d6f2bf0abdbb372a1dbf8eb7e1e6636d50a2ae01254e22182c9ba"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-004.bin",
+        "sha256": "1ccca20cfb2212d845cc2117070365ee4e296de04fa0cff8b7d392f7a382b449"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-005.bin",
+        "sha256": "c25912537f77cc85c02d469cad954d89980fad248bdc4f4ffe7507299a4d4d8a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-006.bin",
+        "sha256": "69c2ccbdb90eb8c418dc3c86a476c5c1baf49598827fd0d3931bfa3782a4ede7"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-CONTROL-001.bin",
+        "sha256": "50d363402f4aadcf7014440cbfcb9bd1a3bcb613bca03fb160b7e189429a0b01"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/QSC-CSHAKE-TIMING-CONTROL-002.bin",
+        "sha256": "838570611749ce395a2d0b6b8d5a407be6360cdd3b5fff73e96fe8b34be61723"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/original-artifact.zip",
+        "sha256": "5b4883528c9a72ea0daf440264bd65cf81e7f9b2748f997f41e766baeb1e9ae4"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/timing",
+        "sha256": "8b8a6d6b1dafd4581b9d93e630e9b9a2a34dd0658e10e0bd67fb6ef3324e0a2f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-final/original-artifact.zip",
+        "sha256": "4a0a4f08367232e4def0c41b4e7684febd7e8152d48c4c60df9924b2e5dc65d9"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-final/qsa-binsec/ct-verification",
+        "sha256": "48a7ba644f65723b6c1f14505af63eb8b8e9b84fd14707bc93bbcf7895a5b439"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-initial/original-artifact.zip",
+        "sha256": "d75c5f19f1fc53b9a5ee60038a18c8f764b80c969cc2ddcab56696f396e37e1e"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-initial/qsa-binsec/ct-verification",
+        "sha256": "48a7ba644f65723b6c1f14505af63eb8b8e9b84fd14707bc93bbcf7895a5b439"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/cbmc/original-artifact.zip",
+        "sha256": "c4159834d2e0813ae600005161c76b37afd239e5e41eac196e0919f9632e479c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/original-artifact.zip",
+        "sha256": "7bbbd6d517c4ecafd5ce93d7c3dd096f6b9fc11a1b6dd54cd3fa74d40428f9b6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage",
+        "sha256": "b7348e460e7392c7748cdcb231ce293e5fc18de541a3e15b5a702c2aa1fb44dd"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-harness.gcda",
+        "sha256": "8ba0a57d544cc0f6454ba03f5a798b58dfab811e4cbe88f1ab0fc6c6fe08e1ab"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-harness.gcno",
+        "sha256": "a9510d47fd7d6df87b2308ebf8e4f3c5a3a93fb04a77826b9eb1e83996f27920"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-harness.o",
+        "sha256": "ca988acd1ae03a0af436f13c7ff094566a550f314b418e6f889e642d5dd999e8"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-intutils.gcda",
+        "sha256": "513965428754aedc97743f1daadf1f2b1953b976201e4720f7ba3a5b7c2594eb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-intutils.gcno",
+        "sha256": "36888e1283164a83bdbcd51402d91fb1c5968c61c02655659455751713118c42"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-intutils.o",
+        "sha256": "d81c156a7f8430325223a54215f715bc533d49e891200e6caa1e4912906bda22"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-memutils.gcda",
+        "sha256": "fd6e846fc403ed425c5ea11824eff6ff1207c79701063296181734f77f73ff3d"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-memutils.gcno",
+        "sha256": "9a7f7e1f7e90750f5b10f55920a0f65fcfbf9b95da9da779b99f003b131aaf91"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-memutils.o",
+        "sha256": "77b8e84dbf381775d56bc5661a9f20406ac0c3f094fb59018e54ff4d4243aaa6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-sha3.gcda",
+        "sha256": "bfcb654aa0d5a5c6ad44bf1032db3ab12e3d2fd7a6dc48c3e4a7a367d2f83ab8"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-sha3.gcno",
+        "sha256": "acf0b90cdc4d29539770af3e0b2958d302202cda41948a33a05c4252366b535f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-sha3.gcov.json.gz",
+        "sha256": "b9b0989d7e464b27a122a3ea1c41ff9797363cf0a23ebfdbeefe2498ffc79d1f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/coverage-sha3.o",
+        "sha256": "cd12d87d4e8e7c2094dc70d3a5e3ab0d7a58fcd3a4e48d882bae080eb83ab275"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/kmac128.bin",
+        "sha256": "6eae3922ca50fd212741c33a5ed7672599a5aadbfb42625483c285b4433e6a02"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/kmac256.bin",
+        "sha256": "793dcd23aedc651f26db3249f455c1bfa3950df5a18d24544bbaeeba0a62c820"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/kmac512.bin",
+        "sha256": "e4f7b92a71130898e0b30093c7ae6586ea324d41c5dbfb2be0185a6d943b2d01"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/release",
+        "sha256": "83c078c6f6500694f77b5212ac946872a9722120442f9bbbf2852bf30f76910d"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/release-harness.o",
+        "sha256": "29e09cae429773f9f994010d7cf7c5bf1851466c7f367bf3846f372e5f3affd5"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/release-intutils.o",
+        "sha256": "8f245998ac1900113f9882e98d7b732bed126098ce04c5710cc695ef116f20ca"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/release-memutils.o",
+        "sha256": "5d4f20bcdcbdff980f3e54aa93acfd031002f8242dfad94d1288e258c38f4c78"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/release-sha3.o",
+        "sha256": "3031ef26e7e8817e3a27de585eaa118332925a0c2ac5584f56ec27aa66643a2b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/asan-ubsan",
+        "sha256": "17676f5e066671c934332016260fe470d0b1df76c2aa12b044e29c8a603e4d73"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/kmac128.bin",
+        "sha256": "6eae3922ca50fd212741c33a5ed7672599a5aadbfb42625483c285b4433e6a02"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/kmac256.bin",
+        "sha256": "793dcd23aedc651f26db3249f455c1bfa3950df5a18d24544bbaeeba0a62c820"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/kmac512.bin",
+        "sha256": "e4f7b92a71130898e0b30093c7ae6586ea324d41c5dbfb2be0185a6d943b2d01"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/release",
+        "sha256": "1033af3fa8cc654700a62475953455bd3c84a14bfb44d57925da282db9d2836c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-001.bin",
+        "sha256": "9740b10574987c3adcb9aa954ddf6d2a4cd0b8e42eb0f467c19228e93d1cb1a8"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-002.bin",
+        "sha256": "8b927522e4452bbfac3d5dac6f415ca62a971644f8f3175e0f2f9acbaab6be4a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-003.bin",
+        "sha256": "c176093aacf4a59f8f2610da36931370f91eaaa141fb3e84cc1011012135711b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-004.bin",
+        "sha256": "65013d6aef7d3d4ac0cd625acc94321c65f9d0fc3114549e9d0b3b0ff8837a26"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-005.bin",
+        "sha256": "53e8d066464b5c7e598540d7d236d7a01861d5c44dc43ef6c067e440d62f8e77"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-006.bin",
+        "sha256": "53e877cdabaef3f4d2c9e95e33316f6c7617cbee4f31c0c51eb12961fade6477"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-007.bin",
+        "sha256": "1ce900ebcf282017b74eb81c65eef617ba041cad1fe44b6f4f3e69efd9e8c45f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-008.bin",
+        "sha256": "b71bca150f0ad0bbcde593937b47037977f864d02f15eee3e2eba54f4df421e8"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-CONTROL-001.bin",
+        "sha256": "5943ab26612e859c0a469ca1b4376b1c7dd85781d0f0f14b9d7b848973cf553c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/QSC-KMAC-TIMING-CONTROL-002.bin",
+        "sha256": "dc6010738ec1c4ff7316d8264abe5cac6fb19d6890616a7715218b2f52c5b903"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/original-artifact.zip",
+        "sha256": "085ca1dd99c397ed1e5786895be3b4b034c93f58227bbc223b75c00121abc8c4"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/timing",
+        "sha256": "5a8d3e0f5f2a0c716dead859d11938aa322639a0d73f7cc76e1626797474d19e"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/binsec/original-artifact.zip",
+        "sha256": "7369ce778cb7c6514affdacf0615e41133d124affc6bb05011df94035974315f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/binsec/qsa-binsec/ct-verification",
+        "sha256": "efee529fed71341fe11019fc971b5cfe972c5bfdbb4b2339e9ba104ced0bd2d1"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/cbmc/original-artifact.zip",
+        "sha256": "c5f1c8678a247d528d6dab486fc1620f881249f0848fa0cbffcdaaa2eb7574e8"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/original-artifact.zip",
+        "sha256": "bdff30d61edade424bb5c0ac4e4931383fb423ed16343c18d351eda899b42ac2"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage",
+        "sha256": "fc7c45dea2dc6080f5851653244999f5d6973caa7672afc7028a823779228da6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-harness.gcda",
+        "sha256": "1ee11bb5b92085f91e642fb1530e9061d63754ee9dd69005cadf1a36387ace4b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-harness.gcno",
+        "sha256": "f5d4b08ae7dc44e3f9b7417d6633578d622ebd3e4674986424f4b316c9d166e9"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-harness.o",
+        "sha256": "0980ed20f960279871170cedaa8848b153efd7e5f3e226c51c212a4001d5c69a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-intutils.gcda",
+        "sha256": "1d06e98bb95e9f252b80d3521615d14fdf9194a0accc5ca7a41ae4e6186a8a5a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-intutils.gcno",
+        "sha256": "6c358a11a26507c54eee5c33ab00d8024ed8d495f2a538a3569c69bac13d305c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-intutils.o",
+        "sha256": "b20e09de61f19ed400beea196ac58e764e55f802bd8bf54f1e3412b89e08bd32"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-memutils.gcda",
+        "sha256": "f26630188501745d7ee09875f2f5447bebc03c5ab3bae53f8807ec580f0c551b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-memutils.gcno",
+        "sha256": "8dab6e7c3ac9bdc757a416e7ee3ee4ea5d7835e524bf1469e1f5ff9ad1990ee0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-memutils.o",
+        "sha256": "72a9a1a87d6bc5e301bee57b1d83be92dd124d39f046d13cfe40bcf1f0aa38f3"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-sha3.gcda",
+        "sha256": "521d0b2bddb7c41ccf62bbcb36678c6b6bc980c8cee8bf4e6c1a981b340eea5a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-sha3.gcno",
+        "sha256": "e9ee70704003c4ad73d07af726e5b30d88b9e20c8985a4caf039804cca6a953b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-sha3.gcov.json.gz",
+        "sha256": "f686ea59ea763bc5204dd083b97a4d4299463ab2e4ec4834db4a3be83d0f1798"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/coverage-sha3.o",
+        "sha256": "cd8bf69b0d2b017dc0582919a296c8cba803f53c62aa6b18677cf9a64a168bdb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/negative.o",
+        "sha256": "7318a1f5c5e74ab86de6aa8032f178007df3f376202d147a02d5b87eac78d186"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/permutation.bin",
+        "sha256": "2df9c5872b7a5b290ef31211950a8b831448eca68758cb48e052d8f7a768e8cb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/positive.o",
+        "sha256": "19a267e0c8366ef21705e981a55c07dcf5eb23965e3454894fed0079a9f1470f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/release",
+        "sha256": "c07c9693b98140ca0e84966ec4e959790e6cd950c602f9dfc5ca680c88851750"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/release-harness.o",
+        "sha256": "006ac2f18d67de224022e7963bcd67e298b830b560fa2682c621ed88e5bc5dfa"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/release-intutils.o",
+        "sha256": "d4601afd88c2b9dee08fc1110054845e2e42988f0cf5b939efe4f0c10f7a5be6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/release-memutils.o",
+        "sha256": "15d74842809411318f4c18c94fb244a7c0ba24e13104b553dd5c50eb29f40f38"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/release-sha3.o",
+        "sha256": "5cfcf299ecce9c19f61b866b5a3318e69ec86f5993f5638800725dd4b79b519f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/sha128.bin",
+        "sha256": "4c53691654d2b69fa34384c598d81cfd63239fba1bdbfc9be0a542c7a3a840ad"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/sha256.bin",
+        "sha256": "143736497ec1302f9dff495f0b7f22dd8cfa4e0cb358dccdc0930ecdb9da222b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/sha512.bin",
+        "sha256": "7af3fe5a116cee9633c998621e88a227b3238af9b8e1d02631a7568f7cd866a0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/static-sha3.o",
+        "sha256": "004d293a4318d5bb5b2ec6db7343cccae8e04d1e43802901b236e5a2de56b7f4"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/asan-ubsan",
+        "sha256": "739e32d345d4c3a2eb0ff36356baa6c2b7d4ad1b804105a9c681a0a0032c8809"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/permutation.bin",
+        "sha256": "2df9c5872b7a5b290ef31211950a8b831448eca68758cb48e052d8f7a768e8cb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/release",
+        "sha256": "80d5d85da8e909f1a724da2ab1109a8109ff9e11aaa3a602d0ee4ec9c1ead396"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/sha128.bin",
+        "sha256": "4c53691654d2b69fa34384c598d81cfd63239fba1bdbfc9be0a542c7a3a840ad"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/sha256.bin",
+        "sha256": "143736497ec1302f9dff495f0b7f22dd8cfa4e0cb358dccdc0930ecdb9da222b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/sha512.bin",
+        "sha256": "7af3fe5a116cee9633c998621e88a227b3238af9b8e1d02631a7568f7cd866a0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage",
+        "sha256": "d296dee4e12657d9e0307ed6550cf854fce8fc8ab34aadaa09b09dd68db1748b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-harness.gcda",
+        "sha256": "4daf0bc54f2e745a94e6d646890488f50d1e4f04d95117a6d580c50a5ed51a18"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-harness.gcno",
+        "sha256": "45b32d939d103771610512866a703c576ccf4c81ca9e3e7b0120282253c70dc6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-harness.o",
+        "sha256": "b3f62e42fb6f1b05d666c7d8a83308389c37671f46ed98ee4edeacb22dc5b11a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-intutils.gcda",
+        "sha256": "b6b90862ecda0539eb7a53f47c236090116abc4c069568318887952c6744099a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-intutils.gcno",
+        "sha256": "673f28288325aa86acbbdc11af28cfac70e301d9cd6a452e1e3cda1379766e49"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-intutils.o",
+        "sha256": "1961544f208d32211f15e78ab19c371083b3138106aab2cfe083f214ee236b18"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-memutils.gcda",
+        "sha256": "1e36d18d9e87cf43883ab350c8a80123b0c10939f121aa9dbe2c435dc36099c3"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-memutils.gcno",
+        "sha256": "e3f4caf8c1b6dbdcd50e1492684a1f4539ba7420afa4a332f26de5cbc7d1179c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-memutils.o",
+        "sha256": "1a89b06d653cd953408fbbf2e9f2e1667a5ed4dd3f661b40cf68b8de960683e6"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-sha3.gcda",
+        "sha256": "7087c8e86e0a18cab86c53b0ad82c3bb01d8248aaba5c0cebd6c0d15b33c4682"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-sha3.gcno",
+        "sha256": "3f97c30ae2f9346b1491a35f4f7c859be998ed92e2e4d7cc55487caf360fcc56"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-sha3.gcov.json.gz",
+        "sha256": "72d8bbbe20aa48ae835689fd8d67094ed0d0603e7f000953c58444ba2047928e"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/coverage-sha3.o",
+        "sha256": "f5dc590cf8e54e24ae41d534f7a21c6a7b6289514c12d7c3508fd58a4a94acb4"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/negative.o",
+        "sha256": "28db3348d5e61548875f3b616a7baf43faa77fd6bdd4abb8f85a88834de7e7ab"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/original-artifact.zip",
+        "sha256": "a8931dce50a0d3204530e214cb4e2af2876ca79687baf49992626482dc27d96a"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/permutation.bin",
+        "sha256": "2df9c5872b7a5b290ef31211950a8b831448eca68758cb48e052d8f7a768e8cb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/positive.o",
+        "sha256": "e7adae89a5a62f8daf176e53cf187a063fce8d96679713cc0a8166eec3b035b3"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/release",
+        "sha256": "e42bb2ee38450cc8199fae4082abe787b81abd19e9c213d20eb4f09949bb4012"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/release-harness.o",
+        "sha256": "a7bff103c956a6d7fd7103f9c1841fda36daf1c744eb75a9e2aa945515c1fcdf"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/release-intutils.o",
+        "sha256": "a6108bc2776a5d2e80133b88dfa060e417e94aabd11969ec150118615f4da11b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/release-memutils.o",
+        "sha256": "0ee0bce56b3aed813cf362e0b06768f5602e4b8c88c21e8a702bdee0acb17bd5"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/release-sha3.o",
+        "sha256": "93b821c7ca8a2d1357e74565b3e7c084205921eda72b0e12d3c74ee616afe8d7"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/sha128.bin",
+        "sha256": "4c53691654d2b69fa34384c598d81cfd63239fba1bdbfc9be0a542c7a3a840ad"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/sha256.bin",
+        "sha256": "143736497ec1302f9dff495f0b7f22dd8cfa4e0cb358dccdc0930ecdb9da222b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/sha512.bin",
+        "sha256": "7af3fe5a116cee9633c998621e88a227b3238af9b8e1d02631a7568f7cd866a0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/static-sha3.o",
+        "sha256": "1fb78a1620e6d8d14dccdebba9d339304e9d44c32450f56a547e91c701725319"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-001.bin",
+        "sha256": "ce461fe54c44b9e973d729fdf95208fe7d8c800f0a51eeae9b1de66a4a95504c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-002.bin",
+        "sha256": "a258f6b65e763749c55f8a089d7d3dfb6b04f5fecde9585cac96618acab287cf"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-003.bin",
+        "sha256": "574496c0b8af3cc182ea2399d8fc8c3a1bee9cf77b582f62311a58f909fb7382"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-004.bin",
+        "sha256": "dbdcfd3102545fc510a8c51e2187547b7e8cafeb82f1cdb9cc973554fb155ded"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-CONTROL-001.bin",
+        "sha256": "e62770a3707031bfcc458e60ea57cc1dc6f3c0f711ffc36a623cb0b07641f205"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/QSC-SHA3-TIMING-CONTROL-002.bin",
+        "sha256": "b3bb0b284a3314d735e70dab872432a6188f4f673f2be8433a13333e4f386201"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/original-artifact.zip",
+        "sha256": "9b7114b1e3cf3d9450670cdc35194901f986cb1d0e69488ecd243467568e0ecf"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/timing",
+        "sha256": "cfa613059d54839aa25696ee1a85d33aa09e4b9a9df32015dd374acea4980470"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-final/original-artifact.zip",
+        "sha256": "2c0291dd5389cc78c3ddba0088bdf59abd3f045619aff6284d306fc347c0b3be"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-final/qsa-binsec/ct-verification",
+        "sha256": "9f565603818fdc117affe37da7f681196f4aa2342a7d91761315e34f23f12092"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-initial/original-artifact.zip",
+        "sha256": "69cc35fa7aca1c0ce94ad884c8596d7c94aa90e2090155d393a59a76660a1f9c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-initial/qsa-binsec/ct-verification",
+        "sha256": "9f565603818fdc117affe37da7f681196f4aa2342a7d91761315e34f23f12092"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/cbmc/original-artifact.zip",
+        "sha256": "4aac29f6f2de4e308ac4e5a1e906f9a9ce35c4a8929c701a8cb81af61568c8b2"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/original-artifact.zip",
+        "sha256": "57775137d0a7b058eefc34e423c49b77bf41ce2abf4c743a0a6171f192b51e99"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage",
+        "sha256": "ba3ca62b8ccee87faba1744578a2c5a3d18ab05dbb1f70c3d49073b1eeebcd1f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-harness.gcda",
+        "sha256": "52ad615fe34439ed6aee9d8fda5de30a4ee2e5f6773b8c7531b1b8ba2cb90378"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-harness.gcno",
+        "sha256": "4e2cdfc3b554dbbaa90ec68e33aba209a95e9389349515bbabac99f77e823218"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-harness.o",
+        "sha256": "078229d9c3f3e337107c2588cdac1e0b0101db5a68993d2c4412c1899b18b2a0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-intutils.gcda",
+        "sha256": "e8b7e6ed4713be9c741440fe8a3181c3a31223fb0cd87e3a59ec3e487e80a80b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-intutils.gcno",
+        "sha256": "bf4e92ff0e939c9f6b33f4e6d626193da780c0d283b6ec6eb783d5051b13fd6b"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-intutils.o",
+        "sha256": "b2b5680e106d4602cbdb2bfb3d004463ec94e9905ba5fb0a16864f66c343c21f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-memutils.gcda",
+        "sha256": "8ce5ef4a8009bfaa799c183e846e0b1cc7f04f015ba605267cab228ee297d65e"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-memutils.gcno",
+        "sha256": "b331775dc65bf6c65323edc462e838bc2de259d8854d1e701355083a03c06b15"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-memutils.o",
+        "sha256": "9a50ffc19aa705256c6de7ddf0a8e3d234ac0291b9dc15ca80a376e8b8f1d4be"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-sha3.gcda",
+        "sha256": "7eeb72cc38916d497f84afe14d4d09ae9dd2b698c5a47e700151dae658379da0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-sha3.gcno",
+        "sha256": "faf6afa022ee00aa7563af5620b9750900d720170405170d04864d057c8216de"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-sha3.gcov.json.gz",
+        "sha256": "7b0e40f030e33efa26d6fdb1560fa1e4680d5dd1bba0b548bd7a002f012ede5d"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/coverage-sha3.o",
+        "sha256": "b9c1ea6442e2eb26834e9282b0002977460cd36e954a8121bfb4f367db967751"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/release",
+        "sha256": "3cd984669e34d9537c3c3becd62cff989026c2903f1d3b83627ce8ed95fc9565"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/release-harness.o",
+        "sha256": "7ebe48a5d5bf079fcced0a9317cb764b55ad19b0082250e338b9d1e61d8bb279"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/release-intutils.o",
+        "sha256": "2165a8ef8ce88f5ffad78a90d7dc7677ba343f9b9c7e5ae0f81cc0c0c9422454"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/release-memutils.o",
+        "sha256": "a1e2ac2729276c7ffd4a02ee8fff7cef2a5709ddaa80e8feb02b59ea2c84fce9"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/release-sha3.o",
+        "sha256": "c0215bec09d2ccb38bfc9d2ccfc7119ce7ca35192edd0d65d8d416da25916000"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/shake128.bin",
+        "sha256": "456f09b75fbea4c401354ae612207106a02e7a0e5c7c029efe48e2842cba00b0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/shake256.bin",
+        "sha256": "e271977b487a2d17ab7f4b995b535b75c02d976b3f84d27169af4eda330ac849"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/shake512.bin",
+        "sha256": "be3a0d98ff9616f82632c94636c8de8e65d5a69761c981c484d171c87ecaaa65"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/asan-ubsan",
+        "sha256": "fa7068ea6f78ecff334f531f01ebafe85f518694f36c5ba9f1c0c032ee9a7260"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/release",
+        "sha256": "ff6d148971caa20ced8caf39bcdce08227dc7d7a374e2b8fd4982412ce4376c9"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/shake128.bin",
+        "sha256": "456f09b75fbea4c401354ae612207106a02e7a0e5c7c029efe48e2842cba00b0"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/shake256.bin",
+        "sha256": "e271977b487a2d17ab7f4b995b535b75c02d976b3f84d27169af4eda330ac849"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/shake512.bin",
+        "sha256": "be3a0d98ff9616f82632c94636c8de8e65d5a69761c981c484d171c87ecaaa65"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-001.bin",
+        "sha256": "d650ffc6c8d4702c0d3449d313b5a8360d973e7a0e02cec00c37bb14a8c0e1f5"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-002.bin",
+        "sha256": "b5a59d13bb638600da5cccd045624f24f02a4a81e61e4753dd4aae04d8d1545f"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-003.bin",
+        "sha256": "859eeb2f36cd66ad2ed8b56b48f793526d3ae654eb46af3b351b8220d8f0c8eb"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-004.bin",
+        "sha256": "d3cf4a8d044a07c5d0742cb8e3676c9932698b608faf1345e9489b83d5414104"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-005.bin",
+        "sha256": "f4dfdb9fc0a11627a5a0e0cb35d13cacfbe070ccdc42c63938ba06f609aae842"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-006.bin",
+        "sha256": "cba3599a3d7a58b4c08bbef0f71a4758bca3078cefbdbb19fb0ca66ceb1620b9"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-007.bin",
+        "sha256": "1e92ba219b8fdbf18f64dc28fe946700dd62445335c83950c6af74ccc4eb4165"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-CONTROL-001.bin",
+        "sha256": "cfd511277e9ade1110dc4bfd789dccc59742525888b51ac54218ea8c70c2a5bc"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/QSC-SHAKE-TIMING-CONTROL-002.bin",
+        "sha256": "2b379094204ed099a5516525fcc1cef766087541ace75c568232c2b7d51d55c7"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/original-artifact.zip",
+        "sha256": "dfd7f14b089093a02897a48f22830ded5218c84505ce978cb6837d44f2ef444c"
+      },
+      {
+        "repository_path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/timing",
+        "sha256": "ddd4a9012c28505daa088ad1906905e40ef733e98912b14b3787ebed8847fa42"
+      }
+    ]
+  }
+}

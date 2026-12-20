@@ -642,5 +642,18 @@
       }
     ],
     "reason": "Successful foundation jobs are not equivalent to centrally accepted property and configuration records. Selected SHAKE and HMAC source identities are reconciled; inherited acceptance remains conditional."
+  },
+  "keccak_final_source_reconciliation": {
+    "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "inspected_release_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "current_master_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "current_source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "current_root_tree": "f56aea161212f6566af9a6d2c8d6efa36d7763ce",
+    "historical_source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+    "identical_relevant_source_header_blobs": 10,
+    "note": "Historical source-specific evidence retained; configuration-specific current runtime and flags independently verified.",
+    "status": "source_identity_reconciled_scope_specific",
+    "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "conditional_inheritance": "Evidence inheritance requires an applicable construction, source, profile and claim; no dependent protocol acceptance is inferred."
   }
 }

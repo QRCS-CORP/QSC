@@ -1,34 +1,28 @@
-# SHAKE extendable-output functions
+# SHAKE extendable-output functions — qualification and assurance evidence
 
-[Assurance overview](../../README.md) · [All individual executions and logs](Results/README.md) · [Structured results](Results/results.json) · [Claims](Results/claims.json) · [Coverage](Results/coverage.json) · [Artifacts](Results/artifacts.json) · [Applicability](Results/applicability.json)
+[Assurance overview](../../README.md) · [Results and direct evidence](Results/README.md) · [Structured results](Results/results.json) · [Supplemental qualification](Results/supplemental-qualification.json) · [Claims](Results/claims.json) · [Coverage](Results/coverage.json) · [Artifacts](Results/artifacts.json) · [Applicability](Results/applicability.json)
 
-SHAKE uses the Keccak sponge to generate variable-length output. QSC qualifies one-shot generation, full-block continuation, fragmented absorption and squeezing, and scalar fallback for four- and eight-lane interfaces. SHAKE128 and SHAKE256 are FIPS 202 constructions; SHAKE512 is a QSC extension. The shared permutation provides a common implementation foundation, but the construction-specific output and state contracts are separately evaluated.
+[Consolidated acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Original archive index](../Keccak/Results/Supplemental/archive-index.json) · [Shared supplemental evidence](../Keccak/Results/Supplemental/README.md) · [Analysis](Analysis/README.md)
 
-**Qualified workload:** SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8
-**Tested source:** [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880)
+**Disposition:** Accepted within the qualified scope. **Corrected hosted qualification: 414/414 named group executions passed.**
 
-## Implementation architecture and security objectives
+## 1. Qualification scope
+
+SHAKE128 and SHAKE256 (FIPS 202); QSC SHAKE512 extension. One-shot and incremental absorption/squeezing, full-block continuation, output-length boundaries and equal-length four- and eight-lane equivalence on the applicable qualified native and scalar configurations.
+
+The historical scalar campaign is pinned to [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880). Corrected hosted execution is pinned to [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf), Source tree `531d76a3e833d86118f33921566a02800de1e86b`. The ten relevant implementation, dependency and configuration blobs were reconciled as identical. Standard constructions and QSC extensions have separate reference applicability. Acceptance covers the tested byte-oriented interface and standard 24-round permutation.
+
+### Implementation architecture and security objectives
 
 Implementation: [sha3.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/sha3.c) and [sha3.h](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/sha3.h). Shared support: [memutils.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/memutils.c) and [intutils.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b443753dad9df3e1886da880/Source/QSC/intutils.c). The standard reference basis is FIPS 202.
 
 The reference workload establishes functional agreement within the tested input and state contracts. Sanitizer instrumentation records memory and undefined-behaviour observations. CBMC verifies bounded C-model properties for its explicit allocation, length and unwinding model; BINSEC examines relational control flow and memory addresses for its identified executable, entry points and runtime assumptions. Dudect measures timing differences between defined classes under the recorded public conditions. These disciplines establish complementary properties rather than interchangeable proofs.
 
-## Qualification summary
+## 2. Methodology and execution settings
 
-The QSA-01E consolidated archive records acceptance of this component for GCC 14.2.0, Linux x86-64 scalar. Publication approval is separate. [Keccak family archive](../Keccak/README.md) preserves the original acceptance register and exact reproduction inputs.
+The ten accepted core profiles comprise Linux GCC and Clang x86-64 AVX2/AVX512, Linux Clang x86-64 baseline, Linux GCC and Clang ARM64 NEON, and Windows MSVC x86-64 baseline/AVX2/AVX512. Historical GCC 14.2 scalar evidence is retained. Linux uses ASan/UBSan with leak detection; MSVC uses ASan. GCC native coverage is reported separately by compiled inventory. All ten accepted profiles independently regenerated the 16 historical reference fixtures (160 shared fixture digest verifications). Effective compiler and ISA flags, backend evidence, CPU feature checks, exact binary hashes, sanitizer settings and group IDs are recorded in [the component supplemental register](Results/supplemental-qualification.json). GCC 14.2.0, Clang 18.1.3 and MSVC 19.52.37032 were observed. Release and instrumented executions require all expected groups to pass. Recorded historical timing controls are separate synthetic workloads used to confirm measurement sensitivity.
 
-| Measurement | Recorded result |
-|---|---:|
-| Named functional groups per build | 18 |
-| Case executions across two builds | 4,704 |
-| Selected functions | 14/14 |
-| Selected lines | 285/286 |
-| Raw branches | 246/428 |
-| Timing targets | 7 |
-| CBMC targets | 7 |
-| BINSEC targets | 7 |
-
-## Test methodology and acceptance criteria
+### Historical test methodology and acceptance criteria
 
 | Discipline | Method and interpretation |
 |---|---|
@@ -42,7 +36,7 @@ The QSA-01E consolidated archive records acceptance of this component for GCC 14
 | Binary review | Compiled-code inventories and disassembly; extraction and semantic review are separate. |
 | Fuzzing | Applicable bounded instrumented targets; report actual completed runs and duration, not merely requested count. |
 
-## Quantified results and recorded verification settings
+### Historical quantified results and recorded verification settings
 
 | Measure | Value |
 |---|---:|
@@ -55,11 +49,11 @@ The QSA-01E consolidated archive records acceptance of this component for GCC 14
 
 Property-check totals count outcomes in the retained target models; common assertions may occur in multiple models. They are not counts of distinct mathematical properties.
 
-### Statistical timing protocol
+#### Statistical timing protocol
 
 Dudect used fixed zero versus deterministic pseudorandom; identical public length. Seed `0x243f6a8885a308d3`; 50,000 requested measurements per batch, up to 21 batches, 1 warm-up batch, detection threshold 10, 1 repetition per target. Actual class counts, target statistics, controls, recorded CPU and binary identities are in the linked result records. The target results establish no detected timing difference under these conditions.
 
-### Formal verification configuration
+#### Formal verification configuration
 
 - **CBMC 6.8.0:** CBMC exact allocated buffers, arbitrary message bytes, six fixed public one-shot length pairs and fragmented SHAKE256 state-position contracts; bounds, pointer, signed arithmetic, shift and unwinding checks.
 - **BINSEC 0.11.3:** Dedicated GCC scalar executable with actual initialized static glibc dispatch slots and public x86 runtime scalars captured at main; restricted CPU feature profile; symbolic 264-byte input, fixed public buffer addresses and lengths; six one-shot length pairs and fragmented SHAKE256; relational execution from named entry to halt; concrete disjoint TLS region and shared initialized public stack guard; SysV direction flag clear.
@@ -67,8 +61,44 @@ Dudect used fixed zero versus deterministic pseudorandom; identical public lengt
 
 GCC 14.2.0 Linux x86-64 scalar is the original accepted configuration. CBMC and BINSEC tool versions and exact command lines are linked from every target record. The shared analyzer disposition is available in the [SHA-3 analysis register](../SHA3/Analysis/README.md).
 
+## 3. Qualification results
 
-## Exact campaign profiles and reproduction
+### Current core profiles
+
+Corrected workflow run [50665139699](https://github.com/QRCS-CORP/QSC/actions/runs/50665139699); initial run [50662253191](https://github.com/QRCS-CORP/QSC/actions/runs/50662253191) is retained separately. The accepted corrected run contains ten core profiles and 23 profile/mode combinations across the four components. In the initial run, 72 Windows SHA3 group executions were not run because of a test harness compilation incompatibility; all executed in the corrected run. Three CPU-unavailable AVX512 attempts are retained as not executed, followed by passing compatible-host attempts. The initial and unavailable records are not counted as additional passing coverage.
+
+| Core profile | Release | Sanitizer | Coverage | Total | Accepted attempt / artifact |
+|---|---:|---:|---:|---:|---|
+| linux-aarch64-clang-neon | 18 | 18 | — | 36/36 | 1 · [17381659299](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-clang-neon-50665139699-1.zip) |
+| linux-aarch64-gcc-neon | 18 | 18 | 18 | 54/54 | 1 · [17381737984](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-gcc-neon-50665139699-1.zip) |
+| linux-x86_64-clang-avx2 | 18 | 18 | — | 36/36 | 1 · [17381743008](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx2-50665139699-1.zip) |
+| linux-x86_64-clang-avx512 | 18 | 18 | — | 36/36 | 2 · [17384327903](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx512-50665139699-2.zip) |
+| linux-x86_64-clang-baseline | 18 | 18 | — | 36/36 | 1 · [17381981614](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-baseline-50665139699-1.zip) |
+| linux-x86_64-gcc-avx2 | 18 | 18 | 18 | 54/54 | 1 · [17381364182](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx2-50665139699-1.zip) |
+| linux-x86_64-gcc-avx512 | 18 | 18 | 18 | 54/54 | 1 · [17381099247](../Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx512-50665139699-1.zip) |
+| windows-x86_64-msvc-avx2 | 18 | 18 | — | 36/36 | 1 · [17381542957](../Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx2-50665139699-1.zip) |
+| windows-x86_64-msvc-avx512 | 18 | 18 | — | 36/36 | 3 · [17383943887](../Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-3.zip) |
+| windows-x86_64-msvc-baseline | 18 | 18 | — | 36/36 | 1 · [17380759967](../Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-baseline-50665139699-1.zip) |
+| **Total** | **180** | **180** | **54** | **414/414** | **10 profiles** |
+
+### Historical scalar campaign
+
+The historical QSA-01E records preserve 47 stable test IDs, 67 indexed executions and 4,704 registered deterministic subcases. 18 named functional groups per build were executed in the two historical release/sanitizer builds. The subcases are registered matrix counts rather than individually logged group outcomes. Historical and supplemental quantities are separate.
+
+| Measurement | Recorded result |
+|---|---:|
+| Named functional groups per build | 18 |
+| Case executions across two builds | 4,704 |
+| Selected functions | 14/14 |
+| Selected lines | 285/286 |
+| Raw branches | 246/428 |
+| Timing targets | 7 |
+| CBMC targets | 7 |
+| BINSEC targets | 7 |
+
+The historical 7 measured timing targets, 7 bounded CBMC targets (34,644 successful property-check outcomes) and 7 scoped BINSEC relational targets are retained within their recorded models and environments.
+
+### Historical campaign profiles and reproduction
 
 The original JSON records preserve compiler commands, source/assurance revision, tool versions, control outcomes and model constraints. The immutable workflow and configuration links identify the execution settings. Each test record contains the per-profile results and primary artifact identifiers.
 
@@ -81,7 +111,7 @@ The original JSON records preserve compiler commands, source/assurance revision,
 | 48233239644 | recorded toolchain / scalar  | selected_verified | [Original JSON](../Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-initial/qsa-binsec/results.json) |
 | 48390102440 | recorded toolchain / scalar  | selected_verified | [Original JSON](../Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-final/qsa-binsec/results.json) |
 
-## Detailed verification results
+### Historical detailed verification results
 
 Repeated profile executions are grouped by stable test ID below. Select any ID for every execution, measured value and exact primary evidence reference. The visible runner/settings/log link identifies one recorded execution. The [complete execution index](Results/README.md) provides direct links for every profile without requiring JSON parsing.
 
@@ -162,20 +192,30 @@ Repeated profile executions are grouped by stable test ID below. Select any ID f
 |---|---|---:|---|---|
 | [QSC-SHAKE-BINARY-001](Results/Tests/QSC-SHAKE-BINARY-001.json) | binary qualification | 1 | extracted_review_pending: 1 | [Runner](https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Common/Runners/gcc_analysis.py) · [Settings](https://github.com/QRCS-CORP/QSC/blob/ca6d63c42153af979e0e6f9d01ea5118da0c084b/Assurance/Components/SHAKE/analysis.json) · [binary-qsc_shake128_compute.log](../Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/binary-qsc_shake128_compute.log) |
 
-## Coverage and machine-code analysis
+## 4. Technical assessment
 
-The [coverage register](Results/coverage.json) preserves raw denominators, selected-function records, individual unexecuted lines and branch results where available. Overlapping coverage is not summed. The original result files and binary inventories are linked from the [analysis disposition](Analysis/README.md). Formal verification applies to the actual tested executable or C-model, not automatically to a different compiler or accelerated implementation.
+One-shot and incremental absorption/squeezing, full-block continuation, output-length boundaries and equal-length four- and eight-lane equivalence on the applicable qualified native and scalar configurations. All 414 expected current named group executions passed; no production implementation test failure or sanitizer diagnostic was observed in the accepted core matrix. Historical scalar timing, bounded and relational evidence supports the evaluated targets under their recorded conditions. The shared state lifecycle has corroborating release-binary/object observations (five linked Linux x64, three MSVC COFF object pairs and two ARM64 relocation checks).
 
-## Design evidence and inheritance
+| Shared compiled inventory | Functions | Lines | Branch observations |
+|---|---:|---:|---:|
+| historical GCC scalar | 61/61 (100.00%) | 3,266/3,273 (99.79%) | 828/1,464 (56.56%) |
+| hosted GCC AVX2 | 69/69 (100.00%) | 3,727/3,735 (99.79%) | 922/1,584 (58.21%) |
+| hosted GCC AVX512 | 76/76 (100.00%) | 4,351/4,360 (99.79%) | 1,032/1,736 (59.45%) |
+| hosted GCC ARM64 NEON | 69/69 (100.00%) | 3,542/3,549 (99.80%) | 851/1,488 (57.19%) |
 
-The standardized design reference is FIPS 202. The implementation evidence and underlying construction security are distinct; the present package does not assert a new mathematical proof. QSC-specific extensions and original constructions have separate reference contracts. The [dependency register](../../dependency-map.json) records the conditions for inheritance of common permutation, hash and utility evidence.
+Each row identifies a distinct **shared** compiled sha3.c inventory, not an additive or construction-specific denominator. The historical selected-function measurements above retain their original scope. Full functions reached and high measured line coverage complement the deterministic reference and boundary evidence; branch coverage is reported as observed.
 
-## Reproduction and evidence integrity
+Optional hosted GCC unrolled and GCC/Clang ARM-SHA3 configurations were not dispatched; GCC unrolled passed locally. Three Visual Studio configuration audits compiled successfully, but their compiler logs did not establish the advertised accelerated architecture settings. Nine core CMake integration builds passed their registered smoke checks. Native timing and broader formal/binary verification, full branch feasibility disposition and dedicated fuzz qualification remain separate obligations. Standard constructions are qualified against their reference contracts; this engineering disposition is not NIST certification, a universal timing claim or an unbounded proof. Dependency inheritance is limited to the exact configuration and claim assumptions.
 
-Start with a test ID, inspect the recorded tool settings and command arguments, and use the immutable source and assurance revisions. Retrieve the exact original archive and member paths from [artifacts.json](Results/artifacts.json). The delivered evidence is independent of GitHub Actions retention when all three archives are merged. The global [SHA-256 manifest](../../SHA256SUMS) covers the complete delivered package.
+## 5. Evidence discovery and reproducibility
 
-## Publication disposition
+- [Component test index and all historical records](Results/README.md)
+- [Per-profile/group results, compiler settings and binary identities](Results/supplemental-qualification.json)
+- [Technical assessment](Analysis/README.md) · [Claims](Results/claims.json) · [Applicability](Results/applicability.json)
+- [Original hosted archive IDs, repository paths and digests](../Keccak/Results/Supplemental/archive-index.json) · [Supplemental SHA-256 manifest](../Keccak/Results/Supplemental/SHA256SUMS)
+- [Original historical archive index](../Keccak/Results/Primary/QSA-01E/archive-index.json) · [Original historical SHA-256 manifest](../Keccak/Results/Primary/QSA-01E/SHA256SUMS)
+- [Dependency records](../../dependency-map.json) · [Repository-present SHA-256 manifest](../../SHA256SUMS)
 
-QSA-01E records the registered scalar campaigns as accepted. The original static-analysis, coverage, extraction and verification records remain independently traceable. No new SIMD qualification or instruction-by-instruction semantic review is asserted by this packaging operation. The accepted archive summary records the original domain-path coverage disposition.
+Historical raw outcomes, including original analytical-pending labels, are retained as recorded. The current acceptance register supplies the final scope-specific disposition. No historical raw record was rewritten.
 
 [Return to assurance overview](../../README.md)

@@ -1,0 +1,4609 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "SHAKE",
+  "path_base": "Assurance/",
+  "acceptance": {
+    "campaign": "Keccak family final qualification",
+    "status": "accepted_within_qualified_scope",
+    "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+    "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+    "corrected_workflow_run_id": 50665139699,
+    "group_executions": {
+      "passed": 414,
+      "expected": 414
+    },
+    "supporting_record": "Components/SHAKE/Results/supplemental-qualification.json",
+    "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+    "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+    "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+  },
+  "historical_summary": {
+    "subject": "SHAKE",
+    "stable_ids": 47,
+    "historical_indexed_executions": 67,
+    "unique_named_groups": 18,
+    "historical_registered_subcases": 4704,
+    "timing_targets": 7,
+    "cbmc_targets": 7,
+    "cbmc_property_outcomes": 34644,
+    "binsec_targets": 7,
+    "hosted_passed": 414,
+    "hosted_expected": 414,
+    "disposition": "accepted_within_qualified_scope"
+  },
+  "current_core_profiles": [
+    {
+      "profile": "linux-aarch64-clang-neon",
+      "artifact_id": 17381659299,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "aarch64",
+        "required": [
+          "asimd"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "asimd",
+          "asimddp",
+          "asimdfhm",
+          "asimdhp",
+          "asimdrdm",
+          "atomics",
+          "bf16",
+          "cpuid",
+          "crc32",
+          "dcpodp",
+          "dcpop",
+          "evtstrm",
+          "fcma",
+          "flagm",
+          "flagm2",
+          "fp",
+          "fphp",
+          "frint",
+          "i8mm",
+          "ilrcpc",
+          "jscvt",
+          "lrcpc",
+          "paca",
+          "pacg",
+          "pmull",
+          "sb",
+          "sha1",
+          "sha2",
+          "sha3",
+          "sha512",
+          "sm3",
+          "sm4",
+          "sve",
+          "sve2",
+          "sveaes",
+          "svebf16",
+          "svebitperm",
+          "svei8mm",
+          "svesha3",
+          "svesm4",
+          "uscat"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-march=armv8-a+simd"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-clang-neon-50665139699-1.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "1b616dec29e6817124f0cbb4045482286c5358b5222a8e543b4ed09aaff8aa8a",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "2ede245aedcfc69fb73b05c8c1d4529ff3c3730e4ea35e4a90498142b644bf16",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-aarch64-gcc-neon",
+      "artifact_id": 17381737984,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 14,
+      "actual_compiler_version_log": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "aarch64",
+        "required": [
+          "asimd"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "asimd",
+          "asimddp",
+          "asimdfhm",
+          "asimdhp",
+          "asimdrdm",
+          "atomics",
+          "bf16",
+          "cpuid",
+          "crc32",
+          "dcpodp",
+          "dcpop",
+          "evtstrm",
+          "fcma",
+          "flagm",
+          "flagm2",
+          "fp",
+          "fphp",
+          "frint",
+          "i8mm",
+          "ilrcpc",
+          "jscvt",
+          "lrcpc",
+          "paca",
+          "pacg",
+          "pmull",
+          "sb",
+          "sha1",
+          "sha2",
+          "sha3",
+          "sha512",
+          "sm3",
+          "sm4",
+          "sve",
+          "sve2",
+          "sveaes",
+          "svebf16",
+          "svebitperm",
+          "svei8mm",
+          "svesha3",
+          "svesm4",
+          "uscat"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-march=armv8-a+simd"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-aarch64-gcc-neon-50665139699-1.zip",
+      "component_named_groups_expected": 54,
+      "component_named_groups_passed": 54,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "a60e9275f7207e9c6b872a91510770bdf0f064f0170b55b40aaae14dc4abfad2",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "2f5d85cbceadade42e3b1567538fe53fef274813c7c40ec86100a0929a4bd045",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        },
+        {
+          "mode": "coverage",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-march=armv8-a+simd",
+            "-O0",
+            "-g",
+            "--coverage"
+          ],
+          "symbol_evidence": "pass",
+          "coverage": {
+            "functions": [
+              69,
+              69
+            ],
+            "lines": [
+              3542,
+              3549
+            ],
+            "branches": [
+              851,
+              1488
+            ],
+            "raw_sha256": "772beeb8a159304d57dc1689287453a7ee08151c868c3edd9f192537de618384",
+            "gcov_version": "14.2.0"
+          },
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "41e3baf43d3016ca2eb2d2e9c660dd6da91d89debb8d5b303a5238346abc0df7",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "1",
+              "QSC_SYSTEM_ARM_INTRINSICS": "1",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-clang-avx2",
+      "artifact_id": 17381743008,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "clzero",
+          "cmov",
+          "cmp_legacy",
+          "constant_tsc",
+          "cpuid",
+          "cr8_legacy",
+          "cx16",
+          "cx8",
+          "de",
+          "decodeassists",
+          "erms",
+          "extd_apicid",
+          "f16c",
+          "flushbyasid",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fsrm",
+          "fxsr",
+          "fxsr_opt",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "misalignsse",
+          "mmx",
+          "mmxext",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "npt",
+          "nrip_save",
+          "nx",
+          "osvw",
+          "pae",
+          "pat",
+          "pausefilter",
+          "pcid",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pfthreshold",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdpru",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "sha_ni",
+          "smap",
+          "smep",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "sse4a",
+          "ssse3",
+          "svm",
+          "syscall",
+          "topoext",
+          "tsc",
+          "tsc_known_freq",
+          "tsc_reliable",
+          "tsc_scale",
+          "umip",
+          "user_shstk",
+          "v_vmsave_vmload",
+          "vaes",
+          "vmcb_clean",
+          "vme",
+          "vmmcall",
+          "vpclmulqdq",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveerptr",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx2-50665139699-1.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "62389190e33dd7a31430d3254fd2a519e498786300dfc04efb778c67e19a8aed",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "86b7ab542f19eb2510414c4612e417add32e1c5f946fbd9d71d369b0566bde6c",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-clang-avx512",
+      "artifact_id": 17384327903,
+      "attempt": 2,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vp2intersect",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "clzero",
+          "cmov",
+          "cmp_legacy",
+          "constant_tsc",
+          "cpuid",
+          "cr8_legacy",
+          "cx16",
+          "cx8",
+          "de",
+          "decodeassists",
+          "erms",
+          "extd_apicid",
+          "f16c",
+          "flushbyasid",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fsrm",
+          "fxsr",
+          "fxsr_opt",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "misalignsse",
+          "mmx",
+          "mmxext",
+          "movbe",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "npt",
+          "nrip_save",
+          "nx",
+          "osvw",
+          "pae",
+          "pat",
+          "pausefilter",
+          "pcid",
+          "pclmulqdq",
+          "pdpe1gb",
+          "pfthreshold",
+          "pge",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdpru",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "sha_ni",
+          "smap",
+          "smep",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "sse4a",
+          "ssse3",
+          "svm",
+          "syscall",
+          "topoext",
+          "tsc",
+          "tsc_known_freq",
+          "tsc_reliable",
+          "tsc_scale",
+          "umip",
+          "user_shstk",
+          "v_vmsave_vmload",
+          "vaes",
+          "vmcb_clean",
+          "vme",
+          "vmmcall",
+          "vpclmulqdq",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveerptr",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx512f",
+          "-mavx512bw",
+          "-mavx512dq",
+          "-mavx512vl",
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-avx512-50665139699-2.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "dfcfa644484557ac61f8ff63bfba2661c9587dce239941cd3772c0ced464f910",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "71560ff8ae11749ab852081f6b39880ba0dd1c0a6bce5f61adcb72cc2bd87ae3",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-clang-baseline",
+      "artifact_id": 17381981614,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 18,
+      "actual_compiler_version_log": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "ept",
+          "ept_ad",
+          "erms",
+          "f16c",
+          "flexpriority",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tme",
+          "tpr_shadow",
+          "tsc",
+          "tsc_adjust",
+          "tsc_deadline_timer",
+          "tsc_known_freq",
+          "umip",
+          "vaes",
+          "vme",
+          "vmx",
+          "vnmi",
+          "vpclmulqdq",
+          "vpid",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": []
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-clang-baseline-50665139699-1.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "68c612661318a11e94f89dc79029c977a41d907a625f4554a9a73c2b4433ac58",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9c1c2b7fd0019e3789d9c387c87d11118368cf50e2337ffd45372748d217e466",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-gcc-avx2",
+      "artifact_id": 17381364182,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 14,
+      "actual_compiler_version_log": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "ept",
+          "ept_ad",
+          "erms",
+          "f16c",
+          "flexpriority",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tme",
+          "tpr_shadow",
+          "tsc",
+          "tsc_adjust",
+          "tsc_deadline_timer",
+          "tsc_known_freq",
+          "umip",
+          "vaes",
+          "vme",
+          "vmx",
+          "vnmi",
+          "vpclmulqdq",
+          "vpid",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx2-50665139699-1.zip",
+      "component_named_groups_expected": 54,
+      "component_named_groups_passed": 54,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "0f3d90fe67bd5b5921627ed416d130c1e5b72296f964f633ac44e744ac9cc747",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "cb19cb7c0a4c0bd80735c79de0b5893f8461433eca4fb26412fd62da9b113921",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        },
+        {
+          "mode": "coverage",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O0",
+            "-g",
+            "--coverage"
+          ],
+          "symbol_evidence": "pass",
+          "coverage": {
+            "functions": [
+              69,
+              69
+            ],
+            "lines": [
+              3727,
+              3735
+            ],
+            "branches": [
+              922,
+              1584
+            ],
+            "raw_sha256": "87165080e351f48587845e0a93d441d39135270611189fb4fd7b395741a70bf4",
+            "gcov_version": "14.2.0"
+          },
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9bc17c46a7ffd3724b0b231dcdd2c6d545f04e7bb59ba4d2ce050866dbdd05ed",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        }
+      ]
+    },
+    {
+      "profile": "linux-x86_64-gcc-avx512",
+      "artifact_id": 17381099247,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 14,
+      "actual_compiler_version_log": "gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cpu_preflight": {
+        "os": "Linux",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "ept",
+          "ept_ad",
+          "erms",
+          "f16c",
+          "flexpriority",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tme",
+          "tpr_shadow",
+          "tsc",
+          "tsc_adjust",
+          "tsc_deadline_timer",
+          "tsc_known_freq",
+          "umip",
+          "vaes",
+          "vme",
+          "vmx",
+          "vnmi",
+          "vpclmulqdq",
+          "vpid",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "-mavx512f",
+          "-mavx512bw",
+          "-mavx512dq",
+          "-mavx512vl",
+          "-mavx2",
+          "-maes",
+          "-mpclmul",
+          "-mbmi2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-linux-x86_64-gcc-avx512-50665139699-1.zip",
+      "component_named_groups_expected": 54,
+      "component_named_groups_passed": 54,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "9599314f6bf415484ed8974f886ae25e6b8befb37000b004a851c3be2adcb484",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan-ubsan",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O2",
+            "-g",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-fsanitize=address,undefined",
+            "-fno-sanitize-recover=all",
+            "-fno-omit-frame-pointer",
+            "-fno-pie"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "62332ca31595a5505d7682eccfc29f449b864c1f4ff011da133d4410175ab807",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1:detect_leaks=1",
+              "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+            }
+          }
+        },
+        {
+          "mode": "coverage",
+          "status": "pass",
+          "flags": [
+            "-std=c17",
+            "-pthread",
+            "-mavx512f",
+            "-mavx512bw",
+            "-mavx512dq",
+            "-mavx512vl",
+            "-mavx2",
+            "-maes",
+            "-mpclmul",
+            "-mbmi2",
+            "-O0",
+            "-g",
+            "--coverage"
+          ],
+          "symbol_evidence": "pass",
+          "coverage": {
+            "functions": [
+              76,
+              76
+            ],
+            "lines": [
+              4351,
+              4360
+            ],
+            "branches": [
+              1032,
+              1736
+            ],
+            "raw_sha256": "749ee4c6f4d692e015b706cfdb12da926dd411e73b2f09cacb449a83c03d2a42",
+            "gcov_version": "14.2.0"
+          },
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "d525f368af8b09ba7e6a1d30be619e9413888048c0a7de5dc7ec3541f30b8bdd",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        }
+      ]
+    },
+    {
+      "profile": "windows-x86_64-msvc-avx2",
+      "artifact_id": 17381542957,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 19,
+      "actual_compiler_version_log": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\nCompiler Passes:\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.EXE:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c2.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe:      Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.52.37032.0\r\n\r\ncl : Command line error D8003 : missing source filename",
+      "cpu_preflight": {
+        "os": "Windows",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "avx",
+          "avx2",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "/arch:AVX2"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx2-50665139699-1.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX2"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "557b0f34dec2dfd4c808a48506d0dec4b9042d3416c1756c21c2fab120d175c7",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX2",
+            "/fsanitize=address",
+            "/Zi"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "8f423992f288e3bd93e6fe4d83749c8b4544985574a9103d79aea60cc09f44f4",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "windows-x86_64-msvc-avx512",
+      "artifact_id": 17383943887,
+      "attempt": 3,
+      "status": "pass",
+      "compiler_major": 19,
+      "actual_compiler_version_log": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\nCompiler Passes:\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.EXE:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c2.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe:      Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.52.37032.0\r\n\r\ncl : Command line error D8003 : missing source filename",
+      "cpu_preflight": {
+        "os": "Windows",
+        "architecture": "x86_64",
+        "required": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "cpu_check": "available",
+        "observed": [
+          "aes",
+          "avx",
+          "avx2",
+          "avx512bw",
+          "avx512dq",
+          "avx512f",
+          "avx512vl",
+          "bmi2",
+          "pclmulqdq"
+        ],
+        "missing": []
+      },
+      "integration": {
+        "status": "pass",
+        "sha3_effective_isa_flags": [
+          "/arch:AVX512"
+        ]
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-3.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX512"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "a168992a06f12be552b42d71426dcbe9385f2b830bf3849daefb2ce359e2baa8",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/arch:AVX512",
+            "/fsanitize=address",
+            "/Zi"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "130e5050df7f526e3d65a8f5a0de6628640821d638d0f8398d3e109409f9b292",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "1",
+              "QSC_SYSTEM_HAS_AVX2": "1",
+              "QSC_SYSTEM_HAS_AVX512": "1",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "1"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "profile": "windows-x86_64-msvc-baseline",
+      "artifact_id": 17380759967,
+      "attempt": 1,
+      "status": "pass",
+      "compiler_major": 19,
+      "actual_compiler_version_log": "Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64\r\nCopyright (C) Microsoft Corporation.  All rights reserved.\r\n\r\nCompiler Passes:\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\cl.EXE:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c2.dll:        Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\c1xx.dll:      Version 19.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\link.exe:      Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\mspdb140.dll:  Version 14.52.37032.0\r\n C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\HostX64\\x64\\1033\\clui.dll: Version 19.52.37032.0\r\n\r\ncl : Command line error D8003 : missing source filename",
+      "cpu_preflight": {
+        "os": "Windows",
+        "architecture": "x86_64",
+        "required": [],
+        "cpu_check": "available",
+        "observed": [],
+        "missing": []
+      },
+      "integration": {
+        "status": "not_requested"
+      },
+      "original_archive": "Components/Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-baseline-50665139699-1.zip",
+      "component_named_groups_expected": 36,
+      "component_named_groups_passed": 36,
+      "modes": [
+        {
+          "mode": "release",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "769c3697eb1f52259143aa4be1b6af3a22484e40f62d5e430ba8ca1c71f028bb",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": null
+          }
+        },
+        {
+          "mode": "asan",
+          "status": "pass",
+          "flags": [
+            "/nologo",
+            "/TC",
+            "/std:c17",
+            "/W3",
+            "/sdl",
+            "/O2",
+            "/fsanitize=address",
+            "/Zi"
+          ],
+          "symbol_evidence": "pass",
+          "result": {
+            "component": "SHAKE",
+            "status": "pass",
+            "expected_group_ids": [
+              "QSC-SHAKE-FUNC-001",
+              "QSC-SHAKE-FUNC-002",
+              "QSC-SHAKE-FUNC-003",
+              "QSC-SHAKE-FUNC-004",
+              "QSC-SHAKE-FUNC-005",
+              "QSC-SHAKE-FUNC-006",
+              "QSC-SHAKE-FUNC-007",
+              "QSC-SHAKE-FUNC-008",
+              "QSC-SHAKE-FUNC-009",
+              "QSC-SHAKE-FUNC-010",
+              "QSC-SHAKE-FUNC-011",
+              "QSC-SHAKE-FUNC-012",
+              "QSC-SHAKE-FUNC-013",
+              "QSC-SHAKE-FUNC-014",
+              "QSC-SHAKE-FUNC-015",
+              "QSC-SHAKE-FUNC-016",
+              "QSC-SHAKE-FUNC-017",
+              "QSC-SHAKE-FUNC-018"
+            ],
+            "named_groups_passed": 18,
+            "group_results": [
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-001",
+                "name": "SHAKE128 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-002",
+                "name": "SHAKE128 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-003",
+                "name": "SHAKE128 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-004",
+                "name": "SHAKE128 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-005",
+                "name": "SHAKE128 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-006",
+                "name": "SHAKE128 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-007",
+                "name": "SHAKE256 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-008",
+                "name": "SHAKE256 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-009",
+                "name": "SHAKE256 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-010",
+                "name": "SHAKE256 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-011",
+                "name": "SHAKE256 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-012",
+                "name": "SHAKE256 eight-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-013",
+                "name": "SHAKE512 one-shot length matrix"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-014",
+                "name": "SHAKE512 full-block continuation"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-015",
+                "name": "SHAKE512 fragmented absorb/squeeze"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-016",
+                "name": "SHAKE512 full-call incremental"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-017",
+                "name": "SHAKE512 four-lane parallel equivalence"
+              },
+              {
+                "outcome": "PASS",
+                "id": "QSC-SHAKE-FUNC-018",
+                "name": "SHAKE512 eight-lane parallel equivalence"
+              }
+            ],
+            "binary_sha256": "e8e6bcf7652eb59c400b25547d07fa8188d2dcd67bd049003be2f18f6a0e9729",
+            "feature_messages": {
+              "QSC_SYSTEM_HAS_AVX": "0",
+              "QSC_SYSTEM_HAS_AVX2": "0",
+              "QSC_SYSTEM_HAS_AVX512": "0",
+              "QSC_SYSTEM_HAS_ARM_NEON": "0",
+              "QSC_SYSTEM_ARM_INTRINSICS": "0",
+              "QSC_SYSTEM_ARM_SHA3_ENABLED": "0",
+              "QSC_KECCAK_UNROLLED_PERMUTATION": "0",
+              "__AVX512VL__": "0"
+            },
+            "sanitizer_environment": {
+              "ASAN_OPTIONS": "halt_on_error=1"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "shared_coverage_inventory": [
+    {
+      "profile": "historical GCC scalar",
+      "functions": [
+        61,
+        61
+      ],
+      "lines": [
+        3266,
+        3273
+      ],
+      "branches": [
+        828,
+        1464
+      ]
+    },
+    {
+      "profile": "hosted GCC AVX2",
+      "functions": [
+        69,
+        69
+      ],
+      "lines": [
+        3727,
+        3735
+      ],
+      "branches": [
+        922,
+        1584
+      ]
+    },
+    {
+      "profile": "hosted GCC AVX512",
+      "functions": [
+        76,
+        76
+      ],
+      "lines": [
+        4351,
+        4360
+      ],
+      "branches": [
+        1032,
+        1736
+      ]
+    },
+    {
+      "profile": "hosted GCC ARM64 NEON",
+      "functions": [
+        69,
+        69
+      ],
+      "lines": [
+        3542,
+        3549
+      ],
+      "branches": [
+        851,
+        1488
+      ]
+    }
+  ],
+  "shared_scope_and_limits": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
+  "shared_original_archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
+  "historical_source_scope": "SHAKE128 and SHAKE256 (FIPS 202); QSC SHAKE512 extension."
+}
