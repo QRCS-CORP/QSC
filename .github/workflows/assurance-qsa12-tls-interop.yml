@@ -13,18 +13,56 @@ permissions:
 
 jobs:
   openssl-loopback:
+    name: interop (${{ matrix.role }}, ${{ matrix.profile }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [client, server]
+        profile: [aes128-p256, aes256-p384, chacha-x25519]
+        include:
+          - profile: aes128-p256
+            profile_id: 1
+            suite: TLS_AES_128_GCM_SHA256
+            group: P-256
+            cert_curve: prime256v1
+            digest: sha256
+            signature: ecdsa_secp256r1_sha256
+          - profile: aes256-p384
+            profile_id: 2
+            suite: TLS_AES_256_GCM_SHA384
+            group: P-384
+            cert_curve: secp384r1
+            digest: sha384
+            signature: ecdsa_secp384r1_sha384
+          - profile: chacha-x25519
+            profile_id: 3
+            suite: TLS_CHACHA20_POLY1305_SHA256
+            group: X25519
+            cert_curve: prime256v1
+            digest: sha256
+            signature: ecdsa_secp256r1_sha256
     steps:
       - uses: actions/checkout@v5
       - name: Record independent peer version
         run: openssl version -a | tee qsa12-openssl-version.log
       - name: Build QSC positive interoperability test
+        env:
+          PROFILE_ID: ${{ matrix.profile_id }}
+          ROLE: ${{ matrix.role }}
         run: |
-          cmake -S Assurance/Components/TLS13/Interoperability -B build-qsa12-interop -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF
-          cmake --build build-qsa12-interop --target qsa12_openssl_client
+          cmake -S Assurance/Components/TLS13/Interoperability -B build-qsa12-interop -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF "-DQSA12_INTEROP_PROFILE=$PROFILE_ID"
+          cmake --build build-qsa12-interop --target "qsa12_openssl_$ROLE"
       - name: Generate disposable credentials and run isolated positive test
         shell: bash
+        env:
+          ROLE: ${{ matrix.role }}
+          SUITE: ${{ matrix.suite }}
+          GROUP: ${{ matrix.group }}
+          CERT_CURVE: ${{ matrix.cert_curve }}
+          DIGEST: ${{ matrix.digest }}
+          SIGNATURE: ${{ matrix.signature }}
         run: |
           set -euo pipefail
           fixtures="$(mktemp -d)"
@@ -35,29 +73,47 @@ jobs:
           }
           trap cleanup EXIT
           cd "$fixtures"
-          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -keyout root.key -out root.pem -sha256 -days 2 -subj '/CN=QSA-12 disposable CA' -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign'
-          openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -keyout server.key -out server.csr -subj '/CN=localhost'
+          openssl req -x509 -newkey ec -pkeyopt "ec_paramgen_curve:$CERT_CURVE" -nodes -keyout root.key -out root.pem "-$DIGEST" -days 2 -subj '/CN=QSA-12 disposable CA' -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign'
+          openssl req -new -newkey ec -pkeyopt "ec_paramgen_curve:$CERT_CURVE" -nodes -keyout server.key -out server.csr -subj '/CN=localhost'
           printf '%s\n' 'basicConstraints=critical,CA:FALSE' 'keyUsage=critical,digitalSignature' 'extendedKeyUsage=serverAuth' 'subjectAltName=DNS:localhost' 'authorityKeyIdentifier=keyid,issuer' > leaf.ext
-          openssl x509 -req -in server.csr -CA root.pem -CAkey root.key -CAcreateserial -out server.pem -days 1 -sha256 -extfile leaf.ext
+          openssl x509 -req -in server.csr -CA root.pem -CAkey root.key -CAcreateserial -out server.pem -days 1 "-$DIGEST" -extfile leaf.ext
           openssl verify -CAfile root.pem -purpose sslserver -verify_hostname localhost server.pem | tee "$GITHUB_WORKSPACE/qsa12-cert-verification.log"
-          openssl s_server -accept 127.0.0.1:24443 -tls1_3 -cert server.pem -key server.key -ciphersuites TLS_AES_128_GCM_SHA256 -groups P-256 -sigalgs ecdsa_secp256r1_sha256 -www -naccept 1 -state > "$GITHUB_WORKSPACE/qsa12-openssl-peer.log" 2>&1 &
-          peer=$!
-          for i in {1..50}; do
-            if grep -q '^ACCEPT' "$GITHUB_WORKSPACE/qsa12-openssl-peer.log"; then break; fi
-            kill -0 "$peer"
-            sleep 0.1
-          done
-          grep -q '^ACCEPT' "$GITHUB_WORKSPACE/qsa12-openssl-peer.log"
-          "$GITHUB_WORKSPACE/build-qsa12-interop/qsa12_openssl_client" | tee "$GITHUB_WORKSPACE/qsa12-interop-client.log"
+          if [[ "$ROLE" == client ]]; then
+            openssl s_server -accept 127.0.0.1:24443 -tls1_3 -cert server.pem -key server.key -ciphersuites "$SUITE" -groups "$GROUP" -sigalgs "$SIGNATURE" -www -naccept 1 -state > "$GITHUB_WORKSPACE/qsa12-openssl-peer.log" 2>&1 &
+            peer=$!
+            for i in {1..50}; do
+              if grep -q '^ACCEPT' "$GITHUB_WORKSPACE/qsa12-openssl-peer.log"; then break; fi
+              kill -0 "$peer"
+              sleep 0.1
+            done
+            grep -q '^ACCEPT' "$GITHUB_WORKSPACE/qsa12-openssl-peer.log"
+            "$GITHUB_WORKSPACE/build-qsa12-interop/qsa12_openssl_client" | tee "$GITHUB_WORKSPACE/qsa12-interop-client.log"
+          else
+            timeout 30s "$GITHUB_WORKSPACE/build-qsa12-interop/qsa12_openssl_server" > "$GITHUB_WORKSPACE/qsa12-interop-server.log" 2>&1 &
+            peer=$!
+            for i in {1..50}; do
+              if grep -q '^QSA12_LISTEN_READY' "$GITHUB_WORKSPACE/qsa12-interop-server.log"; then break; fi
+              kill -0 "$peer"
+              sleep 0.1
+            done
+            grep -q '^QSA12_LISTEN_READY' "$GITHUB_WORKSPACE/qsa12-interop-server.log"
+            printf 'GET / HTTP/1.0\r\nHost: localhost\r\n\r\n' | timeout 20s openssl s_client -connect 127.0.0.1:24443 -servername localhost -tls1_3 -CAfile root.pem -verify_hostname localhost -verify_return_error -ciphersuites "$SUITE" -groups "$GROUP" -sigalgs "$SIGNATURE" -brief -ign_eof 2>&1 | tee "$GITHUB_WORKSPACE/qsa12-openssl-peer.log"
+            wait "$peer"
+            peer=""
+            cat "$GITHUB_WORKSPACE/qsa12-interop-server.log"
+            grep -q '^HTTP/1.0 200 OK' "$GITHUB_WORKSPACE/qsa12-openssl-peer.log"
+            grep -q '^PASS: QSA-12-INTEROP-002' "$GITHUB_WORKSPACE/qsa12-interop-server.log"
+          fi
       - name: Retain public evidence
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: qsa12-openssl-positive-interop
+          name: qsa12-openssl-${{ matrix.role }}-${{ matrix.profile }}
           path: |
             qsa12-openssl-version.log
             qsa12-cert-verification.log
             qsa12-openssl-peer.log
             qsa12-interop-client.log
+            qsa12-interop-server.log
             build-qsa12-interop/CMakeCache.txt
           if-no-files-found: warn

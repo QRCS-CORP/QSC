@@ -50,6 +50,7 @@
  */
 
 #include "tlssocket.h"
+#include "interop_profile.h"
 #include "ipinfo.h"
 #include "memutils.h"
 #include <stdio.h>
@@ -64,9 +65,9 @@
  */
 static bool qsa12_openssl_client_test(void)
 {
-	const qsc_tls_cipher_suite suite = qsc_tls_cipher_suite_tls_aes_128_gcm_sha256;
-	const qsc_tls_named_group group = qsc_tls_group_secp256r1;
-	const qsc_tls_signature_scheme sig = qsc_tls_sig_ecdsa_secp256r1_sha256;
+	const qsc_tls_cipher_suite suite = QSA12_INTEROP_SUITE;
+	const qsc_tls_named_group group = QSA12_INTEROP_GROUP;
+	const qsc_tls_signature_scheme sig = QSA12_INTEROP_SIGNATURE;
 	const uint8_t request[] = "GET / HTTP/1.0\r\nHost: localhost\r\n\r\n";
 	const uint8_t prefix[] = "HTTP/";
 	qsc_tls_socket_context context;

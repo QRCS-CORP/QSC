@@ -57,3 +57,12 @@ get_filename_component(QSC_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../.." ABSOLUTE
 add_subdirectory("${QSC_ROOT}" "${CMAKE_CURRENT_BINARY_DIR}/qsc")
 add_executable(qsa12_openssl_client openssl_client.c)
 target_link_libraries(qsa12_openssl_client PRIVATE QSC::QSC)
+
+set(QSA12_INTEROP_PROFILE "1" CACHE STRING "Fixed positive interoperability profile (1, 2 or 3)")
+if(NOT QSA12_INTEROP_PROFILE MATCHES "^[123]$")
+    message(FATAL_ERROR "Unsupported QSA-12 interoperability profile")
+endif()
+target_compile_definitions(qsa12_openssl_client PRIVATE QSA12_INTEROP_PROFILE=${QSA12_INTEROP_PROFILE})
+add_executable(qsa12_openssl_server openssl_server.c)
+target_link_libraries(qsa12_openssl_server PRIVATE QSC::QSC)
+target_compile_definitions(qsa12_openssl_server PRIVATE QSA12_INTEROP_PROFILE=${QSA12_INTEROP_PROFILE})
