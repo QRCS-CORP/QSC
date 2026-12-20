@@ -1,4 +1,4 @@
-name: QSA-12 TLS existing functional regression
+name: QSA-12 TLS existing functional regression and supplemental profiles
 
 on:
   push:
@@ -16,29 +16,83 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        include:
+          - os: ubuntu-latest
+            profile: gcc-baseline
+            compiler: gcc
+            flags: ''
+          - os: windows-latest
+            profile: msvc-baseline
+          - os: ubuntu-latest
+            profile: clang-asan-ubsan
+            compiler: clang
+            flags: '-g -fsanitize=address,undefined -fno-omit-frame-pointer'
+          - os: ubuntu-latest
+            profile: gcc-coverage-diagnostics
+            compiler: gcc
+            flags: '-g --coverage -Wall -Wextra'
+    name: regression (${{ matrix.profile }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - name: Set up MSVC
-        if: runner.os == 'Windows'
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
-      - name: Configure
-        run: cmake -S Assurance/Components/TLS13/Harness -B build-qsa12 -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF
-      - name: Build
-        run: cmake --build build-qsa12 --target qsa12_tls_regression
-      - name: Run existing regression
+      - name: Configure (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          CC: ${{ matrix.compiler }}
+          QSA_FLAGS: ${{ matrix.flags }}
+        run: |
+          cmake -S Assurance/Components/TLS13/Harness -B build-qsa12 -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF "-DCMAKE_C_FLAGS=$QSA_FLAGS"
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build build-qsa12 --target qsa12_tls_regression 2>&1 | tee qsa12-build.log
+      - name: Run existing regression (Linux)
+        if: runner.os == 'Linux'
+        env:
+          ASAN_OPTIONS: halt_on_error=1:detect_leaks=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
         run: ctest --test-dir build-qsa12 --no-tests=error --verbose --output-log qsa12-regression.log
+      - name: Build and run existing regression (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'Visual Studio with C++ tools not found.' }
+          $devshell = Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1'
+          & $devshell -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          cmake -S Assurance/Components/TLS13/Harness -B build-qsa12 -G Ninja -DCMAKE_BUILD_TYPE=Release -DQSC_PROFILE=FULL -DQSC_CPU_TARGET=BASELINE -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-qsa12 --target qsa12_tls_regression
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-qsa12 --no-tests=error --verbose --output-log qsa12-regression.log
+          exit $LASTEXITCODE
+      - name: Retain TLS source coverage summary
+        if: matrix.profile == 'gcc-coverage-diagnostics' && success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find build-qsa12 -path '*/CMakeFiles/qsc.dir/*' -name 'tls*.gcno' -print0)
+          if (( ${#files[@]} == 0 )); then
+            echo "No TLS coverage notes found." >&2
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            gcov -b -n "$file"
+          done | tee qsa12-coverage.log
       - name: Retain test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
-          name: qsa12-regression-${{ matrix.os }}
+          name: qsa12-regression-${{ matrix.profile }}
           path: |
             qsa12-regression.log
+            qsa12-build.log
+            qsa12-coverage.log
             build-qsa12/Testing/Temporary/LastTest.log
             build-qsa12/CMakeCache.txt
           if-no-files-found: warn
