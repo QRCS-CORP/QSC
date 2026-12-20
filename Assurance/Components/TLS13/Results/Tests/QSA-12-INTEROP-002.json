@@ -1,0 +1,26 @@
+{
+  "test_id": "QSA-12-INTEROP-002",
+  "subject_id": "TLS13",
+  "name": "QSC server / OpenSSL peer: authenticated TLS 1.3 handshake and application exchange",
+  "discipline": "interoperability",
+  "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
+  "status": "pass",
+  "executions": [
+    {
+      "job_id": 156367117178,
+      "profile": "aes256-p384",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117254,
+      "profile": "aes128-p256",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117256,
+      "profile": "chacha-x25519",
+      "status": "pass"
+    }
+  ],
+  "evidence": "../results.json"
+}

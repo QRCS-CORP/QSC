@@ -1,0 +1,183 @@
+{
+  "subject_id": "TLS13",
+  "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
+  "summary": {
+    "evidence_file": "QSA-12-06-dependency-reconciliation.zip",
+    "groups": 17,
+    "selected_source_files_matching": 223,
+    "selected_source_files_compared": 223,
+    "scope": "Selected blob identities match; upstream acceptance and claim limitations retained."
+  },
+  "dependencies": [
+    {
+      "subject": "TLS13",
+      "upstream": "AES",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 2,
+      "compared_files": 2,
+      "upstream_source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "SHA2/HMAC/HKDF",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 2,
+      "compared_files": 2,
+      "upstream_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "ChaCha/Poly1305",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 4,
+      "compared_files": 4,
+      "upstream_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "ECC-P",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 12,
+      "compared_files": 12,
+      "upstream_source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "ECC-Edwards",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 17,
+      "compared_files": 17,
+      "upstream_source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "Encoding",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 6,
+      "compared_files": 6,
+      "upstream_source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "X509",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 51,
+      "compared_files": 51,
+      "upstream_source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "Utilities",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 11,
+      "compared_files": 11,
+      "upstream_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "SystemUtilities",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 16,
+      "compared_files": 16,
+      "upstream_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "Networking",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 13,
+      "compared_files": 13,
+      "upstream_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "Threading",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 6,
+      "compared_files": 6,
+      "upstream_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "Entropy",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 12,
+      "compared_files": 12,
+      "upstream_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "HardwareProviders",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 31,
+      "compared_files": 31,
+      "upstream_source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "ML-KEM",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 15,
+      "compared_files": 15,
+      "upstream_source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "ML-DSA",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 10,
+      "compared_files": 10,
+      "upstream_source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "SLH-DSA",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 13,
+      "compared_files": 13,
+      "upstream_source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "TLS13",
+      "upstream": "SHA3/SHAKE",
+      "property": "Selected dependency source identity; relevant upstream evidence retained within original scope",
+      "record": "Components/TLS13/Results/dependency-map.json",
+      "matched_files": 2,
+      "compared_files": 2,
+      "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    }
+  ]
+}

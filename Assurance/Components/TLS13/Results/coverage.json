@@ -1,0 +1,27 @@
+{
+  "subject_id": "TLS13",
+  "campaign": "QSA-12-03",
+  "job_id": 156088570897,
+  "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
+  "files": 20,
+  "lines": [
+    7373,
+    9624
+  ],
+  "branches_executed": [
+    4778,
+    6065
+  ],
+  "branch_outcomes_taken": [
+    2816,
+    6065
+  ],
+  "method": "Reconstructed from gcov per-file rounded percentages and denominators.",
+  "scope": "20 TLS implementation C files; GCC coverage profile only",
+  "percentages": {
+    "lines": 76.61,
+    "branches_executed": 78.78,
+    "branch_outcomes_taken": 46.43
+  },
+  "disposition": "observed coverage; remaining path disposition held"
+}

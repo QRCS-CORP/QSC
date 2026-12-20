@@ -1,0 +1,52 @@
+{
+  "test_id": "QSA-TLS13-FUNC-06-21-002",
+  "subject_id": "TLS13",
+  "native_test_id": "06.21.002",
+  "name": "TLS Stage 21 SNI extension negative decode test.",
+  "discipline": "functional",
+  "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
+  "status": "pass",
+  "executions": [
+    {
+      "job_id": 156083742321,
+      "status": "pass"
+    },
+    {
+      "job_id": 156083743001,
+      "status": "pass"
+    },
+    {
+      "job_id": 156088570897,
+      "status": "pass"
+    },
+    {
+      "job_id": 156088571104,
+      "status": "pass"
+    },
+    {
+      "job_id": 156088571109,
+      "status": "pass"
+    },
+    {
+      "job_id": 156088571121,
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557519,
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557609,
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557625,
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557687,
+      "status": "pass"
+    }
+  ],
+  "evidence": "../results.json"
+}

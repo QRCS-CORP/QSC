@@ -1,0 +1,559 @@
+{
+  "subject_id": "TLS13",
+  "runs": [
+    {
+      "run_id": 50584200981,
+      "artifacts": [
+        {
+          "id": 17349101530,
+          "name": "qsa12-regression-windows-latest",
+          "size_in_bytes": 13263,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17349101530",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17349101530/zip",
+          "expired": false,
+          "created_at": "2026-12-20T05:08:31Z",
+          "expires_at": "2027-03-20T05:06:51Z",
+          "updated_at": "2026-12-20T05:08:31Z",
+          "digest": "sha256:253573b80cafc5757939427f0a5171d036ee11eae166ce86e9e495be14246a89",
+          "workflow_run": {
+            "id": 50584200981,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "4e0df7054f90e8b8f8b341e152b72d392f05effd"
+          }
+        },
+        {
+          "id": 17348408651,
+          "name": "qsa12-regression-ubuntu-latest",
+          "size_in_bytes": 13002,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17348408651",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17348408651/zip",
+          "expired": false,
+          "created_at": "2026-12-20T05:08:44Z",
+          "expires_at": "2027-03-20T05:06:51Z",
+          "updated_at": "2026-12-20T05:08:44Z",
+          "digest": "sha256:89aa4f712d79caf99c3f1f227dd707b17f0b9189568fe68cbca3ec60d5f081df",
+          "workflow_run": {
+            "id": 50584200981,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "4e0df7054f90e8b8f8b341e152b72d392f05effd"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 50585771862,
+      "artifacts": [
+        {
+          "id": 17349850851,
+          "name": "qsa12-regression-clang-asan-ubsan",
+          "size_in_bytes": 15673,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17349850851",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17349850851/zip",
+          "expired": false,
+          "created_at": "2026-12-20T05:26:13Z",
+          "expires_at": "2027-03-20T05:24:41Z",
+          "updated_at": "2026-12-20T05:26:13Z",
+          "digest": "sha256:00f64d9270971f56ad91ed085e4d31ac7f9687dd813c2907ebd56f3e37a03b41",
+          "workflow_run": {
+            "id": 50585771862,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "0016c91201caa8d6450ae4df32344c9584d4d2ae"
+          }
+        },
+        {
+          "id": 17349786140,
+          "name": "qsa12-regression-gcc-baseline",
+          "size_in_bytes": 15891,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17349786140",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17349786140/zip",
+          "expired": false,
+          "created_at": "2026-12-20T05:26:16Z",
+          "expires_at": "2027-03-20T05:24:41Z",
+          "updated_at": "2026-12-20T05:26:16Z",
+          "digest": "sha256:c10be32cb6e7241403c16d254affc3e85523391d9c2dd9a569cf394fa1149c4d",
+          "workflow_run": {
+            "id": 50585771862,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "0016c91201caa8d6450ae4df32344c9584d4d2ae"
+          }
+        },
+        {
+          "id": 17348873818,
+          "name": "qsa12-regression-msvc-baseline",
+          "size_in_bytes": 13265,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17348873818",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17348873818/zip",
+          "expired": false,
+          "created_at": "2026-12-20T05:26:39Z",
+          "expires_at": "2027-03-20T05:24:41Z",
+          "updated_at": "2026-12-20T05:26:39Z",
+          "digest": "sha256:2ff4f90991264409c82aa4c57c2065d7f9e3c551c879e755541d1a8de0737a2a",
+          "workflow_run": {
+            "id": 50585771862,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "0016c91201caa8d6450ae4df32344c9584d4d2ae"
+          }
+        },
+        {
+          "id": 17348694727,
+          "name": "qsa12-regression-gcc-coverage-diagnostics",
+          "size_in_bytes": 17830,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17348694727",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17348694727/zip",
+          "expired": false,
+          "created_at": "2026-12-20T05:26:10Z",
+          "expires_at": "2027-03-20T05:24:41Z",
+          "updated_at": "2026-12-20T05:26:10Z",
+          "digest": "sha256:01d0bee30968cee986c4563dcef48c8f8ddd7beb3aefbf3ca3da0e3034a79f18",
+          "workflow_run": {
+            "id": 50585771862,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "0016c91201caa8d6450ae4df32344c9584d4d2ae"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 50673515991,
+      "artifacts": [
+        {
+          "id": 17384977280,
+          "name": "qsa12-openssl-positive-interop",
+          "size_in_bytes": 5835,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17384977280",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17384977280/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:07:19Z",
+          "expires_at": "2027-03-20T20:05:20Z",
+          "updated_at": "2026-12-20T20:07:19Z",
+          "digest": "sha256:d0bd3e47cbff017f05b1335feb15e403467dd2546194303ee5434a959eca5de3",
+          "workflow_run": {
+            "id": 50673515991,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "4ad612b946027bd2e7b90b9fa1c1b5834827ab2c"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 50674908957,
+      "artifacts": [
+        {
+          "id": 17385952066,
+          "name": "qsa12-openssl-server-chacha-x25519",
+          "size_in_bytes": 5783,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385952066",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385952066/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:20:12Z",
+          "expires_at": "2027-03-20T20:18:21Z",
+          "updated_at": "2026-12-20T20:20:12Z",
+          "digest": "sha256:6f00dd5ea6feedb40b103bdaaa39d369f0df98498239a6cd722a1506ac716d2c",
+          "workflow_run": {
+            "id": 50674908957,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "7746e8b705eb281712ee9c0229ff123994a5c2d9"
+          }
+        },
+        {
+          "id": 17385576942,
+          "name": "qsa12-openssl-client-aes128-p256",
+          "size_in_bytes": 5857,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385576942",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385576942/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:20:13Z",
+          "expires_at": "2027-03-20T20:18:21Z",
+          "updated_at": "2026-12-20T20:20:13Z",
+          "digest": "sha256:c321c0d74b8056e3e3f7f0f933fffdd0cf572de244afb219492fe1518ca9c752",
+          "workflow_run": {
+            "id": 50674908957,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "7746e8b705eb281712ee9c0229ff123994a5c2d9"
+          }
+        },
+        {
+          "id": 17385537970,
+          "name": "qsa12-openssl-server-aes128-p256",
+          "size_in_bytes": 5785,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385537970",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385537970/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:20:39Z",
+          "expires_at": "2027-03-20T20:18:21Z",
+          "updated_at": "2026-12-20T20:20:39Z",
+          "digest": "sha256:874a6f46149464db1c4c0eafda2f3c048bf189d21c4fe1c0e4fc75b2a93aea72",
+          "workflow_run": {
+            "id": 50674908957,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "7746e8b705eb281712ee9c0229ff123994a5c2d9"
+          }
+        },
+        {
+          "id": 17385374519,
+          "name": "qsa12-openssl-client-chacha-x25519",
+          "size_in_bytes": 5860,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385374519",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385374519/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:19:54Z",
+          "expires_at": "2027-03-20T20:18:21Z",
+          "updated_at": "2026-12-20T20:19:54Z",
+          "digest": "sha256:8f57a9d70528f1b23011ed98d792d8e458d58444bf33feedbd08f516cf8be0cb",
+          "workflow_run": {
+            "id": 50674908957,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "7746e8b705eb281712ee9c0229ff123994a5c2d9"
+          }
+        },
+        {
+          "id": 17385354523,
+          "name": "qsa12-openssl-client-aes256-p384",
+          "size_in_bytes": 5859,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385354523",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385354523/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:19:53Z",
+          "expires_at": "2027-03-20T20:18:21Z",
+          "updated_at": "2026-12-20T20:19:53Z",
+          "digest": "sha256:2ad720c4ffcb1c55eed14b5d89da662e428955bdde428f7ebc07b5d4de731f3f",
+          "workflow_run": {
+            "id": 50674908957,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "7746e8b705eb281712ee9c0229ff123994a5c2d9"
+          }
+        },
+        {
+          "id": 17384804722,
+          "name": "qsa12-openssl-server-aes256-p384",
+          "size_in_bytes": 5783,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17384804722",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17384804722/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:19:58Z",
+          "expires_at": "2027-03-20T20:18:21Z",
+          "updated_at": "2026-12-20T20:19:58Z",
+          "digest": "sha256:c8bc94382dfc7dd51fc4ecaf5da1a2a9a16ebee1d447d682430818835da9a71a",
+          "workflow_run": {
+            "id": 50674908957,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "7746e8b705eb281712ee9c0229ff123994a5c2d9"
+          }
+        }
+      ]
+    },
+    {
+      "run_id": 50676315611,
+      "artifacts": [
+        {
+          "id": 17386636394,
+          "name": "qsa12-residual-clang-tsan",
+          "size_in_bytes": 15482,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386636394",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386636394/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:32:58Z",
+          "expires_at": "2027-03-20T20:31:39Z",
+          "updated_at": "2026-12-20T20:32:58Z",
+          "digest": "sha256:4232326696903df189a092483a246502b0876c7dbf14f83ec31e35680ec7efee",
+          "workflow_run": {
+            "id": 50676315611,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+          }
+        },
+        {
+          "id": 17386606172,
+          "name": "qsa12-residual-msvc-avx512",
+          "size_in_bytes": 203,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386606172",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386606172/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:32:22Z",
+          "expires_at": "2027-03-20T20:31:39Z",
+          "updated_at": "2026-12-20T20:32:22Z",
+          "digest": "sha256:c315403c142c69029e5a77da711dd43d317c619ae728c0624aabc0c387774934",
+          "workflow_run": {
+            "id": 50676315611,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+          }
+        },
+        {
+          "id": 17386507015,
+          "name": "qsa12-residual-macos-clang-baseline",
+          "size_in_bytes": 15539,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386507015",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386507015/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:33:19Z",
+          "expires_at": "2027-03-20T20:31:39Z",
+          "updated_at": "2026-12-20T20:33:19Z",
+          "digest": "sha256:78cb612d0882e8b334296e4a855b43a03a63bf2d2e4a34eabab7eaf002047e56",
+          "workflow_run": {
+            "id": 50676315611,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+          }
+        },
+        {
+          "id": 17386336795,
+          "name": "qsa12-residual-gcc-avx2",
+          "size_in_bytes": 16203,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386336795",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17386336795/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:33:34Z",
+          "expires_at": "2027-03-20T20:31:39Z",
+          "updated_at": "2026-12-20T20:33:34Z",
+          "digest": "sha256:71d2b60d316c84346bafd5a59977f464fe007e9ce3274e274b3a50cb38141724",
+          "workflow_run": {
+            "id": 50676315611,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+          }
+        },
+        {
+          "id": 17385957699,
+          "name": "qsa12-residual-gcc-avx512",
+          "size_in_bytes": 329,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385957699",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385957699/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:32:17Z",
+          "expires_at": "2027-03-20T20:31:39Z",
+          "updated_at": "2026-12-20T20:32:17Z",
+          "digest": "sha256:4e95c464450eb6b8b475ea87c9fab777231fb150d7dc167fbd0adb0ebe395288",
+          "workflow_run": {
+            "id": 50676315611,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+          }
+        },
+        {
+          "id": 17385954638,
+          "name": "qsa12-residual-msvc-avx2",
+          "size_in_bytes": 13486,
+          "url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385954638",
+          "archive_download_url": "https://api.github.com/repos/QRCS-CORP/QSC/actions/artifacts/17385954638/zip",
+          "expired": false,
+          "created_at": "2026-12-20T20:33:05Z",
+          "expires_at": "2027-03-20T20:31:39Z",
+          "updated_at": "2026-12-20T20:33:05Z",
+          "digest": "sha256:3a9dd371f8f26f116f58b12bef0cf17201fee6abf1358ae47da7a1482f8e5ca0",
+          "workflow_run": {
+            "id": 50676315611,
+            "repository_id": 116304546,
+            "head_repository_id": 116304546,
+            "head_branch": "assurance/qsa-12-01a",
+            "head_sha": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+          }
+        }
+      ]
+    }
+  ],
+  "primary_log_register": [
+    {
+      "job_id": 156083742321,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50584200981/job/156083742321",
+      "status": "pass"
+    },
+    {
+      "job_id": 156083743001,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50584200981/job/156083743001",
+      "status": "pass"
+    },
+    {
+      "job_id": 156088570897,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50585771862/job/156088570897",
+      "status": "pass"
+    },
+    {
+      "job_id": 156088571104,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50585771862/job/156088571104",
+      "status": "pass"
+    },
+    {
+      "job_id": 156088571109,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50585771862/job/156088571109",
+      "status": "pass"
+    },
+    {
+      "job_id": 156088571121,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50585771862/job/156088571121",
+      "status": "pass"
+    },
+    {
+      "job_id": 156362729879,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50673515991/job/156362729879",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117017,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50674908957/job/156367117017",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117178,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50674908957/job/156367117178",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117241,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50674908957/job/156367117241",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117247,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50674908957/job/156367117247",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117254,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50674908957/job/156367117254",
+      "status": "pass"
+    },
+    {
+      "job_id": 156367117256,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50674908957/job/156367117256",
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557324,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50676315611/job/156371557324",
+      "status": "unsupported_runner_cpu"
+    },
+    {
+      "job_id": 156371557519,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50676315611/job/156371557519",
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557609,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50676315611/job/156371557609",
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557625,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50676315611/job/156371557625",
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557687,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50676315611/job/156371557687",
+      "status": "pass"
+    },
+    {
+      "job_id": 156371557706,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50676315611/job/156371557706",
+      "status": "unsupported_runner_cpu"
+    },
+    {
+      "job_id": 156328232929,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50662510000/job/156328232929",
+      "status": "harness_build_failure"
+    }
+  ],
+  "archive_status": "GitHub artifact metadata and original run links retained; archive byte digests not independently verified. Prior campaign evidence ZIPs retained separately; raw logs are not duplicated in this publication.",
+  "retained_campaign_evidence": [
+    "QSA-12-02-functional-evidence.zip",
+    "QSA-12-04-supplemental-evidence.zip",
+    "QSA-12-05C-interoperability-evidence.zip",
+    "QSA-12-05E-expanded-interoperability-evidence.zip",
+    "QSA-12-08-consolidated-analytical-evidence.zip",
+    "QSA-12-06-dependency-reconciliation.zip"
+  ],
+  "reproduction_files": [
+    {
+      "path": ".github/workflows/assurance-qsa12-tls-interop.yml",
+      "blob_sha": "72d82eee9701d87d0e7b6852bc9d027bbbeee30e",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/.github/workflows/assurance-qsa12-tls-interop.yml"
+    },
+    {
+      "path": ".github/workflows/assurance-qsa12-tls-regression.yml",
+      "blob_sha": "a3f55a50f94a746ef1af43e23eaafd1c919898bf",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/.github/workflows/assurance-qsa12-tls-regression.yml"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Configurations/residual-applicability.json",
+      "blob_sha": "e65af7705d94ce5b51b9cee55c87e9483fb472db",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Configurations/residual-applicability.json"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Harness/CMakeLists.txt",
+      "blob_sha": "65ca933c2681a264e33ffbb5c1bae6b68cddcd4d",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Harness/CMakeLists.txt"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Harness/README.md",
+      "blob_sha": "0f17a8c728cfb799dd60672339dfec1ab8b33030",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Harness/README.md"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Harness/tls_regression_main.c",
+      "blob_sha": "ea74a753683425b5616b614476e17fd5c985a533",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Harness/tls_regression_main.c"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Interoperability/CMakeLists.txt",
+      "blob_sha": "13d0c11fac08e49e01a8dc533821bd8d02f5f873",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Interoperability/CMakeLists.txt"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Interoperability/README.md",
+      "blob_sha": "e3c056ea68096ded24c10803e7186a5a6a3f53d8",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Interoperability/README.md"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Interoperability/interop_profile.h",
+      "blob_sha": "cf502cbb8b75afe36e057a45a57a65c1533d17df",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Interoperability/interop_profile.h"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Interoperability/openssl_client.c",
+      "blob_sha": "09636116f322315acb9028610550feca6eb4166d",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Interoperability/openssl_client.c"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Interoperability/openssl_server.c",
+      "blob_sha": "6fb02609f191e124e422ecf85b2eb9bd4054e88d",
+      "url": "https://github.com/QRCS-CORP/QSC/blob/9ebc79dc2c91ca54581445148e1383d88d6ece7f/Assurance/Components/TLS13/Interoperability/openssl_server.c"
+    }
+  ]
+}
