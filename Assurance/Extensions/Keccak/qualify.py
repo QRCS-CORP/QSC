@@ -84,18 +84,20 @@ GUARD = re.compile(
 )
 TEST_LINE = re.compile(r"^\[(PASS|FAIL)\] (QSC-[A-Z0-9]+-FUNC-\d+)\s+(.*)$", re.M)
 FEATURES = {
+    "AVX": ("QSC_SYSTEM_HAS_AVX",),
     "AVX2": ("QSC_SYSTEM_HAS_AVX2",),
     "AVX512": ("QSC_SYSTEM_HAS_AVX2", "QSC_SYSTEM_HAS_AVX512"),
     "NEON": ("QSC_SYSTEM_HAS_ARM_NEON", "QSC_SYSTEM_ARM_INTRINSICS"),
     "ARM-SHA3": ("QSC_SYSTEM_HAS_ARM_NEON", "QSC_SYSTEM_ARM_INTRINSICS", "QSC_SYSTEM_ARM_SHA3_ENABLED"),
     "UNROLLED": ("QSC_KECCAK_UNROLLED_PERMUTATION",),
+    "ARM-PORTABLE": ("QSC_SYSTEM_ARM_INTRINSICS_DISABLED",),
     "BASELINE": (),
 }
 ALL_FEATURES = (
     "QSC_SYSTEM_HAS_AVX", "QSC_SYSTEM_HAS_AVX2", "QSC_SYSTEM_HAS_AVX512",
     "QSC_SYSTEM_HAS_ARM_NEON", "QSC_SYSTEM_ARM_INTRINSICS",
     "QSC_SYSTEM_ARM_SHA3_ENABLED", "QSC_KECCAK_UNROLLED_PERMUTATION",
-    "__AVX512VL__",
+    "__AVX512VL__", "QSC_SYSTEM_ARM_INTRINSICS_DISABLED",
 )
 
 
@@ -193,7 +195,7 @@ def adapt_harness(original, target, backend, compiler):
         required.add("QSC_SYSTEM_HAS_AVX")
     if backend == "AVX512" and compiler != "msvc":
         required.add("__AVX512VL__")
-    forbidden = set(ALL_FEATURES[:7]) - required
+    forbidden = (set(ALL_FEATURES[:7]) | {"QSC_SYSTEM_ARM_INTRINSICS_DISABLED"}) - required
     clauses = [f"!defined({x})" for x in sorted(required)]
     clauses += [f"defined({x})" for x in sorted(forbidden)]
     guard = "#if " + " || ".join(clauses) + "\n#\terror Unexpected supplemental Keccak backend\n#endif"
@@ -253,7 +255,11 @@ def link_exe(compiler, profile, mode, objects, exe, logfile, seconds):
         flags = ["/nologo"]
         if mode == "asan":
             flags.append("/fsanitize=address")
-        command = [compiler, *flags, *objects, "/Fe" + str(exe), "/link", "/INCREMENTAL:NO"]
+        linkflags = ["/INCREMENTAL:NO"]
+        if mode == "release" and profile.get("msbuild_configuration"):
+            flags.append("/MT")
+            linkflags += ["/LTCG", "/MAP:" + str(exe.with_suffix(".map"))]
+        command = [compiler, *flags, *objects, "/Fe" + str(exe), "/link", *linkflags]
     else:
         flags = ["-pthread"]
         if mode == "asan-ubsan":
@@ -272,8 +278,90 @@ def inspect_symbols(profile, obj, out):
                 "AVX512": ["qsc_keccakx4_absorb", "qsc_keccakx4_squeezeblocks",
                            "qsc_keccakx8_absorb", "qsc_keccakx8_squeezeblocks"]}.get(profile["backend"], [])
     found = {x: bool(re.search(r"\b" + re.escape(x) + r"\b", text)) for x in expected}
-    return {"command": status, "native_symbol_checks": found,
-            "status": "pass" if status["exit_code"] == 0 and all(found.values()) else "incomplete"}
+    result = {"command": status, "native_symbol_checks": found,
+              "status": "pass" if status["exit_code"] == 0 and all(found.values()) else "incomplete"}
+    if profile["backend"] == "ARM-SHA3":
+        disassembly = out / "sha3-disassembly.log"
+        ins = run(["objdump", "-d", obj], out, disassembly, 60)
+        code = disassembly.read_text(encoding="utf-8", errors="replace")
+        instructions = {name: bool(re.search(r"\b" + name + r"\s", code, re.I))
+                        for name in ("eor3", "bcax", "rax1")}
+        result["arm_sha3_instruction_check"] = {"command": ins, "observed": instructions}
+        if ins["exit_code"] != 0 or not all(instructions.values()):
+            result["status"] = "incomplete"
+    return result
+
+
+
+def build_msbuild(profile, repo, out, limits):
+    """Build the selected x64 project and preserve the exact linked library and compiler evidence."""
+    result = {"status": "incomplete", "configuration": profile["msbuild_configuration"],
+              "scope": "actual MSBuild release library linked to each independently derived harness",
+              "expected_architecture_option": profile["isa_flags"][0]}
+    msbuild = shutil.which("msbuild.exe") or shutil.which("msbuild")
+    if not msbuild:
+        raise ValueError("MSBuild executable unavailable")
+    result["msbuild_path"] = msbuild
+    result["msbuild_version"] = command_text([msbuild, "-version", "-nologo"], repo)
+    with tempfile.TemporaryDirectory(prefix="qsc-keccak-msbuild-") as temp:
+        temp = Path(temp)
+        objects = temp / "obj"
+        output = temp / "out"
+        objects.mkdir()
+        output.mkdir()
+        project = repo / "Source/QSC/QSC.vcxproj"
+        build = [msbuild, str(project), "/nologo", "/t:Build",
+                 "/p:Configuration=" + profile["msbuild_configuration"], "/p:Platform=x64",
+                 "/p:IntDir=" + str(objects) + os.sep, "/p:OutDir=" + str(output) + os.sep,
+                 "/m:1", "/v:diagnostic"]
+        log = out / "msbuild.log"
+        result["build"] = run(build, repo, log, limits["msbuild"])
+        text = log.read_text(encoding="utf-8", errors="replace")
+        # Preserve all direct compiler command lines containing sha3.c; do not
+        # infer an ISA setting solely from a project label or property value.
+        invoices = [line.strip() for line in text.splitlines()
+                    if re.search(r"\bCL\.exe[\"\s]+/c\b", line, re.I)
+                    and re.search(r"\bsha3\.c\b", line, re.I)]
+        # GitHub diagnostic text can contain the command in more than one log record.
+        invoices = list(dict.fromkeys(invoices))
+        evidence = out / "msbuild-sha3-compiler-commands.json"
+        write_json(evidence, invoices)
+        result["sha3_compiler_command_count"] = len(invoices)
+        result["actual_architecture_options"] = [
+            re.findall(r"(?:^|\s)/arch:([A-Za-z0-9.]+)(?=\s|$)", line, re.I)
+            for line in invoices]
+        arch = profile["isa_flags"][0].split(":", 1)[1].upper()
+        flags_ok = bool(invoices) and all([v.upper() for v in switches] == [arch]
+                                          for switches in result["actual_architecture_options"])
+        result["sha3_architecture_verified"] = flags_ok
+        result["sha3_static_runtime_verified"] = bool(invoices) and all(
+            re.search(r"(?:^|\s)/MT(?=\s|$)", line, re.I) for line in invoices)
+        libs = list(output.glob("*.lib"))
+        source_objects = list(objects.rglob("sha3.obj"))
+        if (result["build"]["exit_code"] != 0 or not flags_ok or
+                not result["sha3_static_runtime_verified"] or len(libs) != 1 or len(source_objects) != 1):
+            result["library_candidates"] = [x.name for x in libs]
+            result["sha3_object_count"] = len(source_objects)
+            return result
+        library = out / "QSC.lib"
+        shutil.copyfile(libs[0], library)
+        shutil.copyfile(source_objects[0], out / "sha3-msbuild.obj")
+        result["library_sha256"] = sha(library)
+        result["sha3_object_sha256"] = sha(out / "sha3-msbuild.obj")
+        # Whole-program optimization objects need not expose normal COFF symbols.
+        # The static-library linker member table, however, identifies native exports.
+        symbols = out / "msbuild-library-symbols.log"
+        result["library_symbol_command"] = run(["dumpbin", "/linkermember:1", library], out, symbols, 60)
+        symbol_text = symbols.read_text(encoding="utf-8", errors="replace")
+        native = ["qsc_keccakx4_absorb", "qsc_keccakx4_squeezeblocks",
+                  "qsc_keccakx8_absorb", "qsc_keccakx8_squeezeblocks"]
+        expected = {"AVX": [], "AVX2": native[:2], "AVX512": native}[profile["backend"]]
+        observed = {s: bool(re.search(r"\b" + re.escape(s) + r"\b", symbol_text)) for s in native}
+        result["native_symbol_checks"] = observed
+        result["expected_native_symbols"] = expected
+        result["status"] = ("pass" if result["library_symbol_command"]["exit_code"] == 0
+                            and all(observed[s] == (s in expected) for s in native) else "incomplete")
+    return result
 
 
 def summarize_coverage(mode_dir, profile, obj, record):
@@ -323,7 +411,13 @@ def integration(profile, repo, compiler, out, limits):
             write_json(integration_dir / "compile-commands-keccak.json", selected)
             result["compile_command_records"] = len(selected)
             result["compile_commands_sha256"] = sha(integration_dir / "compile-commands-keccak.json")
-    if result.get("smoke", {}).get("exit_code") == 0 and result.get("compile_command_records", 0) >= 3:
+            if profile["backend"] in ("ARM-SHA3", "ARM-PORTABLE", "UNROLLED"):
+                sha3_entries = [entry for entry in selected if Path(entry["file"]).name == "sha3.c"]
+                result["effective_profile_flags_verified"] = bool(sha3_entries) and all(
+                    all(flag in entry.get("command", " ".join(entry.get("arguments", [])))
+                        for flag in profile["isa_flags"]) for entry in sha3_entries)
+    if (result.get("smoke", {}).get("exit_code") == 0 and result.get("compile_command_records", 0) >= 3
+            and result.get("effective_profile_flags_verified", True)):
         result["status"] = "pass"
     return result
 
@@ -347,13 +441,15 @@ def finish(out, result):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--profile", required=True)
+    ap.add_argument("--manifest", type=Path, default=MANIFEST, help="Explicit qualification manifest")
     ap.add_argument("--repo", type=Path, default=HERE.parents[2])
     ap.add_argument("--reproduction", type=Path, help="Explicit recovered local archive; local_snapshot only")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--local-snapshot", action="store_true", help="Verify file hashes, not a full Git checkout")
     ap.add_argument("--integrate", action="store_true", help="Run full build/smoke for applicable profiles")
     args = ap.parse_args()
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest_path = args.manifest.resolve()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     profile = manifest["profiles"][args.profile]
     limits = manifest["timeout_seconds"]
     repo = args.repo.resolve()
@@ -362,7 +458,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     result = {"schema_version": "1.0", "campaign": manifest["campaign"], "profile": args.profile,
               "configuration": profile, "release_baseline_commit": manifest["release_baseline_commit"],
-              "profile_manifest_sha256": sha(MANIFEST), "runner_sha256": sha(Path(__file__)),
+              "profile_manifest_sha256": sha(manifest_path), "runner_sha256": sha(Path(__file__)),
               "execution_scope": "local materialized snapshot" if args.local_snapshot else "Git checkout",
               "started_utc": datetime.now(timezone.utc).isoformat(), "status": "incomplete",
               "python": sys.version, "steps": [], "builds": [],
@@ -438,18 +534,29 @@ def main():
                      "status": "incomplete"}
             result["builds"].append(build)
             objects = []
-            for n in SOURCES:
-                obj = md / (Path(n).stem + suffix)
-                step = compile_obj(compiler, profile, flags, src, src / n, obj, md / (Path(n).stem + "-compile.log"), limits["compile"])
-                step["source"] = "Source/QSC/" + n
-                if step["exit_code"] == 0:
-                    step["object_sha256"] = sha(obj)
-                    objects.append(obj)
-                build["compile_units"].append(step)
-            if len(objects) != len(SOURCES):
-                build["status"] = "compile_failed"
-                continue
-            build["symbol_evidence"] = inspect_symbols(profile, objects[0], md)
+            msbuild_release = mode == "release" and bool(profile.get("msbuild_configuration"))
+            if msbuild_release:
+                flags += ["/MT"]
+                build["msbuild"] = build_msbuild(profile, repo, md, limits)
+                if build["msbuild"]["status"] != "pass":
+                    build["status"] = "msbuild_configuration_incomplete"
+                    continue
+                objects.append(md / "QSC.lib")
+                build["symbol_evidence"] = {"status": "pass", "scope": "static-library linker member table",
+                                            "native_symbol_checks": build["msbuild"]["native_symbol_checks"]}
+            else:
+                for n in SOURCES:
+                    obj = md / (Path(n).stem + suffix)
+                    step = compile_obj(compiler, profile, flags, src, src / n, obj, md / (Path(n).stem + "-compile.log"), limits["compile"])
+                    step["source"] = "Source/QSC/" + n
+                    if step["exit_code"] == 0:
+                        step["object_sha256"] = sha(obj)
+                        objects.append(obj)
+                    build["compile_units"].append(step)
+                if len(objects) != len(SOURCES):
+                    build["status"] = "compile_failed"
+                    continue
+                build["symbol_evidence"] = inspect_symbols(profile, objects[0], md)
             for name, info in manifest["components"].items():
                 print(f"  {name}", flush=True)
                 cd = md / name

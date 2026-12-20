@@ -1,6 +1,6 @@
 # Keccak Supplemental Qualification
 
-This extension supplements the retained QSA-01E evidence for SHA3, SHAKE, cSHAKE and KMAC. It does not replace the original qualification, test sources or production source. The source baseline is `14d2dc39f796b82a447325c2654658ba543cba12`; the exact `Source` Git tree and relevant file digests are specified in [profile.json](profile.json).
+This extension supplements the retained QSA-01E evidence for SHA3, SHAKE, cSHAKE and KMAC. It does not replace the original qualification, test sources or production source. The original qualification baseline is `14d2dc39f796b82a447325c2654658ba543cba12`. The exact current `Source` Git tree, configuration correction and relevant file digests are specified in [profile.json](profile.json). Historical artifact results retain their recorded source identity.
 
 ## Execution
 
@@ -35,3 +35,20 @@ Each qualification output contains results.json, the generated fixture files, de
 Coverage measures the instrumented translation unit independently for each profile; never merge different layouts into a single denominator. General integration smoke evidence is distinct from the named component groups. Native runtime acceptance does not extend historical scoped timing or formal results to other configurations. No new timing or proof claim is introduced by this extension. A new timing experiment requires recorded calibration, class sizes, seeds, procedure and exact executable; a new formal target requires an approved model, bounds, tool identification and completed proof result. Historical scoped results and unresolved analytical obligations remain in the assurance register.
 
 The local snapshot mode is for explicitly materialized, hash-verified evidence recovery, not a substitute for a verified full checkout or integration build. Hosted runs use the full checkout and applicable integration builds.
+
+## Platform completion
+
+The platform completion workflow is distinct from the original core qualification. Existing accepted evidence remains bound to its recorded checkout and manifest. The source tree in the current profile manifest incorporates the restoration of the three historical x64 Visual Studio instruction-set properties; no production C/C++ translation unit is changed.
+
+Use **Assurance - Keccak platform completion** in GitHub Actions. The workflow runs on introduction of its own workflow file on master; subsequent execution is available through manual dispatch. Choose **all** (default), **linux**, or **visual-studio**. [platform-profile.json](platform-profile.json) records the exact source tree, source file identities, compiler profiles, settings and expected test IDs.
+
+| Profile family | Hosted qualification |
+|---|---|
+| GCC x64 unrolled | Release, ASan/UBSan, full CMake integration |
+| GCC and Clang ARM64 SHA3 extension | Release, ASan/UBSan, GCC coverage, actual SHA3 instruction evidence and full CMake integration |
+| GCC and Clang ARM64 portable selection | Release, ASan/UBSan, GCC coverage and full CMake integration; the documented selector disables QSC ARM intrinsics explicitly |
+| MSBuild x64 AVX, AVX2 and AVX512 | Actual complete Visual Studio static library and 59 linked release group executions per configuration, separate matching-ISA ASan builds |
+
+The Visual Studio profiles first verify the processor and OS instruction-set support and compile the unmodified selected project configuration. The recorded compiler command compiling sha3.c must establish the expected /arch setting and static runtime. The actual produced QSC.lib is hashed, retained and linked to each independently derived harness, rather than substituting standalone translation units for the release library. The archive linker-member table is checked for the expected native permutation exports or scalar fallback. MSBuild AVX selects no distinct Keccak SIMD permutation. ASan uses isolated compilation with the matching ISA, not an instrumented MSBuild library. The configuration gate and case order remain identical to the previous qualification harness methodology.
+
+The accepted earlier core profile evidence remains valid within its scope. Unavailable CPUs, failed/incomplete jobs and all retries retain their actual dispositions. No hosted profile acceptance is inferred from a prepared workflow, compile-only result, or local test. Timing, formal, branch feasibility and fuzz qualification remain separate assurance tasks.

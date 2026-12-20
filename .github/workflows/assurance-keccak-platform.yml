@@ -1,0 +1,110 @@
+name: Assurance - Keccak platform completion
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Platform qualification scope
+        type: choice
+        options:
+          - all
+          - linux
+          - visual-studio
+        default: all
+  push:
+    branches:
+      - master
+    paths:
+      - '.github/workflows/assurance-keccak-platform.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Select platform qualification profiles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - id: select
+        shell: bash
+        env:
+          SCOPE: ${{ github.event.inputs.scope || 'all' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          manifest = json.load(open("Assurance/Extensions/Keccak/platform-profile.json", encoding="utf-8"))
+          scope = os.environ["SCOPE"]
+          assert scope in ("all", "linux", "visual-studio")
+          profiles = [
+              {"profile": name, "runner": item["runner"], "compiler": item["compiler"]}
+              for name, item in manifest["profiles"].items()
+              if scope == "all" or (scope == "linux" and item["os"] == "Linux")
+              or (scope == "visual-studio" and item["os"] == "Windows")
+          ]
+          assert profiles
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              stream.write("matrix=" + json.dumps({"include": profiles}, separators=(",", ":")) + "\n")
+          PY
+
+  qualification:
+    name: ${{ matrix.profile }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Preserve committed source bytes on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+      - name: Install GCC 14 and integration tools
+        if: matrix.compiler == 'gcc'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 binutils cmake ninja-build
+      - name: Install Clang 18 and integration tools
+        if: matrix.compiler == 'clang'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 libclang-rt-18-dev binutils cmake ninja-build
+      - name: Select MSVC x64 tools
+        if: matrix.compiler == 'msvc'
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+        with:
+          arch: x64
+      - name: Execute source-pinned platform qualification
+        shell: bash
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python Assurance/Extensions/Keccak/qualify.py --manifest Assurance/Extensions/Keccak/platform-profile.json --profile "$PROFILE" --out keccak-platform-evidence --integrate
+      - name: Retain results, original commands, binaries and member checksums
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: keccak-platform-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: keccak-platform-evidence
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6

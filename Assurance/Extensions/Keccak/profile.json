@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "campaign": "KECCAK-FINAL-04",
   "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-  "release_baseline_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
-  "source_tree_sha": "531d76a3e833d86118f33921566a02800de1e86b",
+  "release_baseline_commit": "05ca9fa8ac6eec1c81525eddfb14c794e1694f7c",
+  "source_tree_sha": "4adbbc1cd407c397090702d6109a640ba09b4180",
   "source_identity": {
     "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
     "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0",
@@ -18,7 +18,7 @@
     "CMakeLists.txt": "4ea3a9e97c226125f88fc3980eb5c425d1fc886ad3b693f2f26d084f57234b48",
     "Source/CMakeLists.txt": "d7145c75e613636e2d1417174ccbe03350c3b4c5958cd92655a308e35ddecf11",
     "Source/cmake/QSCCompiler.cmake": "eeafb7ecc338db0b6bb1619180d4c98830ba5f2f1bb195f9d2536dc9b05b4123",
-    "Source/QSC/QSC.vcxproj": "6bd07b7e1f9da0a9182ec0856944a41bd9cd488704730add3ebbba5707f353f9",
+    "Source/QSC/QSC.vcxproj": "b052e84f1e054e020b7fb8bf22e702f2184e8e892c4c67225efcdc4e42e5a899",
     "Source/QSCTest/QSCTest.vcxproj": "e21bae2019168cae8afb08a4939c0f8cc5c32abdccfb4c744f62fff2d78d52a8"
   },
   "components": {
@@ -501,5 +501,15 @@
   "coverage_policy": "GCC compilation with -O0 --coverage, separate native profile per artifact. Sum/union only from matching instrumentation layout. No coverage percentage is declared until execution.",
   "timing_policy": "Retain established scalar targets. New native timing cases pending applicability review and FINAL-05 authorization; no repeated measurement or presumption of constant time. For new measurements record calibration, full tool identity, class counts, seed, thresholds, and executable hash.",
   "formal_policy": "Retain existing bounded 25 CBMC and 23 BINSEC target results within scope; no newly claimed target or new proof. Historical configured unwind 202/520. Require scope/model/bounds and solver completion on any subsequently approved supplemental target.",
-  "workflow_python_version": "3.12.10"
+  "workflow_python_version": "3.12.10",
+  "configuration_reconciliation": {
+    "pre_change_source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+    "changed_project": "Source/QSC/QSC.vcxproj",
+    "changed_settings": [
+      "Release-AVX-AESNI|x64: AdvancedVectorExtensions",
+      "Release-AVX2-AESNI|x64: AdvancedVectorExtensions2",
+      "Release-AVX512-AESNI|x64: AdvancedVectorExtensions512"
+    ],
+    "production_translation_units_changed": false
+  }
 }
