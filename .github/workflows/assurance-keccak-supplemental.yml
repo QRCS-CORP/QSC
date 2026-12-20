@@ -9,6 +9,7 @@ on:
         options:
           - core
           - optional
+          - remaining
           - all
         default: core
 
@@ -42,7 +43,10 @@ jobs:
               "include": [
                   {"profile": name, "runner": item["runner"], "compiler": item["compiler"]}
                   for name, item in profiles.items()
-                  if scope == "all" or (scope == "optional") == item["optional"]
+                  if (scope == "all"
+                      or (scope == "core" and not item["optional"])
+                      or (scope == "optional" and item["optional"])
+                      or (scope == "remaining" and (item["optional"] or item["compiler"] == "msvc")))
               ]
           }
           assert matrix["include"]
@@ -105,7 +109,7 @@ jobs:
           compression-level: 6
 
   visual-studio-configuration:
-    if: inputs.scope != 'optional'
+    if: inputs.scope == 'core' || inputs.scope == 'all'
     name: MSBuild compile-only - ${{ matrix.configuration }}
     runs-on: windows-2025
     timeout-minutes: 25

@@ -53,8 +53,8 @@
 
 The historical reference generators and qualification harnesses are retained
 unmodified. A hash-verified temporary copy changes only the explicit scalar
-configuration gate and human-readable profile/parallel labels. No production
-translation unit is changed.
+configuration gate, human-readable profile/parallel labels and, for MSVC
+SHA3 only, two read-only fixture opens. No production translation unit is changed.
 """
 
 import argparse
@@ -186,7 +186,7 @@ def capture_cpu(profile, out):
 
 
 def adapt_harness(original, target, backend, compiler):
-    """Copy only the historical configuration gate and labels into a new test derivative."""
+    """Derive a hash-checked harness with profile labels and MSVC fixture-open compatibility."""
     text = original.read_bytes().decode("utf-8")
     required = set(FEATURES[backend])
     if backend in ("AVX2", "AVX512"):
@@ -206,10 +206,22 @@ def adapt_harness(original, target, backend, compiler):
     # Historical stable IDs and execution statements are retained.
     text = text.replace("scalar qualification", f"{backend} supplemental qualification")
     text = text.replace("scalar fallback", "parallel equivalence")
+    # MSVC /sdl treats the legacy fopen declaration as C4996. Preserve the
+    # independent fixture and every test statement outside these two opens.
+    crt_open_substitutions = 0
+    if compiler == "msvc" and target.name == "sha3.c":
+        for filename in ('"permutation.bin"', 'filename'):
+            old_open = f'\tfp = fopen({filename}, "rb");\n\tres = (fp != NULL);'
+            new_open = (f'\tfp = NULL;\n'
+                        f'\tres = (fopen_s(&fp, {filename}, "rb") == 0 && fp != NULL);')
+            if text.count(old_open) != 1:
+                raise ValueError(f"Expected exactly one historical fixture open for {filename}")
+            text = text.replace(old_open, new_open, 1)
+            crt_open_substitutions += 1
     target.write_bytes(text.encode("utf-8"))
     return {"original_sha256": sha(original), "derived_sha256": sha(target),
-            "gate_substitutions": count, "required_macros": sorted(required),
-            "forbidden_macros": sorted(forbidden)}
+            "gate_substitutions": count, "crt_open_substitutions": crt_open_substitutions,
+            "required_macros": sorted(required), "forbidden_macros": sorted(forbidden)}
 
 
 def compiler_flags(profile, mode):
@@ -450,6 +462,7 @@ def main():
                                               obj, cd / "compile.log", limits["compile"])
                 if item["compile"]["exit_code"] != 0:
                     item["status"] = "compile_failed"
+                    print(f"  {name}: harness compile failed (see {mode}/{name}/compile.log)", flush=True)
                     continue
                 item["harness_object_sha256"] = sha(obj)
                 text = (cd / "compile.log").read_text(encoding="utf-8", errors="replace")

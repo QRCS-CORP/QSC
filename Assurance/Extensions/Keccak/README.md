@@ -8,6 +8,7 @@ Merge these new files into the repository root on a branch with the identified s
 
 - **core**: ten defined native/alternate-compiler qualification profiles, plus three compile-only Visual Studio configuration audits.
 - **optional**: two ARM64 SHA3-extension profiles and one GCC unrolled permutation profile.
+- **remaining**: the three Windows profiles and three optional profiles; targeted continuation after the initial core campaign.
 - **all**: all thirteen qualification profiles and the three Visual Studio configuration audits.
 
 The workflow is manual; no push-triggered qualification or production configuration modification is included. An unavailable CPU is recorded as not run, never as a test pass. Use a compatible authorized runner for any such profile. Compile-only MSBuild records are diagnostic evidence, not functional SIMD executions.
@@ -25,7 +26,7 @@ The workflow is manual; no push-triggered qualification or production configurat
 
 The explicit flags, applicable CMake integration targets and CPU feature requirements are recorded for each profile. Hosted images are mutable; compiler major versions are constrained, the actual versions and command lines are recorded per run, and Python and workflow actions are pinned. GCC coverage uses its matching gcov 14. Visual Studio diagnostics obtain actual compiler command evidence from the unmodified project; they require individual inspection. No AVX1-specific Keccak SIMD path is implied by the AVX Visual Studio label.
 
-The runner verifies the exact repository source tree, selected source/configuration file hashes, historic harness identity, independent reference generator identities and all 16 reference fixture digests. Only a temporary derivative of each historic harness adjusts the configuration gate and labels for the selected profile. The 59 stable functional groups (12 SHA3, 18 SHAKE, 9 cSHAKE, 20 KMAC) are directly retained in their original order. The profile gate and symbol records identify the compiled backend; names and passes must match the original group register. The executable must return zero and report a passing summary without sanitizer diagnostics. Applicable full CMake Release builds record configure/build/smoke results and relevant compilation commands; those commands must be reviewed for effective flag correspondence.
+The runner verifies the exact repository source tree, selected source/configuration file hashes, historic harness identity, independent reference generator identities and all 16 reference fixture digests. Only a temporary derivative of each historic harness adjusts the configuration gate and labels for the selected profile. For MSVC SHA3, the two read-only fixture opens use the checked CRT interface to satisfy /sdl; the original harness, fixture bytes and test sequence remain unchanged. The 59 stable functional groups (12 SHA3, 18 SHAKE, 9 cSHAKE, 20 KMAC) are directly retained in their original order. The profile gate and symbol records identify the compiled backend; names and passes must match the original group register. The executable must return zero and report a passing summary without sanitizer diagnostics. Applicable full CMake Release builds record configure/build/smoke results and relevant compilation commands; those commands must be reviewed for effective flag correspondence.
 
 ## Artifacts and interpretation
 
