@@ -1,0 +1,152 @@
+name: QSA-12 residual existing-regression profiles
+
+on:
+  push:
+    branches: [assurance/qsa-12-01a]
+    paths:
+      - '.github/workflows/assurance-qsa12-residual.yml'
+      - 'Assurance/Components/TLS13/Configurations/residual-applicability.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: residual (${{ matrix.profile }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            profile: clang-tsan
+            compiler: clang
+            cpu: BASELINE
+            build: RelWithDebInfo
+            flags: '-g -fsanitize=thread -fno-omit-frame-pointer'
+          - os: ubuntu-latest
+            profile: gcc-avx2
+            compiler: gcc
+            cpu: AVX2
+            build: Release
+            flags: ''
+          - os: windows-latest
+            profile: msvc-avx2
+            cpu: AVX2
+            build: Release
+          - os: ubuntu-latest
+            profile: gcc-avx512
+            compiler: gcc
+            cpu: AVX512
+            build: Release
+            flags: ''
+          - os: windows-latest
+            profile: msvc-avx512
+            cpu: AVX512
+            build: Release
+          - os: macos-latest
+            profile: macos-clang-baseline
+            compiler: clang
+            cpu: BASELINE
+            build: Release
+            flags: ''
+    steps:
+      - uses: actions/checkout@v5
+      - name: CPU eligibility (POSIX)
+        id: posix
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          CPU_TARGET: ${{ matrix.cpu }}
+        run: |
+          set -euo pipefail
+          uname -a | tee qsa12-preflight.log
+          eligible=true
+          if [[ "$CPU_TARGET" != BASELINE ]]; then
+            required=(avx2 aes pclmulqdq bmi2)
+            if [[ "$CPU_TARGET" == AVX512 ]]; then
+              required+=(avx512f avx512bw avx512dq avx512vl)
+            fi
+            flags="$(grep -m1 '^flags' /proc/cpuinfo || true)"
+            for flag in "${required[@]}"; do
+              if ! grep -qw "$flag" <<< "$flags"; then
+                echo "Unsupported CPU feature: $flag" | tee -a qsa12-preflight.log
+                eligible=false
+              fi
+            done
+          fi
+          if [[ "$eligible" == true ]]; then result=eligible; else result=unsupported_runner_cpu; fi
+          printf 'profile_cpu=%s\nstatus=%s\n' "$CPU_TARGET" "$result" | tee -a qsa12-preflight.log
+          echo "eligible=$eligible" >> "$GITHUB_OUTPUT"
+      - name: CPU eligibility (Windows)
+        id: windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          CPU_TARGET: ${{ matrix.cpu }}
+        run: |
+          $eligible = $false
+          try {
+            $eligible = [System.Runtime.Intrinsics.X86.Avx2]::IsSupported -and [System.Runtime.Intrinsics.X86.Aes]::IsSupported -and [System.Runtime.Intrinsics.X86.Pclmulqdq]::IsSupported -and [System.Runtime.Intrinsics.X86.Bmi2]::IsSupported
+            if ($env:CPU_TARGET -eq 'AVX512') {
+              $eligible = $eligible -and [System.Runtime.Intrinsics.X86.Avx512F]::IsSupported -and [System.Runtime.Intrinsics.X86.Avx512BW]::IsSupported -and [System.Runtime.Intrinsics.X86.Avx512DQ]::IsSupported -and [System.Runtime.Intrinsics.X86.Avx512F+VL]::IsSupported -and [System.Runtime.Intrinsics.X86.Avx512BW+VL]::IsSupported -and [System.Runtime.Intrinsics.X86.Avx512DQ+VL]::IsSupported
+            }
+          } catch {
+            Write-Host "CPU preflight could not establish required instruction support."
+            $eligible = $false
+          }
+          $result = if ($eligible) { 'eligible' } else { 'unsupported_runner_cpu' }
+          "profile_cpu=$env:CPU_TARGET" | Tee-Object -FilePath qsa12-preflight.log
+          "status=$result" | Tee-Object -FilePath qsa12-preflight.log -Append
+          "eligible=$($eligible.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - name: Configure and build existing regression (POSIX)
+        if: steps.posix.outputs.eligible == 'true'
+        shell: bash
+        env:
+          CC: ${{ matrix.compiler }}
+          CPU_TARGET: ${{ matrix.cpu }}
+          BUILD_TYPE: ${{ matrix.build }}
+          QSA_FLAGS: ${{ matrix.flags }}
+        run: |
+          set -euo pipefail
+          generator=Ninja
+          if [[ "$(uname -s)" == Darwin ]]; then generator="Unix Makefiles"; fi
+          cmake -S Assurance/Components/TLS13/Harness -B build-qsa12-residual -G "$generator" "-DCMAKE_BUILD_TYPE=$BUILD_TYPE" -DQSC_PROFILE=FULL "-DQSC_CPU_TARGET=$CPU_TARGET" -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF "-DCMAKE_C_FLAGS=$QSA_FLAGS"
+          cmake --build build-qsa12-residual --target qsa12_tls_regression --parallel 4 2>&1 | tee qsa12-build.log
+      - name: Run existing regression (POSIX)
+        if: steps.posix.outputs.eligible == 'true'
+        env:
+          TSAN_OPTIONS: halt_on_error=1:exitcode=66
+        run: ctest --test-dir build-qsa12-residual --no-tests=error --verbose --output-log qsa12-regression.log
+      - name: Build and run existing regression (Windows)
+        if: steps.windows.outputs.eligible == 'true'
+        shell: pwsh
+        env:
+          CPU_TARGET: ${{ matrix.cpu }}
+          BUILD_TYPE: ${{ matrix.build }}
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'Visual Studio with C++ tools not found.' }
+          $devshell = Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1'
+          & $devshell -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          cmake -S Assurance/Components/TLS13/Harness -B build-qsa12-residual -G Ninja "-DCMAKE_BUILD_TYPE=$env:BUILD_TYPE" -DQSC_PROFILE=FULL "-DQSC_CPU_TARGET=$env:CPU_TARGET" -DQSC_BUILD_SHARED=OFF -DQSC_ENABLE_QSCTEST=OFF -DQSC_ENABLE_TESTS=OFF
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build-qsa12-residual --target qsa12_tls_regression
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ctest --test-dir build-qsa12-residual --no-tests=error --verbose --output-log qsa12-regression.log
+          exit $LASTEXITCODE
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: qsa12-residual-${{ matrix.profile }}
+          path: |
+            qsa12-preflight.log
+            qsa12-build.log
+            qsa12-regression.log
+            build-qsa12-residual/Testing/Temporary/LastTest.log
+            build-qsa12-residual/CMakeCache.txt
+          if-no-files-found: warn

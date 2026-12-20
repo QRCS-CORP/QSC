@@ -1,0 +1,68 @@
+{
+  "campaign": "QSA-12-07",
+  "source_baseline": "14d2dc39f796b82a447325c2654658ba543cba12",
+  "scope": "Existing TLS positive and regression suite, no new test inputs or external targets",
+  "profiles": [
+    {
+      "id": "clang-tsan",
+      "cpu": "BASELINE",
+      "os": "ubuntu-24.04",
+      "build": "RelWithDebInfo",
+      "discipline": "concurrency instrumentation; existing regression"
+    },
+    {
+      "id": "gcc-avx2",
+      "cpu": "AVX2",
+      "os": "ubuntu-latest",
+      "build": "Release",
+      "discipline": "existing regression; conditional CPU"
+    },
+    {
+      "id": "msvc-avx2",
+      "cpu": "AVX2",
+      "os": "windows-latest",
+      "build": "Release",
+      "discipline": "existing regression; conditional CPU"
+    },
+    {
+      "id": "gcc-avx512",
+      "cpu": "AVX512",
+      "os": "ubuntu-latest",
+      "build": "Release",
+      "discipline": "existing regression; conditional CPU"
+    },
+    {
+      "id": "msvc-avx512",
+      "cpu": "AVX512",
+      "os": "windows-latest",
+      "build": "Release",
+      "discipline": "existing regression; conditional CPU"
+    },
+    {
+      "id": "macos-clang-baseline",
+      "cpu": "BASELINE",
+      "os": "macos-latest",
+      "build": "Release",
+      "discipline": "existing regression; record architecture"
+    }
+  ],
+  "acceptance": "All executed cases report their actual outcomes; sanitizer runtime failures inconclusive, CPU preflight unsupported is not a pass; record warnings and exact configuration.",
+  "remaining_disciplines": [
+    {
+      "discipline": "bounded verification and protocol design",
+      "status": "held",
+      "reason": "No dedicated accepted evidence produced by existing regression; property-specific scope and supporting proof evidence require separate acceptance."
+    },
+    {
+      "discipline": "coverage disposition",
+      "status": "review_pending",
+      "reason": "Retain measured coverage and distinguish remaining applicable paths."
+    },
+    {
+      "discipline": "primitive timing and compiled-code evidence",
+      "status": "scoped_inheritance",
+      "reason": "Retain existing upstream claims and conditions; do not infer complete TLS-level property."
+    }
+  ],
+  "status": "prepared_pending_execution"
+}
