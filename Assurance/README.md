@@ -246,6 +246,9 @@ The independent offline CAVP workflow triggered by the event source correction r
 
 ## Post-quantum KEM and signature qualification
 
+The [HQC native qualification evidence reconciliation](Common/Reports/HQCNativeQualification/README.md) records the verified historical functional and sanitizer results and their source provenance.
+
+
 ML-KEM and ML-DSA completed the source-pinned native, independent-reference and selected implementation-analysis campaigns. ML-KEM includes the separate Kyber-1280 extension; ML-DSA covers all three pure-message parameter sets and signing modes.
 
 | Component | Successful jobs | Original archives | Indexed test IDs |
