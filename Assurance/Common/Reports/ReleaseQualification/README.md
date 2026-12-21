@@ -31,7 +31,7 @@ Release-level technical acceptance remains contingent on the engineering disposi
 
 The component literature review applied QRCS-CLIPS to every component-level README in the registered catalogue and the shared Keccak family report. The review preserved quantitative results, method settings, evaluated scopes and material qualification conditions. Eight reports were revised, comprising four targeted editorial revisions and four archive-link repairs. The review corrected 97 archive references and five AES section links in the master catalogue. The remaining 26 component reports were retained without revision. The 34 report identities and review dispositions are recorded in the [component literature audit](component-readme-audit.json).
 
-Evidence paths were reconciled against the repository-present manifest and section anchors against the reviewed README texts. External destinations, source-tree references and subordinate supporting README content were outside this publication review.
+Evidence paths were reconciled against the repository-present manifest and section anchors against the reviewed README texts. This initial review covered component-level reports. The subsequent [Assurance-wide literature audit](assurance-readme-audit.json) extends the review to every README registered in the repository-present manifest, including Results, Analysis, Design, shared reports and original primary-evidence READMEs. Original execution records retain their original text and digests. External destinations and source-tree references are outside the link verification scope.
 
 ## Evidence and integrity
 
