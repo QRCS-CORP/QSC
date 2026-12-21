@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-17B",
+  "subject": "HQC",
+  "evidence_class": "native_functional_and_sanitizer_qualification",
+  "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+  "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+  "historical_results": {
+    "archive_members_hashed": 462,
+    "internal_manifest_entries_verified": 444,
+    "native_functional_groups": 432,
+    "sanitizer_groups": 192,
+    "generic_kem_roundtrips": 5400,
+    "sanitizer_generic_kem_roundtrips": 2400,
+    "successful_builds": 54,
+    "successful_jobs": 18,
+    "sanitizer_profiles": 8,
+    "release_profiles": 10,
+    "original_archives": 18,
+    "stable_test_ids": 8,
+    "indexed_observations": 432
+  },
+  "execution": {
+    "run_id": 49961472169,
+    "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/49961472169",
+    "successful_jobs_verified_from_github": 18,
+    "total_jobs_verified_from_github": 18
+  },
+  "record_provenance": {
+    "historical_branch": "assurance/qsa-17b-evidence-records",
+    "results_path": "Assurance/Components/HQC/Results/results.json",
+    "results_git_blob_sha": "4527c53f424fdd6a748abace0caa89534322b098",
+    "results_sha256": "48f8b3fba9ea9274cbb78e6781ee3cdaf148b189fb000a72e16d55e835ad759a",
+    "retained_component_manifest_entries_verified": 55
+  },
+  "source_identity_reconciliation": {
+    "comparison_commit": "230eabedeb5db7bfb3641cdb2b9659eeffeb23f2",
+    "registered_implementation_units_compared": 6,
+    "registered_implementation_units_matching": 6,
+    "scope": "registered HQC implementation translation units; dependency and build identity retained under historical execution"
+  },
+  "standardization_reference": "https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
+  "disposition": "historical native functional qualification reconciled",
+  "new_executions": 0
+}
