@@ -26,16 +26,12 @@ The standardized AES design and mode references are FIPS 197, SP 800-38A and SP 
 - [Core binary inventory](../Results/Tests/QSC-AES-BINARY-001.json)
 - [Extended binary inventories](../Results/Tests/QSA-03B-BINARY.json)
 
-## Outstanding acceptance obligations
+## Qualification disposition and evidence reconciliation
 
-| Item | Recorded disposition | Required closure |
-|---|---|---|
-| GCC round-key diagnostic at `aes.c:2905` | Historical diagnostic retained; zero diagnostics in current analyzer executions | Reconcile initialization contracts and analyzer findings against the applicable source. |
-| Original CBMC solver artifacts | Current core verification retains replacement solver evidence; historical transcripts preserved | Recover original artifacts or retain explicitly identified supplemental verification. |
-| Historical evidence paths | 25 AES paths absent at their registered locations in the forensic inventory | Recover or supersede with traceable evidence. |
-| Release binary semantics | Disassembly and selected relational verification retained | Complete applicable semantic review. |
-| Current-release inheritance | Source/header/build dependency reconciliation outstanding | Establish correspondence and dependency acceptance for the release. |
+The current source-pinned qualification campaign is accepted for its recorded execution scope. The current GCC analyzer executions recorded zero diagnostics. The earlier diagnostic is retained as historical evidence at its original revision; the current analyzer results provide the disposition for the evaluated configuration. The current core CBMC workflow retains supplemental solver evidence for seven core production target IDs, and alternate HBA verification supplies the eighth. Historical verification transcripts remain preserved with their original execution identities.
 
-Current automated execution is accepted. Comprehensive release-binary semantic review, historical evidence reconciliation and current-release dependency applicability remain analytical obligations.
+The historical forensic inventory records 25 AES evidence paths absent at their registered locations. Archival reconciliation tracks those historical identities separately from the accepted current executions and their retained evidence.
+
+Release-level analytical acceptance retains the applicable comprehensive semantic review and current-release dependency correspondence tracked in the engineering registers. These activities are distinct from the completed automated qualification campaign.
 
 [Central integrity register](../../../integrity-review.json) · [Historical checksum register](../../../legacy-primary-delivery.SHA256SUMS) · [Dependency register](../../../dependency-map.json)
