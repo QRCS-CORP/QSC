@@ -40,6 +40,24 @@
     "scope": "registered HQC implementation translation units; dependency and build identity retained under historical execution"
   },
   "standardization_reference": "https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization",
-  "disposition": "historical native functional qualification reconciled",
-  "new_executions": 0
+  "disposition": "native functional and sanitizer qualification evidence reconciliation complete; historical execution scope retained",
+  "new_executions": 0,
+  "primary_evidence_reverification": {
+    "archives_sha256_verified": 18,
+    "archives_size_verified": 18,
+    "archives_crc_verified": 18,
+    "archive_members_registered": 462,
+    "archive_member_digests_matched": 462,
+    "embedded_manifests_verified": 18,
+    "embedded_manifest_entries": 444,
+    "embedded_manifest_entries_matched": 444,
+    "component_manifest_entries_matched": 55,
+    "stable_test_records": 8,
+    "test_record_ids_matched": 8,
+    "test_record_source_identities_matched": 8,
+    "indexed_observations": 432,
+    "indexed_observations_passed": 432,
+    "observation_artifact_member_references_matched": 432,
+    "observation_run_references_matched": 432
+  }
 }
