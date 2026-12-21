@@ -113,7 +113,7 @@ Maximum absolute Welch t-statistics are reported for both original timing qualif
 | Positive control | 2355.333 | 2274.947 | 2370.396 | 1424.262 | Leakage detected as expected |
 | Negative control | 1.971 | 1.930 | 2.898 | 1.653 | No difference detected |
 
-Each target and negative-control observation contains 1,049,769 samples; each positive-control observation contains 49,989 samples. These results support the selected scalar keyed hash operations under the recorded conditions, not a universal constant-time claim for SLH-DSA signing.
+Each target and negative-control observation contains 1,049,769 samples; each positive-control observation contains 49,989 samples. These results characterize the timing behaviour of the selected scalar keyed hash operations under the recorded conditions.
 
 ### 3.4 Bounded and relational verification
 
@@ -141,7 +141,7 @@ Coverage denotes the union of line identities across six instrumented standard p
 
 The source-pinned execution evidence supports scoped implementation qualification of the assessed SLH-DSA SHAKE interfaces, including public fixture correspondence, explicit prehash policy rejection, and native API lifecycle and attached signature groups. Selected bounded address contracts, relational address serialization and keyed-hash timing screens provide additional scoped implementation evidence. The QRCS extension and compatibility interfaces are reported separately from the FIPS 205 fixture results.
 
-Remaining acceptance obligations include complete release binary semantic reconciliation and all-operation leakage analysis, broader API lifecycle and native fault qualification, independent implementation reproduction, and inherited dependency acceptance for matching configurations. The evidence does not assert certification or universal leakage resistance.
+Remaining acceptance obligations include complete release binary semantic reconciliation and all-operation leakage analysis, broader API lifecycle and native fault qualification, independent implementation reproduction, and inherited dependency acceptance for matching configurations.
 
 ## 6. Evidence and reproduction
 
