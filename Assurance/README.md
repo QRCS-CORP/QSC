@@ -176,6 +176,10 @@ Entropy providers, CSG, HCG and SecureRandom completed the registered implementa
 
 [Randomness results](Components/Entropy/Results/README.md) · [Retained archives](Components/Entropy/Results/retained-archives.json) · [Extended analysis](Components/Entropy/Extended-Analysis/README.md) · [Final-gate results](Components/Entropy/Results/final-gate-progress.json). Upstream QSA-13A/14A/14B acceptance remains separate; physical ETR qualification is conditional. No new execution is asserted by integration.
 
+## Production code coverage reconciliation
+
+The consolidated coverage review reconciles 23 distinct registered coverage records referenced across the component catalogue. Configuration-specific measurements and shared evidence accounting are maintained in the [production code coverage reconciliation report](Common/Reports/CoverageReconciliation/README.md) and its [machine-readable register](Common/Reports/CoverageReconciliation/coverage-reconciliation.json).
+
 ## Verification disciplines and test discovery
 
 | Discipline | Evaluation purpose | Component evidence |
