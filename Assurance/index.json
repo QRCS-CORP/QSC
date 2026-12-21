@@ -3095,5 +3095,15 @@
     "integrity": "Common/Reports/ImplementationReview/SHA256SUMS",
     "source_units_verified": 181,
     "reconciled_qualification_source_units": 158
+  },
+  "analytical_evidence_reconciliation": {
+    "phase": "documentary_reconciliation",
+    "status": "registered_analytical_evidence_reconciled",
+    "report": "Common/Reports/AnalyticalReview/README.md",
+    "register": "Common/Reports/AnalyticalReview/analytical-evidence-register.json",
+    "integrity": "Common/Reports/AnalyticalReview/SHA256SUMS",
+    "verified_document_records": 76,
+    "verified_test_records": 233,
+    "structured_observation_rows": 509
   }
 }
