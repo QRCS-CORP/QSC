@@ -98,7 +98,7 @@ The measured target outcomes are separate from synthetic measurement controls; t
 
 ## 5. Technical assessment
 
-The standardized 256-bit ChaCha20-Poly1305 construction uses RFC 8439 as its design basis. The 128-bit legacy profile is a distinct compatibility construction. Preserve nonce uniqueness, counter bounds and one-time Poly1305 key requirements. Reference, lifecycle, timing and selected formal results do not establish unrestricted API or all-backend constant-time guarantees. Expanded standards vectors, semantic review and dependency reconciliation remain acceptance obligations.
+The standardized 256-bit ChaCha20-Poly1305 construction uses RFC 8439 as its design basis. The 128-bit legacy profile is a distinct compatibility construction. Preserve nonce uniqueness, counter bounds and one-time Poly1305 key requirements. Reference, lifecycle, timing and selected formal results characterize the evaluated interfaces, operations and backend configurations. Expanded standards vectors, semantic review and dependency reconciliation remain acceptance obligations.
 
 ## 6. Evidence and reproduction
 
