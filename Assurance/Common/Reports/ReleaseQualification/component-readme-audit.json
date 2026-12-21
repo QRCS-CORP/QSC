@@ -1,0 +1,726 @@
+{
+  "schema_version": "1.0",
+  "review_baseline": "a47772e855654aa5dcb58a5469e1992d2209eed4",
+  "scope": "All component-level README files in the qualification catalogue and shared Keccak family report. Supporting subordinate READMEs are separate records.",
+  "method": "QRCS-CLIPS editorial review, section review, pinned manifest identity, relative link path and in-scope README anchor checks. External and source-tree references not independently validated.",
+  "component_count": 34,
+  "revised_count": 8,
+  "archive_links_repaired": 97,
+  "catalogue_anchors_repaired": 5,
+  "components": [
+    {
+      "component": "AES",
+      "path": "Components/AES/README.md",
+      "original_sha256": "b29a4447d4c4c1d32b9ee1d62d3256bceb4a0b6d04c9e04f6386225501902bfc",
+      "published_sha256": "b29a4447d4c4c1d32b9ee1d62d3256bceb4a0b6d04c9e04f6386225501902bfc",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 34,
+        "registered_paths": 29,
+        "readme_anchors": 0,
+        "other_references": 5
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "CSG",
+      "path": "Components/CSG/README.md",
+      "original_sha256": "4839b45fc89e995bb9cf726f85863ee440feef21a1b5967bf001a8cdb3e4a5ea",
+      "published_sha256": "4839b45fc89e995bb9cf726f85863ee440feef21a1b5967bf001a8cdb3e4a5ea",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 34,
+        "registered_paths": 26,
+        "readme_anchors": 0,
+        "other_references": 8
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "CSHAKE",
+      "path": "Components/CSHAKE/README.md",
+      "original_sha256": "67ed97f675c80d7ab36f34567c07ce794b0122a41db820bfc00a6fc8bfe9fa55",
+      "published_sha256": "67ed97f675c80d7ab36f34567c07ce794b0122a41db820bfc00a6fc8bfe9fa55",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 199,
+        "registered_paths": 121,
+        "readme_anchors": 0,
+        "other_references": 78
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "CSX",
+      "path": "Components/CSX/README.md",
+      "original_sha256": "e21784a61688aa4688735034ef492cb19b35cbedbc6501f4e403a290cea25b3f",
+      "published_sha256": "e21784a61688aa4688735034ef492cb19b35cbedbc6501f4e403a290cea25b3f",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 31,
+        "registered_paths": 27,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "ChaCha",
+      "path": "Components/ChaCha/README.md",
+      "original_sha256": "4b463e5b134a3b68f1bcf28aa877b9b9a854e7baf137ea12147459395fd6561a",
+      "published_sha256": "4b463e5b134a3b68f1bcf28aa877b9b9a854e7baf137ea12147459395fd6561a",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 50,
+        "registered_paths": 46,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "ECC-Edwards",
+      "path": "Components/ECC-Edwards/README.md",
+      "original_sha256": "9075e613be5a16524ea10bb514c5c59b47282f28de773a4d01d852089c826a89",
+      "published_sha256": "f04e2987c1093de9131d0ffd010f7755996eee04a3d9318a41bf16bee0ff9478",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 29,
+        "registered_paths": 18,
+        "readme_anchors": 0,
+        "other_references": 11
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": true
+    },
+    {
+      "component": "ECC-P",
+      "path": "Components/ECC-P/README.md",
+      "original_sha256": "0a5fd8b303f665192134f1c9a527176414378d8113e1f54daf923d75cdbc9fc3",
+      "published_sha256": "4624add2fd09aa11c1253c3c9196536329d5e42ca05ae94948220db22baaa8cd",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 34,
+        "registered_paths": 20,
+        "readme_anchors": 0,
+        "other_references": 14
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": true
+    },
+    {
+      "component": "Encoding",
+      "path": "Components/Encoding/README.md",
+      "original_sha256": "114c7e723c245950178068b79272b92e1ba9e94075cd0b1084c9c7eabe3fa694",
+      "published_sha256": "114c7e723c245950178068b79272b92e1ba9e94075cd0b1084c9c7eabe3fa694",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 54,
+        "registered_paths": 32,
+        "readme_anchors": 0,
+        "other_references": 22
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "Entropy",
+      "path": "Components/Entropy/README.md",
+      "original_sha256": "a119d7eae5100d6630689c54239231e58e3602616d57c1780fc70cc4c9df09c6",
+      "published_sha256": "a119d7eae5100d6630689c54239231e58e3602616d57c1780fc70cc4c9df09c6",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 38,
+        "registered_paths": 27,
+        "readme_anchors": 0,
+        "other_references": 11
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "FrodoKEM",
+      "path": "Components/FrodoKEM/README.md",
+      "original_sha256": "2245ad038997aacea4cd42996f0920f6fba0f66d58f2d275a222875e933539ff",
+      "published_sha256": "2245ad038997aacea4cd42996f0920f6fba0f66d58f2d275a222875e933539ff",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 23,
+        "registered_paths": 20,
+        "readme_anchors": 0,
+        "other_references": 3
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "HCG",
+      "path": "Components/HCG/README.md",
+      "original_sha256": "ee6523c7ff5dff8c47c4752e0b2990dbeb709db8f979d41ca3fd769a70d96d31",
+      "published_sha256": "ee6523c7ff5dff8c47c4752e0b2990dbeb709db8f979d41ca3fd769a70d96d31",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 33,
+        "registered_paths": 24,
+        "readme_anchors": 0,
+        "other_references": 9
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "HKDF",
+      "path": "Components/HKDF/README.md",
+      "original_sha256": "4cfc80a8ff57c5607729a18b373d6ddc8d4a391a5078385b2c8dee4a4ae69641",
+      "published_sha256": "4cfc80a8ff57c5607729a18b373d6ddc8d4a391a5078385b2c8dee4a4ae69641",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 49,
+        "registered_paths": 35,
+        "readme_anchors": 0,
+        "other_references": 14
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "HMAC",
+      "path": "Components/HMAC/README.md",
+      "original_sha256": "c8afb4d18006b5aa830eef7bf5993bb597c09ea88f84074dec76ab9bc96dfa68",
+      "published_sha256": "c8afb4d18006b5aa830eef7bf5993bb597c09ea88f84074dec76ab9bc96dfa68",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 52,
+        "registered_paths": 38,
+        "readme_anchors": 0,
+        "other_references": 14
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "HardwareProviders",
+      "path": "Components/HardwareProviders/README.md",
+      "original_sha256": "612d97cd5f64787ca93b9227953f2d52939a31d7ef4e9e7bbc525a39b535d523",
+      "published_sha256": "612d97cd5f64787ca93b9227953f2d52939a31d7ef4e9e7bbc525a39b535d523",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 28,
+        "registered_paths": 23,
+        "readme_anchors": 0,
+        "other_references": 5
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "KMAC",
+      "path": "Components/KMAC/README.md",
+      "original_sha256": "b4ff4194c1668b2063ece745eb27241c31e5253844a8a46e41f8d673a63f5c5d",
+      "published_sha256": "b4ff4194c1668b2063ece745eb27241c31e5253844a8a46e41f8d673a63f5c5d",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 270,
+        "registered_paths": 158,
+        "readme_anchors": 0,
+        "other_references": 112
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "Keccak",
+      "path": "Components/Keccak/README.md",
+      "original_sha256": "158e258156133dedcb8f325f56b559f836f468c036b82edbc78b32c1fcfd1830",
+      "published_sha256": "158e258156133dedcb8f325f56b559f836f468c036b82edbc78b32c1fcfd1830",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 22,
+        "registered_paths": 19,
+        "readme_anchors": 0,
+        "other_references": 3
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "ML-DSA",
+      "path": "Components/ML-DSA/README.md",
+      "original_sha256": "066a5c46cc9508e13fff2e949d75c46701857ede6b3b779acf27fe94f9e65d58",
+      "published_sha256": "066a5c46cc9508e13fff2e949d75c46701857ede6b3b779acf27fe94f9e65d58",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 74,
+        "registered_paths": 68,
+        "readme_anchors": 0,
+        "other_references": 6
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "ML-KEM",
+      "path": "Components/ML-KEM/README.md",
+      "original_sha256": "01b4bb585af55aa7f16388fb6f6150faa5c49b387edc5bee9ba9126f38a233ab",
+      "published_sha256": "01b4bb585af55aa7f16388fb6f6150faa5c49b387edc5bee9ba9126f38a233ab",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 39,
+        "registered_paths": 34,
+        "readme_anchors": 0,
+        "other_references": 5
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "Networking",
+      "path": "Components/Networking/README.md",
+      "original_sha256": "dcfcd9bd055a497c293b0237b97d0f8a2b2ed0b5ace2a869f149a4941833632e",
+      "published_sha256": "18a9ff9bb959a783ff08073874f5eaeb439233d62c18919956915f5ce5c94ea7",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 74,
+        "registered_paths": 70,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 31,
+      "editorial_revision": false
+    },
+    {
+      "component": "PBMAC1",
+      "path": "Components/PBMAC1/README.md",
+      "original_sha256": "4aa6b71b07fe0824f5e0dd556abb6d98386b2119ba4a6d0b830cc08028626576",
+      "published_sha256": "4aa6b71b07fe0824f5e0dd556abb6d98386b2119ba4a6d0b830cc08028626576",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 49,
+        "registered_paths": 35,
+        "readme_anchors": 0,
+        "other_references": 14
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "Poly1305",
+      "path": "Components/Poly1305/README.md",
+      "original_sha256": "67f9abb61dfa4e4415be112ee72bcabdf1f601519884262c841e38b73c8013a8",
+      "published_sha256": "67f9abb61dfa4e4415be112ee72bcabdf1f601519884262c841e38b73c8013a8",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 24,
+        "registered_paths": 24,
+        "readme_anchors": 0,
+        "other_references": 0
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "QMAC",
+      "path": "Components/QMAC/README.md",
+      "original_sha256": "0489e34835e2c8f6eb3710a76917633b72ab74d83ada4b5e774c173b89372caa",
+      "published_sha256": "0489e34835e2c8f6eb3710a76917633b72ab74d83ada4b5e774c173b89372caa",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 37,
+        "registered_paths": 33,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "RCS",
+      "path": "Components/RCS/README.md",
+      "original_sha256": "a098a55b273c29cb739b72a9388a79920428a0a8a1840ecfa4eeb423bde052f1",
+      "published_sha256": "a098a55b273c29cb739b72a9388a79920428a0a8a1840ecfa4eeb423bde052f1",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 66,
+        "registered_paths": 57,
+        "readme_anchors": 0,
+        "other_references": 9
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "SCB",
+      "path": "Components/SCB/README.md",
+      "original_sha256": "75a4337a2f958e2666ce0aa1227116c1fa4f033ab23d5f8fda5e59db357e1c2d",
+      "published_sha256": "75a4337a2f958e2666ce0aa1227116c1fa4f033ab23d5f8fda5e59db357e1c2d",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 43,
+        "registered_paths": 39,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "SHA2",
+      "path": "Components/SHA2/README.md",
+      "original_sha256": "e95ffd3248aa6a381650a498ba92d20155fc9ebf20b1fdebc639b59df749265b",
+      "published_sha256": "e95ffd3248aa6a381650a498ba92d20155fc9ebf20b1fdebc639b59df749265b",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 58,
+        "registered_paths": 44,
+        "readme_anchors": 0,
+        "other_references": 14
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "SHA3",
+      "path": "Components/SHA3/README.md",
+      "original_sha256": "8c22c635ba4bd3ffd3c90351f1e20635d301f2331b6a90feb56a5285ef41f6dc",
+      "published_sha256": "8c22c635ba4bd3ffd3c90351f1e20635d301f2331b6a90feb56a5285ef41f6dc",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 182,
+        "registered_paths": 112,
+        "readme_anchors": 0,
+        "other_references": 70
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "SHAKE",
+      "path": "Components/SHAKE/README.md",
+      "original_sha256": "5b62fa8af8b62ef96792d753fb781bc0a67a53c2b8028ff2e0ca16ff0b44c3c1",
+      "published_sha256": "5b62fa8af8b62ef96792d753fb781bc0a67a53c2b8028ff2e0ca16ff0b44c3c1",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 249,
+        "registered_paths": 147,
+        "readme_anchors": 0,
+        "other_references": 102
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "SLH-DSA",
+      "path": "Components/SLH-DSA/README.md",
+      "original_sha256": "64e47d9b1f0a6e1a70576bbc01a9dc284f9b853e5ed2ff0b7e69094ba5617c0c",
+      "published_sha256": "c71a9e5aea5d3d0d680d502069fbfe34d82106cc6cdace4e74161f6d6d51a7c5",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 30,
+        "registered_paths": 25,
+        "readme_anchors": 0,
+        "other_references": 5
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": true
+    },
+    {
+      "component": "SecureRandom",
+      "path": "Components/SecureRandom/README.md",
+      "original_sha256": "1f27f7554b151c2288f4c1fb470863d0571dd9e5ae37cd32ed2cfce32a4a974b",
+      "published_sha256": "1f27f7554b151c2288f4c1fb470863d0571dd9e5ae37cd32ed2cfce32a4a974b",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 30,
+        "registered_paths": 22,
+        "readme_anchors": 0,
+        "other_references": 8
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "SystemUtilities",
+      "path": "Components/SystemUtilities/README.md",
+      "original_sha256": "f43b59e78a81a841560617e1b73d3381aaca44da64e9b7f8de3ba405b17f0666",
+      "published_sha256": "217937f14cc5409d448b32ecbbbab90a78a461c8505c77a39b424f410b637701",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 58,
+        "registered_paths": 55,
+        "readme_anchors": 0,
+        "other_references": 3
+      },
+      "archive_links_repaired": 14,
+      "editorial_revision": false
+    },
+    {
+      "component": "TLS13",
+      "path": "Components/TLS13/README.md",
+      "original_sha256": "d8bbe95e4d1d1e553152d8c447ddb34ab58efb1c3d82069c5cdc08233fe491d2",
+      "published_sha256": "d8bbe95e4d1d1e553152d8c447ddb34ab58efb1c3d82069c5cdc08233fe491d2",
+      "disposition": "retained",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 36,
+        "registered_paths": 32,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": false
+    },
+    {
+      "component": "Threading",
+      "path": "Components/Threading/README.md",
+      "original_sha256": "8b60a53c72ff8b25caf6ccd68f1e34ce1f09d09ff6845e8277ff41107dcd53e2",
+      "published_sha256": "5f9ea964d7b0287dfe695526b5f70d98749e9c1885e3888d33a12532a7e6f664",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 62,
+        "registered_paths": 58,
+        "readme_anchors": 0,
+        "other_references": 4
+      },
+      "archive_links_repaired": 23,
+      "editorial_revision": false
+    },
+    {
+      "component": "Utilities",
+      "path": "Components/Utilities/README.md",
+      "original_sha256": "e3fc89a7ddea94037c242deea151adc47dc87399a46b5edaa6ffcc0e45dcf80b",
+      "published_sha256": "015e2d94462f964c9a505c6e2608dc3abd26ae586b560450e47681aba8960c62",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 91,
+        "registered_paths": 85,
+        "readme_anchors": 0,
+        "other_references": 6
+      },
+      "archive_links_repaired": 29,
+      "editorial_revision": false
+    },
+    {
+      "component": "X509",
+      "path": "Components/X509/README.md",
+      "original_sha256": "60eec568d7fdb8580b191d3d9c593543347b49589640533bfd99c521c770e7f8",
+      "published_sha256": "6e91f4efc4fe7e2b2b347795f82c5624870ba7dfbb071afe3f7fea879a8a0e4d",
+      "disposition": "revised",
+      "checks": {
+        "report_sections_present": true,
+        "qualification_scope_reviewed": true,
+        "evidence_references_reviewed": true,
+        "editorial_review_performed": true
+      },
+      "link_accounting": {
+        "links": 71,
+        "registered_paths": 47,
+        "readme_anchors": 0,
+        "other_references": 24
+      },
+      "archive_links_repaired": 0,
+      "editorial_revision": true
+    }
+  ]
+}
