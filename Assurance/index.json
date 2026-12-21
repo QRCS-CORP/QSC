@@ -3069,5 +3069,14 @@
     "record": "Components/TLS13/Results/results.json",
     "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
     "assurance_commit": "9ebc79dc2c91ca54581445148e1383d88d6ece7f"
+  },
+  "coverage_reconciliation": {
+    "status": "catalogue_reference_reconciliation_complete",
+    "report": "Common/Reports/CoverageReconciliation/README.md",
+    "register": "Common/Reports/CoverageReconciliation/coverage-reconciliation.json",
+    "integrity": "Common/Reports/CoverageReconciliation/SHA256SUMS",
+    "catalogue_entries": 33,
+    "reconciled_distinct_coverage_records": 23,
+    "shared_reference_groups": 5
   }
 }
