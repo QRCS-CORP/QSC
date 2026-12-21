@@ -3078,5 +3078,13 @@
     "catalogue_entries": 33,
     "reconciled_distinct_coverage_records": 23,
     "shared_reference_groups": 5
+  },
+  "hqc_native_qualification_reconciliation": {
+    "status": "historical_native_qualification_reconciled",
+    "report": "Common/Reports/HQCNativeQualification/README.md",
+    "register": "Common/Reports/HQCNativeQualification/results.json",
+    "integrity": "Common/Reports/HQCNativeQualification/SHA256SUMS",
+    "run_id": 49961472169,
+    "successful_jobs": 18
   }
 }
