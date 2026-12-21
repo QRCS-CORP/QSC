@@ -3115,5 +3115,16 @@
     "verified_distinct_files": 272,
     "reconciled_claims": 289,
     "master_dependency_relationships": 88
+  },
+  "release_qualification_publication": {
+    "status": "consolidated_evidence_publication_review_completed",
+    "report": "Common/Reports/ReleaseQualification/README.md",
+    "register": "Common/Reports/ReleaseQualification/release-assessment.json",
+    "component_readme_audit": "Common/Reports/ReleaseQualification/component-readme-audit.json",
+    "integrity": "Common/Reports/ReleaseQualification/SHA256SUMS",
+    "component_reports_reviewed": 34,
+    "component_reports_revised": 8,
+    "archive_links_repaired": 97,
+    "catalogue_anchors_repaired": 5
   }
 }
