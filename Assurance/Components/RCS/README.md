@@ -6,39 +6,13 @@
 
 QRCS Corporation, December 2026. RCS is QRCS's authenticated Rijndael-256 cipher stream, developed by John G. Underhill. It combines 256-bit-block counter-mode encryption, cSHAKE-derived round keys and integrated KMAC authentication. RCS-256 and RCS-512 use 32- and 64-byte keys and tags, respectively; both use 32-byte blocks and nonces. Default rounds are 14/21; extended rounds are 22/30. Both use full 24-round KMAC. The compile-time profiles are distinct. The 512-bit cSHAKE/KMAC construction is a QSC extension.
 
-## Final technical security assessment
+## Qualification summary
 
-RCS is a well-designed and rigorously engineered authenticated encryption with associated data (AEAD) construction. Its security architecture combines the 256-bit Rijndael block permutation, cSHAKE key expansion, counter-mode encryption and full-round KMAC authentication. The design is cryptographically coherent, and the accumulated mathematical, implementation and machine-code evidence supports a positive technical assessment of its confidentiality and authenticity objectives under the specified primitive-security assumptions and operating requirements.
+Rijndael Cipher Stream (RCS): Implementation and supplemental execution complete; scoped evidence integrated; full design and semantic acceptance held. Evaluated scope: RCS-256/512; default 14/21 and extended 22/30 rounds; authenticated scalar, AES-NI, VAES and ARM profiles.
 
-| Assessment area | Technical conclusion | Supporting evidence |
-|---|---|---|
-| Mathematical design | The reference round is a permutation for each fixed round key. The S-box is bijective, ShiftRows is a permutation, and all 69 square minors of the MixColumns matrix are nonzero, establishing an MDS branch number of five. | [Round algebra](Results/Tests/RCS-P01-ROUND.json) · [S-box](Results/Tests/RCS-P01-SBOX.json) · [ShiftRows](Results/Tests/RCS-P01-SHIFT.json) · [Diffusion](Results/Tests/RCS-P03-MDS.json) |
-| Key derivation and state | cSHAKE-derived cipher and MAC key material occupy nonoverlapping output ranges in all four round/key profiles. Selected counter arithmetic and exhaustion properties are verified within the mathematical model. Joint pseudorandomness is a security assumption, not a consequence of nonoverlap. | [Key-slice model](Results/Tests/RCS-P06-64-30.json) · [Arithmetic model](Design/Proofs/counter_model.py) · [Design reconciliation](Design/RECONCILIATION.md) |
-| Implementation correctness | Across 26 compiler/backend/round profiles, the 52 release and instrumented executions completed successfully, including 1,040 frozen known-answer case executions and 2,912 independent reference-record executions. | [RCS-256 KATs](Results/Tests/QSA-RCS-FUNC-001.json) · [RCS-512 KATs](Results/Tests/QSA-RCS-FUNC-002.json) · [Reference agreement](Results/Tests/QSA-RCS-FUNC-003.json) |
-| Authentication enforcement | Finalized decryption verifies authentication before transforming the current ciphertext. Supplemental negative-path tests establish rejection and state disposal for both key sizes and round profiles. Non-final decrypted output must remain quarantined until successful final authentication. | [RCS-256 rejection](Results/Tests/QSA-RCS-NEG-003.json) · [RCS-512 rejection](Results/Tests/QSA-RCS-NEG-004.json) · [Semantic review](Analysis/CLOSEOUT-STATUS.md) |
-| Security engineering | Instrumented qualification, two GCC analyzer runs with zero reported warnings, 200,000 fuzz executions, 2,048 independent-context transactions and 984/984 combined scalar source-line coverage per round profile provide complementary positive evidence of implementation robustness. | [Static analysis](Results/Tests/QSA-RCS-STATIC-001.json) · [Fuzz](Results/Tests/QSA-RCS-FUZZ-001.json) · [Concurrency](Results/Tests/QSA-RCS-THREAD-001.json) · [Coverage](Results/coverage.json) |
-| Timing and machine-code assurance | Eight scalar timing targets reported no timing difference detected across 7,998,240 observations, with maximum absolute t-statistic 4.297904 and qualified controls. Four selected BINSEC targets returned secure within their relational models. The semantic review also records straight-line scalar S-box computation and finalized authentication decision inspection. | [Timing RCS-256](Results/Tests/QSA-RCS-CT-2.json) · [Timing RCS-512](Results/Tests/QSA-RCS-CT-3.json) · [BINSEC RCS-256](Results/Tests/QSA-RCS-BINSEC-001.json) · [BINSEC RCS-512](Results/Tests/QSA-RCS-BINSEC-002.json) · [Semantic review](Analysis/CLOSEOUT-STATUS.md) |
-| Bounded verification | Six CBMC target executions completed with 38,838 successful target property-check outcomes, supporting the recorded erasure and bounded transform contracts. | [CBMC target 1](Results/Tests/QSA-RCS-CBMC-001.json) · [CBMC target 2](Results/Tests/QSA-RCS-CBMC-002.json) · [CBMC target 3](Results/Tests/QSA-RCS-CBMC-003.json) |
+## 1. Technology and implementation
 
-**Overall assessment.** QSA-04 provides substantial convergent evidence for RCS implementation correctness, authentication enforcement, arithmetic correctness, memory safety within the evaluated scope, and resistance to the timing leakage examined by the campaign. The qualified configurations demonstrate consistent results across independently implemented reference computations and multiple compiler and acceleration profiles. The architecture follows the established Encrypt-then-MAC approach, with key derivation and wide-block counter processing providing a sound basis for the conditional single-call security argument.
-
-The confidentiality and integrity conclusions apply under the stated profile-specific primitive assumptions, disjoint counter ranges, unambiguous admitted transcript framing, and authenticated plaintext-release requirements. The extended analytical review strengthens the design assessment with conservative active-S-box and individual differential/linear trail bounds for all four profiles, a conditional fixed-framing construction-security argument and expanded semantic binary evidence. Aggregate cryptanalytic bounds, the real online chained-authentication reduction and complete interprocedural machine-code noninterference remain open. The positive design and engineering assessment is therefore distinct from final formal-design acceptance or an unconditional security theorem. [Design reconciliation](Design/RECONCILIATION.md) · [Claim register](Results/claims.json) · [Recorded applicability](Results/applicability.json).
-
-## Extended analytical review
-
-The [extended analytical review](Extended-Analysis/README.md) consolidates the additional QSA-04 research and retained-binary assessment. It records the following positive findings:
-
-| Area | Extended result |
-|---|---|
-| Quantitative cryptanalysis | At least 80, 126, 130 and 180 active S-boxes for RCS-256 default, RCS-512 default, RCS-256 extended and RCS-512 extended, respectively. Individual differential characteristic and linear trail bounds are derived under their stated models. |
-| Stateful construction security | Conditional confidentiality and first-fresh-forgery reductions for an agreed framing model, together with a separate ideal-permutation state-chain submodel. |
-| Original release binaries | All 26 release identities reconciled; 116,321 ELF instruction-byte rows and 486,840 bytes matched; 912 named function instances indexed. |
-| MSVC release provenance | 46/46 mapped RCS/dependency intervals byte-identical per profile, including both original optimized release binaries. |
-| Compiled security primitives | Eight comparison variants and five secure-erasure variants reviewed across all original release profiles; no content-dependent comparison early exit identified in the examined leaves, and zero stores retained. |
-
-The original analytical supplement and its results are integrated without alteration. Its [author-review disposition](AUTHOR-REVIEW-STATUS.json) remains in force, and the detailed [review summary](Extended-Analysis/README.md#4-acceptance-disposition) distinguishes completed scoped findings from outstanding formal and transitive obligations.
-
-## Source and scope
+RCS is an authenticated Rijndael-based stream construction, with separately evaluated default and extended round profiles.
 
 Production baseline: [6b9f223b84b0614557d4051892786a0fcdbaa914](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914). Qualification covers authenticated operation, caller-owned independent contexts, one-shot and incremental transforms, AAD, exact in-place operation and nonce export. Counter ranges must be disjoint per key and customization; the source specifies a cumulative payload ceiling of UINT64_MAX - 41 bytes per initialization. Non-final decrypted output must be quarantined. See [source](https://github.com/QRCS-CORP/QSC/blob/6b9f223b84b0614557d4051892786a0fcdbaa914/Source/QSC/rcs.c) and [API](https://github.com/QRCS-CORP/QSC/blob/6b9f223b84b0614557d4051892786a0fcdbaa914/Source/QSC/rcs.h).
 
@@ -52,7 +26,17 @@ Production baseline: [6b9f223b84b0614557d4051892786a0fcdbaa914](https://github.c
 
 Campaign counts overlap; historical repetitions and the unsupported VAES-512 attempt remain explicitly superseded.
 
-## Recorded qualification
+## 2. Test methodology and acceptance criteria
+
+Known-answer and independent reference comparisons, native release/instrumented builds, timing, bounded and relational verification, fuzz/concurrency, performance and design review.
+
+Reference agreement, statistical measurements, model-scoped verification and design analysis are separate evidence disciplines.
+
+## 3. Execution environment
+
+The 26 compiler/backend/round profiles cover scalar and hardware-accelerated implementations. Exact platform, runner and source identities remain in the [execution register](Results/README.md).
+
+## 4. Results by discipline
 
 | Metric | Result |
 |---|---:|
@@ -76,7 +60,7 @@ Campaign counts overlap; historical repetitions and the unsupported VAES-512 att
 
 GCC, Clang and MSVC builds cover scalar, x86 AES-NI/VAES and ARM crypto paths as recorded in the profile matrix. Independent Python reference fixtures and frozen KATs accompany native functional tests. Sanitizer instrumentation and GCC analyzer results are retained. Dudect target observations did not detect a difference in the recorded scalar experiments; controls qualified. CBMC and BINSEC findings apply only to their recorded harnesses, bounds and runtime models. See the per-test and execution records for exact flags, commands, logs, versions, measured results and performance values. Coverage is a scalar metric, not an all-backend or all-path theorem.
 
-## Performance
+### Performance
 
 Recorded GCC hosted-runner medians for authenticated encryption (MiB/s), with default and extended round profiles kept distinct. These are workload-specific observations, not cross-host hardware rankings.
 
@@ -91,7 +75,41 @@ Recorded GCC hosted-runner medians for authenticated encryption (MiB/s), with de
 
 [256-bit encryption measurements](Results/Tests/QSA-RCS-PERF-256-ENCRYPT.json) · [512-bit encryption measurements](Results/Tests/QSA-RCS-PERF-512-ENCRYPT.json) · [256-bit initialization/disposal measurements](Results/Tests/QSA-RCS-PERF-256-INITIALIZE.json) · [512-bit initialization/disposal measurements](Results/Tests/QSA-RCS-PERF-512-INITIALIZE.json). Raw records provide the compiler, profile, individual samples and binary identities.
 
-## Evidence navigation
+## 5. Technical assessment
+
+### Final technical security assessment
+
+RCS is a well-designed and rigorously engineered authenticated encryption with associated data (AEAD) construction. Its security architecture combines the 256-bit Rijndael block permutation, cSHAKE key expansion, counter-mode encryption and full-round KMAC authentication. The design is cryptographically coherent, and the accumulated mathematical, implementation and machine-code evidence supports a positive technical assessment of its confidentiality and authenticity objectives under the specified primitive-security assumptions and operating requirements.
+
+| Assessment area | Technical conclusion | Supporting evidence |
+|---|---|---|
+| Mathematical design | The reference round is a permutation for each fixed round key. The S-box is bijective, ShiftRows is a permutation, and all 69 square minors of the MixColumns matrix are nonzero, establishing an MDS branch number of five. | [Round algebra](Results/Tests/RCS-P01-ROUND.json) · [S-box](Results/Tests/RCS-P01-SBOX.json) · [ShiftRows](Results/Tests/RCS-P01-SHIFT.json) · [Diffusion](Results/Tests/RCS-P03-MDS.json) |
+| Key derivation and state | cSHAKE-derived cipher and MAC key material occupy nonoverlapping output ranges in all four round/key profiles. Selected counter arithmetic and exhaustion properties are verified within the mathematical model. Joint pseudorandomness is a security assumption, not a consequence of nonoverlap. | [Key-slice model](Results/Tests/RCS-P06-64-30.json) · [Arithmetic model](Design/Proofs/counter_model.py) · [Design reconciliation](Design/RECONCILIATION.md) |
+| Implementation correctness | Across 26 compiler/backend/round profiles, the 52 release and instrumented executions completed successfully, including 1,040 frozen known-answer case executions and 2,912 independent reference-record executions. | [RCS-256 KATs](Results/Tests/QSA-RCS-FUNC-001.json) · [RCS-512 KATs](Results/Tests/QSA-RCS-FUNC-002.json) · [Reference agreement](Results/Tests/QSA-RCS-FUNC-003.json) |
+| Authentication enforcement | Finalized decryption verifies authentication before transforming the current ciphertext. Supplemental negative-path tests establish rejection and state disposal for both key sizes and round profiles. Non-final decrypted output must remain quarantined until successful final authentication. | [RCS-256 rejection](Results/Tests/QSA-RCS-NEG-003.json) · [RCS-512 rejection](Results/Tests/QSA-RCS-NEG-004.json) · [Semantic review](Analysis/CLOSEOUT-STATUS.md) |
+| Security engineering | Instrumented qualification, two GCC analyzer runs with zero reported warnings, 200,000 fuzz executions, 2,048 independent-context transactions and 984/984 combined scalar source-line coverage per round profile provide complementary positive evidence of implementation robustness. | [Static analysis](Results/Tests/QSA-RCS-STATIC-001.json) · [Fuzz](Results/Tests/QSA-RCS-FUZZ-001.json) · [Concurrency](Results/Tests/QSA-RCS-THREAD-001.json) · [Coverage](Results/coverage.json) |
+| Timing and machine-code assurance | Eight scalar timing targets reported no timing difference detected across 7,998,240 observations, with maximum absolute t-statistic 4.297904 and qualified controls. Four selected BINSEC targets returned secure within their relational models. The semantic review also records straight-line scalar S-box computation and finalized authentication decision inspection. | [Timing RCS-256](Results/Tests/QSA-RCS-CT-2.json) · [Timing RCS-512](Results/Tests/QSA-RCS-CT-3.json) · [BINSEC RCS-256](Results/Tests/QSA-RCS-BINSEC-001.json) · [BINSEC RCS-512](Results/Tests/QSA-RCS-BINSEC-002.json) · [Semantic review](Analysis/CLOSEOUT-STATUS.md) |
+| Bounded verification | Six CBMC target executions completed with 38,838 successful target property-check outcomes, supporting the recorded erasure and bounded transform contracts. | [CBMC target 1](Results/Tests/QSA-RCS-CBMC-001.json) · [CBMC target 2](Results/Tests/QSA-RCS-CBMC-002.json) · [CBMC target 3](Results/Tests/QSA-RCS-CBMC-003.json) |
+
+**Overall assessment.** QSA-04 provides substantial convergent evidence for RCS implementation correctness, authentication enforcement, arithmetic correctness, memory safety within the evaluated scope, and resistance to the timing leakage examined by the campaign. The qualified configurations demonstrate consistent results across independently implemented reference computations and multiple compiler and acceleration profiles. The architecture follows the established Encrypt-then-MAC approach, with key derivation and wide-block counter processing providing a sound basis for the conditional single-call security argument.
+
+The confidentiality and integrity conclusions apply under the stated profile-specific primitive assumptions, disjoint counter ranges, unambiguous admitted transcript framing, and authenticated plaintext-release requirements. The extended analytical review strengthens the design assessment with conservative active-S-box and individual differential/linear trail bounds for all four profiles, a conditional fixed-framing construction-security argument and expanded semantic binary evidence. Aggregate cryptanalytic bounds, the real online chained-authentication reduction and complete interprocedural machine-code noninterference remain open. The positive design and engineering assessment is therefore distinct from final formal-design acceptance or an unconditional security theorem. [Design reconciliation](Design/RECONCILIATION.md) · [Claim register](Results/claims.json) · [Recorded applicability](Results/applicability.json).
+
+### Extended analytical review
+
+The [extended analytical review](Extended-Analysis/README.md) consolidates the additional QSA-04 research and retained-binary assessment. It records the following positive findings:
+
+| Area | Extended result |
+|---|---|
+| Quantitative cryptanalysis | At least 80, 126, 130 and 180 active S-boxes for RCS-256 default, RCS-512 default, RCS-256 extended and RCS-512 extended, respectively. Individual differential characteristic and linear trail bounds are derived under their stated models. |
+| Stateful construction security | Conditional confidentiality and first-fresh-forgery reductions for an agreed framing model, together with a separate ideal-permutation state-chain submodel. |
+| Original release binaries | All 26 release identities reconciled; 116,321 ELF instruction-byte rows and 486,840 bytes matched; 912 named function instances indexed. |
+| MSVC release provenance | 46/46 mapped RCS/dependency intervals byte-identical per profile, including both original optimized release binaries. |
+| Compiled security primitives | Eight comparison variants and five secure-erasure variants reviewed across all original release profiles; no content-dependent comparison early exit identified in the examined leaves, and zero stores retained. |
+
+The original analytical supplement and its results are integrated without alteration. Its [author-review disposition](AUTHOR-REVIEW-STATUS.json) remains in force, and the detailed [review summary](Extended-Analysis/README.md#4-acceptance-disposition) distinguishes completed scoped findings from outstanding formal and transitive obligations.
+
+## 6. Evidence and reproduction
 
 * [Primary archives and execution index](Results/README.md), [artifact register](Results/artifacts.json), [supplemental register](Results/supplemental-artifacts.json).
 * [Result index](Results/results.json), [individual test records](Results/Tests), [claims](Results/claims.json), [coverage](Results/coverage.json), [applicability](Results/applicability.json), [dependencies](Results/dependency-map.json).

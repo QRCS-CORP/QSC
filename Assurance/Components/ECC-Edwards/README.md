@@ -4,7 +4,11 @@
 
 [Master catalogue](../../README.md) · [Prime-field elliptic curves](../ECC-P/README.md) · [Shared test index](../ECC-P/Results/README.md) · [Primary evidence](../ECC-P/Results/artifacts.json) · [Technical assessment](../ECC-P/Analysis/README.md)
 
-## 1. Qualification scope
+## Qualification summary
+
+Edwards and Montgomery elliptic curves (EdDH and EdDSA): 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held. Evaluated scope: X25519, X448, Ed25519, Ed448; generic and explicit APIs; assessed native profiles.
+
+## 1. Technology and implementation
 
 The QSC EdDH and EdDSA implementations provide X25519 and X448 Montgomery-curve key agreement, and Ed25519 and Ed448 Edwards-curve digital signatures. The campaign exercises generic selectors and explicit per-curve interfaces with independent synthetic reference fixtures, native lifecycle and rejection cases, and instrumented execution. The constructions follow the respective RFC 7748 and RFC 8032 interface and encoding conventions within the evaluated API scope. Primitive results do not establish the security of higher-layer key exchange or signature composition.
 
@@ -26,13 +30,17 @@ Evaluated production revision: [edaab8bed402a08d1c2716492545553abf59afb0](https:
 
 Shared arithmetic is implemented in [ed25519.c](https://github.com/QRCS-CORP/QSC/blob/edaab8bed402a08d1c2716492545553abf59afb0/Source/QSC/ed25519.c) and [ed448.c](https://github.com/QRCS-CORP/QSC/blob/edaab8bed402a08d1c2716492545553abf59afb0/Source/QSC/ed448.c). Native, forced portable and applicable accelerated arithmetic configurations are recorded in the [profile matrix](../ECC-P/Results/results.json). Secret-processing operations, public encodings and the SHA-2, SHAKE, randomness and memory dependencies are distinguished in the qualification and formal scope.
 
-## 2. Test methodology and configuration
+## 2. Test methodology and acceptance criteria
 
 QSA-10B shares the 18-profile native qualification and 12-job bounded mathematical and timing campaign with QSA-10A. The native matrix includes Linux GCC/Clang x64, Windows MSVC x64, Linux GCC ARM64 and Apple Clang ARM64, together with seven sanitizer profiles. Python cryptography and its OpenSSL backend provide the independent synthetic reference; native and tool inventories are retained in the original archives.
 
 The source-anchored mathematical models and actual-C scalar-mask proof controls assess selected arithmetic and encoding contracts. The fixed-input timing screens and bounded machine-code helper screens examine scoped behavior, not complete noninterference. Complete-call CBMC and calibrated BINSEC attempts are documented in the shared technical assessment.
 
-## 3. Qualification results
+## 3. Execution environment
+
+The [execution register](../ECC-P/Results/README.md) identifies exact profiles, source identities and corresponding primary artifacts.
+
+## 4. Results by discipline
 
 | QSA-10B native measure | Hosted result |
 |---|---:|
@@ -48,11 +56,11 @@ Each of the two selectors completed 24 native groups and four reference comparis
 
 The shared QSA-10A/B campaign recorded 220 hosted timing screens without a threshold crossing, 18 bounded SMT counterexample queries resolved UNSAT, 14 completed standalone binary helper screens and four bounded CBMC helper/control proof completions. Three corrected BINSEC positive controls completed. The 25 complete-call CBMC obligations reached their resource limits; none of the 60 corrected whole-call binary attempts discharged a complete proof. These shared counts are not additive with QSA-10A. No executable-line, branch, dedicated static-analysis or fuzz coverage is asserted.
 
-## 4. Overall technical assessment
+## 5. Technical assessment
 
 The independent reference correspondence and native generic and explicit interface regression provide positive evidence of the assessed X25519, X448, Ed25519 and Ed448 implementations. The bounded scalar-mask contracts and selected source models supplement that implementation evidence. Complete formal and binary noninterference acceptance, coverage, full design evaluation and upstream dependency acceptance remain open. The evidence does not assert certification or universal leakage resistance.
 
-## 5. Evidence discovery and reproducibility
+## 6. Evidence and reproduction
 
 | Record | Description |
 |---|---|
@@ -65,3 +73,5 @@ The independent reference correspondence and native generic and explicit interfa
 | [SHA-256 manifest](SHA256SUMS) | Repository-present component evidence integrity |
 
 All execution archives are retained with the shared QSA-10A/B campaign. No additional execution is asserted by integration.
+
+[Global integrity manifest](../../SHA256SUMS).

@@ -15,15 +15,25 @@ QSC uses a shared Keccak-f[1600] permutation for SHA-3, SHAKE, cSHAKE and KMAC/K
 
 The archived campaign records 34,558 case executions, 59 named groups per build, 25 timing targets, 25 CBMC targets and 23 BINSEC targets, excluding verification controls where applicable. These counts have distinct units.
 
-## Primary archive and reproduction
+## Qualification summary
 
-The original QSA-01E archive is preserved in its original member layout under `Results/Primary/QSA-01E/`. It contains original campaign ZIPs, raw logs, result records, exact reproduction snapshots, timing traces and binaries. Its complete original SHA-256 manifest has been verified. To preserve GitHub-compatible file sizes, this delivery splits the consolidated archive into its original members without modifying those member contents.
+The corrected hosted campaign completed 10/10 core profiles and 1,357/1,357 named group executions. The original scalar campaign retains 34,558 deterministic case executions. Historical and current measurements retain separate source identities and units.
 
-[Original manifest](Results/Primary/QSA-01E/SHA256SUMS) · [Original claims](Results/Primary/QSA-01E/claims.json) · [Archive index](Results/Primary/QSA-01E/archive-index.json)
+## 1. Technology and implementation
 
-The archive identifies GCC 14.2.0, Linux x86-64 scalar as its accepted scope. The original scalar scope remains accepted within its recorded environment.
+Keccak-f[1600] underlies SHA-3, SHAKE, cSHAKE and KMAC/KMACXOF; individual constructions have distinct framing and reference contracts.
 
-## Current core qualification
+## 2. Test methodology and acceptance criteria
+
+Independent digest, XOF and MAC references, scalar and applicable vector paths, instrumentation, coverage, timing and selected bounded/relational verification.
+
+The four component reports linked above identify construction-specific harnesses, tools, settings and criteria.
+
+## 3. Execution environment
+
+The historical GCC 14.2.0 Linux x86-64 scalar and current Linux GCC/Clang and Windows MSVC campaigns retain separate profiles and coverage denominators.
+
+## 4. Results by discipline
 
 Corrected hosted checkout: [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf). Corrected workflow [50665139699](https://github.com/QRCS-CORP/QSC/actions/runs/50665139699): 10/10 core profiles, all 1,357 named group executions passed (590 release, 590 sanitizer, 177 coverage).
 
@@ -46,8 +56,20 @@ The ten accepted core profiles comprise Linux GCC and Clang x86-64 AVX2/AVX512, 
 
 Historical statistical timing, static analysis and scoped CBMC/BINSEC evidence is retained. Optional hosted GCC unrolled and GCC/Clang ARM-SHA3 configurations were not dispatched; GCC unrolled passed locally. Three Visual Studio configuration audits compiled successfully, but their compiler logs did not establish the advertised accelerated architecture settings. Nine core CMake integration builds passed their registered smoke checks. Native timing and broader formal/binary verification, full branch feasibility disposition and dedicated fuzz qualification remain separate obligations. The qualified configuration and claim scope govern inheritance, not the family name alone.
 
-## Evidence retention and analytical disposition
+## 5. Technical assessment
+
+The core results support the accepted implementation scope while historical scalar evidence retains its original analytical scope. The current analytical disposition and remaining obligations are recorded in the supplemental acceptance register.
+
+## 6. Evidence and reproduction
+
+The original QSA-01E archive is preserved in its original member layout under `Results/Primary/QSA-01E/`. It contains original campaign ZIPs, raw logs, result records, exact reproduction snapshots, timing traces and binaries. Its complete original SHA-256 manifest has been verified. To preserve GitHub-compatible file sizes, this delivery splits the consolidated archive into its original members without modifying those member contents.
+
+[Original manifest](Results/Primary/QSA-01E/SHA256SUMS) · [Original claims](Results/Primary/QSA-01E/claims.json) · [Archive index](Results/Primary/QSA-01E/archive-index.json)
+
+The archive identifies GCC 14.2.0, Linux x86-64 scalar as its accepted scope. The original scalar scope remains accepted within its recorded environment.
 
 [Supplemental evidence and original ZIPs](Results/Supplemental/README.md) · [Archive index](Results/Supplemental/archive-index.json) · [Final acceptance register](Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Supplemental SHA-256 manifest](Results/Supplemental/SHA256SUMS)
 
 All 29 hosted original archives and local evidence are retained, and 207 originally omitted historical Keccak paths are restored against the original legacy SHA-256 identities. Historical exhibits and original manifests are unchanged. The current analytical disposition supersedes pending publication language without rewriting historical tool observations.
+
+[Global integrity manifest](../../SHA256SUMS).

@@ -4,7 +4,11 @@
 
 [Master catalogue](../../README.md) · [Edwards and Montgomery curves](../ECC-Edwards/README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)
 
-## 1. Qualification scope
+## Qualification summary
+
+Prime-field elliptic curves (ECDH and ECDSA): 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held. Evaluated scope: P-256, P-384, P-521; generic and explicit APIs; native, portable and accelerated profiles.
+
+## 1. Technology and implementation
 
 QSC implements elliptic curve Diffie–Hellman key agreement (ECDH) and elliptic curve digital signatures (ECDSA) on the P-256, P-384 and P-521 prime-field curves. The campaign evaluates the native generic selectors and explicit per-curve interfaces for key generation, agreement, signatures and verification, including public-fixture correspondence, state and input validation, and rejection behavior. ECDH contributes a shared secret to a higher-layer key-establishment construction; ECDSA supplies public-key signature authentication. Protocol-level composition and key-management properties are not inferred from primitive testing.
 
@@ -28,7 +32,7 @@ Evaluated production revision: [edaab8bed402a08d1c2716492545553abf59afb0](https:
 
 The implementation architecture exercises native, forced portable and applicable accelerated arithmetic configurations; the [profile matrix](Results/results.json) records compiler flags, preprocessor definitions, platform identity and instrumentation. Field and scalar operations, encodings, memory operations, SHA-2 and random-provider dependencies are relevant to the complete assurance case. Public fixture inputs and messages are distinguished from synthetic secret-processing inputs in the extended analysis.
 
-## 2. Test methodology and configuration
+## 2. Test methodology and acceptance criteria
 
 | Test category | Method and settings |
 |---|---|
@@ -41,7 +45,11 @@ The implementation architecture exercises native, forced portable and applicable
 | Relational binary verification | BINSEC 0.11.3, separately qualified UNISIM x86-64 decoder; selected statically linked proof carriers; bounded observations and strict completion gate. |
 | Integrity | All 43 retained hosted archive digests and 3,070 internal manifest entries independently reconciled. |
 
-## 3. Qualification results
+## 3. Execution environment
+
+The [execution register](Results/README.md) identifies exact profiles, source identities and corresponding primary artifacts.
+
+## 4. Results by discipline
 
 | QSA-10A native measure | Hosted result |
 |---|---:|
@@ -75,11 +83,11 @@ These shared campaign totals are reported once and are not added to the QSA-10B 
 
 No dedicated executable line or branch coverage, static analyzer, or fuzz campaign is recorded for this component. The observed native group coverage does not establish source coverage. See the [coverage register](Results/coverage.json), [applicability](Results/applicability.json) and [dependencies](Results/dependency-map.json).
 
-## 4. Overall technical assessment
+## 5. Technical assessment
 
 The independent reference correspondence, generic and explicit interface regression, and instrumented execution provide positive implementation evidence for the assessed ECDH and ECDSA configurations. The extended campaign establishes scoped model and helper properties and measures timing variation under the recorded conditions. Complete mathematical construction-security proofs, exhaustive semantic and binary constant-time verification, and inherited upstream property acceptance remain separate obligations. No certification or universal leakage-resistance claim is made.
 
-## 5. Evidence discovery and reproducibility
+## 6. Evidence and reproduction
 
 | Record | Description |
 |---|---|
@@ -94,3 +102,5 @@ The independent reference correspondence, generic and explicit interface regress
 | [SHA-256 manifest](SHA256SUMS) | Repository-present component evidence integrity |
 
 The archived primary evidence is retained separately from the compact public catalogue. All quantitative outcomes refer to the pinned execution records; no new cryptographic execution is asserted by publication.
+
+[Global integrity manifest](../../SHA256SUMS).

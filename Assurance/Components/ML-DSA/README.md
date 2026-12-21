@@ -2,15 +2,15 @@
 
 **Campaign QSA-08A | Scoped evidence integrated; final acceptance held**
 
-**QRCS | Publication revision 1.1 (QSA-PUB-02) | Proposed publication; author approval pending**
+**QRCS | Publication revision 1.1 (QSA-PUB-02)**
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)
 
-## 0. Audit-at-a-glance
+## Qualification summary
 
 The evidence supports functional implementation qualification of the tested pure-message ML-DSA interfaces: 29/29 selected workflow jobs completed, 960 native groups and 17,040 native case executions passed, and independent reference correspondence covered 210 distinct applicable public fixtures. The selected polynomial codec timing screens found no timing difference under their decision rule, and bounded source and relational binary checks established narrow codec properties. Release disassembly is retained for semantic review. The remaining acceptance obligations are consolidated in Section 8.
 
-## 1. Technology, qualification scope and claim boundaries
+## 1. Technology and implementation
 
 This campaign evaluates the QSC implementation of ML-DSA-44, ML-DSA-65 and ML-DSA-87, covering pure-message digital signature APIs in deterministic and hedged signing modes. Qualification includes scalar, AVX2, AVX-512-requested and ARM64 build profiles, independent reference comparisons, dynamic and static analysis, timing measurements and bounded formal verification.
 
@@ -18,7 +18,7 @@ Qualified production revision: [20bf169bd9d64af6b904e633bc97cb7674ca31fa](https:
 
 ML-DSA is the module-lattice digital signature algorithm standardized in FIPS 204. It provides message authentication and integrity through key generation, signing and verification; it does not encrypt messages. The parameter sets represent different standardized security profiles and resource costs. The design relies on module-lattice hardness assumptions and SHAKE-based expansion and hashing; implementation qualification is not a new cryptanalytic proof or an independent certification. Deterministic and hedged signing are evaluated through the pure external-message interface with reference-controlled inputs. Production entropy and underlying memory/integer primitives remain inherited obligations. Prehash and internal-mu interfaces are not applicable to the tested API; the campaign is not a general protocol integration or physical side-channel evaluation. See [applicability](Results/applicability.json) and [dependency map](Results/dependency-map.json).
 
-## 2. Test taxonomy and methodology
+## 2. Test methodology and acceptance criteria
 
 | Test category | Method and settings |
 |---|---|
@@ -39,7 +39,7 @@ ML-DSA is the module-lattice digital signature algorithm standardized in FIPS 20
 
 See [campaign configuration](Configurations/campaign.json), [formal configuration](Configurations/formal.json), [native runner](Runners/qualify.py), [vector harness](Harness/mldsa_vectors.c), [reference preparation](References/prepare_vectors.py), [independent reference preparation](Extended/prepare_independent.py), [timing evaluator](Extended/timing.py), [fuzz harness](Extended/public_fixture_fuzz.c) and [performance harness](Extended/performance.c). The campaign configuration is the original planning snapshot; its in-progress status and remaining list must not override the integrated results and applicability registers.
 
-## 3. Exact execution matrix
+## 3. Execution environment
 
 ### 3.1 Native profile summary
 
@@ -186,7 +186,7 @@ Both [fuzz campaigns](Results/Tests/QSA-MLDSA-FUZZ-001.json) passed in their rec
 - [All registered tests](Results/README.md#2-complete-registered-test-matrix): 32 IDs, 1,000 observations; no unexpected failed functional group in the selected records. The analysis workflow selected attempt 2; current retained artifacts include attempt 1 outputs. See the full archive register, not CI success alone, for selection.
 - [Integrity register](Results/artifacts.json): 29 current archives, 2,279 member hashes and 2,228 verified internal manifest entries as recorded; preflight has no internal manifest entries. These are historical verification totals, not a fresh rehash of ZIP bytes.
 
-## 5. Security and engineering analysis
+## 5. Technical assessment
 
 The campaign establishes scoped implementation qualification for the QSC ML-DSA pure-message interfaces across the tested parameter sets, signing modes and execution profiles. Native regression, independent reference correspondence and sanitizer results provide complementary evidence of functional correctness and implementation portability. Static analysis recorded zero warnings in its configured scope.
 
@@ -194,15 +194,25 @@ The synthetic test-harness controls qualified the timing measurement procedure. 
 
 The convergent evidence supports the tested signing and verification behavior and selected representation invariants. The instrumented dilithiumbase.c coverage reached 804 of 851 executable lines, with 47 remaining unexecuted. Section 8 identifies the outstanding acceptance obligations.
 
-## 6. Final assessment
-
 ### Final technical security assessment
 
 ML-DSA is a coherent standardized module-lattice signature construction; the QSC campaign materially supports its implementation correctness for the tested external-message APIs. The reference comparisons, native regression and sanitizer groups support correct operation and rejection semantics within the exercised profiles. The selected timing and bounded/relational verification results provide additional security-engineering evidence at polynomial-codec scope. Exact algorithmic strength is conditional on the standardized parameter assumptions; production deployment additionally depends on appropriate entropy, SHAKE and utility behavior, secure key lifecycle and configuration equivalence. See [claims](Results/claims.json), [applicability](Results/applicability.json) and the [technical assessment](Analysis/README.md).
 
 **Disposition:** scoped implementation qualification evidence integrated; final acceptance held. The evidence supports the stated implementation claims within the recorded configurations and test boundaries.
 
-## 7. Evidence discovery and reproducibility
+### Open obligations
+
+| Publication tracking ID | Affected claim / scope | Present state and closure evidence |
+|---|---|---|
+| PUB-MLDSA-01 | QSA-08A-BINARY; full_interprocedural_semantic | Held; complete reviewed semantic reconciliation of release binaries and relevant dispatch targets, including actual backend identity. |
+| PUB-MLDSA-02 | transitive_dependencies | Held; accept matching SHAKE, utilities and SecureRandom properties, source, configuration and lifecycle conditions. |
+| PUB-MLDSA-03 | QSA-08A-TIMING, QSA-08A-BINSEC; full_service_leakage | Held; complete targeted leakage evaluation at full signing/service scope, beyond the selected codec. |
+| PUB-MLDSA-04 | QSA-08A-FUNCTIONAL; remaining targeted API/lifecycle | Held; establish remaining API/lifecycle obligations with scoped evidence and review. |
+| PUB-MLDSA-05 | Publication and formal acceptance | Author/owner approval pending; reconcile corporate publication and acceptance requirements without changing historical dispositions. |
+
+These publication tracking IDs are explanatory labels, not new registered tests or formal claims.
+
+## 6. Evidence and reproduction
 
 | Record | Purpose |
 |---|---|
@@ -218,14 +228,4 @@ ML-DSA is a coherent standardized module-lattice signature construction; the QSC
 
 The original execution archives are retained under [Results/Archives](Results/Archives/). Follow a claim to its supporting test IDs in results.json; follow each observation's archive/member and provenance to the archive register and member digest. The [worked examples](Results/README.md#5-worked-evidence-navigation) illustrate this for native, timing, CBMC and BINSEC evidence. The [archive table](Results/README.md#4-retained-primary-archives) also identifies extracted execution JSON when available. Reproduce the recorded build via the original workflow and source/assurance revisions; exact command arguments and binary hashes are in the execution JSON rather than a newly invented generic rebuild command.
 
-## 8. Open obligations
-
-| Publication tracking ID | Affected claim / scope | Present state and closure evidence |
-|---|---|---|
-| PUB-MLDSA-01 | QSA-08A-BINARY; full_interprocedural_semantic | Held; complete reviewed semantic reconciliation of release binaries and relevant dispatch targets, including actual backend identity. |
-| PUB-MLDSA-02 | transitive_dependencies | Held; accept matching SHAKE, utilities and SecureRandom properties, source, configuration and lifecycle conditions. |
-| PUB-MLDSA-03 | QSA-08A-TIMING, QSA-08A-BINSEC; full_service_leakage | Held; complete targeted leakage evaluation at full signing/service scope, beyond the selected codec. |
-| PUB-MLDSA-04 | QSA-08A-FUNCTIONAL; remaining targeted API/lifecycle | Held; establish remaining API/lifecycle obligations with scoped evidence and review. |
-| PUB-MLDSA-05 | Publication and formal acceptance | Author/owner approval pending; reconcile corporate publication and acceptance requirements without changing historical dispositions. |
-
-These publication tracking IDs are explanatory labels, not new registered tests or formal claims.
+[Global integrity manifest](../../SHA256SUMS).

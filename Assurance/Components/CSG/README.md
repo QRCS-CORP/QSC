@@ -6,13 +6,29 @@ The scoped implementation executions are complete. Full assurance acceptance rem
 
 [Shared execution and test records](../Entropy/Results/README.md) · [Applicability](../Entropy/Results/applicability.json) · [Claims](../Entropy/Results/claims.json) · [Dependency map](../Entropy/Results/dependency-map.json) · [Assurance catalogue](../../README.md)
 
-## Construction and implementation
+## Qualification summary
+
+Cryptographic Sponge Generator: Scoped implementation qualification complete; transitive acceptance held. Evaluated scope: CSG, XDRBG-256 candidate, SHAKE256.
+
+## 1. Technology and implementation
+
+CSG is a stateful SHAKE256-based generator. Deterministic candidate-profile operation and automatically reseeded operation are distinct qualified interfaces.
 
 [CSG source](https://github.com/QRCS-CORP/QSC/blob/4889ff080750cbbe490b18253040201a38863736/Source/QSC/csg.c) · [API and parameters](https://github.com/QRCS-CORP/QSC/blob/4889ff080750cbbe490b18253040201a38863736/Source/QSC/csg.h)
 
 The deterministic interface implements the current candidate XDRBG-256 SHAKE256 profile. The 64-byte evolving state, distinct operation framing, external seed and optional additional input are evaluated separately from ACP-backed automatic reseeding. The strict initialization accepts 48–64 seed bytes; a 32-byte legacy initialization is tracked as a compatibility profile, not represented as strict candidate conformance. The single-operation output limit is 344 bytes and the additional-input limit is 84 bytes. Instances are caller-owned and not shared across concurrent calls.
 
-## Scoped evidence
+## 2. Test methodology and acceptance criteria
+
+Deterministic independent references, lifecycle and limit checks, selected timing, bounded and relational verification, supplemental state/fault qualification.
+
+The shared execution index distinguishes reference, instrumentation and verification evidence, unavailable providers and controls.
+
+## 3. Execution environment
+
+The shared matrix covers Linux GCC/Clang x86-64, Linux and macOS ARM64, and MSVC Windows x64. Native, sanitizer, timing and verification profiles are distinguished in the [execution register](../Entropy/Results/README.md).
+
+## 4. Results by discipline
 
 | Test | Result |
 |---|---|
@@ -25,16 +41,40 @@ The deterministic interface implements the current candidate XDRBG-256 SHAKE256 
 
 Scalar GCC coverage: 126/136 lines, 88/152 branches, 9/10 functions. GCC analyzer: zero warnings. Release disassembly is retained across the nine core profiles. The timing measurements cover the selected fixed-length generation path with synthetic state values; they do not establish universal constant-time behavior. The bounded contracts establish the stated C-model properties only.
 
-## Reproduction and design scope
+### Supplemental evidence
+
+QSA-CSG-FAULT-001 and QSA-CSG-STATE-001 passed GCC and Clang release and sanitizer builds. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
+
+### Final-gate evidence
+
+Extended API and independent-context concurrency, bounded public-fixture corpus and instrumented fuzzing completed. BINSEC verified QSA-CSG-BINSEC-001 (generation) and QSA-CSG-BINSEC-002 (reseed) with qualified controls under the registered deterministic scalar model. [Final-gate register](../Entropy/Results/final-gate-progress.json). Transitive acceptance remains held.
+
+### Registered native test objectives
+
+| Test identifier | Subject | Evaluated property |
+| --- | --- | --- |
+| QSA-CSG-FUNC-001 | CSG | 36 independent SHAKE256 reference sequences |
+| QSA-CSG-FUNC-002 | CSG | Strict and compatibility profiles, maximum request, chunking and disposal |
+| QSA-CSG-FUNC-003 | CSG | Automatic initialization and prediction-resistance lifecycle |
+
+The [shared execution register](../Entropy/Results/README.md) identifies the original and supplemental outcomes. The original common generator campaign recorded 288 passing group executions, 12 unavailable provider observations and zero failed groups; the counts are shared, not individual component totals.
+
+## 5. Technical assessment
 
 [Harness](Harness/generator_qualification.c) · [Independent reference](References/reference.py) · [Timing harness](Harness/generator_timing.c) · [Timing runner](Runners/timing.py) · [Formal harness](Harness/generator_contract.c) · [Formal configuration](Configurations/formal.json)
 
 The independent Python model uses SHAKE256 and the implementation's documented operation encoding. Reference equivalence is evidence of implementation behavior, not a security proof of the candidate construction. The extended review reconciles the selected candidate construction and records additional state/failure contracts and disposal-leaf machine-code inspection. Full acceptance awaits the remaining API, broader binary and inherited dependency obligations.
 
-## Supplemental evidence
+## 6. Evidence and reproduction
 
-QSA-CSG-FAULT-001 and QSA-CSG-STATE-001 passed GCC and Clang release and sanitizer builds. [Results](../Entropy/Results/supplemental-results.json) · [Performance](../Entropy/Results/performance.json) · [Extended analytical review](../Entropy/Extended-Analysis/README.md).
-
-## Final-gate evidence
-
-Extended API and independent-context concurrency, bounded public-fixture corpus and instrumented fuzzing completed. BINSEC verified QSA-CSG-BINSEC-001 (generation) and QSA-CSG-BINSEC-002 (reseed) with qualified controls under the registered deterministic scalar model. [Final-gate register](../Entropy/Results/final-gate-progress.json). Transitive acceptance remains held.
+| Resource | Content |
+| --- | --- |
+| [Execution evidence](../Entropy/Results/README.md) | Stable test records and runner provenance |
+| [Structured results](../Entropy/Results/results.json) | Machine-readable outcomes |
+| [Claims](../Entropy/Results/claims.json) | Evidence-backed claims |
+| [Coverage](../Entropy/Results/coverage.json) | Measured coverage scope |
+| [Applicability](../Entropy/Results/applicability.json) | Qualified scope and conditions |
+| [Primary evidence](../Entropy/Results/artifacts.json) | Original artifacts and provenance |
+| [Dependencies](../Entropy/Results/dependency-map.json) | Dependency conditions and identity |
+| [Component manifest](SHA256SUMS) | Component integrity |
+| [Global manifest](../../SHA256SUMS) | Assurance integrity |

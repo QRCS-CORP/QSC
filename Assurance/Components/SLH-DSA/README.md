@@ -4,13 +4,17 @@
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)
 
-## 1. Qualification scope
+## Qualification summary
+
+SLH-DSA digital signatures: 29/29 jobs successful; scoped evidence retained. Evaluated scope: SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64.
+
+## 1. Technology and implementation
 
 This campaign evaluates the QSC SHAKE implementation of the six FIPS 205 SLH-DSA parameter sets (128s, 128f, 192s, 192f, 256s and 256f), the QRCS SHAKE-512s extension and four configured compatibility profiles. The standard parameter sets cover the public pure-message and supported prehash interfaces. The extension and compatibility interfaces are assessed separately from FIPS 205 fixture correspondence. Native qualification includes scalar, AVX2, AVX-512 and ARM64 implementations.
 
 Qualified production revision: [0b0971465700d73aa1bc27854e97826b07871cbf](https://github.com/QRCS-CORP/QSC/commit/0b0971465700d73aa1bc27854e97826b07871cbf). The primary records identify their individual assurance revisions; the implementation analysis revision is [05fa459bc58777ac3f7212fb7c73f097aed7ebcd](https://github.com/QRCS-CORP/QSC/commit/05fa459bc58777ac3f7212fb7c73f097aed7ebcd).
 
-## 2. Test methodology and configuration
+## 2. Test methodology and acceptance criteria
 
 | Test category | Method and settings |
 |---|---|
@@ -30,6 +34,8 @@ Qualified production revision: [0b0971465700d73aa1bc27854e97826b07871cbf](https:
 
 See [formal configuration](Configurations/formal.json), [formal profile](Configurations/formal-profile.json), [fixture provenance](Results/fixture-provenance.json) and [publication configuration](Configurations/publication.json).
 
+## 3. Execution environment
+
 ### 2.1 Native execution matrix
 
 | Profile category | Configurations | Profiles | Builds |
@@ -42,7 +48,7 @@ See [formal configuration](Configurations/formal.json), [formal profile](Configu
 
 All 20 profiles exercise the six standard parameter sets. The SHAKE-512s extension is exercised in 15 profiles; each selected compatibility interface is exercised in eight release profiles. The AVX-512 release and AVX2 sanitizer configurations have a reduced ancillary interface matrix.
 
-## 3. Qualification results
+## 4. Results by discipline
 
 | Evidence measure | Recorded result |
 |---|---:|
@@ -131,13 +137,13 @@ The bounded target results comprise 20,199 successful property checks. The relat
 
 Coverage denotes the union of line identities across six instrumented standard parameter-set builds. The [coverage register](Results/coverage.json) retains the individual dependency and harness module observations separately. The eight sanitizer profiles completed 250 named groups and 930 cases with zero reported sanitizer failures. GCC static analysis recorded zero warnings. Instrumented verification mutation campaigns completed 4,000 invocations across scalar and AVX2.
 
-## 4. Overall technical assessment
+## 5. Technical assessment
 
 The source-pinned execution evidence supports scoped implementation qualification of the assessed SLH-DSA SHAKE interfaces, including public fixture correspondence, explicit prehash policy rejection, and native API lifecycle and attached signature groups. Selected bounded address contracts, relational address serialization and keyed-hash timing screens provide additional scoped implementation evidence. The QRCS extension and compatibility interfaces are reported separately from the FIPS 205 fixture results.
 
 Remaining acceptance obligations include complete release binary semantic reconciliation and all-operation leakage analysis, broader API lifecycle and native fault qualification, independent implementation reproduction, and inherited dependency acceptance for matching configurations. The evidence does not assert certification or universal leakage resistance.
 
-## 5. Evidence discovery and reproducibility
+## 6. Evidence and reproduction
 
 | Record | Description |
 |---|---|
@@ -157,3 +163,5 @@ Remaining acceptance obligations include complete release binary semantic reconc
 | [SHA-256 manifest](SHA256SUMS) | Published component integrity checks |
 
 The original execution ZIP archives are retained under `Results/Archives/`. Primary execution evidence remains authoritative for individual settings, provenance and acceptance status. Four solver tool inventory members outside the supplied internal manifests are independently hashed in the archive register.
+
+[Global integrity manifest](../../SHA256SUMS).

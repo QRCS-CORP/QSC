@@ -6,15 +6,27 @@ CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 102
 
 [Source baseline](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407) · [Qualification revision](https://github.com/QRCS-CORP/QSC/commit/790011eb05074eb730762c8672cc06242c7370d7) · [Campaign](https://github.com/QRCS-CORP/QSC/actions/runs/49054036048) · [Job and artifact register](Results/retention-inventory.json)
 
-## Final technical security assessment
+## Qualification summary
 
-The CSX architecture is cryptographically coherent: a reversible ARX mixing core, secret-keyed feed-forward keystream, disjoint derived-key extraction intervals and Encrypt-then-MAC ordering form a well-motivated design. The completed implementation matrix provides strong positive evidence for functional correctness across scalar, AVX2, AVX-512 and ARM64 implementations and both round profiles. The independent reference includes the frozen chained vectors, counter carry, SIMD boundaries and exact in-place agreement. Instrumentation, bounded contracts, timing controls and mathematical checks provide complementary evidence within their evaluated configurations.
+CSX authenticated stream cipher: All 42 intended jobs completed after targeted infrastructure retry; scoped evidence integrated; full formal-design and transitive acceptance held. Evaluated scope: CSX-512; default 20 and extended 40 rounds; scalar, AVX2, AVX-512 and ARM64 profiles.
 
-The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Semantic review](Analysis/SEMANTIC-REVIEW.md).
+## 1. Technology and implementation
 
-The completed qualification supports a positive technical assessment of CSX as a well-engineered authenticated stream-cipher construction. All 22 implementation profiles, selected bounded and relational verification, public-fixture fuzzing and independent-context concurrency completed successfully. The design reconciliation records the conditional security model for the keyed feed-forward function, with the remaining profile-specific and chained-state obligations explicitly held.
+CSX is an authenticated ARX stream construction with separate default and extended round profiles.
 
-## Recorded qualification results
+The qualified round profiles and key/state architecture are described in the introduction.
+
+## 2. Test methodology and acceptance criteria
+
+Frozen chained vectors, independent reference comparisons, native and instrumented execution, timing, selected bounded/relational verification, dynamic tests, performance and mathematical analysis.
+
+Reference agreement, statistical measurements, model-scoped verification and design analysis are separate evidence disciplines.
+
+## 3. Execution environment
+
+The 22 scalar, AVX2, AVX-512 and ARM64 implementation profiles cover both round configurations. Exact platform, runner and source identities remain in the [execution register](Results/README.md).
+
+## 4. Results by discipline
 
 | Discipline | Outcome |
 |---|---|
@@ -32,20 +44,30 @@ The completed qualification supports a positive technical assessment of CSX as a
 
 Counts describe executed profiles and repeated observations, not unique test totals. The target timing results are statistical screens, not general constant-time proofs. The failed performance job does not invalidate the successful AVX-512 implementation qualification.
 
-## Extended analytical evidence
+### Extended analytical evidence
 
 The retained-release inventory reconciles all 22 original binary identities, with 79,816 ELF instruction-byte rows and 334,990 bytes matched across 20 Linux release profiles. The two original MSVC release maps contain the named transform, comparison and erasure symbols. The expanded leaf review covers all 22 original release profiles: 1,276 recognized leaf instruction-byte rows and 4,934 bytes matched, eight distinct comparison implementations and five erasure implementations inspected. The comparison bodies accumulate differences across the full public extent; the erasure bodies retain zero stores. The [per-profile record](Results/Tests/QSA-CSX-BINARY-001.json) distinguishes these scoped findings from a transitive proof.
 
 [Release inventory](Analysis/release-inventory.json) · [Semantic review](Analysis/SEMANTIC-REVIEW.md) · [Design reconciliation](Design/RECONCILIATION.md) · [Primary evidence index](Results/README.md) · [Claim register](Results/claims.json) · [Applicability](Results/applicability.json) · [Coverage](Results/coverage.json) · [Performance](Results/performance.json) · [Integrity manifest](SHA256SUMS)
 
-## Analytical review and reproducibility
+## 5. Technical assessment
+
+### Final technical security assessment
+
+The CSX architecture is cryptographically coherent: a reversible ARX mixing core, secret-keyed feed-forward keystream, disjoint derived-key extraction intervals and Encrypt-then-MAC ordering form a well-motivated design. The completed implementation matrix provides strong positive evidence for functional correctness across scalar, AVX2, AVX-512 and ARM64 implementations and both round profiles. The independent reference includes the frozen chained vectors, counter carry, SIMD boundaries and exact in-place agreement. Instrumentation, bounded contracts, timing controls and mathematical checks provide complementary evidence within their evaluated configurations.
+
+The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Semantic review](Analysis/SEMANTIC-REVIEW.md).
+
+The completed qualification supports a positive technical assessment of CSX as a well-engineered authenticated stream-cipher construction. All 22 implementation profiles, selected bounded and relational verification, public-fixture fuzzing and independent-context concurrency completed successfully. The design reconciliation records the conditional security model for the keyed feed-forward function, with the remaining profile-specific and chained-state obligations explicitly held.
+
+### Acceptance
+
+All planned qualification jobs completed successfully, counting the targeted replacement of the unavailable-CPU performance job. The original failed infrastructure record is retained. Profile-specific quantitative cryptanalysis and the security reduction for the actual keyed feed-forward function and chained authentication remain open; complete interprocedural machine-code semantic assessment is held. The scoped evidence is integrated in the [QSC Assurance catalogue](../../README.md). No production code or prior evidence has been modified.
+
+## 6. Evidence and reproduction
 
 [Extended analytical summary](Extended-Analysis/README.md) · [Leaf-variant evidence](Analysis/leaf-review.json) · [Design argument](Design/RECONCILIATION.md#conditional-construction-security-statement).
 
-## Qualification infrastructure
+### Qualification infrastructure
 
 [Campaign configuration](Configurations/campaign.json) · [Independent reference](References/reference.py) · [Functional runner](Runners/qualify.py) · [Timing](Runners/timing.py) · [CBMC](Configurations/cbmc.json) · [BINSEC](Configurations/binsec.json) · [Fuzz/concurrency](Runners/dynamic.py) · [Performance](Runners/performance.py) · [Mathematical model](Design/Proofs/model.py) · [Original workflow](../../../.github/workflows/assurance-csx.yml)
-
-## Acceptance
-
-All planned qualification jobs completed successfully, counting the targeted replacement of the unavailable-CPU performance job. The original failed infrastructure record is retained. Profile-specific quantitative cryptanalysis and the security reduction for the actual keyed feed-forward function and chained authentication remain open; complete interprocedural machine-code semantic assessment is held. The scoped evidence is integrated in the [QSC Assurance catalogue](../../README.md). No production code or prior evidence has been modified.

@@ -4,13 +4,17 @@
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)
 
-## 1. Qualification scope
+## Qualification summary
+
+FrodoKEM key encapsulation: 18/18 accepted native jobs successful; extended acceptance held. Evaluated scope: FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64.
+
+## 1. Technology and implementation
 
 This campaign evaluates the QSC implementation of FrodoKEM-640-SHAKE, FrodoKEM-976-SHAKE and FrodoKEM-1344-SHAKE, covering parameter-qualified key generation, encapsulation and decapsulation and the compile-time selected generic interfaces. Native release and instrumented execution includes scalar, AVX2, AVX-512 and ARM64 implementations. The assessed configurations use the salted SHAKE variants; AES variants are outside the scope.
 
 Qualified production revision: [0b0971465700d73aa1bc27854e97826b07871cbf](https://github.com/QRCS-CORP/QSC/commit/0b0971465700d73aa1bc27854e97826b07871cbf). Assurance revision: [f295ee0dce36a2c336673f4f4149ae2ef2aee210](https://github.com/QRCS-CORP/QSC/commit/f295ee0dce36a2c336673f4f4149ae2ef2aee210). No production source changes were required for this campaign.
 
-## 2. Test methodology and configuration
+## 2. Test methodology and acceptance criteria
 
 | Test category | Method and settings |
 |---|---|
@@ -23,6 +27,8 @@ Qualified production revision: [0b0971465700d73aa1bc27854e97826b07871cbf](https:
 
 See [native runner](Runners/qualify.py), [functional harness](Harness/functional.c) and [publication configuration](Configurations/publication.json) for machine-readable settings and provenance.
 
+## 3. Execution environment
+
 ### 2.1 Native execution matrix
 
 | Profile category | Configurations | Profiles |
@@ -31,7 +37,7 @@ See [native runner](Runners/qualify.py), [functional harness](Harness/functional
 | Sanitizer | GCC scalar/AVX2/ARM64; Clang scalar/AVX2; MSVC scalar/AVX2; Apple Clang ARM64 | 8 |
 | **Total** | | **18** |
 
-## 3. Qualification results
+## 4. Results by discipline
 
 | Evidence measure | Recorded result |
 |---|---:|
@@ -85,13 +91,13 @@ All eight sanitizer profiles completed the six named functional groups with zero
 
 The recorded CPU seconds are per functional group, not independent operation benchmarks or timing leakage observations.
 
-## 4. Overall technical assessment
+## 5. Technical assessment
 
 The execution evidence supports scoped native functional conformance for all three FrodoKEM-SHAKE parameter sets on the assessed compiler and architecture profiles. Deterministic known-answer correspondence, interface size assertions and the dynamic analysis results establish reproducible implementation evidence for the exercised paths. The production revision and assurance revision are separately identified.
 
 **Remaining acceptance obligations:** independent reference reproduction; static analysis and source coverage; extended API, lifecycle and concurrency qualification; targeted robustness and native fault qualification; timing and bounded formal verification; relational machine-code and interprocedural semantic review; inherited dependency acceptance. These disciplines are not counted as executed in this campaign.
 
-## 5. Evidence discovery and reproducibility
+## 6. Evidence and reproduction
 
 | Record | Description |
 |---|---|
@@ -109,3 +115,5 @@ The execution evidence supports scoped native functional conformance for all thr
 | [SHA-256 manifest](SHA256SUMS) | Published component integrity checks |
 
 Original execution archives remain retained under `Results/Archives/`. Primary evidence records are authoritative for individual execution settings, measurements, provenance and acceptance status.
+
+[Global integrity manifest](../../SHA256SUMS).

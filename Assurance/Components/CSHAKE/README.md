@@ -6,7 +6,11 @@
 
 **Disposition:** Accepted within the qualified scope. **Corrected hosted qualification: 207/207 named group executions passed.**
 
-## 1. Qualification scope
+## Qualification summary
+
+cSHAKE customizable extendable-output functions: Core qualification accepted; historical scalar and current native evidence. Evaluated scope: cSHAKE128, cSHAKE256, cSHAKE512 extension.
+
+## 1. Technology and implementation
 
 cSHAKE128 and cSHAKE256 (SP 800-185); QSC cSHAKE512 extension. Message, function-name and customization-domain reference correspondence, byte-oriented framing, continuation and documented direct-state update. No parallel cSHAKE export is claimed.
 
@@ -18,9 +22,7 @@ Implementation: [sha3.c](https://github.com/QRCS-CORP/QSC/blob/9f152147ba5cec62b
 
 The reference workload establishes functional agreement within the tested input and state contracts. Sanitizer instrumentation records memory and undefined-behaviour observations. CBMC verifies bounded C-model properties for its explicit allocation, length and unwinding model; BINSEC examines relational control flow and memory addresses for its identified executable, entry points and runtime assumptions. Dudect measures timing differences between defined classes under the recorded public conditions. These disciplines establish complementary properties rather than interchangeable proofs.
 
-## 2. Methodology and execution settings
-
-The ten accepted core profiles comprise Linux GCC and Clang x86-64 AVX2/AVX512, Linux Clang x86-64 baseline, Linux GCC and Clang ARM64 NEON, and Windows MSVC x86-64 baseline/AVX2/AVX512. Historical GCC 14.2 scalar evidence is retained. Linux uses ASan/UBSan with leak detection; MSVC uses ASan. GCC native coverage is reported separately by compiled inventory. All ten accepted profiles independently regenerated the 16 historical reference fixtures (160 shared fixture digest verifications). Effective compiler and ISA flags, backend evidence, CPU feature checks, exact binary hashes, sanitizer settings and group IDs are recorded in [the component supplemental register](Results/supplemental-qualification.json). GCC 14.2.0, Clang 18.1.3 and MSVC 19.52.37032 were observed. Release and instrumented executions require all expected groups to pass. Recorded historical timing controls are separate synthetic workloads used to confirm measurement sensitivity.
+## 2. Test methodology and acceptance criteria
 
 ### Historical test methodology and acceptance criteria
 
@@ -60,7 +62,11 @@ Dudect used fixed zero versus deterministic pseudorandom; identical public lengt
 
 GCC 14.2.0 Linux x86-64 scalar is the original accepted configuration. CBMC and BINSEC tool versions and exact command lines are linked from every target record. The shared analyzer disposition is available in the [SHA-3 analysis register](../SHA3/Analysis/README.md).
 
-## 3. Qualification results
+## 3. Execution environment
+
+The ten accepted core profiles comprise Linux GCC and Clang x86-64 AVX2/AVX512, Linux Clang x86-64 baseline, Linux GCC and Clang ARM64 NEON, and Windows MSVC x86-64 baseline/AVX2/AVX512. Historical GCC 14.2 scalar evidence is retained. Linux uses ASan/UBSan with leak detection; MSVC uses ASan. GCC native coverage is reported separately by compiled inventory. All ten accepted profiles independently regenerated the 16 historical reference fixtures (160 shared fixture digest verifications). Effective compiler and ISA flags, backend evidence, CPU feature checks, exact binary hashes, sanitizer settings and group IDs are recorded in [the component supplemental register](Results/supplemental-qualification.json). GCC 14.2.0, Clang 18.1.3 and MSVC 19.52.37032 were observed. Release and instrumented executions require all expected groups to pass. Recorded historical timing controls are separate synthetic workloads used to confirm measurement sensitivity.
+
+## 4. Results by discipline
 
 ### Current core profiles
 
@@ -178,7 +184,7 @@ Repeated profile executions are grouped by stable test ID below. Select any ID f
 |---|---|---:|---|---|
 | [QSC-CSHAKE-BINARY-001](Results/Tests/QSC-CSHAKE-BINARY-001.json) | binary qualification | 1 | extracted_review_pending: 1 | [Runner](https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Common/Runners/gcc_analysis.py) · [Settings](https://github.com/QRCS-CORP/QSC/blob/d82a0d091a590cbea6d91e8deb71ad741ddbef0f/Assurance/Components/CSHAKE/analysis.json) · [binary-qsc_cshake128_compute.log](../Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/binary-qsc_cshake128_compute.log) |
 
-## 4. Technical assessment
+## 5. Technical assessment
 
 Message, function-name and customization-domain reference correspondence, byte-oriented framing, continuation and documented direct-state update. No parallel cSHAKE export is claimed. All 207 expected current named group executions passed; no production implementation test failure or sanitizer diagnostic was observed in the accepted core matrix. Historical scalar timing, bounded and relational evidence supports the evaluated targets under their recorded conditions. The shared state lifecycle has corroborating release-binary/object observations (five linked Linux x64, three MSVC COFF object pairs and two ARM64 relocation checks).
 
@@ -193,7 +199,7 @@ Each row identifies a distinct **shared** compiled sha3.c inventory, not an addi
 
 Optional hosted GCC unrolled and GCC/Clang ARM-SHA3 configurations were not dispatched; GCC unrolled passed locally. Three Visual Studio configuration audits compiled successfully, but their compiler logs did not establish the advertised accelerated architecture settings. Nine core CMake integration builds passed their registered smoke checks. Native timing and broader formal/binary verification, full branch feasibility disposition and dedicated fuzz qualification remain separate obligations. Standard constructions are qualified against their reference contracts; this engineering disposition is not NIST certification, a universal timing claim or an unbounded proof. Dependency inheritance is limited to the exact configuration and claim assumptions.
 
-## 5. Evidence discovery and reproducibility
+## 6. Evidence and reproduction
 
 - [Component test index and all historical records](Results/README.md)
 - [Per-profile/group results, compiler settings and binary identities](Results/supplemental-qualification.json)
@@ -205,3 +211,5 @@ Optional hosted GCC unrolled and GCC/Clang ARM-SHA3 configurations were not disp
 Historical raw outcomes, including original analytical-pending labels, are retained as recorded. The current acceptance register supplies the final scope-specific disposition. No historical raw record was rewritten.
 
 [Return to assurance overview](../../README.md)
+
+[Global integrity manifest](../../SHA256SUMS).
