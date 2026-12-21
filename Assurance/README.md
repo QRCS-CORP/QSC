@@ -212,6 +212,10 @@ The ten accepted core profiles comprise Linux GCC and Clang x86-64 AVX2/AVX512, 
 
 Selected CBMC and BINSEC models are scalar. The functional and timing matrices do not imply that every formal target was verified across every compiler/backend. Individual records retain compiler versions, flags, CPU and architecture information, model settings and controls.
 
+## Library-wide implementation review
+
+The [production source review baseline](Common/Reports/ImplementationReview/README.md) establishes the verified identity of all 181 registered production translation units and reconciles source identities with the qualification catalogue. The [machine-readable source register](Common/Reports/ImplementationReview/source-review-register.json) provides revision-specific traceability.
+
 ## Evidence inheritance and interpretation
 
 The Keccak permutation supports the construction-specific hash, XOF and MAC interfaces. AES HBA uses KMAC or HKDF/HMAC with its own integration contracts. RCS uses cSHAKE for key expansion, KMAC for authentication and integer/memory utilities for state and lifecycle contracts. Twelve inspected RCS and dependency files match the tested RCS baseline, the earlier AES/Keccak baseline and the pre-integration master source. CSX uses the same cSHAKE, KMAC and utility dependency classes. Twelve inspected CSX and dependency source/header blobs match the tested source, the earlier AES/Keccak baseline and the integrated source. Inheritance remains conditional on configuration and claim assumptions; chained authentication and keyed feed-forward security require their own construction analysis. [Dependency records](dependency-map.json) define conditional evidence inheritance. The exact tested implementation, compiler configuration, and relevant binary/model compatibility govern applicability. Current-release source, header and build reconciliation is separate from execution acceptance.
