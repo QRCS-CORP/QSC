@@ -3105,5 +3105,15 @@
     "verified_document_records": 76,
     "verified_test_records": 233,
     "structured_observation_rows": 509
+  },
+  "design_protocol_evidence_reconciliation": {
+    "phase": "documentary_reconciliation",
+    "status": "registered_design_and_protocol_evidence_reconciled",
+    "report": "Common/Reports/DesignProtocolReview/README.md",
+    "register": "Common/Reports/DesignProtocolReview/design-evidence-register.json",
+    "integrity": "Common/Reports/DesignProtocolReview/SHA256SUMS",
+    "verified_distinct_files": 272,
+    "reconciled_claims": 289,
+    "master_dependency_relationships": 88
   }
 }
