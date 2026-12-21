@@ -27,9 +27,24 @@ The recorded historical source revision is [edaab8bed402a08d1c2716492545553abf59
 
 The source identity comparison is specific to those translation units. The execution evidence retains the source, dependency and configuration scope documented in the historical campaign.
 
+## Primary evidence integrity and acceptance
+
+The primary evidence was independently reconciled against its archive register and embedded integrity manifests. Verification covered the complete retained native qualification record.
+
+| Evidence verification measure | Result |
+|---|---:|
+| Original archive SHA-256 matches | 18/18 |
+| Original archive size and CRC checks | 18/18 |
+| Registered archive member SHA-256 matches | 462/462 |
+| Embedded manifest entries verified | 444/444 |
+| Indexed test records reconciled | 8/8 |
+| Indexed passing observations traced to retained artifacts | 432/432 |
+
+All indexed observations record a passing result and match their registered execution run and archive-member reference. The record-level source revision agrees with the historical campaign source identity for all eight registered test records.
+
 ## Technical assessment
 
-The recorded functional and sanitizer-instrumented executions establish the observed native implementation behavior across the 18 successful qualification configurations. This reconciliation accepts the historical execution record and its documented scope as the basis for the remaining component qualification process. It does not alter the implementation or commission new executions.
+The recorded functional and sanitizer-instrumented executions establish the observed native implementation behavior across the 18 successful qualification configurations. The verified primary archives, execution observations and source identifiers establish an internally consistent native functional qualification record. The native evidence reconciliation is complete. Broader component qualification retains its separately defined analytical scope.
 
 ## Supporting evidence
 
