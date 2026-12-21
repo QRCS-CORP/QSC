@@ -3086,5 +3086,14 @@
     "integrity": "Common/Reports/HQCNativeQualification/SHA256SUMS",
     "run_id": 49961472169,
     "successful_jobs": 18
+  },
+  "implementation_review": {
+    "phase": "source_baseline_and_initial_review",
+    "status": "phase_1_complete",
+    "report": "Common/Reports/ImplementationReview/README.md",
+    "register": "Common/Reports/ImplementationReview/source-review-register.json",
+    "integrity": "Common/Reports/ImplementationReview/SHA256SUMS",
+    "source_units_verified": 181,
+    "reconciled_qualification_source_units": 158
   }
 }
