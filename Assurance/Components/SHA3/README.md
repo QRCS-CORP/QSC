@@ -36,7 +36,7 @@ The reference workload establishes functional agreement within the tested input 
 | CBMC | Bounded C-model properties, exact allocated buffers, arbitrary fixture bytes, public lengths and explicit unwinding obligations; positive and negative controls. |
 | BINSEC | Relational verification over named binary entries and recorded initialized runtime model; exact binary hashes, scripts and logs retained. |
 | Binary review | Compiled-code inventories and disassembly; extraction and semantic review are separate. |
-| Fuzzing | Applicable bounded instrumented targets; report actual completed runs and duration, not merely requested count. |
+| Fuzzing | Applicable bounded instrumented targets; Record completed runs and actual duration. |
 
 ### Historical quantified results and recorded verification settings
 
