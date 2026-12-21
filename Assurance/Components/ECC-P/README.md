@@ -85,7 +85,7 @@ No dedicated executable line or branch coverage, static analyzer, or fuzz campai
 
 ## 5. Technical assessment
 
-The independent reference correspondence, generic and explicit interface regression, and instrumented execution provide positive implementation evidence for the assessed ECDH and ECDSA configurations. The extended campaign establishes scoped model and helper properties and measures timing variation under the recorded conditions. Complete mathematical construction-security proofs, exhaustive semantic and binary constant-time verification, and inherited upstream property acceptance remain separate obligations. No certification or universal leakage-resistance claim is made.
+The independent reference correspondence, generic and explicit interface regression, and instrumented execution provide positive implementation evidence for the assessed ECDH and ECDSA configurations. The extended campaign establishes scoped model and helper properties and measures timing variation under the recorded conditions. Complete mathematical construction-security proofs, exhaustive semantic and binary constant-time verification, and inherited upstream property acceptance remain separate obligations.
 
 ## 6. Evidence and reproduction
 
