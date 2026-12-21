@@ -192,7 +192,7 @@ The campaign establishes scoped implementation qualification for the QSC ML-DSA 
 
 The synthetic test-harness controls qualified the timing measurement procedure. Both production eta codec targets satisfied the timing-screen acceptance criteria. Bounded CBMC contracts and BINSEC relational verification provide complementary evidence for the selected polynomial codec properties.
 
-The convergent evidence supports the tested signing and verification behavior and selected representation invariants. The instrumented dilithiumbase.c coverage reached 804 of 851 executable lines, with 47 remaining unexecuted. Section 8 identifies the outstanding acceptance obligations.
+The convergent evidence supports the tested signing and verification behavior and selected representation invariants. The instrumented dilithiumbase.c coverage reached 804 of 851 executable lines, with 47 remaining unexecuted. The [open obligations](#open-obligations) subsection identifies the remaining analytical acceptance criteria.
 
 ### Final technical security assessment
 
