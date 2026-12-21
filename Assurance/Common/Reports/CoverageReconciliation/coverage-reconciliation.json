@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "subject": "QSC",
+  "discipline": "production_code_coverage_accounting",
+  "campaign": "QSA-C03",
+  "repository": "QRCS-CORP/QSC",
+  "catalogue_snapshot": {
+    "path": "Assurance/index.json",
+    "repository_commit": "bbcca1c2568d166e21cb9c7408a47d93ea81aea7",
+    "git_blob_sha": "41e0a50cc6b661b1e3ab81206e52e5859f5b714b"
+  },
+  "accounting": {
+    "catalogue_entries": 33,
+    "catalogue_entries_with_coverage_references": 32,
+    "distinct_registered_coverage_records": 23,
+    "reconciled_coverage_records": 23,
+    "shared_reference_groups": 5,
+    "predecessor_records_compared": 6,
+    "predecessor_records_matched": 6,
+    "summary_accounting_entries": 44
+  },
+  "record_provenance": [
+    {
+      "path": "Assurance/Components/AES/Results/coverage.json",
+      "git_blob_sha": "cac555433d1099d45ae895e517f84274ffd93b30"
+    },
+    {
+      "path": "Assurance/Components/SHA3/Results/coverage.json",
+      "git_blob_sha": "b7dfdbe2fd977ed4ea76d26971bdb235f262bd40"
+    },
+    {
+      "path": "Assurance/Components/SHAKE/Results/coverage.json",
+      "git_blob_sha": "7438f4630cf1b4ed0c039be685c4c1ac577336b5"
+    },
+    {
+      "path": "Assurance/Components/CSHAKE/Results/coverage.json",
+      "git_blob_sha": "7e9bdbd19a408572173326929a98e5afe716f23e"
+    },
+    {
+      "path": "Assurance/Components/KMAC/Results/coverage.json",
+      "git_blob_sha": "1cf1cc618210fb021d9632ef5ed00e4bf32cfa2d"
+    },
+    {
+      "path": "Assurance/Components/RCS/Results/coverage.json",
+      "git_blob_sha": "0bf21635000b62d57df144105cd75493c0291bee"
+    },
+    {
+      "path": "Assurance/Components/CSX/Results/coverage.json",
+      "git_blob_sha": "a95138963a0bbe76dcd218aeba6a723fa923dc6b"
+    },
+    {
+      "path": "Assurance/Components/SHA2/Results/coverage.json",
+      "git_blob_sha": "c8102a55b3a23f63a918a68f928c16b606be0fab"
+    },
+    {
+      "path": "Assurance/Components/Entropy/Results/coverage.json",
+      "git_blob_sha": "280a9e087b047d3cf7d6410193f98642666400be"
+    },
+    {
+      "path": "Assurance/Components/ChaCha/Results/coverage.json",
+      "git_blob_sha": "bc0151162ecde33d2ab83237e7900f5628d121ef"
+    },
+    {
+      "path": "Assurance/Components/SCB/Results/coverage.json",
+      "git_blob_sha": "65a2c6198d159f94c9ed96a785585400a066da90"
+    },
+    {
+      "path": "Assurance/Components/QMAC/Results/coverage.json",
+      "git_blob_sha": "08bfe3ab958f2faba75d07b6e5e13f5c8673da6b"
+    },
+    {
+      "path": "Assurance/Components/Utilities/Results/coverage.json",
+      "git_blob_sha": "405cc7a55b0bd069a2cca48e87e9ac18322ef3c4"
+    },
+    {
+      "path": "Assurance/Components/SystemUtilities/Results/coverage.json",
+      "git_blob_sha": "33be2f3dec8f977f1cb1bd8bd9ea8677fb66c4f3"
+    },
+    {
+      "path": "Assurance/Components/Threading/Results/coverage.json",
+      "git_blob_sha": "09194e05750c322e233cb74cd880c6b516a1aa0e"
+    },
+    {
+      "path": "Assurance/Components/Networking/Results/coverage.json",
+      "git_blob_sha": "0a7130d6fce57b6b4d7e86627b736a42d23466a1"
+    },
+    {
+      "path": "Assurance/Components/HardwareProviders/Results/coverage.json",
+      "git_blob_sha": "302d67cd286e7f38c9a2b6bb019e700a73c1dd4f"
+    },
+    {
+      "path": "Assurance/Components/ML-KEM/Results/coverage.json",
+      "git_blob_sha": "5b5698fd9c77cf1099c21536ccd8c068d9e9b397"
+    },
+    {
+      "path": "Assurance/Components/ML-DSA/Results/coverage.json",
+      "git_blob_sha": "3d018ed03298a6307d43a4d33631eab84c0a22d2"
+    },
+    {
+      "path": "Assurance/Components/SLH-DSA/Results/coverage.json",
+      "git_blob_sha": "14ed8a4ffa0dd238f321e38ecb9eb9587da1b732"
+    },
+    {
+      "path": "Assurance/Components/ECC-P/Results/coverage.json",
+      "git_blob_sha": "37608578aae441012a402e0903c87ff24102bd85"
+    },
+    {
+      "path": "Assurance/Components/X509/Results/coverage.json",
+      "git_blob_sha": "e78fcae26ade89fc92cc3247e7bdb6677028adc8"
+    },
+    {
+      "path": "Assurance/Components/TLS13/Results/coverage.json",
+      "git_blob_sha": "e86e8c34ea8e844d743e0be251917d3dbafd66c2"
+    }
+  ],
+  "methodology": "Reconcile distinct catalogue references, preserve separate configuration denominators and existing campaign measurement scopes, and count shared references once. Detailed figures are maintained in the source campaign records.",
+  "disposition": "Catalogue-reference reconciliation complete",
+  "production_wide_union": null,
+  "new_qualification_executions": 0
+}
