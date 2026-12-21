@@ -58,7 +58,7 @@ The shared QSA-10A/B campaign recorded 220 hosted timing screens without a thres
 
 ## 5. Technical assessment
 
-The independent reference correspondence and native generic and explicit interface regression provide positive evidence of the assessed X25519, X448, Ed25519 and Ed448 implementations. The bounded scalar-mask contracts and selected source models supplement that implementation evidence. Complete formal and binary noninterference acceptance, coverage, full design evaluation and upstream dependency acceptance remain open. The evidence does not assert certification or universal leakage resistance.
+Independent reference comparisons and native regression establish the recorded functional correspondence of X25519, X448, Ed25519 and Ed448 through the evaluated generic and explicit interfaces. Bounded scalar-mask contracts and selected source models establish the documented analytical properties. The qualification register retains the outstanding formal and binary noninterference, coverage, design evaluation and upstream dependency acceptance obligations.
 
 ## 6. Evidence and reproduction
 
