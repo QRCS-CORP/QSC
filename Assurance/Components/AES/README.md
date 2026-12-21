@@ -157,7 +157,7 @@ The current functional campaign establishes consistent execution of the register
 
 These independent verification disciplines support the implementation assessment through functional agreement, dynamic instrumentation, statistical measurement and formal checks of defined properties. The standardized AES modes and the separately referenced HBA and CTR-LE contracts retain their respective design bases; implementation qualification evaluates their registered software contracts.
 
-The current automated execution is accepted. Comprehensive release-binary semantic review, historical evidence reconciliation and current-release dependency applicability remain analytical obligations documented in the [technical assessment](Analysis/README.md). Shared dependency acceptance is tracked in the [dependency register](../../dependency-map.json).
+The current automated qualification campaign is accepted for its recorded scope. Current analyzer results and the retained supplemental solver evidence establish the recorded execution dispositions; the [technical assessment](Analysis/README.md) separates historical archival reconciliation from release-level analytical acceptance. The applicable dependency assessment is tracked in the [dependency register](../../dependency-map.json).
 
 ## 6. Evidence and reproduction
 
