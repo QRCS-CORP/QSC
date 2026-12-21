@@ -1,0 +1,1133 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-C05",
+  "phase": "01",
+  "subject": "QSC production implementation review",
+  "repository": "QRCS-CORP/QSC",
+  "reviewed_commit": "699e92112e61913847b187f45c3689c5851b5c40",
+  "scope": "181 production C translation units enumerated by QSA-C01",
+  "methodology": {
+    "identity": "Retrieve each inventory path at the pinned commit; independently reconstruct Git blob SHA-1 from the UTF-8 source bytes and compare to the returned blob identifier.",
+    "structural": "Inspect leading notice patterns, lexical documentation markers, conditional compilation markers and indentation characteristics. Indicators support review and are not independent conformance or security findings.",
+    "provenance": "Compare registered production translation-unit blob identities with the catalogue qualification source revisions; reconcile the differing historical reference with the documented current supplemental qualification revision.",
+    "representative_contract_review": "Direct implementation and header inspection of selected allocation/deallocation and 32-bit endian conversion contracts."
+  },
+  "results": {
+    "inventory_units": 181,
+    "retrieved_units": 181,
+    "independently_verified_blob_units": 181,
+    "source_bytes": 10125116,
+    "physical_source_lines": 204005,
+    "leading_qrcs_notice_units": 46,
+    "leading_upstream_notice_units": 2,
+    "leading_template_or_documentation_comment_units": 16,
+    "units_without_leading_block_comment": 117,
+    "doxygen_marker_count": 1373,
+    "conditional_compilation_directive_count": 3442,
+    "source_provenance": {
+      "catalogue_revision_matches": 157,
+      "supplemental_revision_match": 1,
+      "total_reconciled": 158,
+      "units_without_single_catalogue_qualification_reference": 23
+    },
+    "representative_contracts_reviewed": 6,
+    "implementation_and_header_pairs_reviewed": 2
+  },
+  "review_disposition": {
+    "source_provenance_reconciliation": "completed for recorded applicable references",
+    "implementation_review": "first-stage structural and representative contract review",
+    "new_security_findings_accepted": 0,
+    "security_severity_assignments": 0,
+    "new_test_executions": 0,
+    "production_edits": 0,
+    "full_source_security_acceptance": "not established by this stage"
+  },
+  "source_inventory": [
+    {
+      "path": "Source/QSC/acp.c",
+      "git_blob_sha": "b11f176a3e0d668647bb947cc21c2b00c9204b79",
+      "byte_count": 6064,
+      "physical_lines": 246
+    },
+    {
+      "path": "Source/QSC/aes.c",
+      "git_blob_sha": "5fb63da07d6369f0a9bbf5b80d242cbdcbc57bf4",
+      "byte_count": 143690,
+      "physical_lines": 5304
+    },
+    {
+      "path": "Source/QSC/arrayutils.c",
+      "git_blob_sha": "ce4bfe55344e5c432a9a67ab6272f1d9233ba51c",
+      "byte_count": 10176,
+      "physical_lines": 556
+    },
+    {
+      "path": "Source/QSC/asn1.c",
+      "git_blob_sha": "7f3af7b43802781cf7631ed603c2b6d2a1990934",
+      "byte_count": 38966,
+      "physical_lines": 1417
+    },
+    {
+      "path": "Source/QSC/async.c",
+      "git_blob_sha": "a1384a960320d2e921cd1b26ce0beb9c664677dc",
+      "byte_count": 20940,
+      "physical_lines": 988
+    },
+    {
+      "path": "Source/QSC/chacha.c",
+      "git_blob_sha": "34b7236cdf44aeb30cb82a111a602443999b5d30",
+      "byte_count": 43066,
+      "physical_lines": 1414
+    },
+    {
+      "path": "Source/QSC/cjp.c",
+      "git_blob_sha": "ceeeceadcd79d862a11122b4be97302730cb8f6b",
+      "byte_count": 17718,
+      "physical_lines": 678
+    },
+    {
+      "path": "Source/QSC/collection.c",
+      "git_blob_sha": "3bab9ab2f656d7dc815fe8839fe7e9d4d8d8e4b6",
+      "byte_count": 20466,
+      "physical_lines": 916
+    },
+    {
+      "path": "Source/QSC/consoleutils.c",
+      "git_blob_sha": "e8b35f1e9d2ad3cdaddb09f551bf30d36f482efd",
+      "byte_count": 13373,
+      "physical_lines": 735
+    },
+    {
+      "path": "Source/QSC/cpuidex.c",
+      "git_blob_sha": "0e55218d074038b4116ed79612e4007af59657d4",
+      "byte_count": 31816,
+      "physical_lines": 1316
+    },
+    {
+      "path": "Source/QSC/csg.c",
+      "git_blob_sha": "c875f6f289590c84409e3e035e25b230ff52facd",
+      "byte_count": 7528,
+      "physical_lines": 304
+    },
+    {
+      "path": "Source/QSC/csp.c",
+      "git_blob_sha": "51e7f5edab76885405b2ad0b630cde1b63ceb734",
+      "byte_count": 3370,
+      "physical_lines": 206
+    },
+    {
+      "path": "Source/QSC/csx.c",
+      "git_blob_sha": "a8870d938ddb6aecee004f94838fc0787d648f57",
+      "byte_count": 38106,
+      "physical_lines": 1248
+    },
+    {
+      "path": "Source/QSC/dilithium.c",
+      "git_blob_sha": "02418586dbf45f8f0262a74fa860a19934b8857a",
+      "byte_count": 4103,
+      "physical_lines": 147
+    },
+    {
+      "path": "Source/QSC/dilithium44.c",
+      "git_blob_sha": "57ff8052f0510ccd6c42e68cb58345567ffafa5b",
+      "byte_count": 3014,
+      "physical_lines": 61
+    },
+    {
+      "path": "Source/QSC/dilithium65.c",
+      "git_blob_sha": "39d498cc3827f7e6f8782226bd395ed31a19a90d",
+      "byte_count": 3014,
+      "physical_lines": 61
+    },
+    {
+      "path": "Source/QSC/dilithium87.c",
+      "git_blob_sha": "5e8fa665f0187676d91a5e39dac90030981aedcd",
+      "byte_count": 3014,
+      "physical_lines": 61
+    },
+    {
+      "path": "Source/QSC/dilithiumbase_avx2.c",
+      "git_blob_sha": "75940cb6607f61b6196362b325502c053ffe07bf",
+      "byte_count": 98719,
+      "physical_lines": 2421
+    },
+    {
+      "path": "Source/QSC/dilithiumbase.c",
+      "git_blob_sha": "be00588f439f3c6327fe54f8ba1219a35e1e85e7",
+      "byte_count": 67771,
+      "physical_lines": 2092
+    },
+    {
+      "path": "Source/QSC/donna128.c",
+      "git_blob_sha": "2266525e136e59ec3bf5b0a5c6615fc89a0fc2bd",
+      "byte_count": 3527,
+      "physical_lines": 203
+    },
+    {
+      "path": "Source/QSC/ecdh.c",
+      "git_blob_sha": "eca338a3c365945417d1b474bf5f690d920a92ce",
+      "byte_count": 2916,
+      "physical_lines": 116
+    },
+    {
+      "path": "Source/QSC/ecdhp256.c",
+      "git_blob_sha": "594481d60f7e346c8ce3aa776fd6c9b6176848f1",
+      "byte_count": 98043,
+      "physical_lines": 3223
+    },
+    {
+      "path": "Source/QSC/ecdhp384.c",
+      "git_blob_sha": "f70bd3a1c595603e39ffa60a1c81ccc3c89ba8be",
+      "byte_count": 945773,
+      "physical_lines": 4036
+    },
+    {
+      "path": "Source/QSC/ecdhp521.c",
+      "git_blob_sha": "b103c386971207b7633cab1507fe4c00ead6e371",
+      "byte_count": 1799200,
+      "physical_lines": 5123
+    },
+    {
+      "path": "Source/QSC/ecdsa.c",
+      "git_blob_sha": "4ef88b14619022a2ebb26e37e42c81d293bb7882",
+      "byte_count": 6118,
+      "physical_lines": 220
+    },
+    {
+      "path": "Source/QSC/ecdsap256.c",
+      "git_blob_sha": "64d6505c77a8aaabe4eeb125c94b1cc8f1509e4c",
+      "byte_count": 526038,
+      "physical_lines": 9307
+    },
+    {
+      "path": "Source/QSC/ecdsap384.c",
+      "git_blob_sha": "67b900e959e9932cfad0204b1a1c3dd1403d2ef2",
+      "byte_count": 1020295,
+      "physical_lines": 5184
+    },
+    {
+      "path": "Source/QSC/ecdsap521.c",
+      "git_blob_sha": "c89be2f401060959559de8f169642a7ee0b21fe0",
+      "byte_count": 99919,
+      "physical_lines": 3590
+    },
+    {
+      "path": "Source/QSC/ed25519.c",
+      "git_blob_sha": "8eb44908ac203d807718616b09b16bad32510f2e",
+      "byte_count": 290536,
+      "physical_lines": 8539
+    },
+    {
+      "path": "Source/QSC/ed448.c",
+      "git_blob_sha": "ec9e04cbe42d6042ef07bf1846dc5f288747d1f8",
+      "byte_count": 326316,
+      "physical_lines": 1845
+    },
+    {
+      "path": "Source/QSC/eddh.c",
+      "git_blob_sha": "eceb8aac473127b7048465d8eaf72fc9c4333df9",
+      "byte_count": 2580,
+      "physical_lines": 108
+    },
+    {
+      "path": "Source/QSC/eddh25519.c",
+      "git_blob_sha": "0f02a9670fef0065cc4e86d9a3ea4903a687df0f",
+      "byte_count": 3552,
+      "physical_lines": 174
+    },
+    {
+      "path": "Source/QSC/eddh448.c",
+      "git_blob_sha": "88864b96e305ebeed9ebe4c586b20bafb2d32044",
+      "byte_count": 26311,
+      "physical_lines": 1075
+    },
+    {
+      "path": "Source/QSC/eddsa.c",
+      "git_blob_sha": "6ac639282bcd22a2234fde85198bb528e319d0b3",
+      "byte_count": 2012,
+      "physical_lines": 71
+    },
+    {
+      "path": "Source/QSC/eddsa25519.c",
+      "git_blob_sha": "a5befe7c16af84c675c7b53a9215d631240975f2",
+      "byte_count": 9027,
+      "physical_lines": 301
+    },
+    {
+      "path": "Source/QSC/eddsa448.c",
+      "git_blob_sha": "324a686ab70886f448e8d29849da052d1cb471ff",
+      "byte_count": 11929,
+      "physical_lines": 369
+    },
+    {
+      "path": "Source/QSC/encoding.c",
+      "git_blob_sha": "1bd3596c96700d84618a2d9f5a5fd643c8a8ba27",
+      "byte_count": 76929,
+      "physical_lines": 2720
+    },
+    {
+      "path": "Source/QSC/etr.c",
+      "git_blob_sha": "001b6015d397325381d978bede89403e8e69c6cc",
+      "byte_count": 3473,
+      "physical_lines": 143
+    },
+    {
+      "path": "Source/QSC/event.c",
+      "git_blob_sha": "179e6218ce42fa9aa0f600f893c5e7382c244510",
+      "byte_count": 5845,
+      "physical_lines": 252
+    },
+    {
+      "path": "Source/QSC/falcon.c",
+      "git_blob_sha": "3c691d34f4c3926bc8487a08e0d43a4328d22741",
+      "byte_count": 6331,
+      "physical_lines": 178
+    },
+    {
+      "path": "Source/QSC/falconbase_avx2.c",
+      "git_blob_sha": "86cbfb89dd0ebc2fbd19435b82b2668d896b0ad9",
+      "byte_count": 329094,
+      "physical_lines": 10011
+    },
+    {
+      "path": "Source/QSC/falconbase.c",
+      "git_blob_sha": "38efa78111ead54eab9da1141842be8cfd73b70f",
+      "byte_count": 309763,
+      "physical_lines": 9805
+    },
+    {
+      "path": "Source/QSC/fileutils.c",
+      "git_blob_sha": "86a1ae12319032fee9f61da475257ea7ebbfec58",
+      "byte_count": 31889,
+      "physical_lines": 1589
+    },
+    {
+      "path": "Source/QSC/folderutils.c",
+      "git_blob_sha": "e46f2e9f0c4581a4ef38013e4ea2601846e40cc2",
+      "byte_count": 13360,
+      "physical_lines": 567
+    },
+    {
+      "path": "Source/QSC/frodo.c",
+      "git_blob_sha": "8445b16fd331bc324a952e77794c84fa5df5c902",
+      "byte_count": 32827,
+      "physical_lines": 945
+    },
+    {
+      "path": "Source/QSC/frodobase_avx2.c",
+      "git_blob_sha": "70f96ffcaf18f1df5759084e723149b5fff0389a",
+      "byte_count": 7048,
+      "physical_lines": 211
+    },
+    {
+      "path": "Source/QSC/frodobase_avx512.c",
+      "git_blob_sha": "847ab08153474c03fd2d16d30bac184a31054551",
+      "byte_count": 15393,
+      "physical_lines": 361
+    },
+    {
+      "path": "Source/QSC/frodobase_neon.c",
+      "git_blob_sha": "1339a99a43f0eae5cf8ebab41cabd9e1d272758f",
+      "byte_count": 6619,
+      "physical_lines": 217
+    },
+    {
+      "path": "Source/QSC/hcg.c",
+      "git_blob_sha": "c930bd04cd73368f1904a177a5449b8d40fcd5db",
+      "byte_count": 8447,
+      "physical_lines": 340
+    },
+    {
+      "path": "Source/QSC/hqc.c",
+      "git_blob_sha": "f9539f027ff96bb1b32d100a81a46a8d89933bc0",
+      "byte_count": 2709,
+      "physical_lines": 99
+    },
+    {
+      "path": "Source/QSC/hqc1.c",
+      "git_blob_sha": "0b2d69dc4a95ad4a6556cc1baafdcb9a9fabaaaa",
+      "byte_count": 6212,
+      "physical_lines": 169
+    },
+    {
+      "path": "Source/QSC/hqc3.c",
+      "git_blob_sha": "f68287918ba9c80723108caf344c28f7d0354bb9",
+      "byte_count": 6212,
+      "physical_lines": 169
+    },
+    {
+      "path": "Source/QSC/hqc5.c",
+      "git_blob_sha": "6cd827fc7ee926ccdf98efe7a53d56715c3d46c3",
+      "byte_count": 6211,
+      "physical_lines": 169
+    },
+    {
+      "path": "Source/QSC/hqcbase_avx2.c",
+      "git_blob_sha": "530dd1d38373ecec5fbd6dbbd5c0384449281924",
+      "byte_count": 112167,
+      "physical_lines": 2746
+    },
+    {
+      "path": "Source/QSC/hqcbase.c",
+      "git_blob_sha": "cf5f40e8cc78611261b4cfac9c95126f08b8e9c9",
+      "byte_count": 108672,
+      "physical_lines": 2606
+    },
+    {
+      "path": "Source/QSC/hwatecc.c",
+      "git_blob_sha": "8be8e1fd847ff22062efb8153ce9e16b5f63a0bf",
+      "byte_count": 13363,
+      "physical_lines": 467
+    },
+    {
+      "path": "Source/QSC/hwncrypt.c",
+      "git_blob_sha": "1d4502c6cf9de8ae37a302b8f3e7a594e5a09ba9",
+      "byte_count": 20626,
+      "physical_lines": 733
+    },
+    {
+      "path": "Source/QSC/hwncrypttls.c",
+      "git_blob_sha": "13b94a78c26d7a3ba4a2668be88c19183a06ff11",
+      "byte_count": 14361,
+      "physical_lines": 517
+    },
+    {
+      "path": "Source/QSC/hwpkcs11tls.c",
+      "git_blob_sha": "a548ed1ac7a22321ee9593605c5be0b0675713ed",
+      "byte_count": 13655,
+      "physical_lines": 499
+    },
+    {
+      "path": "Source/QSC/hwplatform.c",
+      "git_blob_sha": "22747faaa96996c3bc8de786c04dbabf07f0e5b9",
+      "byte_count": 18805,
+      "physical_lines": 672
+    },
+    {
+      "path": "Source/QSC/hwprovider.c",
+      "git_blob_sha": "9eb9c6f33c21ea64c3e5cd68a6293a735a93a7ef",
+      "byte_count": 16126,
+      "physical_lines": 581
+    },
+    {
+      "path": "Source/QSC/hwpsa.c",
+      "git_blob_sha": "11f4a91c8002d1d12782679aea7f1db66b178514",
+      "byte_count": 21172,
+      "physical_lines": 749
+    },
+    {
+      "path": "Source/QSC/hwpsanative.c",
+      "git_blob_sha": "d1162eca105960df7a0fad72e926d1ebd8471130",
+      "byte_count": 14764,
+      "physical_lines": 476
+    },
+    {
+      "path": "Source/QSC/hwse050.c",
+      "git_blob_sha": "1db1678cb6f53ce79d2cef4a0d3fd9bcdcbd8f3f",
+      "byte_count": 3878,
+      "physical_lines": 150
+    },
+    {
+      "path": "Source/QSC/hwtpm.c",
+      "git_blob_sha": "56c558a1935a4a29f463229c5a4c1dbd8724679d",
+      "byte_count": 23186,
+      "physical_lines": 776
+    },
+    {
+      "path": "Source/QSC/hwtpmquote.c",
+      "git_blob_sha": "6776cb8570da3608af5fd87add83120eb3e98701",
+      "byte_count": 9991,
+      "physical_lines": 343
+    },
+    {
+      "path": "Source/QSC/intutils.c",
+      "git_blob_sha": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+      "byte_count": 18654,
+      "physical_lines": 858
+    },
+    {
+      "path": "Source/QSC/ipinfo.c",
+      "git_blob_sha": "21f6b19b5c499ad144ff5300d1904e7029dcad12",
+      "byte_count": 19148,
+      "physical_lines": 943
+    },
+    {
+      "path": "Source/QSC/kyber.c",
+      "git_blob_sha": "ce9f1ceb6c7c030f24179da22a40889dbc684559",
+      "byte_count": 4167,
+      "physical_lines": 169
+    },
+    {
+      "path": "Source/QSC/kyber1024.c",
+      "git_blob_sha": "ea133651955bafa42803d2cf28f70d59e9a0dfe4",
+      "byte_count": 1078,
+      "physical_lines": 29
+    },
+    {
+      "path": "Source/QSC/kyber1280.c",
+      "git_blob_sha": "16174e712eacbb6c231fe8b50e8452099c05d1cb",
+      "byte_count": 1078,
+      "physical_lines": 29
+    },
+    {
+      "path": "Source/QSC/kyber512.c",
+      "git_blob_sha": "23b29698dcecd15c26b9edf2392bb00b4d866b9c",
+      "byte_count": 1071,
+      "physical_lines": 29
+    },
+    {
+      "path": "Source/QSC/kyber768.c",
+      "git_blob_sha": "8c1a771d048b96ebfe49585429e11eb575d8832c",
+      "byte_count": 1071,
+      "physical_lines": 29
+    },
+    {
+      "path": "Source/QSC/kyberbase_avx2.c",
+      "git_blob_sha": "e944d4d3bdefe1fdc2b38ee07d890708439e1b70",
+      "byte_count": 67583,
+      "physical_lines": 1801
+    },
+    {
+      "path": "Source/QSC/kyberbase.c",
+      "git_blob_sha": "899eb65ce301f4aec46cfc5fd3e4b29709741210",
+      "byte_count": 38794,
+      "physical_lines": 1225
+    },
+    {
+      "path": "Source/QSC/list.c",
+      "git_blob_sha": "e7c5686f36421d0b266a7b5f9591e73c0fd29c2c",
+      "byte_count": 15528,
+      "physical_lines": 790
+    },
+    {
+      "path": "Source/QSC/mceliece_460896.c",
+      "git_blob_sha": "3b1fc3e5a1c0c145cb385955860a60f2d9d37af6",
+      "byte_count": 3262,
+      "physical_lines": 103
+    },
+    {
+      "path": "Source/QSC/mceliece_460896f.c",
+      "git_blob_sha": "31eef25de1d18c642ddb7c97f7078eb5e3df1fd3",
+      "byte_count": 3523,
+      "physical_lines": 111
+    },
+    {
+      "path": "Source/QSC/mceliece_460896pc.c",
+      "git_blob_sha": "6dedf0241bbc9a006ad910524e88e0215c10b2cd",
+      "byte_count": 2849,
+      "physical_lines": 92
+    },
+    {
+      "path": "Source/QSC/mceliece_460896pcf.c",
+      "git_blob_sha": "0ab05bf6a91cebe5f2e15f942fe65a53b93db73f",
+      "byte_count": 3262,
+      "physical_lines": 104
+    },
+    {
+      "path": "Source/QSC/mceliece_6688128.c",
+      "git_blob_sha": "4d3c467fc3c44811555e1f4af08824290da473f1",
+      "byte_count": 3276,
+      "physical_lines": 104
+    },
+    {
+      "path": "Source/QSC/mceliece_6688128f.c",
+      "git_blob_sha": "9eeb2cafd6332be63c5adabb8b2d1b0b934f2f2a",
+      "byte_count": 3536,
+      "physical_lines": 110
+    },
+    {
+      "path": "Source/QSC/mceliece_6688128pc.c",
+      "git_blob_sha": "3a5c18299b0ec61f425343ede5e59cb6c8db9b8d",
+      "byte_count": 3012,
+      "physical_lines": 96
+    },
+    {
+      "path": "Source/QSC/mceliece_6688128pcf.c",
+      "git_blob_sha": "27c38ab2d9cd4f6dea6c17caedcee083530b2861",
+      "byte_count": 3273,
+      "physical_lines": 103
+    },
+    {
+      "path": "Source/QSC/mceliece_6960119.c",
+      "git_blob_sha": "ef12e7cec6e899bdac61fe669e2d4bd586a24d65",
+      "byte_count": 3272,
+      "physical_lines": 103
+    },
+    {
+      "path": "Source/QSC/mceliece_6960119f.c",
+      "git_blob_sha": "3444d65969f3b25f412362dbd4ce72eb37cf0bc2",
+      "byte_count": 3536,
+      "physical_lines": 110
+    },
+    {
+      "path": "Source/QSC/mceliece_6960119pc.c",
+      "git_blob_sha": "f66240e7bf80cfbe032a03f375ab218238ce5db4",
+      "byte_count": 3009,
+      "physical_lines": 96
+    },
+    {
+      "path": "Source/QSC/mceliece_6960119pcf.c",
+      "git_blob_sha": "2bf416601b1c055b4e3dccc906e705d634728c14",
+      "byte_count": 3273,
+      "physical_lines": 103
+    },
+    {
+      "path": "Source/QSC/mceliece_8192128.c",
+      "git_blob_sha": "0f2ff26f25bdb626c3ee6e2191c0801c179494a4",
+      "byte_count": 3275,
+      "physical_lines": 103
+    },
+    {
+      "path": "Source/QSC/mceliece_8192128f.c",
+      "git_blob_sha": "dce0003dc221316e954e864a2840fe87340e3dd1",
+      "byte_count": 3536,
+      "physical_lines": 110
+    },
+    {
+      "path": "Source/QSC/mceliece_8192128pc.c",
+      "git_blob_sha": "3207cf16f7cebf11c3aaf4d772166879bc8760b3",
+      "byte_count": 3012,
+      "physical_lines": 96
+    },
+    {
+      "path": "Source/QSC/mceliece_8192128pcf.c",
+      "git_blob_sha": "65e843abe540d5d52271d31b10e792f1ff684dd7",
+      "byte_count": 3273,
+      "physical_lines": 103
+    },
+    {
+      "path": "Source/QSC/mceliece.c",
+      "git_blob_sha": "90b9e006340adee2043f2e42eb391ed6c999267a",
+      "byte_count": 2942,
+      "physical_lines": 88
+    },
+    {
+      "path": "Source/QSC/mceliecebase_avx2.c",
+      "git_blob_sha": "d836b120e7c6c7622d5a8114b82c428af0b753ff",
+      "byte_count": 3059,
+      "physical_lines": 60
+    },
+    {
+      "path": "Source/QSC/mceliecebase.c",
+      "git_blob_sha": "dc7dc05368ae90f16388ab06bb12dfcd4f561676",
+      "byte_count": 51134,
+      "physical_lines": 2394
+    },
+    {
+      "path": "Source/QSC/memutils.c",
+      "git_blob_sha": "9942d80a62e301aceaaf15215d00c1885fd3a75d",
+      "byte_count": 52320,
+      "physical_lines": 2038
+    },
+    {
+      "path": "Source/QSC/netutils.c",
+      "git_blob_sha": "92e4e3d628a66d371d4d9aa99dc42792cefb2254",
+      "byte_count": 26244,
+      "physical_lines": 1094
+    },
+    {
+      "path": "Source/QSC/oid.c",
+      "git_blob_sha": "489c27b6b1b01c8c5a649b40b1a2d473132ace4c",
+      "byte_count": 24830,
+      "physical_lines": 528
+    },
+    {
+      "path": "Source/QSC/p11agree.c",
+      "git_blob_sha": "4960467b62819c496b2ddf88e2e65e6fd2a00007",
+      "byte_count": 4581,
+      "physical_lines": 158
+    },
+    {
+      "path": "Source/QSC/p11keys.c",
+      "git_blob_sha": "8f87ec9aadcfe429e635dde2c50bd7b6e6a38e4e",
+      "byte_count": 19658,
+      "physical_lines": 636
+    },
+    {
+      "path": "Source/QSC/p11loader.c",
+      "git_blob_sha": "8f304688df40d052a94687ac2e8e98d469825019",
+      "byte_count": 17206,
+      "physical_lines": 678
+    },
+    {
+      "path": "Source/QSC/p11session.c",
+      "git_blob_sha": "3ced26b3aabbe283260f741cc543e22f8a2ef541",
+      "byte_count": 4650,
+      "physical_lines": 200
+    },
+    {
+      "path": "Source/QSC/p11sign.c",
+      "git_blob_sha": "37a870db92bbea6ac0b371c27b0f0d6011d1d428",
+      "byte_count": 2723,
+      "physical_lines": 107
+    },
+    {
+      "path": "Source/QSC/pbmac1.c",
+      "git_blob_sha": "defbc670f81938864fb2d67c08937bba168be117",
+      "byte_count": 8397,
+      "physical_lines": 413
+    },
+    {
+      "path": "Source/QSC/poly1305.c",
+      "git_blob_sha": "2d3f190649182fad3396ef642e9f9219767d26d9",
+      "byte_count": 30209,
+      "physical_lines": 965
+    },
+    {
+      "path": "Source/QSC/qmac.c",
+      "git_blob_sha": "45f2e374027059a52f0d55a4aa77eaaf7d211549",
+      "byte_count": 12575,
+      "physical_lines": 417
+    },
+    {
+      "path": "Source/QSC/qsort.c",
+      "git_blob_sha": "523fbcfcd7e89ee2bb9eaf3fd04864035b305d88",
+      "byte_count": 18215,
+      "physical_lines": 937
+    },
+    {
+      "path": "Source/QSC/queue.c",
+      "git_blob_sha": "e115413de8e1a316fe798332d5f5f52fbaa6ddcd",
+      "byte_count": 15585,
+      "physical_lines": 641
+    },
+    {
+      "path": "Source/QSC/rcs.c",
+      "git_blob_sha": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+      "byte_count": 63772,
+      "physical_lines": 2292
+    },
+    {
+      "path": "Source/QSC/rdp.c",
+      "git_blob_sha": "bcbc3d5f11c5ea7943daa289be90a8edcb38809b",
+      "byte_count": 3532,
+      "physical_lines": 207
+    },
+    {
+      "path": "Source/QSC/scb.c",
+      "git_blob_sha": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+      "byte_count": 8385,
+      "physical_lines": 293
+    },
+    {
+      "path": "Source/QSC/secrand.c",
+      "git_blob_sha": "34fc165363de42e535174b90a43e4f1d01bf02bd",
+      "byte_count": 16193,
+      "physical_lines": 673
+    },
+    {
+      "path": "Source/QSC/selftest.c",
+      "git_blob_sha": "baa4a170ab730b7d11d4e5d87e53dcaee17fdda0",
+      "byte_count": 133699,
+      "physical_lines": 3310
+    },
+    {
+      "path": "Source/QSC/sha2.c",
+      "git_blob_sha": "62fa995037c1e838b980b304ce01ebab85b35d2c",
+      "byte_count": 162390,
+      "physical_lines": 3199
+    },
+    {
+      "path": "Source/QSC/sha3.c",
+      "git_blob_sha": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+      "byte_count": 199456,
+      "physical_lines": 6725
+    },
+    {
+      "path": "Source/QSC/socket.c",
+      "git_blob_sha": "f7e9329f48b0730980465061fb8621e13d4a7ca6",
+      "byte_count": 21,
+      "physical_lines": 2
+    },
+    {
+      "path": "Source/QSC/socketbase.c",
+      "git_blob_sha": "3d381328eb91d0cc6f370ca6706a111a9c84c943",
+      "byte_count": 70721,
+      "physical_lines": 2914
+    },
+    {
+      "path": "Source/QSC/socketclient.c",
+      "git_blob_sha": "b4bc8a7c3ce9b5bcdb87e230d1c92d868157aba4",
+      "byte_count": 8705,
+      "physical_lines": 308
+    },
+    {
+      "path": "Source/QSC/socketserver.c",
+      "git_blob_sha": "17f9071492666f0fb88f8e3adc931b0a62e93549",
+      "byte_count": 20300,
+      "physical_lines": 744
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake128f.c",
+      "git_blob_sha": "8155ead990d1737c5a21a4959ed5fb540adebde2",
+      "byte_count": 9370,
+      "physical_lines": 241
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake128s.c",
+      "git_blob_sha": "9df5d0c1d2f5925362c3c9edc6d0007b9080dd75",
+      "byte_count": 9415,
+      "physical_lines": 241
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake192f.c",
+      "git_blob_sha": "f96aea03cdfd0fed9c3b029459010399ec4824c6",
+      "byte_count": 9418,
+      "physical_lines": 244
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake192s.c",
+      "git_blob_sha": "b44cfeecfba64f6d1ee417d066a35bcb0bb890f4",
+      "byte_count": 9415,
+      "physical_lines": 241
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake256f.c",
+      "git_blob_sha": "a80cf3a8d74102295a7a4a2a45559270a1f36665",
+      "byte_count": 9415,
+      "physical_lines": 241
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake256s.c",
+      "git_blob_sha": "fd1e7e342de1d47c7bd3e291da77419dc2751d97",
+      "byte_count": 9415,
+      "physical_lines": 241
+    },
+    {
+      "path": "Source/QSC/sphincsplus_shake512s.c",
+      "git_blob_sha": "1deecfdd158060c507e8e1d75c0d7869a4182299",
+      "byte_count": 8787,
+      "physical_lines": 216
+    },
+    {
+      "path": "Source/QSC/sphincsplus.c",
+      "git_blob_sha": "0a969efcc7f34a9fc0d30961568f9685d0f66cfe",
+      "byte_count": 6925,
+      "physical_lines": 203
+    },
+    {
+      "path": "Source/QSC/sphincsplusbase_avx2.c",
+      "git_blob_sha": "b9dd39ca66776c9e3a87a07015b26208d16019b8",
+      "byte_count": 34,
+      "physical_lines": 1
+    },
+    {
+      "path": "Source/QSC/sphincsplusbase.c",
+      "git_blob_sha": "97a92175f0c469e9aeac878980c1bf141d8e42b5",
+      "byte_count": 46460,
+      "physical_lines": 1341
+    },
+    {
+      "path": "Source/QSC/stringutils.c",
+      "git_blob_sha": "09a31526b871d74cac2c6e9b555b670fc73eada1",
+      "byte_count": 22801,
+      "physical_lines": 1246
+    },
+    {
+      "path": "Source/QSC/sysutils.c",
+      "git_blob_sha": "c41e7f9c109b733e721864a70f5f59a51e0b8c93",
+      "byte_count": 15282,
+      "physical_lines": 706
+    },
+    {
+      "path": "Source/QSC/threadpool.c",
+      "git_blob_sha": "db7c227d3500ee2f1d4eadc7e754aca60d008e33",
+      "byte_count": 15236,
+      "physical_lines": 655
+    },
+    {
+      "path": "Source/QSC/timerex.c",
+      "git_blob_sha": "023ea59367bcc35d6d5bb1a62723394dc137dc6b",
+      "byte_count": 5978,
+      "physical_lines": 260
+    },
+    {
+      "path": "Source/QSC/timestamp.c",
+      "git_blob_sha": "efa6fc468eb635ad081dd783fb5783cccd46bf89",
+      "byte_count": 12777,
+      "physical_lines": 516
+    },
+    {
+      "path": "Source/QSC/tlsalert.c",
+      "git_blob_sha": "48fca24cc145ebfb32c018c3e9c1346dfae35892",
+      "byte_count": 7657,
+      "physical_lines": 359
+    },
+    {
+      "path": "Source/QSC/tlscert.c",
+      "git_blob_sha": "146b065a8f6300fd163d56af897026916b2c4bf1",
+      "byte_count": 31748,
+      "physical_lines": 1056
+    },
+    {
+      "path": "Source/QSC/tlscertx509.c",
+      "git_blob_sha": "f0b20e547fe352262bdf1d9b4e40d835a4269bfd",
+      "byte_count": 5918,
+      "physical_lines": 180
+    },
+    {
+      "path": "Source/QSC/tlsclient.c",
+      "git_blob_sha": "b36318c9535ff18b14fc0f82af5778d0024363f0",
+      "byte_count": 102707,
+      "physical_lines": 3028
+    },
+    {
+      "path": "Source/QSC/tlscodec.c",
+      "git_blob_sha": "ac2c637ea52058b4d8888931e802c9f5316f8efe",
+      "byte_count": 13394,
+      "physical_lines": 634
+    },
+    {
+      "path": "Source/QSC/tlsecdsader.c",
+      "git_blob_sha": "8e0000fd36e60ca54cfecdb3a097c1875b564f9f",
+      "byte_count": 8619,
+      "physical_lines": 338
+    },
+    {
+      "path": "Source/QSC/tlsengine.c",
+      "git_blob_sha": "d1a1287a2509b6e991b2e363d5c620e82e3bb086",
+      "byte_count": 50482,
+      "physical_lines": 1235
+    },
+    {
+      "path": "Source/QSC/tlserrors.c",
+      "git_blob_sha": "3f50a526244bc934186bfc3d45071516731c5c88",
+      "byte_count": 1327,
+      "physical_lines": 39
+    },
+    {
+      "path": "Source/QSC/tlsextensions.c",
+      "git_blob_sha": "7ebfe9e79f82eb5cd605a5c571f4d589896b783c",
+      "byte_count": 49372,
+      "physical_lines": 1685
+    },
+    {
+      "path": "Source/QSC/tlsgroups.c",
+      "git_blob_sha": "bb7279df5d392d30e545a3f8cc4e3b4ebfaa3ff7",
+      "byte_count": 40899,
+      "physical_lines": 1335
+    },
+    {
+      "path": "Source/QSC/tlshandshake.c",
+      "git_blob_sha": "65a2636d44bb5e0f7e77db4f4431fcf06e831f82",
+      "byte_count": 6780,
+      "physical_lines": 244
+    },
+    {
+      "path": "Source/QSC/tlsio.c",
+      "git_blob_sha": "c3e5de07da3178fca19ed9316a61c62f7b29f480",
+      "byte_count": 20013,
+      "physical_lines": 670
+    },
+    {
+      "path": "Source/QSC/tlskeyschedule.c",
+      "git_blob_sha": "c560368596d07ab10d38ec72461aae5ab3d1bdb3",
+      "byte_count": 28217,
+      "physical_lines": 942
+    },
+    {
+      "path": "Source/QSC/tlsrecord.c",
+      "git_blob_sha": "d2a25173ba8e35a43339dcbea02242e6098c1a63",
+      "byte_count": 21699,
+      "physical_lines": 891
+    },
+    {
+      "path": "Source/QSC/tlsserver.c",
+      "git_blob_sha": "c94bc6d472d5f2d2109e1c2114afeef542a7bd47",
+      "byte_count": 131406,
+      "physical_lines": 3873
+    },
+    {
+      "path": "Source/QSC/tlssession.c",
+      "git_blob_sha": "d998d771d93615532fbc318fb6abd8f1a4c199d3",
+      "byte_count": 6630,
+      "physical_lines": 235
+    },
+    {
+      "path": "Source/QSC/tlssigalgs.c",
+      "git_blob_sha": "a812e13515ec4df5ecd3e3a78be609d7c587bebc",
+      "byte_count": 6177,
+      "physical_lines": 269
+    },
+    {
+      "path": "Source/QSC/tlssignerdefault.c",
+      "git_blob_sha": "612d854bb0a93c37c7fe9e0f0faf61d1cad51f92",
+      "byte_count": 24618,
+      "physical_lines": 695
+    },
+    {
+      "path": "Source/QSC/tlssocket.c",
+      "git_blob_sha": "311c73dc5a65484e621b9b84da151332e582b710",
+      "byte_count": 126962,
+      "physical_lines": 3865
+    },
+    {
+      "path": "Source/QSC/tlstranscript.c",
+      "git_blob_sha": "9d3ef61240a61cc1a37553dda3d74ffff6a7b657",
+      "byte_count": 8044,
+      "physical_lines": 307
+    },
+    {
+      "path": "Source/QSC/transpose.c",
+      "git_blob_sha": "08374ffffda1c4b1eee5d11bded5ff028b9e9abe",
+      "byte_count": 2922,
+      "physical_lines": 128
+    },
+    {
+      "path": "Source/QSC/winutils.c",
+      "git_blob_sha": "3739cc8a8a82f9dd0667b8d62c028626273efebb",
+      "byte_count": 46825,
+      "physical_lines": 1649
+    },
+    {
+      "path": "Source/QSC/x509aia.c",
+      "git_blob_sha": "10d269965b334e788c14094c7bf920893c2e2bb8",
+      "byte_count": 2714,
+      "physical_lines": 87
+    },
+    {
+      "path": "Source/QSC/x509cert.c",
+      "git_blob_sha": "0b14bba751f010fbd1a5d1f0992cc74788bc4e8b",
+      "byte_count": 43300,
+      "physical_lines": 1632
+    },
+    {
+      "path": "Source/QSC/x509certwrite.c",
+      "git_blob_sha": "b13481af68ab68a8a31090f36290599ffd5c40e0",
+      "byte_count": 65759,
+      "physical_lines": 1944
+    },
+    {
+      "path": "Source/QSC/x509crl.c",
+      "git_blob_sha": "b75f7e91b85fe6da7926f0d9225d675f8a8126b0",
+      "byte_count": 30427,
+      "physical_lines": 966
+    },
+    {
+      "path": "Source/QSC/x509crlwrite.c",
+      "git_blob_sha": "161e29808e33ec0b06484d40b2923a04b8f37099",
+      "byte_count": 30725,
+      "physical_lines": 1030
+    },
+    {
+      "path": "Source/QSC/x509csr.c",
+      "git_blob_sha": "72fe16dce94704a61d2cb502ffe934be4259662c",
+      "byte_count": 45675,
+      "physical_lines": 1649
+    },
+    {
+      "path": "Source/QSC/x509ext.c",
+      "git_blob_sha": "8df142d72055baa0438cb88ed0f83d3677e3c263",
+      "byte_count": 34949,
+      "physical_lines": 1469
+    },
+    {
+      "path": "Source/QSC/x509host.c",
+      "git_blob_sha": "6185a6d3cfa5194158818c21bf8c8a76aa557bd3",
+      "byte_count": 6818,
+      "physical_lines": 260
+    },
+    {
+      "path": "Source/QSC/x509key.c",
+      "git_blob_sha": "bacacac2723abfc5e04333ad1201e29395ad4319",
+      "byte_count": 69497,
+      "physical_lines": 1952
+    },
+    {
+      "path": "Source/QSC/x509keywrite.c",
+      "git_blob_sha": "929972bf7e716c143bc9fd9a62e96503b1a3c313",
+      "byte_count": 35659,
+      "physical_lines": 1108
+    },
+    {
+      "path": "Source/QSC/x509name.c",
+      "git_blob_sha": "e92a2829a68c4814030544099d4443725501b248",
+      "byte_count": 23581,
+      "physical_lines": 952
+    },
+    {
+      "path": "Source/QSC/x509ocsp.c",
+      "git_blob_sha": "7eeb9047e0eded931e6733d814959b91756a642c",
+      "byte_count": 67104,
+      "physical_lines": 1897
+    },
+    {
+      "path": "Source/QSC/x509pem.c",
+      "git_blob_sha": "72bdea728e883355f4d527a1c887cd430309be79",
+      "byte_count": 25549,
+      "physical_lines": 837
+    },
+    {
+      "path": "Source/QSC/x509pkcs12.c",
+      "git_blob_sha": "2270389db53d7866f00f4929f53fe546f2bf13fd",
+      "byte_count": 61084,
+      "physical_lines": 1771
+    },
+    {
+      "path": "Source/QSC/x509pkcs12crypto.c",
+      "git_blob_sha": "8504884033872244d87fb9ca3663aea2448fac15",
+      "byte_count": 16763,
+      "physical_lines": 523
+    },
+    {
+      "path": "Source/QSC/x509rev.c",
+      "git_blob_sha": "e77055cd5cdbe0040abb29f90b55646ff64b7551",
+      "byte_count": 11633,
+      "physical_lines": 320
+    },
+    {
+      "path": "Source/QSC/x509revext.c",
+      "git_blob_sha": "c162c4b358c32fde87a418f5846a15daeb3915a6",
+      "byte_count": 83413,
+      "physical_lines": 2371
+    },
+    {
+      "path": "Source/QSC/x509sig.c",
+      "git_blob_sha": "2a7bbe2fe6c7803a430edc2009ed81f06454b218",
+      "byte_count": 15396,
+      "physical_lines": 492
+    },
+    {
+      "path": "Source/QSC/x509sigver.c",
+      "git_blob_sha": "14cacc5efdce686b70a46a9f094357fcf7368c93",
+      "byte_count": 27268,
+      "physical_lines": 773
+    },
+    {
+      "path": "Source/QSC/x509spki.c",
+      "git_blob_sha": "639facf8c7f7731614175e86bcaf61d9f8464118",
+      "byte_count": 39560,
+      "physical_lines": 1256
+    },
+    {
+      "path": "Source/QSC/x509store.c",
+      "git_blob_sha": "a55365a231a6706105ef10364e0d68ae8d4ddbb0",
+      "byte_count": 14949,
+      "physical_lines": 422
+    },
+    {
+      "path": "Source/QSC/x509time.c",
+      "git_blob_sha": "18c45af8c67f8a2853da12873a5f76f7a16c5796",
+      "byte_count": 8299,
+      "physical_lines": 346
+    },
+    {
+      "path": "Source/QSC/x509verify.c",
+      "git_blob_sha": "e35488e3cc80e2bd44a6e2af657a98c2430eef5e",
+      "byte_count": 69451,
+      "physical_lines": 2186
+    },
+    {
+      "path": "Source/QSC/x509wrap.c",
+      "git_blob_sha": "f6ce7a230c7889b6923498a100f2790b4d66825b",
+      "byte_count": 86872,
+      "physical_lines": 2824
+    },
+    {
+      "path": "Source/QSC/x509write.c",
+      "git_blob_sha": "60f6f30df858287c88d0c5a909f7aee056e84090",
+      "byte_count": 65540,
+      "physical_lines": 2203
+    }
+  ]
+}
