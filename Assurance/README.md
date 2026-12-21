@@ -220,6 +220,10 @@ The [production source review baseline](Common/Reports/ImplementationReview/READ
 
 The [analytical evidence reconciliation](Common/Reports/AnalyticalReview/README.md) consolidates the registered evidence accounting for timing, bounded verification and compiled-code review. The [machine-readable register](Common/Reports/AnalyticalReview/analytical-evidence-register.json) identifies 233 reconciled test records and their source provenance.
 
+## Design and protocol security evidence
+
+The [design and protocol evidence reconciliation](Common/Reports/DesignProtocolReview/README.md) consolidates the registered design records, 289 component and master claims, and 88 conditional dependency relationships. The [machine-readable register](Common/Reports/DesignProtocolReview/design-evidence-register.json) records evidence provenance and the reviewed claim and dependency accounting.
+
 ## Evidence inheritance and interpretation
 
 The Keccak permutation supports the construction-specific hash, XOF and MAC interfaces. AES HBA uses KMAC or HKDF/HMAC with its own integration contracts. RCS uses cSHAKE for key expansion, KMAC for authentication and integer/memory utilities for state and lifecycle contracts. Twelve inspected RCS and dependency files match the tested RCS baseline, the earlier AES/Keccak baseline and the pre-integration master source. CSX uses the same cSHAKE, KMAC and utility dependency classes. Twelve inspected CSX and dependency source/header blobs match the tested source, the earlier AES/Keccak baseline and the integrated source. Inheritance remains conditional on configuration and claim assumptions; chained authentication and keyed feed-forward security require their own construction analysis. [Dependency records](dependency-map.json) define conditional evidence inheritance. The exact tested implementation, compiler configuration, and relevant binary/model compatibility govern applicability. Current-release source, header and build reconciliation is separate from execution acceptance.
