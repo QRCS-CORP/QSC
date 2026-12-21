@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "baseline": "a47772e855654aa5dcb58a5469e1992d2209eed4",
+  "status": "publication_review_complete_technical_release_acceptance_pending",
+  "execution": "No new cryptographic executions; existing evidence and publication reconciliation.",
+  "work_packages": [
+    {
+      "id": "QSA-C01",
+      "scope": "production inventory baseline",
+      "source_units": 181
+    },
+    {
+      "id": "QSA-C02",
+      "scope": "foundational evidence",
+      "reference": "../../../README.md#foundation-and-system-services"
+    },
+    {
+      "id": "QSA-C03",
+      "scope": "registered coverage reconciliation",
+      "reference": "../CoverageReconciliation/README.md",
+      "distinct_records": 23,
+      "catalogue_entries": 33
+    },
+    {
+      "id": "QSA-C04",
+      "scope": "HQC historical native qualification",
+      "reference": "../HQCNativeQualification/README.md",
+      "successful_jobs": 18,
+      "held_campaigns": [
+        "McEliece",
+        "Falcon"
+      ]
+    },
+    {
+      "id": "QSA-C05",
+      "scope": "source identity and initial review",
+      "reference": "../ImplementationReview/README.md",
+      "source_units": 181,
+      "qualification_source_identities": 158
+    },
+    {
+      "id": "QSA-C06",
+      "scope": "registered analytical evidence",
+      "reference": "../AnalyticalReview/README.md",
+      "documents": 76,
+      "tests": 233,
+      "observations": 509
+    },
+    {
+      "id": "QSA-C07",
+      "scope": "registered design and protocol evidence",
+      "reference": "../DesignProtocolReview/README.md",
+      "distinct_files": 272,
+      "claims": 289,
+      "dependency_relationships": 88
+    },
+    {
+      "id": "QSA-C08",
+      "scope": "publication review",
+      "reference": "component-readme-audit.json",
+      "component_reports": 34,
+      "revised": 8,
+      "archive_links_repaired": 97,
+      "master_anchors_repaired": 5
+    }
+  ],
+  "existing_registers": {
+    "component_acceptance_and_platform_matrix": "../../../README.md",
+    "coverage": "../CoverageReconciliation/coverage-reconciliation.json",
+    "design": "../DesignProtocolReview/design-evidence-register.json",
+    "implementation": "../ImplementationReview/source-review-register.json",
+    "analysis": "../AnalyticalReview/analytical-evidence-register.json",
+    "dependencies": "../../../dependency-map.json",
+    "claims": "../../../claims.json"
+  },
+  "release_acceptance_basis": "Recorded component scope and completion of existing engineering review dispositions. No library-wide coverage percentage derived."
+}
