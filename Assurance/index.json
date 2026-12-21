@@ -3125,6 +3125,13 @@
     "component_reports_reviewed": 34,
     "component_reports_revised": 8,
     "archive_links_repaired": 97,
-    "catalogue_anchors_repaired": 5
+    "catalogue_anchors_repaired": 5,
+    "assurance_readme_audit": {
+      "path": "Common/Reports/ReleaseQualification/assurance-readme-audit.json",
+      "reviewed": 134,
+      "revised": 15,
+      "retained": 119,
+      "primary_records_preserved": 38
+    }
   }
 }
