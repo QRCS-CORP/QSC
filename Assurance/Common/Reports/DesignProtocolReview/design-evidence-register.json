@@ -1,0 +1,1319 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-C07",
+  "phase": "01",
+  "subject": "Design and protocol security evidence reconciliation",
+  "repository": "QRCS-CORP/QSC",
+  "reviewed_commit": "bd8e99f4e5d3d2d54d6627703fbd957e20d68a99",
+  "catalogue": {
+    "path": "Assurance/index.json",
+    "git_blob_sha": "458f02ac750fb3d544250a03adf9e7fe5831797b",
+    "component_entries": 33
+  },
+  "accounting": {
+    "document_records": 54,
+    "document_records_verified": 54,
+    "document_records_by_type": {
+      "design": 5,
+      "component_claims": 26,
+      "component_dependencies": 21,
+      "master_claims": 1,
+      "master_dependencies": 1
+    },
+    "distinct_claim_and_dependency_evidence_references": 234,
+    "evidence_references_verified": 234,
+    "document_evidence_reference_overlap": 16,
+    "distinct_verified_files": 272,
+    "root_claims": 289,
+    "component_claims": 289,
+    "matching_claim_identifiers": 289,
+    "matching_claim_statements": 289,
+    "claims_with_statement_property_scope_evidence_class": 289,
+    "unique_supporting_test_ids": 1140,
+    "supporting_test_ids_resolved_in_index": 1140,
+    "root_dependency_relationships": 88,
+    "root_relationships_with_property_and_condition": 88,
+    "component_dependency_entries": 81,
+    "directly_comparable_component_dependency_pairs": 75,
+    "matching_root_dependency_pairs": 75,
+    "component_dependency_entries_alternate_schema": 6,
+    "root_claim_status_labels": {
+      "scoped_result_recorded": 256,
+      "reviewed_scoped": 18,
+      "held": 7,
+      "partial": 1,
+      "accepted_within_qualified_scope": 7
+    },
+    "root_claim_evidence_class_labels": {
+      "executed": 265,
+      "inspected": 2,
+      "unverified": 6,
+      "empirical": 5,
+      "statistical measurement": 1,
+      "bounded verification": 1,
+      "composite": 1,
+      "binary_inspection": 1,
+      "measurement": 1,
+      "relational_verification": 1,
+      "executed_and_reviewed": 4,
+      "inspection": 1
+    },
+    "claim_field_reconciliation": {
+      "same_statement": 289,
+      "same_field_status_label": 279,
+      "alternate_status_vocabulary": 10,
+      "component_review_pending_mapped_to_root_result_recorded": 7,
+      "component_scoped_execution_verified_mapped_to_root_result_recorded": 3
+    }
+  },
+  "design_review_scope": {
+    "original_constructions": {
+      "subjects": [
+        "RCS",
+        "CSX",
+        "SCB",
+        "QMAC"
+      ],
+      "registered_claims": 19,
+      "property_labels": 10,
+      "distinct_supporting_test_ids": 114
+    },
+    "certificate_and_encoding": {
+      "subjects": [
+        "X509",
+        "Encoding"
+      ],
+      "registered_claims": 7,
+      "property_labels": 4,
+      "distinct_supporting_test_ids": 32
+    },
+    "transport": {
+      "subjects": [
+        "TLS13"
+      ],
+      "registered_claims": 5,
+      "property_labels": 5,
+      "distinct_supporting_test_ids": 186
+    }
+  },
+  "methodology": "Resolve registered design records, component and master claim/dependency records, and their distinct referenced evidence files at the pinned catalogue revision. Independently verify Git blob representations. Reconcile root and component claim identifiers and statements, record vocabulary and directly comparable dependency relationships. Resolve supporting test identifiers through the master index. Preserve originating claim and review scope; schema differences do not automatically constitute conflicts or establish equivalent acceptance.",
+  "provenance": {
+    "document_records": [
+      {
+        "path": "Assurance/Components/RCS/Design/RECONCILIATION.md",
+        "type": "design",
+        "git_blob_sha": "0c113c8175f86fa40fd07041ec505ffe549382bb"
+      },
+      {
+        "path": "Assurance/Components/CSX/Design/RECONCILIATION.md",
+        "type": "design",
+        "git_blob_sha": "e1b5392024a8865c23017d0480560746591491ae"
+      },
+      {
+        "path": "Assurance/Components/ChaCha/Design/README.md",
+        "type": "design",
+        "git_blob_sha": "0385f3609e60aa01ec52200524b6997ed29c8065"
+      },
+      {
+        "path": "Assurance/Components/SCB/Design/README.md",
+        "type": "design",
+        "git_blob_sha": "5104ea7b38abc3434c12f1ef7e8fcfb7c6e70155"
+      },
+      {
+        "path": "Assurance/Components/QMAC/Design/README.md",
+        "type": "design",
+        "git_blob_sha": "43ff373c74be44bc8f8b9a6ebad795a77e90ecf1"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "d639e2f51ea9deca810ccd6fd149273056630cf1"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "a7644779a67458606e7661c1454de63a967a4d1b"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "474e09254b56f454e28145ce51318f5f2f30911b"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "6dd713485a511dbc068b301679bb32e5b36c37a5"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "817fc7f99d1b255b6039c6df8bdf5a7bdba756bc"
+      },
+      {
+        "path": "Assurance/Components/RCS/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "48e9ca9fa59dad519fd9fc1e77b7e843e0a18438"
+      },
+      {
+        "path": "Assurance/Components/CSX/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "ce4e5bab4127d9faeb8c3443b38e4d11567d13c8"
+      },
+      {
+        "path": "Assurance/Components/SHA2/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "1cddfbf17c3a141df0ede9ec7b9ddce9d27e5436"
+      },
+      {
+        "path": "Assurance/Components/Entropy/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "0ff36efbb42adfa12ad42181f4400381e432aaaf"
+      },
+      {
+        "path": "Assurance/Components/ChaCha/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "2fcf53eedfb7eec26284ef6cdac070f1e4ed7408"
+      },
+      {
+        "path": "Assurance/Components/SCB/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "33b5897d7202f7efd9ec62e78bfdc7fa99e388db"
+      },
+      {
+        "path": "Assurance/Components/QMAC/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "b9d13cdd6aecd5fefc2ac8cd545d24f2867a56fb"
+      },
+      {
+        "path": "Assurance/Components/Utilities/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "742c377a1451dbe760e2e69db2de050fa785efbe"
+      },
+      {
+        "path": "Assurance/Components/SystemUtilities/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "4162a3972573dee6662ca919a64eeb206fc70c9c"
+      },
+      {
+        "path": "Assurance/Components/Threading/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "7539dfedd9870bf4503f873245d4e4666eb5f33a"
+      },
+      {
+        "path": "Assurance/Components/Networking/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "2961c8d274b74ffd05958521504fe750d96f3275"
+      },
+      {
+        "path": "Assurance/Components/HardwareProviders/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "15fc2a6d29a8b3bd1980e54d5365b151b1f1de03"
+      },
+      {
+        "path": "Assurance/Components/ML-KEM/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "5aa56f0fc580902690ebc8dffe7bdb6fa3f40ab3"
+      },
+      {
+        "path": "Assurance/Components/ML-DSA/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "170c34ecf2c246ca22395a16ef77601d9b4a59a2"
+      },
+      {
+        "path": "Assurance/Components/FrodoKEM/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "9974682084d2cafa8bfddf11c4a0970a83da093c"
+      },
+      {
+        "path": "Assurance/Components/SLH-DSA/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "977cdcd60a933578708c4c238ae631588aa14d15"
+      },
+      {
+        "path": "Assurance/Components/ECC-P/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "0d99c2f46c9fce6c1b9d35f431fb32d198758f1d"
+      },
+      {
+        "path": "Assurance/Components/ECC-Edwards/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "d8fc49af59d5acd20e2ac4c77b226a034059bab6"
+      },
+      {
+        "path": "Assurance/Components/Encoding/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "28c6d6318c928b4a521bc8444e52e4ddf2db8c00"
+      },
+      {
+        "path": "Assurance/Components/X509/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "addf135241d5f712dcc12c9a4019850e2a7becff"
+      },
+      {
+        "path": "Assurance/Components/TLS13/Results/claims.json",
+        "type": "claims",
+        "git_blob_sha": "893028f212950bbe7356a81b769e60622edb163d"
+      },
+      {
+        "path": "Assurance/Components/RCS/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "6f08df4c09cc4d1dc5736e2a3b920e13d0b9e207"
+      },
+      {
+        "path": "Assurance/Components/CSX/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "470d818a7e8a6453592ad245d32fa8c65801b20a"
+      },
+      {
+        "path": "Assurance/Components/SHA2/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "bfa02d36181ae8dc634d088149003834d2018313"
+      },
+      {
+        "path": "Assurance/Components/Entropy/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "d400bb4d98bbdf0cfe9c538dbba1c7a20efb4d98"
+      },
+      {
+        "path": "Assurance/Components/ChaCha/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "4337ae650a831ff0dda7f970e52b3aad2818efc7"
+      },
+      {
+        "path": "Assurance/Components/SCB/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "2e5df40b49ab5570e7cdd3bc16d878d7f99f8420"
+      },
+      {
+        "path": "Assurance/Components/QMAC/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "544aa04a11ec05e2fc3f98234de62c93e688ed5a"
+      },
+      {
+        "path": "Assurance/Components/Utilities/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "be65b3b46d9264c74883a427068b9b88ca59dc16"
+      },
+      {
+        "path": "Assurance/Components/SystemUtilities/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "2502c8fee8c4e97f59e83d27a998abc5c166a359"
+      },
+      {
+        "path": "Assurance/Components/Threading/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "c85f4628dd662290e585319c6806a18c0965e2b1"
+      },
+      {
+        "path": "Assurance/Components/Networking/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "fd2e58b7c28b218251a62ee55c0af7ba8930400e"
+      },
+      {
+        "path": "Assurance/Components/HardwareProviders/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "7de090229dc9d7c7bed072a1214339527d3a6d1f"
+      },
+      {
+        "path": "Assurance/Components/ML-KEM/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "cdc7694943c132de7567764dadb9d04575b936b3"
+      },
+      {
+        "path": "Assurance/Components/ML-DSA/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "a59a909966eefae94f538e6c04bcb228aa3044e3"
+      },
+      {
+        "path": "Assurance/Components/FrodoKEM/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "e07c987dab95f853c81834a97cb083a9917f55ff"
+      },
+      {
+        "path": "Assurance/Components/SLH-DSA/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "1e7f680edec9446e836d19adc66da1d3ac6ce22b"
+      },
+      {
+        "path": "Assurance/Components/ECC-P/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "31c320484a1add51db2ecdd596517524ddd6c3b3"
+      },
+      {
+        "path": "Assurance/Components/ECC-Edwards/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "476de56cf218d131f36aad4453f1a3185bb8a966"
+      },
+      {
+        "path": "Assurance/Components/Encoding/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "52d946bc829c29ce2af35195c1a32a3f0bb2acac"
+      },
+      {
+        "path": "Assurance/Components/X509/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "18864ff03403e30f798f4d1b5c4f58e9ba3476cd"
+      },
+      {
+        "path": "Assurance/Components/TLS13/Results/dependency-map.json",
+        "type": "dependencies",
+        "git_blob_sha": "47ad738e98d401d10f6e5be9d99613a90863b439"
+      },
+      {
+        "path": "Assurance/claims.json",
+        "type": "root_claims",
+        "git_blob_sha": "126dd57f836df55e4b7feb70135d7f7f4c31ad3e"
+      },
+      {
+        "path": "Assurance/dependency-map.json",
+        "type": "root_dependencies",
+        "git_blob_sha": "51083fa83f6075946739288a2a1c72b899f06fc3"
+      }
+    ],
+    "evidence_records": [
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSA-03B-BINARY.json",
+        "git_blob_sha": "b8b5eda36402e23172d63dbb5be5457fa7985cd0"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSA-03B-COVERAGE.json",
+        "git_blob_sha": "f8b16d27e11b91ff4c4200f7a2fcca42dd81a0bd"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSA-03B-FUZZ.json",
+        "git_blob_sha": "9849088a4c6d07a32928cf6f996896e79eb86ed4"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSA-03B-STATIC.json",
+        "git_blob_sha": "8ed63290044d49dc189af33452e63ba43afe446d"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-BINARY-001.json",
+        "git_blob_sha": "044bbc1864eb97cb67d4d8dab9e1107b220825bf"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-001.json",
+        "git_blob_sha": "ca3738bbe47edee6a87517dfdbd8db47ffb12a09"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-002.json",
+        "git_blob_sha": "65d26cc8def1ed5b6ac3a6996570214e16e0f741"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-003.json",
+        "git_blob_sha": "52b19d0ff81a8d4b40c07900f53d7d038580c922"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-004.json",
+        "git_blob_sha": "806591794a7a736e980c203c17d1c2773cd2a979"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-005.json",
+        "git_blob_sha": "bb3a98e738f7c9c315c9ecacce2f1005abde9880"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-006.json",
+        "git_blob_sha": "11779528102616149651f18b32120f1f14e51714"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CBMC-007.json",
+        "git_blob_sha": "de1f36c4be53615e3cebfbafe65b738dc70aff08"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-COV-001.json",
+        "git_blob_sha": "9ae32b6158ed4c2436d2b4482e1e606e78bbd236"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-001.json",
+        "git_blob_sha": "0b19d2a70ed92bd61946b3c5b718e3fa66366a2f"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-002.json",
+        "git_blob_sha": "96decba1932fe35895b68b64cac8d84896c9c2ef"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-003.json",
+        "git_blob_sha": "473635c672ab9a26166361df19f3d302a9b1d045"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-004.json",
+        "git_blob_sha": "9bcfc472e8282dfa04b707bffc7eb41063a0b795"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-005.json",
+        "git_blob_sha": "a5e6fecd92eac64b7f9486eb536285449ae09f95"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-006.json",
+        "git_blob_sha": "713fc76ef98c70299f8b73c499db838a6a2e5846"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-CT-007.json",
+        "git_blob_sha": "31d5c691d8b13dfa39ef9e0a0a517343f4925db8"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-001.json",
+        "git_blob_sha": "175ac7c2e396bc659c5847fbadfcfa49245ba7b4"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-002.json",
+        "git_blob_sha": "804943312d50f72e8913716a33ca47df2e3bae3d"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-CBMC-006.json",
+        "git_blob_sha": "0d8150110189731a32ab992ad5720bfd25f946f1"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-CT-006.json",
+        "git_blob_sha": "2e3cc5e69482992c31a7d8df57f3c0b04516dd73"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-001.json",
+        "git_blob_sha": "efd529ff76a208595f33f48503fad8eb7250b370"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-002.json",
+        "git_blob_sha": "16ac5fbe17d0f74295a255780971d0bb135d5130"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-003.json",
+        "git_blob_sha": "19a46707ef6ed6b68698c7aeb1e1c4bc058db7ba"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-004.json",
+        "git_blob_sha": "d4f651e09584a342a2faa30da3b146ead383ce67"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-005.json",
+        "git_blob_sha": "646c0edc2cae658190afbeee34fa9418437a9b9a"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-006.json",
+        "git_blob_sha": "84c89f27e64cbcd8628cfc340f8a5043b5aa2e47"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-007.json",
+        "git_blob_sha": "8b0e45cdd96820310df2249c3cd20c262a5010a4"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-EXT-TIMING-008.json",
+        "git_blob_sha": "707e8a7c7f3dc6a473444b3d7bd8262a41477035"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-001.json",
+        "git_blob_sha": "898e8a49acf1a74e0f6799a6018940793b7afb5a"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-002.json",
+        "git_blob_sha": "653209fbf55472c9fe5a8cf3c8bf0675a46cca8a"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-003.json",
+        "git_blob_sha": "65e44830431cbfbbe24a2731c19f293d9f704969"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-004.json",
+        "git_blob_sha": "2963af2805c4cb3f8a05cf0531a392c92df57a03"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-005.json",
+        "git_blob_sha": "eb0fccf99299730d1b3f7e9035f8e6bb776590d8"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-006.json",
+        "git_blob_sha": "96fc8a9b8569e17a32ff7698e98f241b14411c1e"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-007.json",
+        "git_blob_sha": "f0c88cf3e418893b93b0103a38eeccb3b7c50cc2"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-008.json",
+        "git_blob_sha": "6193a79117813ca0998663d7bfa9fa4844d53b19"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-009.json",
+        "git_blob_sha": "d33ee2b62d6afe8a8d156b40597b21cf78726a23"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-010.json",
+        "git_blob_sha": "e39830871a185eb497ded1d8f649940f6ea5ae00"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-011.json",
+        "git_blob_sha": "58775d1ce4905f4a1b2e5caeeddd5399e7876117"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-012.json",
+        "git_blob_sha": "1507e6c331cf5b85d69ea40507ee49204c2d9e78"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-013.json",
+        "git_blob_sha": "3ccf32aef0c63f8c1a14cae62c268cdeb5cc44aa"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-FUNC-014.json",
+        "git_blob_sha": "00b0043746750a1995ff5ebcaf397d2693f1de88"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-STATIC-001.json",
+        "git_blob_sha": "61d78c8f6fcf80d71b26bee05c841129209cbb75"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-001.json",
+        "git_blob_sha": "9d25726600fe60eb113bcbe0e89dfa6962a40a01"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-002.json",
+        "git_blob_sha": "1b428edff9de087b9cd0fc9ecc30d1a52191083c"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-003.json",
+        "git_blob_sha": "0a59199ce6b602851a2f7ad82f6d1f6231733160"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-004.json",
+        "git_blob_sha": "cc241ebe6fdd2f38c304fca1914505143d3a3fa1"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-005.json",
+        "git_blob_sha": "001fa57516f153af5e2797e6b1fe042a0a3cf24d"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-006.json",
+        "git_blob_sha": "7f6f1a83ab556abd5e9e5ddd6933b8d53b609cdf"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-007.json",
+        "git_blob_sha": "ad793279d5ed71f6cfc90163d7f153a76dbc1eb2"
+      },
+      {
+        "path": "Assurance/Components/AES/Results/Tests/QSC-AES-TIMING-008.json",
+        "git_blob_sha": "173c5c30085aa6798f342e22e927b6ce30d282d9"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-BINARY-001.json",
+        "git_blob_sha": "e2d54cfda541521cebf4cf266e46aabb3af488b8"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-CBMC-001.json",
+        "git_blob_sha": "c335d0123702aff384c6fc21d134ea3fd01b755d"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-CBMC-002.json",
+        "git_blob_sha": "a27c930195d7fc4b52a61f4325e9925a25654770"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-CBMC-003.json",
+        "git_blob_sha": "a6fafc50d66738f574770faa83be0611a35fcd18"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-CBMC-004.json",
+        "git_blob_sha": "2ff249447effd05b89a212cc2f0ab3742cf070c7"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-COV-001.json",
+        "git_blob_sha": "31fef01bd20339d8c42273cf4060adb0d55cf6fd"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-CT-001.json",
+        "git_blob_sha": "ead373856a7b53a12b8e12ed833e29fefa6c1d25"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-CT-002.json",
+        "git_blob_sha": "f089282d5eae806bf898269bd5b31e54696af26b"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-001.json",
+        "git_blob_sha": "2a29a575c916b7b467d6876354c1a68ac12c38bd"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-002.json",
+        "git_blob_sha": "56c4071fe522820e562c8f8f87b96a1516c11f35"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-003.json",
+        "git_blob_sha": "4b46d26a4c6803028f510d670d1da7d0c5c61215"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-004.json",
+        "git_blob_sha": "cdf0a1a252a1e4b8db37b94f8de86c09641d2298"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-005.json",
+        "git_blob_sha": "61a40aa58d19ba77f92cbf48b26285851dab0b3c"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-006.json",
+        "git_blob_sha": "d72351a6cec90042356a3267ca6015e7ae80c4f2"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-007.json",
+        "git_blob_sha": "341c7d6c3a0e06089b93da7eec3e295672443827"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-008.json",
+        "git_blob_sha": "02647043e12940f0f257138d903f234453a6ed40"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-009.json",
+        "git_blob_sha": "46cc7385fcb52cd64b5e39d24ba25f287197a2d2"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-010.json",
+        "git_blob_sha": "9944c65ef64b0e6ef3c367e14771aee5169cfa76"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-011.json",
+        "git_blob_sha": "a0a97d21d00fa50fdca9e228c7de72f1581c95b0"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-FUNC-012.json",
+        "git_blob_sha": "d04ed065edc1400035b762141984b1a58f481102"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-STATIC-001.json",
+        "git_blob_sha": "a18c567a5e6477e47b9a8439b093044a04e02ac3"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-TIMING-001.json",
+        "git_blob_sha": "5f27120691f2c5b93e1e446400a129f7817d84ec"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-TIMING-002.json",
+        "git_blob_sha": "95bc1447b9b52e9d5ceaf951c234285cf6660bfe"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-TIMING-003.json",
+        "git_blob_sha": "c45b4357689d65af5852d31e74f1ab9350be501c"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/Tests/QSC-SHA3-TIMING-004.json",
+        "git_blob_sha": "51b9ddfee5822dfc70b7f48af5819d61b5d01fc2"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-BINARY-001.json",
+        "git_blob_sha": "2a24b43c1e61eb88dea7f5f99dda17621ef84b3a"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-001.json",
+        "git_blob_sha": "7b5093578c3e75fd20202c0843204a94e53497bc"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-002.json",
+        "git_blob_sha": "4a9a9547978b609125278c0543cc178af01f7044"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-003.json",
+        "git_blob_sha": "fe3e50474a1587bf0bfd2e47425aea6c46540494"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-004.json",
+        "git_blob_sha": "f6814f36c5e42d412116a1d422b5fec3b41dfc08"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-005.json",
+        "git_blob_sha": "c9a6318382bf0e85b22dfa6c01b17a28198852e6"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-006.json",
+        "git_blob_sha": "796f8a4f45d3918db23a78234bd4c2087d555495"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CBMC-007.json",
+        "git_blob_sha": "b27d629f4e5530d00933116c25a1f5c193978ca4"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-COV-001.json",
+        "git_blob_sha": "56475844d38cd990b76a0416c423649e1ffa0ea5"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-001.json",
+        "git_blob_sha": "a1c7c66b300d8a3aed609f7cd21a830197384b88"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-002.json",
+        "git_blob_sha": "018064429b1596c1bb9155aaa748a655e4c319bc"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-003.json",
+        "git_blob_sha": "8728497464dcdd0d664e09581e394edfb735488a"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-004.json",
+        "git_blob_sha": "c9b2aacbe8d6a86a161a7c4e5bfd2220aeb61a47"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-005.json",
+        "git_blob_sha": "b11014b286e8894ef2f0a75847d02aadbc66b85a"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-006.json",
+        "git_blob_sha": "d2a9adb0a21f6f3664f00de49f64def9cd31b017"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-CT-007.json",
+        "git_blob_sha": "d2e39b2b0826af8f086b46834d3bb582b3f93e69"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-001.json",
+        "git_blob_sha": "8f24e0d56b240a8d3519c3e5b80c54e05f4558be"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-002.json",
+        "git_blob_sha": "b658098420bf8f8df370b89339fd06825ff1b056"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-003.json",
+        "git_blob_sha": "ea2538a1ac8eb361034d855157223ec6fc583a1f"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-004.json",
+        "git_blob_sha": "788db8b4ff0f810fac1d4d057095f7120fd69fc2"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-005.json",
+        "git_blob_sha": "83af4a190ca7e86ecb0d5c1c2b937793054286d1"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-006.json",
+        "git_blob_sha": "3a22954d331f1b3c60b02b0af8002cb2714a2a12"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-007.json",
+        "git_blob_sha": "febf50a7f6f73d83427a9c136deae76c6c6b9e23"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-008.json",
+        "git_blob_sha": "c9578e670f64cdc4db5de961e5372a7bdb6210b7"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-009.json",
+        "git_blob_sha": "c3bca3c67d1984c58a122f7781f68a4c7cc581ed"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-010.json",
+        "git_blob_sha": "461bdbf3efd8a7e6653a156a45fe545150317c65"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-011.json",
+        "git_blob_sha": "f1fb0209bea82b9adc4381405f73e1120e58b91b"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-012.json",
+        "git_blob_sha": "868e897265b2dc4209981945045d560daa423c87"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-013.json",
+        "git_blob_sha": "7e1d49b5adc2d49da61452d6599418c225e4bf1d"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-014.json",
+        "git_blob_sha": "ceafe2c567196fc9f0abeb0edac4025736c8ea46"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-015.json",
+        "git_blob_sha": "2c69e34fba3c269cca287c566a93073cb2afd0ad"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-016.json",
+        "git_blob_sha": "3509d75bbb8082fe54e2ad20e56fdab979dc4085"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-017.json",
+        "git_blob_sha": "a3f96019a469a148c96b16c149b04a44ec764229"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-FUNC-018.json",
+        "git_blob_sha": "a61bc30059574f9f3be9b8c51da09e5d371dc26d"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-001.json",
+        "git_blob_sha": "aca7d791055cffd885af2cdd05fa070c07b1b634"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-002.json",
+        "git_blob_sha": "204227397ee3c0eb8834178ec2497f65f4105404"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-003.json",
+        "git_blob_sha": "3942cd4621343b6a2e793de647dab3c986ebd51f"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-004.json",
+        "git_blob_sha": "deea7a05ebf7a49c88749150f50b3a8765cbc701"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-005.json",
+        "git_blob_sha": "2c2dfb8c1af8e0456a25c084efcbf1269931c23c"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-006.json",
+        "git_blob_sha": "784656b729e69751029ac5785199799bb471a16c"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/Tests/QSC-SHAKE-TIMING-007.json",
+        "git_blob_sha": "e21af1344ed5899e795dea0f35b644ff7437004b"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-BINARY-001.json",
+        "git_blob_sha": "f8823b34ed6b587b9dcc570d3d7fa3896b038de5"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-001.json",
+        "git_blob_sha": "c64599120fad013866a378d11f47362dea28bf82"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-002.json",
+        "git_blob_sha": "c6a4334a3bef7e1b74c75e4a80e01db65dc5bbe7"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-003.json",
+        "git_blob_sha": "e14f9c40964eea3383198ff01034767c2f5b86e3"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-004.json",
+        "git_blob_sha": "91d59ae6bc6f39507319d5a2e3225508f3a18224"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-005.json",
+        "git_blob_sha": "2e3c952913a04092495b1f1a4d8ac6bdebd9792f"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CBMC-006.json",
+        "git_blob_sha": "a37d82b5975eb1314efa56057083ea45d3a4c085"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-COV-001.json",
+        "git_blob_sha": "ae48380865790a5ea285128759948a44f78918ef"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-001.json",
+        "git_blob_sha": "a3e91dab3439b133319d124b872ad50fa864977b"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-002.json",
+        "git_blob_sha": "d570bfef5e1db0a2a025c4c0c2a7b8ee32839670"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-003.json",
+        "git_blob_sha": "f684872076db2ea9c2ae33b85a24ac8359ace5aa"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-004.json",
+        "git_blob_sha": "26833dcd1d6a6c2c385b83fe2f73ca3a1362f8b3"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-005.json",
+        "git_blob_sha": "c2ea6620325312d04a9e3520d7df076653c569c0"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-CT-006.json",
+        "git_blob_sha": "8d0bcda9cad27c2b93393fdcf4cffd5357b4776b"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-001.json",
+        "git_blob_sha": "2089864505fd67e05d12d3c4f92f2ffde1de088e"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-002.json",
+        "git_blob_sha": "de2119cf938091a3cbe40fc7bdf8ca9f4fb8f807"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-003.json",
+        "git_blob_sha": "59f0c0655f60f82dbd1452c6a4846ed745f5dfd5"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-004.json",
+        "git_blob_sha": "93f05294100d9f3b0b3d291700e3756260ce8cae"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-005.json",
+        "git_blob_sha": "46f96d68baa693fb9c731820328f3d60610db992"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-006.json",
+        "git_blob_sha": "09bb172b4357b2333e229a3783b476cb60bab814"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-007.json",
+        "git_blob_sha": "334ae43f0d63d620ea101a8e9aec034cc06a5aba"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-008.json",
+        "git_blob_sha": "7af7175340489039e20e234fc16bd249082f65b1"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-FUNC-009.json",
+        "git_blob_sha": "c22a2f8d054f2502463d07319b0ac2669b7f3e8d"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-001.json",
+        "git_blob_sha": "21a3b7775162f48d3458d78d2c52a39fba730a32"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-002.json",
+        "git_blob_sha": "6f65da54a19c79035c000c642417bbce5aa90f3e"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-003.json",
+        "git_blob_sha": "7912997ae6b7a992960d73f66bdd1c6c1eee6a25"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-004.json",
+        "git_blob_sha": "7654de88b5ecb5a9f0545e4cdf37aef533a06bd0"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-005.json",
+        "git_blob_sha": "d3c44aa30c1dfa94c14c9673fa9eb928fdf9e235"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/Tests/QSC-CSHAKE-TIMING-006.json",
+        "git_blob_sha": "5a423d75ab4d62a686a1e00a584c993889a0a0b3"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-BINARY-001.json",
+        "git_blob_sha": "0463f6a2615ac68ea8350d33d052d826471c170d"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-001.json",
+        "git_blob_sha": "872952396a27f81682cc26b305b9638d22c752bf"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-002.json",
+        "git_blob_sha": "1fed7290426bb7330fcb9003f8b1ff26aa24eb43"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-003.json",
+        "git_blob_sha": "d8a08dbdc21d53f85f771f8a8abb0608a53d573a"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-004.json",
+        "git_blob_sha": "0ce46febf43ceca7e89904e69502966a682e4839"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-005.json",
+        "git_blob_sha": "06bde64e073fc05c14d102cadf59d92aba9c4005"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-006.json",
+        "git_blob_sha": "1e47b638a0ba9cc77cd2b98a7309b5448ddd3abc"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-007.json",
+        "git_blob_sha": "4ee291ebf5bb0a8c547dad1edb4fc359a8e64410"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CBMC-008.json",
+        "git_blob_sha": "fd909ebeda363b09cdb69df4098b1d057a50b182"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-COV-001.json",
+        "git_blob_sha": "029b8138075081144905c7c61d4b6c0731b19413"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-001.json",
+        "git_blob_sha": "3a8b86ff82740a88040aae7b997546dfdb89318a"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-002.json",
+        "git_blob_sha": "9b4dec60543f169ea725667d22b8539bd7672d0f"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-003.json",
+        "git_blob_sha": "c2b15379e724d6ce30b89a7d117f01f44883c0ef"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-004.json",
+        "git_blob_sha": "e337e5a17ac819c5816936bee42d129d7f8cb59e"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-005.json",
+        "git_blob_sha": "38dd1dbdda11aa8330c2340d1f4f0a0e6aac7d5c"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-006.json",
+        "git_blob_sha": "0e35a5c00c406c5dc2f05152ca7866482f3a0585"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-007.json",
+        "git_blob_sha": "6a8956b5c6f5d6bbbcbb5df4a05cd8ddb0e89a15"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-CT-008.json",
+        "git_blob_sha": "ff3068fadc1ad00ba796ea4f86b836fa66a800fc"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-001.json",
+        "git_blob_sha": "14b5a922c442f03168b7f181384b42a6b9de1ad5"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-002.json",
+        "git_blob_sha": "7fd1ba666193309d411848c70fc23fa880da2044"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-003.json",
+        "git_blob_sha": "94c6c29b01d8c9bac44f0b5fdd34689abbcb2499"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-004.json",
+        "git_blob_sha": "119911c4427183b99803b75e42139ee7f94801c9"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-005.json",
+        "git_blob_sha": "6b471e9acbbd6500fb3f504512719246fec885b7"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-006.json",
+        "git_blob_sha": "91ee7f6f4126addea737db86456a268513fde618"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-007.json",
+        "git_blob_sha": "3e4b6e00b9569f8b089fc6c4ed3689937dd24d17"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-008.json",
+        "git_blob_sha": "2b873abacb546ba4dc0a502e1a77033d791fc22e"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-009.json",
+        "git_blob_sha": "9aac46e941071730ef6f13445c5abf64a30517a0"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-010.json",
+        "git_blob_sha": "f84fe814c0c668e927a07afbbd11b6835ab603db"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-011.json",
+        "git_blob_sha": "079298ada84fe07b040bb0830f119522ee695cbb"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-012.json",
+        "git_blob_sha": "f1e724e68e225c6ffcd74ee8783a55941262f1a1"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-013.json",
+        "git_blob_sha": "9c9a1eda0f6047cc50fc3cf98fb48113e8b83230"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-014.json",
+        "git_blob_sha": "11713b6649cabbf04379073d840db947bb6ee1ee"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-015.json",
+        "git_blob_sha": "03d9f5871c692e17bf8d7c582b5c934dc2b049fb"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-016.json",
+        "git_blob_sha": "83a7ce3b3dbd145d664e982185730702e9b19961"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-017.json",
+        "git_blob_sha": "600d768fba254560c3026092fb71ba424780f152"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-018.json",
+        "git_blob_sha": "243d8c23fbecaa004ed48c17884f7e7ff5a7afa0"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-019.json",
+        "git_blob_sha": "6a3bd5921ec4f2188abade6fd21cbf2d0ef57f8c"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-FUNC-020.json",
+        "git_blob_sha": "3909578976adda62a39aa2eb027ea9e8a3209408"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-001.json",
+        "git_blob_sha": "8e980c3a07f665763f5800cbda79a00d7b08de04"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-002.json",
+        "git_blob_sha": "72963f6769ffd77df3513c1524c66ca56e4018c8"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-003.json",
+        "git_blob_sha": "623633dfea51250f435124aada2557a19a207b99"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-004.json",
+        "git_blob_sha": "9413a0242245be243f9b08787d247d51edbb7e63"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-005.json",
+        "git_blob_sha": "3424962b7f5617e05dd54e5c8b37a3dac6bcb318"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-006.json",
+        "git_blob_sha": "eb6d13f5290333184a15e44612cc0d2d63228d25"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-007.json",
+        "git_blob_sha": "2a9c2ccd507c15f1f285db91c14ccc53f82a37a4"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/Tests/QSC-KMAC-TIMING-008.json",
+        "git_blob_sha": "42032df077bc267f874fce061bf15f28e292c2b7"
+      },
+      {
+        "path": "Assurance/Components/RCS/Results/claims.json",
+        "git_blob_sha": "48e9ca9fa59dad519fd9fc1e77b7e843e0a18438"
+      },
+      {
+        "path": "Assurance/Components/CSX/Results/claims.json",
+        "git_blob_sha": "ce4e5bab4127d9faeb8c3443b38e4d11567d13c8"
+      },
+      {
+        "path": "Assurance/Components/SHA2/Results/claims.json",
+        "git_blob_sha": "1cddfbf17c3a141df0ede9ec7b9ddce9d27e5436"
+      },
+      {
+        "path": "Assurance/Components/Entropy/Results/claims.json",
+        "git_blob_sha": "0ff36efbb42adfa12ad42181f4400381e432aaaf"
+      },
+      {
+        "path": "Assurance/Components/ChaCha/Results/results.json",
+        "git_blob_sha": "b900b8482e9360595b71e8a759f45508f504cafc"
+      },
+      {
+        "path": "Assurance/Components/SCB/Results/results.json",
+        "git_blob_sha": "482a9db1d40a0bbeeb7176bdf51a9e1587bf7c25"
+      },
+      {
+        "path": "Assurance/Components/QMAC/Results/results.json",
+        "git_blob_sha": "c368c130a46216c5f06650b8b31a0ac67ec87bd3"
+      },
+      {
+        "path": "Assurance/Components/Utilities/Results/results.json",
+        "git_blob_sha": "9688992ae3dc38a8a0e2a1e0a6b5ff00f6e42db8"
+      },
+      {
+        "path": "Assurance/Components/SystemUtilities/Results/results.json",
+        "git_blob_sha": "1764409f0c720ebc1a34bcd225731492eace9254"
+      },
+      {
+        "path": "Assurance/Components/Threading/Results/results.json",
+        "git_blob_sha": "c1427d3d4f40aa67c67e4da81de9a56978df41da"
+      },
+      {
+        "path": "Assurance/Components/Networking/Results/results.json",
+        "git_blob_sha": "d2c71ad1cdcdec4c1711d6ebb17522abefe2cbf0"
+      },
+      {
+        "path": "Assurance/Components/HardwareProviders/Results/results.json",
+        "git_blob_sha": "897b2ae4322f61ce9ec1e4d9905efeee63c3d299"
+      },
+      {
+        "path": "Assurance/Components/ML-KEM/Results/results.json",
+        "git_blob_sha": "e6c98cd252746abd068f13da9d427181bd8955ee"
+      },
+      {
+        "path": "Assurance/Components/ML-DSA/Results/results.json",
+        "git_blob_sha": "7452d696070762316810c7fc2581b195be85b42c"
+      },
+      {
+        "path": "Assurance/Components/FrodoKEM/Results/results.json",
+        "git_blob_sha": "78a74d821e28e30ad0060feb5a2de1f05ce27a66"
+      },
+      {
+        "path": "Assurance/Components/SLH-DSA/Results/results.json",
+        "git_blob_sha": "3df1102c81e674dce019c37d18e54f1e026bd77a"
+      },
+      {
+        "path": "Assurance/Components/ECC-P/Results/results.json",
+        "git_blob_sha": "4245121ac5877ab1757554f25ceae74313c70f3a"
+      },
+      {
+        "path": "Assurance/Components/Encoding/Results/results.json",
+        "git_blob_sha": "88d0fc5e85a91afe7c4b2f0b05fb5942bcd8f263"
+      },
+      {
+        "path": "Assurance/Components/X509/Results/results.json",
+        "git_blob_sha": "9d50d363fc0d51e0ea1a3995b8197298c4008adc"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/supplemental-qualification.json",
+        "git_blob_sha": "6c0f7138ba010ac7acfd633714f58dfdb7f2c955"
+      },
+      {
+        "path": "Assurance/Components/SHAKE/Results/supplemental-qualification.json",
+        "git_blob_sha": "3b27d6d476f0d491c867a097f95e74b1c7fe68c5"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/supplemental-qualification.json",
+        "git_blob_sha": "3dd38e4991699406b076588ea5a70d976cce238d"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/supplemental-qualification.json",
+        "git_blob_sha": "c942716b5cda41703868f489b6de6d79005e9131"
+      },
+      {
+        "path": "Assurance/Components/TLS13/Results/results.json",
+        "git_blob_sha": "57b474760c95ced9478ad0ab707576a397f941a0"
+      },
+      {
+        "path": "Assurance/Components/TLS13/Results/coverage.json",
+        "git_blob_sha": "e86e8c34ea8e844d743e0be251917d3dbafd66c2"
+      },
+      {
+        "path": "Assurance/Components/TLS13/Results/dependency-map.json",
+        "git_blob_sha": "47ad738e98d401d10f6e5be9d99613a90863b439"
+      },
+      {
+        "path": "Assurance/Components/SHA3/Results/claims.json",
+        "git_blob_sha": "a7644779a67458606e7661c1454de63a967a4d1b"
+      },
+      {
+        "path": "Assurance/Components/KMAC/Results/claims.json",
+        "git_blob_sha": "817fc7f99d1b255b6039c6df8bdf5a7bdba756bc"
+      },
+      {
+        "path": "Assurance/Components/CSHAKE/Results/claims.json",
+        "git_blob_sha": "6dd713485a511dbc068b301679bb32e5b36c37a5"
+      },
+      {
+        "path": "Assurance/Components/SHA2/Results/results.json",
+        "git_blob_sha": "0c779c42196c57a7db0c3bec4702d8f5e4e683b4"
+      },
+      {
+        "path": "Assurance/Components/Entropy/Results/dependency-map.json",
+        "git_blob_sha": "d400bb4d98bbdf0cfe9c538dbba1c7a20efb4d98"
+      },
+      {
+        "path": "Assurance/Components/ChaCha/Results/dependency-map.json",
+        "git_blob_sha": "4337ae650a831ff0dda7f970e52b3aad2818efc7"
+      },
+      {
+        "path": "Assurance/Components/SCB/Results/dependency-map.json",
+        "git_blob_sha": "2e5df40b49ab5570e7cdd3bc16d878d7f99f8420"
+      },
+      {
+        "path": "Assurance/Components/QMAC/Results/dependency-map.json",
+        "git_blob_sha": "544aa04a11ec05e2fc3f98234de62c93e688ed5a"
+      },
+      {
+        "path": "Assurance/Components/Utilities/Results/claims.json",
+        "git_blob_sha": "742c377a1451dbe760e2e69db2de050fa785efbe"
+      },
+      {
+        "path": "Assurance/Components/SystemUtilities/Results/claims.json",
+        "git_blob_sha": "4162a3972573dee6662ca919a64eeb206fc70c9c"
+      },
+      {
+        "path": "Assurance/Components/Threading/Results/claims.json",
+        "git_blob_sha": "7539dfedd9870bf4503f873245d4e4666eb5f33a"
+      },
+      {
+        "path": "Assurance/Components/Networking/Results/claims.json",
+        "git_blob_sha": "2961c8d274b74ffd05958521504fe750d96f3275"
+      }
+    ]
+  },
+  "disposition": {
+    "documentary_design_claim_dependency_reconciliation": "complete for registered scope",
+    "new_cryptanalytic_derivations": 0,
+    "new_protocol_model_executions": 0,
+    "new_qualification_executions": 0,
+    "original_component_acceptance": "retained"
+  }
+}
