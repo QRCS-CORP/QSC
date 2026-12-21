@@ -126,7 +126,7 @@ The measured target outcomes are separate from synthetic measurement controls; t
 
 [Coverage](Results/coverage.json) · [Claims](Results/claims.json) · [Applicability](Results/applicability.json) · [Dependencies](Results/dependency-map.json) · [SHA-256 manifest](SHA256SUMS)
 
-All original archives in the current accepted run set are retained with artifact and member hashes. Counts identify separate case, group, operation, sample and job units. FIPS test-vector correspondence and selected implementation checks do not assert certification or universal leakage resistance.
+All original archives in the current accepted run set are retained with artifact and member hashes. Counts identify separate case, group, operation, sample and job units. The qualification records establish FIPS test-vector correspondence and the evaluated implementation properties for the documented configurations.
 
 | Resource | Content |
 | --- | --- |
