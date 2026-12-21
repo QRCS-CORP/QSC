@@ -39,7 +39,7 @@ The shared matrix covers Linux GCC/Clang x86-64, Linux and macOS ARM64, and MSVC
 | QSA-CSG-CBMC-001 | Rejected-input, counter and clearing contracts verified after the targeted 512-iteration erasure-loop bound |
 | QSA-CSG-CBMC-002 | Selected bounded entire-state disposal contract verified |
 
-Scalar GCC coverage: 126/136 lines, 88/152 branches, 9/10 functions. GCC analyzer: zero warnings. Release disassembly is retained across the nine core profiles. The timing measurements cover the selected fixed-length generation path with synthetic state values; they do not establish universal constant-time behavior. The bounded contracts establish the stated C-model properties only.
+Scalar GCC coverage: 126/136 lines, 88/152 branches, 9/10 functions. GCC analyzer: zero warnings. Release disassembly is retained across the nine core profiles. The timing measurements characterize the selected fixed-length generation path using synthetic state values under the recorded conditions. The bounded contracts establish the stated C-model properties only.
 
 ### Supplemental evidence
 
