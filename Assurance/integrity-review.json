@@ -695,5 +695,72 @@
     "corrected_manifest_member_checks": 1001,
     "initial_manifest_member_checks": 971,
     "publication_executes_new_cryptographic_tests": false
+  },
+  "machine_readable_reconciliation": {
+    "status": "catalogue_reconciled",
+    "baseline_publication_revision": "e4180d2e91d3ca410d9b6cd019610c49d46903a4",
+    "scope": "Catalogue, existing qualification source provenance and integrity metadata; no new cryptographic executions.",
+    "catalogue_counts": {
+      "indexed_subjects": 34,
+      "stable_test_ids": 1247,
+      "registered_claims": 291,
+      "registered_applicability_entries": 308,
+      "registered_dependency_relationships": 92,
+      "coverage_reference_review_subjects": 33,
+      "design_protocol_review_claims": 289,
+      "design_protocol_review_dependency_relationships": 88
+    },
+    "hqc": {
+      "historical_evidence_revision": "cc9098c405bce8a699d3e0ad8a911882e0971c5f",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+      "stable_test_records_resolved": 8,
+      "indexed_passing_observations_checked_against_artifact_member_register": 432,
+      "run_id": 49961472169,
+      "workflow_jobs_successful": 18,
+      "record": "Common/Reports/HQCNativeQualification/results.json"
+    },
+    "aes": {
+      "record": "Components/AES/Results/current-qualification.json",
+      "production_source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+      "assurance_commit": "1a46e3ef649212280127b6856efc821c581a1b43",
+      "workflow_jobs_successful": 26,
+      "workflow_runs": [
+        50434828536,
+        50434869119,
+        50434889733,
+        50434908176,
+        50434926044,
+        50434945990
+      ]
+    },
+    "keccak": {
+      "revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ],
+      "workflow_jobs_successful": 23,
+      "hosted_profiles": 18,
+      "hosted_named_groups_passed": 2419,
+      "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+    }
   }
 }

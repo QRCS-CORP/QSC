@@ -21,7 +21,96 @@
       "coverage": "Components/AES/Results/coverage.json",
       "artifacts": "Components/AES/Results/artifacts.json",
       "applicability": "Components/AES/Results/applicability.json",
-      "analysis": "Components/AES/Analysis/README.md"
+      "analysis": "Components/AES/Analysis/README.md",
+      "current_qualification": {
+        "status": "accepted_within_recorded_automated_qualification_scope",
+        "production_source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+        "assurance_commit": "1a46e3ef649212280127b6856efc821c581a1b43",
+        "execution_index": "Components/AES/Results/README.md#current-qualification-executions",
+        "technical_assessment": "Components/AES/Analysis/README.md",
+        "workflow_runs": [
+          {
+            "discipline": "extended_qualification",
+            "run_id": 50434828536,
+            "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434828536",
+            "successful_jobs": 21,
+            "total_jobs": 21
+          },
+          {
+            "discipline": "core_scalar_functional_and_analysis",
+            "run_id": 50434869119,
+            "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434869119",
+            "successful_jobs": 1,
+            "total_jobs": 1
+          },
+          {
+            "discipline": "core_timing",
+            "run_id": 50434889733,
+            "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434889733",
+            "successful_jobs": 1,
+            "total_jobs": 1
+          },
+          {
+            "discipline": "core_cbmc",
+            "run_id": 50434908176,
+            "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434908176",
+            "successful_jobs": 1,
+            "total_jobs": 1
+          },
+          {
+            "discipline": "core_binsec",
+            "run_id": 50434926044,
+            "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434926044",
+            "successful_jobs": 1,
+            "total_jobs": 1
+          },
+          {
+            "discipline": "alternate_hba_cbmc",
+            "run_id": 50434945990,
+            "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434945990",
+            "successful_jobs": 1,
+            "total_jobs": 1
+          }
+        ],
+        "metrics": {
+          "successful_workflows": 6,
+          "total_workflows": 6,
+          "successful_jobs": 26,
+          "total_jobs": 26,
+          "compiler_backend_profiles": 11,
+          "named_groups_passed": 764,
+          "named_groups_expected": 764,
+          "core_named_groups": 28,
+          "extended_named_groups": 736,
+          "production_timing_targets_below_threshold": 58,
+          "production_timing_target_profile_executions": 58,
+          "maximum_absolute_t_statistic": 3.621476,
+          "timing_detection_threshold": 10,
+          "timing_controls_qualified": 18,
+          "timing_controls_executed": 18,
+          "cbmc_distinct_verified_production_targets": 8,
+          "binsec_distinct_verified_production_targets": 8,
+          "current_gcc_analyzer_diagnostics": 0
+        },
+        "metrics_basis": "Published AES component and execution reports; workflow job conclusions independently reconciled.",
+        "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "scope": "Recorded automated functional, instrumented, timing, bounded and relational verification results. Original source-pinned records retain their execution scope; broader analytical acceptance remains governed by the component assessment.",
+        "record": "Components/AES/Results/current-qualification.json"
+      },
+      "source_commit_role": "historical_qualification_baseline",
+      "qualification_revisions": [
+        {
+          "role": "historical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "record": "Components/AES/Results/results.json"
+        },
+        {
+          "role": "current_automated_qualification",
+          "source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+          "assurance_commit": "1a46e3ef649212280127b6856efc821c581a1b43",
+          "record": "Components/AES/Results/current-qualification.json"
+        }
+      ]
     },
     {
       "id": "SHA3",
@@ -59,8 +148,34 @@
         "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
         "hosted_named_groups_passed": 492,
         "hosted_named_groups_expected": 492,
-        "hosted_profiles": 18
-      }
+        "hosted_profiles": 18,
+        "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+        "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+        "workflow_run_id": 50681641891
+      },
+      "source_commit_role": "historical_scalar_analytical_baseline",
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ]
     },
     {
       "id": "SHAKE",
@@ -98,8 +213,34 @@
         "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
         "hosted_named_groups_passed": 738,
         "hosted_named_groups_expected": 738,
-        "hosted_profiles": 18
-      }
+        "hosted_profiles": 18,
+        "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+        "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+        "workflow_run_id": 50681641891
+      },
+      "source_commit_role": "historical_scalar_analytical_baseline",
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ]
     },
     {
       "id": "CSHAKE",
@@ -137,8 +278,34 @@
         "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
         "hosted_named_groups_passed": 369,
         "hosted_named_groups_expected": 369,
-        "hosted_profiles": 18
-      }
+        "hosted_profiles": 18,
+        "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+        "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+        "workflow_run_id": 50681641891
+      },
+      "source_commit_role": "historical_scalar_analytical_baseline",
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ]
     },
     {
       "id": "KMAC",
@@ -176,8 +343,34 @@
         "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
         "hosted_named_groups_passed": 820,
         "hosted_named_groups_expected": 820,
-        "hosted_profiles": 18
-      }
+        "hosted_profiles": 18,
+        "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+        "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+        "workflow_run_id": 50681641891
+      },
+      "source_commit_role": "historical_scalar_analytical_baseline",
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ]
     },
     {
       "id": "RCS",
@@ -652,6 +845,36 @@
       "integrity": "Components/FrodoKEM/SHA256SUMS"
     },
     {
+      "id": "HQC",
+      "name": "Hamming Quasi-Cyclic key encapsulation mechanism",
+      "aliases": "HQC, Hamming Quasi-Cyclic, HQC-1, HQC-3, HQC-5, code-based KEM",
+      "scope": "Implemented HQC-1/3/5 compact-key generic and parameter-qualified APIs; native functional, seeded regression, negative checks, reference and AVX2/PCLMUL configurations, sanitizer instrumentation.",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+      "publication_status": "native_functional_conformance_complete_extended_acceptance_held",
+      "readme": "Common/Reports/HQCNativeQualification/README.md",
+      "results": "Common/Reports/HQCNativeQualification/results.json",
+      "test_index": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/README.md",
+      "claims": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/claims.json",
+      "artifacts": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/artifacts.json",
+      "applicability": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/applicability.json",
+      "dependencies": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/dependency-map.json",
+      "analysis": "Common/Reports/HQCNativeQualification/README.md#technical-assessment",
+      "integrity": "Common/Reports/HQCNativeQualification/SHA256SUMS",
+      "historical_results": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/results.json",
+      "historical_evidence_revision": "cc9098c405bce8a699d3e0ad8a911882e0971c5f",
+      "record_path_base": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/",
+      "qualification_revisions": [
+        {
+          "role": "native_functional_and_sanitizer",
+          "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+          "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+          "workflow_run_id": 49961472169,
+          "record": "Common/Reports/HQCNativeQualification/results.json"
+        }
+      ]
+    },
+    {
       "id": "SLH-DSA",
       "name": "SLH-DSA digital signatures",
       "aliases": "SLH-DSA SHAKE; SPHINCS+ compatibility",
@@ -796,6 +1019,49 @@
         "group_executions_passed": 1357,
         "group_executions_expected": 1357,
         "qualified_checkout": "867b83da22e208113b409a0ec67adbc2f5f97fdf"
+      },
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ],
+      "platform_qualification": {
+        "record": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+        "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+        "workflow_run_id": 50681641891,
+        "combined_hosted": {
+          "profiles_passed": 18,
+          "profiles_expected": 18,
+          "named_groups_passed": 2419,
+          "named_groups_expected": 2419,
+          "release": 1062,
+          "sanitizer": 1062,
+          "coverage": 295,
+          "subjects": {
+            "SHA3": 492,
+            "SHAKE": 738,
+            "CSHAKE": 369,
+            "KMAC": 820
+          },
+          "linux_cmake_integration_smoke_builds_passed": 14
+        }
       }
     },
     {
@@ -2104,7 +2370,15 @@
     "QSA-TLS13-FUNC-06-37-018": "Components/TLS13/Results/Tests/QSA-TLS13-FUNC-06-37-018.json",
     "QSA-TLS13-FUNC-06-37-019": "Components/TLS13/Results/Tests/QSA-TLS13-FUNC-06-37-019.json",
     "QSA-12-INTEROP-001": "Components/TLS13/Results/Tests/QSA-12-INTEROP-001.json",
-    "QSA-12-INTEROP-002": "Components/TLS13/Results/Tests/QSA-12-INTEROP-002.json"
+    "QSA-12-INTEROP-002": "Components/TLS13/Results/Tests/QSA-12-INTEROP-002.json",
+    "QSA-HQC-1-FUNC-001": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-1-FUNC-001.json",
+    "QSA-HQC-3-FUNC-001": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-3-FUNC-001.json",
+    "QSA-HQC-5-FUNC-001": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-5-FUNC-001.json",
+    "QSA-HQC-GENERIC-FUNC-001": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-001.json",
+    "QSA-HQC-GENERIC-FUNC-002": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-002.json",
+    "QSA-HQC-GENERIC-FUNC-003": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-003.json",
+    "QSA-HQC-GENERIC-FUNC-004": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-GENERIC-FUNC-004.json",
+    "QSA-HQC-GENERIC-KAT-001": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/Tests/QSA-HQC-GENERIC-KAT-001.json"
   },
   "claims": "claims.json",
   "applicability": "applicability.json",
@@ -2129,7 +2403,8 @@
       },
       "core_reference_record_executions": 6198,
       "extended_release_sanitizer_reference_record_executions": 206118,
-      "extended_coverage_reference_record_executions": 9369
+      "extended_coverage_reference_record_executions": 9369,
+      "scope": "Historical qualification metrics at the registered source baseline; the current automated qualification metrics are separately recorded in the AES current_qualification record."
     },
     "SHA3": {
       "stable_test_ids": 31,
@@ -2629,9 +2904,24 @@
       "unsupported_cpu_jobs": 2,
       "harness_build_failure_jobs": 1,
       "total_job_attempts": 20
+    },
+    "HQC": {
+      "archive_members_hashed": 462,
+      "internal_manifest_entries_verified": 444,
+      "native_functional_groups": 432,
+      "sanitizer_groups": 192,
+      "generic_kem_roundtrips": 5400,
+      "sanitizer_generic_kem_roundtrips": 2400,
+      "successful_builds": 54,
+      "successful_jobs": 18,
+      "sanitizer_profiles": 8,
+      "release_profiles": 10,
+      "original_archives": 18,
+      "stable_test_ids": 8,
+      "indexed_observations": 432
     }
   },
-  "source_commit_scope": "Legacy AES and Keccak baseline; individual component source_commit fields govern applicability.",
+  "source_commit_scope": "Legacy AES and Keccak scalar baseline; component source_commit fields identify registered baselines, while qualification_revisions identifies additional source-pinned campaigns where present.",
   "source_commits_by_subject": {
     "AES": "9f152147ba5cec62b443753dad9df3e1886da880",
     "SHA3": "9f152147ba5cec62b443753dad9df3e1886da880",
@@ -2665,7 +2955,8 @@
     "ECC-Edwards": "edaab8bed402a08d1c2716492545553abf59afb0",
     "Encoding": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
     "X509": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
-    "TLS13": "14d2dc39f796b82a447325c2654658ba543cba12"
+    "TLS13": "14d2dc39f796b82a447325c2654658ba543cba12",
+    "HQC": "edaab8bed402a08d1c2716492545553abf59afb0"
   },
   "legacy_primary_delivery_manifest": "legacy-primary-delivery.SHA256SUMS",
   "foundation_publication": {
@@ -2912,7 +3203,8 @@
       "current_root_tree": "f56aea161212f6566af9a6d2c8d6efa36d7763ce",
       "historical_source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
       "identical_relevant_source_header_blobs": 10,
-      "note": "Historical source-specific evidence retained; configuration-specific current runtime and flags independently verified."
+      "note": "Historical source-specific evidence retained; configuration-specific current runtime and flags independently verified.",
+      "scope": "Core qualification source comparison at the recorded inspection revision; the subsequent hosted platform campaign has its own source identity."
     },
     "status": "accepted_within_qualified_scope",
     "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
@@ -3126,6 +3418,47 @@
         },
         "linux_cmake_integration_smoke_builds_passed": 14
       }
+    },
+    "qualification_revisions": [
+      {
+        "role": "scalar_analytical",
+        "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+        "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+        "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+      },
+      {
+        "role": "hosted_core",
+        "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+        "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+        "workflow_run_id": 50665139699,
+        "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+      },
+      {
+        "role": "hosted_platform",
+        "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+        "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+        "workflow_run_id": 50681641891,
+        "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+      }
+    ],
+    "current_hosted_summary": {
+      "profiles_passed": 18,
+      "profiles_expected": 18,
+      "named_groups_passed": 2419,
+      "named_groups_expected": 2419,
+      "release": 1062,
+      "sanitizer": 1062,
+      "coverage": 295,
+      "subjects": {
+        "SHA3": 492,
+        "SHAKE": 738,
+        "CSHAKE": 369,
+        "KMAC": 820
+      },
+      "linux_cmake_integration_smoke_builds_passed": 14,
+      "core_run_id": 50665139699,
+      "platform_run_id": 50681641891,
+      "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
     }
   },
   "qsa12": {
@@ -3149,7 +3482,12 @@
     "register": "Common/Reports/HQCNativeQualification/results.json",
     "integrity": "Common/Reports/HQCNativeQualification/SHA256SUMS",
     "run_id": 49961472169,
-    "successful_jobs": 18
+    "successful_jobs": 18,
+    "component_id": "HQC",
+    "historical_evidence_revision": "cc9098c405bce8a699d3e0ad8a911882e0971c5f",
+    "historical_results": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/results.json",
+    "stable_test_ids": 8,
+    "indexed_passing_observations": 432
   },
   "implementation_review": {
     "phase": "source_baseline_and_initial_review",
@@ -3208,5 +3546,31 @@
       "readmes_revised": 53,
       "primary_readmes_preserved": 38
     }
+  },
+  "test_path_resolution": "Relative record paths resolve from Assurance/. Absolute immutable GitHub record URLs identify separately retained source-pinned evidence; resolve relative references inside those records from the Assurance/ tree at their pinned revision.",
+  "catalogue_summary": {
+    "indexed_subjects": 34,
+    "stable_test_ids": 1247,
+    "registered_claims": 291,
+    "registered_applicability_entries": 308,
+    "registered_dependency_relationships": 92,
+    "coverage_reference_review_subjects": 33,
+    "design_protocol_review_claims": 289,
+    "design_protocol_review_dependency_relationships": 88
+  },
+  "machine_readable_reconciliation": {
+    "status": "catalogue_reconciled",
+    "prior_catalogue_revision": "e4180d2e91d3ca410d9b6cd019610c49d46903a4",
+    "subjects": [
+      "AES",
+      "SHA3",
+      "SHAKE",
+      "CSHAKE",
+      "KMAC",
+      "HQC"
+    ],
+    "hqc_evidence_revision": "cc9098c405bce8a699d3e0ad8a911882e0971c5f",
+    "source_revision_role": "Original registered source identities retained; supplemental campaign revisions listed separately.",
+    "integrity_review": "integrity-review.json"
   }
 }

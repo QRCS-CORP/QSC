@@ -25,7 +25,7 @@ QSC combines inspectable implementations and detailed technical specifications w
 
 QSC's public assurance programme evaluates cryptographic correctness, implementation security and selected properties of compiled machine code. The source-pinned evidence covers standardized and original cryptographic algorithms, post-quantum cryptography, elliptic curves, TLS 1.3, certificate processing and foundational system services. The Assurance catalogue provides component reports, independent reference results, coverage inventories, sanitizer and fuzzing results, timing assessments, bounded formal verification, relational binary analysis, native instruction inspection and cryptographic design assessments.
 
-**33 indexed component subjects · 1,239 stable test identifiers · 289 recorded design and implementation claims**
+**34 indexed component subjects · 1,247 stable test identifiers · 291 recorded design and implementation claims**
 
 [Complete assurance catalogue](Assurance/README.md#qualified-technology-catalogue) · [Machine-readable test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Qualification methods](Assurance/README.md#verification-disciplines-and-test-discovery) · [Technical security assessments](Assurance/README.md#technical-security-assessments)
 
@@ -88,7 +88,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 | **Hardware-Key Integration** | Optional PKCS#11/HSM, NCrypt/TPM, TPM2-TSS, Arm PSA/TF-M, ATECC608, SE050 and Apple/Android keystore providers; protected signing bridges for TLS/X.509 |
 | **External Entropy** | Opt-in ETR true-random callback interface with SHAKE-512 conditioning |
 | **Coding Discipline** | MISRA-adjacent QRCS secure C coding discipline, documented interfaces and explicit resource handling |
-| **Cryptographic Assurance** | 33 indexed subjects, 1,239 test identifiers, 289 design and implementation claims; reference comparisons, dynamic analysis, statistical timing, bounded formal and relational binary verification, compiled-code inspection; see [Assurance](Assurance/README.md) |
+| **Cryptographic Assurance** | 34 indexed subjects, 1,247 test identifiers, 291 design and implementation claims; reference comparisons, dynamic analysis, statistical timing, bounded formal and relational binary verification, compiled-code inspection; see [Assurance](Assurance/README.md) |
 | **Platforms** | Windows (MSVC), Linux (GCC), macOS (Clang) |
 | **Language Interop** | Public native C interface; commercially licensed C SDK, C ABI, C++, C#, Rust, Python, Go, Java, and OpenSSL integration wrappers (see [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)) |
 | **Self-Contained** | Software cryptographic core requires no external cryptographic runtime; optional selected hardware adapters may need vendor/platform middleware |
@@ -214,7 +214,7 @@ QSC maintains a documented engineering assurance programme that evaluates the im
 
 ### Component Assurance Programme
 
-The [QSC Assurance catalogue](Assurance/README.md#qualified-technology-catalogue) provides a uniform technical report for every indexed subject and a separate HQC native qualification report. Its consolidated registers record **1,239 stable test identifiers**, **289 design and implementation claims**, **88 dependency relationships**, and identity verification of **181 production translation units**. The programme reconciles 23 coverage records and 233 analytical test records, preserving the exact scope of each measurement and the properties established by formal and compiled-code analysis.
+The [QSC Assurance catalogue](Assurance/README.md#qualified-technology-catalogue) provides a uniform technical report for every indexed subject, including the HQC native qualification report. Its consolidated registers record **1,247 stable test identifiers**, **291 design and implementation claims**, **92 dependency relationships**, and identity verification of **181 production translation units**. The programme reconciles 23 coverage records and 233 analytical test records, preserving the exact scope of each measurement and the properties established by formal and compiled-code analysis.
 
 | Verification discipline | Engineering purpose |
 |---|---|
