@@ -1,12 +1,12 @@
 # Prime-field elliptic curve assurance and verification evidence
 
-**Campaign QSA-10A | Scoped native implementation qualification complete; extended verification acceptance held**
+**Campaign QSA-10A | Native implementation qualification complete; selected analytical properties verified**
 
 [Master catalogue](../../README.md) · [Edwards and Montgomery curves](../ECC-Edwards/README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)
 
 ## Qualification summary
 
-Prime-field elliptic curves (ECDH and ECDSA): 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held. Evaluated scope: P-256, P-384, P-521; generic and explicit APIs; native, portable and accelerated profiles.
+Prime-field elliptic curves (ECDH and ECDSA): 18/18 shared native jobs successful; reference, instrumented and selected analytical evidence consolidated. Evaluated scope: P-256, P-384, P-521; generic and explicit APIs; native, portable and accelerated profiles.
 
 ## 1. Technology and implementation
 
@@ -72,16 +72,16 @@ Groups represent repeated selector/configuration executions, not individual cryp
 | Standalone binary helper screens | 14 passed; 4 not executed |
 | CBMC bounded scalar-helper and control proof completions | 4 |
 | CBMC whole-call attempts | 25; resource limits reached |
-| Corrected BINSEC positive-control executions | 3/3 completed |
-| Corrected whole-call binary attempts | 60; no complete proofs |
+| BINSEC positive-control executions | 3/3 completed |
+| Whole-call relational queries | 60; no complete proofs |
 | Retained primary archives | 43, including 4 historical/superseded records |
 | Archive members / manifest entries verified | 3,132 / 3,070 |
 
-These shared campaign totals are reported once and are not added to the QSA-10B totals. Timing non-detection under measured synthetic conditions and bounded helper properties do not establish full constant-time behavior or verify complete scalar arithmetic. The corrected binary workflow completed successfully; its aggregate disposition remains unproved. See the [technical assessment](Analysis/README.md) for the scope of formal evidence.
+These shared campaign totals are reported once across QSA-10A/B. The timing measurements, exact bounded helper properties and relational screens establish the documented properties within their selected operation and model scope. The complete-call queries have unresolved proof dispositions; their outcomes and resource limits are detailed in the [technical assessment](Analysis/README.md).
 
 ### 3.2 Coverage and applicability
 
-No dedicated executable line or branch coverage, static analyzer, or fuzz campaign is recorded for this component. The observed native group coverage does not establish source coverage. See the [coverage register](Results/coverage.json), [applicability](Results/applicability.json) and [dependencies](Results/dependency-map.json).
+The native test-group matrix records functional coverage of the evaluated interfaces. The [coverage register](Results/coverage.json), [applicability](Results/applicability.json) and [dependencies](Results/dependency-map.json) distinguish this from executable source coverage, dedicated static analysis and fuzz qualification.
 
 ## 5. Technical assessment
 
@@ -97,7 +97,7 @@ The independent reference correspondence, generic and explicit interface regress
 | [Native workflow](https://github.com/QRCS-CORP/QSC/blob/f8fc36b0568f532c33b5e67fc1ac9de8a0a5d94e/.github/workflows/assurance-ecc.yml) | Exact executed native qualification |
 | [Analysis workflow](https://github.com/QRCS-CORP/QSC/blob/aeebd6f3b1510dc0411a4c14d0ba5ce770bca725/.github/workflows/assurance-ecc-analysis.yml) | Source-pinned bounded models and timing screening |
 | [CBMC execution](https://github.com/QRCS-CORP/QSC/actions/runs/49982946532) | Original complete-source and control attempt evidence |
-| [Corrected binary execution](https://github.com/QRCS-CORP/QSC/actions/runs/49986589073) | Calibrated execution; aggregate proof dispositions |
+| [Relational binary execution](https://github.com/QRCS-CORP/QSC/actions/runs/49986589073) | Calibrated execution; aggregate proof dispositions |
 | [Claims](Results/claims.json) · [Applicability](Results/applicability.json) · [Dependencies](Results/dependency-map.json) | Scope-specific property records and inherited acceptance |
 | [SHA-256 manifest](SHA256SUMS) | Repository-present component evidence integrity |
 

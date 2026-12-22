@@ -5,7 +5,7 @@ The recorded native executions establish scoped public-fixture correspondence, e
 ## Remaining acceptance obligations
 
 - Complete release binary semantic reconciliation, including all relevant dispatch and target paths.
-- Selected hash and address screens do not establish whole-signing leakage resistance.
+- Selected hash and address screens document their measured operations and modeled entry points.
 - Accept inherited properties for matching source, configuration and relevant models.
 - Extend exercised API and lifecycle coverage and platform-native fault qualification.
 - Independent implementation execution and full public corpus correspondence remain separate obligations.

@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "repository": "QRCS-CORP/QSC",
+  "workflow_run_id": 50681641891,
+  "attempt": 1,
+  "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+  "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+  "summary": {
+    "profiles_passed": 8,
+    "profiles_expected": 8,
+    "named_groups_passed": 1062,
+    "named_groups_expected": 1062,
+    "release": 472,
+    "asan_ubsan": 295,
+    "msvc_asan": 177,
+    "coverage": 118,
+    "manifest_members_verified": 780,
+    "linux_cmake_integration_smoke_builds_passed": 5,
+    "subjects": {
+      "SHA3": 216,
+      "SHAKE": 324,
+      "CSHAKE": 162,
+      "KMAC": 360
+    }
+  },
+  "profiles": [
+    {
+      "profile": "linux-aarch64-clang-arm-sha3",
+      "job_id": 156388883378,
+      "artifact_id": 17388063667,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388063667",
+      "archive_bytes": 5351472,
+      "archive_sha256": "09a405fab69bdfbecddc6a940764f9474070b5bf18feb115df2a79560ab7909a",
+      "verified_manifest_members": 87,
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "named_groups_passed": 118,
+      "named_groups_expected": 118,
+      "status": "PASS"
+    },
+    {
+      "profile": "linux-aarch64-clang-portable",
+      "job_id": 156388883478,
+      "artifact_id": 17388398819,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388398819",
+      "archive_bytes": 5007183,
+      "archive_sha256": "f9955bcbfb1429007856b8cce6f0056e12eefc7b6b7df44d838f1c02e0b1ee0a",
+      "verified_manifest_members": 85,
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "named_groups_passed": 118,
+      "named_groups_expected": 118,
+      "status": "PASS"
+    },
+    {
+      "profile": "linux-aarch64-gcc-arm-sha3",
+      "job_id": 156388883313,
+      "artifact_id": 17388003621,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388003621",
+      "archive_bytes": 5017039,
+      "archive_sha256": "54f77e57dc62000398024838a4f6fe3fe84e373582410559ff7d586e5f95a058",
+      "verified_manifest_members": 131,
+      "modes": [
+        "release",
+        "asan-ubsan",
+        "coverage"
+      ],
+      "named_groups_passed": 177,
+      "named_groups_expected": 177,
+      "status": "PASS"
+    },
+    {
+      "profile": "linux-aarch64-gcc-portable",
+      "job_id": 156388883337,
+      "artifact_id": 17388737352,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388737352",
+      "archive_bytes": 4233539,
+      "archive_sha256": "71e8f81c717496acf6732cee3e073bbc1746fe9c4f9168b2618fca8432f363ae",
+      "verified_manifest_members": 128,
+      "modes": [
+        "release",
+        "asan-ubsan",
+        "coverage"
+      ],
+      "named_groups_passed": 177,
+      "named_groups_expected": 177,
+      "status": "PASS"
+    },
+    {
+      "profile": "linux-x86_64-gcc-unrolled",
+      "job_id": 156388883349,
+      "artifact_id": 17388632724,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388632724",
+      "archive_bytes": 4029973,
+      "archive_sha256": "21e43a9128396c2ae096c187ef3272ccace330945321fa0764d7e291220207b5",
+      "verified_manifest_members": 85,
+      "modes": [
+        "release",
+        "asan-ubsan"
+      ],
+      "named_groups_passed": 118,
+      "named_groups_expected": 118,
+      "status": "PASS"
+    },
+    {
+      "profile": "windows-x86_64-msbuild-avx",
+      "job_id": 156388883348,
+      "artifact_id": 17388258247,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388258247",
+      "archive_bytes": 8471192,
+      "archive_sha256": "8679932d8b18c2595b6201df19ab3d495633bfb5f62f3727e4ebefb3e93ae2f4",
+      "verified_manifest_members": 88,
+      "modes": [
+        "release",
+        "asan"
+      ],
+      "named_groups_passed": 118,
+      "named_groups_expected": 118,
+      "status": "PASS"
+    },
+    {
+      "profile": "windows-x86_64-msbuild-avx2",
+      "job_id": 156388883371,
+      "artifact_id": 17388104505,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388104505",
+      "archive_bytes": 8789588,
+      "archive_sha256": "dcdf3c196a5fcb42c97d50a9a850cf90558c1c9b0a432b286b337c369215e8fb",
+      "verified_manifest_members": 88,
+      "modes": [
+        "release",
+        "asan"
+      ],
+      "named_groups_passed": 118,
+      "named_groups_expected": 118,
+      "status": "PASS"
+    },
+    {
+      "profile": "windows-x86_64-msbuild-avx512",
+      "job_id": 156388883339,
+      "artifact_id": 17388791785,
+      "artifact_url": "https://github.com/QRCS-CORP/QSC/actions/runs/50681641891/artifacts/17388791785",
+      "archive_bytes": 8868043,
+      "archive_sha256": "67e7e3df38195282fd9dc3435a7cbee34ced729123d848a7d0843965719366cf",
+      "verified_manifest_members": 88,
+      "modes": [
+        "release",
+        "asan"
+      ],
+      "named_groups_passed": 118,
+      "named_groups_expected": 118,
+      "status": "PASS"
+    }
+  ],
+  "combined_hosted": {
+    "profiles_passed": 18,
+    "profiles_expected": 18,
+    "named_groups_passed": 2419,
+    "named_groups_expected": 2419,
+    "release": 1062,
+    "sanitizer": 1062,
+    "coverage": 295,
+    "subjects": {
+      "SHA3": 492,
+      "SHAKE": 738,
+      "CSHAKE": 369,
+      "KMAC": 820
+    },
+    "linux_cmake_integration_smoke_builds_passed": 14
+  },
+  "coverage": [
+    {
+      "profile": "linux-aarch64-gcc-arm-sha3",
+      "functions": [
+        69,
+        69
+      ],
+      "lines": [
+        3328,
+        3335
+      ],
+      "branch_outcomes_taken": [
+        856,
+        1496
+      ]
+    },
+    {
+      "profile": "linux-aarch64-gcc-portable",
+      "functions": [
+        61,
+        61
+      ],
+      "lines": [
+        3266,
+        3273
+      ],
+      "branch_outcomes_taken": [
+        828,
+        1464
+      ]
+    }
+  ],
+  "provenance": "Independent platform qualification evidence review; workflow job results and archive metadata reconciled at publication. Original ZIPs are available through hosted artifact links and retained in the separate QRCS platform evidence package. This register identifies the verified digest and count for each profile; it does not replace raw results or their manifests."
+}

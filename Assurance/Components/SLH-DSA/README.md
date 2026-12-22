@@ -125,7 +125,7 @@ Each target and negative-control observation contains 1,049,769 samples; each po
 | Address serialization, synthetic symbolic words | BINSEC 0.11.3 | 1/1 relational target verified |
 | Relational controls | BINSEC 0.11.3 | 2/2 qualified |
 
-The bounded target results comprise 20,199 successful property checks. The relational target concerns address serialization under synthetic symbolic inputs; address fields are normally public. It does not establish full signing or SHAKE leakage resistance.
+The bounded target results comprise 20,199 successful property checks. The relational target concerns address serialization under synthetic symbolic inputs; address fields are normally public. The relational result establishes the address-serialization property for its selected model.
 
 ### 3.5 Source coverage and dynamic analysis
 

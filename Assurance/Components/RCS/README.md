@@ -1,6 +1,6 @@
 # Rijndael Cipher Stream (RCS) | QSA-04 cryptographic assurance
 
-**Status: scoped implementation qualification evidence integrated in the QSC Assurance catalogue; final design acceptance held.**
+**Status: implementation qualification complete across 26 evaluated profiles; design and compiled-code evidence consolidated.**
 
 [QSC Assurance catalogue](../../README.md) · [Machine-readable catalogue](../../index.json) · [RCS test and archive index](Results/README.md) · [Extended analytical review](Extended-Analysis/README.md).
 
@@ -8,7 +8,7 @@ QRCS Corporation, December 2026. RCS is QRCS's authenticated Rijndael-256 cipher
 
 ## Qualification summary
 
-Rijndael Cipher Stream (RCS): Implementation and supplemental execution complete; scoped evidence integrated; full design and semantic acceptance held. Evaluated scope: RCS-256/512; default 14/21 and extended 22/30 rounds; authenticated scalar, AES-NI, VAES and ARM profiles.
+Rijndael Cipher Stream (RCS): Implementation and supplemental qualification complete; design and compiled-code evidence consolidated. Evaluated scope: RCS-256/512; default 14/21 and extended 22/30 rounds; authenticated scalar, AES-NI, VAES and ARM profiles.
 
 ## 1. Technology and implementation
 

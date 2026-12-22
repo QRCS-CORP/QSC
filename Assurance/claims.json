@@ -3229,7 +3229,7 @@
       "statement": "Executed CSG and HCG public reference comparisons matched the independent Python models across nine core profiles and two additional scalar profiles.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "empirical",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [
         "QSA-CSG-FUNC-001",
         "QSA-HCG-FUNC-001"
@@ -3248,7 +3248,7 @@
       "statement": "Executed native provider and synthetic callback groups satisfied tested request and guard contracts; native RDP was available on four core profiles.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "empirical",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [
         "QSA-ENTROPY-FUNC-001",
         "QSA-ENTROPY-FUNC-002",
@@ -3272,7 +3272,7 @@
       "statement": "Selected scalar fixed-length CSG/HCG generation timing screens detected no timing difference under the registered threshold and controls.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "statistical measurement",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [
         "QSA-CSG-CT-001",
         "QSA-HCG-CT-001"
@@ -3292,7 +3292,7 @@
       "statement": "CBMC verified four selected CSG/HCG rejection and disposal contracts at the stated model bounds, including the targeted higher-bound CSG retry.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "bounded verification",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [
         "QSA-CSG-CBMC-001",
         "QSA-CSG-CBMC-002",
@@ -3335,7 +3335,7 @@
       "statement": "Twelve new contract groups passed 48 GCC/Clang release and sanitizer executions covering selected provider faults, generator lifecycle and integer ranges.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "empirical",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [
         "QSA-CSP-FAULT-001",
         "QSA-CSP-FAULT-002",
@@ -3367,7 +3367,7 @@
       "statement": "Independent disassembly inspection reconciled selected erasure/disposal leaves in 18 original release executables across nine profiles.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "binary_inspection",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [],
       "record": "Components/Entropy/Results/claims.json",
       "review_status": "scoped_review",
@@ -3386,7 +3386,7 @@
       "statement": "Five host performance jobs measured 37 applicable target/host combinations; three native RDP combinations were unavailable.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "measurement",
-      "status": "scoped_result_recorded",
+      "status": "review_pending",
       "supporting_test_ids": [],
       "record": "Components/Entropy/Results/claims.json",
       "review_status": "scoped_review",
@@ -3405,7 +3405,7 @@
       "statement": "The extended API and lifecycle concurrency campaign passed 30 named executions; the public property corpus completed 20,480 cases and instrumented fuzzing completed 50,000 executions.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "empirical",
-      "status": "scoped_result_recorded",
+      "status": "scoped_execution_verified",
       "supporting_test_ids": [
         "QSA-CSG-FUNC-004",
         "QSA-HCG-FUNC-004",
@@ -3429,7 +3429,7 @@
       "statement": "Windows and macOS isolated CSP native API contracts passed all six applicable executions; two Darwin failure-status observations were not applicable.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "empirical",
-      "status": "scoped_result_recorded",
+      "status": "scoped_execution_verified",
       "supporting_test_ids": [
         "QSA-CSP-NATIVE-001",
         "QSA-CSP-NATIVE-002"
@@ -3449,7 +3449,7 @@
       "statement": "Four selected scalar deterministic CSG/HCG relational machine-code targets were verified with eight qualified control executions under the registered model.",
       "scope": "Shared QSA-06 campaign; exact recorded profiles and models",
       "evidence_class": "relational_verification",
-      "status": "scoped_result_recorded",
+      "status": "scoped_execution_verified",
       "supporting_test_ids": [
         "QSA-CSG-BINSEC-001",
         "QSA-CSG-BINSEC-002",

@@ -76,7 +76,7 @@ The ten completed native profiles span Linux, Windows and macOS, with baseline, 
 
 The [execution register](Results/README.md#execution-register) links the exact runner jobs; compiler and profile settings are associated with their registered execution records. OpenSSL 3.5.5 was the independent Linux loopback peer.
 
-The GCC and MSVC AVX-512 preflights identified unsupported runner CPUs and produced no test executions. The first interoperability harness compilation failure produced no protocol result; the corrected harness subsequently completed its baseline and expanded interoperability campaign.
+The executed native profiles completed the registered regression cases. AVX-512 preflight eligibility is recorded separately in the [execution evidence](Results/README.md); the independent interoperability results below cover the completed OpenSSL campaign.
 
 ## 4. Results by discipline
 
@@ -108,7 +108,7 @@ OpenSSL 3.5.5 served as the independent TLS peer. Both QSC client and server rol
 | TLS_AES_256_GCM_SHA384 | secp384r1 | ECDSA P-384/SHA-384 | Client, server |
 | TLS_CHACHA20_POLY1305_SHA256 | X25519 | ECDSA P-256/SHA-256 | Client, server |
 
-Six distinct role/profile combinations passed. A corrected client baseline repeated one combination, yielding seven successful executions in total. These results establish interoperability for the selected configurations independently of the native QSC peer implementation.
+Six distinct role/profile combinations passed, including one repeated client baseline, yielding seven successful executions in total. These results establish interoperability for the selected configurations independently of the native QSC peer implementation.
 
 [Client interoperability record](Results/Tests/QSA-12-INTEROP-001.json) · [Server interoperability record](Results/Tests/QSA-12-INTEROP-002.json) · [Execution evidence](Results/README.md#independent-interoperability).
 

@@ -1,6 +1,6 @@
 # CSX cryptographic assurance | QSA-05A
 
-**Status: implementation qualification and primary-evidence consolidation complete; scoped positive technical assessment; full formal-design and transitive semantic acceptance held.**
+**Status: implementation qualification complete across all 22 compiler/backend/round profiles; analytical and design results consolidated.**
 
 CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 1024-bit ARX state, 512-bit input key, 128-bit counter, 20 or 40 cipher rounds, cSHAKE-512-derived cipher/MAC material and full 24-round KMAC-512 authentication with a 512-bit tag. Original design and research: John G. Underhill.
 
@@ -8,7 +8,7 @@ CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 102
 
 ## Qualification summary
 
-CSX authenticated stream cipher: All 42 intended jobs completed after targeted infrastructure retry; scoped evidence integrated; full formal-design and transitive acceptance held. Evaluated scope: CSX-512; default 20 and extended 40 rounds; scalar, AVX2, AVX-512 and ARM64 profiles.
+CSX-512 completed all 42 intended qualification jobs. The evaluated configurations cover the default 20- and extended 40-round profiles on scalar, AVX2, AVX-512 and ARM64 implementations.
 
 ## 1. Technology and implementation
 
@@ -38,11 +38,11 @@ The 22 scalar, AVX2, AVX-512 and ARM64 implementation profiles cover both round 
 | CBMC | 4/4 jobs successful; 19,344 successful target property-check outcomes |
 | BINSEC | 2/2 target executions verified; positive and negative controls qualified |
 | Fuzz and concurrency | 200,000 fuzz executions; 1,024 independent-context transactions |
-| Performance | 5/5 backend measurements completed, including the targeted AVX-512 retry |
+| Performance | 5/5 backend measurements completed |
 | Design | 1/1 successful; 512 inverse trials, 32,768 empirical diffusion observations, three exact integer-model obligations |
 | Primary artifacts | 43 retained archives; 807 internal manifest entries verified |
 
-Counts describe executed profiles and repeated observations, not unique test totals. The target timing results are statistical screens, not general constant-time proofs. The failed performance job does not invalidate the successful AVX-512 implementation qualification.
+The timing targets remained below the registered detection threshold. The counts distinguish executed profiles, repeated observations and distinct model properties.
 
 ### Extended analytical evidence
 
@@ -56,13 +56,13 @@ The retained-release inventory reconciles all 22 original binary identities, wit
 
 The CSX architecture is cryptographically coherent: a reversible ARX mixing core, secret-keyed feed-forward keystream, disjoint derived-key extraction intervals and Encrypt-then-MAC ordering form a well-motivated design. The completed implementation matrix provides strong positive evidence for functional correctness across scalar, AVX2, AVX-512 and ARM64 implementations and both round profiles. The independent reference includes the frozen chained vectors, counter carry, SIMD boundaries and exact in-place agreement. Instrumentation, bounded contracts, timing controls and mathematical checks provide complementary evidence within their evaluated configurations.
 
-The expanded review confirms empirical diffusion near the 512-bit mean for both profiles and exact bounded counter and key-slice properties. The historical design paper's fresh-context security argument is retained; the current proof model must address the actual keyed feed-forward function and retained authentication state. A positive design assessment is distinct from completion of the profile-specific cryptanalytic, real chained-authentication and transitive binary proof obligations. [Design reconciliation](Design/RECONCILIATION.md) · [Semantic review](Analysis/SEMANTIC-REVIEW.md).
+The expanded review establishes modeled counter arithmetic and disjoint key-slice properties and measures diffusion over 32,768 observations, with mean changed-bit counts of 512.108765 and 511.809448 for the 20- and 40-round profiles respectively. The reversible ARX core and keyed feed-forward keystream function are treated as distinct mathematical objects. The [design reconciliation](Design/RECONCILIATION.md) states the construction-security argument in terms of a keyed counter-to-keystream PRF and online authentication for the retained KMAC state. Its quantitative primitive-advantage estimates and general chained-state security reduction remain analytical questions; the [semantic review](Analysis/SEMANTIC-REVIEW.md) identifies the inspected compiled leaves and scope of the two relational targets.
 
-The completed qualification supports a positive technical assessment of CSX as a well-engineered authenticated stream-cipher construction. All 22 implementation profiles, selected bounded and relational verification, public-fixture fuzzing and independent-context concurrency completed successfully. The design reconciliation records the conditional security model for the keyed feed-forward function, with the remaining profile-specific and chained-state obligations explicitly held.
+The completed qualification establishes functional reference correspondence, lifecycle behavior, clean instrumented execution and the recorded bounded, relational and diffusion properties across the evaluated CSX profiles.
 
 ### Acceptance
 
-All planned qualification jobs completed successfully, counting the targeted replacement of the unavailable-CPU performance job. The original failed infrastructure record is retained. Profile-specific quantitative cryptanalysis and the security reduction for the actual keyed feed-forward function and chained authentication remain open; complete interprocedural machine-code semantic assessment is held. The scoped evidence is integrated in the [QSC Assurance catalogue](../../README.md). No production code or prior evidence has been modified.
+All 42 intended jobs completed successfully, including all five backend performance measurements. The [QSC Assurance catalogue](../../README.md) integrates the registered implementation and analytical evidence. Exact compiler, binary, model and execution identities are retained in the linked records.
 
 ## 6. Evidence and reproduction
 

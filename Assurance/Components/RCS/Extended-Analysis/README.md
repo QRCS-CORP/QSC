@@ -8,7 +8,7 @@
 
 The extended review strengthens the positive technical assessment of RCS. Conservative nonlinear diffusion bounds cover all four round/key profiles. The source-aligned construction analysis supplies conditional privacy and integrity arguments for an agreed framing model and a separate ideal-permutation state-chain submodel. Expanded machine-code reconciliation covers every original release profile, including the original optimized MSVC executables, with positive findings for the compiled comparison and secure-erasure leaves.
 
-The three broader analytical obligations remain partially resolved. The review distinguishes exact computations and observed binary properties from conditional security reductions, and does not report a confirmed exploit, a production repair or a complete-program noninterference theorem.
+This review establishes exact round and arithmetic properties, conservative individual-trail bounds for the four round profiles, and inspected release-binary properties. It also specifies the conditional construction-security argument; the remaining aggregate cryptanalytic, chained-state and interprocedural questions are identified in the analytical disposition table.
 
 ## 1. Quantitative mathematical analysis
 

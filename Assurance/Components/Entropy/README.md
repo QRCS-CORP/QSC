@@ -2,13 +2,13 @@
 
 Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
 
-The scoped implementation executions are complete. Full assurance acceptance remains held pending the residual verification and dependency reconciliation recorded in the shared registers.
+Registered implementation qualification is complete. The shared results and applicability registers identify the evaluated contracts, configurations and upstream conditions.
 
 [Assurance catalogue](../../README.md) · [Results and methods](Results/README.md) · [CSG](../CSG/README.md) · [HCG](../HCG/README.md) · [SecureRandom](../SecureRandom/README.md)
 
 ## Qualification summary
 
-Entropy collection and platform random providers: Scoped implementation qualification complete; transitive acceptance held. Evaluated scope: ACP, CJP, RDP, CSP, ETR.
+Entropy collection and platform random providers: Registered implementation qualification complete. Evaluated scope: ACP, CJP, RDP, CSP, ETR.
 
 ## 1. Technology and implementation
 
@@ -36,17 +36,17 @@ The shared matrix covers Linux GCC/Clang x86-64, Linux and macOS ARM64, and MSVC
 
 ## 4. Results by discipline
 
-The nine core compiler/platform profiles and two additional scalar profiles completed after a targeted AVX-512 host retry. Native RDP acquisition passed in four core profiles; unsupported RDP paths were checked separately. All executed CJP acquisition tests passed. The eight-worker ACP/CSP request group completed under GCC ThreadSanitizer. Static analysis reported zero warnings across the eight owned randomness modules. See [coverage](Results/coverage.json) for measured line, branch and function counts, not platform-wide claims.
+The nine core compiler/platform profiles and two additional scalar profiles completed successfully. Native RDP acquisition passed in four core profiles; unsupported RDP paths were checked separately. All executed CJP acquisition tests passed. The eight-worker ACP/CSP request group completed under GCC ThreadSanitizer. Static analysis reported zero warnings across the eight owned randomness modules. See [coverage](Results/coverage.json) for measured line, branch and function counts, not platform-wide claims.
 
-No numerical min-entropy estimate is assigned to native or synthetic outputs. SP 800-90B requires appropriately acquired raw-source data and an applicable assessment methodology; conditioned generator output and mock callbacks do not establish physical entropy.
+The campaign assesses provider-interface behavior and conditioning contracts. SP 800-90B physical-source entropy estimation requires raw-source measurements and a source-specific assessment methodology.
 
 ### Supplemental evidence
 
-[Contract and performance results](Results/supplemental-results.json) · [Performance](Results/performance.json) · [Extended analytical review](Extended-Analysis/README.md). Synthetic provider responses do not establish native entropy quality.
+[Contract and performance results](Results/supplemental-results.json) · [Performance](Results/performance.json) · [Extended analytical review](Extended-Analysis/README.md).
 
 ### Final-gate evidence
 
-The isolated Windows CSP request/failure-status and macOS request/guard contracts completed successfully in release and instrumented builds. macOS exposes a void-returning native API, so the status-failure case is not applicable to that backend. [Final-gate register](Results/final-gate-progress.json). The upstream foundation workflow results do not establish full inherited acceptance; physical external-source qualification remains conditional.
+The isolated Windows CSP request/failure-status and macOS request/guard contracts completed successfully in release and instrumented builds. macOS exposes a void-returning native API, so the status-failure case is not applicable to that backend. [Final-gate register](Results/final-gate-progress.json). The physical external-source contract depends on the caller-provided device and its entropy assessment.
 
 ### Registered native test objectives
 

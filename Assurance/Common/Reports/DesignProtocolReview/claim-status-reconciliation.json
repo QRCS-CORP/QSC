@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "reviewed_commit": "926f4b3d79c6530ec0e9f77a8b2ec8531424f2b4",
+  "master_register": "claims.json",
+  "scope": "Master and component claim identifiers, statements and status fields",
+  "claims_compared": 289,
+  "matching_identifiers": 289,
+  "matching_statements": 289,
+  "matching_status_fields": 289,
+  "changes": [
+    {
+      "claim_id": "QSA-06-CLAIM-001",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-002",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-003",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-004",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-006",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-007",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-008",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "review_pending",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-009",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "scoped_execution_verified",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-010",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "scoped_execution_verified",
+      "review_status": "scoped_review"
+    },
+    {
+      "claim_id": "QSA-06-CLAIM-011",
+      "component_register": "Components/Entropy/Results/claims.json",
+      "previous_master_status": "scoped_result_recorded",
+      "reconciled_status": "scoped_execution_verified",
+      "review_status": "scoped_review"
+    }
+  ],
+  "disposition": "The master status now reproduces the originating component status. The review_status field independently identifies the master review classification. No component claim, evidence record or originating acceptance decision was changed."
+}

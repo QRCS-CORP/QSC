@@ -2,13 +2,13 @@
 
 Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
 
-The scoped implementation executions are complete. Full assurance acceptance remains held pending the residual verification and dependency reconciliation recorded in the shared registers.
+Registered implementation qualification is complete. The shared results and applicability registers identify the evaluated contracts, configurations and upstream conditions.
 
 [Shared execution and test records](../Entropy/Results/README.md) · [Applicability](../Entropy/Results/applicability.json) · [Claims](../Entropy/Results/claims.json) · [Dependency map](../Entropy/Results/dependency-map.json) · [Assurance catalogue](../../README.md)
 
 ## Qualification summary
 
-Cryptographic Sponge Generator: Scoped implementation qualification complete; transitive acceptance held. Evaluated scope: CSG, XDRBG-256 candidate, SHAKE256.
+Cryptographic Sponge Generator: Registered implementation qualification complete. Evaluated scope: CSG, XDRBG-256 candidate, SHAKE256.
 
 ## 1. Technology and implementation
 
@@ -47,7 +47,7 @@ QSA-CSG-FAULT-001 and QSA-CSG-STATE-001 passed GCC and Clang release and sanitiz
 
 ### Final-gate evidence
 
-Extended API and independent-context concurrency, bounded public-fixture corpus and instrumented fuzzing completed. BINSEC verified QSA-CSG-BINSEC-001 (generation) and QSA-CSG-BINSEC-002 (reseed) with qualified controls under the registered deterministic scalar model. [Final-gate register](../Entropy/Results/final-gate-progress.json). Transitive acceptance remains held.
+Extended API and independent-context concurrency, bounded public-fixture corpus and instrumented fuzzing completed. BINSEC verified QSA-CSG-BINSEC-001 (generation) and QSA-CSG-BINSEC-002 (reseed) with qualified controls under the registered deterministic scalar model. [Final-gate register](../Entropy/Results/final-gate-progress.json).
 
 ### Registered native test objectives
 

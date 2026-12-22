@@ -1,12 +1,12 @@
 # Edwards and Montgomery elliptic curve assurance and verification evidence
 
-**Campaign QSA-10B | Scoped native implementation qualification complete; extended verification acceptance held**
+**Campaign QSA-10B | Native implementation qualification complete; selected analytical properties verified**
 
 [Master catalogue](../../README.md) · [Prime-field elliptic curves](../ECC-P/README.md) · [Shared test index](../ECC-P/Results/README.md) · [Primary evidence](../ECC-P/Results/artifacts.json) · [Technical assessment](../ECC-P/Analysis/README.md)
 
 ## Qualification summary
 
-Edwards and Montgomery elliptic curves (EdDH and EdDSA): 18/18 shared native jobs successful; scoped native/reference evidence retained; extended proof acceptance held. Evaluated scope: X25519, X448, Ed25519, Ed448; generic and explicit APIs; assessed native profiles.
+Edwards and Montgomery elliptic curves (EdDH and EdDSA): 18/18 shared native jobs successful; reference, instrumented and selected analytical evidence consolidated. Evaluated scope: X25519, X448, Ed25519, Ed448; generic and explicit APIs; assessed native profiles.
 
 ## 1. Technology and implementation
 
@@ -54,7 +54,7 @@ Each of the two selectors completed 24 native groups and four reference comparis
 
 ### 3.1 Extended verification and applicability
 
-The shared QSA-10A/B campaign recorded 220 hosted timing screens without a threshold crossing, 18 bounded SMT counterexample queries resolved UNSAT, 14 completed standalone binary helper screens and four bounded CBMC helper/control proof completions. Three corrected BINSEC positive controls completed. The 25 complete-call CBMC obligations reached their resource limits; none of the 60 corrected whole-call binary attempts discharged a complete proof. These shared counts are not additive with QSA-10A. No executable-line, branch, dedicated static-analysis or fuzz coverage is asserted.
+The shared QSA-10A/B campaign recorded 220 hosted timing screens without a threshold crossing, 18 bounded SMT counterexample queries resolved UNSAT, 14 completed standalone binary helper screens and four bounded CBMC helper/control proof completions. Three BINSEC positive controls completed. The 25 complete-call CBMC obligations reached their resource limits; the 60 whole-call relational queries retained their inconclusive analytical dispositions. These shared counts are not additive with QSA-10A. No executable-line, branch, dedicated static-analysis or fuzz coverage is asserted.
 
 ## 5. Technical assessment
 

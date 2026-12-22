@@ -6,7 +6,7 @@
 
 ## Qualification summary
 
-FrodoKEM key encapsulation: 18/18 accepted native jobs successful; extended acceptance held. Evaluated scope: FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64.
+FrodoKEM key encapsulation: 18/18 native jobs successful; functional and instrumented reference qualification complete. Evaluated scope: FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64.
 
 ## 1. Technology and implementation
 

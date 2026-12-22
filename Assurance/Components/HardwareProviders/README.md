@@ -1,6 +1,6 @@
 # Hardware providers and PKCS#11 assurance and verification evidence
 
-**Campaign:** QSA-14C | **Disposition:** scoped execution evidence retained; full acceptance held.
+**Campaign:** QSA-14C | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)
 
@@ -33,7 +33,7 @@ Original source: [4889ff080750cbbe490b18253040201a38863736](https://github.com/Q
 
 Synthetic contracts, PKCS#11 and SoftHSM fixtures, independent OpenSC signature validation, session lifecycle, compiler and instrumented observations for enabled profiles.
 
-Individual records distinguish completed observations, expected controls and separately held analytical dispositions.
+Individual records identify completed observations, expected controls and the applicable analytical methods.
 
 ## 3. Execution environment
 

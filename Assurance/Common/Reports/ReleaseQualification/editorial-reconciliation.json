@@ -1,0 +1,680 @@
+{
+  "schema_version": "1.0",
+  "reviewed_commit": "926f4b3d79c6530ec0e9f77a8b2ec8531424f2b4",
+  "reviewed_readmes": 134,
+  "revised_readmes": 53,
+  "preserved_primary_readmes": 38,
+  "scope": "QRCS institutional editorial reconciliation of the registered README publications, claim labels and Keccak platform results",
+  "records": [
+    {
+      "path": "Common/Reports/AnalyticalReview/README.md",
+      "prior_sha256": "02c51e4c1e446471be66f5621bb47466320b70351db81ebb536ff82383844ec1",
+      "disposition": "retained"
+    },
+    {
+      "path": "Common/Reports/CoverageReconciliation/README.md",
+      "prior_sha256": "cc84d88919b1d61b419655a559d8166cf2bd7ca1dc30550226d1dff13b9f74f9",
+      "disposition": "retained"
+    },
+    {
+      "path": "Common/Reports/DesignProtocolReview/README.md",
+      "prior_sha256": "a76c7e911157d9466b8ec231614d044193286abeb44690892e4cd7f29d75d0db",
+      "disposition": "revised"
+    },
+    {
+      "path": "Common/Reports/HQCNativeQualification/README.md",
+      "prior_sha256": "6cce486a89666e844ccf1129bb472595c49d96af62cd9deb4d743af58fb706dd",
+      "disposition": "retained"
+    },
+    {
+      "path": "Common/Reports/ImplementationReview/README.md",
+      "prior_sha256": "dc25750645f27cee8d9b154edd9b6f92c05cd82cb7c7c3e3904ee595d2547d56",
+      "disposition": "retained"
+    },
+    {
+      "path": "Common/Reports/ReleaseQualification/README.md",
+      "prior_sha256": "0ad08975a35ed6fc82acd901a52190a64e262df1ccdb9f74cacba8bd0a0f4bed",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/AES/Analysis/README.md",
+      "prior_sha256": "0fea167d5b837cf7fa5b333f9894c88c0c8311aef894afa526f35a2f4f4ae20e",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/AES/README.md",
+      "prior_sha256": "1488b5b436e85b2b6c93c6c47be1c3b2596413b46dbd9a1482d51f051f4dfa4c",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16356253432/README.md",
+      "prior_sha256": "44db5972a046c2072c93ae6e582758ab65c98963ebdae45221fce728c9718ae7",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16356908740/qsa-binsec/README.md",
+      "prior_sha256": "92421019706f85935fcaa2a69d1cca166be4ab261beb24bb68b8ef136ef6e5fb",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16359959791/qsa-cbmc/README.md",
+      "prior_sha256": "03b7214c64fdcec4911d89b1cd68fad9aad5540182b457c5c5420ecb5390b69b",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16361454165/qsa-aes-analysis/README.md",
+      "prior_sha256": "85c8f5e4fd8ab7a4cceb25011056584fe1d8b08be9d2c9151f27f4238804ec81",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16361454165/qsa-aes-functional/README.md",
+      "prior_sha256": "a11914e58462fb749ff429fb14ac3d20b1a05844d4fcec2afcf4723acf8301e0",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16469253759/README.md",
+      "prior_sha256": "85a1429bed4d61e7a7d28f3d0c4cb8ab60150d62f2f1c3149ca9ee0c183edfb3",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16469279471/README.md",
+      "prior_sha256": "2a2fbe746edd1fb57995254439792d6b9355f262a5fb672a9e43472e247f32e2",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16469508535/README.md",
+      "prior_sha256": "4498e62d81db2100989dec81acddfc3457e200c15b411638560dd272c069f92d",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16469638097/README.md",
+      "prior_sha256": "99cbea4f488b00c7ea739dfec53570b0d5813c540f6ef9a220ca24ab50acfe41",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16469722621/README.md",
+      "prior_sha256": "76903f96ef5e769fa0416d7b4158467f655e27b407823a05683a368196da60cd",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16470097979/README.md",
+      "prior_sha256": "734ebc8bc6831f1e02dfc463fbb214df54f90bf1b5cf8ff3a9b2c99d507e1295",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16470269261/qsa-binsec/README.md",
+      "prior_sha256": "77b29dbb03ab1fdea28e4ff4d2ee75f3f3b6444638eec0a53fcf5710379b4e14",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16470517414/README.md",
+      "prior_sha256": "4d949bbd3dd253b76ec815f7088957df01f955b58a551957ed5f3049a5b8b396",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/Primary/16470705615/README.md",
+      "prior_sha256": "5ef225f09b78882f2097317677a8fc70b80d217e219193f2d06b75b1310c1a52",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/AES/Results/README.md",
+      "prior_sha256": "51051304b8cedc3c15980dd7850d7d49030b091d35265abbdb459bbc6f0178f7",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/CSG/README.md",
+      "prior_sha256": "55c70d713a21490c72d7531bf8b8ddf265e1ef30b606860454bed98ef4f87fbf",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/CSHAKE/Analysis/README.md",
+      "prior_sha256": "e894a8f0d4ec7093d979223cf98cac7dbfb5642d531f0e4714d513b2e8d4c0c2",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/CSHAKE/README.md",
+      "prior_sha256": "e525ec8cebd91ce01815dd5582cadc5450b0714db7f96a6e57244479fe660136",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/CSHAKE/Results/README.md",
+      "prior_sha256": "a305e11f3458e9a562b11c26a020c14253d64d62f5d856d0d89fc7f59df43a27",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/CSX/Extended-Analysis/README.md",
+      "prior_sha256": "3f5b8e9ce962813d03f018f8780dd36212d4b0cca5af4c5fa2ef5d881a58f7f1",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/CSX/README.md",
+      "prior_sha256": "e21784a61688aa4688735034ef492cb19b35cbedbc6501f4e403a290cea25b3f",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/CSX/Results/README.md",
+      "prior_sha256": "a837a2b66386983bdeaa87371a46c6628d5730bb070730e553cc950d64c6da46",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/ChaCha/Analysis/README.md",
+      "prior_sha256": "69dc8f9bff1b68b449cf2723a59f71f1055a39dd655330740f918a4798277516",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/ChaCha/Design/README.md",
+      "prior_sha256": "84805cc2c0128974e7cefc4a62a7756fdedd092e19a162d00a0920abb94e9a21",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/ChaCha/README.md",
+      "prior_sha256": "84e67c6471773e6078b0b1a10639ea9289112a4da58d583de0bc7b6e098343b4",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ChaCha/Results/README.md",
+      "prior_sha256": "f384455dc9a37229384daadbc57df467ab6b1b8abbcd593e652f07491529319c",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/ECC-Edwards/README.md",
+      "prior_sha256": "f04e2987c1093de9131d0ffd010f7755996eee04a3d9318a41bf16bee0ff9478",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ECC-Edwards/Results/README.md",
+      "prior_sha256": "3db02b6b3f2c877764b9f3b631e653b8522b226b6645e466cf360d131ca5b289",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/ECC-P/Analysis/README.md",
+      "prior_sha256": "73495c4161b4e1663019a73f1ba5dd17e552f65dc336917496bf85d9a75655b6",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ECC-P/README.md",
+      "prior_sha256": "4624add2fd09aa11c1253c3c9196536329d5e42ca05ae94948220db22baaa8cd",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ECC-P/Results/README.md",
+      "prior_sha256": "57a1fd8047a59c3b9c5aa434799bd0790a18255a9d4241bd216c1699fdb18794",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Encoding/README.md",
+      "prior_sha256": "110fa920c42949f1781b3de06be0e8972674e6b9b83197b38664b99fb5d4b206",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Encoding/Results/README.md",
+      "prior_sha256": "5e182b4c19497ba3ceef1aa8c86118e1515a526cbcb8266cb787f5511f1a23bf",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Entropy/Extended-Analysis/README.md",
+      "prior_sha256": "d19db4f911b32223d348fdc425705fb2eb9ab64aa67d4e11e7fbcc5cb1357eae",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Entropy/README.md",
+      "prior_sha256": "a119d7eae5100d6630689c54239231e58e3602616d57c1780fc70cc4c9df09c6",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Entropy/Results/README.md",
+      "prior_sha256": "ef5bcbf662b9256d1977df9bef9073b717182c9129ed8bb76ea0daffbb10bf7f",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/FrodoKEM/Analysis/README.md",
+      "prior_sha256": "a73d4ac91a8bf4b2a69417799440e9d1a338ab73768d6897b11eb8b3f012cb47",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/FrodoKEM/README.md",
+      "prior_sha256": "2245ad038997aacea4cd42996f0920f6fba0f66d58f2d275a222875e933539ff",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/FrodoKEM/Results/README.md",
+      "prior_sha256": "0fd5f6a66d2dc18177ac05bf40f257605074d635f9c4efa8398dcc349c09d4e5",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/HCG/README.md",
+      "prior_sha256": "ee6523c7ff5dff8c47c4752e0b2990dbeb709db8f979d41ca3fd769a70d96d31",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/HKDF/README.md",
+      "prior_sha256": "4cfc80a8ff57c5607729a18b373d6ddc8d4a391a5078385b2c8dee4a4ae69641",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/HMAC/README.md",
+      "prior_sha256": "c8afb4d18006b5aa830eef7bf5993bb597c09ea88f84074dec76ab9bc96dfa68",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/HardwareProviders/Analysis/README.md",
+      "prior_sha256": "df9b774c2b2b0473634096149a021967c7107ed5625d8dbe7f2514fcd0840760",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/HardwareProviders/README.md",
+      "prior_sha256": "612d97cd5f64787ca93b9227953f2d52939a31d7ef4e9e7bbc525a39b535d523",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/HardwareProviders/Results/README.md",
+      "prior_sha256": "ffc523175badbd7bcd393f14ba7c7a7bf36d2c3614a2a0facd48857c6310e10f",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/KMAC/Analysis/README.md",
+      "prior_sha256": "e4657f5fc94649e6f746b979dc02a085ada222afff3216c298e362503da25706",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/KMAC/README.md",
+      "prior_sha256": "b1af2c9f23888b7d7f3ec707151596377a81aead1920aa73495b48bcbf1bc751",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/KMAC/Results/README.md",
+      "prior_sha256": "b754fb8eadda02bd7b7bdedffaed126ff58e9016b879c80bb894237a51da81ca",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Keccak/README.md",
+      "prior_sha256": "158e258156133dedcb8f325f56b559f836f468c036b82edbc78b32c1fcfd1830",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/binsec/qsa-binsec/README.md",
+      "prior_sha256": "f6b5785f80dc86fceadae12ce0eaaccc2145ac2acd5d7a06e50c74b1d5fe2e15",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/cbmc/qsa-cbmc/README.md",
+      "prior_sha256": "7ece1b4b7ed6ec538fc00ab3c0c117307620864f2447026dfd7ece4cb33ab841",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-analysis/README.md",
+      "prior_sha256": "ec48c1a1aee457f16a36663a748a3e060a1ddd6093a8b5819de6661261cb0668",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/primary/qsa-cshake-functional/README.md",
+      "prior_sha256": "18ff4b851e051c6b58aea1ce1862af8ff2e7a59a2aceb12c9161451d30a7df48",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/CSHAKE/timing/README.md",
+      "prior_sha256": "ac1ce4df4a88d60fbaf055c0cd7b1d09b9ee068e1adb9d3475beb34871efe9cf",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-final/qsa-binsec/README.md",
+      "prior_sha256": "554450d8e607d73c80b5924d27747552e17129ecf64b8e5284526677506a0bc7",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/binsec-initial/qsa-binsec/README.md",
+      "prior_sha256": "be3b47fee6a45c11052eb5e9ee746dc0af2b204cbcb723fdf397b3961c5e3d9b",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/cbmc/qsa-cbmc/README.md",
+      "prior_sha256": "a818645fcb734f2d2d81c661257bf3fc1c9451d5b8a4419903bfd8f108dd5abe",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-analysis/README.md",
+      "prior_sha256": "96bbc043cceb81676239fd3c8fe4b5d832e5e1c7995be83180cfb7e175d08222",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/primary/qsa-kmac-functional/README.md",
+      "prior_sha256": "c47a9fe8a29d97d81bb69fa59190d2c55e8da45f3bc205bbcbaeeceb05e2f9b1",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/KMAC/timing/README.md",
+      "prior_sha256": "bd795e49e45dcd9e34ec746e40c59eeb1234f7cdfde1d0233df840d086b8680e",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/binsec/qsa-binsec/README.md",
+      "prior_sha256": "df92e8e045869b19f99514bfa31ada2668a6ae0361f18400a8ce70fc189361f0",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/cbmc/qsa-cbmc/README.md",
+      "prior_sha256": "8c9322ceaec98b761c2031321b0235125e4aa0f9e6ed40e2fa962601c6836c4c",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-analysis/README.md",
+      "prior_sha256": "65b16b42fecb50bc01a8b74815e1f210843a1459a45996ce3f66b46b78596e25",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/primary/qsa-extended-functional/README.md",
+      "prior_sha256": "a7a8399dee0d31ab3c72e890479e6eeb380ef6c4d9dac193f50d9aebf067d024",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/static/README.md",
+      "prior_sha256": "6707bfbe3effac147fceb6fcb3d387645a5e0e28d56bb9958ce4ac463911a67b",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHA3/timing/README.md",
+      "prior_sha256": "49ea016497691d61c160cb51bd24ee02901a7a0b522a28cd0a0d291af8c3fe62",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-final/qsa-binsec/README.md",
+      "prior_sha256": "5c8ff21f86e7e122ccd40f658af6d9dadc8cf5bd8de783de6ebeb9ffeb63fb69",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/binsec-initial/qsa-binsec/README.md",
+      "prior_sha256": "5db1960e90a2060097e8a40a02671665319643305e69ff4e7ed89a15ed8ef5c2",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/cbmc/qsa-cbmc/README.md",
+      "prior_sha256": "efe3f26011464c40b0a281c993703e8e2922bc515306a51770844cef8a74c573",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-analysis/README.md",
+      "prior_sha256": "3b27caddc0da1f778c5c28a61b01c7652cb1b94a5e94a9e90c7fffc86f31e1cb",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/primary/qsa-shake-functional/README.md",
+      "prior_sha256": "c256d2c150a49b5d581eaa91901c8092d181e412d0bb7a0728ba1219a3f43c00",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/campaigns/SHAKE/timing/README.md",
+      "prior_sha256": "1df6219841cbee69b94d9e2976cc8de86acc1d2ce3071f1345bac03065b7c331",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Primary/QSA-01E/summary/README.md",
+      "prior_sha256": "9e94905ec2a13e6692f73f5a214cded121c7501b8418c5de27fd3cf65dcbc616",
+      "disposition": "primary_record_preserved"
+    },
+    {
+      "path": "Components/Keccak/Results/Supplemental/README.md",
+      "prior_sha256": "c7ec5e6b4a6c2f8d8377989d5fb159fd5bc4482db4d194c9b738a3576fda0244",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ML-DSA/Analysis/README.md",
+      "prior_sha256": "46e99d3d336a754e5418c3f70dbb21caa173142d59f2fdee2deafe0539eb329e",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ML-DSA/README.md",
+      "prior_sha256": "5c8decebc13e040f9cbeba96f8239830eac1e3d1d24c3d9581fb19e360e31932",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ML-DSA/Results/README.md",
+      "prior_sha256": "5b3f365c5fb5bd6aaea0c1fd99bc4cd2e8fdf22201eee2bde6fa0c402db96774",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/ML-KEM/Analysis/README.md",
+      "prior_sha256": "bde25f8d750758beb8f6da462dbb32286235c8096bfa6b679178356c86169374",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ML-KEM/README.md",
+      "prior_sha256": "ad511204231ee2cfabeec4c2f12735902ccec695b407900afd86170a046ef68c",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/ML-KEM/Results/README.md",
+      "prior_sha256": "549021e5d9220c1ef5f17f3bc81d98e22ea61183d22d763e3e80c8799a06f519",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Networking/Analysis/README.md",
+      "prior_sha256": "c7bb2729bf4ce353e24c44a999d5e81480507f8b9be531bbe4255e66c23a266d",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Networking/README.md",
+      "prior_sha256": "18a9ff9bb959a783ff08073874f5eaeb439233d62c18919956915f5ce5c94ea7",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Networking/Results/README.md",
+      "prior_sha256": "0484a2412a5f49783a715f4c3e06596d9df2a00107d7b312c8a813191a75885f",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/PBMAC1/README.md",
+      "prior_sha256": "4aa6b71b07fe0824f5e0dd556abb6d98386b2119ba4a6d0b830cc08028626576",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Poly1305/README.md",
+      "prior_sha256": "67f9abb61dfa4e4415be112ee72bcabdf1f601519884262c841e38b73c8013a8",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/QMAC/Analysis/README.md",
+      "prior_sha256": "4a9247dea2b98f9461b1d132fdc09b94963b0f2e42857e0cf4fc7e19127b1ffd",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/QMAC/Design/README.md",
+      "prior_sha256": "86134e967fa27741071b34035696070887f097c0b8700c264511d1e9eb1540dd",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/QMAC/README.md",
+      "prior_sha256": "0489e34835e2c8f6eb3710a76917633b72ab74d83ada4b5e774c173b89372caa",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/QMAC/Results/README.md",
+      "prior_sha256": "2a1bfd575d6c31981070285abe3b560cf9bc283114ae60d8ac9b4f2fb9c0d3f8",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/RCS/Design/README.md",
+      "prior_sha256": "62cb7386cb15bdcab51671d83a57f9ce36ef1336aada5347a832dc69dfaa6aad",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/RCS/Extended-Analysis/README.md",
+      "prior_sha256": "a590e502721f64a7bea8d9174a825259c49c813998ec0352d4f900788ac5c7cb",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/RCS/README.md",
+      "prior_sha256": "a098a55b273c29cb739b72a9388a79920428a0a8a1840ecfa4eeb423bde052f1",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/RCS/Results/README.md",
+      "prior_sha256": "6352d5f7a6a485f1f02489a8195213f18e27c75307deeb2f9646830ae60837b2",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SCB/Analysis/README.md",
+      "prior_sha256": "105c284e6e4a28423d70a9653cce1cc866de23506207cd24f9b7d78989380c49",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SCB/Design/README.md",
+      "prior_sha256": "f052d9b6bb32305630ce7dfaefe57ddf9b4dd4e87f246aa0f0813e7c99a4b856",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SCB/README.md",
+      "prior_sha256": "75a4337a2f958e2666ce0aa1227116c1fa4f033ab23d5f8fda5e59db357e1c2d",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SCB/Results/README.md",
+      "prior_sha256": "7292690eb901ad4cc80f0d142edbf79dff770ec538eeed0ac5e70a7f73105588",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SHA2/Analysis/README.md",
+      "prior_sha256": "e357640eeb403e364da127f69421357d975ef1f61cc8ecdd2c9549763d714295",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SHA2/README.md",
+      "prior_sha256": "e95ffd3248aa6a381650a498ba92d20155fc9ebf20b1fdebc639b59df749265b",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SHA2/Results/README.md",
+      "prior_sha256": "c678cb8bd385b723def6362db445c9cbd132ad8ed314b2dd61fd0271b1d17f73",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SHA3/Analysis/README.md",
+      "prior_sha256": "d2f7a14dbcfdc0ae83194e76b91cb7c0dce7bf6d3aa70cb454c54793c07aaa8d",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SHA3/README.md",
+      "prior_sha256": "cc281ef1178d77e6849f26c7f487c173f438c018e0169124c6bff5a2bd0a35f3",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SHA3/Results/README.md",
+      "prior_sha256": "c9146c4c8d92d81a0e27d2cbda4c4ba922fdc4a3cfc9aca0818b52d98507c356",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SHAKE/Analysis/README.md",
+      "prior_sha256": "e05d1e1c4faf1cd12a61096719c6f614d2c02e8eafa542b2af0bb5e0ef1456a8",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SHAKE/README.md",
+      "prior_sha256": "887a1ed995a4fde7ea6ff9ed3126e09da34308468f7952f5a779b46aee7521dd",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SHAKE/Results/README.md",
+      "prior_sha256": "640bf3a44c748f151b58ac5ca9fa2a4d93f41b7423faf418c1999cc8e278f2ae",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SLH-DSA/Analysis/README.md",
+      "prior_sha256": "8eb4eb33a50a8c86a409829b3654aed5bbc9c893f3cb3567e7a080d04e769b00",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SLH-DSA/README.md",
+      "prior_sha256": "c71a9e5aea5d3d0d680d502069fbfe34d82106cc6cdace4e74161f6d6d51a7c5",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SLH-DSA/Results/README.md",
+      "prior_sha256": "326cdf2071cae8d06fae68bf60655be96b6737d92fe6177530aac499c778b900",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SecureRandom/README.md",
+      "prior_sha256": "1f27f7554b151c2288f4c1fb470863d0571dd9e5ae37cd32ed2cfce32a4a974b",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SystemUtilities/Analysis/README.md",
+      "prior_sha256": "b0ebc92012faaf3888ce9d2f66e16fe46ef271303be5ec0cb734090f903c95eb",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/SystemUtilities/README.md",
+      "prior_sha256": "217937f14cc5409d448b32ecbbbab90a78a461c8505c77a39b424f410b637701",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/SystemUtilities/Results/README.md",
+      "prior_sha256": "1d50b3e68e3e97d16b063e4d2cafed0ba7d8c2c822671fbbc057a8df904770f6",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/TLS13/Analysis/README.md",
+      "prior_sha256": "b3609d42540f9aa212269acc5680b9a39e1622b616ec01705966f97f0b8d1fb0",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/TLS13/README.md",
+      "prior_sha256": "d8bbe95e4d1d1e553152d8c447ddb34ab58efb1c3d82069c5cdc08233fe491d2",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/TLS13/Results/README.md",
+      "prior_sha256": "78df0d391a12632cd6f871c310d61ac92be9c58122863da413af1e4eba080c60",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Threading/Analysis/README.md",
+      "prior_sha256": "f6362fa423c3eb88c65960d29c4c0f51783b4bae60de8ed92c67eb1cb46fc1be",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Threading/README.md",
+      "prior_sha256": "5f9ea964d7b0287dfe695526b5f70d98749e9c1885e3888d33a12532a7e6f664",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Threading/Results/README.md",
+      "prior_sha256": "af1658dff03f719fe261936926763c25eac413019cfe3a1d3d90611de4531e40",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Utilities/Analysis/README.md",
+      "prior_sha256": "fc15237962612e343dbe773611f4e9ca8df987e80379e126101c6f44b7e6a11c",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/Utilities/README.md",
+      "prior_sha256": "015e2d94462f964c9a505c6e2608dc3abd26ae586b560450e47681aba8960c62",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/Utilities/Results/README.md",
+      "prior_sha256": "64ec416b2b189910df9b02a9d4a1de847baa4e41d5e46e7a16d1ac80e5940dc0",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/X509/Analysis/README.md",
+      "prior_sha256": "ca15c5746293fbb68ea76c2918a3b5af0808efa69c87442b41a640eff45492b0",
+      "disposition": "retained"
+    },
+    {
+      "path": "Components/X509/README.md",
+      "prior_sha256": "13a16b5995cf7bf8cca5d5a0a7076c29a19721b1d145a62d277417a7543d0875",
+      "disposition": "revised"
+    },
+    {
+      "path": "Components/X509/Results/README.md",
+      "prior_sha256": "36f092bf5ab40eb0cf544bddad161c6237dcc3ecfc2da0ad73a764a3ebbaaa4d",
+      "disposition": "retained"
+    },
+    {
+      "path": "README.md",
+      "prior_sha256": "31e3dac554f52da39dd12fe1eaf23c9e7fa826f596c791c7d8422dcf166d30da",
+      "disposition": "revised"
+    }
+  ]
+}

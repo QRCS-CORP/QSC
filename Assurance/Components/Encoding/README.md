@@ -1,12 +1,12 @@
 # Encoding, ASN.1 and object identifiers
 
-**QSA-11A | Scoped qualification evidence integrated; final acceptance held**
+**QSA-11A | Native qualification and bounded contract evidence consolidated**
 
 [Master catalogue](../../README.md) · [X.509 certificate infrastructure](../X509/README.md) · [Results](Results/results.json) · [Test index](Results/README.md) · [Claims](Results/claims.json) · [Applicability](Results/applicability.json) · [Shared coverage](../X509/Results/coverage.json) · [Shared primary archive register](../X509/Results/artifacts.json)
 
 ## Qualification summary
 
-Encoding, ASN.1 and object identifiers: Scoped native, reference and bounded contract evidence integrated; full acceptance held. Evaluated scope: Base64, hexadecimal, BER/DER, PEM, OID and selected capacity/fixture contracts.
+Encoding, ASN.1 and object identifiers: Native, independent reference and bounded contract evidence consolidated. Evaluated scope: Base64, hexadecimal, BER/DER, PEM, OID and selected capacity/fixture contracts.
 
 ## 1. Technology and implementation
 
@@ -26,7 +26,7 @@ Evaluated production source: [71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef](https://
 |---|---|---:|
 | [Original native](https://github.com/QRCS-CORP/QSC/actions/runs/50131785530) | Linux x64 GCC release P1/P3/P5, Clang release P1; GCC and Clang P1 ASan/UBSan; GCC P1 coverage; MSVC Windows x64 P1; Apple Clang macOS arm64 P1 | 9/9 profiles |
 | [Native regression](https://github.com/QRCS-CORP/QSC/actions/runs/50144276912) | Same Linux and Windows configurations; original macOS baseline retained separately | 8 passing retained profiles |
-| [Synthetic cleanup](https://github.com/QRCS-CORP/QSC/actions/runs/50144277075) | GCC Linux, MSVC Windows, Apple Clang macOS (retry) | 3/3 profiles |
+| [Synthetic cleanup](https://github.com/QRCS-CORP/QSC/actions/runs/50144277075) | GCC Linux, MSVC Windows, Apple Clang macOS | 3/3 profiles |
 | [Fixed public fixtures and formal contracts](https://github.com/QRCS-CORP/QSC/actions/runs/50154469535) | GCC 13.3.0 Linux x86-64 release, ASan/UBSan and coverage; CBMC 6.8.0 bounded scalar model | 4/4 jobs |
 | [Storage lifecycle](https://github.com/QRCS-CORP/QSC/actions/runs/50156756060) | GCC Linux release, ASan/UBSan and coverage; MSVC Windows and Apple Clang macOS release | 5/5 profiles |
 

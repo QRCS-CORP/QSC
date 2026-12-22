@@ -4,7 +4,7 @@ QSA-16 evaluates Poly1305 as a standalone authenticator and as part of the share
 
 [Shared qualification report](../ChaCha/README.md) | [Individual test records](../ChaCha/Results/README.md) | [Primary evidence](../ChaCha/Results/artifacts.json) | [Technical assessment](../ChaCha/Analysis/README.md) | [QSC assurance overview](../../README.md).
 
-Scoped execution evidence retained; full acceptance held. Shared campaign counts are not duplicated.
+The shared implementation qualification evidence covers the evaluated Poly1305 interfaces and profiles. Shared campaign counts are not duplicated.
 
 ## Qualification summary
 

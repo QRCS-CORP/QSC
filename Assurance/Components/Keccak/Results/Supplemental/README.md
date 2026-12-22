@@ -2,11 +2,11 @@
 
 [Family overview](../../README.md) · [Consolidated acceptance register](Records/KECCAK-FINAL-06-consolidated-register.json) · [Analytical report](Records/KECCAK-FINAL-06-report.md) · [Archive index](archive-index.json) · [SHA-256 manifest](SHA256SUMS)
 
-**Accepted core execution:** 10/10 profiles; 1,357/1,357 named group executions; 590 release, 590 sanitizer and 177 coverage executions. Historical scalar evidence remains separate. The three compile-only MSBuild audits are recorded without accelerated-runtime acceptance; three CPU-unavailable attempts are retained as not executed. The initial run was incomplete for 72 Windows SHA3 groups; the corrected run executed all of them successfully.
+**Hosted qualification:** 18/18 profiles; 2,419/2,419 named group executions. The ten core profiles account for 1,357 group executions; the eight [additional platform profiles](PlatformQualification.md) account for 1,062. The historical scalar evidence is retained independently.
 
-This directory retains the exact original 29 hosted ZIPs from the two runs and the local supplemental archive. Archive bytes and SHA-256 digests match the recorded originals. Retention is independent of workflow artifact expiration. The 207 missing historical Keccak primary paths were restored byte-for-byte under the original historical member layout. The original historical manifest is unchanged.
+This directory retains the 29 original core hosted ZIPs and local supplemental archive, with verified archive bytes, SHA-256 digests and the original historical primary member layout. The [platform qualification](PlatformQualification.md) records the additional eight hosted archives, their verified digests and component outcomes.
 
-## Original hosted artifacts
+## Core campaign artifact provenance
 
 | Run | Artifact ID | Disposition | Original ZIP | Verified member hashes |
 |---|---:|---|---|---:|
@@ -40,12 +40,12 @@ This directory retains the exact original 29 hosted ZIPs from the two runs and t
 | 50665139699 | 17383943887 | accepted_profile | [keccak-windows-x86_64-msvc-avx512-50665139699-3.zip](Archives/50665139699/keccak-windows-x86_64-msvc-avx512-50665139699-3.zip) | 90 |
 | 50665139699 | 17380759967 | accepted_profile | [keccak-windows-x86_64-msvc-baseline-50665139699-1.zip](Archives/50665139699/keccak-windows-x86_64-msvc-baseline-50665139699-1.zip) | 85 |
 
-The initial run has 13 verified ZIPs and 971 manifest-member checks; the corrected run has 16 verified ZIPs (including three CPU-unavailable records) and 1,001 checks. These are attempt counts, not distinct tests. Artifact IDs, original URLs, expiration timestamps and outer and internal manifest digests are in [archive-index.json](archive-index.json).
+The core archive inventory encompasses 29 ZIPs and 1,972 manifest-member checks across the two workflow runs. The dispositions in the table distinguish accepted profile evidence from infrastructure and compile-only observations; only accepted executions enter the qualification totals. Artifact IDs, original URLs, expiration timestamps and outer and internal manifest digests are in [archive-index.json](archive-index.json).
 
 ## Local and analytical evidence
 
 - [Local supplemental archive](Records/KECCAK-FINAL-04-local-evidence.tar.xz): 472/472 group executions; local ASan/UBSan with environment-specific LeakSanitizer restriction.
-- [Initial hosted compact records](Records/KECCAK-FINAL-05-attempt-01-records.zip) · [Corrected hosted compact records](Records/KECCAK-FINAL-06-hosted-records.zip)
+- [Initial hosted compact records](Records/KECCAK-FINAL-05-attempt-01-records.zip) · [Accepted core hosted compact records](Records/KECCAK-FINAL-06-hosted-records.zip)
 - [Recovery register](Records/KECCAK-FINAL-01-recovery-register.json) · [Source/backend coverage audit](Records/KECCAK-FINAL-02-coverage-register.json) · [Gap register](Records/KECCAK-FINAL-03-gap-register.json)
 - [Final analytical acceptance](Records/KECCAK-FINAL-06-report.md) · [Consolidated machine-readable register](Records/KECCAK-FINAL-06-consolidated-register.json)
 

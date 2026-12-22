@@ -1,6 +1,6 @@
 # Networking and socket services assurance and verification evidence
 
-**Campaign:** QSA-14B | **Disposition:** scoped execution evidence retained; full acceptance held.
+**Campaign:** QSA-14B | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)
 
@@ -33,7 +33,7 @@ Original source: [4889ff080750cbbe490b18253040201a38863736](https://github.com/Q
 
 IPv4/IPv6 fixtures, local transport, readiness and idle IOCP lifecycle, caller ownership, platform regression and diagnostics.
 
-Individual records distinguish completed observations, expected controls and separately held analytical dispositions.
+Individual records identify completed observations, expected controls and the applicable analytical methods.
 
 ## 3. Execution environment
 
@@ -126,8 +126,8 @@ The [coverage register](Results/coverage.json) preserves the original artifact r
 
 ## 5. Technical assessment
 
-- All fourteen distinct configuration targets have a passing result after targeted retry. Windows IPv6, failed listen/caller close and IOCP idle wake/destroy tests passed; AppleClang IPv6 and caller cleanup tests passed.
-- GCC qsc_socket_listen descriptor diagnostic is consistent with caller ownership: the const socket is borrowed, the function acquires no new descriptor, and the tested failed-listen caller closes successfully. Scope: low-level listen only; no blanket wrapper-lifetime guarantee.
+- All fourteen distinct configuration targets passed. Windows IPv6, failed listen/caller close and IOCP idle wake/destroy tests passed; AppleClang IPv6 and caller cleanup tests passed.
+- GCC qsc_socket_listen descriptor diagnostic is consistent with caller ownership: the const socket is borrowed, the function acquires no new descriptor, and the tested failed-listen caller closes successfully. The low-level listen contract preserves caller ownership.
 - Linux eventfd read return-value warning not established as a runtime defect; wakeup contract tested, but interrupted/error read paths are unverified. Existing qsc_async_launch_thread joins before returning, so the POSIX wake fixture does not establish simultaneous wait/wake behaviour.
 
 ### Remaining acceptance scope

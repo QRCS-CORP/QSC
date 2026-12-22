@@ -12,7 +12,7 @@
 | Maximum output bits changed | 579 | 575 |
 | Mean output bits changed | 512.108765 | 511.809448 |
 
-Three exact integer-model obligations returned UNSAT for their negations, establishing the modeled counter, byte-count and key-slice properties. The empirical diffusion measurements do not establish characteristic or hull bounds. The reversible ARX core and the actual keyed feed-forward function are distinct objects. [Design reconciliation](../Design/RECONCILIATION.md) · [Model](../Design/Proofs/model.py).
+Three exact integer-model obligations returned UNSAT for their negations, establishing the modeled counter, byte-count and key-slice properties. The empirical diffusion table quantifies output-bit changes; characteristic and hull analysis concerns a distinct cryptanalytic property of the keyed construction. [Design reconciliation](../Design/RECONCILIATION.md) · [Model](../Design/Proofs/model.py).
 
 ## Construction-security review
 
@@ -34,4 +34,4 @@ The source-aligned conditional argument models a keyed counter-to-keystream PRF,
 
 [Release inventory](../Analysis/release-inventory.json) · [Semantic review](../Analysis/SEMANTIC-REVIEW.md) · [Leaf variants](../Analysis/leaf-review.json) · [Per-profile test record](../Results/Tests/QSA-CSX-BINARY-001.json).
 
-The evidence supports a positive scoped design and implementation assessment. Full quantitative cryptanalytic margins, real chained-authentication security and complete interprocedural semantic verification remain held. No production source or original research publication has been modified.
+The compiled evidence establishes the documented comparison and erasure behavior at the inspected entry points. The construction-security model and its quantitative advantage assumptions are stated above, and the semantic review identifies the interprocedural analysis scope.

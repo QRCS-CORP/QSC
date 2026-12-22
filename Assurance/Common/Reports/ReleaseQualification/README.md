@@ -33,6 +33,8 @@ The component literature review applied QRCS-CLIPS to every component-level READ
 
 Evidence paths were reconciled against the repository-present manifest and section anchors against the reviewed README texts. This initial review covered component-level reports. The subsequent [Assurance-wide literature audit](assurance-readme-audit.json) extends the review to every README registered in the repository-present manifest, including Results, Analysis, Design, shared reports and original primary-evidence READMEs. Original execution records retain their original text and digests. External destinations and source-tree references are outside the link verification scope.
 
+The [editorial reconciliation](editorial-reconciliation.json) aligns public reports with the accepted implementation results and recorded analytical scope. The updated master claim register reproduces every originating component status; the additional Keccak platform campaign is incorporated into the family and component summaries. Original execution and design-review records retain their source identities and dispositions.
+
 ## Evidence and integrity
 
 - [Release assessment register](release-assessment.json)

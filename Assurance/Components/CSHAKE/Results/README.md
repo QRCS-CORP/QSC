@@ -2,9 +2,9 @@
 
 [Component report](../README.md) · [Structured results](results.json) · [Supplemental qualification](supplemental-qualification.json) · [Analysis](../Analysis/README.md)
 
-**Accepted corrected hosted result:** 207/207 named group executions across ten core profiles. [50665139699](https://github.com/QRCS-CORP/QSC/actions/runs/50665139699).
+**Hosted qualification:** 369/369 named group executions across eighteen profiles. Core: 207/207; [additional platform qualification](../../Keccak/Results/Supplemental/PlatformQualification.md): 162/162.
 
-## Current profile executions
+## Core profile executions
 
 | Core profile | Release | Sanitizer | Coverage | Total | Accepted attempt / artifact |
 |---|---:|---:|---:|---:|---|
@@ -20,7 +20,7 @@
 | windows-x86_64-msvc-baseline | 9 | 9 | — | 18/18 | 1 · [17380759967](../../Keccak/Results/Supplemental/Archives/50665139699/keccak-windows-x86_64-msvc-baseline-50665139699-1.zip) |
 | **Total** | **90** | **90** | **27** | **207/207** | **10 profiles** |
 
-Each linked ZIP is the original hosted artifact, with the compiler configuration, source/fixture identities, structured result, group log, binary identities and manifest. The [shared archive index](../../Keccak/Results/Supplemental/archive-index.json) identifies the initial and corrected artifacts, including the three recorded CPU-unavailable attempts and three compile-only MSBuild audits. The [consolidated register](../../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) identifies accepted, superseded and not-executed observations without pooling them into the accepted count.
+The ZIPs above retain compiler configuration, source and fixture identities, structured results, group logs, binary identities and manifests. The [platform qualification](../../Keccak/Results/Supplemental/PlatformQualification.md) identifies the eight additional workflow artifacts and verified digests. The [shared archive index](../../Keccak/Results/Supplemental/archive-index.json) preserves the complete core execution provenance.
 
 ## Historical QSA-01E execution index
 

@@ -8,7 +8,7 @@ The scoped implementation executions are complete. Full assurance acceptance rem
 
 ## Reconciled outcomes
 
-The 12 intended core jobs completed successfully after one targeted infrastructure retry (13 job executions). Nine release/sanitizer profiles plus the dedicated scalar GCC ThreadSanitizer and static/coverage profiles produced 300 named group executions: 288 passed, 12 unavailable RDP backend observations, zero failed applicable groups. The 20 generator harness executions exercised 1,080 public reference sequences and 2,160 matching expected-output comparisons. Eight owned C translation units produced zero GCC analyzer warnings. Both scalar Dudect controls and all four target timing measurements satisfied the registered screening criteria. Four selected CBMC targets verified; the original CSG unwind-bound failure is retained and reconciled with the successful selected retry.
+The 12 intended core qualification jobs completed successfully. Nine release/sanitizer profiles plus the dedicated scalar GCC ThreadSanitizer and static/coverage profiles produced 300 named group executions: 288 passed, 12 unavailable RDP backend observations, zero failed applicable groups. The 20 generator harness executions exercised 1,080 public reference sequences and 2,160 matching expected-output comparisons. Eight owned C translation units produced zero GCC analyzer warnings. Both scalar Dudect controls and all four target timing measurements satisfied the registered screening criteria. Four selected CBMC targets verified; the original CSG unwind-bound failure is retained and reconciled with the successful selected retry.
 
 | Scope | Result |
 |---|---|

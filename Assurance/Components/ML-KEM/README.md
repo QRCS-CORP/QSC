@@ -112,7 +112,7 @@ The measured target outcomes are separate from synthetic measurement controls; t
 
 ## 5. Technical assessment
 
-- The ARM64 Montgomery low-word multiplication uses unsigned modular arithmetic; the repaired sanitizer profiles passed.
+- The ARM64 Montgomery low-word multiplication uses unsigned modular arithmetic; the corresponding sanitizer profiles passed.
 - The message-to-polynomial selection uses a compiler value barrier. The selected scalar timing profiles and two relational targets completed with qualified controls.
 - Kyber-1280 is a QSC-specific extension. The independent parameterized oracle was calibrated against 180 standardized public cases and matched 16 extension cases on each of scalar, AVX2 and ARM64.
 

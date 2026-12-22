@@ -36,13 +36,13 @@ All 289 master claim identifiers and statements agree with the component claim r
 
 The dependency register contains 88 distinct subject and upstream relationships, each with a recorded property and applicability condition. The component registers contain 81 entries, including 75 directly comparable relationship pairs. All 75 match the corresponding master relationships; the remaining six component entries use alternate dependency schema fields. The master register preserves integration-level relationships alongside these component records.
 
-The review also reconciled differences in register vocabulary. Ten component claim status labels differ from their master recording labels: the component registers retain their original review or verified-execution disposition while the corresponding master records classify the result as recorded within its scope. The originating status remains authoritative for its review stage. No claim statement or originating acceptance status was changed during this reconciliation.
+The master and component registers now use the originating component status for all 289 claims. Ten entropy and generator entries have been aligned with their component records: seven retain their recorded review disposition and three their verified-execution disposition. The [claim-status reconciliation register](claim-status-reconciliation.json) identifies the exact entries and preserves the original master labels for traceability. Claim statements, supporting evidence and the component acceptance decisions are unchanged.
 
 ## Technical assessment
 
 The reviewed records provide consistent claim identity, statement continuity, evidence discovery and conditional dependency traceability. The design assessments retain the distinction between mathematical claims, source-derived construction properties, and observed implementation results. These relationships provide a unified evidentiary basis for continued design and protocol assessment.
 
-The current phase completes documentary reconciliation of registered design and protocol evidence. It does not introduce revised cryptographic constructions, new mathematical derivations or new protocol-model or qualification executions.
+This review establishes consistent claim and evidence indexing across the reviewed design and protocol records.
 
 ## Evidence and traceability
 

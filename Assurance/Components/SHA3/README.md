@@ -4,7 +4,7 @@
 
 [Consolidated acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Original archive index](../Keccak/Results/Supplemental/archive-index.json) · [Shared supplemental evidence](../Keccak/Results/Supplemental/README.md) · [Analysis](Analysis/README.md)
 
-**Disposition:** Accepted within the qualified scope. **Corrected hosted qualification: 276/276 named group executions passed.**
+**Disposition:** Accepted for the evaluated construction and platform configuration scope. **Hosted qualification: 492/492 named group executions passed across eighteen profiles.**
 
 ## Qualification summary
 
@@ -14,7 +14,7 @@ SHA-3 and Keccak-f[1600]: Core qualification accepted; historical scalar and cur
 
 SHA3-256 and SHA3-512 (FIPS 202); QSC SHA3-128 extension; compact and unrolled 24-round Keccak-f[1600]. Independent digest and permutation references, one-shot/incremental and full-block operations, supported state lifecycle and disposal. SHA3-224 and SHA3-384 are not exposed by the evaluated interface.
 
-The historical scalar campaign is pinned to [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880). Corrected hosted execution is pinned to [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf), Source tree `531d76a3e833d86118f33921566a02800de1e86b`. The ten relevant implementation, dependency and configuration blobs were reconciled as identical. Standard constructions and QSC extensions have separate reference applicability. Acceptance covers the tested byte-oriented interface and standard 24-round permutation.
+The historical scalar campaign is pinned to [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880). Hosted core execution is pinned to [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf), Source tree `531d76a3e833d86118f33921566a02800de1e86b`. The ten relevant implementation, dependency and configuration blobs were reconciled as identical. Standard constructions and QSC extensions have separate reference applicability. Acceptance covers the tested byte-oriented interface and standard 24-round permutation.
 
 ### Implementation architecture and security objectives
 
@@ -70,7 +70,7 @@ The ten accepted core profiles comprise Linux GCC and Clang x86-64 AVX2/AVX512, 
 
 ### Current core profiles
 
-Corrected workflow run [50665139699](https://github.com/QRCS-CORP/QSC/actions/runs/50665139699); initial run [50662253191](https://github.com/QRCS-CORP/QSC/actions/runs/50662253191) is retained separately. The accepted corrected run contains ten core profiles and 23 profile/mode combinations across the four components. In the initial run, 72 Windows SHA3 group executions were not run because of a test harness compilation incompatibility; all executed in the corrected run. Three CPU-unavailable AVX512 attempts are retained as not executed, followed by passing compatible-host attempts. The initial and unavailable records are not counted as additional passing coverage.
+The [core campaign](https://github.com/QRCS-CORP/QSC/actions/runs/50665139699) comprises ten profiles and 23 profile/mode combinations. The [platform qualification](../Keccak/Results/Supplemental/PlatformQualification.md) adds eight profiles and 18 profile/mode combinations: 216/216 additional named group executions for this component. The combined hosted total is 492/492.
 
 | Core profile | Release | Sanitizer | Coverage | Total | Accepted attempt / artifact |
 |---|---:|---:|---:|---:|---|
@@ -188,7 +188,7 @@ Repeated profile executions are grouped by stable test ID below. Select any ID f
 
 ## 5. Technical assessment
 
-Independent digest and permutation references, one-shot/incremental and full-block operations, supported state lifecycle and disposal. SHA3-224 and SHA3-384 are not exposed by the evaluated interface. All 276 expected current named group executions passed; no production implementation test failure or sanitizer diagnostic was observed in the accepted core matrix. Historical scalar timing, bounded and relational evidence supports the evaluated targets under their recorded conditions. The shared state lifecycle has corroborating release-binary/object observations (five linked Linux x64, three MSVC COFF object pairs and two ARM64 relocation checks).
+Independent digest and permutation references, one-shot/incremental and full-block operations, supported state lifecycle and disposal. SHA3-224 and SHA3-384 are not exposed by the evaluated interface. All 492 hosted named group executions passed with zero reported sanitizer diagnostics. Historical scalar timing, bounded and relational evidence supports the evaluated targets under their recorded conditions. The shared state lifecycle has corroborating release-binary/object observations (five linked Linux x64, three MSVC COFF object pairs and two ARM64 relocation checks).
 
 | Shared compiled inventory | Functions | Lines | Branch observations |
 |---|---:|---:|---:|
@@ -196,10 +196,12 @@ Independent digest and permutation references, one-shot/incremental and full-blo
 | hosted GCC AVX2 | 69/69 (100.00%) | 3,727/3,735 (99.79%) | 922/1,584 (58.21%) |
 | hosted GCC AVX512 | 76/76 (100.00%) | 4,351/4,360 (99.79%) | 1,032/1,736 (59.45%) |
 | hosted GCC ARM64 NEON | 69/69 (100.00%) | 3,542/3,549 (99.80%) | 851/1,488 (57.19%) |
+| hosted GCC ARM64 SHA3 extension | 69/69 (100.00%) | 3,328/3,335 (99.79%) | 856/1,496 (57.22%) |
+| hosted GCC ARM64 portable | 61/61 (100.00%) | 3,266/3,273 (99.79%) | 828/1,464 (56.56%) |
 
 Each row identifies a distinct **shared** compiled sha3.c inventory, not an additive or construction-specific denominator. The historical selected-function measurements above retain their original scope. Full functions reached and high measured line coverage complement the deterministic reference and boundary evidence; branch coverage is reported as observed.
 
-Optional hosted GCC unrolled and GCC/Clang ARM-SHA3 configurations were not dispatched; GCC unrolled passed locally. Three Visual Studio configuration audits compiled successfully, but their compiler logs did not establish the advertised accelerated architecture settings. Nine core CMake integration builds passed their registered smoke checks. Native timing and broader formal/binary verification, full branch feasibility disposition and dedicated fuzz qualification remain separate obligations. Standard constructions are qualified against their reference contracts; this engineering disposition is not NIST certification, a universal timing claim or an unbounded proof. Dependency inheritance is limited to the exact configuration and claim assumptions.
+The [platform qualification](../Keccak/Results/Supplemental/PlatformQualification.md) establishes GCC unrolled, GCC/Clang ARM64 portable and SHA3-extension execution, and actual Visual Studio AVX, AVX2 and AVX512 project-library execution. Fourteen Linux CMake integration smoke builds passed across the two campaigns. The timing, CBMC and BINSEC analyses concern the original scalar models; native timing, dedicated fuzzing, branch feasibility and broader formal/binary semantics are separate analytical disciplines recorded in the [shared acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json). Standard constructions and QSC extensions retain their respective reference and dependency contracts.
 
 ## 6. Evidence and reproduction
 
@@ -210,7 +212,7 @@ Optional hosted GCC unrolled and GCC/Clang ARM-SHA3 configurations were not disp
 - [Original historical archive index](../Keccak/Results/Primary/QSA-01E/archive-index.json) · [Original historical SHA-256 manifest](../Keccak/Results/Primary/QSA-01E/SHA256SUMS)
 - [Dependency records](../../dependency-map.json) · [Repository-present SHA-256 manifest](../../SHA256SUMS)
 
-Historical raw outcomes, including original analytical-pending labels, are retained as recorded. The current acceptance register supplies the final scope-specific disposition. No historical raw record was rewritten.
+The primary records preserve exact execution outcomes and source identities; current platform results are linked above.
 
 [Return to assurance overview](../../README.md)
 

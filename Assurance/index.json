@@ -13,7 +13,7 @@
       "aliases": "AES-128, AES-256, ECB, CBC, CTR-BE, CTR-LE, GCM, HBA-256, PKCS#7",
       "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "execution_complete_publication_review_pending",
+      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
       "readme": "Components/AES/README.md",
       "results": "Components/AES/Results/results.json",
       "test_index": "Components/AES/Results/README.md",
@@ -54,6 +54,12 @@
         "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
         "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
         "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      },
+      "platform_qualification": {
+        "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+        "hosted_named_groups_passed": 492,
+        "hosted_named_groups_expected": 492,
+        "hosted_profiles": 18
       }
     },
     {
@@ -87,6 +93,12 @@
         "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
         "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
         "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      },
+      "platform_qualification": {
+        "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+        "hosted_named_groups_passed": 738,
+        "hosted_named_groups_expected": 738,
+        "hosted_profiles": 18
       }
     },
     {
@@ -120,6 +132,12 @@
         "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
         "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
         "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      },
+      "platform_qualification": {
+        "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+        "hosted_named_groups_passed": 369,
+        "hosted_named_groups_expected": 369,
+        "hosted_profiles": 18
       }
     },
     {
@@ -153,6 +171,12 @@
         "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
         "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
         "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+      },
+      "platform_qualification": {
+        "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+        "hosted_named_groups_passed": 820,
+        "hosted_named_groups_expected": 820,
+        "hosted_profiles": 18
       }
     },
     {
@@ -3062,7 +3086,47 @@
         "disposition": "accepted_scoped",
         "rationale": "Historical shared SHA3 static analyzer evidence accepted for inspected source and analyzer scope; not whole-library static analysis."
       }
-    ]
+    ],
+    "platform_qualification": {
+      "report": "Components/Keccak/Results/Supplemental/PlatformQualification.md",
+      "register": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+      "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+      "workflow_run_id": 50681641891,
+      "summary": {
+        "profiles_passed": 8,
+        "profiles_expected": 8,
+        "named_groups_passed": 1062,
+        "named_groups_expected": 1062,
+        "release": 472,
+        "asan_ubsan": 295,
+        "msvc_asan": 177,
+        "coverage": 118,
+        "manifest_members_verified": 780,
+        "linux_cmake_integration_smoke_builds_passed": 5,
+        "subjects": {
+          "SHA3": 216,
+          "SHAKE": 324,
+          "CSHAKE": 162,
+          "KMAC": 360
+        }
+      },
+      "combined_hosted": {
+        "profiles_passed": 18,
+        "profiles_expected": 18,
+        "named_groups_passed": 2419,
+        "named_groups_expected": 2419,
+        "release": 1062,
+        "sanitizer": 1062,
+        "coverage": 295,
+        "subjects": {
+          "SHA3": 492,
+          "SHAKE": 738,
+          "CSHAKE": 369,
+          "KMAC": 820
+        },
+        "linux_cmake_integration_smoke_builds_passed": 14
+      }
+    }
   },
   "qsa12": {
     "status": "scoped_evidence_integrated_final_acceptance_held",
@@ -3114,7 +3178,12 @@
     "integrity": "Common/Reports/DesignProtocolReview/SHA256SUMS",
     "verified_distinct_files": 272,
     "reconciled_claims": 289,
-    "master_dependency_relationships": 88
+    "master_dependency_relationships": 88,
+    "claim_status_reconciliation": {
+      "register": "Common/Reports/DesignProtocolReview/claim-status-reconciliation.json",
+      "matching_claim_statuses": 289,
+      "master_labels_aligned": 10
+    }
   },
   "release_qualification_publication": {
     "status": "consolidated_evidence_publication_review_completed",
@@ -3132,6 +3201,12 @@
       "revised": 15,
       "retained": 119,
       "primary_records_preserved": 38
+    },
+    "editorial_reconciliation": {
+      "register": "Common/Reports/ReleaseQualification/editorial-reconciliation.json",
+      "readmes_reviewed": 134,
+      "readmes_revised": 53,
+      "primary_readmes_preserved": 38
     }
   }
 }

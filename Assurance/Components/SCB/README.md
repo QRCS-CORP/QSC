@@ -1,6 +1,6 @@
 # SCB cryptographic assurance and verification evidence
 
-**Campaign:** QSA-05B | **Disposition:** scoped execution evidence retained; full acceptance held.
+**Campaign:** QSA-05B | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Machine-readable results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md) | [Design basis](Design/README.md)
 
@@ -37,7 +37,7 @@ Source: [8d2ed568276a8009cf4bea8181640ee149c71a46](https://github.com/QRCS-CORP/
 
 Independent references, state and allocation contracts, cost-model recomputation, timing screens, selected scalar bounded and relational checks, dynamic and performance records.
 
-Individual records distinguish completed observations, expected controls and separately held analytical dispositions.
+Individual records identify completed observations, expected controls and the applicable analytical methods.
 
 ## 3. Execution environment
 

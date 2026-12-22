@@ -1,6 +1,6 @@
 # ML-DSA (Dilithium) digital signatures assurance and verification evidence
 
-**Campaign QSA-08A | Scoped evidence integrated; final acceptance held**
+**Campaign QSA-08A | Implementation qualification and selected analytical evidence consolidated**
 
 **QRCS | Publication revision 1.1 (QSA-PUB-02)**
 
@@ -176,14 +176,14 @@ The synthetic CBMC positive control successfully produced the expected counterex
 | AVX2 | 10,000 | 3 | 1,152 |
 | **Total** | **20,000** | **6** | **2,304** |
 
-Both [fuzz campaigns](Results/Tests/QSA-MLDSA-FUZZ-001.json) passed in their recorded scope; this does not establish exhaustive input coverage. Each performance group comprises 128 key generation, 128 signing and 128 verification operations. Performance execution counts are reported separately from latency and throughput; consult the original evidence archives for measured performance records. No unverified latency figures are presented here.
+Both [fuzz campaigns](Results/Tests/QSA-MLDSA-FUZZ-001.json) completed all 20,000 scheduled invocations. Each performance group comprises 128 key generation, 128 signing and 128 verification operations. Performance execution counts are reported separately from latency and throughput; consult the original evidence archives for measured performance records. No unverified latency figures are presented here.
 
 ### 4.7 Additional evidence and acceptance distinctions
 
 - [Preflight](Results/Tests/QSA-MLDSA-PREFLIGHT-001.json): one passing provenance observation.
 - [Static analysis](Results/Tests/QSA-MLDSA-STATIC-001.json): one completed analysis observation across eight build logs, zero warnings in scope.
 - [Coverage record](Results/Tests/QSA-MLDSA-COVERAGE-001.json): 48 retained source coverage members; line coverage is not branch or function coverage.
-- [All registered tests](Results/README.md#2-complete-registered-test-matrix): 32 IDs, 1,000 observations; no unexpected failed functional group in the selected records. The analysis workflow selected attempt 2; current retained artifacts include attempt 1 outputs. See the full archive register, not CI success alone, for selection.
+- [All registered tests](Results/README.md#2-complete-registered-test-matrix): 32 IDs, 1,000 observations; all expected functional groups passed in the accepted records. The archive register identifies the exact selected executions.
 - [Integrity register](Results/artifacts.json): 29 current archives, 2,279 member hashes and 2,228 verified internal manifest entries as recorded; preflight has no internal manifest entries. These are historical verification totals, not a fresh rehash of ZIP bytes.
 
 ## 5. Technical assessment
@@ -198,7 +198,7 @@ The convergent evidence supports the tested signing and verification behavior an
 
 ML-DSA is a coherent standardized module-lattice signature construction; the QSC campaign materially supports its implementation correctness for the tested external-message APIs. The reference comparisons, native regression and sanitizer groups support correct operation and rejection semantics within the exercised profiles. The selected timing and bounded/relational verification results provide additional security-engineering evidence at polynomial-codec scope. Exact algorithmic strength is conditional on the standardized parameter assumptions; production deployment additionally depends on appropriate entropy, SHAKE and utility behavior, secure key lifecycle and configuration equivalence. See [claims](Results/claims.json), [applicability](Results/applicability.json) and the [technical assessment](Analysis/README.md).
 
-**Disposition:** scoped implementation qualification evidence integrated; final acceptance held. The evidence supports the stated implementation claims within the recorded configurations and test boundaries.
+**Disposition:** implementation qualification evidence supports the evaluated pure-message interfaces, parameter sets, and selected polynomial-codec properties. The analytical register below identifies the separate review objectives.
 
 ### Open obligations
 

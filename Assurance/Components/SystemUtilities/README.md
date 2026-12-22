@@ -1,6 +1,6 @@
 # General utilities and data structures assurance and verification evidence
 
-**Campaign:** QSA-13B | **Disposition:** scoped execution evidence retained; full acceptance held.
+**Campaign:** QSA-13B | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)
 
@@ -33,7 +33,7 @@ Original source: [4889ff080750cbbe490b18253040201a38863736](https://github.com/Q
 
 Initial and supplemental regression, collection and lookup/removal, local file/folder lifecycles and calendar/system contracts; separate instrumented harnesses.
 
-Individual records distinguish completed observations, expected controls and separately held analytical dispositions.
+Individual records identify completed observations, expected controls and the applicable analytical methods.
 
 ## 3. Execution environment
 

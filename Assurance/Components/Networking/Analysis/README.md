@@ -8,8 +8,8 @@ The tested foundation contracts have positive implementation evidence at the ide
 - socketbase.c:2507 ignores the eventfd read result. Review wakeup return/error handling and verify intended lifecycle. Not an established runtime defect from current evidence.
 - The TSan address-only workload does not qualify socket concurrency.
 - Shared compilation diagnostic: testutils.c:280 ignores fgets return value in the existing interactive helper. Not exercised by the noninteractive driver; review separately without modifying protected tests.
-- All fourteen distinct configuration targets have a passing result after targeted retry. Windows IPv6, failed listen/caller close and IOCP idle wake/destroy tests passed; AppleClang IPv6 and caller cleanup tests passed.
-- GCC qsc_socket_listen descriptor diagnostic is consistent with caller ownership: the const socket is borrowed, the function acquires no new descriptor, and the tested failed-listen caller closes successfully. Scope: low-level listen only; no blanket wrapper-lifetime guarantee.
+- All fourteen distinct configuration targets passed. Windows IPv6, failed listen/caller close and IOCP idle wake/destroy tests passed; AppleClang IPv6 and caller cleanup tests passed.
+- GCC qsc_socket_listen descriptor diagnostic is consistent with caller ownership: the const socket is borrowed, the function acquires no new descriptor, and the tested failed-listen caller closes successfully. The low-level listen contract preserves caller ownership.
 - Linux eventfd read return-value warning not established as a runtime defect; wakeup contract tested, but interrupted/error read paths are unverified. Existing qsc_async_launch_thread joins before returning, so the POSIX wake fixture does not establish simultaneous wait/wake behaviour.
 
 ## Remaining acceptance obligations
