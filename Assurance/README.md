@@ -1,330 +1,386 @@
 # QSC Cryptographic Assurance and Verification Evidence
 
-QRCS Corporation maintains a traceable cryptographic implementation assurance programme for QSC. Independent reference testing, memory and arithmetic instrumentation, source coverage, static analysis, statistical timing measurements, bounded C-model verification and relational machine-code verification establish complementary evidence about each evaluated implementation. Every component report identifies the exact scope, method, settings, result and primary evidence, with direct access to the original execution artifacts.
+QRCS Corporation | Engineering Assurance
 
-**Qualification sources:** AES current: [`59c71450e00eb0d336fd5fe373176447df57e377`](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377); historical AES and Keccak family: [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); RCS: [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914); CSX: [`023889ab3573c1be6fb4bb340aa5bbe59f4fa407`](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Current Keccak: [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf). Individual component records identify the executed assurance revisions and applicable configurations.
+QSC maintains a public, source-pinned assurance programme integrating cryptographic conformance, implementation security analysis and verification of selected properties of the compiled machine code. The programme covers standardized and original cryptographic constructions, post-quantum algorithms, elliptic curve cryptography, random generation, TLS 1.3, certificate infrastructure and the foundational services on which these implementations depend.
 
-[Machine-readable catalogue](index.json) · [Claim register](claims.json) · [Applicability](applicability.json) · [Dependencies](dependency-map.json) · [Integrity review](integrity-review.json) · [SHA-256 manifest](SHA256SUMS)
+The engineering evidence extends from independent reference vectors and cross-platform functional execution to instrumented memory and arithmetic testing, statistical leakage screening, bounded C-model verification, relational binary verification and inspection of native release instructions. Each discipline evaluates a specific property of the implementation; the component reports identify the relevant model, tested revision, backend, criteria and measured or verified outcome. Design review addresses the mathematical construction and protocol composition in parallel with implementation qualification.
+
+## Assurance at a glance
+
+| Published evidence | Recorded scope |
+|---|---:|
+| Indexed component subjects | 33 |
+| Additional native qualification report | HQC |
+| Stable test identifiers in the master index | 1,239 |
+| Reconciled design and implementation claims | 289 |
+| Recorded dependency relationships | 88 |
+| Production translation-unit identities verified | 181/181 |
+| Analytical test records reconciled | 233 |
+| Distinct component coverage records reconciled | 23 |
+
+The catalogue is the human-readable entrance to the assurance evidence. Stable identifiers, claims, measurements and source provenance are available in the canonical machine-readable registers:
+
+**[Machine-readable catalogue](index.json)** · [Claim register](claims.json) · [Discipline applicability](applicability.json) · [Dependency map](dependency-map.json) · [Integrity register](integrity-review.json) · [SHA-256 manifest](SHA256SUMS)
+
+## Contents
+
+- [Qualified technology catalogue](#qualified-technology-catalogue)
+- [Qualification metrics](#qualification-metrics)
+- [Verification disciplines and test discovery](#verification-disciplines-and-test-discovery)
+- [Compiler and platform coverage](#compiler-and-platform-coverage)
+- [Technical security assessments](#technical-security-assessments)
+- [Evidence inheritance and interpretation](#evidence-inheritance-and-interpretation)
+- [Qualification sources and revision provenance](#qualification-sources-and-revision-provenance)
+- [Primary evidence and reproduction](#primary-evidence-and-reproduction)
+- [Integrity and publication status](#integrity-and-publication-status)
+- [Consolidated release qualification and publication](#consolidated-release-qualification-and-publication)
+- [Related technical documentation](#related-technical-documentation)
 
 ## Qualified technology catalogue
 
-| Primitive or family | Evaluated scope | Campaign status | Detailed evidence |
+Select a component to obtain its implementation description, methodology, test configurations, results, technical assessment and primary evidence. The complete campaign provenance is listed under [Qualification sources and revision provenance](#qualification-sources-and-revision-provenance). Shared test campaigns are explicitly identified so that their results are counted once.
+
+The four Keccak construction entries are accepted within their qualified scope. FrodoKEM has completed the native functional conformance campaign, and HQC has a separately reconciled native qualification record. The other indexed subjects have integrated scoped evidence; their broader acceptance criteria are recorded in the component assessments and the [release qualification register](Common/Reports/ReleaseQualification/release-assessment.json). Classic McEliece and Falcon are implemented in QSC and remain assigned to separate dedicated assurance campaigns.
+
+### Symmetric encryption and authentication
+
+| Component | Evaluated scope | Principal result | Evidence |
 |---|---|---|---|
-| Advanced Encryption Standard and associated modes | AES-128, AES-256, ECB, CBC, CTR-BE, CTR-LE, GCM, HBA-256, PKCS#7 | 26/26 current jobs successful; scoped analytical review | [Report](Components/AES/README.md) · [Test index](Components/AES/Results/README.md) |
-| SHA-3 and Keccak-f[1600] | SHA3-256, SHA3-512, SHA3-128 extension, Keccak-f[1600] | 18 hosted profiles qualified; scalar analytical evidence retained | [Report](Components/SHA3/README.md) · [Test index](Components/SHA3/Results/README.md) |
-| SHAKE extendable-output functions | SHAKE128, SHAKE256, SHAKE512 extension, applicable scalar/native x4/x8 | 18 hosted profiles qualified; scalar analytical evidence retained | [Report](Components/SHAKE/README.md) · [Test index](Components/SHAKE/Results/README.md) |
-| cSHAKE customizable extendable-output functions | cSHAKE128, cSHAKE256, cSHAKE512 extension | 18 hosted profiles qualified; scalar analytical evidence retained | [Report](Components/CSHAKE/README.md) · [Test index](Components/CSHAKE/Results/README.md) |
-| KMAC and KMACXOF message authentication | KMAC128/256/512, KMACXOF128/256/512, applicable scalar/native fixed-output x4/x8 | 18 hosted profiles qualified; scalar analytical evidence retained | [Report](Components/KMAC/README.md) · [Test index](Components/KMAC/Results/README.md) |
-| Rijndael Cipher Stream (RCS) | RCS-256/512; default 14/21 and extended 22/30 rounds; authenticated scalar, AES-NI, VAES and ARM profiles | Implementation and supplemental qualification complete; design and compiled-code evidence consolidated | [Report](Components/RCS/README.md) · [Test index](Components/RCS/Results/README.md) · [Extended analysis](Components/RCS/Extended-Analysis/README.md) |
-| CSX authenticated stream cipher | CSX-512; default 20 and extended 40 rounds; scalar, AVX2, AVX-512 and ARM64 profiles | 42/42 intended qualification jobs successful; design and compiled-code evidence consolidated | [Report](Components/CSX/README.md) · [Test index](Components/CSX/Results/README.md) · [Extended analysis](Components/CSX/Extended-Analysis/README.md) |
-| SHA-2 secure hash family | SHA-256, SHA-384, SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/SHA2/README.md) · [Test index](Components/SHA2/Results/README.md) |
-| HMAC keyed message authentication | HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HMAC/README.md) · [Test index](Components/SHA2/Results/README.md) |
-| HKDF extract-and-expand key derivation | HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/HKDF/README.md) · [Test index](Components/SHA2/Results/README.md) |
-| PBMAC1 password-based message authentication | PBKDF2-HMAC and PBMAC1 SHA-256/384/512 | 39/39 shared QSA-02 jobs successful; scoped evidence integrated | [Report](Components/PBMAC1/README.md) · [Test index](Components/SHA2/Results/README.md) |
-| Entropy collection and platform random providers | ACP, CJP, RDP, CSP, ETR | Registered implementation qualification complete | [Report](Components/Entropy/README.md) · [Test index](Components/Entropy/Results/README.md) |
-| Cryptographic Sponge Generator | CSG, XDRBG-256 candidate, SHAKE256 | Registered implementation qualification complete | [Report](Components/CSG/README.md) · [Test index](Components/Entropy/Results/README.md) |
-| HMAC Cryptographic Generator | HCG, HMAC-DRBG SHA-512 | Registered implementation qualification complete | [Report](Components/HCG/README.md) · [Test index](Components/Entropy/Results/README.md) |
-| Secure random services | SecureRandom, secrand | Registered implementation qualification complete | [Report](Components/SecureRandom/README.md) · [Test index](Components/Entropy/Results/README.md) |
-| ChaCha20 and ChaCha20-Poly1305 | ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations | 29/29 shared campaign jobs successful; retained scoped evidence | [Report](Components/ChaCha/README.md) · [Test index](Components/ChaCha/Results/README.md) |
-| Poly1305 message authenticator | ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations | 29/29 shared campaign jobs successful; retained scoped evidence | [Report](Components/Poly1305/README.md) · [Test index](Components/ChaCha/Results/README.md) |
-| SCB cost-based key derivation and generation | SCB-256 and SCB-512 cost-based KDF and stateful generation; independent references, lifecycle, bounded allocation, public cost model and selected scalar verification | 30/30 shared campaign jobs successful; retained scoped evidence | [Report](Components/SCB/README.md) · [Test index](Components/SCB/Results/README.md) |
-| QMAC polynomial message authenticator | QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets | 28/28 shared campaign jobs successful; retained scoped evidence | [Report](Components/QMAC/README.md) · [Test index](Components/QMAC/Results/README.md) |
-| Memory, integer and configuration foundations | memutils, intutils, donna128, transpose, cpuidex | 10/10 initial and 26/26 supplemental targets passed; scoped evidence retained | [Report](Components/Utilities/README.md) · [Test index](Components/Utilities/Results/README.md) |
-| General utilities and data structures | arrayutils, collection, list, queue, qsort, strings, files, folders, console, system, timestamps and timers | 7/7 initial and 6/6 supplemental targets passed; scoped evidence retained | [Report](Components/SystemUtilities/README.md) · [Test index](Components/SystemUtilities/Results/README.md) |
-| Asynchronous execution and threading | async, event, threadpool, mutex and joined task contracts | 8/8 initial and 7/7 supplemental targets passed; scoped evidence retained | [Report](Components/Threading/README.md) · [Test index](Components/Threading/Results/README.md) |
-| Networking and socket services | IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP | 8/8 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/Networking/README.md) · [Test index](Components/Networking/Results/README.md) |
-| Hardware providers and PKCS#11 | Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters | 7/7 initial and 14/14 supplemental targets passed; scoped evidence retained | [Report](Components/HardwareProviders/README.md) · [Test index](Components/HardwareProviders/Results/README.md) |
-| ML-KEM (Kyber) key encapsulation | ML-KEM-512/768/1024, Kyber-1280 extension; qualified and selected APIs; scalar, AVX2, AVX-512 and ARM64 | 32/32 jobs successful; scoped evidence retained | [Report](Components/ML-KEM/README.md) · [Test index](Components/ML-KEM/Results/README.md) |
-| ML-DSA (Dilithium) digital signatures | ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/ML-DSA/README.md) · [Test index](Components/ML-DSA/Results/README.md) |
-| FrodoKEM key encapsulation | FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64 | 18/18 native jobs successful; functional and instrumented reference qualification complete | [Report](Components/FrodoKEM/README.md) · [Test index](Components/FrodoKEM/Results/README.md) |
-| SLH-DSA digital signatures | SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64 | 29/29 jobs successful; scoped evidence retained | [Report](Components/SLH-DSA/README.md) · [Test index](Components/SLH-DSA/Results/README.md) |
-| Prime-field elliptic curves (ECDH and ECDSA) | P-256, P-384, P-521; generic and explicit APIs; native, portable and accelerated profiles | 18/18 shared native jobs successful; reference and selected analytical evidence consolidated | [Report](Components/ECC-P/README.md) · [Test index](Components/ECC-P/Results/README.md) |
-| Edwards and Montgomery elliptic curves (EdDH and EdDSA) | X25519, X448, Ed25519, Ed448; generic and explicit APIs; assessed native profiles | 18/18 shared native jobs successful; reference and selected analytical evidence consolidated | [Report](Components/ECC-Edwards/README.md) · [Test index](Components/ECC-P/Results/README.md) |
+| [Advanced Encryption Standard (AES)](Components/AES/README.md) | AES-128/256; ECB, CBC, CTR-BE/LE, GCM, HBA-256 and PKCS#7; scalar and accelerated paths | 26/26 current jobs; 764/764 named groups | [Test index](Components/AES/Results/README.md) · [JSON](Components/AES/Results/results.json) · [Analysis](Components/AES/Analysis/README.md) |
+| [ChaCha20 / ChaCha20-Poly1305](Components/ChaCha/README.md) | ChaCha stream and ChaCha20-Poly1305; legacy and RFC 8439 profiles; state and authenticated processing | 29/29 shared QSA-16 jobs; native and analytical results | [Test index](Components/ChaCha/Results/README.md) · [JSON](Components/ChaCha/Results/results.json) · [Analysis](Components/ChaCha/Analysis/README.md) |
+| [Poly1305](Components/Poly1305/README.md) | Standalone Poly1305 and RFC 8439 authenticated-encryption integration; state and tag contracts | 29/29 shared jobs; 78/78 standalone group executions | [Test index](Components/ChaCha/Results/README.md) · [JSON](Components/ChaCha/Results/results.json) · [Analysis](Components/ChaCha/Analysis/README.md) |
+| [Rijndael Cipher Stream (RCS)](Components/RCS/README.md) | RCS-256/512; 14/21 and 22/30 rounds; scalar, AES-NI, VAES and ARM | 26 evaluated profiles; 260 named groups; 200,000 fuzz executions | [Test index](Components/RCS/Results/README.md) · [JSON](Components/RCS/Results/results.json) · [Analysis](Components/RCS/Analysis/CLOSEOUT-STATUS.md) |
+| [CSX authenticated stream cipher](Components/CSX/README.md) | CSX-512; 20- and 40-round configurations; scalar, AVX2, AVX-512 and ARM64 | 42/42 jobs; 220 named groups; 200,000 fuzz executions | [Test index](Components/CSX/Results/README.md) · [JSON](Components/CSX/Results/results.json) · [Analysis](Components/CSX/Analysis/SEMANTIC-REVIEW.md) |
+| [QMAC polynomial authenticator](Components/QMAC/README.md) | 256-bit polynomial multiplication, full-width tags, cSHAKE256-derived subkeys and framing | 28/28 jobs; six timing and four selected formal executions | [Test index](Components/QMAC/Results/README.md) · [JSON](Components/QMAC/Results/results.json) · [Analysis](Components/QMAC/Analysis/README.md) |
 
-| Encoding, ASN.1 and object identifiers | Base64, hexadecimal, BER/DER, PEM, OID and selected capacity/fixture contracts | Native, independent reference and bounded contract evidence consolidated | [Report](Components/Encoding/README.md) · [Test index](Components/Encoding/Results/README.md) |
-| X.509 certificate and key infrastructure | Certificate, CSR, CRL, validation policy, PKCS #8/#12, classical and selected PQ signature profiles; cleanup and storage lifecycle | Regression, lifecycle and bounded erasure evidence consolidated | [Report](Components/X509/README.md) · [Test index](Components/X509/Results/README.md) |
-| TLS 1.3 | Native regression; selected independent OpenSSL interoperability; compiler, sanitizer and architecture qualification | 1,847/1,847 native and interoperability case executions passed | [Report](Components/TLS13/README.md) · [Test index](Components/TLS13/Results/README.md) |
+### Hash functions, XOFs and key derivation
 
-[Consolidated Keccak family report](Components/Keccak/README.md) links the shared permutation and the four construction-specific campaigns. Other QSC primitives are not designated qualified by this catalogue.
+| Component | Evaluated scope | Principal result | Evidence |
+|---|---|---|---|
+| [SHA-2](Components/SHA2/README.md) | SHA-256, SHA-384 and SHA-512; fixed-length hash and incremental processing | 39/39 shared jobs; 442 release/sanitizer groups | [Test index](Components/SHA2/Results/README.md) · [JSON](Components/SHA2/Results/results.json) · [Analysis](Components/SHA2/Analysis/README.md) |
+| [SHA-3 / Keccak-f[1600]](Components/SHA3/README.md) | SHA3-256/512 and QSC SHA3-128 extension; compact and unrolled Keccak-f[1600] | 492/492 hosted groups; 18 shared profiles | [Test index](Components/SHA3/Results/README.md) · [JSON](Components/SHA3/Results/results.json) · [Analysis](Components/SHA3/Analysis/README.md) |
+| [SHAKE](Components/SHAKE/README.md) | SHAKE128/256 and QSC SHAKE512 extension; supported scalar and parallel x4/x8 paths | 738/738 hosted groups; 18 shared profiles | [Test index](Components/SHAKE/Results/README.md) · [JSON](Components/SHAKE/Results/results.json) · [Analysis](Components/SHAKE/Analysis/README.md) |
+| [cSHAKE](Components/CSHAKE/README.md) | cSHAKE128/256 and QSC cSHAKE512 extension; function-name and customization framing | 369/369 hosted groups; 18 shared profiles | [Test index](Components/CSHAKE/Results/README.md) · [JSON](Components/CSHAKE/Results/results.json) · [Analysis](Components/CSHAKE/Analysis/README.md) |
+| [KMAC / KMACXOF](Components/KMAC/README.md) | KMAC/KMACXOF128/256 and QSC 512 extensions; applicable parallel fixed-output paths | 820/820 hosted groups; 18 shared profiles | [Test index](Components/KMAC/Results/README.md) · [JSON](Components/KMAC/Results/results.json) · [Analysis](Components/KMAC/Analysis/README.md) |
+| [HMAC](Components/HMAC/README.md) | HMAC-SHA-256/384/512; keyed digest, incremental and lifecycle contracts | 39/39 shared QSA-02 jobs; reference and lifecycle tests | [Test index](Components/SHA2/Results/README.md) · [JSON](Components/SHA2/Results/results.json) · [Analysis](Components/SHA2/Analysis/README.md) |
+| [HKDF](Components/HKDF/README.md) | HKDF-SHA-256/384/512; extract, expand and parameter contracts | 39/39 shared QSA-02 jobs; extract/expand reference tests | [Test index](Components/SHA2/Results/README.md) · [JSON](Components/SHA2/Results/results.json) · [Analysis](Components/SHA2/Analysis/README.md) |
+| [PBMAC1 / PBKDF2](Components/PBMAC1/README.md) | PBKDF2-HMAC and PBMAC1 SHA-256/384/512; password-based derivation and authentication | 39/39 shared QSA-02 jobs; PBKDF2/PBMAC1 reference tests | [Test index](Components/SHA2/Results/README.md) · [JSON](Components/SHA2/Results/results.json) · [Analysis](Components/SHA2/Analysis/README.md) |
+| [SCB cost-based KDF](Components/SCB/README.md) | SCB-256/512 cost-based derivation and stateful generation; allocation and cost model | 30/30 jobs; 20 timing and three selected formal executions | [Test index](Components/SCB/Results/README.md) · [JSON](Components/SCB/Results/results.json) · [Analysis](Components/SCB/Analysis/README.md) |
 
-## Technical security assessments
+### Randomness and entropy
 
-The assurance programme evaluates both cryptographic design and implementation. The [RCS final technical security assessment](Components/RCS/README.md#final-technical-security-assessment) records a positive, evidence-led judgement of RCS as a well-designed and rigorously engineered AEAD construction under its specified assumptions and operating requirements. The assessment distinguishes demonstrated implementation properties and established mathematical results from conditional construction-security arguments and remaining formal obligations.
+| Component | Evaluated scope | Principal result | Evidence |
+|---|---|---|---|
+| [Entropy and platform providers](Components/Entropy/README.md) | ACP, CJP, RDP, CSP and ETR; provider availability, status and acquisition contracts | Shared campaign: 372 named passing executions; provider contract tests | [Test index](Components/Entropy/Results/README.md) · [JSON](Components/Entropy/Results/results.json) · [Analysis](Components/Entropy/Extended-Analysis/README.md) |
+| [Cryptographic Sponge Generator (CSG)](Components/CSG/README.md) | Cryptographic Sponge Generator; SHAKE256 and XDRBG-256 candidate interfaces | Shared campaign: reference and deterministic generation tests | [Test index](Components/Entropy/Results/README.md) · [JSON](Components/Entropy/Results/results.json) · [Analysis](Components/Entropy/Extended-Analysis/README.md) |
+| [HMAC Cryptographic Generator (HCG)](Components/HCG/README.md) | HMAC Cryptographic Generator; HMAC-DRBG SHA-512 | Shared campaign: HMAC-DRBG reference and lifecycle tests | [Test index](Components/Entropy/Results/README.md) · [JSON](Components/Entropy/Results/results.json) · [Analysis](Components/Entropy/Extended-Analysis/README.md) |
+| [SecureRandom](Components/SecureRandom/README.md) | Cache, range, synchronized generation and lifecycle contracts | Shared campaign: cache, range and synchronized generation tests | [Test index](Components/Entropy/Results/README.md) · [JSON](Components/Entropy/Results/results.json) · [Analysis](Components/Entropy/Extended-Analysis/README.md) |
 
-The [RCS extended analytical review](Components/RCS/Extended-Analysis/README.md) adds conservative individual-trail bounds for all four profiles, a conditional fixed-framing construction-security argument, and binary reconciliation across all 26 original release profiles. The nonlinear diffusion bounds, matched release instruction bytes and inspected comparison/erasure leaves provide additional positive evidence. The review specifies the quantitative trail bounds, conditional framing and authentication assumptions, and interprocedural semantic scope.
+### Post-quantum key encapsulation and signatures
 
-The [CSX final technical security assessment](Components/CSX/README.md#final-technical-security-assessment) records a positive evidence-led assessment of its authenticated ARX design and implementation. The [extended analytical review](Components/CSX/Extended-Analysis/README.md) documents reversible-core properties, empirical diffusion at 20 and 40 rounds, exact integer-model obligations, a conditional keyed feed-forward and online-authentication security argument, and comparison/erasure leaf inspection across all 22 original release profiles. The design reconciliation states the quantitative cryptanalytic and chained-state assumptions; the compiled-code review identifies the examined entry points.
+| Component | Evaluated scope | Principal result | Evidence |
+|---|---|---|---|
+| [ML-KEM (Kyber)](Components/ML-KEM/README.md) | ML-KEM-512/768/1024; separate Kyber-1280 extension; qualified and selected APIs | 32/32 jobs; 18,560 native case executions | [Test index](Components/ML-KEM/Results/README.md) · [JSON](Components/ML-KEM/Results/results.json) · [Analysis](Components/ML-KEM/Analysis/README.md) |
+| [FrodoKEM](Components/FrodoKEM/README.md) | FrodoKEM-640/976/1344-SHAKE; generic and qualified interfaces | 18/18 native jobs; 3,294 reference record executions | [Test index](Components/FrodoKEM/Results/README.md) · [JSON](Components/FrodoKEM/Results/results.json) · [Analysis](Components/FrodoKEM/Analysis/README.md) |
+| [ML-DSA (Dilithium)](Components/ML-DSA/README.md) | ML-DSA-44/65/87 pure-message interfaces; deterministic and hedged signing | 29/29 jobs; 17,040 native case executions | [Test index](Components/ML-DSA/Results/README.md) · [JSON](Components/ML-DSA/Results/results.json) · [Analysis](Components/ML-DSA/Analysis/README.md) |
+| [SLH-DSA (SPHINCS+)](Components/SLH-DSA/README.md) | Six SHAKE FIPS 205 parameter sets; SHAKE-512s extension and four compatibility profiles | 29/29 jobs; 2,394 native case executions | [Test index](Components/SLH-DSA/Results/README.md) · [JSON](Components/SLH-DSA/Results/results.json) · [Analysis](Components/SLH-DSA/Analysis/README.md) |
+| [Hamming Quasi-Cyclic (HQC)](Common/Reports/HQCNativeQualification/README.md) | Implemented Hamming Quasi-Cyclic KEM; native and instrumented interfaces | 18/18 native jobs; 432/432 indexed passing observations | [Results and integrity](Common/Reports/HQCNativeQualification/results.json) |
 
-The [SCB](Components/SCB/README.md) and [QMAC](Components/QMAC/README.md) publications retain their executed qualification and mathematical model evidence with scope-specific technical assessments. Full design and semantic acceptance remains governed by the [technical security assessment requirement](Common/Technical-Security-Assessment.md).
+### Elliptic curve cryptography
+
+| Component | Evaluated scope | Principal result | Evidence |
+|---|---|---|---|
+| [Prime-field ECDH / ECDSA](Components/ECC-P/README.md) | ECDH and ECDSA; P-256, P-384, P-521; generic and explicit interfaces | 1,674 named group executions; 324 independent comparisons | [Test index](Components/ECC-P/Results/README.md) · [JSON](Components/ECC-P/Results/results.json) · [Analysis](Components/ECC-P/Analysis/README.md) |
+| [Edwards and Montgomery curves](Components/ECC-Edwards/README.md) | X25519, X448, Ed25519 and Ed448; generic and explicit interfaces | 864 named group executions; 144 independent comparisons | [Test index](Components/ECC-P/Results/README.md) · [JSON](Components/ECC-P/Results/results.json) · [Analysis](Components/ECC-P/Analysis/README.md) |
+
+### Protocol and certificate infrastructure
+
+| Component | Evaluated scope | Principal result | Evidence |
+|---|---|---|---|
+| [Transport Layer Security 1.3](Components/TLS13/README.md) | TLS 1.3 handshake, record layer, key schedule, certificates, resumption, hybrid/native and independent peer profiles | 1,847/1,847 native and independent interoperability cases | [Test index](Components/TLS13/Results/README.md) · [JSON](Components/TLS13/Results/results.json) · [Analysis](Components/TLS13/Analysis/README.md) |
+| [Encoding / ASN.1 / OIDs](Components/Encoding/README.md) | Base64, hexadecimal, BER/DER, PEM, OID, capacity and reference contracts | 70 original + 63 retained regression native groups; reference and bounded contract evidence | [Test index](Components/Encoding/Results/README.md) · [JSON](Components/Encoding/Results/results.json) · [Analysis](Components/X509/Analysis/README.md) |
+| [X.509 certificate infrastructure](Components/X509/README.md) | Certificates, CSR, CRL, validation policy, PKCS#8/#12, classical/PQ signatures and key lifecycle | 90 original + 80 retained regression native groups; lifecycle and bounded erasure evidence | [Test index](Components/X509/Results/README.md) · [JSON](Components/X509/Results/results.json) · [Analysis](Components/X509/Analysis/README.md) |
+
+### Foundational infrastructure
+
+| Component | Evaluated scope | Principal result | Evidence |
+|---|---|---|---|
+| [Memory / integer / configuration utilities](Components/Utilities/README.md) | Memory and integer utilities, donna128, transpose and processor detection | 36/36 initial and supplemental targets passed | [Test index](Components/Utilities/Results/README.md) · [JSON](Components/Utilities/Results/results.json) · [Analysis](Components/Utilities/Analysis/README.md) |
+| [System utilities and data structures](Components/SystemUtilities/README.md) | Arrays, collections, lists, queues, sorting, strings, files, folders, console, system and time services | 13/13 initial and supplemental targets passed | [Test index](Components/SystemUtilities/Results/README.md) · [JSON](Components/SystemUtilities/Results/results.json) · [Analysis](Components/SystemUtilities/Analysis/README.md) |
+| [Threading and synchronization](Components/Threading/README.md) | Async execution, events, thread pools, mutexes and task lifecycle | 15/15 initial and supplemental targets passed | [Test index](Components/Threading/Results/README.md) · [JSON](Components/Threading/Results/results.json) · [Analysis](Components/Threading/Analysis/README.md) · [Event regression](Components/Threading/Analysis/README.md) |
+| [Networking and sockets](Components/Networking/README.md) | IPv4/IPv6 representations, local transport, readiness, ownership and IOCP | 22/22 initial and supplemental targets passed | [Test index](Components/Networking/Results/README.md) · [JSON](Components/Networking/Results/results.json) · [Analysis](Components/Networking/Analysis/README.md) |
+| [Hardware providers and PKCS#11](Components/HardwareProviders/README.md) | Synthetic provider contracts, SoftHSM/PKCS#11 and selected TLS signer adapters | 21/21 initial and supplemental targets passed | [Test index](Components/HardwareProviders/Results/README.md) · [JSON](Components/HardwareProviders/Results/results.json) · [Analysis](Components/HardwareProviders/Analysis/README.md) |
+
+[Consolidated Keccak family report](Components/Keccak/README.md) describes the common permutation and all four construction-specific campaigns.
 
 ## Qualification metrics
 
-| Measure | Keccak family QSA-01 | AES QSA-03 |
-|---|---:|---:|
-| Functional case/record executions (release and instrumented builds) | 34,558 | 212,316 |
-| Named functional groups per build | 59 across four subjects | 14 core; 16 extended |
-| Timing target IDs, excluding controls | 25 | 16 |
-| CBMC target IDs, excluding controls | 25 | 8 |
-| BINSEC target IDs, excluding controls | 23 | 8 |
-| Extended compiler/backend jobs | Scalar campaign | 11/11 |
-| Extended timing jobs | Not part of QSA-01 | 8/8 |
-| Consolidated extended total jobs | Not comparable | 21/21 |
+The following family summaries provide a consistent view of the scale, methods and principal results of the campaigns. Counts retain their original units; individual vector or case executions, named test groups, CI jobs, timing measurements and successful formal property checks describe different aspects of the work. Shared campaigns are reported together and repeated configurations are not additional unique test definitions.
 
-AES also recorded 9,369 extended coverage reference-record executions. Across the original seven component pages, 307 stable test identifiers resolve to 1,885 indexed execution records; the shared QSA-02 campaign adds 52 stable identifiers and 741 indexed evidence records, including controls, repeated profiles, superseded executions and analysis records. RCS contributes 45 stable identifiers and 446 indexed execution records (409 current-selected, 37 superseded). CSX contributes 30 stable identifiers and 311 indexed evidence records. Counts retain their original units. Case executions, test groups, timing observations, proof properties and CI jobs are not combined into a synthetic test total. The six original AES CBMC target outcomes are recovered from the retained CI transcript; their original solver archive was unavailable.
+### Symmetric encryption and authentication qualification
 
-### Keccak family current qualification
-
-The [core hosted campaign](https://github.com/QRCS-CORP/QSC/actions/runs/50665139699) and [additional platform campaign](https://github.com/QRCS-CORP/QSC/actions/runs/50681641891) completed **18/18 profiles and 2,419/2,419 named group executions**: 492 SHA3, 738 SHAKE, 369 cSHAKE and 820 KMAC/KMACXOF. The accepted matrix comprises 1,062 release, 1,062 sanitizer and 295 coverage executions across 41 profile/mode combinations. The scalar analytical campaign retains 34,558 deterministic subcases, 25 timing targets, 25 bounded CBMC targets (123,990 successful property-check outcomes) and 23 BINSEC relational targets. The local supplemental 472/472 groups are retained separately. [Platform qualification](Components/Keccak/Results/Supplemental/PlatformQualification.md).
-
-[Family report](Components/Keccak/README.md) · [Original supplemental archives](Components/Keccak/Results/Supplemental/README.md) · [Acceptance register](Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json)
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| AES (QSA-03) | 26/26 current jobs across 11 compiler/backend profiles; 764/764 release and sanitizer groups | 58/58 production timing assessments below threshold, maximum absolute t = 3.621476; 18/18 qualified controls; eight verified CBMC and eight BINSEC target IDs; zero current GCC analyzer diagnostics | [Results](Components/AES/Results/README.md) · [Analysis](Components/AES/Analysis/README.md) · [Coverage](Components/AES/Results/coverage.json) |
+| ChaCha / Poly1305 (QSA-16) | 29/29 intended jobs; 312 named functional group executions across stream, authenticator and AEAD interfaces | 21 timing target/profile executions; six selected formal target executions; three verified BINSEC targets; fuzz and release binary evidence | [Results](Components/ChaCha/Results/README.md) · [Analysis](Components/ChaCha/Analysis/README.md) |
+| RCS (QSA-04) | 26 compiler/backend/round profiles, 52 release/instrumented executions; 1,040 frozen known-answer cases, 2,912 independent reference records, 260 named groups | 200,000 fuzz executions; 2,048 independent-context concurrent transactions; 7,998,240 timing observations (maximum absolute t = 4.297904); six CBMC targets, 38,838 successful property checks, four BINSEC targets, nine Z3 obligations; 984/984 measured scalar lines per round profile | [Results](Components/RCS/Results/results.json) · [Coverage](Components/RCS/Results/coverage.json) · [Extended analysis](Components/RCS/Extended-Analysis/README.md) |
+| CSX (QSA-05A) | 42/42 intended jobs; 22 compiler/backend/round profiles and 44 release/instrumented executions; 88 chained known-answer records, 1,232 independent reference records and 220 named groups | 200,000 fuzz executions; 1,024 concurrent transactions; 7,998,240 timing observations (maximum absolute t = 2.796936); four CBMC targets, 19,344 successful property checks, two BINSEC targets; 265/266 scalar lines per round profile | [Results](Components/CSX/Results/results.json) · [Coverage](Components/CSX/Results/coverage.json) · [Extended analysis](Components/CSX/Extended-Analysis/README.md) |
+| QMAC (QSA-05C) | 28/28 intended jobs; independent reference, arithmetic, state and framing tests; 119 indexed evidence records | Six timing target/profile executions, maximum recorded absolute t = 3.282127; four selected formal executions, 28 primary archives | [Results](Components/QMAC/Results/README.md) · [Analysis](Components/QMAC/Analysis/README.md) |
 
 ### AES current qualification (QSA-03)
 
-The current source-pinned campaign completed six workflows and 26 intended jobs across eleven compiler/backend profiles. All 764 release and sanitizer named group executions passed. All 58 production timing target/profile executions remained below threshold 10 (maximum absolute t-statistic 3.621476); all 18 synthetic timing controls qualified. Eight distinct CBMC and eight distinct BINSEC production target IDs have verified results. The current GCC core and extended scalar analyzer executions recorded zero diagnostics.
-
-[Component report](Components/AES/README.md) · [Current workflow evidence](Components/AES/Results/README.md#current-qualification-executions) · [Technical assessment](Components/AES/Analysis/README.md)
-
-The preceding comparative table retains historical campaign counts; the current results are not added to those counts.
+The current AES campaign evaluates the core modes and both HBA configurations, with independently recorded functional reference, timing and formal results. The historical campaign additionally recorded 212,316 functional case/record executions and 9,369 extended coverage reference-record executions. These historical measurements retain their original source identities and are separate from the current 764 passing group executions. [Current AES execution evidence](Components/AES/Results/README.md#current-qualification-executions).
 
 ### RCS qualification (QSA-04)
 
-| Measurement | Recorded outcome |
-|---|---:|
-| Compiler/backend/round profiles | 26 |
-| Release and instrumented executions | 52 |
-| Frozen known-answer case executions | 1,040 |
-| Independent reference-record executions | 2,912 |
-| Named functional/state group executions | 260 |
-| Fuzz executions | 200,000 |
-| Independent-context concurrent transactions | 2,048 |
-| Target timing observations | 7,998,240 |
-| Maximum target absolute t-statistic | 4.297904 |
-| CBMC target executions / successful target property-check outcomes | 6 / 38,838 |
-| BINSEC target executions | 4 |
-| Reference round algebra / Z3 obligations | 4 / 9 |
-| Original scalar line coverage (each profile) | 979/984 |
-| Original plus supplemental scalar line coverage (each profile) | 984/984 |
-| Original scalar branches taken | 145/182 |
-| Performance backend profiles | 6 |
-| Supplemental negative-path test executions | 8 |
-| Original and supplemental primary archives | 60 |
-
-The consolidated run completed 31/31 jobs; formal/extended 13/13, platform/performance 8/8, selected targets 2/2, and supplemental closeout 5/5. Counts overlap and are not added as unique tests. [RCS results](Components/RCS/Results/results.json) · [Coverage](Components/RCS/Results/coverage.json) · [Primary evidence](Components/RCS/Results/README.md).
+The RCS analytical campaign includes four reference round-algebra checks and nine bounded Z3 obligations, measured coverage of 984/984 scalar lines per round profile and 145/182 original scalar branches taken. Six performance backend profiles and eight supplemental negative-path executions are recorded. All 60 original and supplemental archives are retained under [RCS primary evidence](Components/RCS/Results/Archives/).
 
 ### CSX qualification (QSA-05A)
 
-| Measurement | Recorded outcome |
-|---|---:|
-| Compiler/backend/round profiles | 22 |
-| Release and instrumented executions | 44 |
-| Frozen chained known-answer record executions | 88 |
-| Independent reference-record executions | 1,232 |
-| Named functional/state group executions | 220 |
-| Fuzz executions | 200,000 |
-| Independent-context concurrent transactions | 1,024 |
-| Target timing observations | 7,998,240 |
-| Maximum target absolute t-statistic | 2.796936 |
-| CBMC target executions / successful target property-check outcomes | 4 / 19,344 |
-| BINSEC target executions | 2 |
-| Inverse-core trials / empirical diffusion observations | 512 / 32,768 |
-| Exact integer-model obligations | 3 |
-| Scalar source line coverage (each profile) | 265/266 |
-| Scalar branches taken at least once | 59/80 |
-| Performance backend profiles | 5 |
-| Original release binary identities reconciled | 22 |
-| ELF instruction-byte rows / bytes verified | 79,816 / 334,990 |
-| Comparison / erasure variants reviewed | 8 / 5 |
-| Original and supplemental primary archives | 43 |
+CSX's design evidence includes 512 inverse-core trials, 32,768 empirical diffusion observations and three exact integer-model obligations. Compiled-code analysis reconciles all 22 original release binary identities, with 79,816 instruction-byte rows (334,990 bytes) verified and eight comparison and five erasure variants reviewed. Five backend performance profiles completed; the [43 retained primary archives](Components/CSX/Results/Archives/) provide the evidence for the recorded results.
 
-All 42 intended jobs completed successfully, including all five backend performance measurements. [CSX results](Components/CSX/Results/results.json) · [Coverage](Components/CSX/Results/coverage.json) · [Primary evidence](Components/CSX/Results/README.md).
+### Hash, XOF and derivation qualification
+
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| Keccak family (QSA-01) | 18/18 hosted profiles; 2,419/2,419 named group executions; 34,558 historical scalar deterministic cases | 25 timing targets; 25 CBMC targets with 123,990 successful property checks; 23 BINSEC targets; six compiled GCC inventories with 100% function reach and about 99.8% line coverage | [Family report](Components/Keccak/README.md) · [Platform evidence](Components/Keccak/Results/Supplemental/PlatformQualification.md) |
+| SHA-2, HMAC, HKDF, PBMAC1 (QSA-02) | 39/39 jobs across 17 implementation profiles; 34 release/sanitizer builds, 442 release/sanitizer named groups and 104 coverage groups | Eight GCC analyzer profiles with zero warnings; 16 timing target executions and 16,796,304 target observations (maximum absolute t = 3.452866); five CBMC targets, 33,636 successful property checks, three BINSEC targets; 100,000 fuzz executions | [Shared results](Components/SHA2/Results/README.md) · [Analysis](Components/SHA2/Analysis/README.md) |
+| SCB (QSA-05B) | 30/30 intended jobs; independent reference, lifecycle and resource-cost evaluation; 184 indexed evidence records | 20 timing target/profile executions, maximum recorded absolute t = 3.943008; three selected formal executions; design and cost model | [Results](Components/SCB/Results/README.md) · [Analysis](Components/SCB/Analysis/README.md) · [Design](Components/SCB/Design/README.md) |
+
+### Keccak family current qualification
+
+Four construction-specific result sets provide a precise breakdown of the shared 18-profile qualification.
+
+| Component | Original scalar deterministic cases | Hosted named groups passed | Scalar timing / CBMC / BINSEC targets |
+|---|---:|---:|---:|
+| [SHA-3](Components/SHA3/README.md) | 534 | 492/492 | 4 / 4 / 2 |
+| [SHAKE](Components/SHAKE/README.md) | 4,704 | 738/738 | 7 / 7 / 7 |
+| [cSHAKE](Components/CSHAKE/README.md) | 18,228 | 369/369 | 6 / 6 / 6 |
+| [KMAC/KMACXOF](Components/KMAC/README.md) | 11,092 | 820/820 | 8 / 8 / 8 |
+| **Total** | **34,558** | **2,419/2,419** | **25 / 25 / 23** |
+
+The hosted matrix comprises 1,062 release, 1,062 sanitizer and 295 coverage groups across 41 profile/mode combinations, with zero reported sanitizer diagnostics. The separate local supplemental campaign completed 472/472 named groups. The scalar timing targets remained below their decision threshold; formal target properties and model settings are documented by construction. [Family analysis and reproduction](Components/Keccak/README.md) · [Hosted platform results](Components/Keccak/Results/Supplemental/PlatformQualification.md) · [Core acceptance register](Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json).
 
 ### SHA-2 family qualification (QSA-02)
 
-All 39 intended jobs completed successfully. SHA-2, HMAC, HKDF and PBMAC1 share a source-pinned qualification matrix and independently discoverable component reports. [Results](Components/SHA2/Results/README.md) · [Analytical review](Components/SHA2/Analysis/README.md) · [Primary artifacts](Components/SHA2/Results/artifacts.json).
-
-| Measure | Recorded outcome |
-|---|---:|
-| jobs | 39 |
-| primary archives | 39 |
-| github digest matches | 39 |
-| internal manifest entries verified | 922 |
-| implementation profiles | 17 |
-| release and sanitizer builds | 34 |
-| release sanitizer named groups | 442 |
-| coverage named groups | 104 |
-| gcc static profiles | 8 |
-| static warnings | 0 |
-| timing target executions | 16 |
-| timing target observations | 16,796,304 |
-| maximum target absolute t | 3.452866 |
-| cbmc target executions | 5 |
-| cbmc successful target properties | 33,636 |
-| binsec target executions | 3 |
-| fuzz executions | 100,000 |
-| performance profiles | 8 |
-| performance measurement sets | 96 |
-| release binary identities | 17 |
-| instruction byte rows | 268,961 |
-| instruction bytes | 1,092,326 |
-| comparison erasure leaf rows | 1,512 |
-| stable test ids | 52 |
-| indexed execution records | 741 |
+The SHA-2 family records 17 release binary identities, 268,961 instruction-byte rows (1,092,326 bytes) and 1,512 comparison/erasure leaf rows. Eight performance profiles produced 96 measurement sets. The 39 retained archives and 922 verified internal manifest entries support the four individually selectable subjects. [Shared analytical review](Components/SHA2/Analysis/README.md) · [Primary artifact register](Components/SHA2/Results/artifacts.json).
 
 ### Randomness qualification (QSA-06A / QSA-06B)
 
-Entropy providers, CSG, HCG and SecureRandom completed the registered implementation qualification. The shared campaign records 372 passing named executions, 12 unavailable RDP observations, two non-applicable Darwin status-failure observations and zero failed named executions. Independent reference output comparisons: 2,160; deterministic property cases: 20,480; instrumented fuzz executions: 50,000. Four bounded CBMC targets, four scalar relational BINSEC targets and four scalar Dudect timing target/profile measurements completed. All 36 original and retry archives and 891 internal manifest entries were verified. The 52 stable test IDs resolve to 416 execution records, including controls and the superseded CSG verification attempt. These counts retain their original units and are shared across all four component pages.
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| Entropy, CSG, HCG and SecureRandom | 372 named passing executions; 2,160 independent reference output comparisons; 20,480 deterministic property cases | 50,000 instrumented fuzz executions; four CBMC targets, four scalar BINSEC targets and four scalar Dudect target/profile measurements; 36 retained archives and 891 verified internal manifest entries | [Results](Components/Entropy/Results/README.md) · [Extended analysis](Components/Entropy/Extended-Analysis/README.md) · [Archive register](Components/Entropy/Results/retained-archives.json) |
 
-[Randomness results](Components/Entropy/Results/README.md) · [Retained archives](Components/Entropy/Results/retained-archives.json) · [Extended analysis](Components/Entropy/Extended-Analysis/README.md) · [Final-gate results](Components/Entropy/Results/final-gate-progress.json). Upstream QSA-13A/14A/14B acceptance remains separate; physical ETR qualification is conditional. No new execution is asserted by integration.
+Provider availability and physical external-entropy-device qualification are identified separately from software generation and reference results in the [randomness component evidence](Components/Entropy/README.md).
 
-## Production code coverage reconciliation
+### Post-quantum KEM and signature qualification
 
-The consolidated coverage review reconciles 23 distinct registered coverage records referenced across the component catalogue. Configuration-specific measurements and shared evidence accounting are maintained in the [production code coverage reconciliation report](Common/Reports/CoverageReconciliation/README.md) and its [machine-readable register](Common/Reports/CoverageReconciliation/coverage-reconciliation.json).
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| ML-KEM (QSA-07A) | 32/32 jobs; 20 native profiles; 740 native groups and 18,560 cases; 48 separate Kyber-1280 reference case executions | 296 sanitizer groups; 100,000 fuzz invocations; six timing target observations (6,298,614 samples); two BINSEC verified targets | [Results](Components/ML-KEM/Results/README.md) · [Analysis](Components/ML-KEM/Analysis/README.md) |
+| FrodoKEM (QSA-07B) | 18/18 native jobs; 108 functional groups and 3,294 reference-derived record executions across three SHAKE parameter sets | Eight sanitizer profiles, 48 sanitizer groups and 264 sanitizer record executions; 442 archive members hashed | [Results](Components/FrodoKEM/Results/README.md) · [Analysis](Components/FrodoKEM/Analysis/README.md) |
+| ML-DSA (QSA-08A) | 29/29 jobs; 960 native groups and 17,040 native cases; independent correspondence for 210 distinct applicable fixtures | 20,000 fuzz invocations; selected scalar timing, bounded source and relational binary codec properties; native release disassembly retained | [Results](Components/ML-DSA/Results/README.md) · [Analysis](Components/ML-DSA/Analysis/README.md) |
+| SLH-DSA (QSA-08B) | 29/29 jobs; 694 native groups and 2,394 cases; 103 distinct public fixtures and 2,060 fixture executions | 250 sanitizer groups; 4,000 instrumented verification mutations; eight timing observations, two verified CBMC targets and one verified BINSEC target | [Results](Components/SLH-DSA/Results/README.md) · [Analysis](Components/SLH-DSA/Analysis/README.md) |
+| HQC (QSA-17B native) | 18/18 jobs, 54 builds; 432 native group executions and 5,400 generic KEM round-trip observations | Eight sanitizer profiles; all 18 original archive digests, 462 member hashes and 444 embedded manifest entries independently verified | [Native qualification](Common/Reports/HQCNativeQualification/README.md) · [Results](Common/Reports/HQCNativeQualification/results.json) |
 
-## Verification disciplines and test discovery
+#### FrodoKEM native conformance (QSA-07B)
 
-| Discipline | Evaluation purpose | Component evidence |
-|---|---|---|
-| FUNCTIONAL | Reference equivalence, known-answer, boundary and negative cases; instrumented build outcomes | [AES](Components/AES/README.md#functional-and-instrumented-qualification) · [SHA3](Components/SHA3/README.md#functional) · [SHAKE](Components/SHAKE/README.md#functional) · [CSHAKE](Components/CSHAKE/README.md#functional) · [KMAC](Components/KMAC/README.md#functional) · [RCS](Components/RCS/Results/Tests/QSA-RCS-FUNC-003.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-FUNC-002.json) |
-| STATIC | GCC analyzer diagnostic register and disposition | [AES](Components/AES/README.md#static-analysis) · [SHA3](Components/SHA3/README.md#static) · [RCS](Components/RCS/Results/Tests/QSA-RCS-STATIC-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-STATIC-001.json) |
-| COVERAGE | Source/function/branch measurements with exact denominators | [AES](Components/AES/README.md#source-coverage) · [SHA3](Components/SHA3/README.md#coverage) · [SHAKE](Components/SHAKE/README.md#coverage) · [CSHAKE](Components/CSHAKE/README.md#coverage) · [KMAC](Components/KMAC/README.md#coverage) · [RCS](Components/RCS/Results/Tests/QSA-RCS-COV-001.json) · [CSX](Components/CSX/Results/coverage.json) |
-| TIMING | Dudect measurements and qualified controls | [AES](Components/AES/README.md#timing) · [SHA3](Components/SHA3/README.md#timing) · [SHAKE](Components/SHAKE/README.md#timing) · [CSHAKE](Components/CSHAKE/README.md#timing) · [KMAC](Components/KMAC/README.md#timing) · [RCS](Components/RCS/Results/Tests/QSA-RCS-CT-2.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-CT-2.json) |
-| CBMC | Bounded C-model properties with exact models and unwinding obligations | [AES](Components/AES/README.md#cbmc) · [SHA3](Components/SHA3/README.md#cbmc) · [SHAKE](Components/SHAKE/README.md#cbmc) · [CSHAKE](Components/CSHAKE/README.md#cbmc) · [KMAC](Components/KMAC/README.md#cbmc) · [RCS](Components/RCS/Results/Tests/QSA-RCS-CBMC-002.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-CBMC-003.json) |
-| BINSEC | Relational binary verification for selected entry points | [AES](Components/AES/README.md#binsec) · [SHA3](Components/SHA3/README.md#binsec) · [SHAKE](Components/SHAKE/README.md#binsec) · [CSHAKE](Components/CSHAKE/README.md#binsec) · [KMAC](Components/KMAC/README.md#binsec) · [RCS](Components/RCS/Results/Tests/QSA-RCS-BINSEC-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-BINSEC-002.json) |
-| BINARY | Machine-code inventory and semantic review status | [AES](Components/AES/README.md#compiled-code-inspection) · [SHA3](Components/SHA3/README.md#binary) · [SHAKE](Components/SHAKE/README.md#binary) · [CSHAKE](Components/CSHAKE/README.md#binary) · [KMAC](Components/KMAC/README.md#binary) · [RCS](Components/RCS/Results/Tests/QSA-RCS-BINARY-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-BINARY-001.json) |
-| FUZZ | Bounded coverage-guided testing of applicable interfaces | [AES](Components/AES/README.md#coverage-guided-fuzzing) · [RCS](Components/RCS/Results/Tests/QSA-RCS-FUZZ-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-FUZZ-001.json) |
-| CONCURRENCY | Independent-context transactions | [RCS](Components/RCS/Results/Tests/QSA-RCS-THREAD-001.json) · [CSX](Components/CSX/Results/Tests/QSA-CSX-THREAD-001.json) |
-| PERFORMANCE | Recorded throughput and initialization measurements | [RCS](Components/RCS/README.md#performance) · [CSX](Components/CSX/Results/performance.json) |
-| DESIGN | Reference algebra, counter and key-slice models; formal argument review | [RCS design reconciliation](Components/RCS/Design/RECONCILIATION.md) · [CSX](Components/CSX/Design/RECONCILIATION.md) |
+The native campaign evaluates all three FrodoKEM-SHAKE parameter sets with independent reference-derived cases, deterministic operations and encapsulation/decapsulation lifecycle checks. See the [FrodoKEM component report](Components/FrodoKEM/README.md).
 
-## Compiler and platform coverage
+#### SLH-DSA qualification (QSA-08B)
 
-| Profile | AES release / instrumented | AES timing | Keccak QSA-01 | RCS QSA-04 |
-|---|---|---|---|---|
-| GCC Linux x86-64 scalar | Both HBA configurations, ASan/UBSan | Core KMAC; extended HKDF | Executed | Both rounds, release/instrumented, timing, coverage, selected formal |
-| Clang Linux x86-64 scalar | Both configurations, ASan/UBSan | Extended HKDF | Not part of QSA-01 | Both rounds, release/instrumented, timing |
-| GCC/Clang AES-NI, VAES-256, VAES-512 | Both configurations, ASan/UBSan | Extended KMAC | Not part of QSA-01 | Both rounds, release/instrumented |
-| GCC/Clang ARM AES | Both configurations, ASan/UBSan | Not registered | Not part of QSA-01 | Both rounds, ARM and preconverted-key variants, release/instrumented |
-| MSVC Windows x64 scalar | Both configurations, ASan | Not registered | Not part of QSA-01 | Both rounds, release/instrumented; supplemental release maps |
+The signature campaign evaluates all six SHAKE parameter sets with fixed public fixtures, signature generation and verification, tampered-input rejection, instrumented mutations and selected analytical properties. See the [SLH-DSA component report](Components/SLH-DSA/README.md).
 
-CSX separately covers GCC and Clang x86-64 scalar, AVX2 and AVX-512, ARM64 scalar and SIMD, and MSVC Windows x64 scalar, at both round counts. The original MSVC builds retain release maps and PDB records. Its four timing campaigns use GCC/Clang scalar profiles; selected bounded and relational models use scalar builds. [CSX release inventory](Components/CSX/Analysis/release-inventory.json).
-
-The eighteen accepted Keccak profiles span Linux GCC and Clang x86-64 baseline, unrolled and AVX2/AVX512 configurations; ARM64 NEON, portable and SHA3-extension selections; and Windows MSVC baseline/AVX2/AVX512 plus actual MSBuild AVX, AVX2 and AVX512 project-library execution. Linux uses ASan/UBSan with leak detection; MSVC uses ASan. Fourteen registered Linux CMake integration smoke builds passed. The [platform qualification](Components/Keccak/Results/Supplemental/PlatformQualification.md) records compiler flags, native instruction evidence, archive linkage and separate compiled coverage inventories.
-
-Selected CBMC and BINSEC models are scalar. The functional and timing matrices do not imply that every formal target was verified across every compiler/backend. Individual records retain compiler versions, flags, CPU and architecture information, model settings and controls.
-
-## Library-wide implementation review
-
-The [production source review baseline](Common/Reports/ImplementationReview/README.md) establishes the verified identity of all 181 registered production translation units and reconciles source identities with the qualification catalogue. The [machine-readable source register](Common/Reports/ImplementationReview/source-review-register.json) provides revision-specific traceability.
-
-## Analytical evidence reconciliation
-
-The [analytical evidence reconciliation](Common/Reports/AnalyticalReview/README.md) consolidates the registered evidence accounting for timing, bounded verification and compiled-code review. The [machine-readable register](Common/Reports/AnalyticalReview/analytical-evidence-register.json) identifies 233 reconciled test records and their source provenance.
-
-## Design and protocol security evidence
-
-The [design and protocol evidence reconciliation](Common/Reports/DesignProtocolReview/README.md) consolidates the registered design records, 289 component and master claims, and 88 conditional dependency relationships. The [machine-readable register](Common/Reports/DesignProtocolReview/design-evidence-register.json) records evidence provenance and the reviewed claim and dependency accounting.
-
-## Evidence inheritance and interpretation
-
-The Keccak permutation supports the construction-specific hash, XOF and MAC interfaces. AES HBA uses KMAC or HKDF/HMAC with its own integration contracts. RCS uses cSHAKE for key expansion, KMAC for authentication and integer/memory utilities for state and lifecycle contracts. Twelve inspected RCS and dependency files match the tested RCS baseline, the earlier AES/Keccak baseline and the pre-integration master source. CSX uses the same cSHAKE, KMAC and utility dependency classes. Twelve inspected CSX and dependency source/header blobs match the tested source, the earlier AES/Keccak baseline and the integrated source. Inheritance remains conditional on configuration and claim assumptions; chained authentication and keyed feed-forward security require their own construction analysis. [Dependency records](dependency-map.json) define conditional evidence inheritance. The exact tested implementation, compiler configuration, and relevant binary/model compatibility govern applicability. Current-release source, header and build reconciliation is separate from execution acceptance.
-
-## Primary evidence and reproduction
-
-Select a component report, individual test ID, or the complete execution index to inspect recorded outcomes, runner, configuration and log links. The compact catalogue contains directly readable text and JSON. RCS retains all 60 original and supplemental archives directly under [its Results/Archives directory](Components/RCS/Results/Archives/). CSX retains all 43 original and supplemental archives in [its Results/Archives directory](Components/CSX/Results/Archives/). The historical delivery manifest recorded 232 omitted primary-evidence paths. All 207 Keccak entries have been restored byte-for-byte and included in the current manifest; the remaining 25 AES entries are outside this integration. The [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) remains unchanged as the original expected digest register. All 29 supplemental hosted Keccak ZIPs and the local supplemental archive are retained under [shared evidence](Components/Keccak/Results/Supplemental/README.md). Historical runner links are immutable; no existing runner paths have been changed.
-
-## Consolidated release qualification and publication
-
-The [consolidated release qualification assessment](Common/Reports/ReleaseQualification/README.md) integrates the registered assurance work packages, cross-platform evidence, component qualification dispositions and publication review. The [component literature audit](Common/Reports/ReleaseQualification/component-readme-audit.json) records the QRCS-CLIPS review of 34 component-level reports, including 8 revised reports, 97 corrected archive references and five repaired AES catalogue anchors. The [release register](Common/Reports/ReleaseQualification/release-assessment.json) identifies the accepted documentary scope and the remaining engineering acceptance criteria. The [Assurance-wide literature audit](Common/Reports/ReleaseQualification/assurance-readme-audit.json) extends the editorial review to all 134 registered READMEs, including supporting and historical evidence records.
-
-## Integrity and publication status
-
-The [integrity register](integrity-review.json) records independent archive digest and source-manifest verification. From the Assurance directory, `sha256sum -c SHA256SUMS` verifies the repository-present evidence manifest. The separate [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) identifies the previously omitted paths and expected hashes. The original RCS package's 776 manifest entries were independently verified before the integration README updates; its archive registers preserve 1,030 checked internal manifest entries. The [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) additionally preserves ten original substantive files and the original manifest; all eleven file identities were reconciled during integration. The CSX retention campaign verified 43 archive digests and 807 internal manifest entries; the component manifest and original archive blob identities were reconciled for integration. Each original artifact has an independent digest and its result/member references. Large artifacts can instead be retained as immutable release assets after reconciling the links and registers.
-
-The Keccak family implementation qualification covers the historical scalar analytical campaign and eighteen successful hosted compiler and platform profiles. AES completed 26 current jobs with zero analyzer diagnostics and retained CBMC and BINSEC evidence. RCS and CSX implementation and supplemental execution are complete; the component assessments describe the design analyses, model properties and reviewed compiled-code scope. The linked component reports identify the technical assumptions and further analytical disciplines.
-
-## Related technical documentation
-
-This publication architecture follows QSA-INF-02 and QSA-INF-02-PUB. The [QSC repository](https://github.com/QRCS-CORP/QSC) provides source, specifications and associated technical material.
-
-## Foundation and system services
-
-QSA-13A/B and QSA-14A/B/C recorded 40 initial and 67 supplemental passing target configurations after selective remediation and platform retries. The 107 targets are configuration executions, not unique assertions. Selected scalar utility contracts were verified in CBMC and BINSEC (four targets each); GCC and Clang timing screens retained 999,780 measurements per selected operation per compiler. The provider campaigns include independent SoftHSM/OpenSC interoperability and synthetic device contracts. Physical hardware, residual API coverage, concurrency and dependency acceptance remain scoped and open. The event disposal correction is separately identified by its qualified source blob.
-
-| Component | Initial | Supplemental | Primary evidence |
-|---|---:|---:|---|
-| [Memory, integer and configuration foundations](Components/Utilities/README.md) | 10/10 | 26/26 | [Archive register](Components/Utilities/Results/artifacts.json) |
-| [General utilities and data structures](Components/SystemUtilities/README.md) | 7/7 | 6/6 | [Archive register](Components/SystemUtilities/Results/artifacts.json) |
-| [Asynchronous execution and threading](Components/Threading/README.md) | 8/8 | 7/7 | [Archive register](Components/Threading/Results/artifacts.json) |
-| [Networking and socket services](Components/Networking/README.md) | 8/8 | 14/14 | [Archive register](Components/Networking/Results/artifacts.json) |
-| [Hardware providers and PKCS#11](Components/HardwareProviders/README.md) | 7/7 | 14/14 | [Archive register](Components/HardwareProviders/Results/artifacts.json) |
-
-The independent offline CAVP workflow triggered by the event source correction reported SLH-DSA compilation errors because the offline build included retired signature compilation units. The [source-inventory correction](https://github.com/QRCS-CORP/QSC/commit/0049add30e774eda6f4e6a38e5930ded142a036d) aligns the offline build with the native QSC inventory. The [replacement CAVP regression](https://github.com/QRCS-CORP/QSC/actions/runs/49474615679) completed all six Linux and Windows security-class 1, 3 and 5 configurations successfully, with a passing consolidated report. The reported verdict is OFFLINE PASS WITH COVERAGE GAPS; live NIST ACVP execution is outside this offline regression. Neither the original nor replacement CAVP run is counted in these foundation qualification targets. See the [threading assessment](Components/Threading/Analysis/README.md).
-
-## Post-quantum KEM and signature qualification
-
-The [HQC native qualification evidence reconciliation](Common/Reports/HQCNativeQualification/README.md) records the verified historical functional and sanitizer results and their source provenance.
-
-
-ML-KEM and ML-DSA completed the source-pinned native, independent-reference and selected implementation-analysis campaigns. ML-KEM includes the separate Kyber-1280 extension; ML-DSA covers all three pure-message parameter sets and signing modes.
-
-| Component | Successful jobs | Original archives | Indexed test IDs |
-|---|---:|---:|---:|
-| [ML-KEM](Components/ML-KEM/README.md) | 32 | 32 | 41 |
-| [ML-DSA](Components/ML-DSA/README.md) | 29 | 29 | 32 |
-
-The component reports identify selected formal and timing properties, retained compiler profiles, and outstanding semantic and dependency acceptance.
-
-### FrodoKEM native conformance (QSA-07B)
-
-[FrodoKEM](Components/FrodoKEM/README.md) completed 18 native release and sanitizer profiles, comprising 108 named functional group observations and 3,294 reference-derived record executions across all three SHAKE parameter sets. The 18 accepted archives are retained with integrity manifests and the execution provenance. The component technical assessment identifies the additional analytical and dependency properties.
-
-### SLH-DSA qualification (QSA-08B)
-
-[SLH-DSA](Components/SLH-DSA/README.md) recorded 29 successful jobs; 694 native groups and 2,394 native case executions; 103 distinct public fixtures and 2,060 fixture executions, selected timing and formal observations, and 4,000 instrumented verification mutations. The component assessment identifies the compiled-code and upstream dependency scope.
+Standardized parameter sets, extensions and configured compatibility interfaces are separately defined in the component reports. The HQC native campaign is published as a dedicated shared report rather than included in the 33-subject master index.
 
 ### Elliptic curve qualification (QSA-10A / QSA-10B)
 
-[Prime-field ECDH and ECDSA](Components/ECC-P/README.md) and [Edwards and Montgomery EdDH and EdDSA](Components/ECC-Edwards/README.md) completed the shared native qualification matrix and selected extended-analysis campaign at production revision [`edaab8bed402a08d1c2716492545553abf59afb0`](https://github.com/QRCS-CORP/QSC/commit/edaab8bed402a08d1c2716492545553abf59afb0).
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| Prime-field, Edwards and Montgomery curves | 18/18 shared native jobs; 2,538 named group executions and 468 independent reference comparisons across the two subjects | 220/220 timing screens below threshold; 18 bounded SMT counterexample queries resolved UNSAT; four CBMC helper/control proofs; 39/39 workflow jobs across the extended campaign | [Results](Components/ECC-P/Results/README.md) · [Analysis](Components/ECC-P/Analysis/README.md) · [Archives](Components/ECC-P/Results/artifacts.json) |
 
-| Recorded measure | Outcome |
-|---|---:|
-| Current workflow jobs completed | 39/39 |
-| Native named group executions / independent reference comparisons | 2,538 / 468 |
-| Hosted timing screens without threshold crossing | 220 / 220 |
-| Bounded SMT model counterexample queries resolved UNSAT | 18 / 18 |
-| CBMC completed helper/control proofs | 4 |
-| CBMC complete-call obligations | 25; resource limits reached |
-| BINSEC bounded positive controls | 3/3 |
-| Whole-call relational queries | 60; no complete proofs |
-| Hosted primary archive digests / internal manifest entries verified | 43 / 3,070 |
-
-Counts are shared across the two components and retain original units. Successful workflow execution is distinct from proof completion. Scope-specific language and aggregate incomplete-proof dispositions are documented in the [technical assessment](Components/ECC-P/Analysis/README.md), [result register](Components/ECC-P/Results/results.json) and [primary evidence archive register](Components/ECC-P/Results/artifacts.json). Full source-level formal verification, complete binary noninterference, and inherited dependency acceptance remain held.
-
+The prime-field implementation accounts for 1,674 groups and 324 independent comparisons; Edwards and Montgomery account for 864 groups and 144 independent comparisons. The analytical register separately records the four verified helper/control properties and the whole-operation analysis attempts (25 CBMC and 60 BINSEC runs) that did not establish complete proofs under their computational bounds. It records 43 verified archive digests and 3,070 internal manifest entries.
 
 ### Encoding, ASN.1 and X.509 qualification (QSA-11A / QSA-11B)
 
-[Encoding, ASN.1 and OIDs](Components/Encoding/README.md) and [X.509 certificate infrastructure](Components/X509/README.md) share a source-pinned campaign at production revision [`71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef`](https://github.com/QRCS-CORP/QSC/commit/71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef).
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| Encoding and certificate infrastructure | 9/9 original profiles, 160 groups (70 Encoding, 90 X.509); eight retained regression profiles, 143 groups; 384 fixed codec fixture executions; five lifecycle profiles, 25 groups | 2/2 production-bound CBMC targets, 10,118 successful property checks; 2/2 qualified controls; 18,513 abstract capacity cases and 4,374 lifecycle transitions; joint measured line coverage 7,617/14,960 (28 files) | [Encoding results](Components/Encoding/Results/README.md) · [X.509 results](Components/X509/Results/README.md) · [Analysis](Components/X509/Analysis/README.md) · [Coverage](Components/X509/Results/coverage.json) |
 
-| Recorded measure | Outcome |
-|---|---:|
-| Original native profiles / groups | 9/9; 160 (70 Encoding, 90 X.509) |
-| Retained native regression profiles / groups | 8; 143 (63 Encoding, 80 X.509) |
-| Synthetic cleanup profiles / groups | 3/3; 6 |
-| Public-fixture native builds / groups | 3/3; 9 |
-| Fixed public codec fixtures | 64 Base64 and 64 hex per build; 384 fixture executions |
-| Lifecycle profiles / groups | 5/5; 25 |
-| Production-bound CBMC targets / successful property-check outcomes | 2/2; 10,118 |
-| CBMC controls qualified | 2/2 |
-| Abstract capacity cases / lifecycle transitions | 18,513 / 4,374 |
-| Joint GCC baseline coverage (28 files) | 7,617/14,960 lines; 4,743/13,483 branches |
-| Original hosted archive digests / embedded manifest entries verified | 29 / 37 |
-| Stable test IDs (including model and control records) | 34 |
-
-The original native matrix includes Linux GCC/Clang (P1/P3/P5 where recorded), Windows MSVC and Apple Clang arm64. OpenSSL 3.0.13 correspondence is recorded on Linux, ASan/UBSan on the selected Linux builds, and selected GCC x86-64 erasure inspection provides binary-level evidence. The macOS cleanup and lifecycle profiles passed; exact native and supplemental profile evidence is identified in the shared results. Counts identify different execution units and overlapping campaigns; they are not combined as unique tests.
-
-[Shared results](Components/X509/Results/results.json) · [Coverage](Components/X509/Results/coverage.json) · [Primary evidence](Components/X509/Results/artifacts.json) · [Technical assessment](Components/X509/Analysis/README.md). Scoped evidence is integrated; full parser fuzz, exported-API coverage disposition, comprehensive secret-flow/semantic analysis and dependency acceptance remain held. [TLS 1.3](Components/TLS13/README.md) qualification is integrated separately under QSA-12. No new cryptographic execution is represented by the publication consolidation.
-
+The shared qualification evaluates public codec fixtures, parsing behavior, certificate policy, key ownership and storage lifecycle. Selected GCC x86-64 erasure inspection provides binary-level evidence. All 29 original hosted archive digests and 37 embedded manifest entries were verified.
 
 ### TLS 1.3 qualification (QSA-12)
 
-[TLS 1.3](Components/TLS13/README.md) registers 186 stable test records, comprising 184 native cases and two independent interoperability role definitions. Ten functional jobs produced 1,840 passing case executions; seven independent OpenSSL executions covered six distinct role/profile combinations. The combined executed result is 1,847/1,847 PASS. The technical assessment identifies the formal-model, bounded and robustness scope separately from the executed case results. [Results](Components/TLS13/Results/README.md) · [Analysis](Components/TLS13/Analysis/README.md) · [Primary evidence](Components/TLS13/Results/artifacts.json).
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| TLS 1.3 | 184 native cases across 37 stages; ten executed native profiles and 1,840/1,840 passing case executions; 7/7 OpenSSL interoperability executions across six distinct role/profile combinations | **1,847/1,847 total passing case executions**; ASan/UBSan/LSan and ThreadSanitizer results without reported diagnostics; zero TLS-specific compiler diagnostics; 7,373/9,624 measured executable lines | [Results](Components/TLS13/Results/README.md) · [Analysis](Components/TLS13/Analysis/README.md) · [Coverage](Components/TLS13/Results/coverage.json) |
+
+Native tests exercise the handshake, certificate authentication, key schedule and updates, record processing, resumption and classical, post-quantum and hybrid key establishment. Independent OpenSSL 3.5.5 peer tests verified authenticated client and server exchanges with AES-128-GCM/P-256, AES-256-GCM/P-384 and ChaCha20-Poly1305/X25519.
+
+### Foundation and system services
+
+| Campaign | Execution scope and functional results | Selected analytical and robustness results | Detailed evidence |
+|---|---|---|---|
+| Memory, integer and configuration utilities | 10/10 initial + 26/26 supplemental targets; 270 indexed observations | Selected bounded and relational properties, timing, sanitizer, coverage and object-code inspection | [Results](Components/Utilities/Results/README.md) · [Analysis](Components/Utilities/Analysis/README.md) |
+| System utilities | 7/7 initial + 6/6 supplemental targets; 100 indexed observations | Collection, file and folder lifecycle, platform contracts, instrumented tests | [Results](Components/SystemUtilities/Results/README.md) · [Analysis](Components/SystemUtilities/Analysis/README.md) |
+| Threading and synchronization | 8/8 initial + 7/7 supplemental targets; 133 indexed observations | Event lifecycle regression, sanitizer and TSan evidence; qualified event revision recorded | [Results](Components/Threading/Results/README.md) · [Analysis](Components/Threading/Analysis/README.md) |
+| Networking | 8/8 initial + 14/14 supplemental targets; 141 indexed observations | Local transport, readiness and idle IOCP lifecycle, instrumentation and coverage | [Results](Components/Networking/Results/README.md) · [Analysis](Components/Networking/Analysis/README.md) |
+| Hardware providers | 7/7 initial + 14/14 supplemental targets; 1,402 indexed observations | Synthetic provider contracts, independent SoftHSM/OpenSC interoperability and selected TLS signer adapters | [Results](Components/HardwareProviders/Results/README.md) · [Analysis](Components/HardwareProviders/Analysis/README.md) |
+| **Total** | **107/107 target configurations (40 initial + 67 supplemental)** | **2,046 indexed observations** | [Implementation review](Common/Reports/ImplementationReview/README.md) |
+
+These results qualify the recorded software, platform and synthetic-provider contracts. Physical-device acceptance is specific to the selected hardware and its provider configuration.
+
+## Verification disciplines and test discovery
+
+QSC's verification methods complement one another. A known-answer test checks output correctness; instrumentation checks dynamic execution for memory and arithmetic faults; a bounded proof verifies assertions under specified model assumptions; a relational binary analysis evaluates the generated instructions under an explicit public/secret input model. Combining the evidence provides an implementation-level assessment that is more informative than functional regression alone.
+
+| Discipline | Method and acceptance criterion | Representative direct evidence |
+|---|---|---|
+| Functional and reference correspondence | Published vectors, independent implementations and deterministic reference comparisons; expected outputs, round trips and state transitions must agree. | [AES functional evidence](Components/AES/README.md#functional-and-instrumented-qualification) · [ML-KEM independent reference](Components/ML-KEM/Results/Tests/QSA-MLKEM-1280-REF-001.json) · [FrodoKEM test index](Components/FrodoKEM/Results/README.md) |
+| Negative and boundary testing | Evaluate rejection, lengths, capacity, lifecycle and API behavior against the corresponding contract. | [ECC tests](Components/ECC-P/Results/README.md) · [Encoding fixtures](Components/Encoding/Results/README.md) · [TLS tests](Components/TLS13/Results/README.md) |
+| Interoperability | Confirm independently implemented reference correspondence or authenticated application exchange between independent peers. | [TLS OpenSSL interoperability](Components/TLS13/Results/README.md) · [X.509 tests](Components/X509/Results/README.md) · [Provider interoperability](Components/HardwareProviders/Results/README.md) |
+| Dynamic instrumentation | ASan, UBSan, LSan and TSan where specified; run the recorded suite and examine errors and diagnostics rather than equating compilation with execution. | [Keccak platform evidence](Components/Keccak/Results/Supplemental/PlatformQualification.md) · [TLS qualification](Components/TLS13/README.md) · [Threading tests](Components/Threading/Results/README.md) |
+| Static analysis | Compiler diagnostic and GCC analyzer examination, with finding-specific disposition. | [AES](Components/AES/README.md#static-analysis) · [SHA-2](Components/SHA2/Analysis/README.md) · [RCS static target](Components/RCS/Results/Tests/QSA-RCS-STATIC-001.json) |
+| Source coverage | Instrument executable lines, functions and branches with exact per-build denominators; preserve backend-specific inventories. | [AES coverage](Components/AES/Results/coverage.json) · [Keccak](Components/Keccak/README.md#coverage) · [Consolidated coverage](Common/Reports/CoverageReconciliation/README.md) |
+| Fuzz testing | Bounded, instrumented generated-input campaigns exercise selected state and input contracts; record iteration counts and findings. | [AES fuzz qualification](Components/AES/README.md#coverage-guided-fuzzing) · [RCS fuzz target](Components/RCS/Results/Tests/QSA-RCS-FUZZ-001.json) · [CSX fuzz target](Components/CSX/Results/Tests/QSA-CSX-FUZZ-001.json) · [ML-KEM fuzz target](Components/ML-KEM/Results/Tests/QSA-MLKEM-FUZZ-001.json) |
+| Statistical side-channel timing | Dudect and Welch t-statistic screening across specified input classes, sample counts and thresholds, with synthetic controls to establish measurement discrimination. | [AES timing](Components/AES/README.md#timing) · [Keccak analysis](Components/Keccak/README.md#statistical-and-formal-analysis) · [SHA-2 analysis](Components/SHA2/Analysis/README.md) · [ECC analysis](Components/ECC-P/Analysis/README.md) |
+| Bounded C-model verification | CBMC checks specified memory, arithmetic, lifecycle and behavioral assertions over bounded inputs and loop unwinding. Separate verified target properties from tool controls. | [AES CBMC](Components/AES/README.md#cbmc) · [RCS CBMC](Components/RCS/Results/Tests/QSA-RCS-CBMC-002.json) · [ML-KEM CBMC](Components/ML-KEM/Results/README.md) · [X.509 analysis](Components/X509/Analysis/README.md) |
+| Relational binary verification | BINSEC evaluates selected compiled functions under explicit symbolic input and execution assumptions; verification is attached to the precise binary and property. | [AES BINSEC](Components/AES/README.md#binsec) · [CSX BINSEC](Components/CSX/Results/Tests/QSA-CSX-BINSEC-002.json) · [ML-DSA analysis](Components/ML-DSA/Analysis/README.md) |
+| Native machine-code inspection | Reconcile release image and object identities, instruction bytes, compiled backend selection and selected comparison and erasure operations. | [AES compiled-code inspection](Components/AES/README.md#compiled-code-inspection) · [RCS extended review](Components/RCS/Extended-Analysis/README.md) · [CSX extended review](Components/CSX/Extended-Analysis/README.md) · [Keccak platform report](Components/Keccak/Results/Supplemental/PlatformQualification.md) |
+| Concurrency and lifecycle | Independent-context transactions, thread instrumentation, ownership and synchronization tests; evaluate expected state and cleanup outcomes. | [RCS thread target](Components/RCS/Results/Tests/QSA-RCS-THREAD-001.json) · [CSX thread target](Components/CSX/Results/Tests/QSA-CSX-THREAD-001.json) · [Threading analysis](Components/Threading/Analysis/README.md) |
+| Cryptographic design | Specification correspondence, construction-security arguments, mathematical models, algebraic and SMT properties, and documented operational assumptions. | [RCS design](Components/RCS/Design/RECONCILIATION.md) · [CSX design](Components/CSX/Design/RECONCILIATION.md) · [SCB design](Components/SCB/Design/README.md) · [QMAC design](Components/QMAC/Design/README.md) |
+| Performance | Measure implementation throughput and operation costs under registered hardware/compiler profiles; retain configuration-specific results. | [RCS performance](Components/RCS/README.md#performance) · [CSX measurements](Components/CSX/Results/performance.json) · [SHA-2 results](Components/SHA2/Results/README.md) |
+
+### Evidence discovery by test identifier or property
+
+- The [component catalogue](#qualified-technology-catalogue) links every indexed subject to its human-readable test index, structured results and analytical assessment.
+- The [master index](index.json) maps all 1,239 stable test identifiers to individual result records, including exact component paths.
+- The [claim register](claims.json) connects security properties to their supporting test identifiers and review dispositions.
+- The [applicability register](applicability.json) identifies disciplines selected for each subject and the associated evidence status.
+- The [analytical evidence register](Common/Reports/AnalyticalReview/analytical-evidence-register.json) consolidates the registered timing, bounded and compiled-code observations.
+
+## Compiler and platform coverage
+
+Each component records the compiler version, build flags, operating system, processor architecture, algorithm parameters and execution mode. The following matrix summarizes the principal environment coverage across the published families; the linked component reports define the executed combinations.
+
+| Campaign family | Native platform and compiler coverage | Implementation and analytical profile selection |
+|---|---|---|
+| AES | GCC/Clang Linux x86-64 and ARM; MSVC Windows x64 | Scalar, AES-NI, VAES and ARM AES; native/ASan/UBSan or MSVC ASan as registered; selected scalar timing and formal targets |
+| Keccak | GCC/Clang Linux x86-64 and ARM64; MSVC Windows | 18 hosted profiles: baseline, unrolled, AVX2/AVX512, NEON, portable ARM64 and SHA3 extensions; actual MSBuild AVX/AVX2/AVX512 library builds; scalar formal campaign |
+| SHA-2, HMAC, HKDF, PBMAC1 | GCC/Clang Linux, MSVC Windows, as recorded | 17 native implementation profiles; release/sanitizer, static, coverage, timing and selected scalar verification |
+| ChaCha/Poly1305, RCS, CSX, QMAC and SCB | GCC/Clang Linux x86-64/ARM64 and MSVC Windows configurations, as recorded by component | Supported portable and accelerated backends; round/cost/mode variants; selected timing, C-model and binary analysis |
+| Entropy and random generation | Recorded Linux, Windows and Darwin provider profiles | Native availability, deterministic references, lifecycle and selected scalar analytical targets |
+| ML-KEM, ML-DSA, FrodoKEM, SLH-DSA | GCC/Clang Linux, MSVC Windows and Apple Clang ARM64 profiles where recorded | Scalar and selected SIMD configurations, parameter sets, release and sanitizer profiles; component-specific analytical targets |
+| ECC | Linux, Windows and Apple Clang ARM64 profiles in the registered native matrix | Portable and accelerated configurations, independent reference, scalar timing, bounded models and compiled-code analysis |
+| Encoding and X.509 | Linux GCC/Clang P1/P3/P5 where registered, MSVC Windows x64, Apple Clang ARM64 | Native regression, cleanup and lifecycle profiles, Linux ASan/UBSan, gcov and selected scalar erasure contracts |
+| TLS 1.3 | GCC/Clang Linux, MSVC Windows and Apple Clang ARM64; OpenSSL on Linux loopback | Baseline and AVX2 native execution, ASan/UBSan/LSan, TSan, coverage; independent peer profiles |
+| Foundational services and HQC | Component-specific native Linux/Windows/macOS profiles and software-provider configurations | Portable, accelerated and instrumented targets as recorded; selected utility models and native HQC reference scope |
+
+The [Keccak platform report](Components/Keccak/Results/Supplemental/PlatformQualification.md) documents compiler flags, actual architecture-specific object instructions, Visual Studio linkage and 14 passing Linux integration smoke builds. The [CSX release inventory](Components/CSX/Analysis/release-inventory.json) preserves the original binary identities. Functional execution, instrumented execution, binary extraction and formal verification retain separate profile identities; each formal result is tied to its model and evaluated binary.
+
+## Technical security assessments
+
+The assurance programme assesses both design and implementation. Cryptographic reference tests establish correspondence with the specified behavior; timing and binary analysis evaluate implementation properties that source-level functional tests alone cannot measure. Security arguments identify the assumptions and composition conditions appropriate to each construction.
+
+- [RCS final technical security assessment](Components/RCS/README.md#final-technical-security-assessment) evaluates the authenticated Rijndael construction, with [extended analysis](Components/RCS/Extended-Analysis/README.md) covering conservative individual-trail bounds for all four profiles, conditional fixed-framing construction security and native instruction-byte reconciliation across the 26 release profiles.
+- [CSX final technical security assessment](Components/CSX/README.md#final-technical-security-assessment) evaluates the authenticated ARX construction, with [extended analysis](Components/CSX/Extended-Analysis/README.md) covering reversible-core properties, quantitative diffusion, integer models, conditional keyed feed-forward and online authentication arguments, and compiled comparison and erasure operations.
+- [QMAC](Components/QMAC/Design/README.md) and [SCB](Components/SCB/Design/README.md) document their mathematical construction and cost or arithmetic models with corresponding implementation evidence.
+- [Protocol and design review](Common/Reports/DesignProtocolReview/README.md) reconciles the registered design, protocol and dependency evidence, including TLS 1.3 and X.509.
+
+### Production code coverage reconciliation
+
+The [coverage reconciliation report](Common/Reports/CoverageReconciliation/README.md) accounts for all 23 distinct registered coverage records. Measurements remain associated with exact compiled inventory and denominator, including backend-specific paths and shared dependencies. For example:
+
+| Evaluated source scope | Measured line coverage | Evidence |
+|---|---:|---|
+| RCS scalar, each round profile (combined original and supplemental) | 984/984 (100%) | [Coverage](Components/RCS/Results/coverage.json) |
+| CSX scalar, each round profile | 265/266 (99.62%) | [Coverage](Components/CSX/Results/coverage.json) |
+| Keccak GCC scalar | 3,266/3,273 (99.79%) | [Family report](Components/Keccak/README.md#coverage) |
+| Keccak GCC AVX2 | 3,727/3,735 (99.79%) | [Platform report](Components/Keccak/Results/Supplemental/PlatformQualification.md) |
+| Keccak GCC AVX512 | 4,351/4,360 (99.79%) | [Platform report](Components/Keccak/Results/Supplemental/PlatformQualification.md) |
+| Keccak GCC ARM64 NEON | 3,542/3,549 (99.80%) | [Platform report](Components/Keccak/Results/Supplemental/PlatformQualification.md) |
+| TLS 1.3 (20 implementation files) | 7,373/9,624 (76.61%) | [Coverage](Components/TLS13/Results/coverage.json) |
+| Encoding and X.509 joint GCC baseline (28 files) | 7,617/14,960 (50.92%) | [Coverage](Components/X509/Results/coverage.json) |
+
+The [machine-readable coverage register](Common/Reports/CoverageReconciliation/coverage-reconciliation.json) retains the measurement details, including source, line and branch denominators. The individual compiled inventories are not a library-wide coverage union.
+
+### Library-wide implementation review
+
+The [implementation review](Common/Reports/ImplementationReview/README.md) independently verified all 181 registered production translation-unit identities, covering 10,125,116 source bytes and 204,005 physical source lines. The review reconciled 158 source identities to qualification revisions and established the source baseline and initial structural/contract assessment. The [source review register](Common/Reports/ImplementationReview/source-review-register.json) records the exact blob identifiers.
+
+### Analytical evidence reconciliation
+
+The [analytical review](Common/Reports/AnalyticalReview/README.md) independently verified 76 catalogue evidence documents and 233 analytical test records, reconciling 509 structured observations. The [analytical register](Common/Reports/AnalyticalReview/analytical-evidence-register.json) preserves completed verification outcomes, statistical observations, controls and compiled-code evidence as separate categories.
+
+### Design and protocol security evidence
+
+The [design and protocol review](Common/Reports/DesignProtocolReview/README.md) reconciled 272 distinct evidence files, all 289 component and master claims, 1,140 distinct supporting test identifiers and 88 cryptographic dependency relationships. The [design evidence register](Common/Reports/DesignProtocolReview/design-evidence-register.json) links each reviewed claim to the recorded supporting evidence and applicability conditions.
+
+## Evidence inheritance and interpretation
+
+QSC constructions share underlying cryptographic implementations and utility services. The Keccak permutation supports SHA-3, SHAKE, cSHAKE and KMAC; AES HBA uses KMAC or HKDF/HMAC; RCS and CSX use cSHAKE/KMAC and shared memory and integer utilities. Component qualification evaluates each construction's distinct framing, state and lifecycle contracts in addition to the reusable primitive evidence.
+
+The [dependency map](dependency-map.json) specifies the conditions for inheriting evidence: matching relevant source, build configuration and compatible model assumptions. The [claim register](claims.json) records the actual established properties and their supporting tests. Statistical evidence, model verification and native instruction inspection are complementary and each retains its evaluated scope. The [technical security assessment requirements](Common/Technical-Security-Assessment.md) define the component acceptance criteria.
+
+## Qualification sources and revision provenance
+
+Every registered subject is represented below. The production source baselines and additional AES, Keccak and event qualification references are exact immutable commit links. Individual execution records retain their precise harness and workflow revisions, compiler settings, binary identities and artifact references. The [master index](index.json) preserves the registered historical source fields; [source reconciliation](Common/Reports/ImplementationReview/README.md) identifies matches to the reviewed production inventory.
+
+| Qualification subject | Registered source revision(s) | Traceability |
+|---|---|---|
+| AES | Current [`59c71450e00eb0d336fd5fe373176447df57e377`](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377); original [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880) | [AES execution history and qualification revisions](Components/AES/Results/README.md) |
+| Keccak: SHA-3, SHAKE, cSHAKE, KMAC/KMACXOF | Scalar [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); hosted core [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf); platform extension [`e75a1af6fd2ec58b138da176a0e74cfd1d051b4e`](https://github.com/QRCS-CORP/QSC/commit/e75a1af6fd2ec58b138da176a0e74cfd1d051b4e) | [Family execution matrix](Components/Keccak/README.md) · [Platform register](Components/Keccak/Results/Supplemental/platform-qualification.json) |
+| RCS | [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914) | [Results](Components/RCS/Results/results.json) |
+| CSX | [`023889ab3573c1be6fb4bb340aa5bbe59f4fa407`](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407) | [Results](Components/CSX/Results/results.json) |
+| SHA-2, HMAC, HKDF, PBMAC1 | [`8d2ed568276a8009cf4bea8181640ee149c71a46`](https://github.com/QRCS-CORP/QSC/commit/8d2ed568276a8009cf4bea8181640ee149c71a46) | [Shared results](Components/SHA2/Results/results.json) |
+| ChaCha, Poly1305, SCB, QMAC | [`8d2ed568276a8009cf4bea8181640ee149c71a46`](https://github.com/QRCS-CORP/QSC/commit/8d2ed568276a8009cf4bea8181640ee149c71a46) | [ChaCha/Poly1305](Components/ChaCha/Results/results.json) · [SCB](Components/SCB/Results/results.json) · [QMAC](Components/QMAC/Results/results.json) |
+| Entropy, CSG, HCG, SecureRandom | [`4889ff080750cbbe490b18253040201a38863736`](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736) | [Shared results](Components/Entropy/Results/results.json) |
+| Utilities, system utilities, threading, networking, hardware providers | [`4889ff080750cbbe490b18253040201a38863736`](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736); event regression [`95da7e6a5e56605517c387ffa4cd82b941939cd4`](https://github.com/QRCS-CORP/QSC/commit/95da7e6a5e56605517c387ffa4cd82b941939cd4) | [Utilities](Components/Utilities/Results/results.json) · [System](Components/SystemUtilities/Results/results.json) · [Threading](Components/Threading/Results/results.json) · [Networking](Components/Networking/Results/results.json) · [Providers](Components/HardwareProviders/Results/results.json) |
+| ML-KEM | [`c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7`](https://github.com/QRCS-CORP/QSC/commit/c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7) | [Results](Components/ML-KEM/Results/results.json) |
+| ML-DSA | [`20bf169bd9d64af6b904e633bc97cb7674ca31fa`](https://github.com/QRCS-CORP/QSC/commit/20bf169bd9d64af6b904e633bc97cb7674ca31fa) | [Results](Components/ML-DSA/Results/results.json) |
+| FrodoKEM, SLH-DSA | [`0b0971465700d73aa1bc27854e97826b07871cbf`](https://github.com/QRCS-CORP/QSC/commit/0b0971465700d73aa1bc27854e97826b07871cbf) | [FrodoKEM](Components/FrodoKEM/Results/results.json) · [SLH-DSA](Components/SLH-DSA/Results/results.json) |
+| Prime-field, Edwards and Montgomery elliptic curves | [`edaab8bed402a08d1c2716492545553abf59afb0`](https://github.com/QRCS-CORP/QSC/commit/edaab8bed402a08d1c2716492545553abf59afb0) | [Shared results](Components/ECC-P/Results/results.json) |
+| HQC native campaign | [`edaab8bed402a08d1c2716492545553abf59afb0`](https://github.com/QRCS-CORP/QSC/commit/edaab8bed402a08d1c2716492545553abf59afb0) | [Verified HQC provenance](Common/Reports/HQCNativeQualification/results.json) |
+| Encoding, ASN.1, X.509 | [`71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef`](https://github.com/QRCS-CORP/QSC/commit/71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef) | [Encoding results](Components/Encoding/Results/results.json) · [X.509 results](Components/X509/Results/results.json) |
+| TLS 1.3 | [`14d2dc39f796b82a447325c2654658ba543cba12`](https://github.com/QRCS-CORP/QSC/commit/14d2dc39f796b82a447325c2654658ba543cba12) | [Results and executed revisions](Components/TLS13/Results/results.json) |
+
+## Primary evidence and reproduction
+
+The repository provides a direct navigation path from the component report to its test index, individual JSON records, execution settings and primary artifact register. For a specific result:
+
+1. Open the [component catalogue](#qualified-technology-catalogue) and select the relevant primitive or protocol.
+2. Use its test index or search the [master JSON catalogue](index.json) for the stable identifier.
+3. Follow the individual record to the exact source revision, runner, configuration, expected outcome, observed result and primary artifact/member reference.
+4. Inspect or reproduce the documented configuration using the corresponding runner and input artifacts. Verify the recorded archive and member digests.
+
+Original primary evidence is preserved with its execution identity and SHA-256 digest. Examples include [AES current execution evidence](Components/AES/Results/README.md), [Keccak supplemental archive index](Components/Keccak/Results/Supplemental/archive-index.json), [RCS archives](Components/RCS/Results/Archives/), [CSX archives](Components/CSX/Results/Archives/), [ML-KEM artifacts](Components/ML-KEM/Results/artifacts.json), [ML-DSA artifacts](Components/ML-DSA/Results/artifacts.json) and [TLS artifacts](Components/TLS13/Results/artifacts.json). The component registers identify separately retained artifacts and exact archive members wherever the primary ZIP is not stored in this tree.
+
+## Integrity and publication status
+
+The [integrity review](integrity-review.json), repository [SHA-256 manifest](SHA256SUMS) and component archive registers establish the identity of published and retained evidence. From the Assurance directory, repository-present files can be checked with:
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+The [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) retains the original archive identity register; the [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) and component result registers preserve earlier evidence identities. Historical execution provenance is maintained alongside the accepted campaign results. The legacy register distinguishes 207 restored Keccak paths from 25 historical AES paths outside the present integration. The AES result register identifies the original CBMC outcomes recovered from retained execution transcripts.
+
+## Consolidated release qualification and publication
+
+The [consolidated release qualification assessment](Common/Reports/ReleaseQualification/README.md) integrates the recorded production inventory, functional evidence, coverage reconciliation, source review, analytical evidence and design review. The [release assessment register](Common/Reports/ReleaseQualification/release-assessment.json) specifies the documentary and engineering acceptance dispositions for the evaluated scope. Component results retain their recorded acceptance status; library-wide technical release acceptance is tracked in that register.
+
+The [Assurance-wide literature audit](Common/Reports/ReleaseQualification/assurance-readme-audit.json) and [editorial reconciliation register](Common/Reports/ReleaseQualification/editorial-reconciliation.json) document publication review and evidence integrity under QRCS-CLIPS.
+
+## Related technical documentation
+
+| Resource | Description |
+|---|---|
+| [QSC library README](../README.md) | Library capabilities, API and build information, native platform qualification and commercial integration |
+| [QSC API documentation](https://qrcs-corp.github.io/QSC/) | Public implementation interface and module reference |
+| [QSC technical specification](https://www.qrcscorp.ca/documents/qsc_specification.pdf) | Library algorithms and architecture |
+| [QSC Technical Qualification Report](../docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) | Native offline qualification evidence |
+| [QSC ACVTS Qualification Report](../docs/pdf/qsc_acvts_qualification_report.pdf) | NIST ACVTS Demo results and source-pinned vector-set evidence |
+| [Master machine-readable catalogue](index.json) | Subject, test and evidence indexing |
+
+The QSC assurance publication follows QSA-INF-02 and QSA-INF-02-PUB. This publication brings the recorded engineering results, analytical methods and supporting records together for technical review and reproducible evaluation.

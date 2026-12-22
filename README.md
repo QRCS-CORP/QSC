@@ -21,7 +21,13 @@ QSC is QRCS Corporation's cryptographic library for developers and OEMs building
 
 QSC combines inspectable implementations and detailed technical specifications with known-answer testing, platform qualification and successful algorithm testing through NIST's ACVTS demonstration environment. Commercial licensing, the QSC SDK and language wrappers provide integration pathways for enterprise applications, gateways, device platforms and transaction systems.
 
-**[Cryptographic Assurance and Verification Evidence](Assurance/README.md)** · [ML-KEM](Assurance/Components/ML-KEM/README.md) · [ML-DSA](Assurance/Components/ML-DSA/README.md) · [FrodoKEM](Assurance/Components/FrodoKEM/README.md) · [SLH-DSA](Assurance/Components/SLH-DSA/README.md) · [AES](Assurance/Components/AES/README.md) · [Keccak family](Assurance/Components/Keccak/README.md) · [RCS](Assurance/Components/RCS/README.md) · [RCS extended analytical review](Assurance/Components/RCS/Extended-Analysis/README.md) · [CSX](Assurance/Components/CSX/README.md) · [CSX extended analytical review](Assurance/Components/CSX/Extended-Analysis/README.md) · [SHA-2 family](Assurance/Components/SHA2/README.md) · [HMAC](Assurance/Components/HMAC/README.md) · [HKDF](Assurance/Components/HKDF/README.md) · [PBMAC1](Assurance/Components/PBMAC1/README.md) · [Randomness and entropy](Assurance/Components/Entropy/README.md) · [CSG](Assurance/Components/CSG/README.md) · [HCG](Assurance/Components/HCG/README.md) · [SecureRandom](Assurance/Components/SecureRandom/README.md)
+**[QSC Cryptographic Assurance and Verification Evidence](Assurance/README.md)**
+
+QSC's public assurance programme evaluates cryptographic correctness, implementation security and selected properties of compiled machine code. The source-pinned evidence covers standardized and original cryptographic algorithms, post-quantum cryptography, elliptic curves, TLS 1.3, certificate processing and foundational system services. The Assurance catalogue provides component reports, independent reference results, coverage inventories, sanitizer and fuzzing results, timing assessments, bounded formal verification, relational binary analysis, native instruction inspection and cryptographic design assessments.
+
+**33 indexed component subjects · 1,239 stable test identifiers · 289 recorded design and implementation claims**
+
+[Complete assurance catalogue](Assurance/README.md#qualified-technology-catalogue) · [Machine-readable test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Qualification methods](Assurance/README.md#verification-disciplines-and-test-discovery) · [Technical security assessments](Assurance/README.md#technical-security-assessments)
 
 | Release information | Details |
 |---|---|
@@ -82,7 +88,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 | **Hardware-Key Integration** | Optional PKCS#11/HSM, NCrypt/TPM, TPM2-TSS, Arm PSA/TF-M, ATECC608, SE050 and Apple/Android keystore providers; protected signing bridges for TLS/X.509 |
 | **External Entropy** | Opt-in ETR true-random callback interface with SHAKE-512 conditioning |
 | **Coding Discipline** | MISRA-adjacent QRCS secure C coding discipline, documented interfaces and explicit resource handling |
-| **Testing** | Known-answer, vector, regression, stress and interoperability tests; 15/15 native offline qualification configurations and 25/25 NIST ACVTS Demo targets covering 86 vector sets; see [Engineering Verification](#engineering-verification) |
+| **Cryptographic Assurance** | 33 indexed subjects, 1,239 test identifiers, 289 design and implementation claims; reference comparisons, dynamic analysis, statistical timing, bounded formal and relational binary verification, compiled-code inspection; see [Assurance](Assurance/README.md) |
 | **Platforms** | Windows (MSVC), Linux (GCC), macOS (Clang) |
 | **Language Interop** | Public native C interface; commercially licensed C SDK, C ABI, C++, C#, Rust, Python, Go, Java, and OpenSSL integration wrappers (see [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)) |
 | **Self-Contained** | Software cryptographic core requires no external cryptographic runtime; optional selected hardware adapters may need vendor/platform middleware |
@@ -98,7 +104,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 | [QSC Summary Document](https://www.qrcscorp.ca/documents/qsc_summary.pdf) | High-level overview of the library |
 | [QSC Integration Guide](https://www.qrcscorp.ca/documents/qsc_integration.pdf) | Native integration and deployment guidance |
 | [QSC Technical Qualification Report](docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) | November 6, 2026 engineering qualification dossier; 15 native configurations, evidence matrices and assessment findings |
-| [Cryptographic Assurance and Verification Evidence](Assurance/README.md) | Source-pinned qualification catalogue, component reports, test identifiers, retained results, formal models, primary artifacts and integrity registers |
+| [Cryptographic Assurance and Verification Evidence](Assurance/README.md) | Comprehensive component and library-level engineering assessments, including source and compiled-code evidence, formal models, reference results, coverage, interoperability and primary artifacts |
 | [QSC ACVTS Qualification Report](docs/pdf/qsc_acvts_qualification_report.pdf) | November 2026 NIST ACVTS Demo sample results; 25/25 qualification targets and 86 vector sets, with source-pinned evidence and qualification boundaries |
 | [Commercial SDK and Wrapper Specifications](#commercial-sdk-and-language-wrappers) | Public technical specifications for the commercially licensed integration SDK and language bindings |
 
@@ -204,11 +210,48 @@ The elliptic-curve layer provides key agreement and signatures across NIST prime
 
 ## Engineering Verification
 
-QSC combines source inspection, reference-vector testing, regression coverage, native platform qualification and NIST ACVTS demonstration testing. The linked reports identify the tested revisions and configurations, allowing results to be traced to the implementations they describe.
+QSC maintains a documented engineering assurance programme that evaluates the implementation from cryptographic output and API behavior to the safety and security properties of selected compiled machine-code paths. It combines independent reference comparisons, native platform execution, instrumented robustness testing, leakage screening, formal properties and technical assessment of cryptographic designs. The [complete assurance publication](Assurance/README.md) links each result to the tested source revision, implementation configuration, acceptance criteria and retained evidence.
 
 ### Component Assurance Programme
 
-The [QSC Assurance catalogue](Assurance/README.md) consolidates symmetric, hash, randomness, post-quantum and foundation campaigns. It indexes [949 stable test identifiers](Assurance/index.json). [ML-KEM](Assurance/Components/ML-KEM/README.md) recorded 32 successful jobs including Kyber-1280 independent correspondence, and [ML-DSA](Assurance/Components/ML-DSA/README.md) recorded 29 successful jobs. Both component reports retain original primary evidence and source-pinned execution records. [RCS qualification](Assurance/Components/RCS/README.md) includes 26 compiler/backend/round profiles, 7,998,240 target timing observations, selected bounded and relational verification, 984/984 scalar source lines covered across original and supplemental executions per round profile, and 60 retained original and supplemental archives. The [RCS extended analytical review](Assurance/Components/RCS/Extended-Analysis/README.md) adds profile-specific individual-trail bounds, a conditional construction-security argument and original-release machine-code reconciliation across all 26 profiles. [CSX qualification](Assurance/Components/CSX/README.md) covers 22 compiler/backend/round profiles, 7,998,240 target timing observations, 19,344 successful bounded target property checks, 32,768 empirical diffusion observations and 43 retained archives. Its [extended analytical review](Assurance/Components/CSX/Extended-Analysis/README.md) includes the source-aligned conditional security argument and all-profile comparison and erasure leaf review. Results are identified by their tested revision, configuration and verification scope; outstanding analytical and publication obligations are recorded in the component and central registers. [FrodoKEM](Assurance/Components/FrodoKEM/README.md) recorded 18 successful native profiles and 3,294 reference-derived record executions across the three SHAKE parameter sets. [SLH-DSA](Assurance/Components/SLH-DSA/README.md) recorded 29 successful jobs spanning native public-fixture and lifecycle qualification, selected timing and formal verification, and instrumented verification mutations.
+The [QSC Assurance catalogue](Assurance/README.md#qualified-technology-catalogue) provides a uniform technical report for every indexed subject and a separate HQC native qualification report. Its consolidated registers record **1,239 stable test identifiers**, **289 design and implementation claims**, **88 dependency relationships**, and identity verification of **181 production translation units**. The programme reconciles 23 coverage records and 233 analytical test records, preserving the exact scope of each measurement and the properties established by formal and compiled-code analysis.
+
+| Verification discipline | Engineering purpose |
+|---|---|
+| Known-answer and independent reference tests | Confirm correspondence with published vectors, independent implementations, algorithm specifications and expected state transitions. |
+| Interoperability and negative-path qualification | Exercise independent peers, authenticated protocol exchanges, rejection behavior, malformed inputs and API lifecycle contracts. |
+| Native platform and backend tests | Evaluate compiler, architecture, algorithm parameter and SIMD combinations, including scalar, x86 accelerated and ARM implementations where registered. |
+| Source coverage and security review | Reconcile executable lines, functions and branches with tested configurations; inspect implementation contracts and production source identities. |
+| Dynamic instrumentation, static analysis and fuzzing | Evaluate memory and arithmetic safety, resource handling, concurrency and robustness under generated and adversarial inputs. |
+| Statistical timing analysis | Measure timing across controlled input classes with explicit sample counts, statistical decision thresholds and controls. |
+| Bounded formal verification (CBMC and SMT) | Verify specified source-level memory, arithmetic, lifecycle and behavioral assertions within explicit analysis models and bounds. |
+| Relational binary verification (BINSEC) | Evaluate selected machine-code properties under defined public and secret input models, including constant-time behavior where verified. |
+| Native instruction and release-binary inspection | Verify binary identities and inspect instruction sequences, backend selection, comparison operations and secret-data erasure at the compiled-code level. |
+| Cryptographic design assessment | Evaluate construction security arguments, mathematical properties, specification correspondence and protocol composition. |
+
+#### Representative qualification results
+
+The [master assurance report](Assurance/README.md#qualification-metrics) presents the complete results by technology family. The following examples illustrate the scale and depth of the recorded evidence.
+
+| Technology | Recorded results |
+|---|---|
+| [AES](Assurance/Components/AES/README.md) | 26/26 current jobs, 764/764 passing named functional and sanitizer groups across 11 compiler/backend profiles; 58 production timing assessments below threshold; eight verified CBMC target identifiers and eight verified BINSEC target identifiers. |
+| [Keccak: SHA-3, SHAKE, cSHAKE and KMAC](Assurance/Components/Keccak/README.md) | 18/18 hosted profiles and 2,419/2,419 passing named groups; 25 timing targets, 25 CBMC targets comprising 123,990 successful property checks, 23 BINSEC targets; approximately 99.8% measured line coverage across six GCC compiled inventories. |
+| [SHA-2, HMAC, HKDF and PBMAC1](Assurance/Components/SHA2/README.md) | 39/39 jobs across 17 profiles; 16,796,304 target timing observations, 33,636 successful bounded property checks, three BINSEC targets and 100,000 fuzz executions; native release instruction-byte reconciliation. |
+| [RCS](Assurance/Components/RCS/README.md) and [CSX](Assurance/Components/CSX/README.md) | 26 RCS and 22 CSX compiler/backend/round profiles; 7,998,240 target timing observations per construction; 38,838 RCS and 19,344 CSX successful bounded property checks; [RCS](Assurance/Components/RCS/Extended-Analysis/README.md) and [CSX](Assurance/Components/CSX/Extended-Analysis/README.md) extended construction-security and release machine-code assessments. |
+| [Post-quantum cryptography](Assurance/README.md#post-quantum-kem-and-signature-qualification) | 32/32 ML-KEM jobs; 29/29 ML-DSA jobs; 18/18 FrodoKEM native jobs, including 3,294 independent reference-derived executions; 29/29 SLH-DSA jobs; 18/18 HQC native jobs. Component reports distinguish reference, functional, instrumentation and analytical evidence. |
+| [Elliptic curves](Assurance/README.md#elliptic-curve-qualification-qsa-10a--qsa-10b) | 18/18 shared native jobs, 2,538 named functional group executions, 468 independent reference comparisons, 220 timing assessments below threshold and 18 bounded SMT verification obligations resolved UNSAT. |
+| [Encoding and X.509](Assurance/README.md#encoding-asn1-and-x509-qualification-qsa-11a--qsa-11b) | 160 original functional groups across nine profiles; 384 fixed codec fixture executions, 25 lifecycle groups and 10,118 successful production-bound CBMC property checks. |
+| [TLS 1.3](Assurance/Components/TLS13/README.md) | 1,840/1,840 native case executions across ten profiles, plus 7/7 independent OpenSSL interoperability executions; sanitizer, thread instrumentation and 7,373/9,624 measured executable lines. |
+| [Entropy and system infrastructure](Assurance/README.md#foundation-and-system-services) | 2,160 independent generator-reference comparisons and 20,480 deterministic property cases; 107/107 foundational system-service target configurations spanning utilities, threading, networking and hardware-provider software contracts. |
+
+These results are inspectable through the human-readable component reports and their corresponding machine-readable evidence. For source or automated repository assessment, the following entry points provide direct traceability from a component, test or security property to its supporting records.
+
+- [Master component and test index (JSON)](Assurance/index.json): stable identifiers and direct paths to individual evidence records.
+- [Design and implementation claim register (JSON)](Assurance/claims.json): recorded properties, dispositions and supporting tests.
+- [Discipline applicability (JSON)](Assurance/applicability.json) and [dependency map (JSON)](Assurance/dependency-map.json): selection of applicable analysis methods and conditions for evidence inheritance.
+- [Source and implementation review](Assurance/Common/Reports/ImplementationReview/README.md), [coverage reconciliation](Assurance/Common/Reports/CoverageReconciliation/README.md), [analytical review](Assurance/Common/Reports/AnalyticalReview/README.md) and [design and protocol review](Assurance/Common/Reports/DesignProtocolReview/README.md): library-wide evidence assessments.
+- [Release qualification assessment](Assurance/Common/Reports/ReleaseQualification/README.md) and [SHA-256 evidence manifest](Assurance/SHA256SUMS): consolidated acceptance dispositions and publication integrity.
 
 ### NIST ACVTS Demo Algorithm Qualification
 
@@ -226,7 +269,7 @@ Separate Linux/GCC integration testing exercised full and compact CMake profiles
 
 ### Qualification Scope
 
-The ACVTS results establish successful algorithm testing in NIST's Demo sample environment over the two source revisions recorded in the campaign. The native qualification report identifies its own source snapshot, operating environments and coverage. These engineering results are distinct from issued CAVP algorithm certificates and FIPS 140-3/CMVP module validations. Deployment review should use the evidence for the selected source revision, build profile, instruction-set path and hardware provider.
+The Assurance publication provides the technical evidence for the evaluated components, build profiles and analytical properties. The ACVTS campaign establishes successful algorithm testing in NIST's Demo sample environment over the two source revisions recorded in that campaign; issuance of CAVP algorithm certificates and FIPS 140-3/CMVP module validations follows the corresponding accredited processes. The [release qualification assessment](Assurance/Common/Reports/ReleaseQualification/README.md) identifies the recorded acceptance scope and engineering dispositions for the library.
 
 ---
 
