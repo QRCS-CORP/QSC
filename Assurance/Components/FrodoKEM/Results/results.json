@@ -180,5 +180,23 @@
     "QSA-FRODO-640-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-640-KAT-001.json",
     "QSA-FRODO-976-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-976-KAT-001.json",
     "QSA-FRODO-GENERIC-KAT-001": "Components/FrodoKEM/Results/Tests/QSA-FRODO-GENERIC-KAT-001.json"
+  },
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "FrodoKEM"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "FrodoKEM",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "18/18 native jobs; 3,294 reference record executions",
+        "qualification_disposition": "native_functional_qualification_complete_extended_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
   }
 }

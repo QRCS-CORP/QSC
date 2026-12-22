@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "review_id": "QSA-PUB-FINAL",
+  "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+  "scope": "Comparison of current published PDF bytes with the exact formal-analysis versions examined by the existing design review; no new proof or acceptance decision.",
+  "subjects": [
+    {
+      "subject_id": "RCS",
+      "paper": "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/docs/pdf/rcs_formal.pdf",
+      "paper_git_blob": "8f1e6a8318fc586716fe9814178a78a1f5c55ca1",
+      "paper_sha256": "cc436680b0cb4b20a6eab9298593823ec39bd8feb032796a20a7fb51d8ee776c",
+      "historical_identity_match": "Git blob SHA matches the formal paper identity recorded in the design reconciliation.",
+      "design_record": "Components/RCS/Design/RECONCILIATION.md",
+      "supplement": "Components/RCS/Extended-Analysis/README.md",
+      "established": "Single-call AEAD reductions under PRF/PRP/EUF-CMA assumptions and nonoverlapping counter intervals; exact algebra, conservative per-profile active-S-box and individual-trail bounds in extended analysis.",
+      "scope_difference": "Current code uses default 14/21 rounds and extended 22/30 rounds, both with full KMAC; the paper describes 22/30 as standard and explicitly scopes IND-CCA conclusions to single-call operation.",
+      "remaining": "Aggregate/wider attack-class bounds, real online chained authentication and transcript grammar, and interprocedural compiled semantics; author approval.",
+      "disposition": "existing_scoped_design_evidence_confirmed_no_additional_obligation_closed"
+    },
+    {
+      "subject_id": "CSX",
+      "paper": "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/docs/pdf/csx_formal.pdf",
+      "paper_git_blob": "622aedd67dd29d468b735399866b780789d072b7",
+      "paper_sha256": "dff32007affdc183ed77dbeb4347bfd39aefcb8b01e32f77031d8037dbf56efa",
+      "historical_identity_match": "SHA-256 equals archived csx_formal.pdf member in the CSX artifact register.",
+      "design_record": "Components/CSX/Design/RECONCILIATION.md",
+      "supplement": "Components/CSX/Extended-Analysis/README.md",
+      "established": "Published 40-round single-call conditional AEAD argument; selected source-aligned conditional hybrid, diffusion, arithmetic and leaf machine-code evidence.",
+      "scope_difference": "The published paper addresses the 40-round single-call profile; current code defaults to 20 rounds, with 40 optional. The reviewed keyed feed-forward counter-to-keystream PRF assumption requires separate justification; reversible ARX mixing alone does not establish it.",
+      "remaining": "Profile-specific quantitative margins, actual keyed feed-forward advantage and real online chained authentication; broader interprocedural compiled semantics and author approval.",
+      "disposition": "existing_scoped_design_evidence_confirmed_no_additional_obligation_closed"
+    }
+  ]
+}

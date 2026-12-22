@@ -2682,5 +2682,47 @@
     "Original core and extended archive SHA-256 values verified against GitHub reported digests; internal checksum manifests verified where present.",
     "Timing is scoped nondetection, not a proof. Formal properties are limited to bounded scalar rejected-input/disposal contracts.",
     "Both targeted retries completed the intended test scope; original attempt records remain intact. Full publication acceptance held for residual scope."
-  ]
+  ],
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "Entropy",
+      "CSG",
+      "HCG",
+      "SecureRandom"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "Entropy",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "372 passing shared named executions; 12 unavailable and two not applicable; no registered group failures",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "CSG",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "Shared QSA-06 generator campaign: deterministic reference and lifecycle groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "HCG",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "Shared QSA-06 generator campaign: HMAC-DRBG reference and lifecycle groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "SecureRandom",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "Shared QSA-06 cache, range and synchronized generation tests",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }

@@ -744,5 +744,31 @@
     "parser_false_negative_jobs": 3,
     "parser_log_retained_separately": true
   },
-  "limits": "Successful workflow execution is not equivalent to proof success. No whole-call CBMC or binary constant-time proof was completed; full formal, design, semantic and dependency acceptance remain held."
+  "limits": "Successful workflow execution is not equivalent to proof success. No whole-call CBMC or binary constant-time proof was completed; full formal, design, semantic and dependency acceptance remain held.",
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "ECC-P",
+      "ECC-Edwards"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "ECC-P",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "1,674 native groups; 324 independent reference comparisons",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "ECC-Edwards",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "864 native groups; 144 independent reference comparisons",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }

@@ -418,5 +418,23 @@
       }
     }
   ],
-  "superseded_infrastructure_artifact": 16650159822
+  "superseded_infrastructure_artifact": 16650159822,
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "CSX"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "CSX",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "42/42 jobs; 22 compiler/backend/round profiles; 220 named groups; 200,000 fuzz executions",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }

@@ -20,7 +20,7 @@ The current source-pinned campaign completed all six workflows and 26 intended j
 
 Production revision: [59c71450e00eb0d336fd5fe373176447df57e377](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377). Qualification revision: [1a46e3ef649212280127b6856efc821c581a1b43](https://github.com/QRCS-CORP/QSC/commit/1a46e3ef649212280127b6856efc821c581a1b43).
 
-[Current execution evidence](Results/README.md#current-qualification-executions) · [Technical assessment](Analysis/README.md)
+[Current execution evidence](Results/README.md#current-qualification-executions) · [Current machine-readable qualification](Results/current-qualification.json) · [Technical assessment](Analysis/README.md) · [Archive retention](../../Common/Reports/StatusReconciliation/aes-archive-retention.json)
 
 The following historical measurements retain their original source and execution identities. They are not added to the current requalification counts.
 

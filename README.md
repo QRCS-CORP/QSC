@@ -216,6 +216,8 @@ QSC maintains a documented engineering assurance programme that evaluates the im
 
 The [QSC Assurance catalogue](Assurance/README.md#qualified-technology-catalogue) provides a uniform technical report for every indexed subject, including the HQC native qualification report. Its consolidated registers record **1,247 stable test identifiers**, **291 design and implementation claims**, **92 dependency relationships**, and identity verification of **181 production translation units**. The programme reconciles 23 coverage records and 233 analytical test records, preserving the exact scope of each measurement and the properties established by formal and compiled-code analysis.
 
+[Current qualification status](Assurance/qualification-status.json) records the executed campaign, verified analytical evidence and technical disposition for each of the 34 subjects. [Qualification and evidence lifecycle reconciliation](Assurance/Common/Reports/StatusReconciliation/README.md) provides source continuity and evidence provenance.
+
 | Verification discipline | Engineering purpose |
 |---|---|
 | Known-answer and independent reference tests | Confirm correspondence with published vectors, independent implementations, algorithm specifications and expected state transitions. |

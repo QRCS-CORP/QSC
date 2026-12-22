@@ -4425,5 +4425,7 @@
         "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
       }
     ]
-  }
+  },
+  "current_qualification_status_register": "qualification-status.json",
+  "applicability_status_scope": "Discipline and configuration-level originating applicability dispositions; component-level current execution and publication state is registered separately."
 }

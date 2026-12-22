@@ -259,5 +259,47 @@
       "matched_instruction_rows": 42924,
       "matched_instruction_bytes": 154809
     }
-  ]
+  ],
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "SHA2",
+      "HMAC",
+      "HKDF",
+      "PBMAC1"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "SHA2",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; 442 shared release/sanitizer groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "HMAC",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; reference, keyed-digest and lifecycle groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "HKDF",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; extract/expand reference and parameter groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "PBMAC1",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; PBKDF2/PBMAC1 reference groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }

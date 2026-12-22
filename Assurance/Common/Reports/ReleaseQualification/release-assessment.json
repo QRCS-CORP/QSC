@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "baseline": "a47772e855654aa5dcb58a5469e1992d2209eed4",
-  "status": "publication_review_complete_technical_release_acceptance_pending",
+  "status": "publication_review_complete_broader_technical_release_acceptance_pending",
   "execution": "No new cryptographic executions; existing evidence and publication reconciliation.",
   "work_packages": [
     {
@@ -73,5 +73,34 @@
     "dependencies": "../../../dependency-map.json",
     "claims": "../../../claims.json"
   },
-  "release_acceptance_basis": "Recorded component scope and completion of existing engineering review dispositions. No library-wide coverage percentage derived."
+  "release_acceptance_basis": "Recorded component scope and completion of existing engineering review dispositions. No library-wide coverage percentage derived.",
+  "originating_release_assessment_status": "publication_review_complete_technical_release_acceptance_pending",
+  "publication_state": "published",
+  "current_component_qualification_status": "../../../qualification-status.json",
+  "status_reconciliation": "../StatusReconciliation/README.md",
+  "reviewed_checkout_source_continuity": {
+    "reviewed_source_inventory_revision": "699e92112e61913847b187f45c3689c5851b5c40",
+    "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+    "registered_production_translation_units": 181,
+    "verified_source_units": 181,
+    "qualification_source_identities_reconciled": 158,
+    "comparison_files": 109,
+    "changed_files_outside_assurance": [
+      "README.md"
+    ],
+    "production_or_build_file_changes": 0,
+    "comparison_method": "GitHub commit comparison between the implementation source-review baseline and the reconciliation checkout; complete returned file list changed only Assurance/ and README.md.",
+    "scope": "Source continuity to the reviewed baseline; does not extend qualification to untested configurations or supply additional claim-specific dependency acceptance.",
+    "review_record": "Common/Reports/ImplementationReview/source-review-register.json"
+  },
+  "current_catalogue_counts": {
+    "indexed_subjects": 34,
+    "stable_test_ids": 1247,
+    "registered_claims": 291,
+    "registered_applicability_entries": 308,
+    "registered_dependency_relationships": 92,
+    "coverage_reference_review_subjects": 33,
+    "design_protocol_review_claims": 289,
+    "design_protocol_review_dependency_relationships": 88
+  }
 }

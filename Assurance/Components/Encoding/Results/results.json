@@ -37,5 +37,23 @@
     "Comprehensive optimized secret-flow and timing assessment; selected erasure inspection only",
     "Full production-bound parser and certificate path-policy proof; only two bounded contracts verified",
     "Configuration-specific dependency, design and integration acceptance (TLS is QSA-12)"
-  ]
+  ],
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "Encoding"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "Encoding",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "70 original + 63 regression native encoding groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }

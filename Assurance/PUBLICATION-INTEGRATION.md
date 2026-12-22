@@ -1,4 +1,6 @@
-# Repository integration
+# Historical repository integration records
+
+These instructions and counts describe the original integration stages. The [current qualification status](qualification-status.json) and [evidence lifecycle report](Common/Reports/StatusReconciliation/README.md) identify the present catalogue and archive disposition.
 
 Extract the catalogue, AES primary evidence and Keccak primary evidence ZIPs over the existing QSC repository root. They contain disjoint paths under `Assurance/`. Preserve the existing runner, component and extension paths and workflow files; no destructive migration is included. Add the following link to the existing repository README alongside documentation links:
 
@@ -10,7 +12,7 @@ The root and component README files provide the single publication hierarchy. Do
 
 ## RCS integration, December 12, 2026
 
-The [RCS component](Components/RCS/README.md) is integrated from [`f12f377271481e325e2c2d1a5511e1a521400442`](https://github.com/QRCS-CORP/QSC/commit/f12f377271481e325e2c2d1a5511e1a521400442). Original source and assurance revisions, 60 primary archives, 45 stable identifiers, 446 indexed executions and the component registers remain traceable. The catalogue records scoped results; final design and exhaustive semantic acceptance remain held. The original central package's 232 absent primary-delivery paths are enumerated with their expected hashes in [legacy-primary-delivery.SHA256SUMS](legacy-primary-delivery.SHA256SUMS), separately from the repository-present [SHA256SUMS](SHA256SUMS). Their prior entries and historical manifest are preserved. Do not regenerate or rerun qualification to restore those files.
+The [RCS component](Components/RCS/README.md) is integrated from [`f12f377271481e325e2c2d1a5511e1a521400442`](https://github.com/QRCS-CORP/QSC/commit/f12f377271481e325e2c2d1a5511e1a521400442). Original source and assurance revisions, 60 primary archives, 45 stable identifiers, 446 indexed executions and the component registers remain traceable. The catalogue records scoped results; final design and exhaustive semantic acceptance remain held. At the original integration stage, 232 primary-delivery paths were absent. Their identities are enumerated with their expected hashes in [legacy-primary-delivery.SHA256SUMS](legacy-primary-delivery.SHA256SUMS), separately from the repository-present [SHA256SUMS](SHA256SUMS). Their prior entries and historical manifest are preserved. Subsequent restoration reconciled 207 Keccak paths; the remaining 25 original AES ZIPs have independently matched hosted artifact metadata and are tracked in the [current archive retention register](Common/Reports/StatusReconciliation/aes-archive-retention.json).
 
 ## Elliptic curve integration, December 17, 2026
 

@@ -73,5 +73,8 @@
   },
   "metrics_basis": "Published AES component and execution reports; workflow job conclusions independently reconciled.",
   "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-  "scope": "Recorded automated functional, instrumented, timing, bounded and relational verification results. Original source-pinned records retain their execution scope; broader analytical acceptance remains governed by the component assessment."
+  "scope": "Recorded automated functional, instrumented, timing, bounded and relational verification results. Original source-pinned records retain their execution scope; broader analytical acceptance remains governed by the component assessment.",
+  "current_publication_state": "published",
+  "current_qualification_status_register": "qualification-status.json",
+  "historical_evidence_retention": "Common/Reports/StatusReconciliation/aes-archive-retention.json"
 }

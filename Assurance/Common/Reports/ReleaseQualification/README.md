@@ -4,7 +4,7 @@ QRCS Corporation | Engineering Assurance
 
 ## Qualification basis
 
-This assessment consolidates the registered QSC assurance evidence at publication baseline `a47772e855654aa5dcb58a5469e1992d2209eed4`. Component-specific reports remain the authoritative technical accounts of the evaluated revisions, profiles, methods and results. The [master assurance catalogue](../../../README.md) provides component acceptance accounts and the compiler and platform qualification matrix.
+This assessment consolidates the registered QSC assurance evidence at publication baseline `a47772e855654aa5dcb58a5469e1992d2209eed4`. Component-specific reports remain the authoritative technical accounts of the evaluated revisions, profiles, methods and results. The [master assurance catalogue](../../../README.md) provides component acceptance accounts and the compiler and platform qualification matrix. The [current qualification status register](../../../qualification-status.json) and [lifecycle reconciliation](../StatusReconciliation/README.md) establish the subsequent component publication state, source continuity and archive-retention disposition. This report retains the original work-package counts.
 
 ## Consolidated evidence
 
@@ -38,6 +38,8 @@ The [editorial reconciliation](editorial-reconciliation.json) aligns public repo
 ## Evidence and integrity
 
 - [Release assessment register](release-assessment.json)
+- [Current qualification status](../../../qualification-status.json)
+- [Qualification and evidence lifecycle](../StatusReconciliation/README.md)
 - [Component literature audit](component-readme-audit.json)
 - [Component catalogue and compiler/platform matrix](../../../README.md)
 - [Machine-readable assurance catalogue](../../../index.json)

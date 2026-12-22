@@ -543,5 +543,23 @@
     "Configuration-specific dependency, design and integration acceptance (TLS is QSA-12)"
   ],
   "regression_macos": "Original baseline passed. Later native rerun cancelled/unavailable; no rerun result claimed. Separate cleanup and lifecycle macOS profiles passed.",
-  "counting": "Historical original and regression executions remain separate; properties, case counts, profiles, archives and observations are different units."
+  "counting": "Historical original and regression executions remain separate; properties, case counts, profiles, archives and observations are different units.",
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "X509"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "X509",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "90 original + 80 regression native X.509 groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }
