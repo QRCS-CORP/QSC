@@ -5,7 +5,7 @@
   "publication_date": "2026-12-17",
   "path_base": "Assurance/",
   "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-  "publication_status": "review_package",
+  "publication_status": "published_evidence_catalogue",
   "components": [
     {
       "id": "AES",
@@ -13,7 +13,7 @@
       "aliases": "AES-128, AES-256, ECB, CBC, CTR-BE, CTR-LE, GCM, HBA-256, PKCS#7",
       "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/AES/README.md",
       "results": "Components/AES/Results/results.json",
       "test_index": "Components/AES/Results/README.md",
@@ -110,7 +110,17 @@
           "assurance_commit": "1a46e3ef649212280127b6856efc821c581a1b43",
           "record": "Components/AES/Results/current-qualification.json"
         }
-      ]
+      ],
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "26/26 jobs; 764/764 named groups; 58/58 timing targets below threshold",
+        "analytical_evidence": "Eight distinct CBMC and eight distinct BINSEC production targets verified; zero current analyzer diagnostics.",
+        "disposition": "automated_qualification_accepted_within_recorded_scope",
+        "broader_release_acceptance": "broader_analytical_acceptance_separate",
+        "record": "qualification-status.json",
+        "subject_id": "AES"
+      }
     },
     {
       "id": "SHA3",
@@ -118,7 +128,7 @@
       "aliases": "SHA3-256, SHA3-512, SHA3-128 extension, Keccak-f[1600]",
       "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "accepted_within_qualified_scope",
+      "publication_status": "published",
       "readme": "Components/SHA3/README.md",
       "results": "Components/SHA3/Results/results.json",
       "test_index": "Components/SHA3/Results/README.md",
@@ -175,7 +185,17 @@
           "workflow_run_id": 50681641891,
           "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
         }
-      ]
+      ],
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "492/492 hosted groups; 18 shared profiles",
+        "analytical_evidence": "Four scalar timing targets, four CBMC targets and two BINSEC targets; selected compiled lifecycle inspection.",
+        "disposition": "accepted_within_qualified_scope",
+        "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+        "record": "qualification-status.json",
+        "subject_id": "SHA3"
+      }
     },
     {
       "id": "SHAKE",
@@ -183,7 +203,7 @@
       "aliases": "SHAKE128, SHAKE256, SHAKE512 extension, applicable scalar/native x4/x8",
       "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "accepted_within_qualified_scope",
+      "publication_status": "published",
       "readme": "Components/SHAKE/README.md",
       "results": "Components/SHAKE/Results/results.json",
       "test_index": "Components/SHAKE/Results/README.md",
@@ -240,7 +260,17 @@
           "workflow_run_id": 50681641891,
           "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
         }
-      ]
+      ],
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "738/738 hosted groups; 18 shared profiles",
+        "analytical_evidence": "Seven scalar timing, seven CBMC and seven BINSEC targets; selected compiled lifecycle inspection.",
+        "disposition": "accepted_within_qualified_scope",
+        "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+        "record": "qualification-status.json",
+        "subject_id": "SHAKE"
+      }
     },
     {
       "id": "CSHAKE",
@@ -248,7 +278,7 @@
       "aliases": "cSHAKE128, cSHAKE256, cSHAKE512 extension",
       "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "accepted_within_qualified_scope",
+      "publication_status": "published",
       "readme": "Components/CSHAKE/README.md",
       "results": "Components/CSHAKE/Results/results.json",
       "test_index": "Components/CSHAKE/Results/README.md",
@@ -305,7 +335,17 @@
           "workflow_run_id": 50681641891,
           "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
         }
-      ]
+      ],
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "369/369 hosted groups; 18 shared profiles",
+        "analytical_evidence": "Six scalar timing, six CBMC and six BINSEC targets; selected compiled lifecycle inspection.",
+        "disposition": "accepted_within_qualified_scope",
+        "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+        "record": "qualification-status.json",
+        "subject_id": "CSHAKE"
+      }
     },
     {
       "id": "KMAC",
@@ -313,7 +353,7 @@
       "aliases": "KMAC128/256/512, KMACXOF128/256/512, applicable scalar/native fixed-output x4/x8",
       "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
       "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-      "publication_status": "accepted_within_qualified_scope",
+      "publication_status": "published",
       "readme": "Components/KMAC/README.md",
       "results": "Components/KMAC/Results/results.json",
       "test_index": "Components/KMAC/Results/README.md",
@@ -370,7 +410,17 @@
           "workflow_run_id": 50681641891,
           "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
         }
-      ]
+      ],
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "820/820 hosted groups; 18 shared profiles",
+        "analytical_evidence": "Eight scalar timing, eight CBMC and eight BINSEC targets; selected compiled lifecycle inspection.",
+        "disposition": "accepted_within_qualified_scope",
+        "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+        "record": "qualification-status.json",
+        "subject_id": "KMAC"
+      }
     },
     {
       "id": "RCS",
@@ -379,7 +429,7 @@
       "scope": "Authenticated RCS-256 and RCS-512; 256-bit blocks/nonces; default 14/21 and extended 22/30 rounds; full-round KMAC; evaluated scalar, AES-NI, VAES-256/512 and ARM crypto/preconverted-key profiles; selected scalar timing and formal targets.",
       "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
       "assurance_commit": "f12f377271481e325e2c2d1a5511e1a521400442",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/RCS/README.md",
       "results": "Components/RCS/Results/results.json",
       "test_index": "Components/RCS/Results/README.md",
@@ -397,7 +447,17 @@
       "extended_analytical_review": "Components/RCS/Extended-Analysis/README.md",
       "extended_review_status": "Components/RCS/AUTHOR-REVIEW-STATUS.json",
       "extended_review_manifest": "Components/RCS/REVIEW-SHA256SUMS",
-      "extended_review_disposition": "integrated_author_review_full_acceptance_held"
+      "extended_review_disposition": "integrated_author_review_full_acceptance_held",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "26 compiler/backend/round profiles; 260 named groups; 200,000 fuzz executions",
+        "analytical_evidence": "38,838 successful bounded properties, four BINSEC targets, nine Z3 obligations and extended active-S-box, individual-trail and release-binary analysis.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "RCS"
+      }
     },
     {
       "id": "CSX",
@@ -406,7 +466,7 @@
       "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
       "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
       "assurance_commit": "172d5c0f4f751f987ebb0dee33dd19a983910e00",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/CSX/README.md",
       "results": "Components/CSX/Results/results.json",
       "test_index": "Components/CSX/Results/README.md",
@@ -421,7 +481,17 @@
       "handoff": "Components/CSX/INTEGRATION-HANDOFF.json",
       "record_path_base": "Components/CSX/",
       "extended_analytical_review": "Components/CSX/Extended-Analysis/README.md",
-      "extended_review_disposition": "scoped_positive_findings_full_acceptance_held"
+      "extended_review_disposition": "scoped_positive_findings_full_acceptance_held",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "42/42 jobs; 22 compiler/backend/round profiles; 220 named groups; 200,000 fuzz executions",
+        "analytical_evidence": "19,344 successful bounded properties, two BINSEC targets; integer-model, diffusion and release-binary analysis.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "CSX"
+      }
     },
     {
       "id": "SHA2",
@@ -430,7 +500,7 @@
       "scope": "SHA-256, SHA-384, SHA-512; see QSA-02 profile and applicability records",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/SHA2/README.md",
       "results": "Components/SHA2/Results/results.json",
       "test_index": "Components/SHA2/Results/README.md",
@@ -442,7 +512,17 @@
       "dependencies": "Components/SHA2/Results/dependency-map.json",
       "integrity": "Components/SHA2/SHA256SUMS",
       "record_path_base": "Components/SHA2/",
-      "shared_campaign": "QSA-02"
+      "shared_campaign": "QSA-02",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; 442 shared release/sanitizer groups",
+        "analytical_evidence": "Independent references, timing, bounded verification and selected relational/leaf machine-code evidence; shared campaign.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "SHA2"
+      }
     },
     {
       "id": "HMAC",
@@ -451,7 +531,7 @@
       "scope": "HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512; see QSA-02 profile and applicability records",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/HMAC/README.md",
       "results": "Components/SHA2/Results/results.json",
       "test_index": "Components/SHA2/Results/README.md",
@@ -463,7 +543,17 @@
       "dependencies": "Components/SHA2/Results/dependency-map.json",
       "integrity": "Components/SHA2/SHA256SUMS",
       "record_path_base": "Components/SHA2/",
-      "shared_campaign": "QSA-02"
+      "shared_campaign": "QSA-02",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; reference, keyed-digest and lifecycle groups",
+        "analytical_evidence": "Shared SHA-2 family timing, bounded and relational evidence under registered targets.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "HMAC"
+      }
     },
     {
       "id": "HKDF",
@@ -472,7 +562,7 @@
       "scope": "HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512; see QSA-02 profile and applicability records",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/HKDF/README.md",
       "results": "Components/SHA2/Results/results.json",
       "test_index": "Components/SHA2/Results/README.md",
@@ -484,7 +574,17 @@
       "dependencies": "Components/SHA2/Results/dependency-map.json",
       "integrity": "Components/SHA2/SHA256SUMS",
       "record_path_base": "Components/SHA2/",
-      "shared_campaign": "QSA-02"
+      "shared_campaign": "QSA-02",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; extract/expand reference and parameter groups",
+        "analytical_evidence": "Shared SHA-2 family timing, bounded and relational evidence under registered targets.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "HKDF"
+      }
     },
     {
       "id": "PBMAC1",
@@ -493,7 +593,7 @@
       "scope": "PBKDF2-HMAC and PBMAC1 SHA-256/384/512; see QSA-02 profile and applicability records",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "2c9b2675cf4bda95942c7d296d8a065b7629ae8c",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/PBMAC1/README.md",
       "results": "Components/SHA2/Results/results.json",
       "test_index": "Components/SHA2/Results/README.md",
@@ -505,7 +605,17 @@
       "dependencies": "Components/SHA2/Results/dependency-map.json",
       "integrity": "Components/SHA2/SHA256SUMS",
       "record_path_base": "Components/SHA2/",
-      "shared_campaign": "QSA-02"
+      "shared_campaign": "QSA-02",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "39/39 shared jobs; PBKDF2/PBMAC1 reference groups",
+        "analytical_evidence": "Shared SHA-2 family timing, bounded and relational evidence under registered targets.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "PBMAC1"
+      }
     },
     {
       "id": "Entropy",
@@ -514,7 +624,7 @@
       "scope": "QSA-06A native and synthetic provider request, failure and conditioning contracts",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "ec813fe89824f3b7acfae7133fa8427cf0813122",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/Entropy/README.md",
       "results": "Components/Entropy/Results/results.json",
       "test_index": "Components/Entropy/Results/README.md",
@@ -528,7 +638,17 @@
       "record_path_base": "Components/Entropy/",
       "shared_campaign": "QSA-06A/QSA-06B",
       "supplemental_results": "Components/Entropy/Results/supplemental-results.json",
-      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json"
+      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "372 passing shared named executions; 12 unavailable and two not applicable; no registered group failures",
+        "analytical_evidence": "Provider status/fault seams and selected analytical evidence; physical entropy estimates are separate.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "Entropy"
+      }
     },
     {
       "id": "CSG",
@@ -537,7 +657,7 @@
       "scope": "QSA-06B deterministic strict/compatibility and automatic generation, reseed and disposal",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "ec813fe89824f3b7acfae7133fa8427cf0813122",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/CSG/README.md",
       "results": "Components/Entropy/Results/results.json",
       "test_index": "Components/Entropy/Results/README.md",
@@ -551,7 +671,17 @@
       "record_path_base": "Components/Entropy/",
       "shared_campaign": "QSA-06A/QSA-06B",
       "supplemental_results": "Components/Entropy/Results/supplemental-results.json",
-      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json"
+      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "Shared QSA-06 generator campaign: deterministic reference and lifecycle groups",
+        "analytical_evidence": "XDRBG design mapping, selected source, timing, formal and binary evidence in shared package.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "CSG"
+      }
     },
     {
       "id": "HCG",
@@ -560,7 +690,7 @@
       "scope": "QSA-06B deterministic and automatic generator, update, reseed and disposal",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "ec813fe89824f3b7acfae7133fa8427cf0813122",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/HCG/README.md",
       "results": "Components/Entropy/Results/results.json",
       "test_index": "Components/Entropy/Results/README.md",
@@ -574,7 +704,17 @@
       "record_path_base": "Components/Entropy/",
       "shared_campaign": "QSA-06A/QSA-06B",
       "supplemental_results": "Components/Entropy/Results/supplemental-results.json",
-      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json"
+      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "Shared QSA-06 generator campaign: HMAC-DRBG reference and lifecycle groups",
+        "analytical_evidence": "Selected shared timing, formal and compiled lifecycle evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "HCG"
+      }
     },
     {
       "id": "SecureRandom",
@@ -583,7 +723,7 @@
       "scope": "QSA-06B synchronized CSG cache, integer mapping and lifecycle",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "ec813fe89824f3b7acfae7133fa8427cf0813122",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/SecureRandom/README.md",
       "results": "Components/Entropy/Results/results.json",
       "test_index": "Components/Entropy/Results/README.md",
@@ -597,7 +737,17 @@
       "record_path_base": "Components/Entropy/",
       "shared_campaign": "QSA-06A/QSA-06B",
       "supplemental_results": "Components/Entropy/Results/supplemental-results.json",
-      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json"
+      "final_gate_results": "Components/Entropy/Results/final-gate-progress.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "Shared QSA-06 cache, range and synchronized generation tests",
+        "analytical_evidence": "Bounded integer mapping argument and selected context/property evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "SecureRandom"
+      }
     },
     {
       "id": "ChaCha",
@@ -605,7 +755,7 @@
       "scope": "ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/ChaCha/README.md",
       "results": "Components/ChaCha/Results/results.json",
       "test_index": "Components/ChaCha/Results/README.md",
@@ -618,7 +768,17 @@
       "dependencies": "Components/ChaCha/Results/dependency-map.json",
       "integrity": "Components/ChaCha/SHA256SUMS",
       "record_path_base": "Components/ChaCha/",
-      "shared_campaign": "QSA-16"
+      "shared_campaign": "QSA-16",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 intended jobs; 312 shared named groups",
+        "analytical_evidence": "21 timing target/profile executions, six selected formal executions; reference, lifecycle and binary evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "ChaCha"
+      }
     },
     {
       "id": "Poly1305",
@@ -626,7 +786,7 @@
       "scope": "ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "f81cb304d64678a080aab9c2e701096a9c87d572",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/Poly1305/README.md",
       "results": "Components/ChaCha/Results/results.json",
       "test_index": "Components/ChaCha/Results/README.md",
@@ -639,7 +799,17 @@
       "dependencies": "Components/ChaCha/Results/dependency-map.json",
       "integrity": "Components/Poly1305/SHA256SUMS",
       "record_path_base": "Components/ChaCha/",
-      "shared_campaign": "QSA-16"
+      "shared_campaign": "QSA-16",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 shared jobs; 78 standalone group executions",
+        "analytical_evidence": "Shared reference, dynamic, timing and selected formal evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "Poly1305"
+      }
     },
     {
       "id": "SCB",
@@ -647,7 +817,7 @@
       "scope": "SCB-256 and SCB-512 cost-based KDF and stateful generation; independent references, lifecycle, bounded allocation, public cost model and selected scalar verification",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/SCB/README.md",
       "results": "Components/SCB/Results/results.json",
       "test_index": "Components/SCB/Results/README.md",
@@ -660,7 +830,17 @@
       "dependencies": "Components/SCB/Results/dependency-map.json",
       "integrity": "Components/SCB/SHA256SUMS",
       "record_path_base": "Components/SCB/",
-      "shared_campaign": "QSA-05B"
+      "shared_campaign": "QSA-05B",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "30/30 jobs; 104 passing named groups",
+        "analytical_evidence": "20 timing target/profile executions; three selected formal executions and recomputed cost model.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "SCB"
+      }
     },
     {
       "id": "QMAC",
@@ -668,7 +848,7 @@
       "scope": "QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets",
       "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
       "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/QMAC/README.md",
       "results": "Components/QMAC/Results/results.json",
       "test_index": "Components/QMAC/Results/README.md",
@@ -681,7 +861,17 @@
       "dependencies": "Components/QMAC/Results/dependency-map.json",
       "integrity": "Components/QMAC/SHA256SUMS",
       "record_path_base": "Components/QMAC/",
-      "shared_campaign": "QSA-05C"
+      "shared_campaign": "QSA-05C",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "28/28 jobs; 78 passing named groups",
+        "analytical_evidence": "Six timing target/profile executions, four selected formal executions; irreducibility and linear fold model verified.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "QMAC"
+      }
     },
     {
       "id": "Utilities",
@@ -690,7 +880,7 @@
       "scope": "memutils, intutils, donna128, transpose, cpuidex",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "26d325fb419b77cab62e6d7debc021c91b01e0dd",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/Utilities/README.md",
       "results": "Components/Utilities/Results/results.json",
       "test_index": "Components/Utilities/Results/README.md",
@@ -701,7 +891,17 @@
       "analysis": "Components/Utilities/Analysis/README.md",
       "dependencies": "Components/Utilities/Results/dependency-map.json",
       "integrity": "Components/Utilities/SHA256SUMS",
-      "record_path_base": "Components/Utilities/"
+      "record_path_base": "Components/Utilities/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "36/36 initial and supplemental targets",
+        "analytical_evidence": "Selected public-length memory/integer contracts and optimized comparison/erasure inspection.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "Utilities"
+      }
     },
     {
       "id": "SystemUtilities",
@@ -710,7 +910,7 @@
       "scope": "arrayutils, collection, list, queue, qsort, strings, files, folders, console, system, timestamps and timers",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "6004501a7c7e1f299b379d0718a663ae3ef0d2f6",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/SystemUtilities/README.md",
       "results": "Components/SystemUtilities/Results/results.json",
       "test_index": "Components/SystemUtilities/Results/README.md",
@@ -721,7 +921,17 @@
       "analysis": "Components/SystemUtilities/Analysis/README.md",
       "dependencies": "Components/SystemUtilities/Results/dependency-map.json",
       "integrity": "Components/SystemUtilities/SHA256SUMS",
-      "record_path_base": "Components/SystemUtilities/"
+      "record_path_base": "Components/SystemUtilities/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "13/13 initial and supplemental targets",
+        "analytical_evidence": "Selected collection, system and resource contracts and coverage evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "SystemUtilities"
+      }
     },
     {
       "id": "Threading",
@@ -730,7 +940,7 @@
       "scope": "async, event, threadpool, mutex and joined task contracts",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "eeb97b0a0eca205c946b9e553ff3b14d1cfd12f8",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/Threading/README.md",
       "results": "Components/Threading/Results/results.json",
       "test_index": "Components/Threading/Results/README.md",
@@ -743,7 +953,17 @@
       "integrity": "Components/Threading/SHA256SUMS",
       "record_path_base": "Components/Threading/",
       "remediated_source_commit": "95da7e6a5e56605517c387ffa4cd82b941939cd4",
-      "remediated_source_blob": "7c50f160cd03f246924c80c301557ca6748ff2f9"
+      "remediated_source_blob": "7c50f160cd03f246924c80c301557ca6748ff2f9",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "15/15 initial and supplemental targets",
+        "analytical_evidence": "Selected concurrency and lifecycle evidence; event-disposal guard qualified in supplemental profiles.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "Threading"
+      }
     },
     {
       "id": "Networking",
@@ -752,7 +972,7 @@
       "scope": "IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "1a70b213ad3257905e515be9e7ea5e368328fc03",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/Networking/README.md",
       "results": "Components/Networking/Results/results.json",
       "test_index": "Components/Networking/Results/README.md",
@@ -763,7 +983,17 @@
       "analysis": "Components/Networking/Analysis/README.md",
       "dependencies": "Components/Networking/Results/dependency-map.json",
       "integrity": "Components/Networking/SHA256SUMS",
-      "record_path_base": "Components/Networking/"
+      "record_path_base": "Components/Networking/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "22/22 initial and supplemental targets",
+        "analytical_evidence": "Selected network representation, socket readiness and lifetime/ownership contracts.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "Networking"
+      }
     },
     {
       "id": "HardwareProviders",
@@ -772,7 +1002,7 @@
       "scope": "Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters",
       "source_commit": "4889ff080750cbbe490b18253040201a38863736",
       "assurance_commit": "6b296cc08fb58486cb66a00d8e74638582e22848",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/HardwareProviders/README.md",
       "results": "Components/HardwareProviders/Results/results.json",
       "test_index": "Components/HardwareProviders/Results/README.md",
@@ -783,7 +1013,17 @@
       "analysis": "Components/HardwareProviders/Analysis/README.md",
       "dependencies": "Components/HardwareProviders/Results/dependency-map.json",
       "integrity": "Components/HardwareProviders/SHA256SUMS",
-      "record_path_base": "Components/HardwareProviders/"
+      "record_path_base": "Components/HardwareProviders/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "21/21 initial and supplemental targets",
+        "analytical_evidence": "Synthetic provider and selected SoftHSM/OpenSC independent-signature/lifecycle evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "HardwareProviders"
+      }
     },
     {
       "id": "ML-KEM",
@@ -792,7 +1032,7 @@
       "scope": "ML-KEM-512/768/1024, Kyber-1280 extension; qualified and selected APIs; scalar, AVX2, AVX-512 and ARM64",
       "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
       "assurance_commit": "0ffb8cba4b8dd2f368909d3d8b1ed86921b7cab3",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/ML-KEM/README.md",
       "results": "Components/ML-KEM/Results/results.json",
       "test_index": "Components/ML-KEM/Results/README.md",
@@ -803,7 +1043,17 @@
       "analysis": "Components/ML-KEM/Analysis/README.md",
       "dependencies": "Components/ML-KEM/Results/dependency-map.json",
       "integrity": "Components/ML-KEM/SHA256SUMS",
-      "record_path_base": "Components/ML-KEM/"
+      "record_path_base": "Components/ML-KEM/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "32/32 jobs; 18,560 native cases",
+        "analytical_evidence": "Two verified CBMC and two verified BINSEC targets; independent reference and timing evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "ML-KEM"
+      }
     },
     {
       "id": "ML-DSA",
@@ -812,7 +1062,7 @@
       "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
       "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
       "assurance_commit": "b0a95535a49315dc30f31f823ed97938e63df6ec",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/ML-DSA/README.md",
       "results": "Components/ML-DSA/Results/results.json",
       "test_index": "Components/ML-DSA/Results/README.md",
@@ -823,7 +1073,17 @@
       "analysis": "Components/ML-DSA/Analysis/README.md",
       "dependencies": "Components/ML-DSA/Results/dependency-map.json",
       "integrity": "Components/ML-DSA/SHA256SUMS",
-      "record_path_base": "Components/ML-DSA/"
+      "record_path_base": "Components/ML-DSA/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 jobs; 17,040 native cases",
+        "analytical_evidence": "Two verified CBMC and one verified BINSEC target; reference corpus and selected codec timing.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "ML-DSA"
+      }
     },
     {
       "id": "FrodoKEM",
@@ -832,7 +1092,7 @@
       "scope": "FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64",
       "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
       "assurance_commit": "f295ee0dce36a2c336673f4f4149ae2ef2aee210",
-      "publication_status": "native_functional_conformance_complete_extended_acceptance_held",
+      "publication_status": "published",
       "record_path_base": "Components/FrodoKEM/",
       "readme": "Components/FrodoKEM/README.md",
       "results": "Components/FrodoKEM/Results/results.json",
@@ -842,7 +1102,17 @@
       "applicability": "Components/FrodoKEM/Results/applicability.json",
       "analysis": "Components/FrodoKEM/Analysis/README.md",
       "dependencies": "Components/FrodoKEM/Results/dependency-map.json",
-      "integrity": "Components/FrodoKEM/SHA256SUMS"
+      "integrity": "Components/FrodoKEM/SHA256SUMS",
+      "originating_catalogue_disposition": "native_functional_conformance_complete_extended_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "18/18 native jobs; 3,294 reference record executions",
+        "analytical_evidence": "Native functional and sanitizer/reference conformance; separate analytical disciplines retained as gates.",
+        "disposition": "native_functional_qualification_complete_extended_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "FrodoKEM"
+      }
     },
     {
       "id": "HQC",
@@ -851,7 +1121,7 @@
       "scope": "Implemented HQC-1/3/5 compact-key generic and parameter-qualified APIs; native functional, seeded regression, negative checks, reference and AVX2/PCLMUL configurations, sanitizer instrumentation.",
       "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
       "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
-      "publication_status": "native_functional_conformance_complete_extended_acceptance_held",
+      "publication_status": "published",
       "readme": "Common/Reports/HQCNativeQualification/README.md",
       "results": "Common/Reports/HQCNativeQualification/results.json",
       "test_index": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/README.md",
@@ -872,7 +1142,17 @@
           "workflow_run_id": 49961472169,
           "record": "Common/Reports/HQCNativeQualification/results.json"
         }
-      ]
+      ],
+      "originating_catalogue_disposition": "native_functional_conformance_complete_extended_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "18/18 native jobs; 432/432 indexed passing observations",
+        "analytical_evidence": "Native functional and sanitizer campaign, eight stable test records and verified artifact reconciliation.",
+        "disposition": "native_functional_qualification_complete_extended_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "HQC"
+      }
     },
     {
       "id": "SLH-DSA",
@@ -881,7 +1161,7 @@
       "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
       "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
       "assurance_commit": "05fa459bc58777ac3f7212fb7c73f097aed7ebcd",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "record_path_base": "Components/SLH-DSA/",
       "readme": "Components/SLH-DSA/README.md",
       "results": "Components/SLH-DSA/Results/results.json",
@@ -892,7 +1172,17 @@
       "applicability": "Components/SLH-DSA/Results/applicability.json",
       "analysis": "Components/SLH-DSA/Analysis/README.md",
       "dependencies": "Components/SLH-DSA/Results/dependency-map.json",
-      "integrity": "Components/SLH-DSA/SHA256SUMS"
+      "integrity": "Components/SLH-DSA/SHA256SUMS",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 jobs; 2,394 native cases",
+        "analytical_evidence": "Two verified CBMC and one verified BINSEC target; fixture, fuzz, static and timing evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "SLH-DSA"
+      }
     },
     {
       "id": "ECC-P",
@@ -901,7 +1191,7 @@
       "scope": "ECDH and ECDSA P-256, P-384, P-521",
       "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
       "assurance_commit": "b4ba88df0b212149768d5cada3d843fe79a83869",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/ECC-P/README.md",
       "results": "Components/ECC-P/Results/results.json",
       "test_index": "Components/ECC-P/Results/README.md",
@@ -913,7 +1203,17 @@
       "analysis": "Components/ECC-P/Analysis/README.md",
       "integrity": "Components/ECC-P/SHA256SUMS",
       "record_path_base": "Components/ECC-P/",
-      "shared_campaign": "QSA-10A/QSA-10B"
+      "shared_campaign": "QSA-10A/QSA-10B",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "1,674 native groups; 324 independent reference comparisons",
+        "analytical_evidence": "Shared 220 timing screens, 18 bounded SMT obligations and selected helper formal/binary evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "ECC-P"
+      }
     },
     {
       "id": "ECC-Edwards",
@@ -922,7 +1222,7 @@
       "scope": "X25519, X448, Ed25519 and Ed448",
       "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
       "assurance_commit": "b4ba88df0b212149768d5cada3d843fe79a83869",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/ECC-Edwards/README.md",
       "results": "Components/ECC-P/Results/results.json",
       "test_index": "Components/ECC-P/Results/README.md",
@@ -934,7 +1234,17 @@
       "analysis": "Components/ECC-P/Analysis/README.md",
       "integrity": "Components/ECC-Edwards/SHA256SUMS",
       "record_path_base": "Components/ECC-Edwards/",
-      "shared_campaign": "QSA-10A/QSA-10B"
+      "shared_campaign": "QSA-10A/QSA-10B",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "864 native groups; 144 independent reference comparisons",
+        "analytical_evidence": "Shared 220 timing screens, 18 bounded SMT obligations and selected helper formal/binary evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "ECC-Edwards"
+      }
     },
     {
       "id": "Encoding",
@@ -943,7 +1253,7 @@
       "scope": "Recorded codec and ASN.1 regression and bounded capacity",
       "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
       "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/Encoding/README.md",
       "results": "Components/Encoding/Results/results.json",
       "test_index": "Components/Encoding/Results/README.md",
@@ -955,7 +1265,17 @@
       "analysis": "Components/X509/Analysis/README.md",
       "integrity": "Components/Encoding/SHA256SUMS",
       "record_path_base": "Assurance/",
-      "shared_campaign": "QSA-11A/QSA-11B"
+      "shared_campaign": "QSA-11A/QSA-11B",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "70 original + 63 regression native encoding groups",
+        "analytical_evidence": "Reference, capacity contracts and selected bounded CBMC evidence.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "Encoding"
+      }
     },
     {
       "id": "X509",
@@ -964,7 +1284,7 @@
       "scope": "Selected certificate/key formats, validation policy and synthetic lifecycle; bounded erasure",
       "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
       "assurance_commit": "a084e46453ddfeaeb524c2a9e24bf767e6a9b9f0",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/X509/README.md",
       "results": "Components/X509/Results/results.json",
       "test_index": "Components/X509/Results/README.md",
@@ -976,7 +1296,17 @@
       "analysis": "Components/X509/Analysis/README.md",
       "integrity": "Components/X509/SHA256SUMS",
       "record_path_base": "Assurance/",
-      "shared_campaign": "QSA-11A/QSA-11B"
+      "shared_campaign": "QSA-11A/QSA-11B",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "90 original + 80 regression native X.509 groups",
+        "analytical_evidence": "Selected bounded erasure/lifecycle and reference evidence; shared 10,118 successful CBMC property outcomes.",
+        "disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "X509"
+      }
     },
     {
       "id": "TLS13",
@@ -985,7 +1315,7 @@
       "scope": "TLS 1.3 native implementation, executed regression and selected positive local OpenSSL interoperability profiles",
       "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
       "assurance_commit": "9ebc79dc2c91ca54581445148e1383d88d6ece7f",
-      "publication_status": "scoped_evidence_integrated_final_acceptance_held",
+      "publication_status": "published",
       "readme": "Components/TLS13/README.md",
       "results": "Components/TLS13/Results/results.json",
       "test_index": "Components/TLS13/Results/README.md",
@@ -996,7 +1326,17 @@
       "dependencies": "Components/TLS13/Results/dependency-map.json",
       "analysis": "Components/TLS13/Analysis/README.md",
       "integrity": "Components/TLS13/SHA256SUMS",
-      "record_path_base": "Assurance/"
+      "record_path_base": "Assurance/",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "current_qualification_status": {
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "1,847/1,847 functional and interoperability case executions",
+        "analytical_evidence": "Native, independent OpenSSL interoperability, sanitizer, TSan and diagnostic evidence.",
+        "disposition": "scoped_execution_evidence_accepted_for_publication",
+        "broader_release_acceptance": "extended_technical_acceptance_held",
+        "record": "qualification-status.json",
+        "subject_id": "TLS13"
+      }
     }
   ],
   "families": [
@@ -3572,5 +3912,34 @@
     "hqc_evidence_revision": "cc9098c405bce8a699d3e0ad8a911882e0971c5f",
     "source_revision_role": "Original registered source identities retained; supplemental campaign revisions listed separately.",
     "integrity_review": "integrity-review.json"
+  },
+  "originating_publication_status": "review_package",
+  "status_review_date": "2026-12-22",
+  "qualification_status_register": "qualification-status.json",
+  "status_reconciliation_report": "Common/Reports/StatusReconciliation/README.md",
+  "source_continuity": {
+    "reviewed_source_inventory_revision": "699e92112e61913847b187f45c3689c5851b5c40",
+    "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+    "registered_production_translation_units": 181,
+    "verified_source_units": 181,
+    "qualification_source_identities_reconciled": 158,
+    "comparison_files": 109,
+    "changed_files_outside_assurance": [
+      "README.md"
+    ],
+    "production_or_build_file_changes": 0,
+    "comparison_method": "GitHub commit comparison between the implementation source-review baseline and the reconciliation checkout; complete returned file list changed only Assurance/ and README.md.",
+    "scope": "Source continuity to the reviewed baseline; does not extend qualification to untested configurations or supply additional claim-specific dependency acceptance.",
+    "review_record": "Common/Reports/ImplementationReview/source-review-register.json"
+  },
+  "lifecycle_status_reconciliation": {
+    "review_id": "QSA-PUB-FINAL",
+    "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+    "status": "current_publication_and_component_evidence_states_reconciled",
+    "subjects": 34,
+    "record": "qualification-status.json",
+    "report": "Common/Reports/StatusReconciliation/README.md",
+    "evidence_lifecycle": "Common/Reports/StatusReconciliation/aes-archive-retention.json",
+    "design_reconciliation": "Common/Reports/StatusReconciliation/design-paper-reconciliation.json"
   }
 }

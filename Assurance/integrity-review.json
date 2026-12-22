@@ -145,16 +145,10 @@
   ],
   "scope": "Byte integrity and record reconciliation; no new cryptographic execution.",
   "open_items": [
-    "Six original core CBMC targets have retained CI transcript results but no recovered per-target solver artifact. The corrected CTR result has its original artifact.",
-    "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
-    "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding.",
-    "Publication approval.",
-    "RCS: broader cryptanalytic/aggregate bounds, real online chained-authentication reduction and admitted transcript grammar, complete interprocedural machine-code semantic assessment and final author/design acceptance remain open; conservative individual-trail bounds and expanded binary findings are integrated in the extended analytical review.",
-    "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately.",
-    "CSX: profile-specific quantitative ARX cryptanalytic margins and keyed feed-forward PRF advantage, real chained-state authentication security reduction, and complete interprocedural machine-code semantic assessment remain held.",
-    "QSA-02: full transitive binary semantics, selected coverage gaps, unexecuted platform/concurrency targets and QSA-13A inheritance held.",
-    "QSA-06: upstream utilities/threading/networking acceptance and physical ETR qualification remain conditional.",
-    "QSA-16/05B/05C: full semantic and design review and shared dependency acceptance remain open; scoped execution evidence retained."
+    "Permanent retention of the 25 original AES ZIP archives; all 25 Actions artifact metadata records match the registered digest and size.",
+    "Broader current component technical acceptance, analytical/model scope and matching dependency conditions as specified in qualification-status.json and component assessments.",
+    "RCS and CSX construction-specific analytical obligations retained in the reviewed formal research and extended assessment records.",
+    "Library-wide release-level engineering acceptance as tracked in the release qualification register."
   ],
   "publication_relative_links_verified": 4490,
   "indexed_test_ids": 411,
@@ -194,13 +188,31 @@
   "legacy_delivery": {
     "source_commit": "1a84e4d21b39bca680b08a7ce67c4ed185c7426b",
     "original_manifest": "https://github.com/QRCS-CORP/QSC/blob/1a84e4d21b39bca680b08a7ce67c4ed185c7426b/Assurance/SHA256SUMS",
-    "missing_paths": 232,
-    "groups": {
-      "Components/AES": 25,
-      "Components/Keccak": 207
-    },
     "expected_hash_manifest": "legacy-primary-delivery.SHA256SUMS",
-    "disposition": "Pre-existing missing delivery paths are kept with their expected SHA-256 values separately; repository manifest covers present files only."
+    "historical_preintegration_delivery": {
+      "source_commit": "1a84e4d21b39bca680b08a7ce67c4ed185c7426b",
+      "original_manifest": "https://github.com/QRCS-CORP/QSC/blob/1a84e4d21b39bca680b08a7ce67c4ed185c7426b/Assurance/SHA256SUMS",
+      "missing_paths": 232,
+      "groups": {
+        "Components/AES": 25,
+        "Components/Keccak": 207
+      },
+      "expected_hash_manifest": "legacy-primary-delivery.SHA256SUMS",
+      "disposition": "Pre-existing missing delivery paths are kept with their expected SHA-256 values separately; repository manifest covers present files only."
+    },
+    "current_repository_manifest_reconciliation": {
+      "initial_unintegrated_paths": 232,
+      "restored_keccak_paths_with_matching_expected_hashes": 207,
+      "not_present_original_aes_zip_paths": 25,
+      "differing_restored_path_hashes": 0
+    },
+    "original_aes_archive_availability": {
+      "hosted_archives_available_at_review": 25,
+      "github_metadata_digest_and_size_matches": 25,
+      "durable_release_retention_pending": 25,
+      "record": "Common/Reports/StatusReconciliation/aes-archive-retention.json"
+    },
+    "disposition": "207 Keccak paths restored. Original AES ZIPs identified and currently retrievable; durable release retention is separately tracked."
   },
   "publication_relative_links_verification_scope": "Prior value records the 2026-12-10 delivery validation, not the new repository checkout. RCS local primary paths were reconciled and all 45 stable IDs mapped to their records. CSX component manifest paths and all 30 test IDs reconciled at integration; the earlier global link count is historical.",
   "csx": {
@@ -762,5 +774,79 @@
       "hosted_named_groups_passed": 2419,
       "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
     }
+  },
+  "historical_open_items": {
+    "source_record_revision": "4b053af24fd9ca130bfd23b4caa721748767158b",
+    "scope": "Historical register entries at originating review stages; not a current open-item list.",
+    "entries": [
+      "Six original core CBMC targets have retained CI transcript results but no recovered per-target solver artifact. The corrected CTR result has its original artifact.",
+      "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
+      "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding.",
+      "Publication approval.",
+      "RCS: broader cryptanalytic/aggregate bounds, real online chained-authentication reduction and admitted transcript grammar, complete interprocedural machine-code semantic assessment and final author/design acceptance remain open; conservative individual-trail bounds and expanded binary findings are integrated in the extended analytical review.",
+      "Legacy AES/Keccak: 232 primary-delivery paths absent from the pre-integration master checkout; expected hashes preserved separately.",
+      "CSX: profile-specific quantitative ARX cryptanalytic margins and keyed feed-forward PRF advantage, real chained-state authentication security reduction, and complete interprocedural machine-code semantic assessment remain held.",
+      "QSA-02: full transitive binary semantics, selected coverage gaps, unexecuted platform/concurrency targets and QSA-13A inheritance held.",
+      "QSA-06: upstream utilities/threading/networking acceptance and physical ETR qualification remain conditional.",
+      "QSA-16/05B/05C: full semantic and design review and shared dependency acceptance remain open; scoped execution evidence retained."
+    ]
+  },
+  "historical_finding_dispositions": [
+    {
+      "id": "AES-HISTORICAL-CBMC",
+      "classification": "historical_original_artifact_recovery_limit",
+      "current_disposition": "Current production-target solver evidence exists: seven core and one alternate HBA target; original six per-target artifacts not represented as recovered.",
+      "current_record": "Components/AES/Results/current-qualification.json",
+      "historical_result": "Components/AES/Results/results.json"
+    },
+    {
+      "id": "AES-HISTORICAL-STATIC",
+      "classification": "superseded_diagnostic",
+      "current_disposition": "Zero diagnostics in the recorded current core and extended GCC analyzer executions.",
+      "current_record": "Components/AES/Results/current-qualification.json"
+    },
+    {
+      "id": "LEGACY-232",
+      "classification": "historical_preintegration_path_count",
+      "current_disposition": "207 Keccak manifest paths restored with matching digests; remaining 25 original AES ZIPs available via hosted artifacts with matching metadata, pending permanent retention.",
+      "current_record": "Common/Reports/StatusReconciliation/aes-archive-retention.json"
+    },
+    {
+      "id": "PUBLICATION-APPROVAL",
+      "classification": "historical_review_disposition",
+      "current_disposition": "Published component catalogue and evidence registers; broader technical release acceptance remains a separate engineering decision.",
+      "current_record": "qualification-status.json"
+    },
+    {
+      "id": "CURRENT-SOURCE-IDENTITY",
+      "classification": "source_continuity_reconciled",
+      "current_disposition": "181 production translation units verified at review baseline, 158 qualification source identities reconciled; no production or build file changed between that baseline and reviewed checkout.",
+      "current_record": "Common/Reports/ImplementationReview/source-review-register.json"
+    }
+  ],
+  "current_qualification_status_register": "qualification-status.json",
+  "status_lifecycle_reconciliation": {
+    "review_id": "QSA-PUB-FINAL",
+    "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+    "record": "qualification-status.json",
+    "report": "Common/Reports/StatusReconciliation/README.md",
+    "source_continuity": {
+      "reviewed_source_inventory_revision": "699e92112e61913847b187f45c3689c5851b5c40",
+      "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+      "registered_production_translation_units": 181,
+      "verified_source_units": 181,
+      "qualification_source_identities_reconciled": 158,
+      "comparison_files": 109,
+      "changed_files_outside_assurance": [
+        "README.md"
+      ],
+      "production_or_build_file_changes": 0,
+      "comparison_method": "GitHub commit comparison between the implementation source-review baseline and the reconciliation checkout; complete returned file list changed only Assurance/ and README.md.",
+      "scope": "Source continuity to the reviewed baseline; does not extend qualification to untested configurations or supply additional claim-specific dependency acceptance.",
+      "review_record": "Common/Reports/ImplementationReview/source-review-register.json"
+    },
+    "archive_retention": "Common/Reports/StatusReconciliation/aes-archive-retention.json",
+    "design_reconciliation": "Common/Reports/StatusReconciliation/design-paper-reconciliation.json",
+    "execution": "Metadata, source identity, paper identity and manifest reconciliation; no new cryptographic executions."
   }
 }

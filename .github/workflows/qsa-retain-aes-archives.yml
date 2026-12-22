@@ -1,0 +1,35 @@
+name: QSA retain historical AES archives
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: qsa-retain-historical-aes
+  cancel-in-progress: false
+
+jobs:
+  retain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Retrieve the revision-pinned retention register and runner
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/qsc-retention-runner"
+          for name in aes-archive-retention.json retain-aes-archives.py; do
+            gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/${GITHUB_REPOSITORY}/contents/Assurance/Common/Reports/StatusReconciliation/${name}?ref=${GITHUB_SHA}" \
+              > "${RUNNER_TEMP}/qsc-retention-runner/${name}"
+          done
+      - name: Verify register
+        run: python3 "${RUNNER_TEMP}/qsc-retention-runner/retain-aes-archives.py" --check-register
+      - name: Retain and verify original archive release assets
+        run: |
+          python3 "${RUNNER_TEMP}/qsc-retention-runner/retain-aes-archives.py" \
+            --directory "${RUNNER_TEMP}/qsc-aes-retention" --publish

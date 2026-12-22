@@ -989,5 +989,31 @@
     "CI completion, recorded functional outcomes, statistical nondetection and bounded solver results retain distinct meanings.",
     "Complete semantic and design review, dependency acceptance and additional unevaluated scopes are not promoted by this integration.",
     "SCB and QMAC preflight archives lack an original internal checksum manifest. Their GitHub archive digests were verified and member hashes computed at retention."
-  ]
+  ],
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "ChaCha",
+      "Poly1305"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "ChaCha",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 intended jobs; 312 shared named groups",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      },
+      {
+        "subject_id": "Poly1305",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 shared jobs; 78 standalone group executions",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
+  }
 }

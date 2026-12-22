@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "component": "RCS",
-  "publication_status": "held",
+  "publication_status": "published_evidence_record",
   "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
   "metrics": {
     "implementation_profiles": 26,
@@ -281,5 +281,24 @@
   ],
   "artifact_register": "artifacts.json",
   "supplemental_register": "supplemental-artifacts.json",
-  "coverage": "coverage.json"
+  "coverage": "coverage.json",
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "RCS"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "RCS",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "26 compiler/backend/round profiles; 260 named groups; 200,000 fuzz executions",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ],
+    "originating_publication_status": "held"
+  }
 }

@@ -5526,5 +5526,7 @@
       "review_status": "scoped_execution_reviewed",
       "originating_claim_register": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/claims.json"
     }
-  ]
+  ],
+  "current_qualification_status_register": "qualification-status.json",
+  "claim_status_scope": "Claim-level originating evidence and review dispositions. Current component publication, execution and technical acceptance states are separately registered by subject."
 }

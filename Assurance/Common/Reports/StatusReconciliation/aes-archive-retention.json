@@ -1,0 +1,804 @@
+{
+  "schema_version": "1.0",
+  "review_id": "QSA-PUB-FINAL",
+  "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+  "reconciliation_date": "2026-12-22",
+  "repository": "QRCS-CORP/QSC",
+  "path_base": "Assurance/",
+  "historical_delivery": {
+    "initial_unintegrated_paths": 232,
+    "keccak_restored_matching_manifest_paths": 207,
+    "remaining_original_aes_zip_paths": 25,
+    "legacy_manifest": "legacy-primary-delivery.SHA256SUMS",
+    "repository_manifest": "SHA256SUMS"
+  },
+  "original_aes_archives": {
+    "count": 25,
+    "total_bytes": 346567197,
+    "github_metadata_digest_and_size_matches": 25,
+    "legacy_manifest_digest_matches": 25,
+    "currently_available_in_actions": 25,
+    "expiration_earliest": "2027-03-10T01:59:13Z",
+    "original_archive_bytes_reverified_in_this_review": 0,
+    "permanent_release_asset_count_verified": 0,
+    "retention_state": "source_pinned_extracted_evidence_and_currently_available_hosted_archives_original_zip_release_retention_pending",
+    "artifact_register": "Components/AES/Results/artifacts.json",
+    "archives": [
+      {
+        "artifact_id": 16361454165,
+        "workflow_run_id": 48461717546,
+        "sha256": "3b4d804c32b214b47b59b20a15cb92ee813a81fea8cd484d4c9438d59dccdf7e",
+        "bytes": 2123494,
+        "legacy_archive_path": "Components/AES/Results/Archives/16361454165.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T03:06:03Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48461717546/artifacts/16361454165"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16361454165",
+          "registered_member_count": 119,
+          "repository_manifest_exact_digest_matches": 65,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 54,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16361454165/qsa-aes-analysis/results.json",
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16361454165/qsa-aes-functional/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16356908740,
+        "workflow_run_id": 48452823671,
+        "sha256": "6d959f0ccc96c4d7fcacf7f2fec671127881e15dbf70f9c655ff80a50a225d15",
+        "bytes": 2055536,
+        "legacy_archive_path": "Components/AES/Results/Archives/16356908740.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T01:59:13Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48452823671/artifacts/16356908740"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16356908740",
+          "registered_member_count": 73,
+          "repository_manifest_exact_digest_matches": 72,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 1,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16356908740/qsa-binsec/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16356253432,
+        "workflow_run_id": 48452823546,
+        "sha256": "866ea5196c0d6260ab8abdd96b733d8f9cd699db289b50a93e8fe64040660ebb",
+        "bytes": 15167337,
+        "legacy_archive_path": "Components/AES/Results/Archives/16356253432.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T01:59:13Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48452823546/artifacts/16356253432"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16356253432",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16356253432/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16359959791,
+        "workflow_run_id": 48461717451,
+        "sha256": "175c96e0d949803aa224f2acc081de8d6658dc30851afc7632bf700457dfbfe5",
+        "bytes": 807043,
+        "legacy_archive_path": "Components/AES/Results/Archives/16359959791.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T03:06:03Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48461717451/artifacts/16359959791"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16359959791",
+          "registered_member_count": 20,
+          "repository_manifest_exact_digest_matches": 20,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 0,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16359959791/qsa-cbmc/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16471050587,
+        "workflow_run_id": 48677226796,
+        "sha256": "4db4878d441c0228681633bfb194417cadfea5b7f1f681a096bbdeb1fa349eaa",
+        "bytes": 871849,
+        "legacy_archive_path": "Components/AES/Results/Archives/16471050587.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16471050587"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16471050587",
+          "registered_member_count": 31,
+          "repository_manifest_exact_digest_matches": 31,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 0,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16471050587/qsa-cbmc/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470930716,
+        "workflow_run_id": 48677226796,
+        "sha256": "f32b17ef4600ab2b11851c19a5d3428b385c087d26aa1496b119e873eb145987",
+        "bytes": 23376922,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470930716.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470930716"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470930716",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470930716/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470905794,
+        "workflow_run_id": 48677226796,
+        "sha256": "e92657c9e5c963048e11e2b87aa4eeba80372cc4e4efaa0c29f8bc96a60b9788",
+        "bytes": 26262370,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470905794.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470905794"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470905794",
+          "registered_member_count": 199,
+          "repository_manifest_exact_digest_matches": 22,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 177,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470905794/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470705615,
+        "workflow_run_id": 48677226796,
+        "sha256": "b10855587b5ee8ce9479629a7787f3d43bc5be25609becca24d618817752786a",
+        "bytes": 4648105,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470705615.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470705615"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470705615",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470705615/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470605681,
+        "workflow_run_id": 48677226796,
+        "sha256": "466d553557d547969a1c9640df252a187947f4f080969ef600abc400141a8841",
+        "bytes": 24146961,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470605681.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470605681"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470605681",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470605681/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470532694,
+        "workflow_run_id": 48677226796,
+        "sha256": "a134e04d5844e0e4fd3805c8871ce033868259baa73204bb97fbbb2329e398ae",
+        "bytes": 24333122,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470532694.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470532694"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470532694",
+          "registered_member_count": 82,
+          "repository_manifest_exact_digest_matches": 28,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 54,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470532694/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470532452,
+        "workflow_run_id": 48677226796,
+        "sha256": "2d574cbb62e9ec001e997b85f10d43c475612dad870cb66365dc5982831e388b",
+        "bytes": 24417050,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470532452.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470532452"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470532452",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470532452/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470517414,
+        "workflow_run_id": 48677226796,
+        "sha256": "d568fd6374cbe3db370a06249ab5d9bafcf2569c4c5bdf0f3897b921e0bdd9fc",
+        "bytes": 9204033,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470517414.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470517414"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470517414",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470517414/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470495903,
+        "workflow_run_id": 48677226796,
+        "sha256": "9183d67f7b05eb71769deaeea25f250567a84000616037b39a08f27b529005ca",
+        "bytes": 27357772,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470495903.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470495903"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470495903",
+          "registered_member_count": 60,
+          "repository_manifest_exact_digest_matches": 1,
+          "normalized_text_members": 15,
+          "archive_members_not_listed_in_repository_manifest": 44,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470495903/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470417786,
+        "workflow_run_id": 48677226796,
+        "sha256": "42082993ffa55b4728448c0ded6ea849491c39836afff5db299807f90d95b058",
+        "bytes": 23849108,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470417786.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470417786"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470417786",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470417786/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470412725,
+        "workflow_run_id": 48677226796,
+        "sha256": "9dfb6b45c78ab383d5da94153ab913027684b99896c2595a857f5bcbee08568b",
+        "bytes": 24322950,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470412725.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470412725"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470412725",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470412725/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470269261,
+        "workflow_run_id": 48677226796,
+        "sha256": "897f17ebebcca16ee21ef78ee546902762b5a8f46fd23608a406b0b9637c0d23",
+        "bytes": 1941482,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470269261.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470269261"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470269261",
+          "registered_member_count": 43,
+          "repository_manifest_exact_digest_matches": 42,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 1,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470269261/qsa-binsec/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470207995,
+        "workflow_run_id": 48677226796,
+        "sha256": "103b0096d93446c221a0aeca3928ab5d7815db60e65626975c5ab97499d3c902",
+        "bytes": 24097652,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470207995.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470207995"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470207995",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470207995/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470097979,
+        "workflow_run_id": 48677226796,
+        "sha256": "1b6287b1fd28dfb82c4149f75890b5ab524c2daf9ace08972cff1938229dba1a",
+        "bytes": 10249686,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470097979.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470097979"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470097979",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470097979/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16470058059,
+        "workflow_run_id": 48677226796,
+        "sha256": "12075fd5b52a59c44b580146214d199ee99dc59027b3092f9d061efa420ebf83",
+        "bytes": 23539904,
+        "legacy_archive_path": "Components/AES/Results/Archives/16470058059.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16470058059"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470058059",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16470058059/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16469722621,
+        "workflow_run_id": 48677226796,
+        "sha256": "5e9d64d6202a4a0bc8f65dd822e9817e89de44be2a350e47a6b8187829edf831",
+        "bytes": 8761895,
+        "legacy_archive_path": "Components/AES/Results/Archives/16469722621.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16469722621"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469722621",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469722621/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16469638097,
+        "workflow_run_id": 48677226796,
+        "sha256": "3df5f9a8af84e5c553b83e6040091db8034ffcf4f9336220ae3573f5b90dd382",
+        "bytes": 1741459,
+        "legacy_archive_path": "Components/AES/Results/Archives/16469638097.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16469638097"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469638097",
+          "registered_member_count": 16,
+          "repository_manifest_exact_digest_matches": 12,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 4,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469638097/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16469508535,
+        "workflow_run_id": 48677226796,
+        "sha256": "aeb85566e635da5be6c813d5d30f5cbc60a5fe2d83d562c503ed84410ac9297d",
+        "bytes": 8601905,
+        "legacy_archive_path": "Components/AES/Results/Archives/16469508535.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16469508535"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469508535",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469508535/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16469279471,
+        "workflow_run_id": 48677226796,
+        "sha256": "9fd514b41dd24a51daf652b9eebdeb234dab7d77f1733ba74ab476d4a900a0e8",
+        "bytes": 1820515,
+        "legacy_archive_path": "Components/AES/Results/Archives/16469279471.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16469279471"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469279471",
+          "registered_member_count": 16,
+          "repository_manifest_exact_digest_matches": 12,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 4,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469279471/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16469253759,
+        "workflow_run_id": 48677226796,
+        "sha256": "35ba36e7bf459f0bf092420ce388fd6ee58e6356df116341202714626fa0e198",
+        "bytes": 8688025,
+        "legacy_archive_path": "Components/AES/Results/Archives/16469253759.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16469253759"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469253759",
+          "registered_member_count": 30,
+          "repository_manifest_exact_digest_matches": 19,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 11,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16469253759/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      },
+      {
+        "artifact_id": 16468489045,
+        "workflow_run_id": 48677226796,
+        "sha256": "fb057d10e632f8d204f161b798798de3554bd4d43a269a26c7eaa6327ad3aed3",
+        "bytes": 24181022,
+        "legacy_archive_path": "Components/AES/Results/Archives/16468489045.zip",
+        "legacy_manifest_digest_match": true,
+        "hosted_artifact_metadata": {
+          "available": true,
+          "sha256_match": true,
+          "size_match": true,
+          "expires_at": "2027-03-10T23:57:44Z",
+          "url": "https://github.com/QRCS-CORP/QSC/actions/runs/48677226796/artifacts/16468489045"
+        },
+        "retained_repository_evidence": {
+          "tree": "https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16468489045",
+          "registered_member_count": 48,
+          "repository_manifest_exact_digest_matches": 18,
+          "normalized_text_members": 0,
+          "archive_members_not_listed_in_repository_manifest": 30,
+          "result_records": [
+            "https://github.com/QRCS-CORP/QSC/blob/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance/Components/AES/Results/Primary/16468489045/results.json"
+          ]
+        },
+        "durable_original_zip_status": "publication_as_release_asset_required"
+      }
+    ]
+  },
+  "extracted_members": {
+    "registered": 1253,
+    "exact_digest_matches_between_archive_and_repository_manifests": 582,
+    "verified_windows_text_line_ending_normalizations": 15,
+    "not_listed_in_repository_manifest": 656,
+    "unexplained_manifest_digest_differences": 0,
+    "normalization_evidence": {
+      "artifact_id": 16470495903,
+      "method": "Retrieved each of the fifteen repository files as bytes, compared against repository SHA-256, then reconstructed CRLF line endings and compared against the original archive member SHA-256. Each of the fifteen reconstructions matched. Original archive digests remain unchanged.",
+      "members": [
+        {
+          "path": "SHA256SUMS",
+          "archive_digest": "83288c0b08e3c868f0b50434e99add7ea1b2d78bec0a954858efff99d212d8a0",
+          "repository_digest": "51e33b3dcb29a094e38995c07498ef552b841c78504d84f4dc15f5f64e13f0e2",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "compiler-version.log",
+          "archive_digest": "4c2953daf52392ef002206136f9c6e64fd77adcfdb745a980a305f1e470e5840",
+          "repository_digest": "ce47efa36c12eb4ebdde5420e0141f111604ad69a4ea7688f7a79467e6c88313",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "hkdf/reference.log",
+          "archive_digest": "f6c6d870855cfe3f54cea865dd0eac09ce7764d2de125dfa4a152c2dbee94a54",
+          "repository_digest": "9a61e6183a32db855a2b6d0697ff823037a533ed43ddd344ef59f43b639ccc0d",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "hkdf/release-build.log",
+          "archive_digest": "50d4aa92160b1ed45d2178415215206ba3a09eea36e023ea42192f7dfb2ba9ba",
+          "repository_digest": "2723b7048511194b18d032f84aa630a8ccf96bbdc059e585b5cb15632c019849",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "hkdf/release-disassembly.log",
+          "archive_digest": "94072222dc61e715e5c724c94e281fbc4d11c53faa13c74068fa31e14d792c1d",
+          "repository_digest": "9ba1603bed6ffb854dc5f21e55d3af0be3689b8ce38dfbcca5f48d7c7892eed3",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "hkdf/release-run.log",
+          "archive_digest": "61854cf390479c5769af8895bffe56b6271251985133335fd79a7b51e41e4330",
+          "repository_digest": "888ae4b262ad3c256e041fd32fcb93ed970651ccfccd426a70c5ec5d78b9c121",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "hkdf/sanitizer-build.log",
+          "archive_digest": "50d4aa92160b1ed45d2178415215206ba3a09eea36e023ea42192f7dfb2ba9ba",
+          "repository_digest": "2723b7048511194b18d032f84aa630a8ccf96bbdc059e585b5cb15632c019849",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "hkdf/sanitizer-run.log",
+          "archive_digest": "61854cf390479c5769af8895bffe56b6271251985133335fd79a7b51e41e4330",
+          "repository_digest": "888ae4b262ad3c256e041fd32fcb93ed970651ccfccd426a70c5ec5d78b9c121",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "kmac/reference.log",
+          "archive_digest": "fe84a7de7523a26ddd077cb10f5402136aaf3cad6402dc5676483a6a615a36c1",
+          "repository_digest": "68d7587679be608769aec0751b0f6f142040a11bad1a4fc0ab90198a04fbadd6",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "kmac/release-build.log",
+          "archive_digest": "685094872273f1b0ece3add6643aac0e26e97c235464467c669dfac3a93efb26",
+          "repository_digest": "2940c88a87165455b0584c14c107af97c9ceb249b867a9b5435d0cf471120fad",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "kmac/release-disassembly.log",
+          "archive_digest": "a1ba2754a35274f56077e3b895ce2a6d77b70dfc12ce4f025cfaad5f5f860518",
+          "repository_digest": "e9626997e332f762bfdcaf66c2d00200f71ec56f806ad9e08ddbb2b47baa8160",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "kmac/release-run.log",
+          "archive_digest": "f1950321247f249a845330eea873d022c81b0ce1f95532cc16fb5333bd660a68",
+          "repository_digest": "484bc6973731b8a04b7c76408f4c2dbcaeb7f60b7f47febe0b1b4c4fa271f2e5",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "kmac/sanitizer-build.log",
+          "archive_digest": "685094872273f1b0ece3add6643aac0e26e97c235464467c669dfac3a93efb26",
+          "repository_digest": "2940c88a87165455b0584c14c107af97c9ceb249b867a9b5435d0cf471120fad",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "kmac/sanitizer-run.log",
+          "archive_digest": "f1950321247f249a845330eea873d022c81b0ce1f95532cc16fb5333bd660a68",
+          "repository_digest": "484bc6973731b8a04b7c76408f4c2dbcaeb7f60b7f47febe0b1b4c4fa271f2e5",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        },
+        {
+          "path": "results.json",
+          "archive_digest": "d41affeab4864d1641213e39f71c44c1073fc4faff5a345420979d6d8e10427e",
+          "repository_digest": "4369f812021b439788fdaff5b8da7b541f7e9e9b2cec76b8d52b3ecd8db0493c",
+          "manifest_digest_match": true,
+          "crlf_reconstruction_match": true
+        }
+      ]
+    }
+  },
+  "retention_procedure": {
+    "script": "Common/Reports/StatusReconciliation/retain-aes-archives.py",
+    "expected_asset_tag": "qsc-aes-historical-evidence-2026-12",
+    "state": "awaiting_authenticated_release_asset_publication",
+    "note": "The repository and Actions URLs identify the evidence today. The Actions service expires archives; only a subsequently verified release asset or other controlled permanent retention can establish durable original ZIP availability."
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "schema_version": "1.0",
+  "repository": "QRCS-CORP/QSC",
+  "review_id": "QSA-PUB-FINAL",
+  "reconciliation_date": "2026-12-22",
+  "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+  "path_base": "Assurance/",
+  "publication_state": "published_evidence_catalogue",
+  "subject_count": 34,
+  "qualification_semantics": {
+    "publication_state": "Availability of the component evidence record, independent of technical acceptance.",
+    "execution_state": "Completion of the registered executed campaign scope; unsupported or nonapplicable profiles remain classified in the originating records.",
+    "qualification_disposition": "Current scoped engineering acceptance based on the published component record; broader technical acceptance is a separate field.",
+    "additional_technical_scope": "Specific recorded analytical, applicability or dependency activities beyond accepted execution. This is not an assertion that an implementation failed.",
+    "historical_records": "Original source/configuration, individual outcomes, claim statements and acceptance dispositions remain authoritative for their recorded execution/review scope."
+  },
+  "source_continuity": {
+    "reviewed_source_inventory_revision": "699e92112e61913847b187f45c3689c5851b5c40",
+    "reviewed_checkout": "4b053af24fd9ca130bfd23b4caa721748767158b",
+    "registered_production_translation_units": 181,
+    "verified_source_units": 181,
+    "qualification_source_identities_reconciled": 158,
+    "comparison_files": 109,
+    "changed_files_outside_assurance": [
+      "README.md"
+    ],
+    "production_or_build_file_changes": 0,
+    "comparison_method": "GitHub commit comparison between the implementation source-review baseline and the reconciliation checkout; complete returned file list changed only Assurance/ and README.md.",
+    "scope": "Source continuity to the reviewed baseline; does not extend qualification to untested configurations or supply additional claim-specific dependency acceptance.",
+    "review_record": "Common/Reports/ImplementationReview/source-review-register.json"
+  },
+  "counts": {
+    "indexed_subjects": 34,
+    "stable_test_ids": 1247,
+    "registered_claims": 291,
+    "registered_applicability_entries": 308,
+    "registered_dependency_relationships": 92,
+    "coverage_reference_review_subjects": 33,
+    "design_protocol_review_claims": 289,
+    "design_protocol_review_dependency_relationships": 88
+  },
+  "subjects": [
+    {
+      "subject_id": "AES",
+      "campaign": "QSA-03",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "26/26 jobs; 764/764 named groups; 58/58 timing targets below threshold",
+      "analytical_evidence": "Eight distinct CBMC and eight distinct BINSEC production targets verified; zero current analyzer diagnostics.",
+      "qualification_disposition": "automated_qualification_accepted_within_recorded_scope",
+      "acceptance_scope": "Current automated qualification accepted for recorded execution scope.",
+      "additional_technical_scope": "Broader semantic machine-code review and configuration-matched dependency acceptance remain tracked; historical ZIP preservation is a separate evidence-retention activity.",
+      "broader_release_acceptance": "broader_analytical_acceptance_separate",
+      "scope": "AES-128/256 ECB, CBC block/padded, CTR-BE/LE, GCM; HBA-256 KMAC and HKDF/HMAC-SHA256; PKCS#7; scalar, AES-NI, VAES-256/512 and ARM AES.",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "Components/AES/Results/results.json",
+      "assessment": "Components/AES/Analysis/README.md",
+      "component_report": "Components/AES/README.md",
+      "claim_register": "Components/AES/Results/claims.json",
+      "applicability_register": "Components/AES/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 55
+      },
+      "root_applicability_status_counts": {
+        "recorded": 9,
+        "not_evaluated_in_this_campaign": 2
+      },
+      "qualification_revisions": [
+        {
+          "role": "historical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "record": "Components/AES/Results/results.json"
+        },
+        {
+          "role": "current_automated_qualification",
+          "source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+          "assurance_commit": "1a46e3ef649212280127b6856efc821c581a1b43",
+          "record": "Components/AES/Results/current-qualification.json"
+        }
+      ],
+      "current_execution_register": "Components/AES/Results/current-qualification.json",
+      "historical_archive_availability": "Common/Reports/StatusReconciliation/aes-archive-retention.json"
+    },
+    {
+      "subject_id": "SHA3",
+      "campaign": "QSA-01; Keccak family qualification",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "492/492 hosted groups; 18 shared profiles",
+      "analytical_evidence": "Four scalar timing targets, four CBMC targets and two BINSEC targets; selected compiled lifecycle inspection.",
+      "qualification_disposition": "accepted_within_qualified_scope",
+      "acceptance_scope": "Qualified construction and platform scope accepted.",
+      "additional_technical_scope": "Native timing, dedicated fuzzing, exhaustive branch-path feasibility, wider formal and semantic properties beyond the accepted scope.",
+      "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+      "scope": "24-round compact and unrolled Keccak-f[1600], SHA3-256/512, QSC SHA3-128 extension",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "Components/SHA3/Results/results.json",
+      "assessment": "Components/SHA3/Analysis/README.md",
+      "component_report": "Components/SHA3/README.md",
+      "claim_register": "Components/SHA3/Results/claims.json",
+      "applicability_register": "Components/SHA3/Results/applicability.json",
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 25,
+        "accepted_within_qualified_scope": 1
+      },
+      "root_applicability_status_counts": {
+        "recorded": 8,
+        "not_evaluated_in_this_campaign": 3
+      },
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ],
+      "shared_platform_record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+    },
+    {
+      "subject_id": "SHAKE",
+      "campaign": "QSA-01; Keccak family qualification",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "738/738 hosted groups; 18 shared profiles",
+      "analytical_evidence": "Seven scalar timing, seven CBMC and seven BINSEC targets; selected compiled lifecycle inspection.",
+      "qualification_disposition": "accepted_within_qualified_scope",
+      "acceptance_scope": "Qualified construction and platform scope accepted.",
+      "additional_technical_scope": "Native timing, dedicated fuzzing, exhaustive branch-path feasibility, wider formal and semantic properties beyond the accepted scope.",
+      "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+      "scope": "SHAKE128/256, QSC SHAKE512 extension; one-shot, block, incremental and scalar x4/x8",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "Components/SHAKE/Results/results.json",
+      "assessment": "Components/SHAKE/Analysis/README.md",
+      "component_report": "Components/SHAKE/README.md",
+      "claim_register": "Components/SHAKE/Results/claims.json",
+      "applicability_register": "Components/SHAKE/Results/applicability.json",
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 41,
+        "accepted_within_qualified_scope": 1
+      },
+      "root_applicability_status_counts": {
+        "recorded": 7,
+        "not_evaluated_in_this_campaign": 4
+      },
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ],
+      "shared_platform_record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+    },
+    {
+      "subject_id": "CSHAKE",
+      "campaign": "QSA-01; Keccak family qualification",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "369/369 hosted groups; 18 shared profiles",
+      "analytical_evidence": "Six scalar timing, six CBMC and six BINSEC targets; selected compiled lifecycle inspection.",
+      "qualification_disposition": "accepted_within_qualified_scope",
+      "acceptance_scope": "Qualified construction and platform scope accepted.",
+      "additional_technical_scope": "Native timing, dedicated fuzzing, exhaustive branch-path feasibility, wider formal and semantic properties beyond the accepted scope.",
+      "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+      "scope": "cSHAKE128/256, QSC cSHAKE512 extension; customization, block continuation and documented direct-state update",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "Components/CSHAKE/Results/results.json",
+      "assessment": "Components/CSHAKE/Analysis/README.md",
+      "component_report": "Components/CSHAKE/README.md",
+      "claim_register": "Components/CSHAKE/Results/claims.json",
+      "applicability_register": "Components/CSHAKE/Results/applicability.json",
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 29,
+        "accepted_within_qualified_scope": 1
+      },
+      "root_applicability_status_counts": {
+        "recorded": 7,
+        "not_evaluated_in_this_campaign": 4
+      },
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ],
+      "shared_platform_record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+    },
+    {
+      "subject_id": "KMAC",
+      "campaign": "QSA-01; Keccak family qualification",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "820/820 hosted groups; 18 shared profiles",
+      "analytical_evidence": "Eight scalar timing, eight CBMC and eight BINSEC targets; selected compiled lifecycle inspection.",
+      "qualification_disposition": "accepted_within_qualified_scope",
+      "acceptance_scope": "Qualified construction and platform scope accepted.",
+      "additional_technical_scope": "Native timing, dedicated fuzzing, exhaustive branch-path feasibility, wider formal and semantic properties beyond the accepted scope.",
+      "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate",
+      "scope": "KMAC128/256 and KMACXOF128/256; QSC 512 extensions; fixed output, incremental, XOF and scalar x4/x8",
+      "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+      "results": "Components/KMAC/Results/results.json",
+      "assessment": "Components/KMAC/Analysis/README.md",
+      "component_report": "Components/KMAC/README.md",
+      "claim_register": "Components/KMAC/Results/claims.json",
+      "applicability_register": "Components/KMAC/Results/applicability.json",
+      "originating_catalogue_disposition": "accepted_within_qualified_scope",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 46,
+        "accepted_within_qualified_scope": 1
+      },
+      "root_applicability_status_counts": {
+        "recorded": 7,
+        "not_evaluated_in_this_campaign": 4
+      },
+      "qualification_revisions": [
+        {
+          "role": "scalar_analytical",
+          "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+          "source_tree": "31afbd73ac18045cf89455122bdad7cf5ea879bc",
+          "record": "Components/Keccak/Results/Primary/QSA-01E/archive-index.json"
+        },
+        {
+          "role": "hosted_core",
+          "source_commit": "867b83da22e208113b409a0ec67adbc2f5f97fdf",
+          "source_tree": "531d76a3e833d86118f33921566a02800de1e86b",
+          "workflow_run_id": 50665139699,
+          "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json"
+        },
+        {
+          "role": "hosted_platform",
+          "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+          "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+          "workflow_run_id": 50681641891,
+          "record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+        }
+      ],
+      "shared_platform_record": "Components/Keccak/Results/Supplemental/platform-qualification.json"
+    },
+    {
+      "subject_id": "RCS",
+      "campaign": "QSA-04",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "26 compiler/backend/round profiles; 260 named groups; 200,000 fuzz executions",
+      "analytical_evidence": "38,838 successful bounded properties, four BINSEC targets, nine Z3 obligations and extended active-S-box, individual-trail and release-binary analysis.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation evidence integrated; full design and transitive acceptance retained as separate gates.",
+      "additional_technical_scope": "Aggregate differential/linear and wider attack-class bounds; real keyed online authentication and general transcript grammar; complete interprocedural semantic assessment and author approval.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "Authenticated RCS-256 and RCS-512; 256-bit blocks/nonces; default 14/21 and extended 22/30 rounds; full-round KMAC; evaluated scalar, AES-NI, VAES-256/512 and ARM crypto/preconverted-key profiles; selected scalar timing and formal targets.",
+      "source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "results": "Components/RCS/Results/results.json",
+      "assessment": "Components/RCS/Analysis/CLOSEOUT-STATUS.md",
+      "component_report": "Components/RCS/README.md",
+      "claim_register": "Components/RCS/Results/claims.json",
+      "applicability_register": "Components/RCS/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "reviewed_scoped": 6,
+        "held": 1
+      },
+      "root_applicability_status_counts": {
+        "recorded": 10,
+        "scoped_recorded_review_held": 2
+      },
+      "design_assessment": "Components/RCS/Design/RECONCILIATION.md",
+      "extended_analysis": "Components/RCS/Extended-Analysis/README.md",
+      "formal_research_reconciliation": "Common/Reports/StatusReconciliation/design-paper-reconciliation.json"
+    },
+    {
+      "subject_id": "CSX",
+      "campaign": "QSA-05A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "42/42 jobs; 22 compiler/backend/round profiles; 220 named groups; 200,000 fuzz executions",
+      "analytical_evidence": "19,344 successful bounded properties, two BINSEC targets; integer-model, diffusion and release-binary analysis.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation evidence integrated; full design and transitive acceptance retained as separate gates.",
+      "additional_technical_scope": "Profile-specific quantitative ARX margins, keyed feed-forward PRF modeling and actual chained authentication reduction; complete interprocedural semantics and author review.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "Authenticated CSX-512; 1024-bit ARX state/block; 128-bit counter; default 20 and extended 40 rounds; full-round KMAC-512; GCC/Clang scalar, AVX2, AVX-512 and ARM64 scalar/SIMD; MSVC scalar; selected scalar timing and formal targets.",
+      "source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "results": "Components/CSX/Results/results.json",
+      "assessment": "Components/CSX/Analysis/SEMANTIC-REVIEW.md",
+      "component_report": "Components/CSX/README.md",
+      "claim_register": "Components/CSX/Results/claims.json",
+      "applicability_register": "Components/CSX/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "reviewed_scoped": 8,
+        "partial": 1,
+        "held": 1
+      },
+      "root_applicability_status_counts": {
+        "recorded": 10,
+        "scoped_recorded_review_held": 2
+      },
+      "design_assessment": "Components/CSX/Design/RECONCILIATION.md",
+      "extended_analysis": "Components/CSX/Extended-Analysis/README.md",
+      "formal_research_reconciliation": "Common/Reports/StatusReconciliation/design-paper-reconciliation.json"
+    },
+    {
+      "subject_id": "SHA2",
+      "campaign": "QSA-02",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "39/39 shared jobs; 442 shared release/sanitizer groups",
+      "analytical_evidence": "Independent references, timing, bounded verification and selected relational/leaf machine-code evidence; shared campaign.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence consolidated.",
+      "additional_technical_scope": "Targeted high-counter and selected coverage dispositions, full accelerated/interprocedural semantics, unexecuted platform/lifecycle cases and QSA-13A inheritance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "SHA-256, SHA-384, SHA-512; see QSA-02 profile and applicability records",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/SHA2/Results/results.json",
+      "assessment": "Components/SHA2/Analysis/README.md",
+      "component_report": "Components/SHA2/README.md",
+      "claim_register": "Components/SHA2/Results/claims.json",
+      "applicability_register": "Components/SHA2/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "reviewed_scoped": 1,
+        "held": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 5,
+        "reviewed_scoped": 1,
+        "scoped_recorded_review_held": 2,
+        "not_executed": 2,
+        "standardized_basis": 1
+      }
+    },
+    {
+      "subject_id": "HMAC",
+      "campaign": "QSA-02",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "39/39 shared jobs; reference, keyed-digest and lifecycle groups",
+      "analytical_evidence": "Shared SHA-2 family timing, bounded and relational evidence under registered targets.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence consolidated.",
+      "additional_technical_scope": "Shared semantic, lifecycle/platform and matching dependency gates.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "HMAC-SHA-256, HMAC-SHA-384, HMAC-SHA-512; see QSA-02 profile and applicability records",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/SHA2/Results/results.json",
+      "assessment": "Components/SHA2/Analysis/README.md",
+      "component_report": "Components/HMAC/README.md",
+      "claim_register": "Components/SHA2/Results/claims.json",
+      "applicability_register": "Components/SHA2/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "reviewed_scoped": 1,
+        "held": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 5,
+        "reviewed_scoped": 1,
+        "scoped_recorded_review_held": 2,
+        "not_executed": 2,
+        "standardized_basis": 1
+      },
+      "shared_campaign_evidence_owner": "SHA2"
+    },
+    {
+      "subject_id": "HKDF",
+      "campaign": "QSA-02",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "39/39 shared jobs; extract/expand reference and parameter groups",
+      "analytical_evidence": "Shared SHA-2 family timing, bounded and relational evidence under registered targets.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence consolidated.",
+      "additional_technical_scope": "Empty-IKM/selected API and coverage disposition, shared semantic and matching dependency gates.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "HKDF-SHA-256, HKDF-SHA-384, HKDF-SHA-512; see QSA-02 profile and applicability records",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/SHA2/Results/results.json",
+      "assessment": "Components/SHA2/Analysis/README.md",
+      "component_report": "Components/HKDF/README.md",
+      "claim_register": "Components/SHA2/Results/claims.json",
+      "applicability_register": "Components/SHA2/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "reviewed_scoped": 1,
+        "held": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 4,
+        "reviewed_scoped": 1,
+        "scoped_recorded_review_held": 2,
+        "not_executed": 2,
+        "standardized_basis": 1
+      },
+      "shared_campaign_evidence_owner": "SHA2"
+    },
+    {
+      "subject_id": "PBMAC1",
+      "campaign": "QSA-02",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "39/39 shared jobs; PBKDF2/PBMAC1 reference groups",
+      "analytical_evidence": "Shared SHA-2 family timing, bounded and relational evidence under registered targets.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence consolidated.",
+      "additional_technical_scope": "Rejected-update cleanup coverage, shared semantics and matching dependency gates.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "PBKDF2-HMAC and PBMAC1 SHA-256/384/512; see QSA-02 profile and applicability records",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/SHA2/Results/results.json",
+      "assessment": "Components/SHA2/Analysis/README.md",
+      "component_report": "Components/PBMAC1/README.md",
+      "claim_register": "Components/SHA2/Results/claims.json",
+      "applicability_register": "Components/SHA2/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "reviewed_scoped": 1,
+        "held": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 5,
+        "reviewed_scoped": 1,
+        "scoped_recorded_review_held": 2,
+        "not_executed": 2,
+        "standardized_basis": 1
+      },
+      "shared_campaign_evidence_owner": "SHA2"
+    },
+    {
+      "subject_id": "Entropy",
+      "campaign": "QSA-06A/B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "372 passing shared named executions; 12 unavailable and two not applicable; no registered group failures",
+      "analytical_evidence": "Provider status/fault seams and selected analytical evidence; physical entropy estimates are separate.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution and selected analytical evidence consolidated.",
+      "additional_technical_scope": "Physical ETR and raw entropy assessment, platform fault seams, full API/concurrency and dependency acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "QSA-06A native and synthetic provider request, failure and conditioning contracts",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Entropy/Results/results.json",
+      "assessment": "Components/Entropy/Extended-Analysis/README.md",
+      "component_report": "Components/Entropy/README.md",
+      "claim_register": "Components/Entropy/Results/claims.json",
+      "applicability_register": "Components/Entropy/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "review_pending": 7,
+        "held": 1,
+        "scoped_execution_verified": 3
+      },
+      "root_applicability_status_counts": {
+        "executed_review_pending": 8,
+        "scoped_verification_complete": 3,
+        "not_applicable": 1,
+        "deferred": 1
+      }
+    },
+    {
+      "subject_id": "CSG",
+      "campaign": "QSA-06B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "Shared QSA-06 generator campaign: deterministic reference and lifecycle groups",
+      "analytical_evidence": "XDRBG design mapping, selected source, timing, formal and binary evidence in shared package.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution and selected analytical evidence consolidated.",
+      "additional_technical_scope": "Matching SHAKE and entropy assumptions; extend API, lifecycle, native semantics and dependency scope.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "QSA-06B deterministic strict/compatibility and automatic generation, reseed and disposal",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Entropy/Results/results.json",
+      "assessment": "Components/Entropy/Extended-Analysis/README.md",
+      "component_report": "Components/CSG/README.md",
+      "claim_register": "Components/Entropy/Results/claims.json",
+      "applicability_register": "Components/Entropy/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {},
+      "root_applicability_status_counts": {},
+      "shared_campaign_evidence_owner": "Entropy"
+    },
+    {
+      "subject_id": "HCG",
+      "campaign": "QSA-06B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "Shared QSA-06 generator campaign: HMAC-DRBG reference and lifecycle groups",
+      "analytical_evidence": "Selected shared timing, formal and compiled lifecycle evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution and selected analytical evidence consolidated.",
+      "additional_technical_scope": "Matching HMAC, entropy and utility assumptions; extend lifecycle/semantic and dependency scope.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "QSA-06B deterministic and automatic generator, update, reseed and disposal",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Entropy/Results/results.json",
+      "assessment": "Components/Entropy/Extended-Analysis/README.md",
+      "component_report": "Components/HCG/README.md",
+      "claim_register": "Components/Entropy/Results/claims.json",
+      "applicability_register": "Components/Entropy/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {},
+      "root_applicability_status_counts": {},
+      "shared_campaign_evidence_owner": "Entropy"
+    },
+    {
+      "subject_id": "SecureRandom",
+      "campaign": "QSA-06B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "Shared QSA-06 cache, range and synchronized generation tests",
+      "analytical_evidence": "Bounded integer mapping argument and selected context/property evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution and selected analytical evidence consolidated.",
+      "additional_technical_scope": "Numeric API and lifecycle race coverage, provider/utility acceptance and matching configuration dependencies.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "QSA-06B synchronized CSG cache, integer mapping and lifecycle",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Entropy/Results/results.json",
+      "assessment": "Components/Entropy/Extended-Analysis/README.md",
+      "component_report": "Components/SecureRandom/README.md",
+      "claim_register": "Components/Entropy/Results/claims.json",
+      "applicability_register": "Components/Entropy/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {},
+      "root_applicability_status_counts": {},
+      "shared_campaign_evidence_owner": "Entropy"
+    },
+    {
+      "subject_id": "ChaCha",
+      "campaign": "QSA-16",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "29/29 intended jobs; 312 shared named groups",
+      "analytical_evidence": "21 timing target/profile executions, six selected formal executions; reference, lifecycle and binary evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Expanded standards vectors, full semantic and dependency reconciliation.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/ChaCha/Results/results.json",
+      "assessment": "Components/ChaCha/Analysis/README.md",
+      "component_report": "Components/ChaCha/README.md",
+      "claim_register": "Components/ChaCha/Results/claims.json",
+      "applicability_register": "Components/ChaCha/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "records_retained_review_pending": 11
+      }
+    },
+    {
+      "subject_id": "Poly1305",
+      "campaign": "QSA-16",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "29/29 shared jobs; 78 standalone group executions",
+      "analytical_evidence": "Shared reference, dynamic, timing and selected formal evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Expanded API/standard-vector and semantic/implementation dependency scope; one-time key contract.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "ChaCha stream, legacy and RFC 8439 key profiles, Poly1305 and authenticated record processing; tested native, timing, dynamic and bounded formal configurations",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/ChaCha/Results/results.json",
+      "assessment": "Components/ChaCha/Analysis/README.md",
+      "component_report": "Components/Poly1305/README.md",
+      "claim_register": "Components/ChaCha/Results/claims.json",
+      "applicability_register": "Components/ChaCha/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {},
+      "root_applicability_status_counts": {},
+      "shared_campaign_evidence_owner": "ChaCha"
+    },
+    {
+      "subject_id": "SCB",
+      "campaign": "QSA-05B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "30/30 jobs; 104 passing named groups",
+      "analytical_evidence": "20 timing target/profile executions; three selected formal executions and recomputed cost model.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Full-workspace semantic assessment, cost-tradeoff argument, formal-paper reconciliation and dependency acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "SCB-256 and SCB-512 cost-based KDF and stateful generation; independent references, lifecycle, bounded allocation, public cost model and selected scalar verification",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/SCB/Results/results.json",
+      "assessment": "Components/SCB/Analysis/README.md",
+      "component_report": "Components/SCB/README.md",
+      "claim_register": "Components/SCB/Results/claims.json",
+      "applicability_register": "Components/SCB/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "records_retained_review_pending": 11
+      }
+    },
+    {
+      "subject_id": "QMAC",
+      "campaign": "QSA-05C",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "28/28 jobs; 78 passing named groups",
+      "analytical_evidence": "Six timing target/profile executions, four selected formal executions; irreducibility and linear fold model verified.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Framing/key/nonce assumptions, formal-paper reconciliation, full semantic review and upstream acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "QMAC 256-bit field multiplication and full-width tags, cSHAKE256-derived subkeys, framing, native scalar and accelerated paths and selected scalar formal targets",
+      "source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "results": "Components/QMAC/Results/results.json",
+      "assessment": "Components/QMAC/Analysis/README.md",
+      "component_report": "Components/QMAC/README.md",
+      "claim_register": "Components/QMAC/Results/claims.json",
+      "applicability_register": "Components/QMAC/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "records_retained_review_pending": 11
+      }
+    },
+    {
+      "subject_id": "Utilities",
+      "campaign": "QSA-13A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "36/36 initial and supplemental targets",
+      "analytical_evidence": "Selected public-length memory/integer contracts and optimized comparison/erasure inspection.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Residual API coverage, wider width/ISA and relational semantic properties.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "memutils, intutils, donna128, transpose, cpuidex",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Utilities/Results/results.json",
+      "assessment": "Components/Utilities/Analysis/README.md",
+      "component_report": "Components/Utilities/README.md",
+      "claim_register": "Components/Utilities/Results/claims.json",
+      "applicability_register": "Components/Utilities/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 8,
+        "not_established": 4
+      }
+    },
+    {
+      "subject_id": "SystemUtilities",
+      "campaign": "QSA-13B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "13/13 initial and supplemental targets",
+      "analytical_evidence": "Selected collection, system and resource contracts and coverage evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Residual modules and configurations, coverage and fault/lifecycle cases.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "arrayutils, collection, list, queue, qsort, strings, files, folders, console, system, timestamps and timers",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/SystemUtilities/Results/results.json",
+      "assessment": "Components/SystemUtilities/Analysis/README.md",
+      "component_report": "Components/SystemUtilities/README.md",
+      "claim_register": "Components/SystemUtilities/Results/claims.json",
+      "applicability_register": "Components/SystemUtilities/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 4,
+        "not_established": 8
+      }
+    },
+    {
+      "subject_id": "Threading",
+      "campaign": "QSA-14A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "15/15 initial and supplemental targets",
+      "analytical_evidence": "Selected concurrency and lifecycle evidence; event-disposal guard qualified in supplemental profiles.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Residual async/event/task-pool cancellation and allocation/ownership stress; bounded concurrency analysis.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "async, event, threadpool, mutex and joined task contracts",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Threading/Results/results.json",
+      "assessment": "Components/Threading/Analysis/README.md",
+      "component_report": "Components/Threading/README.md",
+      "claim_register": "Components/Threading/Results/claims.json",
+      "applicability_register": "Components/Threading/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 5,
+        "not_established": 7
+      }
+    },
+    {
+      "subject_id": "Networking",
+      "campaign": "QSA-14B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "22/22 initial and supplemental targets",
+      "analytical_evidence": "Selected network representation, socket readiness and lifetime/ownership contracts.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "IOCP overlapped operations and cancellation, wait/wake and socket lifecycle, residual fault and coverage cases.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "IPv4/IPv6 address representation, local transport, readiness wakeup, ownership and idle IOCP",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/Networking/Results/results.json",
+      "assessment": "Components/Networking/Analysis/README.md",
+      "component_report": "Components/Networking/README.md",
+      "claim_register": "Components/Networking/Results/claims.json",
+      "applicability_register": "Components/Networking/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 6,
+        "not_established": 6
+      }
+    },
+    {
+      "subject_id": "HardwareProviders",
+      "campaign": "QSA-14C",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "21/21 initial and supplemental targets",
+      "analytical_evidence": "Synthetic provider and selected SoftHSM/OpenSC independent-signature/lifecycle evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped execution evidence integrated.",
+      "additional_technical_scope": "Physical TPM, NCrypt, ATECC, SE050 and other equipment/SDK-dependent backend and custody contracts.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "Synthetic provider contracts, PKCS#11 fixtures and SoftHSM, selected TLS signer adapters",
+      "source_commit": "4889ff080750cbbe490b18253040201a38863736",
+      "results": "Components/HardwareProviders/Results/results.json",
+      "assessment": "Components/HardwareProviders/Analysis/README.md",
+      "component_report": "Components/HardwareProviders/README.md",
+      "claim_register": "Components/HardwareProviders/Results/claims.json",
+      "applicability_register": "Components/HardwareProviders/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 1
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 6,
+        "not_established": 6
+      }
+    },
+    {
+      "subject_id": "ML-KEM",
+      "campaign": "QSA-07A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "32/32 jobs; 18,560 native cases",
+      "analytical_evidence": "Two verified CBMC and two verified BINSEC targets; independent reference and timing evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation qualification evidence integrated.",
+      "additional_technical_scope": "Additional selected API, lifecycle/leakage, semantic and matching upstream properties.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "ML-KEM-512/768/1024, Kyber-1280 extension; qualified and selected APIs; scalar, AVX2, AVX-512 and ARM64",
+      "source_commit": "c7a37bcfe3c845ebdf039fd6ba23dde72f5b5aa7",
+      "results": "Components/ML-KEM/Results/results.json",
+      "assessment": "Components/ML-KEM/Analysis/README.md",
+      "component_report": "Components/ML-KEM/README.md",
+      "claim_register": "Components/ML-KEM/Results/claims.json",
+      "applicability_register": "Components/ML-KEM/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 11
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 11,
+        "held": 3
+      }
+    },
+    {
+      "subject_id": "ML-DSA",
+      "campaign": "QSA-08A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "29/29 jobs; 17,040 native cases",
+      "analytical_evidence": "Two verified CBMC and one verified BINSEC target; reference corpus and selected codec timing.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation qualification evidence integrated.",
+      "additional_technical_scope": "Complete signing leakage and targeted API/lifecycle scope; matching dependency acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "ML-DSA-44/65/87 pure-message APIs, deterministic and hedged modes; scalar, AVX2, AVX-512 and ARM64",
+      "source_commit": "20bf169bd9d64af6b904e633bc97cb7674ca31fa",
+      "results": "Components/ML-DSA/Results/results.json",
+      "assessment": "Components/ML-DSA/Analysis/README.md",
+      "component_report": "Components/ML-DSA/README.md",
+      "claim_register": "Components/ML-DSA/Results/claims.json",
+      "applicability_register": "Components/ML-DSA/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 11
+      },
+      "root_applicability_status_counts": {
+        "scoped_recorded": 11,
+        "held": 3,
+        "not_applicable_to_tested_api": 1
+      }
+    },
+    {
+      "subject_id": "FrodoKEM",
+      "campaign": "QSA-07B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "18/18 native jobs; 3,294 reference record executions",
+      "analytical_evidence": "Native functional and sanitizer/reference conformance; separate analytical disciplines retained as gates.",
+      "qualification_disposition": "native_functional_qualification_complete_extended_acceptance_held",
+      "acceptance_scope": "Native functional conformance completed.",
+      "additional_technical_scope": "Dedicated timing/formal/binary/fuzz and broader API/dependency qualification remain separate.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "FrodoKEM-640/976/1344-SHAKE qualified and generic APIs; scalar, AVX2, AVX-512 and ARM64",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+      "results": "Components/FrodoKEM/Results/results.json",
+      "assessment": "Components/FrodoKEM/Analysis/README.md",
+      "component_report": "Components/FrodoKEM/README.md",
+      "claim_register": "Components/FrodoKEM/Results/claims.json",
+      "applicability_register": "Components/FrodoKEM/Results/applicability.json",
+      "originating_catalogue_disposition": "native_functional_conformance_complete_extended_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 2
+      },
+      "root_applicability_status_counts": {
+        "held": 6,
+        "executed_reviewed": 1,
+        "not_applicable_to_tested_api": 1
+      }
+    },
+    {
+      "subject_id": "HQC",
+      "campaign": "QSA-17B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "18/18 native jobs; 432/432 indexed passing observations",
+      "analytical_evidence": "Native functional and sanitizer campaign, eight stable test records and verified artifact reconciliation.",
+      "qualification_disposition": "native_functional_qualification_complete_extended_acceptance_held",
+      "acceptance_scope": "Native qualification reconciliation complete.",
+      "additional_technical_scope": "Independent upstream conformance, extended static/coverage/API/fuzz/timing/formal and dependency acceptance remain separate.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "Implemented HQC-1/3/5 compact-key generic and parameter-qualified APIs; native functional, seeded regression, negative checks, reference and AVX2/PCLMUL configurations, sanitizer instrumentation.",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "results": "Common/Reports/HQCNativeQualification/results.json",
+      "assessment": "Common/Reports/HQCNativeQualification/README.md#technical-assessment",
+      "component_report": "Common/Reports/HQCNativeQualification/README.md",
+      "claim_register": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/claims.json",
+      "applicability_register": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/applicability.json",
+      "originating_catalogue_disposition": "native_functional_conformance_complete_extended_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 2
+      },
+      "root_applicability_status_counts": {
+        "held": 6,
+        "executed_reviewed": 1
+      },
+      "qualification_revisions": [
+        {
+          "role": "native_functional_and_sanitizer",
+          "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+          "assurance_commit": "7c58c342dd0036c75b444df2ff394752f26a7e81",
+          "workflow_run_id": 49961472169,
+          "record": "Common/Reports/HQCNativeQualification/results.json"
+        }
+      ]
+    },
+    {
+      "subject_id": "SLH-DSA",
+      "campaign": "QSA-08B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "29/29 jobs; 2,394 native cases",
+      "analytical_evidence": "Two verified CBMC and one verified BINSEC target; fixture, fuzz, static and timing evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation qualification evidence integrated.",
+      "additional_technical_scope": "Independent implementation/public corpus correspondence, wider leakage/semantic and dependency scope.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "SLH-DSA SHAKE six FIPS 205 parameter sets; QRCS SHAKE-512s extension and four selected compatibility profiles; native scalar, AVX2, AVX-512 and ARM64",
+      "source_commit": "0b0971465700d73aa1bc27854e97826b07871cbf",
+      "results": "Components/SLH-DSA/Results/results.json",
+      "assessment": "Components/SLH-DSA/Analysis/README.md",
+      "component_report": "Components/SLH-DSA/README.md",
+      "claim_register": "Components/SLH-DSA/Results/claims.json",
+      "applicability_register": "Components/SLH-DSA/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 5
+      },
+      "root_applicability_status_counts": {
+        "held": 5,
+        "executed_reviewed": 1
+      }
+    },
+    {
+      "subject_id": "ECC-P",
+      "campaign": "QSA-10A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "1,674 native groups; 324 independent reference comparisons",
+      "analytical_evidence": "Shared 220 timing screens, 18 bounded SMT obligations and selected helper formal/binary evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation and selected analytical evidence integrated.",
+      "additional_technical_scope": "Whole-call formal/binary noninterference, broader source/coverage/fuzz and matching upstream acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "ECDH and ECDSA P-256, P-384, P-521",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "results": "Components/ECC-P/Results/results.json",
+      "assessment": "Components/ECC-P/Analysis/README.md",
+      "component_report": "Components/ECC-P/README.md",
+      "claim_register": "Components/ECC-P/Results/claims.json",
+      "applicability_register": "Components/ECC-P/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 2
+      },
+      "root_applicability_status_counts": {
+        "executed_reviewed": 1,
+        "scoped_execution_reviewed": 1,
+        "held": 1
+      }
+    },
+    {
+      "subject_id": "ECC-Edwards",
+      "campaign": "QSA-10B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "864 native groups; 144 independent reference comparisons",
+      "analytical_evidence": "Shared 220 timing screens, 18 bounded SMT obligations and selected helper formal/binary evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped implementation and selected analytical evidence integrated.",
+      "additional_technical_scope": "Whole-call formal/binary noninterference, broader source/coverage/fuzz and matching upstream acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "X25519, X448, Ed25519 and Ed448",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "results": "Components/ECC-P/Results/results.json",
+      "assessment": "Components/ECC-P/Analysis/README.md",
+      "component_report": "Components/ECC-Edwards/README.md",
+      "claim_register": "Components/ECC-Edwards/Results/claims.json",
+      "applicability_register": "Components/ECC-Edwards/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 2
+      },
+      "root_applicability_status_counts": {
+        "executed_reviewed": 1,
+        "scoped_execution_reviewed": 1,
+        "held": 1
+      },
+      "shared_campaign_evidence_owner": "ECC-P"
+    },
+    {
+      "subject_id": "Encoding",
+      "campaign": "QSA-11A",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "70 original + 63 regression native encoding groups",
+      "analytical_evidence": "Reference, capacity contracts and selected bounded CBMC evidence.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped native and bounded evidence integrated.",
+      "additional_technical_scope": "Full canonicality, policy/path, fuzz, coverage and cross-component applicability.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "Recorded codec and ASN.1 regression and bounded capacity",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "results": "Components/Encoding/Results/results.json",
+      "assessment": "Components/X509/Analysis/README.md",
+      "component_report": "Components/Encoding/README.md",
+      "claim_register": "Components/Encoding/Results/claims.json",
+      "applicability_register": "Components/Encoding/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 3
+      },
+      "root_applicability_status_counts": {
+        "scoped_result_recorded": 4,
+        "held": 3
+      }
+    },
+    {
+      "subject_id": "X509",
+      "campaign": "QSA-11B",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "90 original + 80 regression native X.509 groups",
+      "analytical_evidence": "Selected bounded erasure/lifecycle and reference evidence; shared 10,118 successful CBMC property outcomes.",
+      "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+      "acceptance_scope": "Scoped native and bounded evidence integrated.",
+      "additional_technical_scope": "Full validation policy, canonicality, path/fuzz, optimized secret-flow and dependency/protocol acceptance.",
+      "broader_release_acceptance": "broader_technical_acceptance_held",
+      "scope": "Selected certificate/key formats, validation policy and synthetic lifecycle; bounded erasure",
+      "source_commit": "71c7cb2ebe36b2105839d98e6e4ec0b8aea847ef",
+      "results": "Components/X509/Results/results.json",
+      "assessment": "Components/X509/Analysis/README.md",
+      "component_report": "Components/X509/README.md",
+      "claim_register": "Components/X509/Results/claims.json",
+      "applicability_register": "Components/X509/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "scoped_result_recorded": 4
+      },
+      "root_applicability_status_counts": {
+        "scoped_result_recorded": 4,
+        "held": 3
+      }
+    },
+    {
+      "subject_id": "TLS13",
+      "campaign": "QSA-12",
+      "publication_state": "published",
+      "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+      "execution_result": "1,847/1,847 functional and interoperability case executions",
+      "analytical_evidence": "Native, independent OpenSSL interoperability, sanitizer, TSan and diagnostic evidence.",
+      "qualification_disposition": "scoped_execution_evidence_accepted_for_publication",
+      "acceptance_scope": "Recorded execution evidence accepted for scoped publication.",
+      "additional_technical_scope": "AVX-512 eligibility, standalone bounded verification, formal protocol-model evidence, dedicated robustness and full coverage-path disposition; upstream matching conditions.",
+      "broader_release_acceptance": "extended_technical_acceptance_held",
+      "scope": "TLS 1.3 native implementation, executed regression and selected positive local OpenSSL interoperability profiles",
+      "source_commit": "14d2dc39f796b82a447325c2654658ba543cba12",
+      "results": "Components/TLS13/Results/results.json",
+      "assessment": "Components/TLS13/Analysis/README.md",
+      "component_report": "Components/TLS13/README.md",
+      "claim_register": "Components/TLS13/Results/claims.json",
+      "applicability_register": "Components/TLS13/Results/applicability.json",
+      "originating_catalogue_disposition": "scoped_evidence_integrated_final_acceptance_held",
+      "root_claim_status_counts": {
+        "accepted_within_qualified_scope": 3,
+        "scoped_result_recorded": 2
+      },
+      "root_applicability_status_counts": {
+        "recorded": 3,
+        "recorded_scoped": 2,
+        "held": 5
+      }
+    }
+  ],
+  "unindexed_campaigns": [
+    {
+      "id": "Classic-McEliece",
+      "status": "dedicated_campaign_deferred"
+    },
+    {
+      "id": "Falcon",
+      "status": "dedicated_campaign_deferred"
+    }
+  ],
+  "library_release_acceptance": {
+    "status": "broader_technical_release_acceptance_pending",
+    "record": "Common/Reports/ReleaseQualification/release-assessment.json"
+  },
+  "external_independent_certification": {
+    "status": "separate_commercial_qualification_scope",
+    "record": "Common/Reports/ReleaseQualification/README.md"
+  },
+  "evidence_lifecycle": "Common/Reports/StatusReconciliation/aes-archive-retention.json",
+  "design_research_reconciliation": "Common/Reports/StatusReconciliation/design-paper-reconciliation.json"
+}

@@ -1212,5 +1212,23 @@
     "QSA-MLDSA-PREFLIGHT-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-PREFLIGHT-001.json",
     "QSA-MLDSA-REF-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-REF-001.json",
     "QSA-MLDSA-STATIC-001": "Components/ML-DSA/Results/Tests/QSA-MLDSA-STATIC-001.json"
+  },
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "ML-DSA"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "ML-DSA",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 jobs; 17,040 native cases",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
   }
 }

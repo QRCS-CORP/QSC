@@ -20,7 +20,7 @@ The engineering evidence extends from independent reference vectors and cross-pl
 
 The catalogue is the human-readable entrance to the assurance evidence. Stable identifiers, claims, measurements and source provenance are available in the canonical machine-readable registers:
 
-**[Machine-readable catalogue](index.json)** · [Claim register](claims.json) · [Discipline applicability](applicability.json) · [Dependency map](dependency-map.json) · [Integrity register](integrity-review.json) · [SHA-256 manifest](SHA256SUMS)
+**[Machine-readable catalogue](index.json)** · [Current qualification status](qualification-status.json) · [Qualification and evidence lifecycle](Common/Reports/StatusReconciliation/README.md) · [Claim register](claims.json) · [Discipline applicability](applicability.json) · [Dependency map](dependency-map.json) · [Integrity register](integrity-review.json) · [SHA-256 manifest](SHA256SUMS)
 
 ## Contents
 
@@ -40,13 +40,13 @@ The catalogue is the human-readable entrance to the assurance evidence. Stable i
 
 Select a component to obtain its implementation description, methodology, test configurations, results, technical assessment and primary evidence. The complete campaign provenance is listed under [Qualification sources and revision provenance](#qualification-sources-and-revision-provenance). Shared test campaigns are explicitly identified so that their results are counted once.
 
-The four Keccak construction entries are accepted within their qualified scope. FrodoKEM has completed the native functional conformance campaign, and HQC has completed its registered native functional and sanitizer qualification campaign. The other indexed subjects have integrated scoped evidence; their broader acceptance criteria are recorded in the component assessments and the [release qualification register](Common/Reports/ReleaseQualification/release-assessment.json). Classic McEliece and Falcon are implemented in QSC and remain assigned to separate dedicated assurance campaigns.
+All 34 indexed subjects have published qualification evidence for their recorded campaign scope. AES automated execution, the four Keccak construction qualifications, the FrodoKEM and HQC native campaigns, and TLS 1.3 scoped execution retain their specific acceptance dispositions. Each component's measured execution result, analytical evidence and further technical scope is identified in the [current qualification status register](qualification-status.json) and its component assessment. Classic McEliece and Falcon are implemented in QSC and assigned to separate dedicated campaigns.
 
 ### Symmetric encryption and authentication
 
 | Component | Evaluated scope | Principal result | Evidence |
 |---|---|---|---|
-| [Advanced Encryption Standard (AES)](Components/AES/README.md) | AES-128/256; ECB, CBC, CTR-BE/LE, GCM, HBA-256 and PKCS#7; scalar and accelerated paths | 26/26 current jobs; 764/764 named groups | [Test index](Components/AES/Results/README.md) · [JSON](Components/AES/Results/results.json) · [Analysis](Components/AES/Analysis/README.md) |
+| [Advanced Encryption Standard (AES)](Components/AES/README.md) | AES-128/256; ECB, CBC, CTR-BE/LE, GCM, HBA-256 and PKCS#7; scalar and accelerated paths | 26/26 current jobs; 764/764 named groups | [Test index](Components/AES/Results/README.md) · [Current JSON](Components/AES/Results/current-qualification.json) · [Analysis](Components/AES/Analysis/README.md) |
 | [ChaCha20 / ChaCha20-Poly1305](Components/ChaCha/README.md) | ChaCha stream and ChaCha20-Poly1305; legacy and RFC 8439 profiles; state and authenticated processing | 29/29 shared QSA-16 jobs; native and analytical results | [Test index](Components/ChaCha/Results/README.md) · [JSON](Components/ChaCha/Results/results.json) · [Analysis](Components/ChaCha/Analysis/README.md) |
 | [Poly1305](Components/Poly1305/README.md) | Standalone Poly1305 and RFC 8439 authenticated-encryption integration; state and tag contracts | 29/29 shared jobs; 78/78 standalone group executions | [Test index](Components/ChaCha/Results/README.md) · [JSON](Components/ChaCha/Results/results.json) · [Analysis](Components/ChaCha/Analysis/README.md) |
 | [Rijndael Cipher Stream (RCS)](Components/RCS/README.md) | RCS-256/512; 14/21 and 22/30 rounds; scalar, AES-NI, VAES and ARM | 26 evaluated profiles; 260 named groups; 200,000 fuzz executions | [Test index](Components/RCS/Results/README.md) · [JSON](Components/RCS/Results/results.json) · [Analysis](Components/RCS/Analysis/CLOSEOUT-STATUS.md) |
@@ -363,11 +363,11 @@ The [integrity review](integrity-review.json), repository [SHA-256 manifest](SHA
 sha256sum -c SHA256SUMS
 ```
 
-The [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) retains the original archive identity register; the [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) and component result registers preserve earlier evidence identities. Historical execution provenance is maintained alongside the accepted campaign results. The legacy register distinguishes 207 restored Keccak paths from 25 historical AES paths outside the present integration. The AES result register identifies the original CBMC outcomes recovered from retained execution transcripts.
+The [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) retains the original archive identity register; the [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) and component result registers preserve earlier evidence identities. Historical execution provenance is maintained alongside the accepted campaign results. The lifecycle review reconciled 207 restored Keccak paths against the historical manifest and identified all 25 original AES ZIPs as available through their recorded Actions runs with matching metadata digests and sizes. The [archive retention register](Common/Reports/StatusReconciliation/aes-archive-retention.json) identifies retained repository logs and the original ZIP preservation procedure. Current AES solver verification evidence and analyzer results are recorded in the [current qualification register](Components/AES/Results/current-qualification.json).
 
 ## Consolidated release qualification and publication
 
-The [consolidated release qualification assessment](Common/Reports/ReleaseQualification/README.md) integrates the recorded production inventory, functional evidence, coverage reconciliation, source review, analytical evidence and design review. The [release assessment register](Common/Reports/ReleaseQualification/release-assessment.json) specifies the documentary and engineering acceptance dispositions for the evaluated scope. Component results retain their recorded acceptance status; library-wide technical release acceptance is tracked in that register.
+The [consolidated release qualification assessment](Common/Reports/ReleaseQualification/README.md) integrates the recorded production inventory, functional evidence, coverage reconciliation, source review, analytical evidence and design review. The [release assessment register](Common/Reports/ReleaseQualification/release-assessment.json) specifies the documentary and engineering acceptance dispositions for the evaluated scope. The [current qualification register](qualification-status.json) separates publication state, execution results, analytical evidence and technical acceptance for every indexed subject. Library-wide technical release acceptance remains tracked in the release assessment register.
 
 The [Assurance-wide literature audit](Common/Reports/ReleaseQualification/assurance-readme-audit.json) and [editorial reconciliation register](Common/Reports/ReleaseQualification/editorial-reconciliation.json) document publication review and evidence integrity under QRCS-CLIPS.
 

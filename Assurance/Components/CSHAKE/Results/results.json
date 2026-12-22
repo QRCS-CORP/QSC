@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "subject_id": "CSHAKE",
   "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-  "publication_status": "accepted_within_qualified_scope",
+  "publication_status": "published_evidence_record",
   "path_base": "Assurance/",
   "raw_campaigns": [
     {
@@ -492,5 +492,24 @@
     "shared_acceptance_register": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
     "archive_index": "Components/Keccak/Results/Supplemental/archive-index.json",
     "scope": "Core tested byte-oriented constructions and ten qualified profiles. Historical scope remains separate; optional and broader analytical obligations are recorded in the shared acceptance register."
+  },
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "CSHAKE"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "CSHAKE",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "369/369 hosted groups; 18 shared profiles",
+        "qualification_disposition": "accepted_within_qualified_scope",
+        "broader_release_acceptance": "qualified_scope_accepted_extended_analytical_scope_separate"
+      }
+    ],
+    "originating_publication_status": "accepted_within_qualified_scope"
   }
 }

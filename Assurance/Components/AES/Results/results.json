@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "subject_id": "AES",
   "source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
-  "publication_status": "execution_complete_publication_review_pending",
+  "publication_status": "published_evidence_record",
   "path_base": "Assurance/",
   "raw_campaigns": [
     {
@@ -3297,9 +3297,8 @@
     }
   ],
   "evidence_gaps": [
-    "Six original core CBMC targets have retained CI transcript results but no recovered per-target solver artifact. The corrected CTR result has its original artifact.",
-    "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
-    "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding."
+    "Permanent release retention of 25 historical original ZIP archives is tracked separately; the registered archives remain available via Actions at the review.",
+    "Broader semantic machine-code review and configuration-matched dependency acceptance are tracked in the current status and analytical assessment."
   ],
   "derived_metrics": {
     "stable_test_ids": 67,
@@ -3319,5 +3318,48 @@
     "core_reference_record_executions": 6198,
     "extended_release_sanitizer_reference_record_executions": 206118,
     "extended_coverage_reference_record_executions": 9369
+  },
+  "historical_evidence_gaps": {
+    "scope": "Original campaign review",
+    "entries": [
+      "Six original core CBMC targets have retained CI transcript results but no recovered per-target solver artifact. The corrected CTR result has its original artifact.",
+      "GCC uninitialized round-key diagnostic at aes.c:2905 remains open.",
+      "Semantic machine-code review and current-release source/header/build dependency reconciliation remain outstanding."
+    ]
+  },
+  "evidence_gap_dispositions": [
+    {
+      "historical": "Six original core CBMC solver artifacts unavailable",
+      "disposition": "Original artifacts remain historical; current replacement solver evidence covers seven core and one alternate HBA target."
+    },
+    {
+      "historical": "GCC round-key diagnostic",
+      "disposition": "Current core and extended GCC analyzer recorded zero diagnostics."
+    },
+    {
+      "historical": "Current source identity",
+      "disposition": "Reviewed source inventory unchanged at reconciled checkout; configuration-specific dependency and analytical scope remain distinct."
+    }
+  ],
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "AES"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "AES",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "26/26 jobs; 764/764 named groups; 58/58 timing targets below threshold",
+        "qualification_disposition": "automated_qualification_accepted_within_recorded_scope",
+        "broader_release_acceptance": "broader_analytical_acceptance_separate"
+      }
+    ],
+    "originating_publication_status": "execution_complete_publication_review_pending",
+    "current_execution_register": "Components/AES/Results/current-qualification.json",
+    "historical_archive_retention": "Common/Reports/StatusReconciliation/aes-archive-retention.json"
   }
 }

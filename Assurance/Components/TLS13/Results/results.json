@@ -465,5 +465,23 @@
       "Upstream claim and profile-specific inheritance conditions maintained"
     ],
     "note": "No campaign-wide formal proof or all-configuration claim. Publication must preserve the distinction between executed results, scoped evidence, and held requirements."
+  },
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "TLS13"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "TLS13",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "1,847/1,847 functional and interoperability case executions",
+        "qualification_disposition": "scoped_execution_evidence_accepted_for_publication",
+        "broader_release_acceptance": "extended_technical_acceptance_held"
+      }
+    ]
   }
 }

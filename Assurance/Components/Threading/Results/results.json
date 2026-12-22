@@ -324,5 +324,23 @@
     "run": 49465618634,
     "status": "failed",
     "finding": "SLH-DSA parameter macros missing in offline CAVP compilation; not a foundation regression result; separate remediation required."
+  },
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "Threading"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "Threading",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "15/15 initial and supplemental targets",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
   }
 }

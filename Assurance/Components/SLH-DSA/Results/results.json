@@ -1168,5 +1168,23 @@
     "QSA-SLHDSA-SELECTED-256S-LIFECYCLE-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-256S-LIFECYCLE-001.json",
     "QSA-SLHDSA-SELECTED-512S-ATTACHED-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-512S-ATTACHED-001.json",
     "QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001": "Components/SLH-DSA/Results/Tests/QSA-SLHDSA-SELECTED-512S-LIFECYCLE-001.json"
+  },
+  "record_lifecycle": {
+    "current_publication_state": "published",
+    "current_qualification_status_register": "qualification-status.json",
+    "reference_path_base": "Assurance/",
+    "subject_ids": [
+      "SLH-DSA"
+    ],
+    "source_status_scope": "Originating campaign, execution and technical-acceptance labels refer to their recorded evidence scope. The current status register distinguishes publication, executed qualification and technical acceptance.",
+    "current_subject_states": [
+      {
+        "subject_id": "SLH-DSA",
+        "execution_state": "registered_campaign_execution_complete_within_recorded_scope",
+        "execution_result": "29/29 jobs; 2,394 native cases",
+        "qualification_disposition": "scoped_evidence_integrated_broader_technical_acceptance_held",
+        "broader_release_acceptance": "broader_technical_acceptance_held"
+      }
+    ]
   }
 }
