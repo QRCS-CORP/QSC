@@ -1,6 +1,6 @@
 # AES qualification — execution and primary evidence
 
-[Component report](../README.md) · [Technical assessment](../Analysis/README.md) · [Structured results](results.json) · [Artifacts](artifacts.json) · [Claims](claims.json) · [Coverage](coverage.json) · [Applicability](applicability.json)
+[Component report](../README.md) · [Technical assessment](../Analysis/README.md) · [Current structured qualification](current-qualification.json) · [Historical structured results](results.json) · [Artifacts](artifacts.json) · [Claims](claims.json) · [Coverage](coverage.json) · [Applicability](applicability.json)
 
 The execution tables identify the original runner, configuration, result and retained log for each registered execution. The functional tables contain repeated profile executions of each named group.
 

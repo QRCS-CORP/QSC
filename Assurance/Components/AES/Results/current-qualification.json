@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "subject_id": "AES",
+  "path_base": "Assurance/",
+  "status": "accepted_within_recorded_automated_qualification_scope",
+  "production_source_commit": "59c71450e00eb0d336fd5fe373176447df57e377",
+  "assurance_commit": "1a46e3ef649212280127b6856efc821c581a1b43",
+  "execution_index": "Components/AES/Results/README.md#current-qualification-executions",
+  "technical_assessment": "Components/AES/Analysis/README.md",
+  "workflow_runs": [
+    {
+      "discipline": "extended_qualification",
+      "run_id": 50434828536,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434828536",
+      "successful_jobs": 21,
+      "total_jobs": 21
+    },
+    {
+      "discipline": "core_scalar_functional_and_analysis",
+      "run_id": 50434869119,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434869119",
+      "successful_jobs": 1,
+      "total_jobs": 1
+    },
+    {
+      "discipline": "core_timing",
+      "run_id": 50434889733,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434889733",
+      "successful_jobs": 1,
+      "total_jobs": 1
+    },
+    {
+      "discipline": "core_cbmc",
+      "run_id": 50434908176,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434908176",
+      "successful_jobs": 1,
+      "total_jobs": 1
+    },
+    {
+      "discipline": "core_binsec",
+      "run_id": 50434926044,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434926044",
+      "successful_jobs": 1,
+      "total_jobs": 1
+    },
+    {
+      "discipline": "alternate_hba_cbmc",
+      "run_id": 50434945990,
+      "url": "https://github.com/QRCS-CORP/QSC/actions/runs/50434945990",
+      "successful_jobs": 1,
+      "total_jobs": 1
+    }
+  ],
+  "metrics": {
+    "successful_workflows": 6,
+    "total_workflows": 6,
+    "successful_jobs": 26,
+    "total_jobs": 26,
+    "compiler_backend_profiles": 11,
+    "named_groups_passed": 764,
+    "named_groups_expected": 764,
+    "core_named_groups": 28,
+    "extended_named_groups": 736,
+    "production_timing_targets_below_threshold": 58,
+    "production_timing_target_profile_executions": 58,
+    "maximum_absolute_t_statistic": 3.621476,
+    "timing_detection_threshold": 10,
+    "timing_controls_qualified": 18,
+    "timing_controls_executed": 18,
+    "cbmc_distinct_verified_production_targets": 8,
+    "binsec_distinct_verified_production_targets": 8,
+    "current_gcc_analyzer_diagnostics": 0
+  },
+  "metrics_basis": "Published AES component and execution reports; workflow job conclusions independently reconciled.",
+  "historical_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
+  "scope": "Recorded automated functional, instrumented, timing, bounded and relational verification results. Original source-pinned records retain their execution scope; broader analytical acceptance remains governed by the component assessment."
+}

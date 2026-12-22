@@ -10,11 +10,10 @@ The engineering evidence extends from independent reference vectors and cross-pl
 
 | Published evidence | Recorded scope |
 |---|---:|
-| Indexed component subjects | 33 |
-| Additional native qualification report | HQC |
-| Stable test identifiers in the master index | 1,239 |
-| Reconciled design and implementation claims | 289 |
-| Recorded dependency relationships | 88 |
+| Indexed component subjects | 34 |
+| Stable test identifiers in the master index | 1,247 |
+| Registered design and implementation claims | 291 |
+| Recorded dependency relationships | 92 |
 | Production translation-unit identities verified | 181/181 |
 | Analytical test records reconciled | 233 |
 | Distinct component coverage records reconciled | 23 |
@@ -41,7 +40,7 @@ The catalogue is the human-readable entrance to the assurance evidence. Stable i
 
 Select a component to obtain its implementation description, methodology, test configurations, results, technical assessment and primary evidence. The complete campaign provenance is listed under [Qualification sources and revision provenance](#qualification-sources-and-revision-provenance). Shared test campaigns are explicitly identified so that their results are counted once.
 
-The four Keccak construction entries are accepted within their qualified scope. FrodoKEM has completed the native functional conformance campaign, and HQC has a separately reconciled native qualification record. The other indexed subjects have integrated scoped evidence; their broader acceptance criteria are recorded in the component assessments and the [release qualification register](Common/Reports/ReleaseQualification/release-assessment.json). Classic McEliece and Falcon are implemented in QSC and remain assigned to separate dedicated assurance campaigns.
+The four Keccak construction entries are accepted within their qualified scope. FrodoKEM has completed the native functional conformance campaign, and HQC has completed its registered native functional and sanitizer qualification campaign. The other indexed subjects have integrated scoped evidence; their broader acceptance criteria are recorded in the component assessments and the [release qualification register](Common/Reports/ReleaseQualification/release-assessment.json). Classic McEliece and Falcon are implemented in QSC and remain assigned to separate dedicated assurance campaigns.
 
 ### Symmetric encryption and authentication
 
@@ -85,7 +84,7 @@ The four Keccak construction entries are accepted within their qualified scope. 
 | [FrodoKEM](Components/FrodoKEM/README.md) | FrodoKEM-640/976/1344-SHAKE; generic and qualified interfaces | 18/18 native jobs; 3,294 reference record executions | [Test index](Components/FrodoKEM/Results/README.md) · [JSON](Components/FrodoKEM/Results/results.json) · [Analysis](Components/FrodoKEM/Analysis/README.md) |
 | [ML-DSA (Dilithium)](Components/ML-DSA/README.md) | ML-DSA-44/65/87 pure-message interfaces; deterministic and hedged signing | 29/29 jobs; 17,040 native case executions | [Test index](Components/ML-DSA/Results/README.md) · [JSON](Components/ML-DSA/Results/results.json) · [Analysis](Components/ML-DSA/Analysis/README.md) |
 | [SLH-DSA (SPHINCS+)](Components/SLH-DSA/README.md) | Six SHAKE FIPS 205 parameter sets; SHAKE-512s extension and four compatibility profiles | 29/29 jobs; 2,394 native case executions | [Test index](Components/SLH-DSA/Results/README.md) · [JSON](Components/SLH-DSA/Results/results.json) · [Analysis](Components/SLH-DSA/Analysis/README.md) |
-| [Hamming Quasi-Cyclic (HQC)](Common/Reports/HQCNativeQualification/README.md) | Implemented Hamming Quasi-Cyclic KEM; native and instrumented interfaces | 18/18 native jobs; 432/432 indexed passing observations | [Results and integrity](Common/Reports/HQCNativeQualification/results.json) |
+| [Hamming Quasi-Cyclic (HQC)](Common/Reports/HQCNativeQualification/README.md) | Implemented Hamming Quasi-Cyclic KEM; native and instrumented interfaces | 18/18 native jobs; 432/432 indexed passing observations | [Test index](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/README.md) · [JSON](Common/Reports/HQCNativeQualification/results.json) · [Integrity](Common/Reports/HQCNativeQualification/SHA256SUMS) |
 
 ### Elliptic curve cryptography
 
@@ -192,7 +191,7 @@ The native campaign evaluates all three FrodoKEM-SHAKE parameter sets with indep
 
 The signature campaign evaluates all six SHAKE parameter sets with fixed public fixtures, signature generation and verification, tampered-input rejection, instrumented mutations and selected analytical properties. See the [SLH-DSA component report](Components/SLH-DSA/README.md).
 
-Standardized parameter sets, extensions and configured compatibility interfaces are separately defined in the component reports. The HQC native campaign is published as a dedicated shared report rather than included in the 33-subject master index.
+Standardized parameter sets, extensions and configured compatibility interfaces are separately defined in the component reports. The HQC native campaign is indexed in the master catalogue; its separately retained test and archive records are linked at their immutable publication revision.
 
 ### Elliptic curve qualification (QSA-10A / QSA-10B)
 
@@ -255,7 +254,7 @@ QSC's verification methods complement one another. A known-answer test checks ou
 ### Evidence discovery by test identifier or property
 
 - The [component catalogue](#qualified-technology-catalogue) links every indexed subject to its human-readable test index, structured results and analytical assessment.
-- The [master index](index.json) maps all 1,239 stable test identifiers to individual result records, including exact component paths.
+- The [master index](index.json) maps all 1,247 stable test identifiers to individual result records, including immutable links to the eight separately retained HQC records.
 - The [claim register](claims.json) connects security properties to their supporting test identifiers and review dispositions.
 - The [applicability register](applicability.json) identifies disciplines selected for each subject and the associated evidence status.
 - The [analytical evidence register](Common/Reports/AnalyticalReview/analytical-evidence-register.json) consolidates the registered timing, bounded and compiled-code observations.
@@ -315,7 +314,7 @@ The [analytical review](Common/Reports/AnalyticalReview/README.md) independently
 
 ### Design and protocol security evidence
 
-The [design and protocol review](Common/Reports/DesignProtocolReview/README.md) reconciled 272 distinct evidence files, all 289 component and master claims, 1,140 distinct supporting test identifiers and 88 cryptographic dependency relationships. The [design evidence register](Common/Reports/DesignProtocolReview/design-evidence-register.json) links each reviewed claim to the recorded supporting evidence and applicability conditions.
+The [design and protocol review](Common/Reports/DesignProtocolReview/README.md) reconciled 272 distinct evidence files, 289 component and master claims in its reviewed catalogue, 1,140 distinct supporting test identifiers and 88 cryptographic dependency relationships. The [design evidence register](Common/Reports/DesignProtocolReview/design-evidence-register.json) links each reviewed claim to the recorded supporting evidence and applicability conditions.
 
 ## Evidence inheritance and interpretation
 
@@ -325,11 +324,11 @@ The [dependency map](dependency-map.json) specifies the conditions for inheritin
 
 ## Qualification sources and revision provenance
 
-Every registered subject is represented below. The production source baselines and additional AES, Keccak and event qualification references are exact immutable commit links. Individual execution records retain their precise harness and workflow revisions, compiler settings, binary identities and artifact references. The [master index](index.json) preserves the registered historical source fields; [source reconciliation](Common/Reports/ImplementationReview/README.md) identifies matches to the reviewed production inventory.
+Every registered subject is represented below. The production source baselines and additional AES, Keccak and event qualification references are exact immutable commit links. Individual execution records retain their precise harness and workflow revisions, compiler settings, binary identities and artifact references. The [master index](index.json) identifies the registered source baselines and additional campaign revisions separately; [source reconciliation](Common/Reports/ImplementationReview/README.md) identifies matches to the reviewed production inventory.
 
 | Qualification subject | Registered source revision(s) | Traceability |
 |---|---|---|
-| AES | Current [`59c71450e00eb0d336fd5fe373176447df57e377`](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377); original [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880) | [AES execution history and qualification revisions](Components/AES/Results/README.md) |
+| AES | Current [`59c71450e00eb0d336fd5fe373176447df57e377`](https://github.com/QRCS-CORP/QSC/commit/59c71450e00eb0d336fd5fe373176447df57e377); original [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880) | [AES execution history](Components/AES/Results/README.md) · [Current qualification register](Components/AES/Results/current-qualification.json) |
 | Keccak: SHA-3, SHAKE, cSHAKE, KMAC/KMACXOF | Scalar [`9f152147ba5cec62b443753dad9df3e1886da880`](https://github.com/QRCS-CORP/QSC/commit/9f152147ba5cec62b443753dad9df3e1886da880); hosted core [`867b83da22e208113b409a0ec67adbc2f5f97fdf`](https://github.com/QRCS-CORP/QSC/commit/867b83da22e208113b409a0ec67adbc2f5f97fdf); platform extension [`e75a1af6fd2ec58b138da176a0e74cfd1d051b4e`](https://github.com/QRCS-CORP/QSC/commit/e75a1af6fd2ec58b138da176a0e74cfd1d051b4e) | [Family execution matrix](Components/Keccak/README.md) · [Platform register](Components/Keccak/Results/Supplemental/platform-qualification.json) |
 | RCS | [`6b9f223b84b0614557d4051892786a0fcdbaa914`](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914) | [Results](Components/RCS/Results/results.json) |
 | CSX | [`023889ab3573c1be6fb4bb340aa5bbe59f4fa407`](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407) | [Results](Components/CSX/Results/results.json) |

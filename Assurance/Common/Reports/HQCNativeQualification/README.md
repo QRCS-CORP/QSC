@@ -49,7 +49,12 @@ The recorded functional and sanitizer-instrumented executions establish the obse
 ## Supporting evidence
 
 - [GitHub Actions native qualification](https://github.com/QRCS-CORP/QSC/actions/runs/49961472169)
-- [Historical results record](https://github.com/QRCS-CORP/QSC/blob/assurance/qsa-17b-evidence-records/Assurance/Components/HQC/Results/results.json)
+- [Historical results record](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/results.json)
+- [Test index](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/README.md)
+- [Claim register](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/claims.json)
+- [Archive register](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/artifacts.json)
+- [Applicability register](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/applicability.json)
+- [Dependency register](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/dependency-map.json)
 - [Machine-readable reconciliation](results.json)
 - [Integrity manifest](SHA256SUMS)
 - [NIST post-quantum standardization programme](https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization)

@@ -767,9 +767,49 @@
       "compared_files": 2,
       "upstream_source_commit": "9f152147ba5cec62b443753dad9df3e1886da880",
       "condition": "Source identity only; inheritance remains conditional on matching configuration, property, binary/model assumptions and upstream acceptance."
+    },
+    {
+      "subject": "HQC",
+      "upstream": "Keccak",
+      "property": "SHAKE and SHA3",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "record": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/dependency-map.json",
+      "upstream_subject_id": "Keccak"
+    },
+    {
+      "subject": "HQC",
+      "upstream": "SecureRandom",
+      "property": "Production RNG callback and entropy service",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "record": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/dependency-map.json",
+      "upstream_subject_id": "SecureRandom"
+    },
+    {
+      "subject": "HQC",
+      "upstream": "IntUtils",
+      "property": "Integer and conversion primitives",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "record": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/dependency-map.json",
+      "upstream_subject_id": "Utilities"
+    },
+    {
+      "subject": "HQC",
+      "upstream": "MemUtils",
+      "property": "Memory operations",
+      "condition": "Matching source, configuration and relevant implementation assumptions; inherited acceptance held.",
+      "status": "held",
+      "source_commit": "edaab8bed402a08d1c2716492545553abf59afb0",
+      "record": "https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/dependency-map.json",
+      "upstream_subject_id": "Utilities"
     }
   ],
-  "source_commit_scope": "Legacy AES/Keccak baseline; per-entry source and upstream_source_commit fields identify RCS evidence.",
+  "source_commit_scope": "Legacy AES and Keccak baseline; per-entry source fields retain the registered evidence identities. Supplemental AES and Keccak campaign revisions are identified in index.json.",
   "rcs_master_source_reconciliation": {
     "checked_master": "1a84e4d21b39bca680b08a7ce67c4ed185c7426b",
     "tested_baseline": "6b9f223b84b0614557d4051892786a0fcdbaa914",
@@ -824,6 +864,13 @@
     "note": "Historical source-specific evidence retained; configuration-specific current runtime and flags independently verified.",
     "status": "source_identity_reconciled_scope_specific",
     "record": "Components/Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json",
-    "conditional_inheritance": "Evidence inheritance requires an applicable construction, source, profile and claim; no dependent protocol acceptance is inferred."
+    "conditional_inheritance": "Evidence inheritance requires an applicable construction, source, profile and claim; no dependent protocol acceptance is inferred.",
+    "platform_qualification": {
+      "source_commit": "e75a1af6fd2ec58b138da176a0e74cfd1d051b4e",
+      "source_tree": "4adbbc1cd407c397090702d6109a640ba09b4180",
+      "record": "Components/Keccak/Results/Supplemental/platform-qualification.json",
+      "workflow_run_id": 50681641891,
+      "conditional_inheritance": "Matching source, configuration and applicable evidence properties."
+    }
   }
 }
