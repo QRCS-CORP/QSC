@@ -8,7 +8,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "QMAC-01, QMAC-02 and QMAC-03 checked exact. The original QMAC.lean preflight covers supporting lemmas.",
+  "analysis_scope": "QMAC-01 through QMAC-04 checked exact. The original QMAC.lean preflight covers supporting lemmas.",
   "module": "QMAC.lean",
   "module_sha256": "a93ee9911e27a5d6ba9afac5fc4f3a1f5a50291aaf443e58e36a1579e6d4780f",
   "source_map": [
@@ -237,7 +237,81 @@
         "QMAC-02",
         "QMAC-03"
       ],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "For distinct messages with at most d framed blocks and any fixed field offset, bound the probability of that hash difference under uniform H by min(1, d / 2^256). Count padding and length in d.",
+      "profiles": [
+        "256-bit key, 32-byte nonce, 256-bit full tag"
+      ],
+      "type": "Nat.card (AdjoinRoot modulus) = 2^256 ∧ Nat.card Block = 2^256 ∧\n    (∀ a b : Bytes, ∀ z : AdjoinRoot modulus, ∀ d : ℕ,\n      a.length < 2^64 → b.length < 2^64 → a ≠ b →\n      a.length / 32 + 2 ≤ d → b.length / 32 + 2 ≤ d →\n      offsetPoly a b z ≠ 0 ∧ (offsetPoly a b z).natDegree ≤ d ∧\n      Nat.card {x : AdjoinRoot modulus //\n        (messagePoly a).eval x + (messagePoly b).eval x = z} ≤ min (2^256) d ∧\n      uniformProb (fun x => (messagePoly a).eval x + (messagePoly b).eval x = z)\n        ≤ min 1 ((d : ℚ) / (2 : ℚ)^256)) ∧\n    (∀ cs ds : List Bytes, ∀ f : Block, ∀ z : AdjoinRoot modulus, ∀ d : ℕ,\n      cs.flatten.length < 2^64 → ds.flatten.length < 2^64 → cs.flatten ≠ ds.flatten →\n      cs.flatten.length / 32 + 2 ≤ d → ds.flatten.length / 32 + 2 ≤ d →\n      uniformBlockProb (fun h => encode (xorBlock (streamTag h f cs) (streamTag h f ds)) = z)\n        ≤ min 1 ((d : ℚ) / (2 : ℚ)^256))",
+      "type_context": "open Polynomial QRCS.QMAC",
+      "assumptions": [],
+      "domain": "Distinct fixed messages of fewer than 2^64 bytes each and a fixed field offset. Each frame contains floor(bytes / 32) + 2 blocks and has at most d blocks. H is uniform over all 2^256 elements, including zero. The streaming form allows any partitions and common final mask.",
+      "quantitative_bound": "Pr[Pm(H) + Pm′(H) = Δ] ≤ min(1, d / 2^256) for a fixed pair of distinct admitted messages, fixed Δ and uniform H. Each padded frame including the length block has at most d blocks.",
+      "model": "Difference/DifferenceModel.lean",
+      "model_sha256": {
+        "Difference.lean": "b93e3c6a7d688e559e3f5edd39697687445411eebf2120d0f9bacf85cb988687",
+        "DifferenceModel.lean": "ea290a182b2b34af02ee374f19b54c05578e28c7971ec0e8a0ecf2ad5484474e",
+        "DifferencePoly.lean": "1d04858c2a7b07e8896cac787798fe85debeccdc12927adb8c2c8b52ec2b6e18",
+        "UniformRoots.lean": "38d1ecd5ba0471b878dcf342a4d53ad6279ba0e3f39f0c81cfe6de7bd6b3593b",
+        "Verify.lean": "8963f98ddd250875bf21a7838b586e526d51fc3c8fa8262ec7cc1907da855d10",
+        "Address.lean": "90ca177e55889ad69fdf4765c09ebd505238e48fa073536b6a35647021ace22a",
+        "Arith.lean": "f78c30aa030d1aae8cbec6a30327a5b1e79199fc7bc3c887e614a70783261c97",
+        "Bits.lean": "b7ad201e8b47681b01a5d9dbb2de7188a50bd72eca950bde9b9e678e2989dad8",
+        "Convolution.lean": "fe9c33532d2b9fc7095e6333d980fedb81cda181266cedf18d2e33136994d044",
+        "Criterion.lean": "25b4ff5061c23fc22a2e16cf099253f34c8e42f67b0876901c04e052b69ba33d",
+        "FieldProof.lean": "e5988cc68e5ba44804877b8bc363a1923803cd982a6ca2f196a04a2f66ffcf98",
+        "Octets.lean": "b82a45b2543c0691e46aa81b1356f83214e8c5b8a1bd71054050605d441ced1c",
+        "Reduction.lean": "fffbad00c8c691fb03ca956d11f61871d7fd44bea0fe9ce537c0e1b6afda1305",
+        "BlockPoly.lean": "064bb07d158732100813c87aba78b9d02c5953db23225f47a6b0195079908c1d",
+        "FrameBytes.lean": "db41ed78e80e46737d344e9b40a42e07c6cfbdcb16ae546b9f1e85c28f4ea64f",
+        "Framing.lean": "660e6dd1efa4030b0d79b2ff2d2e4d17de76cf8a56d3a7c90ed6354a23a8e482",
+        "StreamFinal.lean": "214061e7757990a65fafb9172b26b81bac541ad6db908c4fc7fd19b68cd7a78b",
+        "StreamHorner.lean": "980e3a50acfac4ec5649f305b393ebfc1819649c7fd48d0a6e76243e28d05054",
+        "StreamSplit.lean": "762cc8324670208deeead3c5427dcdef8e39e09e71de24e5769f758ff4b86875",
+        "StreamState.lean": "542d359a96d81c3afb350e38d07b9d163e7b91bed9664f6dcaf5ec96cd4fc5cd"
+      },
+      "source_sha256": {
+        "Source/QSC/qmac.h": "3200ef9b47ef3525c89aadac6c6571202afaf5f04d41c38c99cf9613a6fd841f",
+        "Source/QSC/qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c"
+      },
+      "source_blobs": {
+        "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+        "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549"
+      },
+      "prerequisite_ids": [
+        "QMAC-01",
+        "QMAC-02",
+        "QMAC-03"
+      ],
+      "field_run": 52841814861,
+      "field_artifact_sha256": "6ee052796b202682a40a02ecb3d3fcfd05e38b976ced914851d9bd84f4df6fae",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "framing_run": 52843622589,
+      "framing_artifact_sha256": "53cbccec7d804f809efe197c2d7896588a79d57e9e122cb95cf9201217c9ef5a",
+      "streaming_run": 52854685412,
+      "streaming_artifact_sha256": "0c0ad6965922e4d257146525e3fa6c5006960c94eeda1e45ea8f7dd67e1e9439",
+      "measured_commit": "75e2d95fcca2e20b6b721bc88c367322d46d6314",
+      "run_id": 52856627988,
+      "job_id": 163627436678,
+      "artifact_id": 18283329931,
+      "artifact_sha256": "02d67eafe3640215fa5d1545b622d8ce753be8157a1b8d79826930ad7874d306",
+      "review": {
+        "date_utc": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A separate internal Codex reviewer who did not author the proof reviewed the statement, definitions and coverage of the frozen objective.",
+        "basis": "QRCS-LEAN-1.0, register revision 1. Positive-power coefficients, exact frame sizes, distinct root count, rational uniform mass, field-to-block bijection and streaming evaluation.",
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Uniform H is the defined finite distribution. The derivation premise and adaptive authentication experiment belong to QMAC-05.",
+          "The common mask identity is algebraic. The caller must still supply a unique nonce per new tag. The C correspondence is a source review."
+        ]
+      },
+      "evidence": "Difference/Results/evidence-review.json"
     },
     {
       "id": "QMAC-05",
@@ -352,6 +426,15 @@
       "retained": "Streaming/Results/QSA-LEAN-01_QMAC-03_18282159570.zip",
       "scope": "Streaming/README.md",
       "plan_sha256": "501461cb8c76aa7a027b9e50a860ba9a7f96ce39010543a7bbbd8dcc8d0114ad"
+    },
+    {
+      "objective": "QMAC-04",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52856627988",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52856627988/job/163627436678",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52856627988/artifacts/18283329931",
+      "retained": "Difference/Results/QSA-LEAN-01_QMAC-04_18283329931.zip",
+      "scope": "Difference/README.md",
+      "plan_sha256": "1e48590673fa0ba2836b87e2e65104f74aea144e2de5ef46734d00c170da44a0"
     }
   ]
 }

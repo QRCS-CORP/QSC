@@ -2,7 +2,7 @@
 
 **Lean 4 design analysis · QRCS-LEAN-1.0 · 30 December 2026**
 
-Lean has checked the [finite field](Field/README.md), [message framing](Framing/README.md) and [streaming recurrence](Streaming/README.md) on public QSC runners. These three exact results connect every admitted message and partition to the same polynomial evaluation and final mask. The two remaining objectives address probability bounds.
+Lean has checked all four exact QMAC objectives on public QSC runners. The [field](Field/README.md), [framing](Framing/README.md) and [streaming](Streaming/README.md) results establish the polynomial model. The [differential probability theorem](Difference/README.md) bounds the probability of any fixed hash difference for two distinct messages under uniform H. QMAC-05 addresses conditional authentication security.
 
 ## Profile and source correspondence
 
@@ -15,7 +15,7 @@ The [source](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74
 | QMAC-01 · none | fieldModel | qmac_reduce256 and qmac_gfmul256_poly, lines 149–201 | [Checked exact · field, block bijection, convolution, two folds and product](Field/README.md) |
 | QMAC-02 · 01 | framing | qmac_compute_final, lines 234–257 | [Checked exact · padding, LE64 count, block sequence and formal polynomial injectivity](Framing/README.md) |
 | QMAC-03 · 01, 02 | streaming | qmac_block_update, qsc_qmac_update and finalization, lines 210–217, 365–415 and 234–257 | [Checked exact · partition invariance, finalization and polynomial evaluation](Streaming/README.md) |
-| QMAC-04 · 01, 02, 03 | differenceBound | Recurrence and last block, lines 210–217 and 234–257 | Exact counting argument below |
+| QMAC-04 · 01, 02, 03 | differenceBound | Recurrence and last block, lines 210–217 and 234–257 | [Checked exact · distinct roots and uniform differential probability](Difference/README.md) |
 | QMAC-05 · 03, 04 | forgeryBound | qsc_qmac_initialize, lines 325–363, plus the integrating verifier | Conditional experiment and bound below |
 
 The [QSA-05C record](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/QMAC/README.md) lists 28 successful jobs, two CBMC and two BINSEC targets. The source pair matches its earlier baseline at 8d2ed568276a8009cf4bea8181640ee149c71a46. The [field model](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/QMAC/Design/field_model.py) records irreducibility and checks reduction on 512 basis elements. These retained records support correspondence review. They earn no Lean proof credit.
@@ -53,7 +53,7 @@ Let N = 2^256. For distinct admissible messages with at most d framed blocks eac
 
 **Pr[Pₘ(H) + Pₘ′(H) = Δ] ≤ min(1, d/N).**
 
-For a 32-byte limit d = 3, so the bound is informative. The remaining Lean work is to link the exact polynomial model to the field root-count theorem and uniform finite probability.
+The [registered theorem](Difference/DifferenceModel.lean) counts distinct field inputs and normalizes by the full field order. It also proves the bound for 32-byte inputs to the streaming recurrence under arbitrary partitioning. Each frame has floor(n/32) + 2 blocks. A 32-byte limit gives d = 3 and an upper bound of 3/2²⁵⁶.
 
 ## QMAC-05 · Conditional authentication argument
 
@@ -70,4 +70,4 @@ With ε denoting the joint derivation PRF advantage, the target is **Pr[first fr
 
 Lean 4.37.0 accepted 15 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-01 analysis source](QMAC.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) credits three of five objectives. Each job reused the shared qualification. The streaming job verified both prerequisite archives and ran only the new export check. No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) credits four of five objectives. Each job reused the shared qualification. The QMAC-04 runner verified three prerequisite archives and checked only the new export. No native implementation equivalence or independent certification is claimed.
