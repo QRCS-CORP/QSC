@@ -2,7 +2,7 @@
 
 **Lean 4 design analysis · QRCS-LEAN-1.0 · 30 December 2026**
 
-The principal proof obligation is to connect a byte-level message to a distinct formal polynomial before applying a finite-field probability bound. The accompanying [QMAC.lean](QMAC.lean) supplies model lemmas for byte order, framing and partition-independent accumulation. The public runner checked [QMAC-01, the exact field model](Field/README.md). QMAC-02 through QMAC-05 remain open. The sections below distinguish the checked result from the remaining mathematical arguments.
+The principal proof obligation is to connect a byte-level message to a distinct formal polynomial before applying a finite-field probability bound. The accompanying [QMAC.lean](QMAC.lean) supplies model lemmas for byte order, framing and partition-independent accumulation. The public runner checked [QMAC-01, the field model](Field/README.md), and [QMAC-02, the framing and polynomial encoding](Framing/README.md). QMAC-03 through QMAC-05 remain open. The sections below distinguish the checked result from the remaining mathematical arguments.
 
 ## Profile and source correspondence
 
@@ -13,7 +13,7 @@ The [source](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74
 | Objective and prerequisite IDs | Frozen export under QRCS.QMAC | Source mapping | Current contribution |
 |---|---|---|---|
 | QMAC-01 · none | fieldModel | qmac_reduce256 and qmac_gfmul256_poly, lines 149–201 | [Checked exact · field, block bijection, convolution, two folds and product](Field/README.md) |
-| QMAC-02 · 01 | framing | qmac_compute_final, lines 234–257 | Framed byte length and injectivity |
+| QMAC-02 · 01 | framing | qmac_compute_final, lines 234–257 | [Checked exact · padding, LE64 count, block sequence and formal polynomial injectivity](Framing/README.md) |
 | QMAC-03 · 01, 02 | streaming | qmac_block_update, qsc_qmac_update and finalization, lines 210–217, 365–415 and 234–257 | Buffer occupancy, byte count, alignment and tag equivalence |
 | QMAC-04 · 01, 02, 03 | differenceBound | Recurrence and last block, lines 210–217 and 234–257 | Exact counting argument below |
 | QMAC-05 · 03, 04 | forgeryBound | qsc_qmac_initialize, lines 325–363, plus the integrating verifier | Conditional experiment and bound below |
@@ -28,9 +28,9 @@ Let P = X^256 + X^10 + X^5 + X^2 + 1 and R = P + X^256 over GF(2). A product wri
 
 ## QMAC-02 · Framing and polynomial uniqueness
 
-Let n be the byte count with 0 ≤ n < 2^64. Append a single byte 0x80 and then 31 − (n mod 32) zero bytes. The last block contains LE64(n), 23 zeros and a final 0x01. The result has floor(n/32) + 2 blocks. Equality of two frames implies equality of their last 32 bytes, hence their encoded lengths and their original prefixes. The Lean statement frameInjective uses 256^8 as the same limit.
+Let n be the byte count with 0 ≤ n < 2^64. Append a single byte 0x80 and then 31 − (n mod 32) zero bytes. The last block contains LE64(n), 23 zeros and a final 0x01. The result has floor(n/32) + 2 blocks. Equality of two frames implies equality of their last 32 bytes, hence their encoded lengths and their original prefixes. The [registered theorem](Framing/FramingModel.lean) binds both original lengths independently to the 64-bit range.
 
-For blocks B₁ through Bₖ form the formal polynomial Pₘ(X) = B₁ X^k + … + Bₖ X. Its coefficient of X is the length block. Equality of polynomials first recovers n from that coefficient, then k, then all k coefficients including leading zeros. This argument avoids assuming that the degree determines the number of blocks. Formalizing the block partition and coefficient extraction over the QMAC field remains open.
+For blocks B₁ through Bₖ form the formal polynomial Pₘ(X) = B₁ X^k + … + Bₖ X. Its coefficient of X is the length block. Equality of polynomials first recovers n from that coefficient, then k, then all k coefficients including leading zeros. This argument avoids assuming that the degree determines the number of blocks. Lean checked the byte layout, block partition and every coefficient position using the field encoding from QMAC-01. The result concerns formal polynomials. Evaluation at H is a separate operation.
 
 ## QMAC-03 · Streaming contract
 
@@ -70,4 +70,4 @@ With ε denoting the joint derivation PRF advantage, the target is **Pr[first fr
 
 Lean 4.37.0 accepted 15 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-01 analysis source](QMAC.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) now credits one of five objectives. The QMAC-01 job reused the qualification with zero control reruns. No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) credits two of five objectives. Both jobs reused the shared qualification. The framing job used the verified field sources without repeating the field export check. No native implementation equivalence or independent certification is claimed.

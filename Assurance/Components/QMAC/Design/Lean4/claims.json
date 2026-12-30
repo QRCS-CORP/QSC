@@ -8,7 +8,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "QMAC-01 checked exact. The four remaining objectives are open. The original QMAC.lean preflight covers supporting lemmas.",
+  "analysis_scope": "QMAC-01 and QMAC-02 checked exact. The original QMAC.lean preflight covers supporting lemmas.",
   "module": "QMAC.lean",
   "module_sha256": "a93ee9911e27a5d6ba9afac5fc4f3a1f5a50291aaf443e58e36a1579e6d4780f",
   "source_map": [
@@ -87,7 +87,68 @@
       "requires": [
         "QMAC-01"
       ],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove injectivity of the framed sequence and its formal coefficient polynomial. Append 0x80 and zero fill even at a block boundary, then LE64(byte length), 23 zero bytes and 0x01. Include leading zero blocks and unequal lengths.",
+      "profiles": [
+        "256-bit key, 32-byte nonce, 256-bit full tag"
+      ],
+      "type": "(∀ n : ℕ, pad n = 128 :: List.replicate (31 - n % 32) 0 ∧\n      (pad n).length = 32 - n % 32 ∧\n      (n % 32 = 0 → pad n = 128 :: List.replicate 31 0)) ∧\n    (∀ n : ℕ, n < 2^64 →\n      (lengthBlock n).val = toLE 8 n ++ (List.replicate 23 0 ++ [1]) ∧\n      fromLE ((lengthBlock n).val.take 8) = n) ∧\n    (∀ m : Bytes, m.length < 2^64 →\n      frame m = body m ++ [lengthBlock m.length] ∧\n      serialize (body m) = m ++ pad m.length ∧\n      serialize (frame m) = (m ++ pad m.length) ++ (lengthBlock m.length).val ∧\n      (frame m).length = m.length / 32 + 2 ∧\n      (serialize (frame m)).length = (m.length / 32 + 2) * 32 ∧\n      (messagePoly m).coeff 0 = 0 ∧\n      (∀ j : ℕ, (frame m).length < j → (messagePoly m).coeff j = 0) ∧\n      (∀ i : ℕ, ∀ hi : i < (frame m).length,\n        (messagePoly m).coeff ((frame m).length - i) = encode ((frame m)[i]'hi)) ∧\n      (messagePoly m).coeff 1 = encode (lengthBlock m.length) ∧\n      readCount ((messagePoly m).coeff 1) = m.length) ∧\n    (∀ a b : Bytes, a.length < 2^64 → b.length < 2^64 →\n      (serialize (frame a) = serialize (frame b) ↔ a = b) ∧\n      (frame a = frame b ↔ a = b) ∧\n      ((messagePoly a).coeff 1 = (messagePoly b).coeff 1 ↔ a.length = b.length) ∧\n      (messagePoly a = messagePoly b ↔ a = b))",
+      "type_context": "open Polynomial QRCS.QMAC",
+      "assumptions": [],
+      "domain": "Each octet string has original byte length below 2^64.",
+      "quantitative_bound": null,
+      "model": "Framing/FramingModel.lean",
+      "model_sha256": {
+        "Address.lean": "90ca177e55889ad69fdf4765c09ebd505238e48fa073536b6a35647021ace22a",
+        "Arith.lean": "f78c30aa030d1aae8cbec6a30327a5b1e79199fc7bc3c887e614a70783261c97",
+        "Bits.lean": "b7ad201e8b47681b01a5d9dbb2de7188a50bd72eca950bde9b9e678e2989dad8",
+        "Convolution.lean": "fe9c33532d2b9fc7095e6333d980fedb81cda181266cedf18d2e33136994d044",
+        "Criterion.lean": "25b4ff5061c23fc22a2e16cf099253f34c8e42f67b0876901c04e052b69ba33d",
+        "FieldProof.lean": "e5988cc68e5ba44804877b8bc363a1923803cd982a6ca2f196a04a2f66ffcf98",
+        "Octets.lean": "b82a45b2543c0691e46aa81b1356f83214e8c5b8a1bd71054050605d441ced1c",
+        "Reduction.lean": "fffbad00c8c691fb03ca956d11f61871d7fd44bea0fe9ce537c0e1b6afda1305",
+        "BlockPoly.lean": "064bb07d158732100813c87aba78b9d02c5953db23225f47a6b0195079908c1d",
+        "FrameBytes.lean": "db41ed78e80e46737d344e9b40a42e07c6cfbdcb16ae546b9f1e85c28f4ea64f",
+        "Framing.lean": "660e6dd1efa4030b0d79b2ff2d2e4d17de76cf8a56d3a7c90ed6354a23a8e482",
+        "FramingModel.lean": "c665a2b943fed9b52601a583985638c911c4d6cdc61a1240c59780aef56a3436",
+        "Verify.lean": "e1cbb2c74a53d9f349045552f4a24d498e6709005313222914e0ed01defe8f15"
+      },
+      "source_sha256": {
+        "Source/QSC/qmac.h": "3200ef9b47ef3525c89aadac6c6571202afaf5f04d41c38c99cf9613a6fd841f",
+        "Source/QSC/qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c"
+      },
+      "source_blobs": {
+        "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+        "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549"
+      },
+      "prerequisite_ids": [
+        "QMAC-01"
+      ],
+      "field_run": 52841814861,
+      "field_artifact_sha256": "6ee052796b202682a40a02ecb3d3fcfd05e38b976ced914851d9bd84f4df6fae",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "bab31967a4f1664a72f6d6c11e00a63ccc2e3b49",
+      "run_id": 52843622589,
+      "job_id": 163583262785,
+      "artifact_id": 18279995634,
+      "artifact_sha256": "53cbccec7d804f809efe197c2d7896588a79d57e9e122cb95cf9201217c9ef5a",
+      "review": {
+        "date_utc": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal reviewer who did not author these five modules checked the source correspondence and statement. This is an internal engineering decision.",
+        "basis": "QRCS-LEAN-1.0, register revision 1. The two messages have independent length bounds. Recovery uses the exact count before comparing block sequences. The proof makes no assumption about the leading coefficient.",
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Formal polynomial equality over the verified field. Evaluation at one field element may identify different polynomials.",
+          "The object is the design encoding. Streaming refinement and compiled C equivalence are separate questions."
+        ]
+      },
+      "evidence": "Framing/Results/evidence-review.json"
     },
     {
       "id": "QMAC-03",
@@ -205,6 +266,15 @@
       "retained": "Field/Results/QSA-LEAN-01_QMAC-01_18279385320.zip",
       "scope": "Field/README.md",
       "plan_sha256": "df52d0e85b725b984617ac795b5da5b4f23f7a1bd2e963ac391ead9fae0c99bc"
+    },
+    {
+      "objective": "QMAC-02",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52843622589",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52843622589/job/163583262785",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52843622589/artifacts/18279995634",
+      "retained": "Framing/Results/QSA-LEAN-01_QMAC-02_18279995634.zip",
+      "scope": "Framing/README.md",
+      "plan_sha256": "0edbab6ef2ec006cfd00faf78e868fea8befe803fec9c33a221158317e996b32"
     }
   ]
 }
