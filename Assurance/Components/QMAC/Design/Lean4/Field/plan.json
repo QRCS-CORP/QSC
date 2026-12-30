@@ -1,0 +1,47 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-01",
+  "objective": "QMAC-01",
+  "declaration": "QRCS.QMAC.fieldModel",
+  "type": "modulus = X^256 + X^10 + X^5 + X^2 + 1 ∧\n    Irreducible modulus ∧\n    IsField (AdjoinRoot modulus) ∧\n    Nat.card (AdjoinRoot modulus) = 2^256 ∧\n    Function.Bijective encode ∧\n    (∀ m : Block, ∀ i j : ℕ, ∀ hi : i < 32, j < 8 →\n      (bits (unpack m).val).coeff (8*i+j) =\n        if (m.val[i]'(by rw [m.property]; exact hi)).val.testBit j then 1 else 0) ∧\n    (∀ a b : Fin (2^256),\n      bits (carryless 256 a.val b.val) = bits a.val * bits b.val) ∧\n    (∀ n : ℕ, n < 2^512 →\n      reduce n < 2^256 ∧ bits (reduce n) = bits n %ₘ modulus ∧\n      ∀ i : ℕ, i < 4 → limb (reduce n) i = reducedWord n i) ∧\n    (∀ a b : Block, encode (mulBlock a b) = encode a * encode b)",
+  "type_context": "open Polynomial QRCS.QMAC",
+  "assumptions": [],
+  "qualification_run": 52838402273,
+  "modules": [
+    "Arith",
+    "Octets",
+    "Address",
+    "Limbs",
+    "Bits",
+    "Convolution",
+    "Criterion",
+    "Reduction",
+    "FieldProof",
+    "FieldModel",
+    "Verify"
+  ],
+  "imports": [
+    "Mathlib.Algebra.CharP.Two",
+    "Mathlib.Algebra.Polynomial.Coeff",
+    "Mathlib.Algebra.Polynomial.Degree.Defs",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.FieldTheory.Finite.Extension",
+    "Mathlib.RingTheory.AdjoinRoot",
+    "Mathlib.Tactic.Ring"
+  ],
+  "files": {
+    ".github/workflows/assurance-qsa-lean-01-field.yml": "fb3648e674a53a92d4783b35bfea56f3e4627aca13ceffc48086622caa65a48f",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Address.lean": "90ca177e55889ad69fdf4765c09ebd505238e48fa073536b6a35647021ace22a",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Arith.lean": "f78c30aa030d1aae8cbec6a30327a5b1e79199fc7bc3c887e614a70783261c97",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Bits.lean": "b7ad201e8b47681b01a5d9dbb2de7188a50bd72eca950bde9b9e678e2989dad8",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Convolution.lean": "fe9c33532d2b9fc7095e6333d980fedb81cda181266cedf18d2e33136994d044",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Criterion.lean": "25b4ff5061c23fc22a2e16cf099253f34c8e42f67b0876901c04e052b69ba33d",
+    "Assurance/Components/QMAC/Design/Lean4/Field/FieldModel.lean": "b281eb9d351130ade35fd70a262220130f9d84d9564e83f327402ce72e40f84a",
+    "Assurance/Components/QMAC/Design/Lean4/Field/FieldProof.lean": "e5988cc68e5ba44804877b8bc363a1923803cd982a6ca2f196a04a2f66ffcf98",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Limbs.lean": "7108e561361c74135ba2cad4ba268e5c30fb737a24543c110df54cdde711c3e1",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Octets.lean": "b82a45b2543c0691e46aa81b1356f83214e8c5b8a1bd71054050605d441ced1c",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Reduction.lean": "fffbad00c8c691fb03ca956d11f61871d7fd44bea0fe9ce537c0e1b6afda1305",
+    "Assurance/Components/QMAC/Design/Lean4/Field/Verify.lean": "a17d453ade606d101c7d46d7a68098130ec90b28ee6209263fc5b9009f1a1dac",
+    "Assurance/Components/QMAC/Design/Lean4/Field/run.py": "b3b14946608b3c43dcd3dc46368039e6d206dfd7ae7601cebf65b52987090171"
+  }
+}
