@@ -8,7 +8,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "Supporting lemmas only. No registered construction objective accepted.",
+  "analysis_scope": "QMAC-01 checked exact. The four remaining objectives are open. The original QMAC.lean preflight covers supporting lemmas.",
   "module": "QMAC.lean",
   "module_sha256": "a93ee9911e27a5d6ba9afac5fc4f3a1f5a50291aaf443e58e36a1579e6d4780f",
   "source_map": [
@@ -24,7 +24,61 @@
       "declaration": "QRCS.QMAC.fieldModel",
       "class": "exact",
       "requires": [],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove irreducibility of X^256 + X^10 + X^5 + X^2 + 1 over GF(2). Prove the little-endian 32-byte conversion is a bijection and the modeled carryless multiplication and reduction agree with quotient-field multiplication.",
+      "profiles": [
+        "256-bit key, 32-byte nonce, 256-bit full tag"
+      ],
+      "type": "modulus = X^256 + X^10 + X^5 + X^2 + 1 ∧\n    Irreducible modulus ∧\n    IsField (AdjoinRoot modulus) ∧\n    Nat.card (AdjoinRoot modulus) = 2^256 ∧\n    Function.Bijective encode ∧\n    (∀ m : Block, ∀ i j : ℕ, ∀ hi : i < 32, j < 8 →\n      (bits (unpack m).val).coeff (8*i+j) =\n        if (m.val[i]'(by rw [m.property]; exact hi)).val.testBit j then 1 else 0) ∧\n    (∀ a b : Fin (2^256),\n      bits (carryless 256 a.val b.val) = bits a.val * bits b.val) ∧\n    (∀ n : ℕ, n < 2^512 →\n      reduce n < 2^256 ∧ bits (reduce n) = bits n %ₘ modulus ∧\n      ∀ i : ℕ, i < 4 → limb (reduce n) i = reducedWord n i) ∧\n    (∀ a b : Block, encode (mulBlock a b) = encode a * encode b)",
+      "type_context": "open Polynomial QRCS.QMAC",
+      "assumptions": [],
+      "quantitative_bound": null,
+      "model": "Field/FieldModel.lean",
+      "model_sha256": {
+        "Address.lean": "90ca177e55889ad69fdf4765c09ebd505238e48fa073536b6a35647021ace22a",
+        "Arith.lean": "f78c30aa030d1aae8cbec6a30327a5b1e79199fc7bc3c887e614a70783261c97",
+        "Bits.lean": "b7ad201e8b47681b01a5d9dbb2de7188a50bd72eca950bde9b9e678e2989dad8",
+        "Convolution.lean": "fe9c33532d2b9fc7095e6333d980fedb81cda181266cedf18d2e33136994d044",
+        "Criterion.lean": "25b4ff5061c23fc22a2e16cf099253f34c8e42f67b0876901c04e052b69ba33d",
+        "FieldModel.lean": "b281eb9d351130ade35fd70a262220130f9d84d9564e83f327402ce72e40f84a",
+        "FieldProof.lean": "e5988cc68e5ba44804877b8bc363a1923803cd982a6ca2f196a04a2f66ffcf98",
+        "Limbs.lean": "7108e561361c74135ba2cad4ba268e5c30fb737a24543c110df54cdde711c3e1",
+        "Octets.lean": "b82a45b2543c0691e46aa81b1356f83214e8c5b8a1bd71054050605d441ced1c",
+        "Reduction.lean": "fffbad00c8c691fb03ca956d11f61871d7fd44bea0fe9ce537c0e1b6afda1305",
+        "Verify.lean": "a17d453ade606d101c7d46d7a68098130ec90b28ee6209263fc5b9009f1a1dac"
+      },
+      "source_sha256": {
+        "Source/QSC/qmac.h": "3200ef9b47ef3525c89aadac6c6571202afaf5f04d41c38c99cf9613a6fd841f",
+        "Source/QSC/qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c"
+      },
+      "source_blobs": {
+        "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+        "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549"
+      },
+      "prerequisite_ids": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "4cf554102abcc4be7edfc174f0345c78fae253fe",
+      "run_id": 52841814861,
+      "job_id": 163577108406,
+      "artifact_id": 18279385320,
+      "artifact_sha256": "6ee052796b202682a40a02ecb3d3fcfd05e38b976ced914851d9bd84f4df6fae",
+      "review": {
+        "date_utc": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "Collaborative internal review by the proof authors. No independent third-party validation.",
+        "basis": "Reviewed the full type, proof definitions, frozen source mapping, public runner log, input hashes, archive and axiom report against QRCS-LEAN-1.0.",
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Design model with explicit 64-bit limb equations. Native C and ISA equivalence remain separate.",
+          "No QMAC-02 through QMAC-05 result, implementation safety, timing, security-bit rating or public certification decision."
+        ]
+      },
+      "evidence": "Field/Results/evidence-review.json"
     },
     {
       "id": "QMAC-02",
@@ -142,5 +196,15 @@
       ]
     }
   },
-  "hosted_construction_results": []
+  "hosted_construction_results": [
+    {
+      "objective": "QMAC-01",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52841814861",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52841814861/job/163577108406",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52841814861/artifacts/18279385320",
+      "retained": "Field/Results/QSA-LEAN-01_QMAC-01_18279385320.zip",
+      "scope": "Field/README.md",
+      "plan_sha256": "df52d0e85b725b984617ac795b5da5b4f23f7a1bd2e963ac391ead9fae0c99bc"
+    }
+  ]
 }

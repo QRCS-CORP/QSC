@@ -2,7 +2,7 @@
 
 **Lean 4 design analysis · QRCS-LEAN-1.0 · 30 December 2026**
 
-The principal proof obligation is to connect a byte-level message to a distinct formal polynomial before applying a finite-field probability bound. The accompanying [QMAC.lean](QMAC.lean) supplies model lemmas for byte order, framing and partition-independent accumulation. The five frozen exports remain open. This document gives the mathematical argument and identifies which steps still require mechanization. Hosted evidence determines which supporting lemmas have passed.
+The principal proof obligation is to connect a byte-level message to a distinct formal polynomial before applying a finite-field probability bound. The accompanying [QMAC.lean](QMAC.lean) supplies model lemmas for byte order, framing and partition-independent accumulation. The public runner checked [QMAC-01, the exact field model](Field/README.md). QMAC-02 through QMAC-05 remain open. The sections below distinguish the checked result from the remaining mathematical arguments.
 
 ## Profile and source correspondence
 
@@ -12,7 +12,7 @@ The [source](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74
 
 | Objective and prerequisite IDs | Frozen export under QRCS.QMAC | Source mapping | Current contribution |
 |---|---|---|---|
-| QMAC-01 · none | fieldModel | qmac_reduce256 and qmac_gfmul256_poly, lines 149–201 | Little-endian range and two round trips |
+| QMAC-01 · none | fieldModel | qmac_reduce256 and qmac_gfmul256_poly, lines 149–201 | [Checked exact · field, block bijection, convolution, two folds and product](Field/README.md) |
 | QMAC-02 · 01 | framing | qmac_compute_final, lines 234–257 | Framed byte length and injectivity |
 | QMAC-03 · 01, 02 | streaming | qmac_block_update, qsc_qmac_update and finalization, lines 210–217, 365–415 and 234–257 | Buffer occupancy, byte count, alignment and tag equivalence |
 | QMAC-04 · 01, 02, 03 | differenceBound | Recurrence and last block, lines 210–217 and 234–257 | Exact counting argument below |
@@ -24,7 +24,7 @@ The [QSA-05C record](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c11
 
 For a byte vector of length w the integer representation is the sum of byte i times 256^i. The lemmas leWidth, readBound, readAfterWrite and writeAfterRead specialize to w = 32 for blocks and w = 8 for lengths. Thus byte position zero carries the low-order bits. In the polynomial representation bit i is the coefficient of X^i.
 
-Let P = X^256 + X^10 + X^5 + X^2 + 1 and R = P + X^256 over GF(2). A product written L + X^256 U reduces first to L + R U. Its overflow above bit 255 fits in ten bits. Fold that overflow through R once more. The resulting contribution has degree at most 19, which explains why the second fold touches only the low limb. Mechanization still needs the irreducibility certificate for P, the bit-to-polynomial isomorphism, carryless convolution and equality of both limb folds to the quotient operation. A field theorem alone would leave the native implementation correspondence separate.
+Let P = X^256 + X^10 + X^5 + X^2 + 1 and R = P + X^256 over GF(2). A product written L + X^256 U reduces first to L + R U. Its overflow above bit 255 fits in ten bits. Fold that overflow through R once more. The resulting contribution has degree at most 19, which explains why the second fold touches only the low limb. Lean proved irreducibility, the bit and byte representation, carryless convolution and canonical reduction, including agreement with the four output limb equations. The [registered theorem](Field/FieldModel.lean) proves the product identity for every pair of blocks. Native implementation equivalence remains outside this theorem.
 
 ## QMAC-02 · Framing and polynomial uniqueness
 
@@ -70,4 +70,4 @@ With ε denoting the joint derivation PRF advantage, the target is **Pr[first fr
 
 Lean 4.37.0 accepted 15 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-01 analysis source](QMAC.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. All 5 QMAC construction objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) now credits one of five objectives. The QMAC-01 job reused the qualification with zero control reruns. No native implementation equivalence or independent certification is claimed.
