@@ -1,0 +1,146 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "phase": "QSA-LEAN-01",
+  "construction": "QMAC",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "profiles": [
+    "256-bit key, 32-byte nonce, 256-bit full tag"
+  ],
+  "register_revision": 1,
+  "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
+  "analysis_scope": "Supporting lemmas only. No registered construction objective accepted.",
+  "module": "QMAC.lean",
+  "module_sha256": "a93ee9911e27a5d6ba9afac5fc4f3a1f5a50291aaf443e58e36a1579e6d4780f",
+  "source_map": [
+    "Source/QSC/qmac.c#qmac_reduce256",
+    "Source/QSC/qmac.c#qmac_compute_final",
+    "Source/QSC/qmac.c#qsc_qmac_initialize",
+    "Source/QSC/qmac.c#qsc_qmac_update",
+    "Source/QSC/qmac.h"
+  ],
+  "construction_objectives": [
+    {
+      "id": "QMAC-01",
+      "declaration": "QRCS.QMAC.fieldModel",
+      "class": "exact",
+      "requires": [],
+      "disposition": "unproved"
+    },
+    {
+      "id": "QMAC-02",
+      "declaration": "QRCS.QMAC.framing",
+      "class": "exact",
+      "requires": [
+        "QMAC-01"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "QMAC-03",
+      "declaration": "QRCS.QMAC.streaming",
+      "class": "exact",
+      "requires": [
+        "QMAC-01",
+        "QMAC-02"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "QMAC-04",
+      "declaration": "QRCS.QMAC.differenceBound",
+      "class": "exact",
+      "requires": [
+        "QMAC-01",
+        "QMAC-02",
+        "QMAC-03"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "QMAC-05",
+      "declaration": "QRCS.QMAC.forgeryBound",
+      "class": "conditional",
+      "requires": [
+        "QMAC-03",
+        "QMAC-04"
+      ],
+      "disposition": "unproved"
+    }
+  ],
+  "local_preflight": {
+    "date": "2026-12-30",
+    "compiler": "Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "command": "lean -DwarningAsError=true QMAC.lean",
+    "exit": 0,
+    "verified_distribution_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "log_sha256": "e3d585cf75fc8f5be38cafff965cc8a3472dd733f558802226a8b9298af0a82e",
+    "supporting_lemmas": 15,
+    "reported_axioms": {
+      "QRCS.QMAC.Model.leWidth": [
+        "propext"
+      ],
+      "QRCS.QMAC.Model.readAfterWrite": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.writeAfterRead": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.readBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.trailerWidth": [
+        "propext"
+      ],
+      "QRCS.QMAC.Model.frameWidth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.frameInjective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.feedCount": [],
+      "QRCS.QMAC.Model.feedOccupancy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.updateCount": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.updateOccupancy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.finalAlignment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.partitionState": [
+        "propext",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.partitionTag": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.QMAC.Model.emptyFrame": [
+        "propext"
+      ]
+    }
+  },
+  "hosted_construction_results": []
+}

@@ -1,0 +1,156 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "phase": "QSA-LEAN-03",
+  "construction": "RCS",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "profiles": [
+    "RCS-256/14",
+    "RCS-256/22",
+    "RCS-512/21",
+    "RCS-512/30"
+  ],
+  "register_revision": 1,
+  "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
+  "analysis_scope": "Supporting lemmas only. No registered construction objective accepted.",
+  "module": "RCS.lean",
+  "module_sha256": "77c304f7219e370a37d29e752ec9f58e0c3b06897604b06c9a441eef75461dda",
+  "source_map": [
+    "Source/QSC/rcs.c#rcs_transform_valid",
+    "Source/QSC/rcs.c#qsc_rcs_initialize",
+    "Source/QSC/rcs.c#qsc_rcs_set_associated",
+    "Source/QSC/rcs.c#qsc_rcs_transform",
+    "Source/QSC/rcs.c#qsc_rcs_extended_transform",
+    "Source/QSC/sha3.c#qsc_kmac_finalize"
+  ],
+  "construction_objectives": [
+    {
+      "id": "RCS-01",
+      "declaration": "QRCS.RCS.coreInverse",
+      "class": "exact",
+      "requires": [],
+      "disposition": "unproved"
+    },
+    {
+      "id": "RCS-02",
+      "declaration": "QRCS.RCS.keyLayout",
+      "class": "exact",
+      "requires": [],
+      "disposition": "unproved"
+    },
+    {
+      "id": "RCS-03",
+      "declaration": "QRCS.RCS.counterStream",
+      "class": "exact",
+      "requires": [
+        "RCS-01",
+        "RCS-02"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "RCS-04",
+      "declaration": "QRCS.RCS.recordSemantics",
+      "class": "exact",
+      "requires": [
+        "RCS-03"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "RCS-05",
+      "declaration": "QRCS.RCS.freshSecurity",
+      "class": "conditional",
+      "requires": [
+        "RCS-02",
+        "RCS-03",
+        "RCS-04"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "RCS-06",
+      "declaration": "QRCS.RCS.onlineSecurity",
+      "class": "conditional",
+      "requires": [
+        "RCS-02",
+        "RCS-03",
+        "RCS-04"
+      ],
+      "disposition": "unproved"
+    }
+  ],
+  "local_preflight": {
+    "date": "2026-12-30",
+    "compiler": "Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "command": "lean -DwarningAsError=true RCS.lean",
+    "exit": 0,
+    "verified_distribution_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "log_sha256": "7aac832b237a165469242eb64b41a64887482c7a24a4dc9916a0738d4443c354",
+    "supporting_lemmas": 14,
+    "reported_axioms": {
+      "QRCS.RCS.Model.profileLayout": [],
+      "QRCS.RCS.Model.disjointSlices": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.packUnpack": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.unpackPack": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.undoShift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.addKeyTwice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.inverseComposition": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.ceilingBlocks": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.chunkCounter": [
+        "propext"
+      ],
+      "QRCS.RCS.Model.counterGuard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.suffixGuard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.tagCapacity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.xorRecovery": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.RCS.Model.checkpointLaws": [
+        "propext"
+      ]
+    }
+  },
+  "hosted_construction_results": []
+}

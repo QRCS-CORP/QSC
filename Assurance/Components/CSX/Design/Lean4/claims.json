@@ -1,0 +1,136 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "phase": "QSA-LEAN-04",
+  "construction": "CSX",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "profiles": [
+    "CSX-512/20",
+    "CSX-512/40"
+  ],
+  "register_revision": 1,
+  "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
+  "analysis_scope": "Supporting lemmas only. No registered construction objective accepted.",
+  "module": "CSX.lean",
+  "module_sha256": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15",
+  "source_map": [
+    "Source/QSC/csx.c#csx_transform_valid",
+    "Source/QSC/csx.c#qsc_csx_initialize",
+    "Source/QSC/csx.c#qsc_csx_set_associated",
+    "Source/QSC/csx.c#qsc_csx_transform",
+    "Source/QSC/csx.c#qsc_csx_extended_transform",
+    "Source/QSC/sha3.c#qsc_kmac_finalize"
+  ],
+  "construction_objectives": [
+    {
+      "id": "CSX-01",
+      "declaration": "QRCS.CSX.coreInverse",
+      "class": "exact",
+      "requires": [],
+      "disposition": "unproved"
+    },
+    {
+      "id": "CSX-02",
+      "declaration": "QRCS.CSX.keyLayout",
+      "class": "exact",
+      "requires": [],
+      "disposition": "unproved"
+    },
+    {
+      "id": "CSX-03",
+      "declaration": "QRCS.CSX.counterStream",
+      "class": "exact",
+      "requires": [
+        "CSX-01",
+        "CSX-02"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "CSX-04",
+      "declaration": "QRCS.CSX.recordSemantics",
+      "class": "exact",
+      "requires": [
+        "CSX-03"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "CSX-05",
+      "declaration": "QRCS.CSX.freshSecurity",
+      "class": "conditional",
+      "requires": [
+        "CSX-02",
+        "CSX-03",
+        "CSX-04"
+      ],
+      "disposition": "unproved"
+    },
+    {
+      "id": "CSX-06",
+      "declaration": "QRCS.CSX.onlineSecurity",
+      "class": "conditional",
+      "requires": [
+        "CSX-02",
+        "CSX-03",
+        "CSX-04"
+      ],
+      "disposition": "unproved"
+    }
+  ],
+  "local_preflight": {
+    "date": "2026-12-30",
+    "compiler": "Lean 4.37.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+    "command": "lean -DwarningAsError=true CSX.lean",
+    "exit": 0,
+    "verified_distribution_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "log_sha256": "ee08875228febf2cfc2d1b835bac9da3c631f614d80be60bb131c98fa120bfe8",
+    "supporting_lemmas": 9,
+    "reported_axioms": {
+      "QRCS.CSX.Model.undoLeft": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.undoRight": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.changeCancel": [
+        "propext",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.reversiblePairs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.nameWidth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.sliceSeparation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.blockCeiling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.counterCheck": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "QRCS.CSX.Model.xorRecovery": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "hosted_construction_results": []
+}
