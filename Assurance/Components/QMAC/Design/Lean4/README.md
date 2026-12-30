@@ -2,7 +2,7 @@
 
 **Lean 4 design analysis · QRCS-LEAN-1.0 · 30 December 2026**
 
-The principal proof obligation is to connect a byte-level message to a distinct formal polynomial before applying a finite-field probability bound. The accompanying [QMAC.lean](QMAC.lean) supplies model lemmas for byte order, framing and partition-independent accumulation. The public runner checked [QMAC-01, the field model](Field/README.md), and [QMAC-02, the framing and polynomial encoding](Framing/README.md). QMAC-03 through QMAC-05 remain open. The sections below distinguish the checked result from the remaining mathematical arguments.
+Lean has checked the [finite field](Field/README.md), [message framing](Framing/README.md) and [streaming recurrence](Streaming/README.md) on public QSC runners. These three exact results connect every admitted message and partition to the same polynomial evaluation and final mask. The two remaining objectives address probability bounds.
 
 ## Profile and source correspondence
 
@@ -14,7 +14,7 @@ The [source](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74
 |---|---|---|---|
 | QMAC-01 · none | fieldModel | qmac_reduce256 and qmac_gfmul256_poly, lines 149–201 | [Checked exact · field, block bijection, convolution, two folds and product](Field/README.md) |
 | QMAC-02 · 01 | framing | qmac_compute_final, lines 234–257 | [Checked exact · padding, LE64 count, block sequence and formal polynomial injectivity](Framing/README.md) |
-| QMAC-03 · 01, 02 | streaming | qmac_block_update, qsc_qmac_update and finalization, lines 210–217, 365–415 and 234–257 | Buffer occupancy, byte count, alignment and tag equivalence |
+| QMAC-03 · 01, 02 | streaming | qmac_block_update, qsc_qmac_update and finalization, lines 210–217, 365–415 and 234–257 | [Checked exact · partition invariance, finalization and polynomial evaluation](Streaming/README.md) |
 | QMAC-04 · 01, 02, 03 | differenceBound | Recurrence and last block, lines 210–217 and 234–257 | Exact counting argument below |
 | QMAC-05 · 03, 04 | forgeryBound | qsc_qmac_initialize, lines 325–363, plus the integrating verifier | Conditional experiment and bound below |
 
@@ -34,9 +34,9 @@ For blocks B₁ through Bₖ form the formal polynomial Pₘ(X) = B₁ X^k + …
 
 ## QMAC-03 · Streaming contract
 
-The model starts at zero with an empty buffer. Each byte increments the count, and filling 32 bytes updates the accumulator and clears the pending list. Instantiate the generic step with horner using field addition and multiplication, i.e. Y becomes (Y + B)H. The final mask adds F. The model tracks natural counts and applies to QSC only within the stated length bound, with representable buffers, valid initialization and exclusive context ownership.
+The [registered streaming theorem](Streaming/StreamingModel.lean) proves that arbitrary partitioning preserves the accumulator, exact pending suffix and original byte count. Each update absorbs the complete blocks of the pending bytes followed by the new input. At every prefix the pending length is the byte count modulo 32.
 
-The partitionState and partitionTag statements compare any list of chunks with its flattened byte sequence. The generic result covers field operations without relying on their algebraic laws. The actual bulk C loops still require a correspondence argument, and the Horner fold must be linked to Pₘ(H). The one-shot comparison uses a nonempty message. Streaming permits initialization followed directly by finalization.
+The two final blocks complete the exact QMAC-02 frame. Starting at zero, each step computes (Y + B)H in the QMAC-01 field. The tag is the 32-byte encoding of Pₘ(H) + F. One-shot comparison applies to nonempty messages representable in a single call. Initialization followed by immediate finalization covers the empty stream.
 
 | Witness | Framed blocks | Required observation |
 |---|---:|---|
@@ -45,7 +45,7 @@ The partitionState and partitionTag statements compare any list of chunks with i
 | 32 zero bytes | 3 | The first coefficient vanishes and the length block still determines the message length. |
 | 33 bytes split as 31, 1, 1 | 3 | The second update flushes one block and the third leaves one byte pending. |
 
-Writing A and B for the two empty-stream blocks in order, its tag is A H² + B H + F. The emptyFrame statement fixes their bytes.
+Writing A and B for the two empty-stream blocks in order, its tag is A H² + B H + F. The theorem fixes both blocks byte for byte.
 
 ## QMAC-04 · Exact finite-field bound
 
@@ -70,4 +70,4 @@ With ε denoting the joint derivation PRF advantage, the target is **Pr[first fr
 
 Lean 4.37.0 accepted 15 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-01 analysis source](QMAC.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) credits two of five objectives. Both jobs reused the shared qualification. The framing job used the verified field sources without repeating the field export check. No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) credits three of five objectives. Each job reused the shared qualification. The streaming job verified both prerequisite archives and ran only the new export check. No native implementation equivalence or independent certification is claimed.
