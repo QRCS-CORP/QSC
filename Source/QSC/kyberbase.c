@@ -1214,7 +1214,9 @@ bool qsc_kyber_ref_decapsulate(uint8_t ss[QSC_KYBER_MSGBYTES], const uint8_t ct[
 	}
 #endif
 
+    qsc_keccak_dispose(&kctx);
     qsc_intutils_cmov(ss, kr, QSC_KYBER_SYMBYTES, (uint8_t)!fail);
+    qsc_memutils_secure_erase(&fail, sizeof(fail));
     qsc_memutils_secure_erase(kr, sizeof(kr));
 
     /* FIPS 203 implicit rejection keeps ciphertext validity private.
