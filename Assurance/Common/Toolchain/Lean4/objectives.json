@@ -1,0 +1,338 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-00",
+  "freeze_date": "2026-12-30",
+  "revision": 1,
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "inventory_sha256": "99be42c0bb7a4aaed6db04f27e86b57286962d5853b75e26f934ced6f369000f",
+  "status": "frozen",
+  "scope": "All entries are required proof objectives in this edition. No proof is credited at freeze. Map each name to a checked declaration with its complete reviewed type in the later component record. Leave this file unchanged.",
+  "security_model": "Classical, single master key or seed, one profile at a time. Quantify over finite admissible query and byte budgets, with explicit probabilities and resource overhead. Adaptive oracle calls are classical. All operational preconditions are part of each theorem type.",
+  "shared_contracts": {
+    "authenticated_records": {
+      "applies_to": [
+        "RCS",
+        "CSX"
+      ],
+      "syntax": "Fix or independently authenticate the ordered call schedule, including AAD and chunk lengths, order and checkpoint flags, in each key domain. A nonempty AAD call absorbs data then LE32 of its byte length, at most 2^32−1. Omit empty AAD. Each chunk authenticates the pre-transform counter bytes then ciphertext. A checkpoint absorbs the profile's LE64 suffix before full-round KMAC finalization.",
+      "resources": "Use admitted lengths with representable buffers including tags. Count blocks by summing per-chunk ceilings. Within a key domain require disjoint consumed counter intervals for encryption and distinct record identities, even for empty intervals. No wrap is allowed. One context has a single owner.",
+      "release": "Withhold the current final plaintext until the tag matches. Treat nonfinal output as caller-quarantined until a successful checkpoint. Dispose on tag mismatch and discard pending output. Retain the actual KMAC state after success. Reject replays outside the cipher via the stated record policy.",
+      "fresh_game": "One finalized call per fresh context, fixed public shape for equal-length challenge alternatives, disjoint encryption ranges. Bound encryption privacy and the probability of accepting a fresh authenticated ciphertext, then compose under the stated reject rule. Exclude exact replay and challenge decryption.",
+      "online_game": "For a finite matching schedule of multiple chunks and checkpoints, compare equal-shape histories and bound first fresh acceptance. Bind freshness to the entire previously authenticated prefix and the external record policy. Require a distinct online tag-function premise for retained histories with consistent replies, independent of encryption under the ideal key split. State the verification-query guessing term and all loss terms. A one-shot KMAC premise is insufficient.",
+      "assumptions": "Model a jointly pseudorandom derivation for the exact slices used. Quantify profile-specific cipher and tag-function advantages separately. Include the dependence of derivation and authentication on the same underlying Keccak family in the assumptions. Do not infer pseudorandomness from disjoint extraction intervals."
+    }
+  },
+  "components": {
+    "QMAC": {
+      "phase": "QSA-LEAN-01",
+      "evidence_id": "QSA-05C",
+      "profiles": [
+        "256-bit key, 32-byte nonce, 256-bit full tag"
+      ],
+      "contract": "Little-endian field blocks of 32 bytes. Model every message of byte length below 2^64 using representable chunks. One-shot comparison requires nonempty input. The streaming interface includes the empty message. cSHAKE256 uses the nonce as name and the information string as customization. The first 32 bytes give H and the next 32 give F.",
+      "source_map": [
+        "Source/QSC/qmac.c#qmac_reduce256",
+        "Source/QSC/qmac.c#qmac_compute_final",
+        "Source/QSC/qmac.c#qsc_qmac_initialize",
+        "Source/QSC/qmac.c#qsc_qmac_update",
+        "Source/QSC/qmac.h"
+      ],
+      "premises": "For security require one secret uniform master key, a distinct nonce for each new tag under that key, full-tag checks and a PRF bound on the joint (H,F) output indexed by nonce and information. Nonce allocation is external.",
+      "objectives": [
+        {
+          "id": "QMAC-01",
+          "declaration": "QRCS.QMAC.fieldModel",
+          "class": "exact",
+          "statement": "Prove irreducibility of X^256 + X^10 + X^5 + X^2 + 1 over GF(2). Prove the little-endian 32-byte conversion is a bijection and the modeled carryless multiplication and reduction agree with quotient-field multiplication.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "QMAC-02",
+          "declaration": "QRCS.QMAC.framing",
+          "class": "exact",
+          "statement": "Prove injectivity of the framed sequence and its formal coefficient polynomial. Append 0x80 and zero fill even at a block boundary, then LE64(byte length), 23 zero bytes and 0x01. Include leading zero blocks and unequal lengths.",
+          "requires": [
+            "QMAC-01"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "QMAC-03",
+          "declaration": "QRCS.QMAC.streaming",
+          "class": "exact",
+          "statement": "For every admitted partition, prove the buffered fold yields the polynomial recurrence from zero with update (Y XOR B) times H, followed by the stated framing and XOR F. Show one-shot equivalence on its domain and give the empty streaming result.",
+          "requires": [
+            "QMAC-01",
+            "QMAC-02"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "QMAC-04",
+          "declaration": "QRCS.QMAC.differenceBound",
+          "class": "exact",
+          "statement": "For distinct messages with at most d framed blocks and any fixed field offset, bound the probability of that hash difference under uniform H by min(1, d / 2^256). Count padding and length in d.",
+          "requires": [
+            "QMAC-01",
+            "QMAC-02",
+            "QMAC-03"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "QMAC-05",
+          "declaration": "QRCS.QMAC.forgeryBound",
+          "class": "conditional",
+          "statement": "Bound first fresh full-tag acceptance with q tagging and v adaptive verification queries. Separate fresh derivation inputs from previously tagged inputs, exclude exact replays and account for the joint derivation advantage and d-dependent ideal loss. Give the single-attempt corollary.",
+          "requires": [
+            "QMAC-03",
+            "QMAC-04"
+          ],
+          "at_freeze": "unproved"
+        }
+      ]
+    },
+    "SCB": {
+      "phase": "QSA-LEAN-02",
+      "evidence_id": "QSA-05B",
+      "profiles": [
+        "SCB-256, 32-byte seed, rate 136",
+        "SCB-512, 64-byte seed, rate 72"
+      ],
+      "contract": "Use the SCB v1.d name, public personalization, CPU iterations c in 1..1000 and memory m in 1..128 MiB. Let B = m × 2^20 bytes and L = B / 64 lines. Generation and update take positive lengths. The 512 profile uses QSC's extended XOF parameters.",
+      "source_map": [
+        "Source/QSC/scb.c#scb_scatter_index_dynamic",
+        "Source/QSC/scb.c#scb_fill_memory",
+        "Source/QSC/scb.c#qsc_scb_initialize",
+        "Source/QSC/scb.c#qsc_scb_generate",
+        "Source/QSC/scb.c#qsc_scb_update",
+        "Source/QSC/sha3.c"
+      ],
+      "premises": "For the output game use a uniform secret seed, public fixed parameters, a successful fresh generation and a finite classical oracle-query budget. Bind the cSHAKE, SHA3 and SHAKE idealizations by their actual encodings. Repeated inputs to SHAKE share a consistent output stream.",
+      "objectives": [
+        {
+          "id": "SCB-01",
+          "declaration": "QRCS.SCB.stateEncoding",
+          "class": "exact",
+          "statement": "Prove rate and key length selection for both seed widths, the exact named cSHAKE initialization and the SHA3 update of old key concatenated with seed. Show the defined encodings and domain choices in the model.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "SCB-02",
+          "declaration": "QRCS.SCB.scatterBijection",
+          "class": "exact",
+          "statement": "Show i ↦ (i div (4m)) + 4096 × (i mod (4m)) is a bijection on [0,L). Prove every 64-byte write is inside B and the schedule depends only on public costs.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "SCB-03",
+          "declaration": "QRCS.SCB.costAccounting",
+          "class": "exact",
+          "statement": "For successful generation prove peak explicit workspace plus live index bytes B + L × sizeof(size_t) for 32- and 64-bit size_t. Prove 16L index-encoding bytes per iteration and c × 4m × B full-workspace hash-input bytes in total.",
+          "requires": [
+            "SCB-02"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "SCB-04",
+          "declaration": "QRCS.SCB.generation",
+          "class": "exact",
+          "statement": "Prove deterministic state and requested output length for the specified fill and hash loop. Start the workspace at zero once per generation and preserve it between iterations. Account for each 4096-line absorption. On allocation failure prove output preservation and exactly the prior completed key updates.",
+          "requires": [
+            "SCB-01",
+            "SCB-02",
+            "SCB-03"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "SCB-05",
+          "declaration": "QRCS.SCB.seededOutput",
+          "class": "conditional",
+          "statement": "Bound the distinguishing advantage for one requested output versus uniform bytes of the same length in the declared ideal model. Account explicitly for oracle queries, key coincidences and shared SHAKE inputs. Exclude state exposure, arbitrary updates, low-entropy seeds and memory-hardness conclusions.",
+          "requires": [
+            "SCB-04"
+          ],
+          "at_freeze": "unproved"
+        }
+      ]
+    },
+    "RCS": {
+      "phase": "QSA-LEAN-03",
+      "evidence_id": "QSA-04",
+      "profiles": [
+        "RCS-256/14",
+        "RCS-256/22",
+        "RCS-512/21",
+        "RCS-512/30"
+      ],
+      "contract": "32-byte blocks and 256-bit little-endian counter. Keys and full tags are 32 or 64 bytes. Total payload T ≤ 2^64−42, including zero. The byte counter starts at one. The checkpoint suffix is LE64(T + 41).",
+      "source_map": [
+        "Source/QSC/rcs.c#rcs_transform_valid",
+        "Source/QSC/rcs.c#qsc_rcs_initialize",
+        "Source/QSC/rcs.c#qsc_rcs_set_associated",
+        "Source/QSC/rcs.c#qsc_rcs_transform",
+        "Source/QSC/rcs.c#qsc_rcs_extended_transform",
+        "Source/QSC/sha3.c#qsc_kmac_finalize"
+      ],
+      "premises": "Assume the specific keyed 256-bit block permutation is pseudorandom at each selected round count. Track the switching loss for distinct counter blocks.",
+      "objectives": [
+        {
+          "id": "RCS-01",
+          "declaration": "QRCS.RCS.coreInverse",
+          "class": "exact",
+          "statement": "Prove byte/state conversion and a two-sided inverse for the keyed 256-bit block transform under each fixed round-key schedule, including the actual final round.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "RCS-02",
+          "declaration": "QRCS.RCS.keyLayout",
+          "class": "exact",
+          "statement": "Prove round-key extraction from byte zero for 480, 736, 704 and 992 bytes respectively in listed profile order and separate MAC-key slices starting at 544, 816, 720 and 1008. Verify key and tag lengths.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "RCS-03",
+          "declaration": "QRCS.RCS.counterStream",
+          "class": "exact",
+          "statement": "Prove exact counter consumption, rejection of exhaustion, byte-count and tag-space checks and XOR round trip, including tails and carries on all admitted matching chunk schedules. Use the profile-specific zero-length contract.",
+          "requires": [
+            "RCS-01",
+            "RCS-02"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "RCS-04",
+          "declaration": "QRCS.RCS.recordSemantics",
+          "class": "exact",
+          "statement": "Prove unambiguous decoding under the fixed schedule and matching encryption and decryption transcripts. Prove successful finalized recovery, current-chunk withholding and disposal on a mismatched tag, and continuation with the correct retained state. Model caller quarantine explicitly.",
+          "requires": [
+            "RCS-03"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "RCS-05",
+          "declaration": "QRCS.RCS.freshSecurity",
+          "class": "conditional",
+          "statement": "Derive explicit fresh-context privacy and ciphertext-integrity bounds and their authenticated-encryption composition under the fresh game, profile-specific premises and one-shot full-tag KMAC assumption.",
+          "requires": [
+            "RCS-02",
+            "RCS-03",
+            "RCS-04"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "RCS-06",
+          "declaration": "QRCS.RCS.onlineSecurity",
+          "class": "conditional",
+          "statement": "Derive explicit privacy and first-fresh-acceptance bounds for the retained-state game under the distinct online authentication premise. Account for all accepted checkpoints and the number of verification attempts. Do not reset KMAC at checkpoints.",
+          "requires": [
+            "RCS-02",
+            "RCS-03",
+            "RCS-04"
+          ],
+          "at_freeze": "unproved"
+        }
+      ],
+      "shared_contract": "authenticated_records"
+    },
+    "CSX": {
+      "phase": "QSA-LEAN-04",
+      "evidence_id": "QSA-05A",
+      "profiles": [
+        "CSX-512/20",
+        "CSX-512/40"
+      ],
+      "contract": "128-byte blocks, 128-bit little-endian counter and 64-byte key and tag. Each chunk is nonempty. Total payload T < 2^64−1. The checkpoint suffix is LE64(T). The effective name is the default or a 14-byte truncated or zero-padded information string.",
+      "source_map": [
+        "Source/QSC/csx.c#csx_transform_valid",
+        "Source/QSC/csx.c#qsc_csx_initialize",
+        "Source/QSC/csx.c#qsc_csx_set_associated",
+        "Source/QSC/csx.c#qsc_csx_transform",
+        "Source/QSC/csx.c#qsc_csx_extended_transform",
+        "Source/QSC/sha3.c#qsc_kmac_finalize"
+      ],
+      "premises": "Assume a PRF bound for the selected keyed counter-to-keystream function after feed-forward. Require one effective name and profile per key domain.",
+      "objectives": [
+        {
+          "id": "CSX-01",
+          "declaration": "QRCS.CSX.coreInverse",
+          "class": "exact",
+          "statement": "Prove two-sided inversion for the 64-bit modular-add, XOR and rotate mixing rounds and their composition before feed-forward. Specify the post-feed-forward output separately.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "CSX-02",
+          "declaration": "QRCS.CSX.keyLayout",
+          "class": "exact",
+          "statement": "Prove effective name normalization and separate 64-byte cipher and KMAC slices at offsets 0 and 72 of the derived stream. No injectivity requirement on raw information strings.",
+          "requires": [],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "CSX-03",
+          "declaration": "QRCS.CSX.counterStream",
+          "class": "exact",
+          "statement": "Prove exact counter consumption, rejection of exhaustion, byte-count and tag-space checks and XOR round trip, including tails and carries on all admitted matching chunk schedules. Use the profile-specific zero-length contract.",
+          "requires": [
+            "CSX-01",
+            "CSX-02"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "CSX-04",
+          "declaration": "QRCS.CSX.recordSemantics",
+          "class": "exact",
+          "statement": "Prove unambiguous decoding under the fixed schedule and matching encryption and decryption transcripts. Prove successful finalized recovery, current-chunk withholding and disposal on a mismatched tag, and continuation with the correct retained state. Model caller quarantine explicitly.",
+          "requires": [
+            "CSX-03"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "CSX-05",
+          "declaration": "QRCS.CSX.freshSecurity",
+          "class": "conditional",
+          "statement": "Derive explicit fresh-context privacy and ciphertext-integrity bounds and their authenticated-encryption composition under the fresh game, profile-specific premises and one-shot full-tag KMAC assumption.",
+          "requires": [
+            "CSX-02",
+            "CSX-03",
+            "CSX-04"
+          ],
+          "at_freeze": "unproved"
+        },
+        {
+          "id": "CSX-06",
+          "declaration": "QRCS.CSX.onlineSecurity",
+          "class": "conditional",
+          "statement": "Derive explicit privacy and first-fresh-acceptance bounds for the retained-state game under the distinct online authentication premise. Account for all accepted checkpoints and the number of verification attempts. Do not reset KMAC at checkpoints.",
+          "requires": [
+            "CSX-02",
+            "CSX-03",
+            "CSX-04"
+          ],
+          "at_freeze": "unproved"
+        }
+      ],
+      "shared_contract": "authenticated_records"
+    }
+  },
+  "counts": {
+    "QMAC": 5,
+    "SCB": 5,
+    "RCS": 6,
+    "CSX": 6
+  },
+  "total": 22
+}

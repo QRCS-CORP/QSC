@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "campaign": "QSA-LEAN-00",
+  "date": "2026-12-30",
+  "repository": "QRCS-CORP/QSC",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "summary": "Existing component evidence at the frozen QSC revision. The source baselines come from each Results/results.json. Paths in verified_sha256 are relative to the component's evidence_root. Source paths are repository-relative.",
+  "verification": {
+    "checked": "Compared Git blob IDs for each listed source pair and the selected shared files at source_commit and each corresponding qualification revision. Recomputed SHA-256 for the 34 selected evidence files against the component SHA256SUMS at source_commit.",
+    "recorded_only": "Counts, test dispositions and prior archive checks are reported from component records. No campaign was repeated and raw ZIP contents were not independently revalidated here. SCB and QMAC preflight archives had no original internal checksum manifest. Their retention records describe digest verification and member hashing.",
+    "limits": "No Lean proof is credited by this inventory. Reuse is limited to the recorded models, source, tool settings and measured configurations. Identical source blobs alone cannot transfer compiler, dependency, design or binary claims. Dependency acceptance stays subject to each Results/dependency-map.json.",
+    "shared_source_blobs": {
+      "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+      "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+      "Source/QSC/memutils.c": "9942d80a62e301aceaaf15215d00c1885fd3a75d",
+      "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+      "Source/QSC/qsccommon.h": "1c44b7a18d42305be92c91e1afc4b27bdb2efa4a",
+      "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+      "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+    },
+    "document_scope": "Indexed the formal paper and specification for each subject and three additional RCS/SCB papers at the source commit. Checked Git identities and calculated SHA-256. Reviewed selected construction definitions and formal scopes. No paper is treated as a Lean certificate or revised here."
+  },
+  "components": {
+    "QMAC": {
+      "campaign": "QSA-05C",
+      "scope": "256-bit polynomial tag with cSHAKE256 subkeys, 32-byte key and unique 32-byte nonce. Empty input is supported through initialization and finalization.",
+      "qualification_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "source_blobs": {
+        "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+        "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549"
+      },
+      "matches_qualification_source": true,
+      "assurance_commit": "fd40722c5a0a4ca3cd10813a0e35e19ec2455133",
+      "run_ids": [
+        "49204590042"
+      ],
+      "results_status": "scoped_execution_complete_full_acceptance_held",
+      "claims": {
+        "QSA-05C-CLAIM-EXECUTION": "scoped_result_recorded"
+      },
+      "recorded": {
+        "jobs_successful": 28,
+        "jobs_planned": 28,
+        "archives_current": 28,
+        "named_group_passes": 78,
+        "cbmc_targets": 2,
+        "binsec_targets": 2,
+        "timing_target_profiles": 6
+      },
+      "design_evidence": "The independent field model records irreducibility and a linear reduction check over 512 basis elements. The design note describes block encoding, the length block and masking.",
+      "limits": "The field model leaves the complete MAC reduction and native equivalence open. Require nonce discipline, representable lengths, derivation assumptions and full-width verification. Fuzz and threading records retain pending review.",
+      "upstream": [
+        "QSA-01 cSHAKE256",
+        "QSA-13A utilities"
+      ],
+      "evidence_root": "Assurance/Components/QMAC",
+      "verified_sha256": {
+        "README.md": "3d9985e463cb79aee4b7e3d2fb3f219f54f1bf9010e0fa7060e5f7fb8c98de8a",
+        "Results/results.json": "5eaa78b3756a9e4d7d857ed18ecd598cbe95866be514ddb17b52a0c226ef3efe",
+        "Results/claims.json": "a34f86ec0bf174e1f7b4b0f66be90c99916f7879548593bbbceb7c7849993515",
+        "Results/dependency-map.json": "cc56cb57c58a3090272980798546a56896b6529ce5ccb4a0e612d98e14686db4",
+        "References/reference.py": "a80a55ccad8023c7324da693692a1eee8696bd7434267837ba42a9019e7c1f70",
+        "Design/README.md": "86134e967fa27741071b34035696070887f097c0b8700c264511d1e9eb1540dd",
+        "Design/field_model.py": "55c4d97278760b2fdb71c03ce1d99c09309c95007a0d7b99c8dd5ceca0937c39",
+        "Results/Tests/QSA-QMAC-DES-001.json": "a5c094676357e32eb8161fa8971e62307ee2c49fb031ded779b1fbe035d12909"
+      },
+      "literature_scope": "Specification 1a describes possible nonce increment. Use caller-controlled nonce uniqueness in the current header and the formal paper. Sections 2.3, 6 and 7 supply the framing and conditional MAC arguments. Track the empty-message API distinction.",
+      "literature": {
+        "docs/pdf/qmac_formal.pdf": {
+          "git_blob": "60e37faa1f1f949181f9cba32875cc8b057d3025",
+          "sha256": "adff322e8fd794cb6b2dd6f48b94a88de45cf5d0072269b4e65c8812b89d230b"
+        },
+        "docs/pdf/qmac_specification.pdf": {
+          "git_blob": "4a9bc3d986b9d6187479ae404c06c97440400a49",
+          "sha256": "da1a034881f19dd58c9b14c8f8ad4a04abd3b8e6cf9f913b8c70c1607f84d335"
+        }
+      }
+    },
+    "SCB": {
+      "campaign": "QSA-05B",
+      "scope": "SCB-256 and SCB-512 deterministic cost-based derivation and stateful generation. CPU settings 1–1000 and memory settings 1–128 MiB.",
+      "qualification_source_commit": "8d2ed568276a8009cf4bea8181640ee149c71a46",
+      "source_blobs": {
+        "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+        "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a"
+      },
+      "matches_qualification_source": true,
+      "assurance_commit": "4cfb9f39ff06a326bd16cec7f8c167a167b06d47",
+      "run_ids": [
+        "49195386038"
+      ],
+      "results_status": "scoped_execution_complete_full_acceptance_held",
+      "claims": {
+        "QSA-05B-CLAIM-EXECUTION": "scoped_result_recorded"
+      },
+      "recorded": {
+        "jobs_successful": 30,
+        "jobs_planned": 30,
+        "archives_current": 31,
+        "archives_superseded": 1,
+        "named_group_passes": 104,
+        "cbmc_targets": 1,
+        "binsec_targets": 2,
+        "timing_target_profiles": 20
+      },
+      "design_evidence": "The cost model recomputes workspace allocation arithmetic and the public index schedule over 128 memory values at both size_t widths. The two selected relational checks cover initialization and update.",
+      "limits": "The resource counts do not establish memory hardness, entropy creation or full generator security. Full-workspace analysis and selected dynamic reviews remain open. Ten timing profiles used reduced samples.",
+      "upstream": [
+        "QSA-01 SHA3 and cSHAKE including the QSC 512 profile",
+        "QSA-13A utilities"
+      ],
+      "evidence_root": "Assurance/Components/SCB",
+      "verified_sha256": {
+        "README.md": "4cbd42dc7ad9ae8d9859a62f9927fadffb965b4915d072479605c37a3408042b",
+        "Results/results.json": "9ea17a48a7f30d29c0b49355e93cebf42e50fde0e68edf26bdf84f975b92a7e3",
+        "Results/claims.json": "9985357e13258cbf5e966a16dc05b631c9fac5bbca6f749cd87618468bfb4706",
+        "Results/dependency-map.json": "ee5544602914653bb98f828423741a22206c770263baf77388f79dd773ccf6c6",
+        "References/reference.py": "b66fdf21178e6ff158575b78caed7762603a1a54a2ea092900eb1cdf84c95d0c",
+        "Design/README.md": "f052d9b6bb32305630ce7dfaefe57ddf9b4dd4e87f246aa0f0813e7c99a4b856",
+        "Design/cost_model.py": "ca57ca517a17a94679fe9227b58eacad08194d199530bdd20f35abf7837f1f19",
+        "Results/Tests/QSA-SCB-DES-001.json": "4b3d49d6e29cafb2eb625973c05cbac449a776f7758912000ea4711dcca929c6"
+      },
+      "literature_scope": "Specification 1.1a and formal sections 2–5 inform the schedule and seeded-output model. Bind the actual workspace lifetime, update and failure semantics to source. Separate deterministic cost accounting from claims about memory hardness.",
+      "literature": {
+        "docs/pdf/scb_analysis.pdf": {
+          "git_blob": "942801a6a6f4e122900e2c7c2cfd1964aa2a3114",
+          "sha256": "6807ae212174c16acdf7f28eb2ed831fc4536aea0ffbbc2b4c3bbce2e2c1be3c"
+        },
+        "docs/pdf/scb_formal.pdf": {
+          "git_blob": "7916dc196e28488d547aeb42820b32bd2e1fd526",
+          "sha256": "844c8e7679e820d18da1b238c4b41aba7591b88e86afdf71aba8abbcc5a92c5a"
+        },
+        "docs/pdf/scb_specification.pdf": {
+          "git_blob": "d3e795970dc700b50cf39d6dcf7b5820fc7266a0",
+          "sha256": "abb52e7720c1db56dd3303d3c3b7cb57c68018832e1375f69a1b020806d31591"
+        }
+      }
+    },
+    "RCS": {
+      "campaign": "QSA-04",
+      "scope": "Authenticated RCS-256 at 14 or 22 rounds and RCS-512 at 21 or 30 rounds. Both use a 256-bit block and full-round KMAC.",
+      "qualification_source_commit": "6b9f223b84b0614557d4051892786a0fcdbaa914",
+      "source_blobs": {
+        "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+        "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5"
+      },
+      "matches_qualification_source": true,
+      "run_ids": [
+        "48855734450",
+        "48726682448",
+        "48728017571",
+        "48725461410",
+        "49020494824"
+      ],
+      "results_status": "published_evidence_record",
+      "claims": {
+        "QSA-RCS-CL-FUNC": "reviewed_scoped",
+        "QSA-RCS-CL-TIMING": "reviewed_scoped",
+        "QSA-RCS-CL-CBMC": "reviewed_scoped",
+        "QSA-RCS-CL-BINSEC": "reviewed_scoped",
+        "QSA-RCS-CL-COVERAGE": "reviewed_scoped",
+        "QSA-RCS-CL-BINARY": "reviewed_scoped",
+        "QSA-RCS-CL-DESIGN": "held"
+      },
+      "recorded": {
+        "implementation_profiles": 26,
+        "frozen_kat_executions": 1040,
+        "independent_reference_records": 2912,
+        "named_group_executions": 260,
+        "cbmc_targets": 6,
+        "binsec_targets": 4,
+        "timing_target_observations": 7998240
+      },
+      "design_evidence": "Four reference algebra obligations and nine Z3 obligations cover component algebra, counter arithmetic and disjoint key slices. The chained-state review gives a conditional argument. Historical runs overlap.",
+      "limits": "The historical profile descriptions differ from current source. Full design acceptance and transitive compiled-code analysis remain open. Individual subkey ranges, key distribution and retained KMAC state require separate treatment.",
+      "upstream": [
+        "Keccak including cSHAKE and KMAC",
+        "Utilities"
+      ],
+      "evidence_root": "Assurance/Components/RCS",
+      "verified_sha256": {
+        "README.md": "1c2666e26fa063b274ec88fff47274302e8dc299d5c0b0626a425e317e9df277",
+        "Results/results.json": "8796d93af7483bd919ac204212f285437b126385afbb862e73b882ae7909a965",
+        "Results/claims.json": "3f0c65c3b05a825d2d437c9d22c4f45410adee1f32f6f07132ed7f9a3712d9ce",
+        "Results/dependency-map.json": "420f4c420c44707a6ab8999aa46170a76f4b355d48ec54ac89088095a6066857",
+        "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+        "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c",
+        "Extended-Analysis/README.md": "90a259c16812cfa63df0ec239ba92dc095ac8bdcf8f517b33fa56bc4174a56f7",
+        "Design/CHAINED-STATE-REVIEW.md": "edf1bb3bede5aa9e3381d9d79b56cf6f036af1efb7f4c1fac951b961541fb39f",
+        "Design/Proofs/counter_model.py": "ec5e79939c61ccf8abc44d1c03fcb45c05f219d8e3437a5a6539947bc2c01a4a",
+        "Design/Proofs/round_algebra.py": "f773ddb3e17a4d1314ee99ac735e33a63de41e7229019dfee08c11d9de191aa4"
+      },
+      "literature_scope": "Specification 1.0g and formal sections 2 and 6 use historical profile conventions. Apply the current 14/21 and 22/30 round assignments with full KMAC. The original fresh-context argument does not cover a retained state.",
+      "literature": {
+        "docs/pdf/a_defense_of_the_rcs_cipher_construction.pdf": {
+          "git_blob": "0d4bec8413c75923587afa27d78359493618ad77",
+          "sha256": "b4e6e81e9ada1533c42da173941e2824b9efe9426ddcd149c608359b73733c0a"
+        },
+        "docs/pdf/rcs_analysis.pdf": {
+          "git_blob": "b44e6b629f22dc7aaeebe8f6b0069c3d0e9e4084",
+          "sha256": "e7b05659c81c02e4104fc42a571849e0c175a18e16f156fa0c63092792ad87fa"
+        },
+        "docs/pdf/rcs_formal.pdf": {
+          "git_blob": "8f1e6a8318fc586716fe9814178a78a1f5c55ca1",
+          "sha256": "cc436680b0cb4b20a6eab9298593823ec39bd8feb032796a20a7fb51d8ee776c"
+        },
+        "docs/pdf/rcs_specification.pdf": {
+          "git_blob": "31fa46b0df974d41da1c0dada3a172614135fac5",
+          "sha256": "f754f423eecfe2d77fc90d2f53129d7c885f7f2acc380b625aec83dd47eb3c7a"
+        }
+      }
+    },
+    "CSX": {
+      "campaign": "QSA-05A",
+      "scope": "Authenticated CSX-512 with 20 or 40 rounds, 128-bit counter, 1024-bit block and full-round KMAC-512.",
+      "qualification_source_commit": "023889ab3573c1be6fb4bb340aa5bbe59f4fa407",
+      "source_blobs": {
+        "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+        "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57"
+      },
+      "matches_qualification_source": true,
+      "assurance_commit": "790011eb05074eb730762c8672cc06242c7370d7",
+      "run_ids": [
+        "49054036048"
+      ],
+      "results_status": "scoped_evidence_consolidated",
+      "claims": {
+        "QSA-CSX-CL-FUNC": "reviewed_scoped",
+        "QSA-CSX-CL-TIMING": "reviewed_scoped",
+        "QSA-CSX-CL-CBMC": "reviewed_scoped",
+        "QSA-CSX-CL-BINSEC": "reviewed_scoped",
+        "QSA-CSX-CL-DYNAMIC": "reviewed_scoped",
+        "QSA-CSX-CL-COVERAGE": "reviewed_scoped",
+        "QSA-CSX-CL-PERF": "reviewed_scoped",
+        "QSA-CSX-CL-STRUCTURE": "reviewed_scoped",
+        "QSA-CSX-CL-BINARY": "partial",
+        "QSA-CSX-CL-DESIGN": "held"
+      },
+      "recorded": {
+        "jobs_successful": 42,
+        "jobs_planned": 42,
+        "archives_retained": 43,
+        "implementation_profiles": 22,
+        "frozen_kat_records": 88,
+        "independent_reference_records": 1232,
+        "named_group_executions": 220,
+        "cbmc_targets": 4,
+        "binsec_targets": 2,
+        "timing_target_observations": 7998240
+      },
+      "design_evidence": "512 inverse trials, 32,768 diffusion observations and three integer-model obligations support the structural review. The design record gives a conditional argument for fixed framing.",
+      "limits": "The historical specification differs from current profiles. The keyed function after feed-forward and retained KMAC state need distinct assumptions. The design claim remains held and the binary claim is partial.",
+      "upstream": [
+        "SHA3",
+        "cSHAKE",
+        "KMAC",
+        "Utilities"
+      ],
+      "evidence_root": "Assurance/Components/CSX",
+      "verified_sha256": {
+        "README.md": "215261ff9889553c7de1feb84532cb4199b703354bb3ef930113903e80bc2d39",
+        "Results/results.json": "3f64ef87285a5faa26fe2b960ad48078e9fecfaa3af591a6821c92a3b95f90f6",
+        "Results/claims.json": "d972f606a37101b3b7dbd5ae6becae0d78e300d88160750014a53749b787dfe3",
+        "Results/dependency-map.json": "e4c59e9fb9d49cd927efbcf9aa9eac05b873fdc891250cd2efdb2163f27ba63d",
+        "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+        "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+        "Extended-Analysis/README.md": "9779d7102ba7d1a96d3bfe0e72af657657b631a5815490609e3150d94ef83d22",
+        "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935"
+      },
+      "literature_scope": "Specification 1.0f and formal sections 2.5 and 5 address historical 40-round and single-call behavior. Freeze both current round counts and model the post-feed-forward keyed output. State the schedule and continuation assumptions separately.",
+      "literature": {
+        "docs/pdf/csx_formal.pdf": {
+          "git_blob": "622aedd67dd29d468b735399866b780789d072b7",
+          "sha256": "dff32007affdc183ed77dbeb4347bfd39aefcb8b01e32f77031d8037dbf56efa"
+        },
+        "docs/pdf/csx_specification.pdf": {
+          "git_blob": "f8d87fc4e401ce7ceec87539187f390f88b62faf",
+          "sha256": "cc04d0d0a2dc1c86ffe3edd354f37fe48ab5f0debaf8d5f9318a60619978438b"
+        }
+      }
+    }
+  }
+}

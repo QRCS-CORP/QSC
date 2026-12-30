@@ -1,0 +1,136 @@
+{
+  "campaign": "QSA-LEAN-00",
+  "record_type": "pre-execution handoff",
+  "repository": "QRCS-CORP/QSC",
+  "base_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "branch": "assurance/qsa-lean-00",
+  "workflow": ".github/workflows/assurance-qsa-lean-00.yml",
+  "owner_path": "Assurance/Common/Toolchain/Lean4",
+  "scope": "One public hosted Linux job for shared controls. This input manifest carries no execution result.",
+  "objective_ids": [
+    "CSX-01",
+    "CSX-02",
+    "CSX-03",
+    "CSX-04",
+    "CSX-05",
+    "CSX-06",
+    "QMAC-01",
+    "QMAC-02",
+    "QMAC-03",
+    "QMAC-04",
+    "QMAC-05",
+    "RCS-01",
+    "RCS-02",
+    "RCS-03",
+    "RCS-04",
+    "RCS-05",
+    "RCS-06",
+    "SCB-01",
+    "SCB-02",
+    "SCB-03",
+    "SCB-04",
+    "SCB-05"
+  ],
+  "objective_classes": {
+    "exact": 16,
+    "conditional": 6
+  },
+  "control_ids": [
+    "L00-01",
+    "L00-02",
+    "L00-03",
+    "L00-04",
+    "L00-05",
+    "L00-06",
+    "L00-07"
+  ],
+  "evidence_roots": {
+    "QMAC": "Assurance/Components/QMAC",
+    "SCB": "Assurance/Components/SCB",
+    "RCS": "Assurance/Components/RCS",
+    "CSX": "Assurance/Components/CSX"
+  },
+  "control_dependency_lock": "qualification.json",
+  "expected_artifact": "qsa-lean-00-<run_id>-<attempt>",
+  "success_members": [
+    "SHA256SUMS",
+    "environment.json",
+    "results.json",
+    "qualification.json",
+    "build.log",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "prepare.sh",
+    "qualify.py",
+    "Controls/Foreign.lean",
+    "Controls/Incomplete.lean",
+    "Controls/Invalid.lean",
+    "Controls/Positive.lean",
+    "Foreign.log",
+    "Incomplete.log",
+    "Invalid.log",
+    "Positive.log"
+  ],
+  "inputs": [
+    {
+      "path": ".github/workflows/assurance-qsa-lean-00.yml",
+      "bytes": 2198,
+      "sha256": "cdfa08e9cbe38c19c405e1b296d59dd4dfd6713ca7ccf3e42b8f9ba4cf2aac96"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/Controls/Foreign.lean",
+      "bytes": 210,
+      "sha256": "5ac41043a627fa0b41f14773c998f51f4d3ddace098fb793442cb3feb39ca222"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/Controls/Incomplete.lean",
+      "bytes": 180,
+      "sha256": "ad5c6790038fb352a9613e1dea4d0b0ee8fc145b249c309040041b4964e16ce1"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/Controls/Invalid.lean",
+      "bytes": 100,
+      "sha256": "4c574949ceecbd8db5f493554b91d13963619060bb3453575fb42e84fedc76be"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/Controls/Positive.lean",
+      "bytes": 773,
+      "sha256": "650bc8abc73ee460fb0ba58fcbf3192ff2cfb27b50c3275b2d55d474fdbea19b"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md",
+      "bytes": 21355,
+      "sha256": "88dedbca6af32eebca6d0916ebee5530a098733046dbdca7133e4e770849fbc0"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/README.md",
+      "bytes": 3387,
+      "sha256": "6f418e9a4bade451306512d59805e5a235ad1be15fbabd1bd5d599d585a149b3"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/inventory.json",
+      "bytes": 16727,
+      "sha256": "99be42c0bb7a4aaed6db04f27e86b57286962d5853b75e26f934ced6f369000f"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/objectives.json",
+      "bytes": 17964,
+      "sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/prepare.sh",
+      "bytes": 1811,
+      "sha256": "b21f84992b7eab69a5b7f8fa5c4b4b2193af95946261bfd8e10f10e2df9d13d9"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/qualification.json",
+      "bytes": 2149,
+      "sha256": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305"
+    },
+    {
+      "path": "Assurance/Common/Toolchain/Lean4/qualify.py",
+      "bytes": 4966,
+      "sha256": "ab7acc6fc1b0cb49948db6f8905e80c5a9081c91bfde9d756cbe20fcac25db6b"
+    }
+  ]
+}
