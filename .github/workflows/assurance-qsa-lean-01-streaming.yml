@@ -1,0 +1,46 @@
+name: QSA-LEAN-01 QMAC streaming
+on:
+  push:
+    branches: ['assurance/qsa-lean-00']
+    paths: ['.github/workflows/assurance-qsa-lean-01-streaming.yml']
+permissions:
+  contents: read
+jobs:
+  streaming:
+    name: QMAC-03 streaming and polynomial recurrence
+    if: github.repository == 'QRCS-CORP/QSC' && github.ref == 'refs/heads/assurance/qsa-lean-00'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the measured QSC inputs
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Assurance/Common/Toolchain/Lean4
+            Assurance/Components/QMAC/Design
+            .github/workflows
+            Source/QSC
+          path: qsc
+      - name: Check out the qualified dependency workspace
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: Verified-zkEVM/VCVio
+          ref: 7afd4eb5305c91131136797f3b7b477c651b85cd
+          path: vcvio
+          persist-credentials: false
+      - name: Check streaming and audit the registered export
+        working-directory: vcvio
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
+          python3 -Bu "$GITHUB_WORKSPACE/qsc/Assurance/Components/QMAC/Design/Lean4/Streaming/check.py"
+      - name: Retain QMAC-03 evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: qsa-lean-01-streaming-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qsa-lean-01-streaming
+          if-no-files-found: error
+          retention-days: 60
