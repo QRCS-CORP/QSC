@@ -11,7 +11,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "RCS-01 checked exact for all four profiles. RCS-02 through RCS-06 remain open under the frozen register.",
+  "analysis_scope": "RCS-01 and RCS-02 checked exact for all four profiles. RCS-03 through RCS-06 remain open under the frozen register.",
   "module": "RCS.lean",
   "module_sha256": "77c304f7219e370a37d29e752ec9f58e0c3b06897604b06c9a441eef75461dda",
   "source_map": [
@@ -111,7 +111,186 @@
       "declaration": "QRCS.RCS.keyLayout",
       "class": "exact",
       "requires": [],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove round-key extraction from byte zero for 480, 736, 704 and 992 bytes respectively in listed profile order and separate MAC-key slices starting at 544, 816, 720 and 1008. Verify key and tag lengths.",
+      "profiles": [
+        "RCS-256/14",
+        "RCS-256/22",
+        "RCS-512/21",
+        "RCS-512/30"
+      ],
+      "type": "(∀ ext : Bool, ∀ n : Nat, ∀ p : Profile,\n      selectProfile ext n = some p ↔ ext = isExtended p ∧ n = keyBytes p) ∧\n    (∀ f : Xof, ∀ ext : Bool, ∀ key info : List Byte,\n      initializeKeys f ext key info = none ↔ key.length ≠ 32 ∧ key.length ≠ 64) ∧\n    (∀ s : Stream, ∀ r : Nat, ∀ hr : 0 < r, ∀ pos n : Nat,\n      (copyLoop s r hr pos n).data = segment s pos n ∧\n      (copyLoop s r hr pos n).count = (n + r - 1) / r) ∧\n    (∀ x : Fin 4 → Byte, ∀ r : Fin 4, storeBE (loadBE x) r = x r) ∧\n    (∀ p : Profile,\n      (expanded p, macOffset p, blocksNeeded p, macOffset p - expanded p,\n        rate p, keyBytes p, macBytes p, tagBytes p) = expectedLayout p ∧\n      (derivationName p).length = 17 ∧ derivationName p = referenceName (keyBytes p) ∧\n      (∀ f : Xof, ∀ key info : List Byte, key.length = keyBytes p →\n        initializeKeys f (isExtended p) key info =\n          some (derive p (f (rate p) key (referenceName key.length) info))) ∧\n      (rounds p + 1) * (32 / 4) * 4 = expanded p ∧\n      (rounds p + 1) * (32 / 16) * 16 = expanded p ∧\n      expanded p ≤ macOffset p ∧ macOffset p < expanded p + rate p ∧\n      macOffset p % rate p = 0 ∧ macBytes p ≤ rate p ∧\n      (∀ output : Stream, (fullTag p output).length = tagBytes p ∧\n        tagBytes p = keyBytes p ∧ macBytes p = keyBytes p) ∧\n      (∀ n : Nat, n < expanded p →\n        ∃ i : Fin (rounds p + 1), ∃ j : Fin 32, 32 * i.val + j.val = n ∧\n          ∀ a : Fin (rounds p + 1), ∀ b : Fin 32, 32 * a.val + b.val = n → a = i ∧ b = j) ∧\n      (∀ i j : Nat, i < expanded p → j < macBytes p →\n        i < macOffset p + j ∧ macOffset p + j < macOffset p + rate p) ∧\n      ∀ s : Stream,\n        (derive p s).roundData.length = expanded p ∧\n        (derive p s).macStart = macOffset p ∧\n        (derive p s).macKey.length = macBytes p ∧\n        (derive p s).afterMac = macOffset p + rate p ∧\n        (derive p s).roundData = (referenceBytes p s).take (expanded p) ∧\n        (derive p s).macKey = (referenceBytes p s).drop (macOffset p) ∧\n        (∀ i < expanded p, (derive p s).roundData[i]? = some (s i)) ∧\n        (∀ j < macBytes p, (derive p s).macKey[j]? = some (s (macOffset p + j))) ∧\n        (∀ i : Fin (rounds p + 1),\n          (∀ w : Fin 8, ∀ b : Fin 4, 4 * (8 * i.val + w.val) + b.val < (derive p s).roundData.length) ∧\n          (∀ l : Fin 2, ∀ b : Fin 16, 16 * (2 * i.val + l.val) + b.val < (derive p s).roundData.length) ∧\n          ∀ j : Fin 32, 32 * i.val + j.val < expanded p ∧\n            scalarKeys p s i j = s (32 * i.val + j.val) ∧\n            vectorKeys p s i j = s (32 * i.val + j.val)) ∧\n        ∀ t : Stream, (∀ i < expanded p, s i = t i) →\n          (∀ j < macBytes p, s (macOffset p + j) = t (macOffset p + j)) → derive p s = derive p t)",
+      "type_context": "open QRCS.RCS.Model QRCS.RCS.Derivation",
+      "assumptions": [],
+      "domain": "All four authenticated RCS profiles and every byte stream of one cSHAKE instance. Key-length dispatch presumes valid context, nonce and customization. Round storage is modeled as big-endian words or consecutive 16-byte lanes. Full tag lengths describe KMAC output requests.",
+      "quantitative_bound": null,
+      "model": "Layout/KeyLayout.lean",
+      "correspondence": {
+        "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+        "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c"
+      },
+      "intervals": "Zero-based byte intervals with exclusive upper bounds",
+      "profile_layouts": [
+        {
+          "profile": "RCS-256/14",
+          "rounds": 14,
+          "rate_bytes": 136,
+          "key_bytes": 32,
+          "tag_bytes": 32,
+          "schedule_interval": [
+            0,
+            480
+          ],
+          "schedule_squeezes": 4,
+          "unused_interval": [
+            480,
+            544
+          ],
+          "mac_key_interval": [
+            544,
+            576
+          ],
+          "next_cursor": 680
+        },
+        {
+          "profile": "RCS-256/22",
+          "rounds": 22,
+          "rate_bytes": 136,
+          "key_bytes": 32,
+          "tag_bytes": 32,
+          "schedule_interval": [
+            0,
+            736
+          ],
+          "schedule_squeezes": 6,
+          "unused_interval": [
+            736,
+            816
+          ],
+          "mac_key_interval": [
+            816,
+            848
+          ],
+          "next_cursor": 952
+        },
+        {
+          "profile": "RCS-512/21",
+          "rounds": 21,
+          "rate_bytes": 72,
+          "key_bytes": 64,
+          "tag_bytes": 64,
+          "schedule_interval": [
+            0,
+            704
+          ],
+          "schedule_squeezes": 10,
+          "unused_interval": [
+            704,
+            720
+          ],
+          "mac_key_interval": [
+            720,
+            784
+          ],
+          "next_cursor": 792
+        },
+        {
+          "profile": "RCS-512/30",
+          "rounds": 30,
+          "rate_bytes": 72,
+          "key_bytes": 64,
+          "tag_bytes": 64,
+          "schedule_interval": [
+            0,
+            992
+          ],
+          "schedule_squeezes": 14,
+          "unused_interval": [
+            992,
+            1008
+          ],
+          "mac_key_interval": [
+            1008,
+            1072
+          ],
+          "next_cursor": 1080
+        }
+      ],
+      "source_map": [
+        "Source/QSC/rcs.c#qsc_rcs_initialize",
+        "Source/QSC/rcs.c#rcs_secure_expand",
+        "Source/QSC/rcs.c#rcs_bitslice_prepare_keys",
+        "Source/QSC/rcs.c#rcs_mac_finalize",
+        "Source/QSC/rcs.h#QSC_RCS256_KEY_SIZE",
+        "Source/QSC/rcs.h#QSC_RCS512_KEY_SIZE",
+        "Source/QSC/rcs.h#QSC_RCS256_MAC_SIZE",
+        "Source/QSC/rcs.h#QSC_RCS512_MAC_SIZE",
+        "Source/QSC/intutils.c#qsc_intutils_be8to32",
+        "Source/QSC/intutils.c#qsc_intutils_be32to8",
+        "Source/QSC/sha3.c#qsc_cshake_squeezeblocks",
+        "Source/QSC/sha3.c#qsc_keccak_squeezeblocks",
+        "Source/QSC/sha3.c#qsc_kmac_initialize",
+        "Source/QSC/sha3.c#qsc_kmac_finalize"
+      ],
+      "model_sha256": {
+        "RcsByte.lean": "009e3fce3cd227e0c84d2b0ebc95265a4e18b4c1a01ecd4a9e2f67d0a45b0e65",
+        "RcsLayout.lean": "bc710a35b17ee739e5b897df0ea0621c8e0b1f806b13f27e9f1cff9b60b6834a",
+        "KeyExtract.lean": "356306211a3cc74468b35d27f92ccfbcb927e7fc6e419bb51db0e2c16edc7067",
+        "KeyLayout.lean": "3eec79ebc58483cfc2d1cbfad31614ca66def7f3c23a852f999157eedb00be70",
+        "KeyProfile.lean": "d5f395a31bf43e1a9e08d59890f7cfa6f5c945e7c393e6776be391699142abc0",
+        "KeySchedule.lean": "67a53ead5adaebe3c27c7ac7c1c0dd1a845bee5c0cae2f7796c4764b292fc989",
+        "KeySqueeze.lean": "a310e2177a0f3cf2f795d3788945348ce3a08406596767ab03627bac5118f97e",
+        "KeyStore.lean": "0f843e4955d56cf1f5f31e2d1726b55c42bb776031b35945b6a01fad0b5cc48f",
+        "Verify.lean": "8e83ab8ee3d18494f8b0446fc52ddf733c477b3f6d378c9e348f1e0a15c07c80"
+      },
+      "source_sha256": {
+        "Source/QSC/rcs.h": "cc5ed80cf3d3bc26e843913428e6afe06047ce700ed2dcc894c4b655af9bad0f",
+        "Source/QSC/rcs.c": "c25c45452c33d16cc07bc80c90d13f5ed9d38c46e61ce3bf45c09cf1f276b76d",
+        "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/intutils.h": "9fa10e5b0e6f97b2f0155353bcc679f26b3940a5e34e32030f21070f9883cbd7",
+        "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a"
+      },
+      "source_blobs": {
+        "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+        "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+        "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+        "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+        "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+      },
+      "reference_sha256": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+      "prerequisite_ids": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "7e90034dacf06870ebc4337a19264989adf4d5fd",
+      "run_id": 52901501224,
+      "job_id": 163777133923,
+      "artifact_id": 18302639143,
+      "artifact_sha256": "13b86223256b1ecfe880d2ea4df67d241a5fc743e8132bf699dcdc419e57377f",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer who did not author the modules checked the registered type, model, source correspondence and witnesses for all four profiles. No external audit.",
+        "basis": "QRCS-LEAN-1.0 revision 1. The loop consumes a full block per iteration. Its bytewise result matches the two reference slices. Checked authenticated names and key-length dispatch, scalar word reconstruction, raw lanes, full tag sizes, separation and irrelevance of unused bytes.",
+        "source_notes": [
+          "Section 2.4 of the formal paper agrees with discarding the unused suffix. The two extraction stages in specification 1.0g are implemented as a whole-block loop followed by one further squeeze. Current QSC counts follow the frozen profile reconciliation."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Positions are disjoint within a single authenticated expansion. The result does not imply statistical independence, distinct values, joint pseudorandomness or separation between profiles.",
+          "Manual source correspondence. The theorem covers mathematical byte extraction and logical storage. It gives no compiled backend equivalence, cSHAKE or KMAC implementation proof or ciphertext authentication guarantee."
+        ]
+      },
+      "evidence": "Layout/Results/evidence-review.json",
+      "witnesses": "Layout/README.md#boundary-cases"
     },
     {
       "id": "RCS-03",
@@ -237,6 +416,15 @@
       "retained": "Core/Results/QSA-LEAN-03_RCS-01_18303341496.zip",
       "scope": "Core/README.md",
       "plan_sha256": "6967c19d2bb38147a01815eb82f114121edc87baeea1d8df687fa8f8c4446a78"
+    },
+    {
+      "objective": "RCS-02",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52901501224",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52901501224/job/163777133923",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52901501224/artifacts/18302639143",
+      "retained": "Layout/Results/QSA-LEAN-03_RCS-02_18302639143.zip",
+      "scope": "Layout/README.md",
+      "plan_sha256": "7521ba5a039ddb786fec0f33a00e19f8d72ab7de473ffc053523db36d29e0697"
     }
   ]
 }

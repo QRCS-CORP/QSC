@@ -2,7 +2,7 @@
 
 **QSA-LEAN-03 · QRCS-LEAN-1.0 · Frozen revision 1 · 30 December 2026**
 
-**RCS-01 checked exact for all four profiles.** The [core inverse proof](Core/README.md) covers both conversion directions and both block inverse identities for every fixed round-key schedule. RCS-02 through RCS-06 remain open. The [original supporting lemmas](RCS.lean) remain available separately.
+**RCS-01 and RCS-02 checked exact for all four profiles.** The [core proof](Core/README.md) establishes both block inverse identities. The [key layout proof](Layout/README.md) verifies the round-key bytes, KMAC slice and full tag size. RCS-03 through RCS-06 remain open. The [original supporting lemmas](RCS.lean) remain available separately.
 
 ## Profiles and evidence
 
@@ -27,9 +27,9 @@ The [review and evidence](Core/README.md) record the mathematical scope, source 
 
 ## RCS-02 · keyLayout
 
-The expanded schedule consumes E = 32(R + 1) bytes. In `rcs_secure_expand` the squeeze loop uses whole blocks even when only a prefix is copied. The MAC key therefore starts at A = rate × ceil(E / rate). For the 14-round profile, four 136-byte blocks yield 544 bytes, of which 480 supply the schedule. The next 32 bytes supply KMAC.
+[QRCS.RCS.keyLayout](Layout/KeyLayout.lean) proves that the extraction loop copies E = 32(R + 1) consecutive bytes beginning at byte zero. Each iteration consumes a full cSHAKE rate block. The KMAC key starts at A = rate × ceil(E / rate), in the next squeeze. The two byte ranges in the profile table are disjoint. Changing bytes outside those ranges leaves both extracted keys unchanged.
 
-`profileLayout` computes all four rows, verifies block alignment and bounds the unused remainder. `disjointSlices` proves that every schedule byte precedes every used MAC-key byte. The full objective still needs a bytewise relation between the copied stream and each model slice, including round-key representation, key selection and tag size. Joint pseudorandomness remains a separate premise.
+The [bytewise proof and evidence](Layout/README.md) cover all four profiles, valid and rejected key lengths, authenticated cSHAKE names, both storage representations and full tag lengths. Separation of positions within one expansion gives no guarantee of joint pseudorandomness.
 
 ## RCS-03 · counterStream
 
@@ -73,4 +73,4 @@ Under these assumptions, the privacy term is unchanged. The target first-fresh-a
 
 Lean 4.37.0 accepted 14 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-03 analysis source](RCS.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 as checked exact. Five objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 and RCS-02 as checked exact. Four objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
