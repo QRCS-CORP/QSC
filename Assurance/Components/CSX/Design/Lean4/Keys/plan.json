@@ -1,0 +1,50 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-04",
+  "objective": "CSX-02",
+  "declaration": "QRCS.CSX.keyLayout",
+  "type": "(∀ info : List Octet, List.ofFn (nameBuffer info) = effectiveName info) ∧\n    (List.ofFn (nameBuffer []) = defaultName) ∧\n    (∀ info : List Octet, info ≠ [] → info.length < 14 →\n      List.ofFn (nameBuffer info) = info ++ List.replicate (14 - info.length) 0) ∧\n    (∀ info : List Octet, info.length = 14 → List.ofFn (nameBuffer info) = info) ∧\n    (∀ info : List Octet, 14 < info.length → List.ofFn (nameBuffer info) = info.take 14) ∧\n    (∃ a b : List Octet, a ≠ b ∧ nameBuffer a = nameBuffer b) ∧\n    (∀ (master : Key) (info : List Octet),\n      request master info = ⟨72, master, effectiveName info, []⟩ ∧\n      (request master info).name.length = 14 ∧ (List.ofFn master).length = 64) ∧\n    (∀ s : Octets, extract s = ⟨atOffset s 0, atOffset s 72, 144⟩) ∧\n    (∀ (s : Octets) (i : Fin 64),\n      (extract s).cipher i = s i.val ∧ (extract s).mac i = s (72 + i.val)) ∧\n    (∀ s : Octets, List.ofFn (extract s).cipher = (material s).take 64 ∧\n      List.ofFn (extract s).mac = (material s).drop 72) ∧\n    (∀ (i j : Fin 64) (b : Fin 8),\n      i.val < 64 + b.val ∧ 64 + b.val < 72 + j.val ∧\n      72 + j.val < 136 + b.val ∧ 136 + b.val < 144) ∧\n    (∀ s t : Octets, extract s = extract t ↔\n      ∀ j, j < 64 ∨ (72 ≤ j ∧ j < 136) → s j = t j) ∧\n    (∀ (x : Fin 8 → Octet) (b : Fin 8), byteAt (loadLE x) b = x b) ∧\n    (∀ (k : Key) (nonce : Nonce) (i : Fin 16) (b : Fin 8),\n      byteAt (loadKey k nonce i) b = copyByte k nonce ⟨8 * i.val + b.val, by omega⟩) ∧\n    (∀ (k : Key) (nonce : Nonce), Layout (loadKey k nonce) k nonce) ∧\n    (∀ (gen : Derive) (master : Key) (nonce : Nonce) (info : List Octet),\n      SetupSpec 20 gen master nonce info (setup .csx20 gen master nonce info)) ∧\n    (∀ (gen : Derive) (master : Key) (nonce : Nonce) (info : List Octet),\n      SetupSpec 40 gen master nonce info (setup .csx40 gen master nonce info)) ∧\n    (∀ (p : Profile) (gen : Derive) (master : Key) (nonce : Nonce) (a b : List Octet),\n      effectiveName a = effectiveName b →\n      setup p gen master nonce a = setup p gen master nonce b) ∧\n    (∀ (gen : Derive) (master : Key) (nonce : Nonce) (info : List Octet),\n      let a := setup .csx20 gen master nonce info\n      let b := setup .csx40 gen master nonce info\n      a.state = b.state ∧ a.kmac = b.kmac ∧ a.count = 20 ∧ b.count = 40) ∧\n    (let d := extract (fun i => BitVec.ofNat 8 i)\n     d.cipher 0 = 0 ∧ d.cipher 63 = 63 ∧ d.mac 0 = 72 ∧ d.mac 63 = 135 ∧\n     d.consumed = 144 ∧ ∃ s : Octets, (extract s).cipher = (extract s).mac) ∧\n    (nameBuffer [65] 1 = 0 ∧ nameBuffer (List.replicate 13 65) 13 = 0 ∧\n      nameBuffer (List.replicate 14 65) 13 = 65 ∧\n      List.ofFn (nameBuffer (List.replicate 14 65 ++ [66])) = List.replicate 14 65) ∧\n    (∀ p : Profile, ∃ (gen : Derive) (master : Key) (nonce : Nonce) (info : List Octet),\n      SetupSpec (rounds p) gen master nonce info (setup p gen master nonce info) ∧\n      (setup p gen master nonce info).kmac.key 0 = 72 ∧\n      byteAt ((setup p gen master nonce info).state 12) 0 = 42)",
+  "type_context": "open QRCS.CSX.KeyModel",
+  "correspondence": {
+    "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+    "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+    "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935",
+    "Design/Lean4/CSX.lean": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15"
+  },
+  "source_blobs": {
+    "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+    "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "CsxLoad",
+    "CsxName",
+    "CsxSqueeze",
+    "CsxInit",
+    "KeyLayout",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "profiles": [
+    "CSX-512/20",
+    "CSX-512/40"
+  ],
+  "domain": "Authenticated CSX-512/20 and CSX-512/40. Every 64-byte master key, 16-byte nonce, finite byte list for information and arbitrary cSHAKE output function. Two successive 72-byte blocks supply the two 64-byte key copies. The model covers valid inputs and the two state-loading paths.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-04-keys.yml": "81d243278853e16fe8eb1871260200ea9f1e30aa0b857c66f78b3c8d5157c1c1",
+    "Assurance/Components/CSX/Design/Lean4/Keys/CsxInit.lean": "85f10ca4b2cc28817e640ae85dfbdd4a086f8365debe361e26cc8d3766be5388",
+    "Assurance/Components/CSX/Design/Lean4/Keys/CsxLoad.lean": "0d29c72f3747ed4b6119c90759394252c33dd6b05f69cd24660fc9ab214abb35",
+    "Assurance/Components/CSX/Design/Lean4/Keys/CsxName.lean": "369b12157e75a53ed280453bd9dde254c3cdab72e69b89db44443398d5a98e72",
+    "Assurance/Components/CSX/Design/Lean4/Keys/CsxSqueeze.lean": "db5d8788fb0c25d6325afb7f698133ec20b9e81f6e71c4983b40e5a3165cb25a",
+    "Assurance/Components/CSX/Design/Lean4/Keys/KeyLayout.lean": "72dc2f79e230eb4d75c2dfd957c75f15abba8b0ed6d2fcebf09424c65ffcba86",
+    "Assurance/Components/CSX/Design/Lean4/Keys/Verify.lean": "6e0440065d888a545aff32761e15c43d4ba5b0b0687762f28f1d9d588e9e2eed",
+    "Assurance/Components/CSX/Design/Lean4/Keys/run.py": "69adebb65e5eadc8a9d47db199b3895db848e619bd71d04934380956c74b1bc8"
+  }
+}
