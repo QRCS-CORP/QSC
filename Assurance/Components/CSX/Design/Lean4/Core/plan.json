@@ -1,0 +1,52 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-04",
+  "objective": "CSX-01",
+  "declaration": "QRCS.CSX.coreInverse",
+  "type": "(∀ (x : Word) (r : Nat), 0 < r ∧ r < 64 →\n      shiftOr x r = x.rotateLeft r ∧ 0 < 64 - r ∧ 64 - r < 64) ∧\n    (∀ (op : Op) (s : State), safeOp op = true →\n      undoOp op (writeOp s op) = s ∧ writeOp (undoOp op s) op = s) ∧\n    (∀ (ops : List Op) (s : State), ops.all safeOp = true →\n      rewind ops (run ops s) = s ∧ run ops (rewind ops s) = s) ∧\n    (∀ (a b c d : Fin 16) (u v w z : Nat) (ba : b ≠ a) (ad : a ≠ d) (dc : d ≠ c) (cb : c ≠ b)\n      (s : State), u < 64 → v < 64 → w < 64 → z < 64 →\n      let q := quarter a b c d u v w z ba ad dc cb\n      run (quarterOps a b c d u v w z) s = q.forward s ∧\n      q.backward (q.forward s) = s ∧ q.forward (q.backward s) = s) ∧\n    (schedule = columns ++ diagonals ∧ columns.length = 32 ∧ diagonals.length = 32 ∧\n      schedule.length = 64 ∧ schedule.all safeOp = true) ∧\n    (∀ s : State, run schedule s = doubleRound.forward s ∧\n      rewind schedule s = doubleRound.backward s) ∧\n    (∀ s : State,\n      (rewind columns (run columns s) = s ∧ run columns (rewind columns s) = s) ∧\n      (rewind diagonals (run diagonals s) = s ∧ run diagonals (rewind diagonals s) = s) ∧\n      (rewind schedule (run schedule s) = s ∧ run schedule (rewind schedule s) = s)) ∧\n    (∀ (n extra : Nat) (s : State), loop (n + extra) (2*n) s = (0, (pairs n).forward s)) ∧\n    (∀ (n : Nat) (s : State), unmix n s = (pairs n).backward s) ∧\n    (∀ p : Profile, (p, rounds p, iterations p) ∈ [(.csx20,20,10), (.csx40,40,20)] ∧\n      rounds p = 2 * iterations p ∧ 0 < iterations p) ∧\n    (∀ (p : Profile) (s : State),\n      loop (iterations p) (rounds p) s = (0, (pairs (iterations p)).forward s) ∧\n      core p s = (pairs (iterations p)).forward s ∧\n      inverseCore p s = (pairs (iterations p)).backward s) ∧\n    (∀ (p : Profile) (s : State),\n      inverseCore p (core p s) = s ∧ core p (inverseCore p s) = s) ∧\n    (∀ s : State, inverseCore .csx20 (core .csx20 s) = s ∧\n      core .csx20 (inverseCore .csx20 s) = s) ∧\n    (∀ s : State, inverseCore .csx40 (core .csx40 s) = s ∧\n      core .csx40 (inverseCore .csx40 s) = s) ∧\n    (∀ (p : Profile) (s : State), outputWords p s = feedForward (iterations p) s) ∧\n    (∀ (p : Profile) (s : State) (i : Fin 16),\n      (outputWords p s i).toNat = ((core p s i).toNat + (s i).toNat) % 2^64) ∧\n    (∀ (p : Profile) (s : State) (i : Fin 16), outputWords p s i = core p s i ↔ s i = 0) ∧\n    (∀ p : Profile, ∃ s : State, outputWords p s ≠ core p s) ∧\n    (∀ w : Word, decodeLE (leWord w) = w.toNat) ∧\n    (∀ j : Fin 128, ∃ (i : Fin 16) (b : Fin 8), 8*i.val + b.val = j.val ∧\n      ∀ (k : Fin 16) (c : Fin 8), 8*k.val + c.val = j.val → k = i ∧ c = b) ∧\n    (∀ (p : Profile) (s : State), (outputBlock p s).length = 128 ∧\n      ∀ (i : Fin 16) (b : Fin 8),\n        (outputBlock p s)[8 * i.val + b.val]? =\n          some (leByte (core p s i + s i) b) ∧\n        ((outputBlock p s)[8 * i.val + b.val]?).map BitVec.toNat =\n          some ((((core p s i).toNat + (s i).toNat) % 2^64 / 256 ^ b.val) % 256)) ∧\n    ((0xffffffffffffffff : Word) + 1 = 0 ∧\n      shiftOr (0x8000000000000000 : Word) 1 = 1 ∧\n      shiftOr (1 : Word) 63 = 0x8000000000000000 ∧\n      leWord 0x0706050403020100 = [0,1,2,3,4,5,6,7])",
+  "type_context": "open QRCS.CSX.Model",
+  "correspondence": {
+    "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+    "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+    "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935",
+    "Design/Lean4/CSX.lean": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15"
+  },
+  "source_blobs": {
+    "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+    "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "CsxMix",
+    "CsxBytes",
+    "CsxScalar",
+    "CsxSchedule",
+    "CsxProfile",
+    "CsxOutput",
+    "CoreInverse",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "profiles": [
+    "CSX-512/20",
+    "CSX-512/40"
+  ],
+  "domain": "Every 16-word state of 64-bit lanes in CSX-512/20 and CSX-512/40. Two-sided inversion applies to the scalar mixing core before feed-forward. The post-feed-forward output adds the original lanes modulo 2^64 and emits 16 little-endian words totaling 128 bytes.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-04-core.yml": "76d483a6b13bf8c7fd0df84379235c3708a1eea48a2d800756bc8ffe68b1f28e",
+    "Assurance/Components/CSX/Design/Lean4/Core/CoreInverse.lean": "e7e6cdd7af15fb40d2ce64d8b6bc73e60e7fae6260e98a4bd0f4c1318f3e6214",
+    "Assurance/Components/CSX/Design/Lean4/Core/CsxBytes.lean": "4e6d7f3715a13dc5c20051a801f3980141ebbbdd52b1aa28cd778e25e1096df5",
+    "Assurance/Components/CSX/Design/Lean4/Core/CsxMix.lean": "dddc8add9c3a4645598beca64d536e76c26d0c8760ccabba6f2693ea09b9a1db",
+    "Assurance/Components/CSX/Design/Lean4/Core/CsxOutput.lean": "f809f689f221bde0b6a54b3b34e409923b27882b598e15e0a793356855ff0454",
+    "Assurance/Components/CSX/Design/Lean4/Core/CsxProfile.lean": "64e6139198305423e4378c16e4306ce4fa397bfbfa1f3ac289c5a3e6603e6824",
+    "Assurance/Components/CSX/Design/Lean4/Core/CsxScalar.lean": "b4d237a6c80364a9a8ca6e86e4ffdae688f8855ecef154c05bb7b09d1d8ed2b2",
+    "Assurance/Components/CSX/Design/Lean4/Core/CsxSchedule.lean": "2c88cd3f8b8a532cbb82f5ac52cbed8874ea144819dba3d129667d6ea597a007",
+    "Assurance/Components/CSX/Design/Lean4/Core/Verify.lean": "993a092d062649cc2fdb6ed80aef9298b511b1f3312d9cc4df3bfc1748146c38",
+    "Assurance/Components/CSX/Design/Lean4/Core/run.py": "085d4ca0c5de3488dffd94e5ee1ab65419dc0421f3aaf4ad6c219143b7470d7e"
+  }
+}
