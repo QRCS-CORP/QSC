@@ -4,7 +4,7 @@
 
 The two authenticated profiles share a 16-word state, a 128-bit little-endian counter and 64-byte tags. Analyze each round count under a separate key domain. The 20-round default and the 40-round extended profile both use 24-round Keccak for authentication. The central distinction is between the invertible mixing core and the keyed output after feed-forward. Only the latter supplies the stream.
 
-**CSX-01 through CSX-04 checked exact for CSX-512/20 and CSX-512/40.** See [scalar core and feed-forward](Core/README.md), [effective names and key layout](Keys/README.md), [counter consumption and matching XOR](Counter/README.md) and [authenticated records](Record/README.md). CSX-05 and CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
+**CSX-01 through CSX-04 checked exact and CSX-05 checked conditional for CSX-512/20 and CSX-512/40.** See [scalar core and feed-forward](Core/README.md), [effective names and key layout](Keys/README.md), [counter consumption and matching XOR](Counter/README.md), [authenticated records](Record/README.md) and [fresh-context bounds](Fresh/README.md). CSX-06 remains open. The [original supporting lemmas](CSX.lean) are retained separately.
 
 ## Evidence and profile boundary
 
@@ -44,21 +44,23 @@ Both public transforms reject zero bytes. The updated byte total must stay below
 
 ## Conditional security arguments
 
-Both objectives require CSX-02 through CSX-04. Use a classical experiment with a single uniform key, one effective name and one round profile. Fix finite budgets for time, encrypted blocks σ, authenticated bytes B, genuine checkpoints h and fresh verification attempts v. Require disjoint encryption intervals, unique record identities, matched public shapes and exclusive context ownership. Exclude exact replay and challenge decryption. Measure privacy by the absolute difference between correct hidden-bit guessing probability and one half.
+Both objectives require CSX-02 through CSX-04. Use a classical experiment with a single uniform key, one effective name and one round profile. Fix finite budgets for time, encrypted blocks σ, authenticated bytes B, genuine checkpoints h and verification attempts v. Charge repeated checks to v. Require disjoint encryption intervals, unique record identities, matched public shapes and exclusive context ownership. Exclude exact replay and challenge decryption. Measure privacy by the absolute difference between correct hidden-bit guessing probability and one half.
 
 Let D bound replacement of the actual derived key pair by jointly uniform independent keys in the shared Keccak environment. Let Sᵣ bound replacing the keyed **post-feed-forward** stream for profile r by a consistent random function on the 128-bit counters. Let F bound the one-shot tag-function replacement and O bound the distinct online tag-function replacement. Each replacement term is a distinguishing probability gap at the corresponding simulator budget. The tag premise must remain valid in the presence of the other modeled interfaces.
 
 ### CSX-05 · freshSecurity
 
-Allow one finalized call per fresh context. After key and stream replacement, distinct encrypted block positions receive independent pads. Equal public shapes give identically distributed ciphertexts in the privacy game. In the separate integrity game replace the full tag function by a consistent random function. A new admissible transcript has an independent 512-bit answer. Before the first fresh acceptance the verification simulator can reject fresh guesses, charging at most v / 2^512 across attempts.
+[QRCS.CSX.freshSecurity](Fresh/FreshSecurity.lean) is **checked conditional** for both profiles. Each fresh context has a fixed associated-data shape and a single nonempty finalized call. The public schedule assigns a payload length to each starting nonce. Encryption uses distinct nonces and disjoint counter intervals. Challenges use equal lengths. Checks against issued transcripts are rejected. An unissued transcript may be checked repeatedly.
 
-| Target | Conditional upper bound |
-|---|---|
-| Encryption privacy | D + Sᵣ |
-| First fresh acceptance | D + F + v / 2^512 |
-| Privacy with the rejecting decryption interface | (D + Sᵣ) + (D + F + v / 2^512) |
+Write U = D + Sᵣ and J = D + F + v / 2⁵¹². The privacy and integrity reductions each charge the joint key replacement once.
 
-The composition expression conservatively charges the two separate reductions. Cap probabilities at one and the guessing advantage at one half. The simulator handles at most σ encryption-block calls and h + v tag decisions, plus derivation and the transcript processing over B bytes. The bound assumes F is a tag PRF gap. A direct MAC unforgeability premise would need its own convention for verification loss.
+| Experiment | Conditional upper bound |
+| --- | --- |
+| Encryption privacy with all checks rejected | min(½, U) |
+| Probability of a first fresh acceptance | min(1, J) |
+| Authenticated-encryption privacy with live, replay-filtered decryption | min(½, U + J) |
+
+The [review and retained evidence](Fresh/README.md) identify the three assumptions, required simulator coverage, exact uniform-function calculation and costs. The proof gives no numerical security estimate for the primitives.
 
 ### CSX-06 · onlineSecurity
 
@@ -66,10 +68,10 @@ Use a fixed finite sequence of nonempty calls and checkpoints. The tag oracle in
 
 For a nonempty example, use two checkpoints on successive one-byte calls, distinct consumed blocks and one fresh verification. In the ideal tag game the guessing term is 2^−512. This describes the ideal experiment only.
 
-**Remaining for both games.** Encode the games, simulators, freshness predicates, budget transformations and probability inequalities in Lean. Check the joint derivation premise and the distinct full-tag premises for the actual shared Keccak interfaces. Review each profile's full statement independently. Neither primitive advantage estimates nor a security-bit rating follow from these formulas.
+**Remaining for CSX-06.** Formalize the retained-state game, online tag premise, simulators, history costs and bounds. The one-shot tag premise in CSX-05 covers fresh contexts only.
 
 ## Supporting proof record
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-04 analysis source](CSX.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-04 as checked exact. Two objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-04 as checked exact and CSX-05 as checked conditional. CSX-06 remains open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.

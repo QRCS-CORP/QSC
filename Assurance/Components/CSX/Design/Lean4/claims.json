@@ -9,7 +9,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "CSX-01 through CSX-04 checked exact for CSX-512/20 and CSX-512/40. CSX-05 and CSX-06 remain open under the frozen register.",
+  "analysis_scope": "CSX-01 through CSX-04 checked exact and CSX-05 checked conditional for CSX-512/20 and CSX-512/40. CSX-06 remains open under the frozen register.",
   "module": "CSX.lean",
   "module_sha256": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15",
   "source_map": [
@@ -434,7 +434,187 @@
         "CSX-03",
         "CSX-04"
       ],
-      "disposition": "unproved"
+      "disposition": "checked conditional",
+      "statement": "Derive explicit fresh-context privacy and ciphertext-integrity bounds and their authenticated-encryption composition under the fresh game, profile-specific premises and one-shot full-tag KMAC assumption.",
+      "profiles": [
+        "CSX-512/20",
+        "CSX-512/40"
+      ],
+      "type": "(∀ (p : Profile) (e : Family) (d : Domain) (m : Master p),\n        let s := seed p e d m\n        s = e.expand e.perm ⟨72, m, KeyModel.effectiveName d.info, []⟩ ∧\n        joint p e d m = (Pinned.atOffset s 0, Pinned.atOffset s 72) ∧\n        blockOracle p (joint p e d m).1 = pad p s) ∧\n    (∀ (h : Header) (ct : Bytes),\n      (encoded h ct).length = volume h ct.length) ∧\n    (∀ (L : ℕ) (p : Profile) (d : Domain) (h g : Header) (x y : Bytes),\n      Legal p d h x.length →\n      Legal p d g y.length →\n      volume h x.length ≤ L →\n      volume g y.length ≤ L →\n      (location L h x = location L g y ↔ h = g ∧ x = y)) ∧\n    (∀ {L : ℕ} {p : Profile} (F : Oracle L p) (s : List (Addr L)) (i : Addr L) (t : Tag p),\n      (i ∉ s ∧ F i = t) ↔ ((i,t) ∉ s.map (fun j => (j,F j)) ∧ F i = t)) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : Header) (ct : Bytes) (a : Peer),\n      a.host = d.host →\n      Legal p d h ct.length →\n        let k := freshSuite p e d m\n        let z := freshState p e d m h\n        (∀ u : Context, ∀ x ∈ h.aad, allowed k a u (.aad x) = true) ∧\n          Live k z ∧ allowed k a z (.chunk ct true) = true) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : Header) (ct : Bytes) (L : ℕ),\n      volume h ct.length ≤ L →\n      List.ofFn (tagOracle p e (joint p e d m).2 (location L h ct)) =\n          expectedCode (freshSuite p e d m) (freshState p e d m h) ct) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : Header) (msg : Bytes) (L : ℕ) (a : Peer),\n      a.host = d.host →\n      Legal p d h msg.length →\n      volume h msg.length ≤ L →\n        let k := freshSuite p e d m\n        let z := freshState p e d m h\n        let ct := crypt (blockOracle p (joint p e d m).1) h.nonce msg\n        let code := tagOracle p e (joint p e d m).2 (location L h ct)\n        send k a z (.chunk msg true) =\n          some (⟨.chunk ct true, List.ofFn code⟩, move k z (.chunk ct true))) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : Header) (ct : Bytes) (t : Tag p) (L : ℕ)\n      (a : Peer),\n      a.host = d.host →\n      Legal p d h ct.length →\n      volume h ct.length ≤ L →\n        let k := freshSuite p e d m\n        let z := freshState p e d m h\n        let code := tagOracle p e (joint p e d m).2 (location L h ct)\n        let r := receive k a z ⟨.chunk ct true, List.ofFn t⟩\n        (r = .disposed ↔ t ≠ code) ∧\n          (t = code → deliver [] r = (crypt (blockOracle p (joint p e d m).1) h.nonce ct, []))) ∧\n    (∀ (σ : ℕ) (b : Bool) (a : Script),\n      Distinct σ [] a →\n      prob (fun F : StreamTable => runScript (streamAt F) b a = true) =\n          prob (fun t : Fin σ → Block => see (streamAt t) b 0 (erase a) = true)) ∧\n    (∀ (σ : ℕ) (a : View),\n      FitsPad σ a →\n      prob (fun u : Fin σ → Block => see (streamAt u) true 0 a = true) =\n        prob (fun u : Fin σ → Block => see (streamAt u) false 0 a = true)) ∧\n    (∀ {I T : Type} [Finite I] [Finite T] [Nonempty T] (v : ℕ) (a : Audit I T),\n      Attempts v a →\n      prob (fun F : I → T => hit F [] a) ≤ (v : ℚ) / Nat.card T) ∧\n    (∀ (p : Profile) (w : Fuel) (a : Audit (Addr w.bytes) (Tag p)),\n      Attempts w.checks a →\n      prob (fun F : Oracle w.bytes p => hit F [] a) ≤ guessCost p w.checks) ∧\n    (∀ (σ : ℕ) (s : Ledger) (a : Script) (P : ℕ → Block) (b : Bool),\n      Distinct σ s a →\n      (scriptTrace P b a).Nodup ∧ (scriptTrace P b a).length ≤ σ ∧\n          ∀ k ∈ scriptTrace P b a, k < 2^128) ∧\n    (∀ {L : ℕ} {p : Profile} (P : ℕ → Block) (F : Oracle L p) (b : Bool) (s : List (Addr L)) (a : Plan p),\n      play P F b false s a = runScript P b (script F a)) ∧\n    (∀ {L : ℕ} {p : Profile} (F : Oracle L p) (d : Domain) (w : Fuel) (s : Ledger) (a : Plan p),\n      Safe p d w s a →\n      Distinct w.blocks s (script F a)) ∧\n    (∀ {L : ℕ} {p : Profile} (P : ℕ → Block) (F : Oracle L p) (b : Bool) (s : List (Addr L)) (a : Plan p),\n      first P F b s a ↔ hit F s (audit L P b a)) ∧\n    (∀ {p : Profile} (L : ℕ) (P : ℕ → Block) (b : Bool) (d : Domain) (w : Fuel) (s : Ledger) (a : Plan p),\n      w.bytes ≤ L →\n      Safe p d w s a →\n      AuditBudget (p := p) w.issues w.checks w.bytes (audit L P b a)) ∧\n    (∀ {L : ℕ} {p : Profile} (P : ℕ → Block) (F : Oracle L p) (b : Bool) (s : List (Addr L)) (a : Plan p),\n      ¬first P F b s a → play P F b true s a = play P F b false s a) ∧\n    (∀ (p : Profile) (d : Domain) (r : Price) (w : Fuel) (s : Ledger) (a : Plan p),\n      Safe p d w s a →\n      Affordable r (workLimit r w) a) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (w : Fuel) (a : Plan p) (live : Bool),\n      correct p e d w a live =\n          (realGuess p e d w a true live + (1 - realGuess p e d w a false live)) / 2) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (w : Fuel) (r : Price) (c : Class p w) (g : Gaps) (a : Plan\n      p) (b : Bool),\n      DomainOK p d w →\n      Safe p d w [] a →\n      Covered p e w r c a →\n      Premises p e d w r c g →\n      |realGuess p e d w a b false - baseline p e w a| ≤ privacyCost w g) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (w : Fuel) (r : Price) (c : Class p w) (g : Gaps) (a : Plan\n      p) (b : Bool),\n      Safe p d w [] a →\n      Covered p e w r c a →\n      Premises p e d w r c g →\n      realAccept p e d w a b ≤ integrityCost p w g) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (w : Fuel) (a : Plan p) (b : Bool),\n      |realGuess p e d w a b true - realGuess p e d w a b false| ≤ realAccept p e d w a b) ∧\n    (∀ (p : Profile),\n      DomainOK p demoDomain demoFuel ∧ Safe p demoDomain demoFuel [] (demo p)) ∧\n    (∀ (_p : Profile) (x y : Bytes),\n      x.length = 1 →\n      y.length = 1 →\n      location demoFuel.bytes (demoHeader 2) y ∉\n          [location demoFuel.bytes (demoHeader 1) y, location demoFuel.bytes (demoHeader 0) x]) ∧\n    (∀ (p : Profile),\n      (1/1000 : ℚ) + 1/1000 +\n          (1/1000 + 1/1000 + (demoFuel.checks : ℚ) / 2^(8 * tagBytes p)) < 1/2) ∧\n    (∀ (p : Profile) (e : Family) (r : Price),\n        let c := unrestricted p demoFuel\n        DomainOK p demoDomain demoFuel ∧ Safe p demoDomain demoFuel [] (demo p) ∧\n          Covered p e demoFuel r c (demo p) ∧\n          Premises p e demoDomain demoFuel r c ⟨1, 1, 1⟩) ∧\n    (Pinned.rounds .csx20 = 20 ∧ Pinned.rounds .csx40 = 40 ∧\n      ProfileResult .csx20 ∧ ProfileResult .csx40) ∧\n    (∀ {C : Type} [Finite C] [Nonempty C] (p : Profile) (e : Family) (d : Domain)\n      (w : Fuel) (r : Price) (c : Class p w) (g : Gaps) (A : C → Plan p),\n      DomainOK p d w → (∀ x, Safe p d w [] (A x)) →\n      (∀ x, Covered p e w r c (A x)) → Premises p e d w r c g →\n      let privacy := g.derivation + g.stream\n      let auth := g.derivation + g.tag + (w.checks : ℚ) / 2^512\n      (∀ x, Affordable r (workLimit r w) (A x)) ∧\n      advantage p e d w A false ≤ min (1/2) privacy ∧\n      (∀ b, integrity p e d w A b ≤ min 1 auth) ∧\n      advantage p e d w A true ≤ min (1/2) (privacy + auth))",
+      "type_context": "open QRCS.CSX.Counter QRCS.CSX.Record QRCS.CSX.Fresh",
+      "assumptions": [
+        "D bounds replacing the jointly derived 64-byte stream and MAC keys by independent uniform keys under one uniform master key.",
+        "S_r bounds replacing the selected keyed post-feed-forward stream by one uniform function from 128-bit counters to 128-byte blocks.",
+        "F bounds replacing the one-shot full-tag KMAC interface by one uniform function on the complete bounded transcripts with 512-bit replies.",
+        "Each bound covers the indicated simulator class at its charged cost in the same public Keccak environment for every fixed tape, bit and applicable companion key."
+      ],
+      "domain": "Classical single-key CSX-512/20 or CSX-512/40. One effective name and profile per domain. Every exclusive fresh context has a fixed AAD shape and a single nonempty finalized payload of the public width prescribed by its nonce. Equal-shape alternatives, distinct encryption nonces, disjoint encryption intervals, full tags and valid buffers. Exclude replay and challenge decryption. Count every check including repeats. Finite independent coins and bounded time, blocks, records, checks and framed bytes.",
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy is the absolute difference of correct guessing probability from one half.",
+        "U": "D + S_r",
+        "J": "D + F + v/2^512",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "authenticated_encryption": "min(1/2,U+J)",
+        "tag_bits": {
+          "CSX-512/20": 512,
+          "CSX-512/40": 512
+        },
+        "stream_term": {
+          "CSX-512/20": "S_20",
+          "CSX-512/40": "S_40"
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + B*byte",
+        "symbols": {
+          "D": "joint stream and MAC key replacement gap",
+          "S_r": "post-feed-forward stream gap for r rounds",
+          "F": "one-shot full-tag KMAC replacement gap",
+          "sigma": "maximum encryption blocks",
+          "h": "issuance budget",
+          "v": "all verification calls including repeats",
+          "B": "total framed input byte budget",
+          "T": "charged strategy work including interface steps"
+        }
+      },
+      "model": "Fresh/FreshSecurity.lean",
+      "correspondence": {
+        "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+        "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+        "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935",
+        "Design/Lean4/CSX.lean": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15"
+      },
+      "experiments": {
+        "challenge": "Independent fair bit fixed across adaptive equal-shape issues. The privacy comparison rejects all checks.",
+        "distribution": "Independent finite uniform private tape and master key with one fixed public Keccak environment.",
+        "freshness": "Exclude issued addresses. The only matching tag at an issued address would be the replayed tag. Checks can repeat at unissued addresses.",
+        "release": "Live decryption returns plaintext only upon fresh acceptance. Rejection releases nothing.",
+        "example": "Two one-byte issues and one check with three distinct nonces, 90 framed bytes. Unit-gap consistency witness and separate hypothetical D = S_r = F = 1/1000 illustration."
+      },
+      "source_map": [
+        "Source/QSC/csx.c#csx_permute_p1024c",
+        "Source/QSC/csx.c#csx_load_key",
+        "Source/QSC/csx.c#csx_transform",
+        "Source/QSC/csx.c#csx_mac_update",
+        "Source/QSC/csx.c#csx_finalize",
+        "Source/QSC/csx.c#qsc_csx_initialize",
+        "Source/QSC/csx.c#qsc_csx_set_associated",
+        "Source/QSC/csx.c#qsc_csx_store_nonce",
+        "Source/QSC/csx.c#qsc_csx_transform",
+        "Source/QSC/csx.c#qsc_csx_extended_transform",
+        "Source/QSC/csx.c#qsc_csx_dispose",
+        "Source/QSC/sha3.c#qsc_cshake_initialize",
+        "Source/QSC/sha3.c#qsc_cshake_squeezeblocks",
+        "Source/QSC/sha3.c#qsc_kmac_initialize",
+        "Source/QSC/sha3.c#qsc_kmac_update",
+        "Source/QSC/sha3.c#qsc_kmac_finalize",
+        "Source/QSC/sha3.c#qsc_keccak_finalize",
+        "Source/QSC/intutils.c#qsc_intutils_verify"
+      ],
+      "model_sha256": {
+        "FreshAudit.lean": "8177f59fb6a4301af9d4f991cc3277d0f5da1aae2f2da9dd33eff9b618df08dd",
+        "FreshAuth.lean": "3a9a3d89639b57180584f2c5578de431284e988cf6ebe417dd5dbe37f31bc440",
+        "FreshBase.lean": "4e066bb2d800cb2f5e910ccaa7acdb500ae4582fc342d44e985ee6f096f8dad3",
+        "FreshBlind.lean": "f3da46d5899fa00444f2958225e7dc70443f79ddc4a1d648e80efbe98693a031",
+        "FreshBounds.lean": "f342f2a201caa50c979a6728f5f6dbf785bc716963108705471845559e454c3b",
+        "FreshBridge.lean": "eef1c49a3b478f4b0c876c5248eae57a18ba88e1ba3c187e7210563cc54a8679",
+        "FreshCost.lean": "103e21f77136009b0f17a33b2b7727de4be55e1c6d805b52186ee239564bc73c",
+        "FreshExample.lean": "45a803511d6ceade61f56c1d2c4082aeac8f37308110c3ccb8a844964b647555",
+        "FreshGame.lean": "c00cdd4c985d06f3d59697b8250940bf10dd1015e4285e323fef672b9deae7ab",
+        "FreshHybrid.lean": "497f12164b561a3c6fd891e547f5639bc002172b4bd0ea0e94150d8898754bfc",
+        "FreshIdeal.lean": "cca4b4ffcdc813ac6ea99f2bbd6eef2412a58fc8c812c4af86f0286d2e312fe1",
+        "FreshInputs.lean": "55d897678ca8a65ebe16847984fd8f05f7257f6bae4f2c3d8c2f958fdd1458bb",
+        "FreshMass.lean": "248459ae4a67886997effe4414bba5ba58dd1fff961d92cbee3d626bf7733650",
+        "FreshPad.lean": "6d5ef44c7037c994288370e2b47859faa465947add07706712fb93cc109a805e",
+        "FreshPremises.lean": "d2bb93ff17fa6b8c9b793558b70549faaccd136f6c5a798b3b969d95cca9bc22",
+        "FreshProduct.lean": "ba03adf3c12a04554d18f781b5c254be864403960d6cd0091d9b1818adbe9924",
+        "FreshProfiles.lean": "930046cb8eae2e3d347784e0d6b0e7c0a369d9a02fc354468a358746d66e9e3a",
+        "FreshSecurity.lean": "66f572d6f0bb2cc117e3e81f7e9007e8d24889ad665b1777aeac697ba25dbffe",
+        "FreshTable.lean": "d617c71e4af7a6fb9c408538a9d275d5a7fbb46c4441a07d8fffb19efefb6ece",
+        "FreshView.lean": "40279af1515071d1bfede926cb854e27f0ed2e0bd15fab6c568613ce949457f4",
+        "Verify.lean": "65e6e869de86e4855d9130bb450f9b0c99e15de8f61342aeb4c435338f02d7d7",
+        "RecBase.lean": "18388b3c56e23b1a2c04df1a7bd6feab1722ee9e5f53e79c444be5672db38c4a",
+        "RecDecode.lean": "1c1bd471a721d120c8893066beeaf562bbbaacfcbad473ffdf3412e5c6a88cc2",
+        "RecFinish.lean": "b2f37d6e3eead7874c9f4715c8daf18940cc770f50bf8c8f7a96160dc3ab00f4",
+        "RecFrame.lean": "0fe873e910f0f22d2218eae059b218ff20be08d48362d0b017da93bcf0bd7a6f",
+        "RecMac.lean": "b855ebe037fccd975bd8187a5c5f763ebf2fc5e7e73f9635e0d11941447b7689",
+        "RecState.lean": "fcdc7a6e8e92e14ae986670beb73046cb74f770233751d6aae687ddef7a92fe7",
+        "RecStep.lean": "e34a4556ae4f337af92688024be4b0cf94da5a980451eb6a10809f689aab5de9",
+        "RecStream.lean": "544686ca82e3227b9fc628b8536f0d21c3c064db008008b985d15b10876a6430",
+        "RecTag.lean": "ee75868cd7a6e661309d4fde49f0fe4d7d753d7fc3f03e6ce1067aa52875a236"
+      },
+      "source_sha256": {
+        "Source/QSC/csx.h": "4d964fa1914acaa5a3ddeb769dfe8ddf129d6abbf59453b14fc2886e118455a9",
+        "Source/QSC/csx.c": "1c648cbd1f79009706423a23e4b06a1e000f3b1a77b3d467782ef7af7c23d07b",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0"
+      },
+      "source_blobs": {
+        "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+        "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+        "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+      },
+      "reference_sha256": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+      "prerequisite_ids": [
+        "CSX-02",
+        "CSX-03",
+        "CSX-04"
+      ],
+      "prerequisites": [
+        {
+          "id": "CSX-02",
+          "run_id": 53010227041,
+          "review_sha256": "ac77c2d1f34ff001a187af1fffb7f92ea93f37c33ce9aed8072864e5ca4dd43c",
+          "artifact_sha256": "03d5cf2732b7eab74b0f57ee5189c443cc6e9282918c35bd4f17a383651cbe7e",
+          "measured_commit": "488b35502a3d4e5c1cd71c6a30b923a60190b77a"
+        },
+        {
+          "id": "CSX-03",
+          "run_id": 53021060616,
+          "review_sha256": "fe740e378c878442d8b1c21aaaa5259af20ce4cd7cc408563f3790dd61c1a21d",
+          "artifact_sha256": "7eeba5d2777ef83088e76c33a1e2a820cd933d5d4a14069d84ddcb34c3e86474",
+          "measured_commit": "685a538b04326c70f920d3a479f855ada6ef1fa1"
+        },
+        {
+          "id": "CSX-04",
+          "run_id": 53034496314,
+          "review_sha256": "0dedc1f573924d8826424b258994577d0ab22b833c431cb0006bb3c0afbf081c",
+          "artifact_sha256": "ff3544c61322c68a70a9d56ada9ff7b0d45af3fec6f064701c5f53011bcba286",
+          "measured_commit": "9e6f129ef60fd7283f15d6972b4febe0e3505c1a"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "104c8e939defe1d9c0b5dc891aa45f9d8e3bff1f",
+      "run_id": 53035825644,
+      "job_id": 164223101673,
+      "artifact_id": 18359686136,
+      "artifact_sha256": "f4d2041aa8bbccb10cb7cc21786098dc2ae907a9265e9f122e64f3172d835528",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-31",
+        "role": "Codex, internal proof engineering and hosted evidence review",
+        "independence": "A second internal Codex reviewer examined the games, adapters, cost model and reductions for both profiles. The primary reviewer checked the completed table law, profile instances, registered type and evidence. No external audit.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Separate CSX-512/20 and CSX-512/40 instances, finite uniform key, coins and challenge bit. Checked adaptive table equivalence, equal-shape privacy, full-tag counting, first-acceptance coupling, simulator budgets and probability caps.",
+        "source_notes": [
+          "The joint test uses the effective name and both 64-byte slices from CSX-02. CSX-03 supplies the post-feed-forward stream and counter model. CSX-04 supplies the authenticated calls and fresh tag computation.",
+          "A single public permutation parameter is shared by cSHAKE and KMAC. Eligibility includes every fixed bit, strategy tape and relevant companion key. Each of the two separate reductions pays D once.",
+          "The authenticated-encryption bound applies to live, replay-filtered decryption. The privacy comparison rejects all checks. The historical 40-round argument remains distinct from these two profile instances."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked conditional",
+        "limitations": [
+          "The joint key, profile-specific stream and fresh full-tag replacement bounds and their simulator coverage remain explicit hypotheses. The illustrative gaps are hypothetical. Costs use symbolic prices.",
+          "One classical key, one profile and one effective name. Fresh exclusive contexts with an externally enforced public shape and disjoint encryption intervals. Full tags, valid buffers and replay exclusion. No retained-state, multi-user, quantum, implementation-equivalence or side-channel claim."
+        ]
+      },
+      "evidence": "Fresh/Results/evidence-review.json",
+      "witnesses": "Fresh/README.md#checked-example"
     },
     {
       "id": "CSX-06",
@@ -539,6 +719,15 @@
       "retained": "Record/Results/QSA-LEAN-04_CSX-04_18357279641.zip",
       "scope": "Record/README.md",
       "plan_sha256": "1d1e026a57e9a50a8b191ea5f4f58cb32708a13fb1a23e060f387846dab6ffe4"
+    },
+    {
+      "objective": "CSX-05",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/53035825644",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/53035825644/job/164223101673",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/53035825644/artifacts/18359686136",
+      "retained": "Fresh/Results/QSA-LEAN-04_CSX-05_18359686136.zip",
+      "scope": "Fresh/README.md",
+      "plan_sha256": "3b9f6d36ed66a6b149b8812241f3e832753b24419e69c388d0f2a1fdcde4ee5c"
     }
   ]
 }
