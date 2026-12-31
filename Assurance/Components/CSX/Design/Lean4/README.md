@@ -4,7 +4,7 @@
 
 The two authenticated profiles share a 16-word state, a 128-bit little-endian counter and 64-byte tags. Analyze each round count under a separate key domain. The 20-round default and the 40-round extended profile both use 24-round Keccak for authentication. The central distinction is between the invertible mixing core and the keyed output after feed-forward. Only the latter supplies the stream.
 
-**CSX-01 and CSX-02 checked exact for CSX-512/20 and CSX-512/40.** The [core proof](Core/README.md) covers scalar mixing and feed-forward output. The [key layout proof](Keys/README.md) covers effective names, subkey extraction and initial state words. CSX-03 through CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
+**CSX-01 through CSX-03 checked exact for CSX-512/20 and CSX-512/40.** See [scalar core and feed-forward](Core/README.md), [effective names and key layout](Keys/README.md) and [counter consumption and matching XOR](Counter/README.md). CSX-04 through CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
 
 ## Evidence and profile boundary
 
@@ -32,11 +32,9 @@ Two consecutive 72-byte cSHAKE blocks supply cipher bytes 0–63 and KMAC bytes 
 
 ### CSX-03 · counterStream
 
-Requires CSX-01 and CSX-02. For a chunk of n bytes, `blockCeiling` equates the source quotient-plus-tail formula to ⌊(n + 127)/128⌋. Sum that charge separately for each call. For example, two one-byte calls consume two blocks and a single two-byte call consumes one. Under matching schedules the same byte positions receive the same pad, so `xorRecovery` is the elementary round-trip identity.
+[QRCS.CSX.counterStream](Counter/CounterStream.lean) proves the exact arithmetic admission conditions, consecutive 128-bit counter use and XOR recovery for admitted matching chunk schedules. Each nonempty call consumes the ceiling of its own length divided by 128. A tail discards its unused pad bytes. The successor must fit in 128 bits.
 
-For a valid two-word counter and a charge below 2^64, `counterCheck` relates the high-word test in `csx_transform_valid` (lines 1068–1085) to a strict bound on the next counter. Starting at 2^64−1, one block carries to the high word. Starting at 2^128−1, one block is inadmissible.
-
-**Remaining.** Prove the complete schedule induction and match the C admission and state transitions. Require n > 0, updated total T < 2^64−1, KMAC position below 72 and representable output space including a 64-byte tag at a checkpoint. Account for discarded tail bytes, carries and rejection before transformation.
+Both public transforms reject zero bytes. The updated byte total must stay below 2^64−1 and the KMAC entry position below 72. A checkpoint requires room in the host size type for 64 additional bytes. The [proof review and evidence](Counter/README.md) cover both host widths, the low-word carry, vector batch arithmetic, partial calls and both round profiles. Authentication decisions and plaintext release belong to CSX-04.
 
 ### CSX-04 · recordSemantics
 
@@ -76,4 +74,4 @@ For a nonempty example, use two checkpoints on successive one-byte calls, distin
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-04 analysis source](CSX.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 and CSX-02 as checked exact. Four objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-03 as checked exact. Three objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
