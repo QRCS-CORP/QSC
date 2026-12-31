@@ -1,0 +1,78 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-04",
+  "objective": "CSX-03",
+  "declaration": "QRCS.CSX.counterStream",
+  "type": "(∀ n : Nat, charge n = (n + 127) / 128) ∧\n    (∀ (h : Host) (n : Nat), n ≤ sizeMax h → charge n < 2^64) ∧\n    (∀ t n : Nat, n < 2^64 - 1 - t ↔ t + n < 2^64 - 1) ∧\n    (∀ (h : Host) (a : Request),\n      (a.n ≤ sizeMax h ∧ (a.checkpoint = false ∨ a.n ≤ sizeMax h - 64)) ↔\n        space a ≤ sizeMax h) ∧\n    (∀ v k : Nat, v < 2^128 → k < 2^64 →\n      ((v / 2^64 ≠ 2^64 - 1 ∨ k ≤ 2^64 - 1 - v % 2^64) ↔ v + k < 2^128)) ∧\n    (∀ (h : Host) (c : Cursor) (a : Request), c.nonce < 2^128 →\n      (check h c a = true ↔ Permitted h c a) ∧\n      (check h c a = false ↔ a.n = 0 ∨ 72 ≤ a.position ∨ 2^64 - 1 ≤ c.total + a.n ∨\n        sizeMax h < space a ∨ 2^128 ≤ c.nonce + charge a.n)) ∧\n    (∀ (h : Host) (c : Cursor) (f : Bool) (pos : Nat), check h c ⟨0, f, pos⟩ = false) ∧\n    (∀ (h : Host) (P : Nat → Block) (c : Cursor) (x : Chunk), c.nonce < 2^128 →\n      (attempt h P c x = (false, ⟨[], [], c⟩) ↔ ¬Permitted h c (request x))) ∧\n    (∀ v : Nat, v < 2^128 → value (split128 v) = v) ∧\n    (∀ c : Limbs, split128 (value c) = c) ∧\n    (∀ v : Nat, v + 1 < 2^128 → step (split128 v) = split128 (v + 1)) ∧\n    (∀ v k : Nat, k < 2^64 → v + k < 2^128 → addLane (split128 v) k = split128 (v + k)) ∧\n    (∀ (c : Limbs) (k : Nat), biasedLane c k = addLane c k) ∧\n    (∀ v n w : Nat, (w = 2 ∨ w = 4 ∨ w = 8) → v + charge n < 2^128 →\n      let groups := n / (128 * w)\n      let rest := n % (128 * w)\n      charge n = groups * w + charge rest ∧\n      (∀ i, i < w → ∀ j, j < groups →\n        laneAt v w i j = split128 (v + j*w + i)) ∧\n      laneAt v w 0 groups = split128 (v + groups*w) ∧\n      ticks (laneAt v w 0 groups) (charge rest) = split128 (v + charge n)) ∧\n    (∀ (P : Nat → Block) (v n : Nat), (draw P v n).data.length = n ∧\n      (draw P v n).trace = List.range' v (charge n) ∧\n      (draw P v n).trace.length = charge n ∧ (draw P v n).next = v + charge n) ∧\n    (∀ (s : Pinned.Octets) (v : Nat), inputState s v 12 = BitVec.ofNat 64 v ∧\n      inputState s v 13 = BitVec.ofNat 64 (v / 2^64)) ∧\n    (∀ (s : Pinned.Octets) (v u : Nat) (i : Fin 16), i.val ≠ 12 → i.val ≠ 13 →\n      inputState s v i = inputState s u i) ∧\n    (∀ (p : Pinned.Profile) (s : Pinned.Octets) (start n i : Nat), i < n →\n      (draw (pad p s) start n).data[i]? =\n        (Pinned.outputBlock p (inputState s (start + i / 128)))[i % 128]?) ∧\n    (∀ (P : Nat → Block) (v : Nat) (xs : List Byte), crypt P v (crypt P v xs) = xs) ∧\n    (∀ (h : Host) (P : Nat → Block) (c : Cursor) (xs : List Chunk), c.nonce < 2^128 →\n      (execute h P c xs ≠ none ↔ Admitted h c xs)) ∧\n    (∀ (h : Host) (s : Pinned.Octets) (c : Cursor) (xs : List Chunk),\n      c.nonce < 2^128 → c.total < 2^64 - 1 → Admitted h c xs →\n      c.nonce + consumed xs < 2^128 ∧ c.total + payload xs < 2^64 - 1 ∧\n      ticks (split128 c.nonce) (consumed xs) = split128 (c.nonce + consumed xs) ∧\n      (List.range' c.nonce (consumed xs)).Nodup ∧\n      ∀ k ∈ List.range' c.nonce (consumed xs), c.nonce ≤ k ∧ k < c.nonce + consumed xs ∧\n        value ⟨inputState s k 12, inputState s k 13⟩ = k ∧\n        step ⟨inputState s k 12, inputState s k 13⟩ = split128 (k + 1)) ∧\n    (∀ (p : Pinned.Profile) (s : Pinned.Octets) (h g : Host) (c : Cursor) (xs : List Chunk),\n      c.nonce < 2^128 → Admitted h c xs → Admitted g c xs →\n      ∃ out : List Chunk, out.map request = xs.map request ∧\n        execute h (pad p s) c xs = some ⟨out, List.range' c.nonce (consumed xs),\n          ⟨c.nonce + consumed xs, c.total + payload xs⟩⟩ ∧\n        execute g (pad p s) c out = some ⟨xs, List.range' c.nonce (consumed xs),\n          ⟨c.nonce + consumed xs, c.total + payload xs⟩⟩) ∧\n    (∀ h : Host, Admitted h initial sample ∧ consumed sample = 5 ∧ payload sample = 385 ∧\n      ticks (split128 initial.nonce) 5 = ⟨4, 1⟩) ∧\n    (∀ (s : Pinned.Octets) (h g : Host),\n      ∃ out : List Chunk, out.map request = sample.map request ∧\n        execute h (pad .csx20 s) initial sample = some ⟨out, List.range' (2^64-1) 5, ⟨2^64+4, 385⟩⟩ ∧\n        execute g (pad .csx20 s) initial out = some ⟨sample, List.range' (2^64-1) 5, ⟨2^64+4, 385⟩⟩) ∧\n    (∀ (s : Pinned.Octets) (h g : Host),\n      ∃ out : List Chunk, out.map request = sample.map request ∧\n        execute h (pad .csx40 s) initial sample = some ⟨out, List.range' (2^64-1) 5, ⟨2^64+4, 385⟩⟩ ∧\n        execute g (pad .csx40 s) initial out = some ⟨sample, List.range' (2^64-1) 5, ⟨2^64+4, 385⟩⟩) ∧\n    (∀ h : Host, space ⟨sizeMax h - 64, true, 0⟩ = sizeMax h ∧\n      sizeMax h < space ⟨sizeMax h - 64 + 1, true, 0⟩ ∧ space ⟨sizeMax h, false, 0⟩ = sizeMax h) ∧\n    (∀ h : Host,\n      check h ⟨0, 0⟩ ⟨0, true, 0⟩ = false ∧\n      check h ⟨0, 0⟩ ⟨0, false, 0⟩ = false ∧\n      check h ⟨2^128 - 1, 0⟩ ⟨1, false, 0⟩ = false ∧\n      check h ⟨2^128 - 2, 0⟩ ⟨128, true, 71⟩ = true ∧\n      check h ⟨2^128 - 2, 0⟩ ⟨129, false, 0⟩ = false ∧\n      check h ⟨0, 2^64 - 3⟩ ⟨1, true, 71⟩ = true ∧\n      check h ⟨0, 2^64 - 2⟩ ⟨1, false, 0⟩ = false ∧\n      check h ⟨0, 2^64 - 1⟩ ⟨1, false, 0⟩ = false ∧\n      check h ⟨0, 0⟩ ⟨1, true, 72⟩ = false ∧\n      check h ⟨0, 0⟩ ⟨sizeMax h - 64, true, 0⟩ = true ∧\n      check h ⟨0, 0⟩ ⟨sizeMax h - 63, true, 0⟩ = false ∧\n      check h ⟨0, 0⟩ ⟨sizeMax h - 63, false, 0⟩ = true) ∧\n    ([0, 1, 127, 128, 129].map charge = [0, 1, 1, 1, 2] ∧\n      charge 1 + charge 1 = 2 ∧ charge 2 = 1 ∧ charge 1 + charge 127 = 2 ∧ charge 128 = 1)",
+  "type_context": "open QRCS.CSX.Counter",
+  "correspondence": {
+    "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+    "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+    "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935",
+    "Design/Lean4/CSX.lean": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15"
+  },
+  "source_blobs": {
+    "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+    "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "CtrBase",
+    "CtrModel",
+    "CtrLimbs",
+    "CtrGuard",
+    "CtrPad",
+    "CtrCalls",
+    "CtrHistory",
+    "CtrBridge",
+    "CtrSchedule",
+    "CtrExamples",
+    "CounterStream",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "profiles": [
+    "CSX-512/20",
+    "CSX-512/40"
+  ],
+  "domain": "CSX-512/20 and CSX-512/40 with 32-bit or 64-bit size_t. Representable 128-bit starting counter, valid buffers, observed KMAC entry positions, nonempty payload per call and a representable successor. Matching admitted schedules use one profile, the same derived stream and initial cursor. Authentication decisions are outside the XOR layer.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-04-counter.yml": "865e70f9ade552eea89c7b1d589d6a77731d88b6ae9013944cd2b6fe321b43e3",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CounterStream.lean": "73fc7b9f4b651e786931d29a12713991e0e8e5cd04fbde10c1e77d2fe262ccb2",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrBase.lean": "1ba03294f9cac6fbbd5d2d166fdc0cb61c1b72f114258a1b5b979a2815a2b8e6",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrBridge.lean": "d52c618abfdc6adf8ac6768c48aa73b7ec4b6135f4f3ae588509190014542413",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrCalls.lean": "20de24c156bbd53ce6ebbc191197ee8fb11f9c45e6cdbb2d95af911b41d938ae",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrExamples.lean": "d969779e80424ca069035dea32628ce9631550f4ddd0f9678d137f1ce0be266a",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrGuard.lean": "58531402a17dc69d6004b0ceb950afa7f8d089303118c17e6a2596b1895bbf85",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrHistory.lean": "6d42cee5fd0c51bc4c1c5892d8ac76e3eb9790e2f9d9ac57c78a864dde9c9192",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrLimbs.lean": "489ad550361fc18e372f1bc646db0a3cd0db0e05e11b572e1f4decbf32bbbc59",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrModel.lean": "ec2d7a4c87773dfcf91ad2f9497398bde32bec4870442de125c8b95e9a7d38c4",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrPad.lean": "30fa2fbc072b79fd8d8109e050121c119b974e3220aae260e95ca545db8a40cf",
+    "Assurance/Components/CSX/Design/Lean4/Counter/CtrSchedule.lean": "543dac56ec28740c97bee57d216ff08a49fb4d1decbee511ac2a0e0547b85e57",
+    "Assurance/Components/CSX/Design/Lean4/Counter/Verify.lean": "4f449a555dc916cc6b740b41bfd6ea0579996af472906d00148d698370382f4d",
+    "Assurance/Components/CSX/Design/Lean4/Counter/run.py": "7a850f8815125c9c0a731cd227d35cce729fdc01c92a2492bbffa92ade6ae951"
+  },
+  "prerequisites": [
+    {
+      "id": "CSX-01",
+      "run_id": 53005697123,
+      "review_sha256": "b19db357581aea5ee8da28405384c7b31837081f0de52fd91993f93599ba6504",
+      "artifact_sha256": "425a5b0775d1e8d247dfc6e963efcacda7aecc57096c1e8ab3bd6421fda9a0e4",
+      "measured_commit": "ef66b4b80c741509afe6256fb6ff4d4009d2beec"
+    },
+    {
+      "id": "CSX-02",
+      "run_id": 53010227041,
+      "review_sha256": "ac77c2d1f34ff001a187af1fffb7f92ea93f37c33ce9aed8072864e5ca4dd43c",
+      "artifact_sha256": "03d5cf2732b7eab74b0f57ee5189c443cc6e9282918c35bd4f17a383651cbe7e",
+      "measured_commit": "488b35502a3d4e5c1cd71c6a30b923a60190b77a"
+    }
+  ]
+}
