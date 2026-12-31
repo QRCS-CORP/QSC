@@ -8,7 +8,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "QMAC-01 through QMAC-04 checked exact. The original QMAC.lean preflight covers supporting lemmas.",
+  "analysis_scope": "All five QSA-LEAN-01 design objectives checked. QMAC-01 through QMAC-04 are exact, QMAC-05 is conditional on the stated joint derivation premise and resource class.",
   "module": "QMAC.lean",
   "module_sha256": "a93ee9911e27a5d6ba9afac5fc4f3a1f5a50291aaf443e58e36a1579e6d4780f",
   "source_map": [
@@ -321,7 +321,96 @@
         "QMAC-03",
         "QMAC-04"
       ],
-      "disposition": "unproved"
+      "disposition": "checked conditional",
+      "field_run": 52841814861,
+      "field_artifact_sha256": "6ee052796b202682a40a02ecb3d3fcfd05e38b976ced914851d9bd84f4df6fae",
+      "framing_run": 52843622589,
+      "framing_artifact_sha256": "53cbccec7d804f809efe197c2d7896588a79d57e9e122cb95cf9201217c9ef5a",
+      "streaming_run": 52854685412,
+      "streaming_artifact_sha256": "0c0ad6965922e4d257146525e3fa6c5006960c94eeda1e45ea8f7dd67e1e9439",
+      "difference_run": 52856627988,
+      "difference_artifact_sha256": "02d67eafe3640215fa5d1545b622d8ce753be8157a1b8d79826930ad7874d306",
+      "statement": "Bound first fresh full-tag acceptance with q tagging and v adaptive verification queries. Separate fresh derivation inputs from previously tagged inputs, exclude exact replays and account for the joint derivation advantage and d-dependent ideal loss. Give the single-attempt corollary.",
+      "profiles": [
+        "256-bit key, 32-byte nonce, 256-bit full tag"
+      ],
+      "type": "(∀ k : Pair, ∀ m : Bytes, ∀ t : Block,\n      count (fun x => tag (replaceKey none k x) m = t) = 1) ∧\n    (∀ k : Pair, ∀ m : Bytes, ∀ b t : Block, b ≠ t →\n      count (fun x => tag (replaceKey (some (m, b)) k x) m = t) = 0) ∧\n    (∀ {I : Type} {d : ℕ} [Finite I], ∀ s : History I, legal d s →\n      ∀ i : I, ∀ m : Bytes, ∀ t : Block, valid d m → s i ≠ some (m, t) →\n        count (fun T => consistent s T ∧ tag (T i) m = t) * Nat.card Block ≤\n          count (consistent s) * (if s i = none then 1 else d)) ∧\n    (∀ {I C : Type} [Finite I] [Finite C] [Nonempty C] {d q v : ℕ},\n      ∀ D : Derive, ∀ u : Inputs I, ∀ a : C → Plan I d, (∀ c, Budget q v (a c)) →\n        (∀ c, Limited (q + v) ((q + v) * d) (reduction u a c)) ∧\n        advantage D u (reduction u a) = |real D u a - ideal u a| ∧\n        ideal u a ≤ min 1 (((v : ℚ) * d) / (2 : ℚ)^256) ∧\n        (∀ allowed : (C → Test I) → Prop, ∀ ε : ℚ,\n          allowed (reduction u a) → JointPRF D u allowed (q + v) ((q + v) * d) ε →\n          real D u a ≤ min 1 (ε + ((v : ℚ) * d) / (2 : ℚ)^256))) ∧\n    (∀ {I C : Type} [Finite I] [Finite C] [Nonempty C] {d q : ℕ},\n      ∀ D : Derive, ∀ u : Inputs I, ∀ a : C → Plan I d, (∀ c, Budget q 1 (a c)) →\n        ∀ allowed : (C → Test I) → Prop, ∀ ε : ℚ,\n          allowed (reduction u a) → JointPRF D u allowed (q + 1) ((q + 1) * d) ε →\n          real D u a ≤ min 1 (ε + (d : ℚ) / (2 : ℚ)^256))",
+      "type_context": "open QRCS.QMAC QRCS.QMAC.Auth",
+      "assumptions": [
+        "JointPRF bounds the absolute distinguishing advantage for the joint pair (H,F) under one uniform master key by ε.",
+        "The resource class includes the compiled oracle test, with all simulation overhead."
+      ],
+      "domain": "A finite set of distinct (32-byte nonce, customization) inputs, independent uniform finite tape, at most q nonce-unique issuances and v adaptive full-tag checks. Every message is shorter than 2^64 bytes with floor(bytes / 32) + 2 ≤ d. Replays cannot win. Fresh acceptance stops the experiment.",
+      "quantitative_bound": "Pr[first fresh acceptance] ≤ min(1, ε + v d / 2^256). For one verification, min(1, ε + d / 2^256). The ideal bound is min(1, v d / 2^256).",
+      "resources": "At most q + v joint derivation queries and (q + v)d framed block steps. The permitted class covers the strategy and additional simulation overhead.",
+      "model": "Authentication/AuthenticationModel.lean",
+      "model_sha256": {
+        "AuthBranch.lean": "edbfdda6593fd9f09cc5415876081950ea0be60e56b9b194887870ad51308cbb",
+        "AuthCount.lean": "026c661b34b03f2f4f7aaab2dd67ba964967f3b64bafff29af38020a5566ad54",
+        "AuthExchange.lean": "05565a5df0fb9f4408c27d1e47c1b16d0dc2796ae391c9335fc04970d4e9f745",
+        "AuthGame.lean": "5f5e4ad78dfaa9d81aaadc613f3d5c553dcac0dcbe3a87235f5769447674a9ef",
+        "AuthIdeal.lean": "b2b305b4b77827f15d316e422b562ed5aa2a7e58117b3ddf7752c63cc8f12984",
+        "AuthMass.lean": "51b7cbda4195e8e911b2e13c44e863dc697b77c68607b7bc205cf5dd114122d4",
+        "AuthOracle.lean": "08e9554913490c1492f606de549aa74a84c58952cf142b0f8d6909084ecf2f5e",
+        "AuthPoint.lean": "eaab9f4a1bccf2a41e0c2b3eabac07fb1439e88e51565fa3664d046e66ffb680",
+        "AuthReduction.lean": "e5e237ef71b1d1215bdca2272cddac281db0c3e9dfd29ec0e989d776b3da0bef",
+        "AuthenticationModel.lean": "ff5baad5b79b1f3aed269248c5dbff39f04df1ddb5920379f2e71eb498925ee0",
+        "Verify.lean": "8cadee33250339cf0bec97c982493ada25707d83490744f8a1ef4e29b8ca4505",
+        "Difference.lean": "b93e3c6a7d688e559e3f5edd39697687445411eebf2120d0f9bacf85cb988687",
+        "DifferencePoly.lean": "1d04858c2a7b07e8896cac787798fe85debeccdc12927adb8c2c8b52ec2b6e18",
+        "UniformRoots.lean": "38d1ecd5ba0471b878dcf342a4d53ad6279ba0e3f39f0c81cfe6de7bd6b3593b",
+        "Address.lean": "90ca177e55889ad69fdf4765c09ebd505238e48fa073536b6a35647021ace22a",
+        "Arith.lean": "f78c30aa030d1aae8cbec6a30327a5b1e79199fc7bc3c887e614a70783261c97",
+        "Bits.lean": "b7ad201e8b47681b01a5d9dbb2de7188a50bd72eca950bde9b9e678e2989dad8",
+        "Convolution.lean": "fe9c33532d2b9fc7095e6333d980fedb81cda181266cedf18d2e33136994d044",
+        "Criterion.lean": "25b4ff5061c23fc22a2e16cf099253f34c8e42f67b0876901c04e052b69ba33d",
+        "FieldProof.lean": "e5988cc68e5ba44804877b8bc363a1923803cd982a6ca2f196a04a2f66ffcf98",
+        "Octets.lean": "b82a45b2543c0691e46aa81b1356f83214e8c5b8a1bd71054050605d441ced1c",
+        "Reduction.lean": "fffbad00c8c691fb03ca956d11f61871d7fd44bea0fe9ce537c0e1b6afda1305",
+        "BlockPoly.lean": "064bb07d158732100813c87aba78b9d02c5953db23225f47a6b0195079908c1d",
+        "FrameBytes.lean": "db41ed78e80e46737d344e9b40a42e07c6cfbdcb16ae546b9f1e85c28f4ea64f",
+        "Framing.lean": "660e6dd1efa4030b0d79b2ff2d2e4d17de76cf8a56d3a7c90ed6354a23a8e482",
+        "StreamFinal.lean": "214061e7757990a65fafb9172b26b81bac541ad6db908c4fc7fd19b68cd7a78b",
+        "StreamHorner.lean": "980e3a50acfac4ec5649f305b393ebfc1819649c7fd48d0a6e76243e28d05054",
+        "StreamSplit.lean": "762cc8324670208deeead3c5427dcdef8e39e09e71de24e5769f758ff4b86875",
+        "StreamState.lean": "542d359a96d81c3afb350e38d07b9d163e7b91bed9664f6dcaf5ec96cd4fc5cd"
+      },
+      "source_sha256": {
+        "Source/QSC/qmac.h": "3200ef9b47ef3525c89aadac6c6571202afaf5f04d41c38c99cf9613a6fd841f",
+        "Source/QSC/qmac.c": "7a3a7df4b6c14d9e7bfae85baf0ef193345b7307b2151748402965877da5071c"
+      },
+      "source_blobs": {
+        "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+        "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549"
+      },
+      "prerequisite_ids": [
+        "QMAC-03",
+        "QMAC-04"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "69dc164202b3ce054f7708977c0a5f94cf6b2172",
+      "run_id": 52880722308,
+      "job_id": 163708492309,
+      "artifact_id": 18295245684,
+      "artifact_sha256": "40295d5fa69154b2d899ca6aaf907c99cf859649fa641dec1295e73e15c3de11",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer who did not write the proof checked the experiment, quantifiers, resource bounds and reduction against the frozen objective.",
+        "basis": "QRCS-LEAN-1.0, register revision 1. Verified adaptive branching, full-tag freshness, two input cases, exact probability normalization, simulation identity, query and block budgets, joint PRF premise and one-attempt specialization.",
+        "open_discrepancies": [],
+        "disposition": "checked conditional",
+        "limitations": [
+          "The theorem takes the joint derivation PRF bound and resource-class membership as explicit hypotheses. No numerical advantage is assigned to cSHAKE256.",
+          "One classical key with a distinct nonce for each issuance and a verifier comparing all 32 bytes. Source correspondence is a manual review."
+        ]
+      },
+      "evidence": "Authentication/Results/evidence-review.json"
     }
   ],
   "local_preflight": {
@@ -435,6 +524,15 @@
       "retained": "Difference/Results/QSA-LEAN-01_QMAC-04_18283329931.zip",
       "scope": "Difference/README.md",
       "plan_sha256": "1e48590673fa0ba2836b87e2e65104f74aea144e2de5ef46734d00c170da44a0"
+    },
+    {
+      "objective": "QMAC-05",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52880722308",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52880722308/job/163708492309",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52880722308/artifacts/18295245684",
+      "retained": "Authentication/Results/QSA-LEAN-01_QMAC-05_18295245684.zip",
+      "scope": "Authentication/README.md",
+      "plan_sha256": "15dce034df963382c41f390db38a0217491a73e7cb76615d2cc15629e926382c"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 **Lean 4 design analysis · QRCS-LEAN-1.0 · 30 December 2026**
 
-Lean has checked all four exact QMAC objectives on public QSC runners. The [field](Field/README.md), [framing](Framing/README.md) and [streaming](Streaming/README.md) results establish the polynomial model. The [differential probability theorem](Difference/README.md) bounds the probability of any fixed hash difference for two distinct messages under uniform H. QMAC-05 addresses conditional authentication security.
+Lean has checked all five QMAC design objectives on public QSC runners. The [field](Field/README.md), [framing](Framing/README.md), [streaming](Streaming/README.md) and [differential probability](Difference/README.md) results are exact. The [authentication theorem](Authentication/README.md) bounds first fresh acceptance under an explicit joint key-derivation assumption.
 
 ## Profile and source correspondence
 
@@ -16,7 +16,7 @@ The [source](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74
 | QMAC-02 · 01 | framing | qmac_compute_final, lines 234–257 | [Checked exact · padding, LE64 count, block sequence and formal polynomial injectivity](Framing/README.md) |
 | QMAC-03 · 01, 02 | streaming | qmac_block_update, qsc_qmac_update and finalization, lines 210–217, 365–415 and 234–257 | [Checked exact · partition invariance, finalization and polynomial evaluation](Streaming/README.md) |
 | QMAC-04 · 01, 02, 03 | differenceBound | Recurrence and last block, lines 210–217 and 234–257 | [Checked exact · distinct roots and uniform differential probability](Difference/README.md) |
-| QMAC-05 · 03, 04 | forgeryBound | qsc_qmac_initialize, lines 325–363, plus the integrating verifier | Conditional experiment and bound below |
+| QMAC-05 · 03, 04 | forgeryBound | qsc_qmac_initialize, lines 325–363, plus the integrating verifier | [Checked conditional · joint PRF reduction and adaptive verification](Authentication/README.md) |
 
 The [QSA-05C record](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/QMAC/README.md) lists 28 successful jobs, two CBMC and two BINSEC targets. The source pair matches its earlier baseline at 8d2ed568276a8009cf4bea8181640ee149c71a46. The [field model](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/QMAC/Design/field_model.py) records irreducibility and checks reduction on 512 basis elements. These retained records support correspondence review. They earn no Lean proof credit.
 
@@ -55,19 +55,16 @@ Let N = 2^256. For distinct admissible messages with at most d framed blocks eac
 
 The [registered theorem](Difference/DifferenceModel.lean) counts distinct field inputs and normalizes by the full field order. It also proves the bound for 32-byte inputs to the streaming recurrence under arbitrary partitioning. Each frame has floor(n/32) + 2 blocks. A 32-byte limit gives d = 3 and an upper bound of 3/2²⁵⁶.
 
-## QMAC-05 · Conditional authentication argument
+## QMAC-05 · Conditional authentication security
 
-In one classical experiment allow up to q new tags and v adaptive full-tag checks. Enforce nonce uniqueness on tagging, the same d bound for all messages, and consistent derivation for repeated (nonce, information) inputs. Only a first valid fresh check counts. Replays of previously returned tuples are excluded. Compare the real derivation to an ideal random function returning an independent uniform pair per distinct input.
+The [registered theorem](Authentication/AuthenticationModel.lean) covers one uniform master key, up to q nonce-unique tagging queries and v adaptive full-tag checks. Every message has at most d framed blocks. An exact replay receives its public answer and earns no success. The experiment stops on the first fresh acceptance.
 
-Consider a comparison experiment that answers each fresh verification with rejection. Until the first valid fresh check its transcript agrees with the real verification experiment under the same sampled table. At every candidate in the comparison experiment, condition on the public history and the tags disclosed so far. Previous forced rejections convey no additional constraints on the table. This permits a union bound over the first-acceptance events without assuming that actual adaptive verification outcomes are independent.
+**Pr[first fresh acceptance] ≤ min(1, ε + v d / 2²⁵⁶).** One verification gives **min(1, ε + d / 2²⁵⁶)**.
 
-* At an input with no disclosed tag, the mask is uniform and the candidate succeeds with probability 1/N.
-* At a previously tagged input, exactly one mask is consistent with each possible H and the disclosed tag. H remains uniform. A different tag for the same message cannot pass. For a different message the offset is fixed by the two tags and QMAC-04 bounds success by d/N.
-
-With ε denoting the joint derivation PRF advantage, the target is **Pr[first fresh acceptance] ≤ min(1, ε + v d/N)**. One attempt gives **min(1, ε + d/N)**. The reduction uses at most q + v derivation queries and at most (q + v)d block steps plus encoding, table and comparison costs. The bound presumes a verifier that checks every tag byte. The keyed derivation premise, adaptive game coupling and probability accounting must be explicit in the registered theorem. No claim extends to truncated tags, multiple keys or quantum oracle access.
+The [reduction](Authentication/AuthReduction.lean) uses at most q + v joint derivation calls and (q + v)d framed block steps. The premise bounds the distinguishing advantage of the joint (H,F) output by ε for a resource class containing this reduction. Lean proves the ideal loss and the implication. The [proof record](Authentication/README.md) states the experiment, case bounds, operational requirements and retained evidence.
 
 ## Supporting proof record
 
 Lean 4.37.0 accepted 15 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-01 analysis source](QMAC.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) credits four of five objectives. Each job reused the shared qualification. The QMAC-04 runner verified three prerequisite archives and checked only the new export. No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) remains unchanged. The [live claim record](claims.json) records four exact results and one conditional result. Each job reused the shared qualification and checked one new export. The design review maps the model to the cited sources. Compiled C equivalence and independent certification are outside this scope.
