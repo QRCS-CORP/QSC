@@ -11,7 +11,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "RCS-01 through RCS-04 checked exact and RCS-05 checked conditional for all four profiles. RCS-06 remains open under the frozen register.",
+  "analysis_scope": "All six frozen RCS objectives checked across four profiles. RCS-01 through RCS-04 checked exact. RCS-05 and RCS-06 checked conditional.",
   "module": "RCS.lean",
   "module_sha256": "77c304f7219e370a37d29e752ec9f58e0c3b06897604b06c9a441eef75461dda",
   "source_map": [
@@ -838,7 +838,236 @@
         "RCS-03",
         "RCS-04"
       ],
-      "disposition": "unproved"
+      "disposition": "checked conditional",
+      "statement": "Derive explicit privacy and first-fresh-acceptance bounds for the retained-state game under the distinct online authentication premise. Account for all accepted checkpoints and the number of verification attempts. Do not reset KMAC at checkpoints.",
+      "profiles": [
+        "RCS-256/14",
+        "RCS-256/22",
+        "RCS-512/21",
+        "RCS-512/30"
+      ],
+      "type": "(∀ (L : ℕ) (h g : History),\n      h.nonce < 2^256 →\n      mass h ≤ L →\n      g.nonce < 2^256 →\n      mass g ≤ L →\n      (index L h = index L g ↔ h = g)) ∧\n    (∀ (h : History) (x : Bytes) (q : Bool),\n      mass (extend h (.chunk x q)) = bill h x.length q) ∧\n    (∀ (L : ℕ) (h : History) (x : Bytes) (q : Bool),\n      h.nonce < 2^256 →\n      bill h x.length q ≤ L →\n      (addr L h x q).val = extend h (.chunk x q)) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : History),\n        let k := keyedSuite p e d m\n        chainState p e (joint p e d m).2 h = replay k (start k (e.init e.perm) h.nonce) h.calls) ∧\n    (∀ (p : Profile) (e : Family) (key : MacKey p) (s : Stream) (h : History) (xs : List Event),\n      chainState p e key ⟨h.nonce,h.calls ++ xs⟩ =\n          replay ⟨p,s,e.perm⟩ (chainState p e key h) xs) ∧\n    (∀ (p : Profile) (e : Family) (key : MacKey p) (s : Stream) (h : History) (x : Event),\n      chainState p e key (extend h x) = move ⟨p,s,e.perm⟩ (chainState p e key h) x) ∧\n    (∀ (p : Profile) (e : Family) (key : MacKey p) (h : History),\n      (chainState p e key h).cur = cursor h ∧\n        (chainState p e key h).mac.buf.length < rate p) ∧\n    (∀ (p : Profile) (e : Family) (key : MacKey p) (s : Stream) (h : History) (ct : Bytes) (L : ℕ),\n      h.nonce < 2^256 →\n      mass (extend h (.chunk ct true)) ≤ L →\n        let k : Suite := ⟨p,s,e.perm⟩\n        let z := chainState p e key h\n        let x := Event.chunk ct true\n        let v := retained p e.perm (absorb k z x)\n        chainState p e key (extend h x) = ⟨stepCursor (cursor h) x, ⟨v, []⟩⟩ ∧\n        List.ofFn (chainTag p e key (index L (extend h x))) = expectedCode k z ct) ∧\n    (∀ (p : Profile) (e : Family) (d : Rules) (m : Master p) (h : History) (a b : Peer) (ct : Bytes) (q :\n      Bool),\n      a.host = d.host →\n      b.host = d.host →\n      LegalCall p d h ct.length q →\n        let k := keyedSuite p e (context d) m\n        let z := chainState p e (joint p e (context d) m).2 h\n        PathOK k a b (start k (e.init e.perm) h.nonce) h.calls ∧\n        Live k z ∧ allowed k a z (.chunk ct q) = true ∧ allowed k b z (.chunk ct q) = true) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : History) (a : Peer) (msg : Bytes) (q :\n      Bool) (L : ℕ),\n      h.nonce < 2^256 →\n      allowed (keyedSuite p e d m) a (chainState p e (joint p e d m).2 h)\n      (.chunk msg q) = true →\n      mass (extend h (.chunk msg q)) ≤ L →\n        let k := keyedSuite p e d m\n        let keys := joint p e d m\n        let z := chainState p e keys.2 h\n        let ct := crypt (blockOracle p keys.1) (cursor h).nonce msg\n        let x := Event.chunk ct q\n        let code := if q then List.ofFn (chainTag p e keys.2 (index L (extend h x))) else []\n        send k a z (.chunk msg q) =\n          some (⟨x,code⟩, chainState p e keys.2 (extend h x))) ∧\n    (∀ (p : Profile) (e : Family) (d : Domain) (m : Master p) (h : History) (a : Peer) (ct held old :\n      Bytes) (t : Tag p) (L : ℕ),\n      h.nonce < 2^256 →\n      mass (extend h (.chunk ct true)) ≤ L →\n      allowed (keyedSuite p e d m) a (chainState p e (joint p e d m).2 h)\n      (.chunk ct true) = true →\n        let k := keyedSuite p e d m\n        let keys := joint p e d m\n        let z := chainState p e keys.2 h\n        let g := extend h (.chunk ct true)\n        let code := chainTag p e keys.2 (index L g)\n        let msg := crypt (blockOracle p keys.1) (cursor h).nonce ct\n        let r := receive k a z ⟨.chunk ct true, List.ofFn t⟩\n        (t = code → r = .ok (.chunk msg true) (chainState p e keys.2 g) ∧\n          deliver held r = (held ++ msg, [])) ∧\n        (t ≠ code → r = .disposed ∧ written old r = old ∧ deliver held r = ([], []))) ∧\n    (∀ (s : Book) (h : History) (x : Bytes) (q : Bool),\n      atTip s h →\n      (s.sent h.nonce).length < ((afterIssue s h x q).sent h.nonce).length ∧\n        (afterIssue s h x q).sent h.nonce = h.calls ++ [Event.chunk x q]) ∧\n    (∀ (s : Book) (h g : History),\n      h.nonce = g.nonce →\n      ¬authorized (afterCheck s h) g) ∧\n    (∀ (p : Profile) (d : Rules) (i j : History),\n      Checkpoint p d i →\n      Checkpoint p d j →\n      i.nonce = j.nonce →\n      i.calls.length = j.calls.length →\n      (transcript ⟨i.nonce,0⟩ i.calls = transcript ⟨j.nonce,0⟩ j.calls ↔ i = j)) ∧\n    (∀ {L : ℕ} {p : Profile} (P : ℕ → Block) (F : Table L p) (d : Rules) (w : Fuel) (s : Book) (a : Tree p)\n      (b : Bool),\n      Admitted p d w s a →\n      observe P F b a = runScript P b (blockTree F a)) ∧\n    (∀ {L : ℕ} {p : Profile} (F : Table L p) (d : Rules) (w : Fuel) (s : Book) (a : Tree p),\n      Admitted p d w s a →\n      Distinct w.blocks s.ranges (blockTree F a)) ∧\n    (∀ {L : ℕ} {p : Profile} (F : Table L p) (P : ℕ → Block) (d : Rules) (w : Fuel) (a : Tree p) (b : Bool),\n      Admitted p d w initial a →\n        let tr := scriptTrace P b (blockTree F a)\n        tr.Nodup ∧ tr.length ≤ w.blocks ∧ ∀ k ∈ tr, k < 2^256) ∧\n    (∀ {L : ℕ} {p : Profile} (P : ℕ → Block) (F : Table L p) (b : Bool) (seen : List (Node L)) (a : Tree p),\n      (accepted P F b seen a ↔ hit F seen (onlineTest L P b a))) ∧\n    (∀ {p : Profile} (L : ℕ) (P : ℕ → Block) (b : Bool) (d : Rules) (w : Fuel) (s : Book) (a : Tree p) (R :\n      ℕ),\n      w.bytes ≤ L →\n      w.bytes ≤ R →\n      Admitted p d w s a →\n      Budget (p := p) d w.issues w.checks R s.issued (onlineTest L P b a)) ∧\n    (∀ {L : ℕ} {p : Profile} (P : ℕ → Block) (F : Table L p) (b : Bool) (d : Rules) (w : Fuel) (a : Tree p),\n      w.bytes ≤ L →\n      Admitted p d w initial a →\n      (accepted P F b [] a ↔ matchesTag F (onlineTest L P b a))) ∧\n    (∀ {L : ℕ} {p : Profile} (d : Rules) (h v bytes : ℕ) (a : Audit (Node L) (Tag p)),\n      Budget (p := p) d h v bytes [] a →\n      prob (fun F : Table L p => hit F [] a) ≤ (v : ℚ) / 2^(8 * tagBytes p)) ∧\n    (∀ (p : Profile) (d : Rules) (r : Price) (w : Fuel) (a : Tree p),\n      Admitted p d w initial a →\n      timeLimit r w = r.setup + (w.time + w.blocks * r.block +\n          (w.issues + w.checks) * r.record + w.bytes * r.byte) ∧\n        Pays r (timeLimit r w - r.setup) a) ∧\n    (∀ (p : Profile) (e : Family) (d : Rules) (w : Fuel) (a : Tree p),\n      success p e d w a =\n          (guessRate p e d w a true + (1 - guessRate p e d w a false)) / 2) ∧\n    (∀ (p : Profile) (e : Family) (d : Rules) (w : Fuel) (r : Price) (c : Tests p w) (g : Loss) (a : Tree\n      p) (b : Bool),\n      Parameters p d w →\n      Admitted p d w initial a →\n      Covers p e w r c a →\n      Hypotheses p e d w r c g →\n      |guessRate p e d w a b - referenceRate p e w a| ≤ privacyLoss w g) ∧\n    (∀ (p : Profile) (e : Family) (d : Rules) (w : Fuel) (r : Price) (c : Tests p w) (g : Loss) (a : Tree\n      p) (b : Bool),\n      Admitted p d w initial a →\n      Covers p e w r c a →\n      Hypotheses p e d w r c g →\n      acceptRate p e d w a b ≤ authLoss p w g) ∧\n    (∀ (p : Profile) (t : Tag p),\n      Parameters p sampleRules sampleFuel ∧\n        Admitted p sampleRules sampleFuel initial (twoCheckpoints p t)) ∧\n    (∀ (p : Profile) (P : ℕ → Block) (F : Table sampleFuel.bytes p) (b : Bool) (t : Tag p),\n        let x := crypt P 0 (choose b [1] [2])\n        let y := crypt P (cursor (nextCall x)).nonce (choose b [3] [4])\n        accepted P F b [] (twoCheckpoints p t) ↔\n          F (addr sampleFuel.bytes (nextCall x) (alternative y) true) = t) ∧\n    (∀ (p : Profile) (P : ℕ → Block) (b : Bool),\n        let a := twoCheckpoints p (fun _ => 0)\n        accepted P (L := sampleFuel.bytes) (fun _ _ => 0) b [] a ∧\n        ¬accepted P (L := sampleFuel.bytes) (fun _ _ => 1) b [] a) ∧\n    (∀ (p : Profile),\n      (1/1000 : ℚ) + 1/1000 +\n          ((sampleFuel.blocks : ℚ) * ((sampleFuel.blocks - 1 : ℕ) : ℚ) / 2^257) < 1/2 ∧\n          (1/1000 : ℚ) + 1/1000 + (sampleFuel.checks : ℚ) / 2^(8 * tagBytes p) < 1) ∧\n    (∀ {C : Type} [Finite C] [Nonempty C] (p : Profile) (e : Family) (d : Rules)\n      (w : Fuel) (r : Price) (c : Tests p w) (g : Loss) (A : C → Tree p),\n      Parameters p d w → (∀ x, Admitted p d w initial (A x)) →\n      (∀ x, Covers p e w r c (A x)) → Hypotheses p e d w r c g →\n      let U := g.derivation + g.permutation +\n        (w.blocks : ℚ) * ((w.blocks - 1 : ℕ) : ℚ) / 2^257\n      let J := g.derivation + g.online + (w.checks : ℚ) / 2^(8 * tagBytes p)\n      (∀ x, Pays r (workLimit r w) (A x)) ∧\n      privacy p e d w A ≤ min (1/2) U ∧\n      (∀ b, forgery p e d w A b ≤ min 1 J))",
+      "type_context": "open QRCS.RCS.Model QRCS.RCS.Derivation QRCS.RCS.Counter QRCS.RCS.Record QRCS.RCS.Fresh QRCS.RCS.Online",
+      "assumptions": [
+        "D bounds joint replacement of the derived round-key material and MAC key under one uniform master key.",
+        "P bounds replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation.",
+        "O bounds replacement of the keyed retained-state tag interface by one consistent random full tag per distinct admitted checkpoint history.",
+        "The three bounds apply to the respective simulations including their resource overhead and prefix processing in the shared Keccak environment."
+      ],
+      "domain": "Finite adaptive classical strategies under a fixed profile, customization and public schedule. One uniform master, unique encryption session nonces and disjoint consumed counter intervals. Successful checkpoints retain the post-squeeze state. Full tags, external replay exclusion and plaintext quarantine. The online premise covers complete checkpoint histories and shared prefixes in the common Keccak environment.",
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy measures absolute excess correct-guess probability over one half.",
+        "U": "D + P + sigma*(sigma-1)/2^257",
+        "J": "D + O + v/2^t",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "tag_bits": {
+          "RCS-256/14": 256,
+          "RCS-256/22": 256,
+          "RCS-512/21": 512,
+          "RCS-512/30": 512
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + L*byte",
+        "symbols": {
+          "D": "joint derivation gap",
+          "P": "profile block permutation gap",
+          "O": "full-history online replacement gap",
+          "sigma": "encryption blocks, including discarded tails",
+          "h": "successful disclosed checkpoints",
+          "v": "eligible verification attempts",
+          "L": "sum of complete path bytes plus call counts, charged again at each issue and attempt",
+          "T": "local strategy work including interface steps",
+          "t": "full tag bits"
+        }
+      },
+      "model": "Online/OnlineSecurity.lean",
+      "correspondence": {
+        "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+        "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c",
+        "Design/CHAINED-STATE-REVIEW.md": "edf1bb3bede5aa9e3381d9d79b56cf6f036af1efb7f4c1fac951b961541fb39f"
+      },
+      "prerequisite_evidence": [
+        {
+          "id": "RCS-02",
+          "run_id": 52901501224,
+          "review_sha256": "5ecebc0dea2e7fe450f30c1a1c66b49bd738920f019d16c87b4625e791e08ead",
+          "artifact_sha256": "13b86223256b1ecfe880d2ea4df67d241a5fc743e8132bf699dcdc419e57377f"
+        },
+        {
+          "id": "RCS-03",
+          "run_id": 52905210657,
+          "review_sha256": "adc8859e808a49a357bf5daa856dce17f13c5964e98d33f11dcaf801d4e28266",
+          "artifact_sha256": "fc069273e33e4bdc0e077bf147db7c42714232473f31524a80b601cabf40b8de"
+        },
+        {
+          "id": "RCS-04",
+          "run_id": 52908692065,
+          "review_sha256": "14c1ea2489e713eb2155d234a55f7075c165fa005c8f4af13c91e099f480ca53",
+          "artifact_sha256": "11aeab048717476d07f7713646a7ea371b90e4931b5ebcc297f24c037bd86e5c"
+        }
+      ],
+      "helper_evidence": {
+        "id": "RCS-05",
+        "run_id": 52910716834,
+        "review_sha256": "122ba9af9837a0053f008ac08297e6d6f72673983ec379ffedd9669a6e27cbb7",
+        "artifact_sha256": "1665dfcc8ec74a8cdd58d031e25556f1dd97835ec11f3b051b6fde0f27fe1214",
+        "modules": [
+          "FreshBase",
+          "FreshAuth",
+          "FreshIdeal",
+          "FreshPad",
+          "FreshBlind",
+          "FreshSwitch",
+          "FreshMass",
+          "FreshProduct",
+          "FreshInputs",
+          "FreshGame",
+          "FreshCost",
+          "FreshAudit",
+          "FreshView",
+          "FreshPremises"
+        ]
+      },
+      "experiments": {
+        "challenge": "One fair challenge bit for all equal-shape adaptive encryption calls. Verification returns rejection in the privacy game.",
+        "distribution": "Independent finite uniform strategy coins and master, fixed public permutation family.",
+        "freshness": "All prior finalized prefixes must already be issued. Exclude previously authorized histories. A failed fresh verification closes this receiving session. The first fresh match ends the integrity experiment.",
+        "release": "Earlier nonfinal plaintext stays quarantined until successful verification. Tag mismatch disposes state and clears pending data.",
+        "example": "Two one-byte checkpoints, one fresh attempt on the second slot. Two encryption blocks, 210 replay units, 8 local units. Both outcomes witnessed. D = P = O = 1/1000 is illustrative."
+      },
+      "source_map": [
+        "Source/QSC/rcs.c#rcs_secure_expand",
+        "Source/QSC/rcs.c#rcs_state_valid",
+        "Source/QSC/rcs.c#rcs_transform_valid",
+        "Source/QSC/rcs.c#rcs_ctr_transform",
+        "Source/QSC/rcs.c#rcs_mac_update",
+        "Source/QSC/rcs.c#rcs_mac_finalize",
+        "Source/QSC/rcs.c#qsc_rcs_initialize",
+        "Source/QSC/rcs.c#qsc_rcs_set_associated",
+        "Source/QSC/rcs.c#qsc_rcs_transform",
+        "Source/QSC/rcs.c#qsc_rcs_extended_transform",
+        "Source/QSC/rcs.c#qsc_rcs_dispose",
+        "Source/QSC/sha3.c#qsc_cshake_squeezeblocks",
+        "Source/QSC/sha3.c#qsc_kmac_initialize",
+        "Source/QSC/sha3.c#qsc_kmac_update",
+        "Source/QSC/sha3.c#qsc_kmac_finalize",
+        "Source/QSC/sha3.c#qsc_keccak_finalize",
+        "Source/QSC/intutils.c#qsc_intutils_verify",
+        "Source/QSC/intutils.c#qsc_intutils_le32to8",
+        "Source/QSC/intutils.c#qsc_intutils_le64to8"
+      ],
+      "model_sha256": {
+        "RcsByte.lean": "009e3fce3cd227e0c84d2b0ebc95265a4e18b4c1a01ecd4a9e2f67d0a45b0e65",
+        "RcsColumns.lean": "953bc3fd980bcb51d4723eac65222a30ee37068292b71ef01d6c1d4ed91bd9e4",
+        "RcsLayout.lean": "bc710a35b17ee739e5b897df0ea0621c8e0b1f806b13f27e9f1cff9b60b6834a",
+        "RcsRound.lean": "250015c4d76bd02e48ca18985e00d23bb331b183202bed05d5e2d7c35be420d0",
+        "RcsSchedule.lean": "386f9148f3fb8e804a3a6fb50bf5f7685e6e3acff5720b99c7b2790e789130d5",
+        "RcsSub.lean": "70e147fcdead702c312db61112cd3b66e9bda2c2b32f5227b2b7d94063112bfa",
+        "CtrBase.lean": "42b0f95050aa5c30a0334ea24baf014a063bcc166188dd8226227441fd244327",
+        "CtrBytes.lean": "9955437a6c1c4a3075e88c78c3df612a332913743eb32d12731f771f5c697c93",
+        "CtrCalls.lean": "5af23b37b1e4b0bce663978cf8f1c02d9f94e4f4fee4b0cf7bdd0c154b25a535",
+        "CtrGuard.lean": "0ae94461428eca2571b15443bfbdf5058f687dea02283916f65283e70a9e1772",
+        "CtrHistory.lean": "fed62ef31efa94444ca46e2a0acd2b86e7ff269b510a5617b365ba825527b467",
+        "CtrLimbs.lean": "5a17e777f034860113e637f5a66e5e4baa8da423584940e63ff433fa4b3ad965",
+        "CtrLimits.lean": "9c1913ff76fd317b92df19337b07c75a721e9edb499d72a52ffe500727ce88ba",
+        "CtrPad.lean": "2ba387cf5799e58ec7c4bb9699cfc5ff88a5f3c1f8ff03d82ec9372ee81e84dd",
+        "CtrRcs.lean": "8fb6a4dadbdf6328b79d64446cfa6c98207950a9df19b61dbcab95cad7a76482",
+        "FreshAudit.lean": "bcab16870be6310738d3ba8e3ce5b85fdb333a61b714ca1768a467cda0d8b5e0",
+        "FreshAuth.lean": "5165847386b8db0c9b221b8ccfa8d7fe3220e2eafcc8216132960dcc5a92bfe7",
+        "FreshBase.lean": "7bb65418d0f47fa591a65a9e60a46ba1098af6a8cf6f6decbd6d2ec555116e87",
+        "FreshBlind.lean": "764949f192b84b92c516557a2ec8f21fd66e40c36be47b4b264a3ae766c2d0dc",
+        "FreshCost.lean": "d4adce6866f0e4729fa600211c0fa881b2f5b47d797108b3f47a443eda51d2cd",
+        "FreshGame.lean": "ddf0f6e645fa22ae7f6b061b1e6c418becf5280a171943d30da51769f9767a4a",
+        "FreshIdeal.lean": "9ba9bd5edee18b91e69cc4b5d9137c02106a4d14e1e53c7b1c492537500952da",
+        "FreshInputs.lean": "21767583fb829f5fd90efba7dc9abc992d3d601c58b7d63ffa61c0c55afac6e4",
+        "FreshMass.lean": "7f3c84d6a0113af69d14a20654fc7829f136b80c2ec80496fe839c403e59320c",
+        "FreshPad.lean": "41c833d137bb7b0af1d0d8ea7b4e0ae2a5578318e9d34e72e424b3d94f5eb2ed",
+        "FreshPremises.lean": "ff8beef251edd29433c15402f918d983171972a8630b4d8fcd35ae7feaef9ddf",
+        "FreshProduct.lean": "a5cfb615683ccea3467da0b58ffc0cf1490037bbc2c61834887f0ca67b810a90",
+        "FreshSwitch.lean": "7227871cc2e8dee54caf5c2bab77734632f7b194ef0924ff0480150f85a3ad86",
+        "FreshView.lean": "bbe4c899e8572a9ab0a7a957786f437b95dd94624b294551de5190bfb7203e56",
+        "KeyExtract.lean": "356306211a3cc74468b35d27f92ccfbcb927e7fc6e419bb51db0e2c16edc7067",
+        "KeyProfile.lean": "d5f395a31bf43e1a9e08d59890f7cfa6f5c945e7c393e6776be391699142abc0",
+        "KeySchedule.lean": "67a53ead5adaebe3c27c7ac7c1c0dd1a845bee5c0cae2f7796c4764b292fc989",
+        "KeySqueeze.lean": "a310e2177a0f3cf2f795d3788945348ce3a08406596767ab03627bac5118f97e",
+        "KeyStore.lean": "0f843e4955d56cf1f5f31e2d1726b55c42bb776031b35945b6a01fad0b5cc48f",
+        "OnlineAudit.lean": "595d78d0309fbe4d8771309c7cf720e0f74464a0dbaca012c3a731986a697e51",
+        "OnlineBounds.lean": "4aacf2300067bab8ca7a0f479a8cc346facb5ae826b18d2fa247a03d29ddda6c",
+        "OnlineChain.lean": "b4113e11e508bdafbc1e897fc6ec50d2abdde1ec437ac6ab222f3e77252a9fb0",
+        "OnlineCost.lean": "6729e834eac3443bd906adf3015b9b1b86d7aafad5549d741b06c2e4a373300a",
+        "OnlineExample.lean": "aac19f6d8b83a6016fca7838880bb307dfc2eecedcad3654633456a418fc35be",
+        "OnlineGame.lean": "7b7bdbb8b5d0a2bed25dccfb3082df5c3fd0fed8c93766c7fa5d11a89df46db4",
+        "OnlineHybrid.lean": "4d430db80a85037b9829a3785283fcdfc84d985735e538706016ea0c3a7e0f31",
+        "OnlineLink.lean": "824e6a366c46f0532f1ddc7f9e9d41d328f75d5a310f9b669c752692b946f406",
+        "OnlinePermit.lean": "187f61be1c33cad2194e73306d27d88c2a1ed8606cf772ec67177e48084e22eb",
+        "OnlinePolicy.lean": "b64d63acd6019f2bda00031394d4d220a72503e48bdf8aaa8d5837203381459f",
+        "OnlinePremises.lean": "c4a29615d19e7be42039d6faca28492439f73fad60ef2836780b29aa954e48b2",
+        "OnlineScript.lean": "d3e41be1d7e85facdcf7809a8b5324089cd26964a5a35f099a5cfd215b1ad44b",
+        "OnlineSecurity.lean": "6e1234f17ec62da7139d8c61a0acf63a1f8d90b4235f7857265ded3f36021a6f",
+        "Verify.lean": "60d88118a1328fd80daabe3aad15b3d1088f5294e9958cbd38143ab49eabd567",
+        "RecDecode.lean": "35ba8c426c6fd77f4841b1c0d3698548f90aecaf537b307675aeaee0c581196d",
+        "RecFinish.lean": "ac9a728c34bbc0e1189bf402dddedace8420fcebf08064c867757e1f83c62819",
+        "RecFrame.lean": "618cb295b0b15374f573fc0183139f46b3f29e3f442b8fb567daf68d9fec94b1",
+        "RecHistory.lean": "a59114017373095a366081bc3c0800d917e6508c9fc23e9efb6bed118c89d68f",
+        "RecMac.lean": "5ef37dabdda20227d5323a1affd498c0d10cb413dd43dc035582524d744997c4",
+        "RecState.lean": "38557d64547e99a62a9aad957923e87a730fea1f15462efa7e202797d51bba80",
+        "RecStep.lean": "0b1c1c53c0ccbd4c8a697d686e0dfc60c617be960e6c0117c50a7aa41bed1296",
+        "RecTag.lean": "554bbb6cde452e30eb99314caab1b693175209d78253ce3ce36f693d5bdc5fb1"
+      },
+      "source_sha256": {
+        "Source/QSC/rcs.h": "cc5ed80cf3d3bc26e843913428e6afe06047ce700ed2dcc894c4b655af9bad0f",
+        "Source/QSC/rcs.c": "c25c45452c33d16cc07bc80c90d13f5ed9d38c46e61ce3bf45c09cf1f276b76d",
+        "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/intutils.h": "9fa10e5b0e6f97b2f0155353bcc679f26b3940a5e34e32030f21070f9883cbd7",
+        "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a"
+      },
+      "source_blobs": {
+        "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+        "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+        "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+        "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+        "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+      },
+      "reference_sha256": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+      "prerequisite_ids": [
+        "RCS-02",
+        "RCS-03",
+        "RCS-04"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "70766d64b4064a6727af5bac08dd04fdac2278df",
+      "run_id": 52912599659,
+      "job_id": 163813376727,
+      "artifact_id": 18308471224,
+      "artifact_sha256": "a7e57f083b6e5528ab7bfee13a3b2a49ca6e9db7dfd0c9cb4200ea7b879505d6",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-31",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer inspected the game, retained-state model, costs and fixed-bit reductions. Internal engineering review only.",
+        "basis": "QRCS-LEAN-1.0 revision 1. The checked game links real tags to post-squeeze state and the complete scheduled history. Adaptive classical strategies issue equal-width challenges. Distinct block sampling supports the privacy reduction. The online reduction bounds first fresh matches against a consistent full-history table, including the explicit replay and checkpoint budgets.",
+        "source_notes": [
+          "Manual correspondence with the pinned reference, authenticated expansion, counter, extended transform, KMAC update, squeeze and receiver disposal. RCS-02 through RCS-04 supply exact prerequisites.",
+          "The retained-state premise covers keyed initialization and continuation in the common Keccak environment. RCS-05 provides generic helpers, with no reliance on its fresh-context security conclusion."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked conditional",
+        "limitations": [
+          "D, P, O and eligibility of the actual simulators at the symbolic prices require external justification. No numerical primitive estimate or security rating.",
+          "Fixed public schedule per session in one key domain, one owner per context, full tags, disjoint encryption ranges, issued prefixes, external replay control and caller quarantine. A failed fresh check closes that receiver.",
+          "Privacy forces rejection. Verification stops at the first fresh acceptance. This is a classical single-key reduction. No live-decryption composition, unrestricted scheduling, quantum, native-equivalence, or side-channel claim. The historical author review gate is separate."
+        ]
+      },
+      "evidence": "Online/Results/evidence-review.json",
+      "witnesses": "Online/README.md#checked-example"
     }
   ],
   "local_preflight": {
@@ -959,6 +1188,15 @@
       "retained": "Fresh/Results/QSA-LEAN-03_RCS-05_18306384754.zip",
       "scope": "Fresh/README.md",
       "plan_sha256": "84247e034049713447fe4abb9505e0a89d8a79527eebfbc7ea35a89d699d3d25"
+    },
+    {
+      "objective": "RCS-06",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52912599659",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52912599659/job/163813376727",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52912599659/artifacts/18308471224",
+      "retained": "Online/Results/QSA-LEAN-03_RCS-06_18308471224.zip",
+      "scope": "Online/README.md",
+      "plan_sha256": "84ff8e2095f89989766c6e0c10c472165fec5ddd737732c14f9668aaf5b6e55d"
     }
   ]
 }

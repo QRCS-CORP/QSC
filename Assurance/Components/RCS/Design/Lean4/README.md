@@ -2,7 +2,7 @@
 
 **QSA-LEAN-03 · QRCS-LEAN-1.0 · Frozen revision 1 · 30 December 2026**
 
-**RCS-01 through RCS-04 checked exact. RCS-05 checked conditional.** The [block inverse](Core/README.md), [key layout](Layout/README.md), [counter stream](Counter/README.md) and [record semantics](Record/README.md) proofs cover all four profiles. The [fresh-context security proof](Fresh/README.md) gives conditional privacy and integrity bounds for those profiles. RCS-06 remains open. The [original supporting lemmas](RCS.lean) are retained separately.
+**All six frozen RCS objectives are checked for all four profiles.** The [block inverse](Core/README.md), [key layout](Layout/README.md), [counter stream](Counter/README.md) and [record semantics](Record/README.md) are exact results. Security bounds for [fresh contexts](Fresh/README.md) and [retained state](Online/README.md) depend on separate primitive assumptions. The [original supporting lemmas](RCS.lean) are retained separately.
 
 ## Profiles and evidence
 
@@ -59,14 +59,14 @@ The [games, proof and review](Fresh/README.md) give the resource limits, exact a
 
 ## RCS-06 · onlineSecurity
 
-The same three prerequisites apply. Fix the schedule through h successful checkpoints and v fresh attempts. Retain the actual state after finalization. Use O for the replacement gap between that keyed online tag interface and a consistent random tag for each distinct admitted history. Histories include their authenticated prefixes and checkpoint boundaries. Enforce replay rejection and quarantine externally. See the [retained-state review](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/RCS/Design/CHAINED-STATE-REVIEW.md).
+[QRCS.RCS.onlineSecurity](Online/OnlineSecurity.lean) covers one uniform master, a fixed profile and customization, a public schedule, disjoint encryption counters, external replay control and caller quarantine. Every successful checkpoint carries the squeezed KMAC state into subsequent calls. Each attempt must extend an authorized prefix with a fresh terminal history.
 
-Under these assumptions, the privacy term is unchanged. The target first-fresh-acceptance bound becomes D + O + v / 2^t. Charge the simulator for the σ block queries, key derivation, h + v tag decisions and all prefix bytes processed, including any replayed by the simulator. With two one-byte checkpoints and one fresh check, σ = 2 and the ideal guessing contribution is 2^−t. A one-shot F bound does not supply O.
+For σ encryption blocks, v eligible verifications and t full tag bits, the privacy advantage is at most min(1/2, D + P + σ(σ−1)/2^257). The probability of a first fresh acceptance is at most min(1, D + O + v/2^t). O bounds the replacement of the keyed online interface by one consistent random tag per admitted checkpoint history. Establishing O requires separate justification beyond the one-shot F assumption of RCS-05.
 
-**Remaining for RCS-06.** Formalize the retained-state experiment, prefix consistency, freshness, simulator costs and online reduction. Check the typed conclusions for every profile. The symbolic expressions carry no concrete primitive estimates or quantum-security claim.
+[The retained-state proof and review](Online/README.md) account for h genuine checkpoint disclosures and all replayed prefix bytes and calls. The result leaves numerical primitive estimates, application enforcement and the [historical design review](../CHAINED-STATE-REVIEW.md) separate.
 
 ## Supporting proof record
 
 Lean 4.37.0 accepted 14 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-03 analysis source](RCS.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-04 as checked exact and RCS-05 as checked conditional. RCS-06 remains open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-04 as checked exact and RCS-05 and RCS-06 as checked conditional under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
