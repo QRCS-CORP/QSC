@@ -9,7 +9,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "SCB-01 and SCB-02 checked exact for both profiles. SCB.lean retains the original supporting lemmas for SCB-02 and SCB-03.",
+  "analysis_scope": "SCB-01 through SCB-03 checked exact for both profiles. SCB.lean retains the original supporting lemmas for SCB-02 and SCB-03.",
   "module": "SCB.lean",
   "module_sha256": "b3715e72849e8a4f172f2799e8782bb607b4d816e4887162994e8636c93dcee6",
   "source_map": [
@@ -20,7 +20,9 @@
     "Source/QSC/scb.c#qsc_scb_update",
     "Source/QSC/sha3.c",
     "Source/QSC/sha3.h",
-    "Source/QSC/memutils.h#QSC_MEMUTILS_CACHE_LINE_SIZE"
+    "Source/QSC/memutils.h#QSC_MEMUTILS_CACHE_LINE_SIZE",
+    "Source/QSC/intutils.h#qsc_intutils_le64to8",
+    "Source/QSC/intutils.c#qsc_intutils_le64to8"
   ],
   "construction_objectives": [
     {
@@ -163,7 +165,93 @@
       "requires": [
         "SCB-02"
       ],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "For successful generation prove peak explicit workspace plus live index bytes B + L × sizeof(size_t) for 32- and 64-bit size_t. Prove 16L index-encoding bytes per iteration and c × 4m × B full-workspace hash-input bytes in total.",
+      "profiles": [
+        "SCB-256, 32-byte seed, rate 136",
+        "SCB-512, 64-byte seed, rate 72"
+      ],
+      "type": "∀ m c : Nat, 0 < m → m ≤ 128 → 0 < c → c ≤ 1000 →\n    workspace m = m * 2^20 ∧ lineCount m = workspace m / 64 ∧\n    (∀ w : Nat, w = 4 ∨ w = 8 →\n      (generationHeap m w c).peak = workspace m + lineCount m * w ∧\n      (generationHeap m w c).live = 0 ∧\n      (generationHeap m w c).peak < 2^(8 * w) ∧\n      ∀ p, p < c → heapThroughFills m w (p+1) =\n        ⟨workspace m, workspace m + lineCount m * w⟩) ∧\n    (generationHeap m 4 c).peak = 1114112 * m ∧\n    (generationHeap m 8 c).peak = 1179648 * m ∧\n    (∀ v : Nat, (indexLE64 v).length = 8 ∧\n      ∀ j : Nat, j < 8 → (indexLE64 v)[j]?.map Fin.val = some ((v / 2^(8 * j)) % 256)) ∧\n    (∀ i : Nat, i < lineCount m → i < 2^64 ∧ scatter m i < 2^64) ∧\n    (∀ table : Nat → Nat, ∀ n : Nat, n ≤ lineCount m →\n      let part := (fillInputs m table (lineCount m)).take n\n      indexBytes part = 16 * n ∧ bufferBytes part = (n / 4096) * workspace m) ∧\n    absorptions (lineCount m) = 4 * m ∧\n    (∀ tables : Tables,\n      (generationInputs m c tables).length = c ∧\n      ((generationInputs m c tables).map indexBytes).sum = c * (16 * lineCount m) ∧\n      ((generationInputs m c tables).map bufferBytes).sum = c * (4 * m) * workspace m) ∧\n    populated m (scatter m) ∧\n    (∀ tables : Tables, ∀ data : Payloads, (∀ p, p < c → populated m (tables p)) →\n      ∀ p, p < c →\n        ∃ events xs, (trace c m tables data)[p]? = some events ∧\n          (generationInputs m c tables)[p]? = some xs ∧\n          events.length = lineCount m ∧ xs.length = lineCount m ∧\n          indexBytes xs = 16 * lineCount m ∧ bufferBytes xs = 4 * m * workspace m ∧\n          ∀ i, i < lineCount m →\n            events[i]? = some (i, 64 * scatter m i, 64) ∧\n            xs[i]? = some ⟨indexLE64 i, indexLE64 (scatter m i),\n              if (i + 1) % 4096 = 0 then workspace m else 0⟩)",
+      "type_context": "open QRCS.SCB.Model",
+      "assumptions": [],
+      "domain": "Successful SCB-256 and SCB-512 generation with m = 1 through 128 MiB, c = 1 through 1000 fills and 4- or 8-byte size_t. The peak counts the two explicit allocation requests. The logical SHA3 input counts separate the two LE64 fields from the full workspace calls and exclude the key and padding.",
+      "quantitative_bound": {
+        "units": "bytes",
+        "parameters": "B = 2^20 * m, L = B / 64, w = sizeof(size_t) in bytes, c = CPU iterations",
+        "peak": "B + L * w",
+        "peak_w4": "1114112 * m",
+        "peak_w8": "1179648 * m",
+        "live_after_release": 0,
+        "indices_per_pass": "16 * L",
+        "indices_all_passes": "c * 16 * L",
+        "workspace_input_per_pass": "4 * m * B",
+        "workspace_input_all_passes": "c * 4 * m * B"
+      },
+      "prerequisite_evidence": {
+        "id": "SCB-02",
+        "run_id": 52891025676,
+        "review_sha256": "6f68d3a8cd18969992026f77669fa8add3464d09019749f45456a5bf4779acd3",
+        "artifact_sha256": "72e365086e84aa07a7f8d6aeaf1b3b289884057c9124cb53a00f730126436b12"
+      },
+      "model": "Cost/CostAccounting.lean",
+      "model_sha256": {
+        "CostAccounting.lean": "14a781e5f1011ee5a9d5fd0b649bfa70348ce6832a835267312b4351c0af68cd",
+        "CostBase.lean": "632a361bfd26b19a17a8483636bcec28b85202a4a4f807d733e535ef6e412a5c",
+        "CostHeap.lean": "4cf5613feb7b26b60b5fff43c803c125483526b99cb7824b59fe06a5005052a0",
+        "CostPasses.lean": "307aa78c0957652b5edef21d391b45971e8a2c9361fab46125d8326b12dd06fe",
+        "CostTranscript.lean": "4d9cacd1027df12a086804adfbfceff4eb96f42f3092b42ae7238aa4df4c5de3",
+        "Verify.lean": "67205d99b0cd7b4605e236cd04c7f78ba9aaf1b3999dda0742e1a7ad5f0a4e06",
+        "ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+        "ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+        "ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949"
+      },
+      "source_sha256": {
+        "Source/QSC/scb.h": "b1ea9e17d0e1be82d86e8e9d90cd23f15b8f433749a1595390b3aa92acd23ab8",
+        "Source/QSC/scb.c": "fe2386248a6fec2548a4c3098fd3c18c7e438d0c08c9d9d3d967061a0e7286e8",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/intutils.h": "9fa10e5b0e6f97b2f0155353bcc679f26b3940a5e34e32030f21070f9883cbd7",
+        "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a"
+      },
+      "source_blobs": {
+        "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+        "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+        "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+      },
+      "reference_sha256": "b66fdf21178e6ff158575b78caed7762603a1a54a2ea092900eb1cdf84c95d0c",
+      "cost_model_sha256": "ca57ca517a17a94679fe9227b58eacad08194d199530bdd20f35abf7837f1f19",
+      "prerequisite_ids": [
+        "SCB-02"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "85f856a290d9b0bd12b387abb37b4e03186add9a",
+      "run_id": 52892735245,
+      "job_id": 163748437133,
+      "artifact_id": 18300236310,
+      "artifact_sha256": "87c474d3350eedc77724e2b08d67a0a5bd93d0c7de0e590ca4744b54a0efb922",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer who did not author the Lean modules compared the full proposition with the frozen objective, source expressions and domain.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Reviewed successful allocation and release order, both size_t widths, SCB-02 slot and line correspondence, LE64 widths and order, checkpoint condition and totals for both profiles.",
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "source_notes": [
+          "The model follows the C release before output expansion and interleaves snapshots with paired indices as in Algorithm 4. The presentation differences in Algorithm 2 and section 3.3 of the formal paper do not change these totals."
+        ],
+        "limitations": [
+          "Successful generation only. The two requested allocation sizes exclude stack, allocator overhead and caller memory.",
+          "Logical hash inputs exclude the per-pass key and padding. No timing, physical traffic, memory-hardness or allocation failure claim. Source correspondence is manual and does not establish compiled C equivalence."
+        ]
+      },
+      "evidence": "Cost/Results/evidence-review.json",
+      "witnesses": "Cost/README.md#boundary-cases"
     },
     {
       "id": "SCB-04",
@@ -256,6 +344,15 @@
       "retained": "Scatter/Results/QSA-LEAN-02_SCB-02_18299223693.zip",
       "scope": "Scatter/README.md",
       "plan_sha256": "562874899e233bb6900950245cb779dadf5776b41036f69e5147fbab657df22e"
+    },
+    {
+      "objective": "SCB-03",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52892735245",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52892735245/job/163748437133",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52892735245/artifacts/18300236310",
+      "retained": "Cost/Results/QSA-LEAN-02_SCB-03_18300236310.zip",
+      "scope": "Cost/README.md",
+      "plan_sha256": "93161268bd4c66de173e2102f243995bf2da01d1b11412744c120425ae58b914"
     }
   ]
 }

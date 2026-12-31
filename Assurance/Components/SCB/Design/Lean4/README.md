@@ -2,7 +2,7 @@
 
 **QSA-LEAN-02 · QRCS-LEAN-1.0 · 30 December 2026**
 
-**SCB-01 and SCB-02 checked exact for both profiles.** The [state proof](State/README.md) covers named initialization and key updates. The [scatter proof](Scatter/README.md) covers the index permutation, its inverse, write bounds and the role of public costs in the write schedule.
+**SCB-01 through SCB-03 checked exact for both profiles.** The [state proof](State/README.md) covers named initialization and key updates. The [scatter proof](Scatter/README.md) covers the index permutation, its inverse, write bounds and public schedule. The [cost proof](Cost/README.md) establishes peak live allocations and SHA3 input counts.
 
 ## Source and evidence
 
@@ -38,7 +38,7 @@ The [registered theorem](Scatter/ScatterBijection.lean) proves that each index s
 
 The index table exists during each fill while the generation buffer remains live. For a successful generation with c iterations, 1 ≤ c ≤ 1000, the two explicit live allocations peak at B + Lw bytes where w is the index width in bytes. Each copied line contributes two LE64 fields, the loop position and the scatter index. The condition after each copy counts exactly ⌊n/4096⌋ full workspace absorptions in the first n lines. At n = L this gives 4m per fill.
 
-| Measured quantity in the mathematical model | Formula | At m = 128 |
+| Proved quantity | Formula | At m = 128 |
 |---|---:|---:|
 | Peak explicit heap, 32-bit index | 1,114,112m bytes | 136 MiB |
 | Peak explicit heap, 64-bit index | 1,179,648m bytes | 144 MiB |
@@ -47,7 +47,7 @@ The index table exists during each fill while the generation buffer remains live
 
 For c = 1000 and m = 128 the full-buffer contribution alone is 62.5 TiB. This is cumulative logical SHA3 input. It excludes the per-iteration key and index fields, allocator overhead, stack, bus traffic and elapsed time.
 
-**Lean correspondence.** `countedAbsorptions` follows the source branch at every line. `fullBufferBytes`, `indexTranscriptBytes` and `liveBuffers` capture the formulas. For `QRCS.SCB.costAccounting`, use the checked SCB-02 schedule to connect allocation and free events to the peak, prove the two LE64 fields are present at each step, and check both pointer-width instances of the intended type.
+The [registered theorem](Cost/CostAccounting.lean) follows the lifetime of both allocations, relates each LE64 pair to the corresponding SCB-02 copy, and sums the workspace updates over the complete generation. The [review and retained archive](Cost/README.md) cover both size_t widths, the checkpoint boundary and the maximum costs.
 
 ## SCB-04 · Generation and allocation failure
 
@@ -69,4 +69,4 @@ An ideal-model coupling must preserve consistency when a SHAKE input repeats. Tr
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-02 analysis source](SCB.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01 and SCB-02. SCB-03 through SCB-05 remain scheduled separately. This analysis addresses the mathematical design.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01 through SCB-03. SCB-04 and SCB-05 remain scheduled separately. This analysis addresses the mathematical design.
