@@ -4,7 +4,7 @@
 
 The two authenticated profiles share a 16-word state, a 128-bit little-endian counter and 64-byte tags. Analyze each round count under a separate key domain. The 20-round default and the 40-round extended profile both use 24-round Keccak for authentication. The central distinction is between the invertible mixing core and the keyed output after feed-forward. Only the latter supplies the stream.
 
-**CSX-01 through CSX-03 checked exact for CSX-512/20 and CSX-512/40.** See [scalar core and feed-forward](Core/README.md), [effective names and key layout](Keys/README.md) and [counter consumption and matching XOR](Counter/README.md). CSX-04 through CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
+**CSX-01 through CSX-04 checked exact for CSX-512/20 and CSX-512/40.** See [scalar core and feed-forward](Core/README.md), [effective names and key layout](Keys/README.md), [counter consumption and matching XOR](Counter/README.md) and [authenticated records](Record/README.md). CSX-05 and CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
 
 ## Evidence and profile boundary
 
@@ -38,11 +38,9 @@ Both public transforms reject zero bytes. The updated byte total must stay below
 
 ### CSX-04 · recordSemantics
 
-Requires CSX-03. Fix or independently authenticate the ordered AAD lengths, chunk lengths and checkpoint flags. Each nonempty AAD call contributes data followed by LE32(length). Omit empty AAD. Each chunk contributes its 16 pre-transform counter bytes followed by ciphertext. At each checkpoint absorb LE64(T) before tag finalization. These fixed lengths determine successive field boundaries. A decoder uses that external schedule and checks each suffix.
+[QRCS.CSX.recordSemantics](Record/RecordSemantics.lean) proves unique transcript decoding under a fixed or independently authenticated schedule. Matching peers agree on the framed bytes and the state after every admitted prefix. Checkpoints authenticate the cumulative byte count and retain the post-squeeze state for continuation.
 
-For matching peers, equal starting states and equal absorbed prefixes imply matching checkpoint inputs. A valid full tag enables the current final transform. A mismatch disposes the state and withholds the current final plaintext. The caller must quarantine any earlier nonfinal output and discard pending bytes on failure. Success preserves the actual ongoing authentication state. See `qsc_csx_extended_transform` and [qsc_kmac_finalize](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Source/QSC/sha3.c).
-
-**Remaining.** Mechanize decoder correctness and the paired state-machine invariant, including a nonfinal call, a failed checkpoint and two successful checkpoints with continuation. Keep the caller release and replay policy explicit.
+**Caller contract.** Quarantine nonfinal plaintext until a full tag verifies. A mismatch leaves the current output unchanged and disposes of the context. The modeled caller discards pending bytes and stops. Previously verified releases stand. The [proof review and evidence](Record/README.md) separate these caller duties from the public transforms.
 
 ## Conditional security arguments
 
@@ -74,4 +72,4 @@ For a nonempty example, use two checkpoints on successive one-byte calls, distin
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-04 analysis source](CSX.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-03 as checked exact. Three objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-04 as checked exact. Two objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.

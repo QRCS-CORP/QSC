@@ -9,7 +9,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "CSX-01 through CSX-03 checked exact for CSX-512/20 and CSX-512/40. CSX-04 through CSX-06 remain open under the frozen register.",
+  "analysis_scope": "CSX-01 through CSX-04 checked exact for CSX-512/20 and CSX-512/40. CSX-05 and CSX-06 remain open under the frozen register.",
   "module": "CSX.lean",
   "module_sha256": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15",
   "source_map": [
@@ -319,7 +319,111 @@
       "requires": [
         "CSX-03"
       ],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove unambiguous decoding under the fixed schedule and matching encryption and decryption transcripts. Prove successful finalized recovery, current-chunk withholding and disposal on a mismatched tag, and continuation with the correct retained state. Model caller quarantine explicitly.",
+      "profiles": [
+        "CSX-512/20",
+        "CSX-512/40"
+      ],
+      "type": "(∀ (c : Cursor) (es : List Event),\n      parseTranscript c (es.map shape) (transcript c es) = some es) ∧\n    (∀ (c : Cursor) (schedule : List Shape) (xs : List Byte) (es : List Event),\n      parseTranscript c schedule xs = some es ↔ es.map shape = schedule ∧ transcript c es = xs) ∧\n    (∀ (c : Cursor) (es fs : List Event),\n      es.map shape = fs.map shape →\n      transcript c es = transcript c fs →\n      es = fs) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (xs : List Byte),\n      (allowed k b z (.aad xs) = true ↔ xs.length < 2^32) ∧\n        frame z.cur (.aad []) = [] ∧ move k z (.aad []) = z ∧\n        (xs ≠ [] → xs.length < 2^32 →\n          frame z.cur (.aad xs) = xs ++ little 4 xs.length ∧\n          decode (little 4 xs.length) = xs.length) ∧\n        (2^32 ≤ xs.length → receive k b z ⟨.aad xs, []⟩ = .disposed)) ∧\n    (∀ (v : Nat),\n      List.ofFn (nonceBytes v) = little 16 v) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct : List Byte),\n      Live k z →\n      allowed k b z (.chunk ct true) = true →\n        let x := Event.chunk ct true\n        let u := stepCursor z.cur x\n        frame z.cur x = little 16 z.cur.nonce ++ ct ++ suffix u ∧\n          decode (little 16 z.cur.nonce) = z.cur.nonce ∧\n          (suffix u).length = 8 ∧ decode (suffix u) = z.cur.total + ct.length) ∧\n    (∀ (k : Suite) (z : Context) (x : Event),\n      absorb k z x = feed k.p k.perm z.mac (frame z.cur x)) ∧\n    (∀ (p : Profile) (f : Perm) (m : Mac) (xs : List Byte),\n      m.buf.length < rate p →\n      (feed p f m xs).buf.length = (m.buf.length + xs.length) % rate p) ∧\n    (∀ (p : Profile) (f : Perm) (m : Mac) (xs : List Byte),\n      m.buf.length < rate p →\n      rate p ≤ m.buf.length + xs.length →\n      feed p f m xs =\n          feed p f ⟨mixBlock f m.lanes (m.buf ++ xs.take (rate p - m.buf.length)), []⟩\n            (xs.drop (rate p - m.buf.length))) ∧\n    (∀ (p : Profile),\n      rate p = 72 ∧ tagBytes p = 64 ∧ rightBits p = [2, 0, 2]) ∧\n    (∀ (p : Profile) (f : Perm) (m : Mac),\n      m.buf.length < rate p →\n      finish p f m = (tagPrefix p (retained p f m), ⟨retained p f m, []⟩) ∧\n        (finish p f m).1.length = tagBytes p ∧\n        (lastBlock p (prepareFinal p f m).buf).length = rate p) ∧\n    (∀ (p : Profile) (f : Perm) (m : Mac) (i : Fin 64),\n      m.buf.length < rate p →\n      (finish p f m).1[i.val]? = some (retained p f m ⟨i.val, by omega⟩)) ∧\n    (∀ (p : Profile) (f : Perm) (m : Mac),\n      (m.buf.length + 3 = rate p → (prepareFinal p f m).buf = []) ∧\n        (m.buf.length + 2 = rate p → (prepareFinal p f m).buf = [2]) ∧\n        (m.buf.length + 1 = rate p → (prepareFinal p f m).buf = [0, 2])) ∧\n    (∀ (p : Profile) (xs : List Byte),\n      xs.length < rate p →\n      (lastBlock p xs).length = rate p ∧\n        (lastBlock p xs).take xs.length = xs ∧\n        (lastBlock p xs)[rate p - 1]? = some (if xs.length + 1 = rate p then 0x84 else 0x80)) ∧\n    (∀ (p : Profile) (xs : List Byte),\n      (lastBlock p xs)[xs.length]? = some (if xs.length + 1 = rate p then 0x84 else 0x04)) ∧\n    (∀ (d : Byte) (xs ys : List Byte),\n      compareBytes d xs ys = 0 ↔ d = 0 ∧ xs = ys) ∧\n    (∀ (p : Profile) (expected supplied : List Byte),\n      expected.length = tagBytes p →\n      supplied.length = tagBytes p →\n      tagOK p expected supplied = decide (compareBytes 0 expected supplied = 0)) ∧\n    (∀ (p : Profile) (expected cipher supplied : List Byte),\n      expected.length = tagBytes p →\n      (splitTag cipher.length (cipher ++ supplied)).1 = cipher ∧\n          (tagOK p expected (splitTag cipher.length (cipher ++ supplied)).2 = true ↔\n            supplied = expected)) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct code : List Byte),\n      allowed k b z (.chunk ct true) = true →\n        let wire := splitTag ct.length (ct ++ code)\n        let r := receive k b z ⟨.chunk wire.1 true, wire.2⟩\n        r = .disposed ↔ code ≠ expectedCode k z ct) ∧\n    (∀ (k : Suite) (keyed : Pinned.Key → Lanes) (n : Nat),\n      n < 2^128 →\n      Live k (start k keyed n)) ∧\n    (∀ (k : Suite) (a : Peer) (z : Context) (x : Event),\n      Live k z →\n      (allowed k a z x = true ↔ legal k.p a.host z.cur (shape x))) ∧\n    (∀ (k : Suite) (a b : Peer) (z : Context) (xs : List Event),\n      Live k z →\n      (Fits k a b z xs ↔ Scheduled k.p a.host b.host z.cur (xs.map shape))) ∧\n    (∀ (k : Suite) (a : Peer) (z : Context) (x : Event),\n      Live k z →\n      allowed k a z x = true →\n      Live k (move k z x)) ∧\n    (∀ (k : Suite) (a b : Peer) (z : Context) (x : Event),\n      allowed k a z x = true →\n      allowed k b z x = true →\n      send k a z x = some (protect k a z x, move k z (protect k a z x).event) ∧\n        receive k b z (protect k a z x) = .ok x (move k z (protect k a z x).event)) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct code old held : List Byte) (q : Bool),\n      allowed k b z (.chunk ct q) = false →\n        let r := receive k b z ⟨.chunk ct q, code⟩\n        r = .denied z ∧ written old r = old ∧ deliver held r = ([], []) ∧\n          send k b z (.chunk ct q) = none) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct code old held : List Byte),\n      allowed k b z (.chunk ct true) = true →\n      code ≠ expectedCode k z ct →\n        let r := receive k b z ⟨.chunk ct true, code⟩\n        r = .disposed ∧ written old r = old ∧ deliver held r = ([], [])) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct code : List Byte),\n      allowed k b z (.chunk ct true) = true →\n      (receive k b z ⟨.chunk ct true, code⟩ = .disposed ↔\n          code ≠ expectedCode k z ct)) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct held : List Byte),\n      allowed k b z (.chunk ct false) = true →\n        let r := receive k b z ⟨.chunk ct false, []⟩\n        let body := crypt (pad k.p k.stream) z.cur.nonce ct\n        r = .ok (.chunk body false) (move k z (.chunk ct false)) ∧\n          deliver held r = ([], held ++ body)) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (ct held : List Byte),\n      Live k z →\n      allowed k b z (.chunk ct true) = true →\n        let x := Event.chunk ct true\n        let r := receive k b z ⟨x, expectedCode k z ct⟩\n        let body := crypt (pad k.p k.stream) z.cur.nonce ct\n        let s := retained k.p k.perm (absorb k z x)\n        expectedCode k z ct = tagPrefix k.p s ∧\n          r = .ok (.chunk body true) ⟨stepCursor z.cur x, ⟨s, []⟩⟩ ∧\n          deliver held r = (held ++ body, [])) ∧\n    (∀ (held : List Byte) (xs : List Event),\n      (policy held xs).1 ++ (policy held xs).2 = held ++ plaintext xs) ∧\n    (∀ (held : List Byte) (xs : List Event) (v : List Byte),\n      policy held (xs ++ [.chunk v true]) = (held ++ plaintext (xs ++ [.chunk v true]), [])) ∧\n    (∀ (k : Suite) (a b : Peer) (z : Context) (held : List Byte) (xs : List Event),\n      Live k z →\n      Scheduled k.p a.host b.host z.cur (xs.map shape) →\n      ∃ ws : List Packet,\n        let ys := ws.map Packet.event\n        let t := transcript z.cur ys\n        let u := replay k z ys\n        ys.map shape = xs.map shape ∧\n        parseTranscript z.cur (xs.map shape) t = some ys ∧\n        Live k u ∧\n        encryptLog k a z xs = some ⟨ws, t, u⟩ ∧\n        decryptLog k b z held ws = some ⟨xs, t, u, (policy held xs).1, (policy held xs).2⟩) ∧\n    (∀ (k : Suite) (a b : Peer) (z : Context) (held : List Byte) (xs : List Event) (v : List Byte),\n      Live k z →\n      Scheduled k.p a.host b.host z.cur ((xs ++ [Event.chunk v true]).map shape) →\n        let calls := xs ++ [Event.chunk v true]\n        ∃ ws t u, Live k u ∧ encryptLog k a z calls = some ⟨ws, t, u⟩ ∧\n          decryptLog k b z held ws = some ⟨calls, t, u, held ++ plaintext calls, []⟩) ∧\n    (∀ (k : Suite) (a b : Peer) (s : Lanes),\n        let xs := [Event.aad [], .aad [7, 8], .chunk [9] false, .chunk [10] true]\n        Agreement k a b (sampleStart s) [] xs ∧ policy [] xs = ([9, 10], []) ∧\n          policy [] (xs.take 3) = ([], [9])) ∧\n    (∀ (k : Suite) (a b : Peer) (s : Lanes) (old : List Byte),\n      FailedHistory k a b s old) ∧\n    (∀ (k : Suite) (a b : Peer) (s : Lanes),\n      SuccessiveHistory k a b s) ∧\n    (∀ (k : Suite) (b : Peer) (s : Lanes) (old held : List Byte),\n      ExhaustedHistory k b s old held) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (q : Bool) (code held old : List Byte),\n        let r := receive k b z ⟨.chunk [] q, code⟩\n        r = .denied z ∧ written old r = old ∧ deliver held r = ([], []) ∧\n        send k b z (.chunk [] q) = none) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (held : List Byte) (ws tail : List Packet) (r : Received),\n      decryptLog k b z held ws = some r →\n        let next := runCaller k b r.last r.quarantine tail\n        runCaller k b z held (ws ++ tail) = (r.released ++ next.1, next.2)) ∧\n    (∀ (k : Suite) (b : Peer) (z : Context) (held : List Byte) (ws tail : List Packet) (r : Received) (ct code\n      old : List Byte),\n      decryptLog k b z held ws = some r →\n      allowed k b r.last (.chunk ct true) = true →\n      code ≠ expectedCode k r.last ct →\n        let w : Packet := ⟨.chunk ct true, code⟩\n        let fail := receive k b r.last w\n        fail = .disposed ∧ written old fail = old ∧ deliver r.quarantine fail = ([], []) ∧\n        runCaller k b z held (ws ++ w :: tail) = (r.released, none)) ∧\n    (∀ (k : Suite) (keyed : Pinned.Key → Lanes) (a b : Peer) (n : Nat) (xs : List Event),\n      n < 2^128 →\n      Scheduled k.p a.host b.host ⟨n, 0⟩ (xs.map shape) →\n      Agreement k a b (start k keyed n) [] xs) ∧\n    (∀ (stream : Stream) (f : Perm) (a b : Peer) (s : Lanes) (old : List Byte),\n      FailedHistory ⟨.csx20, stream, f⟩ a b s old ∧\n        SuccessiveHistory ⟨.csx20, stream, f⟩ a b s ∧\n        FailedHistory ⟨.csx40, stream, f⟩ a b s old ∧\n        SuccessiveHistory ⟨.csx40, stream, f⟩ a b s)",
+      "type_context": "open QRCS.CSX.Counter QRCS.CSX.Record",
+      "assumptions": [],
+      "domain": "Authenticated CSX-512/20 and CSX-512/40. Fixed or independently authenticated AAD and chunk lengths, order and checkpoint flags. Matching starting state, derived stream and deterministic primitive functions. Valid buffers and full readable tags. Caller quarantine until verification. Freshness and replay prevention are external.",
+      "quantitative_bound": null,
+      "model": "Record/RecordSemantics.lean",
+      "correspondence": {
+        "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+        "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+        "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935",
+        "Design/Lean4/CSX.lean": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15"
+      },
+      "source_map": [
+        "Source/QSC/csx.c#csx_mac_update",
+        "Source/QSC/csx.c#csx_finalize",
+        "Source/QSC/csx.c#qsc_csx_dispose",
+        "Source/QSC/csx.c#qsc_csx_set_associated",
+        "Source/QSC/csx.c#qsc_csx_store_nonce",
+        "Source/QSC/csx.c#qsc_csx_transform",
+        "Source/QSC/csx.c#qsc_csx_extended_transform",
+        "Source/QSC/intutils.c#qsc_intutils_verify",
+        "Source/QSC/sha3.c#qsc_kmac_update",
+        "Source/QSC/sha3.c#qsc_kmac_finalize",
+        "Source/QSC/sha3.c#qsc_keccak_update",
+        "Source/QSC/sha3.c#qsc_keccak_finalize",
+        "Source/QSC/sha3.c#qsc_keccak_squeezeblocks"
+      ],
+      "model_sha256": {
+        "RecBase.lean": "18388b3c56e23b1a2c04df1a7bd6feab1722ee9e5f53e79c444be5672db38c4a",
+        "RecDecode.lean": "1c1bd471a721d120c8893066beeaf562bbbaacfcbad473ffdf3412e5c6a88cc2",
+        "RecExamples.lean": "b0bb95076b8cac37c76bcfd8f1d11ad89649956d93eda319ee422c0ad833fdfe",
+        "RecFinish.lean": "b2f37d6e3eead7874c9f4715c8daf18940cc770f50bf8c8f7a96160dc3ab00f4",
+        "RecFrame.lean": "0fe873e910f0f22d2218eae059b218ff20be08d48362d0b017da93bcf0bd7a6f",
+        "RecHistory.lean": "a11f2ef7d550894dd01d3b063231b25fae7c2108172a7fb9c0eb3cbfce809ecc",
+        "RecMac.lean": "b855ebe037fccd975bd8187a5c5f763ebf2fc5e7e73f9635e0d11941447b7689",
+        "RecRelease.lean": "f8a5c6948996199c52ed5aeff0c8ba333d9dd7cb7c16c7b775a89ecbb423a762",
+        "RecState.lean": "fcdc7a6e8e92e14ae986670beb73046cb74f770233751d6aae687ddef7a92fe7",
+        "RecStep.lean": "e34a4556ae4f337af92688024be4b0cf94da5a980451eb6a10809f689aab5de9",
+        "RecStream.lean": "544686ca82e3227b9fc628b8536f0d21c3c064db008008b985d15b10876a6430",
+        "RecTag.lean": "ee75868cd7a6e661309d4fde49f0fe4d7d753d7fc3f03e6ce1067aa52875a236",
+        "RecordSemantics.lean": "79f1185c4f13ac33b04b051cb04c0725b2b95c2965a220686800f05e28a45c0c",
+        "Verify.lean": "629b0a3e4a08a9e29485311e282ee162b72b31cddf06ce94ab9aeeca9c8fb53c"
+      },
+      "source_sha256": {
+        "Source/QSC/csx.h": "4d964fa1914acaa5a3ddeb769dfe8ddf129d6abbf59453b14fc2886e118455a9",
+        "Source/QSC/csx.c": "1c648cbd1f79009706423a23e4b06a1e000f3b1a77b3d467782ef7af7c23d07b",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0"
+      },
+      "source_blobs": {
+        "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+        "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+        "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+      },
+      "reference_sha256": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+      "prerequisite_ids": [
+        "CSX-03"
+      ],
+      "prerequisites": [
+        {
+          "id": "CSX-03",
+          "run_id": 53021060616,
+          "review_sha256": "fe740e378c878442d8b1c21aaaa5259af20ce4cd7cc408563f3790dd61c1a21d",
+          "artifact_sha256": "7eeba5d2777ef83088e76c33a1e2a820cd933d5d4a14069d84ddcb34c3e86474",
+          "measured_commit": "685a538b04326c70f920d3a479f855ada6ef1fa1"
+        }
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "9e6f129ef60fd7283f15d6972b4febe0e3505c1a",
+      "run_id": 53034496314,
+      "job_id": 164218698401,
+      "artifact_id": 18357279641,
+      "artifact_sha256": "ff3544c61322c68a70a9d56ada9ff7b0d45af3fec6f064701c5f53011bcba286",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-31",
+        "role": "Codex, internal proof engineering and hosted evidence review",
+        "independence": "A second internal Codex reviewer examined the 42 clauses against the frozen objective and pinned CSX and KMAC sources. No external audit.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Under a fixed or independently authenticated schedule, transcripts decode uniquely. Matching peers agree on admitted histories, recover checkpoint plaintext and retain the same post-squeeze state. A mismatched full tag withholds the current plaintext and disposes of the context. The modeled caller discards pending bytes.",
+        "source_notes": [
+          "Source checks cover associated data, the pre-transform counter, ciphertext, cumulative byte count, update and finalization, full-width comparison, both public transforms, rejection paths and the independent reference.",
+          "The job elaborated selected CSX-03 definitions and supporting lemmas. It reused the retained prerequisite and qualification evidence and excluded previous registered exports and examples."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Matching live initial state, derived bytes and deterministic primitives. Valid buffers and full readable tags. The caller must quarantine nonfinal output until a checkpoint succeeds. Freshness and replay prevention are external.",
+          "Exact Lean model with structural source checks and internal review. Compiled C equivalence, physical erasure, side channels, primitive security and quantitative bounds are outside this statement."
+        ]
+      },
+      "evidence": "Record/Results/evidence-review.json",
+      "witnesses": "Record/README.md#boundary-cases"
     },
     {
       "id": "CSX-05",
@@ -426,6 +530,15 @@
       "retained": "Counter/Results/QSA-LEAN-04_CSX-03_18353326345.zip",
       "scope": "Counter/README.md",
       "plan_sha256": "38ca4b6ff135d6296c438f51a820d40afc18b256a619efd55d23968885ba4af7"
+    },
+    {
+      "objective": "CSX-04",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/53034496314",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/53034496314/job/164218698401",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/53034496314/artifacts/18357279641",
+      "retained": "Record/Results/QSA-LEAN-04_CSX-04_18357279641.zip",
+      "scope": "Record/README.md",
+      "plan_sha256": "1d1e026a57e9a50a8b191ea5f4f58cb32708a13fb1a23e060f387846dab6ffe4"
     }
   ]
 }
