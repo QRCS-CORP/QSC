@@ -2,7 +2,7 @@
 
 **QSA-LEAN-02 · QRCS-LEAN-1.0 · 30 December 2026**
 
-**SCB-01 through SCB-04 checked exact for both profiles.** The [state](State/README.md), [scatter](Scatter/README.md) and [cost](Cost/README.md) results support the [generation proof](Generation/README.md). The conditional seeded-output objective remains open.
+**All five SCB objectives are checked for SCB-256 and SCB-512.** The [state](State/README.md), [scatter](Scatter/README.md), [cost](Cost/README.md) and [generation](Generation/README.md) results are exact. The [seeded-output bound](Seeded/README.md) is conditional on the declared ideal model.
 
 ## Source and evidence
 
@@ -57,14 +57,12 @@ The [registered theorem](Generation/Generation.lean) proves exactly which key up
 
 ## SCB-05 · Conditional seeded output
 
-Use the [formal paper, sections 2–5](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/docs/pdf/scb_formal.pdf) and [specification 1.1a](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/docs/pdf/scb_specification.pdf) alongside the implementation. Fix a single profile, public personalization, m, c and positive output length. Sample one uniform secret seed. Compare one successful fresh generation to a uniform string of equal length. Permit a finite number q of classical adaptive primitive queries with explicit byte budgets. Advantage is the absolute difference in acceptance probabilities.
+[QRCS.SCB.seededOutput](Seeded/SeededOutput.lean) compares one successful fresh generation from an independent uniform seed with an independent uniform string of the same positive length. The public data are fixed. The classical observer can make up to q adaptive calls within a finite byte budget. Named cSHAKE, SHA3 and SHAKE use ideal functions at their encoded inputs. All SHAKE requests at one input read the same stream, including requests with different output lengths.
 
-An ideal-model coupling must preserve consistency when a SHAKE input repeats. Track prior oracle queries that coincide with the hidden derivation inputs and coincidences among intermediate keys. Under identical transcripts up to these events, the last fresh SHAKE stream supplies a uniform prefix. Bound the probability of the union of exceptional events with explicit dependence on q, c, key width and oracle encodings. The paper’s single hidden-value estimate does not by itself establish that joint bound.
-
-**Remaining work.** After SCB-04, formalize both games, show the coupling and derive a quantitative bound with an informative witness. Register `QRCS.SCB.seededOutput` as conditional only after that reduction is checked. The scope excludes low-entropy inputs, arbitrary updates, state exposure, quantum queries, memory hardness and entropy creation.
+With c passes and w **key bytes**, put k = c + 2. The absolute difference of acceptance probabilities is at most **min(1, (kq + k(k − 1)/2) / 2^(8w))**. The count covers the seed, the initial derived key and all c pass keys. The [experiment and proof](Seeded/README.md) explain the extra terms relative to the paper’s single-value estimate. The result makes no claim about concrete Keccak, exposed state, updates, low-entropy seeds or memory hardness.
 
 ## Supporting proof record
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-02 analysis source](SCB.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01 through SCB-04. SCB-05 remains open. This analysis addresses the mathematical design.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) records four checked exact objectives and one checked conditional objective for both profiles. This analysis addresses the mathematical design.
