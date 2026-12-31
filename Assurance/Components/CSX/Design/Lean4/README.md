@@ -4,7 +4,7 @@
 
 The two authenticated profiles share a 16-word state, a 128-bit little-endian counter and 64-byte tags. Analyze each round count under a separate key domain. The 20-round default and the 40-round extended profile both use 24-round Keccak for authentication. The central distinction is between the invertible mixing core and the keyed output after feed-forward. Only the latter supplies the stream.
 
-**CSX-01 checked exact for CSX-512/20 and CSX-512/40.** The [hosted proof and evidence](Core/README.md) cover the scalar mixing permutation and specify the byte output after feed-forward. CSX-02 through CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
+**CSX-01 and CSX-02 checked exact for CSX-512/20 and CSX-512/40.** The [core proof](Core/README.md) covers scalar mixing and feed-forward output. The [key layout proof](Keys/README.md) covers effective names, subkey extraction and initial state words. CSX-03 through CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
 
 ## Evidence and profile boundary
 
@@ -24,9 +24,11 @@ The output step adds each original word back modulo 2^64. Lean specifies the res
 
 ### CSX-02 · keyLayout
 
-In `qsc_csx_initialize` (lines 944–1027), empty information selects the 14 ASCII bytes of `CSX512-KMAC512`. Otherwise copy the first 14 bytes, padding a short input on the right with zeros. `nameWidth` captures the fixed width. No injectivity is required of raw inputs. In one cSHAKE stream, the cipher uses offsets [0,64) and KMAC uses [72,136). `sliceSeparation` checks all pairs of byte positions. Distinct positions alone provide no key-independence premise.
+[QRCS.CSX.keyLayout](Keys/KeyLayout.lean) proves that an empty information string selects `CSX512-KMAC512`. A nonempty string supplies up to 14 bytes, with zeros filling any shortfall. The two authenticated profiles use the same normalization rule.
 
-**Remaining.** Relate the normalization and slicing definitions byte for byte to the two squeeze calls and to `csx_load_key` (lines 889–916). Words 0–7 contain the derived key, 8–11 and 14–15 contain fixed constants, and 12–13 contain the counter.
+Two consecutive 72-byte cSHAKE blocks supply cipher bytes 0–63 and KMAC bytes 72–135. The theorem proves that both state-loading paths place the cipher key in words 0–7, the fixed constants in 8–11 and 14–15, and the nonce in 12–13, all little-endian. Distinct byte ranges alone give no key-independence guarantee.
+
+[The model review and hosted evidence](Keys/README.md) record both instantiations, the source and reference mapping, and the exact scope of the claim.
 
 ### CSX-03 · counterStream
 
@@ -74,4 +76,4 @@ For a nonempty example, use two checkpoints on successive one-byte calls, distin
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-04 analysis source](CSX.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 as checked exact. Five objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 and CSX-02 as checked exact. Four objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
