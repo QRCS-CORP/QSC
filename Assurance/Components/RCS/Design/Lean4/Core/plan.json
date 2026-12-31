@@ -1,0 +1,47 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-03",
+  "objective": "RCS-01",
+  "declaration": "QRCS.RCS.coreInverse",
+  "type": "(∀ i : Fin 32, offset (col i) (row i) = i) ∧\n    (∀ c : Fin 8, ∀ r : Fin 4, col (offset c r) = c ∧ row (offset c r) = r) ∧\n    (∀ b : Block, pack (unpack b) = b) ∧\n    (∀ s : State, unpack (pack s) = s) ∧\n    (∀ x : Byte, unsubByte (subByte x) = x ∧ subByte (unsubByte x) = x) ∧\n    (∀ x : Column, unmixColumn (mixColumn x) = x ∧ mixColumn (unmixColumn x) = x) ∧\n    (∀ s : State, unshift (shift s) = s ∧ shift (unshift s) = s) ∧\n    (∀ k : Block, ∀ s : State, addKey k (addKey k s) = s ∧\n      undoFull k (fullRound k s) = s ∧ fullRound k (undoFull k s) = s ∧\n      lastRound k s = addKey k (subRows s) ∧\n      undoLast k (lastRound k s) = s ∧ lastRound k (undoLast k s) = s) ∧\n    (∀ k : Block, ∃ s : State, lastRound k s ≠ fullRound k s) ∧\n    (∀ t : Nat, ∀ ks : Schedule t, ∀ b : Block, ∀ n : Nat, ∀ h : n ≤ t,\n      unpack (refLoop ks b n h) = forward n (restrictKeys ks n h) (unpack b)) ∧\n    (∀ p : Profile, (rounds p - 1) + 1 = rounds p ∧\n      (p, rounds p) ∈ [(.r256, 14), (.r256extended, 22), (.r512, 21), (.r512extended, 30)] ∧\n      (∃ ks : Schedule (rounds p), ks 0 ≠ endKey ks) ∧\n      ∀ ks : Schedule (rounds p), ∀ b : Block,\n        refBlock p ks b = encryptBlock p ks b ∧\n        reverseBlock p ks (encryptBlock p ks b) = b ∧\n        encryptBlock p ks (reverseBlock p ks b) = b ∧\n        reverseBlock p ks (refBlock p ks b) = b ∧\n        refBlock p ks (reverseBlock p ks b) = b)",
+  "type_context": "open QRCS.RCS.Model",
+  "correspondence": {
+    "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+    "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c"
+  },
+  "source_blobs": {
+    "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+    "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "RcsByte",
+    "RcsLayout",
+    "RcsSub",
+    "RcsColumns",
+    "RcsRound",
+    "RcsSchedule",
+    "RcsReference",
+    "CoreInverse",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "domain": "Every 32-byte block and every fixed schedule of R + 1 full 32-byte keys. RCS-256 uses 14 or 22 rounds, RCS-512 uses 21 or 30. The initial key whitens the input, rounds 1 through R - 1 mix columns and round R omits the matrix.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-03-core.yml": "498a826796a20f07e37dcf294938fe25d275ebb6e283d57d146097d13f18ab8c",
+    "Assurance/Components/RCS/Design/Lean4/Core/CoreInverse.lean": "4384f76eea8b70a33cb4e385bda13c49b1e1a3716c4fdbe4f7427080da03d013",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsByte.lean": "009e3fce3cd227e0c84d2b0ebc95265a4e18b4c1a01ecd4a9e2f67d0a45b0e65",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsColumns.lean": "953bc3fd980bcb51d4723eac65222a30ee37068292b71ef01d6c1d4ed91bd9e4",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsLayout.lean": "bc710a35b17ee739e5b897df0ea0621c8e0b1f806b13f27e9f1cff9b60b6834a",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsReference.lean": "dcbebbb8e910115d7fdb39d23c5d04466a5655e09c72f079c2a345c72509b1cf",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsRound.lean": "250015c4d76bd02e48ca18985e00d23bb331b183202bed05d5e2d7c35be420d0",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsSchedule.lean": "386f9148f3fb8e804a3a6fb50bf5f7685e6e3acff5720b99c7b2790e789130d5",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsSub.lean": "70e147fcdead702c312db61112cd3b66e9bda2c2b32f5227b2b7d94063112bfa",
+    "Assurance/Components/RCS/Design/Lean4/Core/Verify.lean": "ff2bde949fc93c2084939b921e3a19413854893871ef87a557ceefbcbf39e5d0",
+    "Assurance/Components/RCS/Design/Lean4/Core/run.py": "6d6b52ee88bf236297a70a5f76601de98dd4e29f9477ab68c1e6851d39dbc56d"
+  }
+}
