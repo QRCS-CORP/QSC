@@ -11,7 +11,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "RCS-01 and RCS-02 checked exact for all four profiles. RCS-03 through RCS-06 remain open under the frozen register.",
+  "analysis_scope": "RCS-01 through RCS-03 checked exact for all four profiles. RCS-04 through RCS-06 remain open under the frozen register.",
   "module": "RCS.lean",
   "module_sha256": "77c304f7219e370a37d29e752ec9f58e0c3b06897604b06c9a441eef75461dda",
   "source_map": [
@@ -300,7 +300,158 @@
         "RCS-01",
         "RCS-02"
       ],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove exact counter consumption, rejection of exhaustion, byte-count and tag-space checks and XOR round trip, including tails and carries on all admitted matching chunk schedules. Use the profile-specific zero-length contract.",
+      "profiles": [
+        "RCS-256/14",
+        "RCS-256/22",
+        "RCS-512/21",
+        "RCS-512/30"
+      ],
+      "type": "(∀ n : Nat, charge n = (n + 31) / 32) ∧\n    (∀ e : Env, stateOK e ↔ e.fields = expected (selected e) e.vector) ∧\n    (∀ xs : List Byte, little xs.length (decode xs) = xs) ∧\n    (∀ xs : List Byte, ∀ count : Nat, xs.length = 32 → count < 2^64 →\n      (limbGuard xs count ↔ decode xs + count < 2^256)) ∧\n    (∀ v n i : Nat, n ≤ 2^64 - 1 - v % 2^64 → i ≤ n →\n      (v + i) / 2^64 = v / 2^64 ∧ (v + i) % 2^64 = v % 2^64 + i) ∧\n    (∀ t n : Nat, (t + 1 ≤ 2^64 - 1 - 32 - 8 ∧ n ≤ 2^64 - 1 - 32 - 8 - (t + 1)) ↔\n      t + n ≤ 2^64 - 42) ∧\n    (∀ p : Profile, ∀ h : Host, ∀ a : Request,\n      (a.n ≤ sizeMax h ∧ (a.checkpoint = false ∨ a.n ≤ sizeMax h - tagBytes p)) ↔\n      space p a ≤ sizeMax h) ∧\n    (∀ e : Env, ∀ c : Cursor, ∀ a : Request, c.nonce < 2^256 →\n      (check e c a = true ↔ Permitted e c a) ∧\n      (check e c a = false ↔ e.fields ≠ expected (selected e) e.vector ∨\n        rate (selected e) ≤ a.position ∨ 2^64 - 42 < c.total + a.n ∨\n        sizeMax e.host < space (selected e) a ∨ 2^256 ≤ c.nonce + charge a.n)) ∧\n    (∀ e : Env, ∀ c : Cursor, ∀ f : Bool, ∀ pos : Nat, c.nonce < 2^256 →\n      (check e c ⟨0, f, pos⟩ = true ↔\n        stateOK e ∧ pos < rate (selected e) ∧ c.total ≤ 2^64 - 42)) ∧\n    (∀ P : Nat → Block, ∀ start n : Nat, (draw P start n).data.length = n ∧\n      (draw P start n).trace = List.range' start (charge n) ∧\n      (draw P start n).trace.length = charge n ∧ (draw P start n).next = start + charge n) ∧\n    (∀ p : Profile, ∀ s : Stream, ∀ vec : Bool, ∀ start n i : Nat, i < n →\n      (draw (pad p s vec) start n).data[i]? =\n        some (encryptBlock p (scalarKeys p s) (counterBlock (start + i / 32)) ⟨i % 32, by omega⟩)) ∧\n    (∀ e : Env, ∀ P : Nat → Block, ∀ c : Cursor, ∀ xs : List Chunk, c.nonce < 2^256 →\n      (execute e P c xs ≠ none ↔ Admitted e c xs)) ∧\n    (∀ e : Env, ∀ c : Cursor, ∀ xs : List Chunk, c.nonce < 2^256 → c.total ≤ 2^64 - 42 →\n      Admitted e c xs →\n        c.nonce + consumed xs < 2^256 ∧ c.total + payload xs ≤ 2^64 - 42 ∧\n        ticks (little 32 c.nonce) (consumed xs) = little 32 (c.nonce + consumed xs) ∧\n        decode (suffix ⟨c.nonce + consumed xs, c.total + payload xs⟩) = c.total + payload xs + 41 ∧\n        (List.range' c.nonce (consumed xs)).Nodup ∧\n        ∀ k ∈ List.range' c.nonce (consumed xs), c.nonce ≤ k ∧ k < c.nonce + consumed xs ∧\n          decode (List.ofFn (counterBlock k)) = k ∧\n          increment (List.ofFn (counterBlock k)) = List.ofFn (counterBlock (k + 1))) ∧\n    (∀ p : Profile, ∀ s : Stream, ∀ u v : Bool, pad p s u = pad p s v) ∧\n    (∀ p : Profile, ∀ s : Stream, ∀ h g : Host, ∀ u v : Bool, ∀ c : Cursor, ∀ xs : List Chunk,\n      c.nonce < 2^256 → Admitted (initialized h p u) c xs → Admitted (initialized g p v) c xs →\n        ∃ out : List Chunk, out.map request = xs.map request ∧\n          execute (initialized h p u) (pad p s u) c xs =\n            some ⟨out, List.range' c.nonce (consumed xs),\n              ⟨c.nonce + consumed xs, c.total + payload xs⟩⟩ ∧\n          execute (initialized g p v) (pad p s v) c out =\n            some ⟨xs, List.range' c.nonce (consumed xs),\n              ⟨c.nonce + consumed xs, c.total + payload xs⟩⟩) ∧\n    (∀ h : Host, ∀ p : Profile, ∀ vec : Bool,\n      Admitted (initialized h p vec) ⟨2^64 - 1, 0⟩ (sample p) ∧\n      consumed (sample p) = 5 ∧ payload (sample p) = 97) ∧\n    (∀ h : Host, ∀ p : Profile, ∀ vec : Bool,\n      check (initialized h p vec) ⟨2^256 - 1, 2^64 - 42⟩ ⟨0, true, 0⟩ = true ∧\n      check (initialized h p vec) ⟨2^256 - 1, 0⟩ ⟨1, false, 0⟩ = false ∧\n      check (initialized h p vec) ⟨2^256 - 2, 0⟩ ⟨32, true, 0⟩ = true ∧\n      check (initialized h p vec) ⟨2^256 - 2, 0⟩ ⟨33, false, 0⟩ = false ∧\n      check (initialized h p vec) ⟨0, 2^64 - 42⟩ ⟨1, false, 0⟩ = false ∧\n      check (initialized h p vec) ⟨0, 0⟩ ⟨0, false, rate p⟩ = false ∧\n      space p ⟨sizeMax h - tagBytes p, true, 0⟩ = sizeMax h ∧\n      sizeMax h < space p ⟨sizeMax h - tagBytes p + 1, true, 0⟩ ∧\n      space p ⟨sizeMax h, false, 0⟩ = sizeMax h)",
+      "type_context": "open QRCS.RCS.Model QRCS.RCS.Derivation QRCS.RCS.Counter",
+      "assumptions": [],
+      "domain": "All four authenticated RCS profiles with 32- or 64-bit size_t, valid non-null buffers and a single owner. Arbitrary fixed derivation stream, 256-bit entry nonce, payload count from initialization, and matching admitted chunk schedules with checkpoint flags and supplied KMAC entry positions. Counter layers only, with successful authentication where required.",
+      "quantitative_bound": null,
+      "accounting": {
+        "block_bytes": 32,
+        "counter_bits": 256,
+        "host_bits": [
+          32,
+          64
+        ],
+        "counter_charge": "B = sum of ceil(n / 32) over individual calls",
+        "successor": "N + B < 2^256",
+        "cumulative_payload_max": 18446744073709551574,
+        "suffix": "LE64(T + 41) for updated cumulative payload T",
+        "space": "n plus the full profile tag at a checkpoint, n otherwise",
+        "tag_bytes_by_profile": {
+          "RCS-256/14": 32,
+          "RCS-256/22": 32,
+          "RCS-512/21": 64,
+          "RCS-512/30": 64
+        },
+        "rate_bytes_by_profile": {
+          "RCS-256/14": 136,
+          "RCS-256/22": 136,
+          "RCS-512/21": 72,
+          "RCS-512/30": 72
+        }
+      },
+      "model": "Counter/CounterStream.lean",
+      "correspondence": {
+        "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+        "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c",
+        "Design/Proofs/counter_model.py": "ec5e79939c61ccf8abc44d1c03fcb45c05f219d8e3437a5a6539947bc2c01a4a"
+      },
+      "prerequisite_evidence": [
+        {
+          "id": "RCS-01",
+          "run_id": 52898953267,
+          "review_sha256": "8d88bb4e98b9e3a3b0a39d9e88d5e92eff05742d0755b08481faea8d1e9766e9",
+          "artifact_sha256": "3d72b3eca59ef87098dd78ee38402e467bb07486dee630497f8c7aef26d8cec8"
+        },
+        {
+          "id": "RCS-02",
+          "run_id": 52901501224,
+          "review_sha256": "5ecebc0dea2e7fe450f30c1a1c66b49bd738920f019d16c87b4625e791e08ead",
+          "artifact_sha256": "13b86223256b1ecfe880d2ea4df67d241a5fc743e8132bf699dcdc419e57377f"
+        }
+      ],
+      "source_map": [
+        "Source/QSC/rcs.c#rcs_state_valid",
+        "Source/QSC/rcs.c#rcs_transform_valid",
+        "Source/QSC/rcs.c#qsc_rcs_initialize",
+        "Source/QSC/rcs.c#rcs_ctr_transform",
+        "Source/QSC/rcs.c#qsc_rcs_transform",
+        "Source/QSC/rcs.c#qsc_rcs_extended_transform",
+        "Source/QSC/rcs.c#rcs_mac_finalize",
+        "Source/QSC/rcs.h#QSC_RCS_BLOCK_SIZE",
+        "Source/QSC/rcs.h#QSC_RCS256_MAC_SIZE",
+        "Source/QSC/rcs.h#QSC_RCS512_MAC_SIZE",
+        "Source/QSC/intutils.c#qsc_intutils_le8increment",
+        "Source/QSC/intutils.c#qsc_intutils_le8to64",
+        "Source/QSC/intutils.c#qsc_intutils_le64to8",
+        "Source/QSC/sha3.h#QSC_KECCAK_256_RATE",
+        "Source/QSC/sha3.h#QSC_KECCAK_512_RATE"
+      ],
+      "model_sha256": {
+        "RcsByte.lean": "009e3fce3cd227e0c84d2b0ebc95265a4e18b4c1a01ecd4a9e2f67d0a45b0e65",
+        "RcsColumns.lean": "953bc3fd980bcb51d4723eac65222a30ee37068292b71ef01d6c1d4ed91bd9e4",
+        "RcsLayout.lean": "bc710a35b17ee739e5b897df0ea0621c8e0b1f806b13f27e9f1cff9b60b6834a",
+        "RcsRound.lean": "250015c4d76bd02e48ca18985e00d23bb331b183202bed05d5e2d7c35be420d0",
+        "RcsSchedule.lean": "386f9148f3fb8e804a3a6fb50bf5f7685e6e3acff5720b99c7b2790e789130d5",
+        "RcsSub.lean": "70e147fcdead702c312db61112cd3b66e9bda2c2b32f5227b2b7d94063112bfa",
+        "CounterStream.lean": "e36d4beb58f4fbb603550f3af2e07765578b4971b86825b48d00952ba4497366",
+        "CtrBase.lean": "42b0f95050aa5c30a0334ea24baf014a063bcc166188dd8226227441fd244327",
+        "CtrBytes.lean": "9955437a6c1c4a3075e88c78c3df612a332913743eb32d12731f771f5c697c93",
+        "CtrCalls.lean": "5af23b37b1e4b0bce663978cf8f1c02d9f94e4f4fee4b0cf7bdd0c154b25a535",
+        "CtrExamples.lean": "b474b3de8ec54c19dfba60cb8616e5d0ed640e7bdff36bff754b6d94b30fefe0",
+        "CtrGuard.lean": "0ae94461428eca2571b15443bfbdf5058f687dea02283916f65283e70a9e1772",
+        "CtrHistory.lean": "fed62ef31efa94444ca46e2a0acd2b86e7ff269b510a5617b365ba825527b467",
+        "CtrLimbs.lean": "5a17e777f034860113e637f5a66e5e4baa8da423584940e63ff433fa4b3ad965",
+        "CtrLimits.lean": "9c1913ff76fd317b92df19337b07c75a721e9edb499d72a52ffe500727ce88ba",
+        "CtrPad.lean": "2ba387cf5799e58ec7c4bb9699cfc5ff88a5f3c1f8ff03d82ec9372ee81e84dd",
+        "CtrRcs.lean": "8fb6a4dadbdf6328b79d64446cfa6c98207950a9df19b61dbcab95cad7a76482",
+        "Verify.lean": "ff2e1fc335450a550ee16837fbacfb014bb89576117afd2979a63edb4eed0efa",
+        "KeyExtract.lean": "356306211a3cc74468b35d27f92ccfbcb927e7fc6e419bb51db0e2c16edc7067",
+        "KeyProfile.lean": "d5f395a31bf43e1a9e08d59890f7cfa6f5c945e7c393e6776be391699142abc0",
+        "KeySchedule.lean": "67a53ead5adaebe3c27c7ac7c1c0dd1a845bee5c0cae2f7796c4764b292fc989",
+        "KeySqueeze.lean": "a310e2177a0f3cf2f795d3788945348ce3a08406596767ab03627bac5118f97e",
+        "KeyStore.lean": "0f843e4955d56cf1f5f31e2d1726b55c42bb776031b35945b6a01fad0b5cc48f"
+      },
+      "source_sha256": {
+        "Source/QSC/rcs.h": "cc5ed80cf3d3bc26e843913428e6afe06047ce700ed2dcc894c4b655af9bad0f",
+        "Source/QSC/rcs.c": "c25c45452c33d16cc07bc80c90d13f5ed9d38c46e61ce3bf45c09cf1f276b76d",
+        "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/intutils.h": "9fa10e5b0e6f97b2f0155353bcc679f26b3940a5e34e32030f21070f9883cbd7",
+        "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a"
+      },
+      "source_blobs": {
+        "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+        "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+        "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+        "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+        "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+      },
+      "reference_sha256": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+      "prerequisite_ids": [
+        "RCS-01",
+        "RCS-02"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "264c23d98cccd8f65611184ce03b440cc0f2321f",
+      "run_id": 52905210657,
+      "job_id": 163789298904,
+      "artifact_id": 18304708202,
+      "artifact_sha256": "fc069273e33e4bdc0e077bf147db7c42714232473f31524a80b601cabf40b8de",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-31",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer who did not author the modules inspected the statement, definitions, source mapping and witnesses. No external audit.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Checked all four authenticated profiles. Reconciled the public guard with admissibility, the four little-endian words with full-width arithmetic, and the per-chunk trace with the RCS block and key models. Recovery preserves the request sequence, payloads and final cursor for both peers.",
+        "source_notes": [
+          "Section 2.5 of the formal paper describes the single-call interval. Current QSC charges every partial chunk separately and requires a representable successor. The serialized length in rcs_mac_finalize is cumulative payload plus 41. Associated data has separate framing and does not increment that payload count.",
+          "The profile reconciliation fixes the current round counts. Public KMAC entry positions are supplied at each call."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Manual source correspondence. No compiled C or SIMD equivalence. Callers supply non-null, sufficiently sized buffers, supported aliasing and exclusive context ownership.",
+          "The result covers the counter layer on matching, admitted requests. Authentication must succeed where required. KMAC transitions, transcript parsing, tag verification, quarantine and output release are outside this objective. There is no cross-context uniqueness or cryptographic security claim."
+        ]
+      },
+      "evidence": "Counter/Results/evidence-review.json",
+      "witnesses": "Counter/README.md#boundary-cases"
     },
     {
       "id": "RCS-04",
@@ -425,6 +576,15 @@
       "retained": "Layout/Results/QSA-LEAN-03_RCS-02_18302639143.zip",
       "scope": "Layout/README.md",
       "plan_sha256": "7521ba5a039ddb786fec0f33a00e19f8d72ab7de473ffc053523db36d29e0697"
+    },
+    {
+      "objective": "RCS-03",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52905210657",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52905210657/job/163789298904",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52905210657/artifacts/18304708202",
+      "retained": "Counter/Results/QSA-LEAN-03_RCS-03_18304708202.zip",
+      "scope": "Counter/README.md",
+      "plan_sha256": "b3a08e4e7a76b6590f85e3efa579802902618a91ef0a3c32e5b51b23d15cdb7d"
     }
   ]
 }

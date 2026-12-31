@@ -2,7 +2,7 @@
 
 **QSA-LEAN-03 · QRCS-LEAN-1.0 · Frozen revision 1 · 30 December 2026**
 
-**RCS-01 and RCS-02 checked exact for all four profiles.** The [core proof](Core/README.md) establishes both block inverse identities. The [key layout proof](Layout/README.md) verifies the round-key bytes, KMAC slice and full tag size. RCS-03 through RCS-06 remain open. The [original supporting lemmas](RCS.lean) remain available separately.
+**RCS-01 through RCS-03 checked exact for all four profiles.** The [core proof](Core/README.md) establishes both block inverse identities. The [key layout proof](Layout/README.md) verifies the round-key bytes, KMAC slice and full tag size. The [counter proof](Counter/README.md) establishes admission, exact consumption and XOR recovery for matching schedules. RCS-04 through RCS-06 remain open. The [original supporting lemmas](RCS.lean) remain available separately.
 
 ## Profiles and evidence
 
@@ -33,11 +33,9 @@ The [bytewise proof and evidence](Layout/README.md) cover all four profiles, val
 
 ## RCS-03 · counterStream
 
-RCS-01 and RCS-02 are prerequisites. Each chunk costs floor(n / 32) plus one when n has a remainder. The model proves equivalent ceiling division in `ceilingBlocks` and sums the per-call costs in `chunkCounter`. The schedule [0, 1, 31, 32, 33] consumes five blocks. At a counter of 2^64−1 a single block carries into the next limb. At 2^256−1 only a zero charge is admissible.
+[QRCS.RCS.counterStream](Counter/CounterStream.lean) proves that every admitted sequence starting at N uses exactly the consecutive counter values in [N, N + B), where B is the sum of ceil(n / 32) over individual calls. The successor must fit in 256 bits. The cumulative payload limit is 2^64 − 42 bytes. Final calls reserve space for the full tag, including when the payload is empty.
 
-`counterGuard` proves the source admission condition equivalent to a successor below 2^256, for bounded low and high parts and n below 2^64. `suffixGuard` gives the exact payload cap T ≤ 2^64−42 from the initial count of one and 40 bytes of overhead. `tagCapacity` accounts for the final output size. `xorRecovery` applies to any matching pad, including a tail or a zero-length input.
-
-**Remaining.** Link limb serialization, the high-limb conjunction, actual block generation and tail disposal to the model. Show that matching peers produce identical pads across every permitted schedule. Relate all rejections to the complete state-validity and rate-position checks in `rcs_transform_valid`.
+The [proof and evidence](Counter/README.md) connect little-endian carry and exhaustion checks to the RCS block transform and derived keys. For matching admitted schedules, XOR recovers each payload and both peers finish with identical cursors. The theorem takes KMAC entry positions as inputs and leaves authentication and release semantics to RCS-04.
 
 ## RCS-04 · recordSemantics
 
@@ -73,4 +71,4 @@ Under these assumptions, the privacy term is unchanged. The target first-fresh-a
 
 Lean 4.37.0 accepted 14 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-03 analysis source](RCS.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 and RCS-02 as checked exact. Four objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-03 as checked exact. Three objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
