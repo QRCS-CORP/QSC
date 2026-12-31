@@ -9,7 +9,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "SCB-01 through SCB-03 checked exact for both profiles. SCB.lean retains the original supporting lemmas for SCB-02 and SCB-03.",
+  "analysis_scope": "SCB-01 through SCB-04 checked exact for both profiles. The conditional SCB-05 objective remains open.",
   "module": "SCB.lean",
   "module_sha256": "b3715e72849e8a4f172f2799e8782bb607b4d816e4887162994e8636c93dcee6",
   "source_map": [
@@ -262,7 +262,112 @@
         "SCB-02",
         "SCB-03"
       ],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove deterministic state and requested output length for the specified fill and hash loop. Start the workspace at zero once per generation and preserve it between iterations. Account for each 4096-line absorption. On allocation failure prove output preservation and exactly the prior completed key updates.",
+      "profiles": [
+        "SCB-256, 32-byte seed, rate 136",
+        "SCB-512, 64-byte seed, rate 72"
+      ],
+      "type": "∀ (K : Keccak) (p : Profile) (w : Host) (s : State) (out : Bytes) (n : Nat),\n    live s p → 0 < n → n ≤ limit w → n ≤ out.length →\n    history K p s 0 = ⟨s, List.replicate (workspace s.memory) 0⟩ ∧\n    (∀ j, j ≤ s.cpu →\n      let f := history K p s j\n      live f.ctx p ∧ f.ctx.cpu = s.cpu ∧ f.ctx.memory = s.memory ∧\n        f.ctx.cache.drop f.ctx.klen = s.cache.drop s.klen ∧\n        f.buf.length = workspace s.memory) ∧\n    (∀ j, j < s.cpu →\n      let f := history K p s j\n      let m := f.ctx.memory\n      let blocks := fillBlock K p f.ctx.key\n      let msg := hashPrefix m f.ctx.key f.buf blocks (lineCount m)\n      let g := history K p s (j+1)\n      g.buf = afterLines m f.buf blocks (lineCount m) ∧\n      g.ctx.key = firstBytes K (rate p) (width p) (finish (rate p) 0x06 msg)) ∧\n    (∀ key : Bytes, shakeAt K p key 0 = feed K (rate p) fresh (finish (rate p) 0x1f key)) ∧\n    (∀ (key buf : Bytes) (table : Nat → Nat), buf.length = workspace s.memory →\n      populated s.memory table → ∀ t, t ≤ lineCount s.memory →\n        let blocks := fillBlock K p key\n        let mem := afterLines s.memory buf blocks t\n        let msg := hashPrefix s.memory key buf blocks t\n        runLines K p s.memory table key buf (feed K (rate p) fresh key) t =\n          ⟨mem, feed K (rate p) fresh msg, shakeAt K p key t⟩ ∧\n        mem.length = workspace s.memory ∧\n        (∀ i, i < lineCount s.memory → lineSlice mem (scatter s.memory i) =\n          (if i < t then blocks i else lineSlice buf (scatter s.memory i))) ∧\n        msg.length = key.length + 16 * t + (t / 4096) * workspace s.memory) ∧\n    (∀ (key buf : Bytes) (i : Nat), i < lineCount s.memory →\n      let blocks := fillBlock K p key\n      let fields := hashPrefix s.memory key buf blocks i ++ indexLE64 i ++\n        indexLE64 (scatter s.memory i)\n      hashPrefix s.memory key buf blocks (i+1) =\n        (if (i+1) % 4096 = 0 then fields ++ afterLines s.memory buf blocks (i+1)\n         else fields)) ∧\n    (∀ (tables : Tables) (ok : Nat → Bool) (j : Nat), j ≤ s.cpu →\n      completed s.memory tables ok j →\n      drive K p s tables ok j = ⟨true, j, history K p s j⟩) ∧\n    (∀ (tables : Tables) (ok : Nat → Bool),\n      generate K p s out n false tables ok = ⟨false, 0, s, out⟩) ∧\n    (∀ (tables : Tables) (ok : Nat → Bool) (j : Nat), j < s.cpu →\n      completed s.memory tables ok j → ok j = false →\n      generate K p s out n true tables ok = ⟨false, j, (history K p s j).ctx, out⟩) ∧\n    (∀ (tables : Tables) (ok : Nat → Bool), completed s.memory tables ok s.cpu →\n      let r := generate K p s out n true tables ok\n      let finalState := (history K p s s.cpu).ctx\n      r.success = true ∧ r.done = s.cpu ∧ r.ctx = finalState ∧\n        r.output = expand K p finalState.key n ++ out.drop n ∧\n        r.output.length = out.length ∧ (r.output.take n).length = n ∧\n        r.output.drop n = out.drop n ∧\n        ∀ blocks : Nat, n ≤ blocks * rate p →\n          r.output.take n = (shakeBlocks K p finalState.key 0 blocks).take n) ∧\n    (∀ key : Bytes, (expand K p key n).length = n) ∧\n    (∀ (allocated : Bool) (a b : Tables) (ok : Nat → Bool),\n      (allocated = true → ∀ i, i < s.cpu → ok i = true →\n        populated s.memory (a i) ∧ populated s.memory (b i)) →\n      generate K p s out n allocated a ok = generate K p s out n allocated b ok) ∧\n    completed s.memory (fun _ => scatter s.memory) (fun _ => true) s.cpu ∧\n    (∀ j, j < s.cpu → ∃ ok : Nat → Bool,\n      completed s.memory (fun _ => scatter s.memory) ok j ∧ ok j = false)",
+      "type_context": "open QRCS.SCB QRCS.SCB.Model",
+      "assumptions": [],
+      "domain": "SCB-256 and SCB-512. Live exclusively owned context, separate writable output, positive length within capacity and the 32- or 64-bit host limit. CPU cost 1 through 1000, memory 1 through 128 MiB. A fixed Keccak state operation, explicit allocation decisions and the SCB-02 assignments for each table actually used.",
+      "quantitative_bound": null,
+      "prerequisite_evidence": [
+        {
+          "id": "SCB-01",
+          "run_id": 52881981250,
+          "review_sha256": "2b87e4120d184127f598841c251878ea4a183a36e38c96e3a510717ec9c60825",
+          "artifact_sha256": "141b108e67959977f0c5cd1900fcba4568e3ceb186cdb2d51a503b15e718abbd"
+        },
+        {
+          "id": "SCB-02",
+          "run_id": 52891025676,
+          "review_sha256": "6f68d3a8cd18969992026f77669fa8add3464d09019749f45456a5bf4779acd3",
+          "artifact_sha256": "72e365086e84aa07a7f8d6aeaf1b3b289884057c9124cb53a00f730126436b12"
+        },
+        {
+          "id": "SCB-03",
+          "run_id": 52892735245,
+          "review_sha256": "a826f97685bb6f6fe0ee0115597537c84b64ab7388c9ccc889c132ec4acd198a",
+          "artifact_sha256": "87c474d3350eedc77724e2b08d67a0a5bd93d0c7de0e590ca4744b54a0efb922"
+        }
+      ],
+      "model": "Generation/Generation.lean",
+      "model_sha256": {
+        "CostBase.lean": "632a361bfd26b19a17a8483636bcec28b85202a4a4f807d733e535ef6e412a5c",
+        "CostTranscript.lean": "4d9cacd1027df12a086804adfbfceff4eb96f42f3092b42ae7238aa4df4c5de3",
+        "GenFill.lean": "7b5adda1fe7668baf37c5d7d400f4ec07c096fd7129a3d98ab6e2546e1299b5b",
+        "GenMemory.lean": "3d5cdfb3a7e900d50904749885f97ced8b8b96c96456d3ae4ae0fb460bf07843",
+        "GenOutput.lean": "6247e16b2f9d2197c101c8cee9891e9d0b9946b9fd09e67e0cece0898a522898",
+        "GenPass.lean": "60b858b5a1c70d40d92abbc5b6cbccefdb394a30496e705921348d755748b3be",
+        "GenRun.lean": "786ac61ce532316b83114f3181e3a361a67cd9773b5789859e9ed27dbc9056de",
+        "Generation.lean": "2adaf7bcdfe917bd0f2712983ae8df0b37ca92bda1a1c1d36f4a876b27570d6d",
+        "Verify.lean": "d92d570e33a7433ee224c0c3a57a0aebfe0b9b9595549c95f54325cefa6eafd9",
+        "ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+        "ScatterBytes.lean": "0f7ad719baa33822c19b21a1076a7b6030c1bb8b437c8075f52a80a0cc4e4e61",
+        "ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+        "ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949",
+        "LeftEncode.lean": "8319c64e0a8958c3a98c999b7849faeb2ac433a17c6f44f1876b765846aa8f3c",
+        "Octet.lean": "a7873f94da924e72afc79d4ed3dcfd0340267fbbf1cd208d7dbd9b7f5dc8a4e0",
+        "Profile.lean": "f3ff88abf263396c68c18280f323be274aa6417af6ce43dd8b36becc66203028",
+        "SpongeCore.lean": "f4609430c7431d2891f772a6550094a16bcad4e5aa5a63eae2ce9ff67334ca5a",
+        "SpongePad.lean": "58133db5ade2cdacc593d2752eda95196306bf19ea79c1f5123b214e5767ffa2",
+        "StateOps.lean": "175a33c58414ff7a636c7dd1c276308ca57262be6cf91450c0fdd07f7357e633",
+        "Transcript.lean": "f278b43bc228fb71b1c27e21eac204043dbacc27241d355b52427a074575dc39"
+      },
+      "source_sha256": {
+        "Source/QSC/scb.h": "b1ea9e17d0e1be82d86e8e9d90cd23f15b8f433749a1595390b3aa92acd23ab8",
+        "Source/QSC/scb.c": "fe2386248a6fec2548a4c3098fd3c18c7e438d0c08c9d9d3d967061a0e7286e8",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6",
+        "Source/QSC/intutils.h": "9fa10e5b0e6f97b2f0155353bcc679f26b3940a5e34e32030f21070f9883cbd7",
+        "Source/QSC/sha3.c": "f1e1ecf2148d52578167706212d8c9621d676867b147587fd69bee23474c8385",
+        "Source/QSC/sha3.h": "5763baca92478844da591f82ab5f6cbcc3d347b0a180232a5f2be7435a4f54a0",
+        "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a"
+      },
+      "source_blobs": {
+        "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+        "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+        "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+        "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+        "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+        "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+      },
+      "reference_sha256": "b66fdf21178e6ff158575b78caed7762603a1a54a2ea092900eb1cdf84c95d0c",
+      "prerequisite_ids": [
+        "SCB-01",
+        "SCB-02",
+        "SCB-03"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "5e27734449fefc4c98d298a0e7656a0f042436cb",
+      "run_id": 52894062236,
+      "job_id": 163752856453,
+      "artifact_id": 18300202358,
+      "artifact_sha256": "f7ce3174727643392f073ba6f555b0a2fec3030dda4f5c2d361efbabb2a66a4f",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer who did not author the Lean modules compared the full proposition with the frozen objective, source expressions and domain.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Both profiles and host widths. Reviewed zero initialization, prefix persistence, post-write snapshots, SHA3 reset and commit, rate-block progression, output boundaries and every first allocation failure.",
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "source_notes": [
+          "The model follows the frozen C source and independent reference for the full rate stride of the fill, interleaved transcript, SHA3 key update and workspace release before final expansion. The source review documents differences from the papers."
+        ],
+        "limitations": [
+          "Fixed Keccak state operation and explicit allocation decisions. Live exclusive context and a non-overlapping writable destination with sufficient capacity.",
+          "Manual source correspondence. No compiled C equivalence, primitive implementation correctness, erasure, timing, memory hardness or pseudorandomness claim."
+        ]
+      },
+      "evidence": "Generation/Results/evidence-review.json",
+      "witnesses": "Generation/README.md#boundary-cases"
     },
     {
       "id": "SCB-05",
@@ -353,6 +458,15 @@
       "retained": "Cost/Results/QSA-LEAN-02_SCB-03_18300236310.zip",
       "scope": "Cost/README.md",
       "plan_sha256": "93161268bd4c66de173e2102f243995bf2da01d1b11412744c120425ae58b914"
+    },
+    {
+      "objective": "SCB-04",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52894062236",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52894062236/job/163752856453",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52894062236/artifacts/18300202358",
+      "retained": "Generation/Results/QSA-LEAN-02_SCB-04_18300202358.zip",
+      "scope": "Generation/README.md",
+      "plan_sha256": "676f6a995ae144333d895a116b72e2c685a55c6e86a55be8ba78dc166d7f499c"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 **QSA-LEAN-02 · QRCS-LEAN-1.0 · 30 December 2026**
 
-**SCB-01 through SCB-03 checked exact for both profiles.** The [state proof](State/README.md) covers named initialization and key updates. The [scatter proof](Scatter/README.md) covers the index permutation, its inverse, write bounds and public schedule. The [cost proof](Cost/README.md) establishes peak live allocations and SHA3 input counts.
+**SCB-01 through SCB-04 checked exact for both profiles.** The [state](State/README.md), [scatter](Scatter/README.md) and [cost](Cost/README.md) results support the [generation proof](Generation/README.md). The conditional seeded-output objective remains open.
 
 ## Source and evidence
 
@@ -53,9 +53,7 @@ The [registered theorem](Cost/CostAccounting.lean) follows the lifetime of both 
 
 A successful `qsc_scb_generate` starts with one zeroed buffer. Each iteration starts the hash with the current cache key. Each line copies the first 64 bytes of the next rate-sized SHAKE block, absorbs the two LE64 fields and, after every 4096th write, absorbs the current entire buffer. The buffer persists between iterations. SHA3 finalization commits a new key only after a successful fill. Output uses SHAKE on the last committed key and copies exactly the requested positive length, truncating only the final rate block.
 
-The state invariant after j successful fills is the j-fold key and workspace transition with the caller's output unchanged. Failure to allocate the initial buffer leaves the old key. Failure to allocate the next table preserves the j committed updates and leaves output unchanged. At c = 2, exercise table failure before the first fill and after the first successful fill. For each profile consider output lengths 1, rate, and rate + 1. These are witness cases for the model, without new native test jobs.
-
-**Remaining work.** Establish `QRCS.SCB.generation` by induction over the line and iteration transitions after SCB-01 through SCB-03. Include the output loop and failure branches under valid caller buffers and exclusive state ownership.
+The [registered theorem](Generation/Generation.lean) proves exactly which key updates survive each allocation failure. A failed workspace request leaves the initial context intact. If the table request fails after j completed fills, the context retains those j updates. Both failures preserve the entire caller buffer. On success the loop writes the requested prefix of the final SHAKE stream and preserves any extra caller bytes. The [review and retained evidence](Generation/README.md) cover the boundary cases and source correspondence.
 
 ## SCB-05 · Conditional seeded output
 
@@ -69,4 +67,4 @@ An ideal-model coupling must preserve consistency when a SHAKE input repeats. Tr
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-02 analysis source](SCB.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01 through SCB-03. SCB-04 and SCB-05 remain scheduled separately. This analysis addresses the mathematical design.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01 through SCB-04. SCB-05 remains open. This analysis addresses the mathematical design.
