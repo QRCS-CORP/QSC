@@ -2,7 +2,7 @@
 
 **QSA-LEAN-03 · QRCS-LEAN-1.0 · Frozen revision 1 · 30 December 2026**
 
-**RCS-01 through RCS-03 checked exact for all four profiles.** The [core proof](Core/README.md) establishes both block inverse identities. The [key layout proof](Layout/README.md) verifies the round-key bytes, KMAC slice and full tag size. The [counter proof](Counter/README.md) establishes admission, exact consumption and XOR recovery for matching schedules. RCS-04 through RCS-06 remain open. The [original supporting lemmas](RCS.lean) remain available separately.
+**RCS-01 through RCS-04 checked exact for all four profiles.** The [block inverse](Core/README.md), [key layout](Layout/README.md), [counter stream](Counter/README.md) and [record semantics](Record/README.md) proofs complete the four exact objectives. The conditional security objectives RCS-05 and RCS-06 remain open. The [original supporting lemmas](RCS.lean) are retained separately.
 
 ## Profiles and evidence
 
@@ -39,11 +39,9 @@ The [proof and evidence](Counter/README.md) connect little-endian carry and exha
 
 ## RCS-04 · recordSemantics
 
-Assume RCS-03. Fix or independently authenticate the ordered AAD lengths, chunk lengths and checkpoint flags. A nonempty AAD call absorbs its bytes and their LE32 length. Omit empty AAD. Absorb the pre-transform 32-byte counter and ciphertext for each chunk, then LE64(T + 41) at each checkpoint. Given the schedule, the decoder takes each known-width field in order and checks the suffix. Even a zero-length payload has a counter field.
+[QRCS.RCS.recordSemantics](Record/RecordSemantics.lean) proves unique decoding under a fixed public schedule and starting cursor. For every admitted history, both peers absorb identical frames and reach the same counter, byte count, post-squeeze state and buffer position. Successful checkpoints release exactly the accumulated plaintext. A rejected transform preserves the context. A mismatched full tag leaves the current output untouched and disposes the context.
 
-Model a nonfinal chunk by adding its bytes to a caller-owned quarantine. `checkpointLaws` establishes the result of the release decision. Matching tags release the held bytes and current chunk with the retained state. A mismatch leaves only a disposed outcome. The C interface can return nonfinal output before the checkpoint. The caller must prevent its use and discard it on failure.
-
-**Remaining.** Prove the decoder is a left inverse, prove agreement of the paired cipher and KMAC states and connect the release decision to actual verification. Include a failed final chunk after a nonfinal call and two successful checkpoints in sequence. Trace continuation through [KMAC finalization](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Source/QSC/sha3.c). Admission rejection and a mismatched tag have separate semantics.
+The [record proof and evidence](Record/README.md) model caller quarantine explicitly. Nonfinal plaintext can reach the caller before verification. The caller withholds it until success and discards pending bytes on failure. The proof uses a common keyed initial state and a shared permutation. It assigns no security bound to these primitives.
 
 ## RCS-05 · freshSecurity
 
@@ -71,4 +69,4 @@ Under these assumptions, the privacy term is unchanged. The target first-fresh-a
 
 Lean 4.37.0 accepted 14 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-03 analysis source](RCS.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-03 as checked exact. Three objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-04 as checked exact. Two conditional objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
