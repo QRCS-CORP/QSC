@@ -9,7 +9,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "SCB-01 checked exact for both profiles. SCB.lean contains the original local supporting lemmas for SCB-02 and SCB-03.",
+  "analysis_scope": "SCB-01 and SCB-02 checked exact for both profiles. SCB.lean retains the original supporting lemmas for SCB-02 and SCB-03.",
   "module": "SCB.lean",
   "module_sha256": "b3715e72849e8a4f172f2799e8782bb607b4d816e4887162994e8636c93dcee6",
   "source_map": [
@@ -19,7 +19,8 @@
     "Source/QSC/scb.c#qsc_scb_generate",
     "Source/QSC/scb.c#qsc_scb_update",
     "Source/QSC/sha3.c",
-    "Source/QSC/sha3.h"
+    "Source/QSC/sha3.h",
+    "Source/QSC/memutils.h#QSC_MEMUTILS_CACHE_LINE_SIZE"
   ],
   "construction_objectives": [
     {
@@ -95,7 +96,65 @@
       "declaration": "QRCS.SCB.scatterBijection",
       "class": "exact",
       "requires": [],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Show i ↦ (i div (4m)) + 4096 × (i mod (4m)) is a bijection on [0,L). Prove every 64-byte write is inside B and the schedule depends only on public costs.",
+      "profiles": [
+        "SCB-256, 32-byte seed, rate 136",
+        "SCB-512, 64-byte seed, rate 72"
+      ],
+      "type": "∀ m : Nat, ∀ hm : 0 < m, m ≤ 128 →\n    workspace m = m * 2^20 ∧\n    64 * lineCount m = workspace m ∧\n    (workspace m / 64 = lineCount m ∧ rawLanes m = 4 * m ∧\n      0 < rawLanes m ∧ lanes m = 4 * m ∧ rows m = 4096) ∧\n    (∀ r j : Nat, r < rows m → j < lanes m →\n      lanes m * r + j < lineCount m ∧ r + j * rows m < lineCount m ∧\n      scatter m (lanes m * r + j) = r + j * rows m) ∧\n    (∀ i : Nat, i < lineCount m →\n      ∃ r j : Nat, r < rows m ∧ j < lanes m ∧ lanes m * r + j = i ∧\n        r + j * rows m = scatter m i ∧\n        (∀ a b : Nat, a < rows m → b < lanes m → lanes m * a + b = i → a = r ∧ b = j)) ∧\n    ((∀ i : Fin (lineCount m), (destination m hm i).val =\n        i.val / (4 * m) + 4096 * (i.val % (4 * m))) ∧\n      (∀ j : Fin (lineCount m), (visit m hm j).val =\n        j.val / 4096 + (4 * m) * (j.val % 4096)) ∧\n      (∀ i, visit m hm (destination m hm i) = i) ∧\n      (∀ j, destination m hm (visit m hm j) = j) ∧\n      Function.Injective (destination m hm) ∧\n      (∀ j : Fin (lineCount m), ∃ i, destination m hm i = j)) ∧\n    (∀ i : Nat, i < lineCount m →\n      64 * scatter m i + 64 ≤ workspace m ∧\n      (∀ off : Nat, off < 64 → 64 * scatter m i + off < workspace m) ∧\n      (∀ bits : Nat, bits = 32 ∨ bits = 64 →\n        lineCount m < 2^bits ∧ workspace m < 2^bits ∧\n        64 * scatter m i + 63 < 2^bits ∧ 64 * scatter m i + 64 < 2^bits)) ∧\n    (∀ i j : Nat, i < lineCount m → j < lineCount m → i ≠ j →\n      64 * scatter m i + 64 ≤ 64 * scatter m j ∨\n      64 * scatter m j + 64 ≤ 64 * scatter m i) ∧\n    (∀ b : Nat, b < workspace m →\n      ∃ i off : Nat, i < lineCount m ∧ off < 64 ∧ 64 * scatter m i + off = b ∧\n        ∀ j k : Nat, j < lineCount m → k < 64 → 64 * scatter m j + k = b →\n          j = i ∧ k = off) ∧\n    populated m (scatter m) ∧\n    (∀ table : Nat → Nat, populated m table →\n      ∀ i : Nat, i < lineCount m → table i = scatter m i) ∧\n    (∀ c : Nat,\n      ((schedule c m).length = c ∧\n        ∀ pass, pass < c → ∃ events, (schedule c m)[pass]? = some events ∧\n          events.length = lineCount m ∧\n          ∀ i, i < lineCount m → events[i]? = some (i, 64 * scatter m i, 64) ∧\n            64 * scatter m i + 63 < workspace m) ∧\n      (∀ tables : Tables, ∀ data : Payloads,\n        (∀ pass, pass < c → populated m (tables pass)) →\n        trace c m tables data = schedule c m) ∧\n      (∀ a b : Tables, ∀ x y : Payloads,\n        (∀ pass, pass < c → populated m (a pass)) →\n        (∀ pass, pass < c → populated m (b pass)) →\n        trace c m a x = trace c m b y))",
+      "type_context": "open QRCS.SCB.Model",
+      "assumptions": [],
+      "domain": "SCB-256 and SCB-512, memory 1 through 128 MiB, 32-bit or 64-bit size_t. Successful fills on separate, exclusively owned workspace and index buffers. All natural fill counts include the public CPU costs 1 through 1000. The trace observes table slots, relative write offsets and widths in order.",
+      "quantitative_bound": null,
+      "model": "Scatter/ScatterBijection.lean",
+      "model_sha256": {
+        "ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+        "ScatterBijection.lean": "f2db889fc501cf85fad5a4ccb4e170200ca59adfb44fd37be317b742779e1b6a",
+        "ScatterBytes.lean": "0f7ad719baa33822c19b21a1076a7b6030c1bb8b437c8075f52a80a0cc4e4e61",
+        "ScatterPerm.lean": "ab31faabfede645e172c148be46e7965c57aaec26fe71eaf512401b541216eb8",
+        "ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+        "ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949",
+        "Verify.lean": "99332deb37fada10f32fce05621dc53d03c73e05e7aa2ecdb27ca5e133b21aa2"
+      },
+      "source_sha256": {
+        "Source/QSC/scb.h": "b1ea9e17d0e1be82d86e8e9d90cd23f15b8f433749a1595390b3aa92acd23ab8",
+        "Source/QSC/scb.c": "fe2386248a6fec2548a4c3098fd3c18c7e438d0c08c9d9d3d967061a0e7286e8",
+        "Source/QSC/memutils.h": "dc84305c4c46380e73849687d655ee91c914080bb6de76c29db0fa376f34f36a"
+      },
+      "source_blobs": {
+        "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+        "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+        "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+      },
+      "reference_sha256": "b66fdf21178e6ff158575b78caed7762603a1a54a2ea092900eb1cdf84c95d0c",
+      "cost_model_sha256": "ca57ca517a17a94679fe9227b58eacad08194d199530bdd20f35abf7837f1f19",
+      "prerequisite_ids": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "86ed8b5ab9679262dd5920e48b2beddb805ab98d",
+      "run_id": 52891025676,
+      "job_id": 163742784612,
+      "artifact_id": 18299223693,
+      "artifact_sha256": "72e365086e84aa07a7f8d6aeaf1b3b289884057c9124cb53a00f730126436b12",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-30",
+        "role": "Codex, internal proof engineering and evidence review",
+        "independence": "A second internal Codex reviewer who did not author the Lean modules compared the full proposition with the frozen objective, source expressions and domain.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Both profiles share the same table and copy width. Reviewed the loop coordinates, inverse identities, exact partition of the workspace, host widths and trace projection.",
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Successful fills with valid, separate, exclusively owned buffers. The trace records the table slot, workspace-relative write offset and copy length in order.",
+          "Source correspondence was reviewed manually. This result excludes C refinement, physical memory addresses, other memory operations, cache behavior, timing, allocation failures and memory hardness."
+        ]
+      },
+      "evidence": "Scatter/Results/evidence-review.json",
+      "witnesses": "Scatter/README.md#boundary-cases"
     },
     {
       "id": "SCB-03",
@@ -188,6 +247,15 @@
       "retained": "State/Results/QSA-LEAN-02_SCB-01_18295298494.zip",
       "scope": "State/README.md",
       "plan_sha256": "763b3a948919b4055a3f494d853c6f1bc9cd2c7658ee24c8386a7aa1768bfef7"
+    },
+    {
+      "objective": "SCB-02",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52891025676",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52891025676/job/163742784612",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52891025676/artifacts/18299223693",
+      "retained": "Scatter/Results/QSA-LEAN-02_SCB-02_18299223693.zip",
+      "scope": "Scatter/README.md",
+      "plan_sha256": "562874899e233bb6900950245cb779dadf5776b41036f69e5147fbab657df22e"
     }
   ]
 }

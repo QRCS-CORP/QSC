@@ -2,7 +2,7 @@
 
 **QSA-LEAN-02 · QRCS-LEAN-1.0 · 30 December 2026**
 
-**SCB-01 checked exact for both profiles.** The [state encoding proof](State/README.md) covers named initialization and key updates. The companion [SCB.lean](SCB.lean) contains nine local supporting declarations for SCB-02 and SCB-03.
+**SCB-01 and SCB-02 checked exact for both profiles.** The [state proof](State/README.md) covers named initialization and key updates. The [scatter proof](Scatter/README.md) covers the index permutation, its inverse, write bounds and the role of public costs in the write schedule.
 
 ## Source and evidence
 
@@ -32,7 +32,7 @@ For memory cost m in 1–128 MiB let B = 1,048,576m bytes, L = B/64 lines and k 
 
 Euclidean division gives 0 ≤ r < 4096 and 0 ≤ j < k. Reading the destination quotient and remainder recovers j and r respectively. Both maps preserve the interval [0,L), and both compositions recover their input. Every offset 64f(i) + b with 0 ≤ b < 64 is below B. Only public m and i determine the modeled address. This property makes no timing assertion about a compiled backend.
 
-**Lean correspondence.** The helper declarations `lineAccounting`, `transposeRange`, `transposeInverse`, `scatterInverseLaws` and `writeWithinWorkspace` express this argument for all positive m. For m = 1, positions 0, 1, 4 and 16,383 map to 0, 4096, 1 and 16,383. For m = 128, the last line ends at byte 134,217,727. The frozen export `QRCS.SCB.scatterBijection` still needs the registered type, an explicit public-input dependence statement, the source-to-model review and a checked record.
+The [registered theorem](Scatter/ScatterBijection.lean) proves that each index slot has one writer and every workspace byte belongs to exactly one 64-byte copy per successful fill. For the same public costs, the ordered table slots, relative write offsets and widths agree across any two payload streams. The [review and retained archive](Scatter/README.md) include both size_t widths, the first row transition and the last possible byte.
 
 ## SCB-03 · Cost accounting
 
@@ -47,7 +47,7 @@ The index table exists during each fill while the generation buffer remains live
 
 For c = 1000 and m = 128 the full-buffer contribution alone is 62.5 TiB. This is cumulative logical SHA3 input. It excludes the per-iteration key and index fields, allocator overhead, stack, bus traffic and elapsed time.
 
-**Lean correspondence.** `countedAbsorptions` follows the source branch at every line. `fullBufferBytes`, `indexTranscriptBytes` and `liveBuffers` capture the formulas. For `QRCS.SCB.costAccounting`, first close SCB-02 and then connect allocation and free events to the peak, prove the two LE64 fields are present at each step, and check both pointer-width instances of the intended type.
+**Lean correspondence.** `countedAbsorptions` follows the source branch at every line. `fullBufferBytes`, `indexTranscriptBytes` and `liveBuffers` capture the formulas. For `QRCS.SCB.costAccounting`, use the checked SCB-02 schedule to connect allocation and free events to the peak, prove the two LE64 fields are present at each step, and check both pointer-width instances of the intended type.
 
 ## SCB-04 · Generation and allocation failure
 
@@ -69,4 +69,4 @@ An ideal-model coupling must preserve consistency when a SHAKE input repeats. Tr
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-02 analysis source](SCB.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01. SCB-02 through SCB-05 remain scheduled separately. This analysis addresses the mathematical design.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01 and SCB-02. SCB-03 through SCB-05 remain scheduled separately. This analysis addresses the mathematical design.

@@ -1,0 +1,149 @@
+{
+  "campaign": "QSA-LEAN-02",
+  "objective": "SCB-02",
+  "class": "exact",
+  "statement": "Show i ↦ (i div (4m)) + 4096 × (i mod (4m)) is a bijection on [0,L). Prove every 64-byte write is inside B and the schedule depends only on public costs.",
+  "requires": [],
+  "profiles": [
+    "SCB-256, 32-byte seed, rate 136",
+    "SCB-512, 64-byte seed, rate 72"
+  ],
+  "declaration": "QRCS.SCB.scatterBijection",
+  "type": "∀ m : Nat, ∀ hm : 0 < m, m ≤ 128 →\n    workspace m = m * 2^20 ∧\n    64 * lineCount m = workspace m ∧\n    (workspace m / 64 = lineCount m ∧ rawLanes m = 4 * m ∧\n      0 < rawLanes m ∧ lanes m = 4 * m ∧ rows m = 4096) ∧\n    (∀ r j : Nat, r < rows m → j < lanes m →\n      lanes m * r + j < lineCount m ∧ r + j * rows m < lineCount m ∧\n      scatter m (lanes m * r + j) = r + j * rows m) ∧\n    (∀ i : Nat, i < lineCount m →\n      ∃ r j : Nat, r < rows m ∧ j < lanes m ∧ lanes m * r + j = i ∧\n        r + j * rows m = scatter m i ∧\n        (∀ a b : Nat, a < rows m → b < lanes m → lanes m * a + b = i → a = r ∧ b = j)) ∧\n    ((∀ i : Fin (lineCount m), (destination m hm i).val =\n        i.val / (4 * m) + 4096 * (i.val % (4 * m))) ∧\n      (∀ j : Fin (lineCount m), (visit m hm j).val =\n        j.val / 4096 + (4 * m) * (j.val % 4096)) ∧\n      (∀ i, visit m hm (destination m hm i) = i) ∧\n      (∀ j, destination m hm (visit m hm j) = j) ∧\n      Function.Injective (destination m hm) ∧\n      (∀ j : Fin (lineCount m), ∃ i, destination m hm i = j)) ∧\n    (∀ i : Nat, i < lineCount m →\n      64 * scatter m i + 64 ≤ workspace m ∧\n      (∀ off : Nat, off < 64 → 64 * scatter m i + off < workspace m) ∧\n      (∀ bits : Nat, bits = 32 ∨ bits = 64 →\n        lineCount m < 2^bits ∧ workspace m < 2^bits ∧\n        64 * scatter m i + 63 < 2^bits ∧ 64 * scatter m i + 64 < 2^bits)) ∧\n    (∀ i j : Nat, i < lineCount m → j < lineCount m → i ≠ j →\n      64 * scatter m i + 64 ≤ 64 * scatter m j ∨\n      64 * scatter m j + 64 ≤ 64 * scatter m i) ∧\n    (∀ b : Nat, b < workspace m →\n      ∃ i off : Nat, i < lineCount m ∧ off < 64 ∧ 64 * scatter m i + off = b ∧\n        ∀ j k : Nat, j < lineCount m → k < 64 → 64 * scatter m j + k = b →\n          j = i ∧ k = off) ∧\n    populated m (scatter m) ∧\n    (∀ table : Nat → Nat, populated m table →\n      ∀ i : Nat, i < lineCount m → table i = scatter m i) ∧\n    (∀ c : Nat,\n      ((schedule c m).length = c ∧\n        ∀ pass, pass < c → ∃ events, (schedule c m)[pass]? = some events ∧\n          events.length = lineCount m ∧\n          ∀ i, i < lineCount m → events[i]? = some (i, 64 * scatter m i, 64) ∧\n            64 * scatter m i + 63 < workspace m) ∧\n      (∀ tables : Tables, ∀ data : Payloads,\n        (∀ pass, pass < c → populated m (tables pass)) →\n        trace c m tables data = schedule c m) ∧\n      (∀ a b : Tables, ∀ x y : Payloads,\n        (∀ pass, pass < c → populated m (a pass)) →\n        (∀ pass, pass < c → populated m (b pass)) →\n        trace c m a x = trace c m b y))",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    "ScatterBase",
+    "ScatterPerm",
+    "ScatterTable",
+    "ScatterBytes",
+    "ScatterSchedule",
+    "ScatterBijection",
+    "Verify"
+  ],
+  "imports": [
+    "Std"
+  ],
+  "evidence_status": "Verified hosted elaboration, statement binding and axiom report",
+  "qualification_run": 52838402273,
+  "shared_controls_executed": 0,
+  "verified_inputs": {
+    ".github/workflows/assurance-qsa-lean-02-scatter.yml": "1f1b32b8ab48ef7d600f0ca9090e54cd134fc3b189ee92de28a5de0d3339a65c",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBijection.lean": "f2db889fc501cf85fad5a4ccb4e170200ca59adfb44fd37be317b742779e1b6a",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBytes.lean": "0f7ad719baa33822c19b21a1076a7b6030c1bb8b437c8075f52a80a0cc4e4e61",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterPerm.lean": "ab31faabfede645e172c148be46e7965c57aaec26fe71eaf512401b541216eb8",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/Verify.lean": "99332deb37fada10f32fce05621dc53d03c73e05e7aa2ecdb27ca5e133b21aa2",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/run.py": "06deab86fac8cb47068006aad6914013db98f34ffcb38b3fd0d4eeb265b40870"
+  },
+  "plan_sha256": "562874899e233bb6900950245cb779dadf5776b41036f69e5147fbab657df22e",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "source_blobs": {
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+  },
+  "repository": "QRCS-CORP/QSC",
+  "branch": "assurance/qsa-lean-00",
+  "measured_commit": "86ed8b5ab9679262dd5920e48b2beddb805ab98d",
+  "workflow": ".github/workflows/assurance-qsa-lean-02-scatter.yml",
+  "scatter_modules": [
+    "ScatterBase",
+    "ScatterPerm",
+    "ScatterTable",
+    "ScatterBytes",
+    "ScatterSchedule",
+    "ScatterBijection",
+    "Verify"
+  ],
+  "prior_exports_retested": false,
+  "run_id": 52891025676,
+  "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/52891025676",
+  "attempt": 1,
+  "job_id": 163742784612,
+  "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/52891025676/job/163742784612",
+  "job_started": "2026-12-31T03:04:23Z",
+  "job_completed": "2026-12-31T03:04:45Z",
+  "hosted_jobs": 1,
+  "platform": "ubuntu-24.04",
+  "environment": {
+    "dependencies": {
+      "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "PolyFun": "e257e755c55ed4b9bdd9ee9fe8455960c79744af",
+      "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "QuantumFoundations": "30465c1778273a4f1786dbed05f07006a2ad2a1c",
+      "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "cslib": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+    },
+    "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "imports": [
+      "Std"
+    ],
+    "lake": "Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)",
+    "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lean_path": "/home/runner/work/_temp/scatter-build",
+    "lean_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "runner": {
+      "GITHUB_JOB": "scatter",
+      "GITHUB_REF": "refs/heads/assurance/qsa-lean-00",
+      "GITHUB_REPOSITORY": "QRCS-CORP/QSC",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "52891025676",
+      "GITHUB_SHA": "86ed8b5ab9679262dd5920e48b2beddb805ab98d",
+      "GITHUB_WORKFLOW_REF": "QRCS-CORP/QSC/.github/workflows/assurance-qsa-lean-02-scatter.yml@refs/heads/assurance/qsa-lean-00",
+      "ImageOS": "ubuntu24",
+      "ImageVersion": "20261129.29.1",
+      "RUNNER_ARCH": "X64",
+      "RUNNER_OS": "Linux"
+    },
+    "vcvio": "7afd4eb5305c91131136797f3b7b477c651b85cd"
+  },
+  "artifact": {
+    "id": 18299223693,
+    "url": "https://github.com/QRCS-CORP/QSC/actions/runs/52891025676/artifacts/18299223693",
+    "path": "QSA-LEAN-02_SCB-02_18299223693.zip",
+    "size": 34770,
+    "sha256": "72e365086e84aa07a7f8d6aeaf1b3b289884057c9124cb53a00f730126436b12",
+    "members": 26,
+    "checked_member_sha256": {
+      "ScatterBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ScatterBijection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ScatterBytes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ScatterPerm.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ScatterSchedule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ScatterTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Verify.log": "a4281decf085ab8be055ae1c932741997acc2805de31bd36a3824f674f767ffa",
+      "build.log": "171b24c447771201cfff10ee4d3c544555d192c3e38cc9f3de2b3ad3610bde8b",
+      "commands.json": "34824e9194336cccfe7f732d377784be69a85a263ddacb2990f67e9c2ee7b7a4",
+      "environment.json": "060f57d2e51385cb9c31cc0a8b7995734e76f1110571f994d14d15b12c0584ef",
+      "inputs/ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+      "inputs/ScatterBijection.lean": "f2db889fc501cf85fad5a4ccb4e170200ca59adfb44fd37be317b742779e1b6a",
+      "inputs/ScatterBytes.lean": "0f7ad719baa33822c19b21a1076a7b6030c1bb8b437c8075f52a80a0cc4e4e61",
+      "inputs/ScatterPerm.lean": "ab31faabfede645e172c148be46e7965c57aaec26fe71eaf512401b541216eb8",
+      "inputs/ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+      "inputs/ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949",
+      "inputs/Verify.lean": "99332deb37fada10f32fce05621dc53d03c73e05e7aa2ecdb27ca5e133b21aa2",
+      "inputs/assurance-qsa-lean-02-scatter.yml": "1f1b32b8ab48ef7d600f0ca9090e54cd134fc3b189ee92de28a5de0d3339a65c",
+      "inputs/plan.json": "562874899e233bb6900950245cb779dadf5776b41036f69e5147fbab657df22e",
+      "inputs/run.py": "06deab86fac8cb47068006aad6914013db98f34ffcb38b3fd0d4eeb265b40870",
+      "lake-manifest.json": "b94c839461fa8e0aabbe787ccf691322d44d8a6990cc290d93c301e39e147d3a",
+      "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+      "results.json": "bbcc1698cfab8ad44dc5231ec871382d979bf1734d261bd2e1c4ac7fe0d99091",
+      "scope.json": "0672e6aa9893ba1dd2a30dc8d0728fe7397e1043eab76edbb73d49ea2d72caa1"
+    }
+  },
+  "scope": "Execution and artifact verification. The SCB-02 row in claims.json records the statement and model review."
+}
