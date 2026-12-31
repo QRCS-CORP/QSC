@@ -1,0 +1,41 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-02",
+  "objective": "SCB-02",
+  "declaration": "QRCS.SCB.scatterBijection",
+  "type": "∀ m : Nat, ∀ hm : 0 < m, m ≤ 128 →\n    workspace m = m * 2^20 ∧\n    64 * lineCount m = workspace m ∧\n    (workspace m / 64 = lineCount m ∧ rawLanes m = 4 * m ∧\n      0 < rawLanes m ∧ lanes m = 4 * m ∧ rows m = 4096) ∧\n    (∀ r j : Nat, r < rows m → j < lanes m →\n      lanes m * r + j < lineCount m ∧ r + j * rows m < lineCount m ∧\n      scatter m (lanes m * r + j) = r + j * rows m) ∧\n    (∀ i : Nat, i < lineCount m →\n      ∃ r j : Nat, r < rows m ∧ j < lanes m ∧ lanes m * r + j = i ∧\n        r + j * rows m = scatter m i ∧\n        (∀ a b : Nat, a < rows m → b < lanes m → lanes m * a + b = i → a = r ∧ b = j)) ∧\n    ((∀ i : Fin (lineCount m), (destination m hm i).val =\n        i.val / (4 * m) + 4096 * (i.val % (4 * m))) ∧\n      (∀ j : Fin (lineCount m), (visit m hm j).val =\n        j.val / 4096 + (4 * m) * (j.val % 4096)) ∧\n      (∀ i, visit m hm (destination m hm i) = i) ∧\n      (∀ j, destination m hm (visit m hm j) = j) ∧\n      Function.Injective (destination m hm) ∧\n      (∀ j : Fin (lineCount m), ∃ i, destination m hm i = j)) ∧\n    (∀ i : Nat, i < lineCount m →\n      64 * scatter m i + 64 ≤ workspace m ∧\n      (∀ off : Nat, off < 64 → 64 * scatter m i + off < workspace m) ∧\n      (∀ bits : Nat, bits = 32 ∨ bits = 64 →\n        lineCount m < 2^bits ∧ workspace m < 2^bits ∧\n        64 * scatter m i + 63 < 2^bits ∧ 64 * scatter m i + 64 < 2^bits)) ∧\n    (∀ i j : Nat, i < lineCount m → j < lineCount m → i ≠ j →\n      64 * scatter m i + 64 ≤ 64 * scatter m j ∨\n      64 * scatter m j + 64 ≤ 64 * scatter m i) ∧\n    (∀ b : Nat, b < workspace m →\n      ∃ i off : Nat, i < lineCount m ∧ off < 64 ∧ 64 * scatter m i + off = b ∧\n        ∀ j k : Nat, j < lineCount m → k < 64 → 64 * scatter m j + k = b →\n          j = i ∧ k = off) ∧\n    populated m (scatter m) ∧\n    (∀ table : Nat → Nat, populated m table →\n      ∀ i : Nat, i < lineCount m → table i = scatter m i) ∧\n    (∀ c : Nat,\n      ((schedule c m).length = c ∧\n        ∀ pass, pass < c → ∃ events, (schedule c m)[pass]? = some events ∧\n          events.length = lineCount m ∧\n          ∀ i, i < lineCount m → events[i]? = some (i, 64 * scatter m i, 64) ∧\n            64 * scatter m i + 63 < workspace m) ∧\n      (∀ tables : Tables, ∀ data : Payloads,\n        (∀ pass, pass < c → populated m (tables pass)) →\n        trace c m tables data = schedule c m) ∧\n      (∀ a b : Tables, ∀ x y : Payloads,\n        (∀ pass, pass < c → populated m (a pass)) →\n        (∀ pass, pass < c → populated m (b pass)) →\n        trace c m a x = trace c m b y))",
+  "type_context": "open QRCS.SCB.Model",
+  "support_sha256": "b3715e72849e8a4f172f2799e8782bb607b4d816e4887162994e8636c93dcee6",
+  "source_blobs": {
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "ScatterBase",
+    "ScatterPerm",
+    "ScatterTable",
+    "ScatterBytes",
+    "ScatterSchedule",
+    "ScatterBijection",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "domain": "SCB-256 and SCB-512, memory 1 through 128 MiB, 32-bit or 64-bit size_t. Successful fills on separate, exclusively owned workspace and index buffers. All natural fill counts include the public CPU costs 1 through 1000. The trace observes table slots, relative write offsets and widths in order.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-02-scatter.yml": "1f1b32b8ab48ef7d600f0ca9090e54cd134fc3b189ee92de28a5de0d3339a65c",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBijection.lean": "f2db889fc501cf85fad5a4ccb4e170200ca59adfb44fd37be317b742779e1b6a",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBytes.lean": "0f7ad719baa33822c19b21a1076a7b6030c1bb8b437c8075f52a80a0cc4e4e61",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterPerm.lean": "ab31faabfede645e172c148be46e7965c57aaec26fe71eaf512401b541216eb8",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/Verify.lean": "99332deb37fada10f32fce05621dc53d03c73e05e7aa2ecdb27ca5e133b21aa2",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/run.py": "06deab86fac8cb47068006aad6914013db98f34ffcb38b3fd0d4eeb265b40870"
+  }
+}
