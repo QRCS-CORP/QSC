@@ -1,7 +1,8 @@
 # SCB · Lean 4 design analysis
 
 **QSA-LEAN-02 · QRCS-LEAN-1.0 · 30 December 2026**
-**Scope.** SCB-256 and SCB-512. All five frozen exports remain unproved in this analysis. The companion [SCB.lean](SCB.lean) contains nine supporting declarations for SCB-02 and SCB-03. A control run for the shared Lean environment cannot certify these declarations.
+
+**SCB-01 checked exact for both profiles.** The [state encoding proof](State/README.md) covers named initialization and key updates. The companion [SCB.lean](SCB.lean) contains nine local supporting declarations for SCB-02 and SCB-03.
 
 ## Source and evidence
 
@@ -20,7 +21,7 @@ The state stores the cache key, key length, sponge rate and public costs. The tw
 
 In `qsc_scb_initialize`, the cSHAKE name is exactly the eight bytes `53 43 42 20 76 31 2e 64` (“SCB v1.d”), without a terminating zero. Customization is the supplied information string, possibly empty. Its byte length must fit the bit-length conversion. Initialization takes the designated prefix of the first output block. The 72-byte XOF rate uses the QSC extension. An update hashes the current key followed by the positive-length seed with SHA3 at the selected rate. Initialization, fill, update and final expansion have distinct functions in the model. Fill and final expansion both consume SHAKE streams, with the empty-name and empty-customization path used for fill.
 
-**Remaining work.** Bind `QRCS.SCB.stateEncoding` to the two encodings, prove width selection and valid-state preservation, and trace the name, customization and hash domains through the helper functions. Include empty and nonempty personalization and both supported seed lengths.
+The [registered theorem](State/StateEncoding.lean) proves the two width choices, the cSHAKE and SHA3 byte sequences, the first output prefix and preservation of the live state. It covers both 32-bit and 64-bit length guards. The [review and retained archive](State/README.md) bind this result to the measured source and exact type.
 
 ## SCB-02 · Scatter bijection
 
@@ -68,4 +69,4 @@ An ideal-model coupling must preserve consistency when a SHAKE input repeats. Tr
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-02 analysis source](SCB.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. All 5 SCB construction objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [frozen register](../../../../Common/Toolchain/Lean4/objectives.json) fixes five SCB objectives. The [live record](claims.json) credits SCB-01. SCB-02 through SCB-05 remain scheduled separately. This analysis addresses the mathematical design.
