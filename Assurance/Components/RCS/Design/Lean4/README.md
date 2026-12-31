@@ -2,7 +2,7 @@
 
 **QSA-LEAN-03 · QRCS-LEAN-1.0 · Frozen revision 1 · 30 December 2026**
 
-**RCS-01 through RCS-04 checked exact for all four profiles.** The [block inverse](Core/README.md), [key layout](Layout/README.md), [counter stream](Counter/README.md) and [record semantics](Record/README.md) proofs complete the four exact objectives. The conditional security objectives RCS-05 and RCS-06 remain open. The [original supporting lemmas](RCS.lean) are retained separately.
+**RCS-01 through RCS-04 checked exact. RCS-05 checked conditional.** The [block inverse](Core/README.md), [key layout](Layout/README.md), [counter stream](Counter/README.md) and [record semantics](Record/README.md) proofs cover all four profiles. The [fresh-context security proof](Fresh/README.md) gives conditional privacy and integrity bounds for those profiles. RCS-06 remains open. The [original supporting lemmas](RCS.lean) are retained separately.
 
 ## Profiles and evidence
 
@@ -45,17 +45,17 @@ The [record proof and evidence](Record/README.md) model caller quarantine explic
 
 ## RCS-05 · freshSecurity
 
-Assume RCS-02 through RCS-04. Use a single uniform master key, fixed profile and customization, one final call per fresh context and disjoint encryption intervals. Require equal public shapes and unique record identities, including records consuming zero blocks. Exclude challenge decryption and exact replay. Let σ count consumed encryption blocks, v fresh full-tag checks, h genuine tags and t tag bits. Bound time and total encoded bytes as well.
+[QRCS.RCS.freshSecurity](Fresh/FreshSecurity.lean) proves the three conditional bounds for a single uniform master key, fixed profile and customization, and one finalized call per fresh context. Adaptive requests must use matching public shapes, disjoint encryption intervals and distinct encryption nonces even for empty records. The receiver excludes exact replay and challenge decryption.
 
-Use D for the joint derivation replacement gap, P for the specific keyed 256-bit block permutation gap and F for the fresh tag-function replacement gap. Require each hypothesis in the shared Keccak environment. Privacy is the absolute difference between correct guessing probability and one half. A real-to-ideal transition costs at most the distinguishing gap of its simulator.
+Let D bound joint key replacement, P bound the profile-specific block permutation replacement and F bound the one-shot full-tag KMAC replacement. These premises must hold for the actual simulations in the same Keccak environment. With σ encryption blocks, v checks and t tag bits, define U = D + P + σ(σ−1)/2^257 and J = D + F + v/2^t.
 
-| Target | Conditional upper bound |
+| Quantity | Checked upper bound |
 |---|---|
-| Encryption privacy | D + P + σ(σ−1) / 2^257 |
-| First fresh acceptance | D + F + v / 2^t |
-| Privacy with rejecting decryption | Sum of the preceding two bounds |
+| Encryption privacy | min(1/2, U) |
+| First fresh acceptance | min(1, J) |
+| Authenticated-encryption privacy | min(1/2, U + J) |
 
-The permutation-to-function step accounts for sampling without replacement at σ distinct positions. Independent pads hide equal-shape payloads. For integrity, simulate rejection of fresh guesses until the first valid one. A consistently sampled full tag on a fresh transcript is uniform, so a union bound charges v / 2^t. Coupling this decryption simulation to the real interface charges at most the fresh-acceptance probability. Cap guessing advantage at one half and probabilities at one. The two reductions conservatively charge D twice when composed.
+The [games, proof and review](Fresh/README.md) give the resource limits, exact assumptions, checked example and hosted evidence. The expression U + J counts D twice. The primitive gaps remain symbolic. Continuation from a successful checkpoint is outside this fresh-context theorem.
 
 ## RCS-06 · onlineSecurity
 
@@ -63,10 +63,10 @@ The same three prerequisites apply. Fix the schedule through h successful checkp
 
 Under these assumptions, the privacy term is unchanged. The target first-fresh-acceptance bound becomes D + O + v / 2^t. Charge the simulator for the σ block queries, key derivation, h + v tag decisions and all prefix bytes processed, including any replayed by the simulator. With two one-byte checkpoints and one fresh check, σ = 2 and the ideal guessing contribution is 2^−t. A one-shot F bound does not supply O.
 
-**Remaining for both games.** Encode the experiments, simulators, consistency and freshness predicates, query bounds and hybrid losses. Prove the couplings and check the typed conclusions separately for each profile. The symbolic expressions carry no concrete primitive estimates or quantum-security claim.
+**Remaining for RCS-06.** Formalize the retained-state experiment, prefix consistency, freshness, simulator costs and online reduction. Check the typed conclusions for every profile. The symbolic expressions carry no concrete primitive estimates or quantum-security claim.
 
 ## Supporting proof record
 
 Lean 4.37.0 accepted 14 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-03 analysis source](RCS.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-04 as checked exact. Two conditional objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 through RCS-04 as checked exact and RCS-05 as checked conditional. RCS-06 remains open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
