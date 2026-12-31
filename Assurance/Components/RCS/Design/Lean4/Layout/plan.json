@@ -1,0 +1,52 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-03",
+  "objective": "RCS-02",
+  "declaration": "QRCS.RCS.keyLayout",
+  "type": "(∀ ext : Bool, ∀ n : Nat, ∀ p : Profile,\n      selectProfile ext n = some p ↔ ext = isExtended p ∧ n = keyBytes p) ∧\n    (∀ f : Xof, ∀ ext : Bool, ∀ key info : List Byte,\n      initializeKeys f ext key info = none ↔ key.length ≠ 32 ∧ key.length ≠ 64) ∧\n    (∀ s : Stream, ∀ r : Nat, ∀ hr : 0 < r, ∀ pos n : Nat,\n      (copyLoop s r hr pos n).data = segment s pos n ∧\n      (copyLoop s r hr pos n).count = (n + r - 1) / r) ∧\n    (∀ x : Fin 4 → Byte, ∀ r : Fin 4, storeBE (loadBE x) r = x r) ∧\n    (∀ p : Profile,\n      (expanded p, macOffset p, blocksNeeded p, macOffset p - expanded p,\n        rate p, keyBytes p, macBytes p, tagBytes p) = expectedLayout p ∧\n      (derivationName p).length = 17 ∧ derivationName p = referenceName (keyBytes p) ∧\n      (∀ f : Xof, ∀ key info : List Byte, key.length = keyBytes p →\n        initializeKeys f (isExtended p) key info =\n          some (derive p (f (rate p) key (referenceName key.length) info))) ∧\n      (rounds p + 1) * (32 / 4) * 4 = expanded p ∧\n      (rounds p + 1) * (32 / 16) * 16 = expanded p ∧\n      expanded p ≤ macOffset p ∧ macOffset p < expanded p + rate p ∧\n      macOffset p % rate p = 0 ∧ macBytes p ≤ rate p ∧\n      (∀ output : Stream, (fullTag p output).length = tagBytes p ∧\n        tagBytes p = keyBytes p ∧ macBytes p = keyBytes p) ∧\n      (∀ n : Nat, n < expanded p →\n        ∃ i : Fin (rounds p + 1), ∃ j : Fin 32, 32 * i.val + j.val = n ∧\n          ∀ a : Fin (rounds p + 1), ∀ b : Fin 32, 32 * a.val + b.val = n → a = i ∧ b = j) ∧\n      (∀ i j : Nat, i < expanded p → j < macBytes p →\n        i < macOffset p + j ∧ macOffset p + j < macOffset p + rate p) ∧\n      ∀ s : Stream,\n        (derive p s).roundData.length = expanded p ∧\n        (derive p s).macStart = macOffset p ∧\n        (derive p s).macKey.length = macBytes p ∧\n        (derive p s).afterMac = macOffset p + rate p ∧\n        (derive p s).roundData = (referenceBytes p s).take (expanded p) ∧\n        (derive p s).macKey = (referenceBytes p s).drop (macOffset p) ∧\n        (∀ i < expanded p, (derive p s).roundData[i]? = some (s i)) ∧\n        (∀ j < macBytes p, (derive p s).macKey[j]? = some (s (macOffset p + j))) ∧\n        (∀ i : Fin (rounds p + 1),\n          (∀ w : Fin 8, ∀ b : Fin 4, 4 * (8 * i.val + w.val) + b.val < (derive p s).roundData.length) ∧\n          (∀ l : Fin 2, ∀ b : Fin 16, 16 * (2 * i.val + l.val) + b.val < (derive p s).roundData.length) ∧\n          ∀ j : Fin 32, 32 * i.val + j.val < expanded p ∧\n            scalarKeys p s i j = s (32 * i.val + j.val) ∧\n            vectorKeys p s i j = s (32 * i.val + j.val)) ∧\n        ∀ t : Stream, (∀ i < expanded p, s i = t i) →\n          (∀ j < macBytes p, s (macOffset p + j) = t (macOffset p + j)) → derive p s = derive p t)",
+  "type_context": "open QRCS.RCS.Model QRCS.RCS.Derivation",
+  "correspondence": {
+    "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+    "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c"
+  },
+  "source_blobs": {
+    "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+    "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "RcsByte",
+    "RcsLayout",
+    "KeyProfile",
+    "KeySqueeze",
+    "KeyStore",
+    "KeyExtract",
+    "KeySchedule",
+    "KeyLayout",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "domain": "All four authenticated RCS profiles and every byte stream of one cSHAKE instance. Key-length dispatch presumes valid context, nonce and customization. Round storage is modeled as big-endian words or consecutive 16-byte lanes. Full tag lengths describe KMAC output requests.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-03-layout.yml": "0c80c5430d4c169f29a206ec8118f1a35098bca2b90db199e43ffdc2f9f06944",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsByte.lean": "009e3fce3cd227e0c84d2b0ebc95265a4e18b4c1a01ecd4a9e2f67d0a45b0e65",
+    "Assurance/Components/RCS/Design/Lean4/Core/RcsLayout.lean": "bc710a35b17ee739e5b897df0ea0621c8e0b1f806b13f27e9f1cff9b60b6834a",
+    "Assurance/Components/RCS/Design/Lean4/Layout/KeyExtract.lean": "356306211a3cc74468b35d27f92ccfbcb927e7fc6e419bb51db0e2c16edc7067",
+    "Assurance/Components/RCS/Design/Lean4/Layout/KeyLayout.lean": "3eec79ebc58483cfc2d1cbfad31614ca66def7f3c23a852f999157eedb00be70",
+    "Assurance/Components/RCS/Design/Lean4/Layout/KeyProfile.lean": "d5f395a31bf43e1a9e08d59890f7cfa6f5c945e7c393e6776be391699142abc0",
+    "Assurance/Components/RCS/Design/Lean4/Layout/KeySchedule.lean": "67a53ead5adaebe3c27c7ac7c1c0dd1a845bee5c0cae2f7796c4764b292fc989",
+    "Assurance/Components/RCS/Design/Lean4/Layout/KeySqueeze.lean": "a310e2177a0f3cf2f795d3788945348ce3a08406596767ab03627bac5118f97e",
+    "Assurance/Components/RCS/Design/Lean4/Layout/KeyStore.lean": "0f843e4955d56cf1f5f31e2d1726b55c42bb776031b35945b6a01fad0b5cc48f",
+    "Assurance/Components/RCS/Design/Lean4/Layout/Verify.lean": "8e83ab8ee3d18494f8b0446fc52ddf733c477b3f6d378c9e348f1e0a15c07c80",
+    "Assurance/Components/RCS/Design/Lean4/Layout/run.py": "daafb9c2bf89207124bdc6acf287a4868d9299c3fd0a9420e49d3cd78f162a53"
+  }
+}
