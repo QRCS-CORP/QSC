@@ -1,0 +1,53 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-02",
+  "objective": "SCB-03",
+  "declaration": "QRCS.SCB.costAccounting",
+  "type": "∀ m c : Nat, 0 < m → m ≤ 128 → 0 < c → c ≤ 1000 →\n    workspace m = m * 2^20 ∧ lineCount m = workspace m / 64 ∧\n    (∀ w : Nat, w = 4 ∨ w = 8 →\n      (generationHeap m w c).peak = workspace m + lineCount m * w ∧\n      (generationHeap m w c).live = 0 ∧\n      (generationHeap m w c).peak < 2^(8 * w) ∧\n      ∀ p, p < c → heapThroughFills m w (p+1) =\n        ⟨workspace m, workspace m + lineCount m * w⟩) ∧\n    (generationHeap m 4 c).peak = 1114112 * m ∧\n    (generationHeap m 8 c).peak = 1179648 * m ∧\n    (∀ v : Nat, (indexLE64 v).length = 8 ∧\n      ∀ j : Nat, j < 8 → (indexLE64 v)[j]?.map Fin.val = some ((v / 2^(8 * j)) % 256)) ∧\n    (∀ i : Nat, i < lineCount m → i < 2^64 ∧ scatter m i < 2^64) ∧\n    (∀ table : Nat → Nat, ∀ n : Nat, n ≤ lineCount m →\n      let part := (fillInputs m table (lineCount m)).take n\n      indexBytes part = 16 * n ∧ bufferBytes part = (n / 4096) * workspace m) ∧\n    absorptions (lineCount m) = 4 * m ∧\n    (∀ tables : Tables,\n      (generationInputs m c tables).length = c ∧\n      ((generationInputs m c tables).map indexBytes).sum = c * (16 * lineCount m) ∧\n      ((generationInputs m c tables).map bufferBytes).sum = c * (4 * m) * workspace m) ∧\n    populated m (scatter m) ∧\n    (∀ tables : Tables, ∀ data : Payloads, (∀ p, p < c → populated m (tables p)) →\n      ∀ p, p < c →\n        ∃ events xs, (trace c m tables data)[p]? = some events ∧\n          (generationInputs m c tables)[p]? = some xs ∧\n          events.length = lineCount m ∧ xs.length = lineCount m ∧\n          indexBytes xs = 16 * lineCount m ∧ bufferBytes xs = 4 * m * workspace m ∧\n          ∀ i, i < lineCount m →\n            events[i]? = some (i, 64 * scatter m i, 64) ∧\n            xs[i]? = some ⟨indexLE64 i, indexLE64 (scatter m i),\n              if (i + 1) % 4096 = 0 then workspace m else 0⟩)",
+  "type_context": "open QRCS.SCB.Model",
+  "support_sha256": "b3715e72849e8a4f172f2799e8782bb607b4d816e4887162994e8636c93dcee6",
+  "prerequisite": {
+    "id": "SCB-02",
+    "run_id": 52891025676,
+    "review_sha256": "6f68d3a8cd18969992026f77669fa8add3464d09019749f45456a5bf4779acd3",
+    "artifact_sha256": "72e365086e84aa07a7f8d6aeaf1b3b289884057c9124cb53a00f730126436b12"
+  },
+  "source_blobs": {
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591"
+  },
+  "dependencies": [],
+  "imports": [
+    "Std"
+  ],
+  "modules": [
+    "ScatterBase",
+    "ScatterTable",
+    "ScatterSchedule",
+    "CostBase",
+    "CostHeap",
+    "CostTranscript",
+    "CostPasses",
+    "CostAccounting",
+    "Verify"
+  ],
+  "qualification_run": 52838402273,
+  "assumptions": [],
+  "domain": "Successful SCB-256 and SCB-512 generation with m = 1 through 128 MiB, c = 1 through 1000 fills and 4- or 8-byte size_t. The peak counts the two explicit allocation requests. The logical SHA3 input counts separate the two LE64 fields from the full workspace calls and exclude the key and padding.",
+  "files": {
+    ".github/workflows/assurance-qsa-lean-02-cost.yml": "d1989ea5d794cbc34d59366e98974e1fd89b68ff820b765b49fb151f25f3e217",
+    "Assurance/Components/SCB/Design/Lean4/Cost/CostAccounting.lean": "14a781e5f1011ee5a9d5fd0b649bfa70348ce6832a835267312b4351c0af68cd",
+    "Assurance/Components/SCB/Design/Lean4/Cost/CostBase.lean": "632a361bfd26b19a17a8483636bcec28b85202a4a4f807d733e535ef6e412a5c",
+    "Assurance/Components/SCB/Design/Lean4/Cost/CostHeap.lean": "4cf5613feb7b26b60b5fff43c803c125483526b99cb7824b59fe06a5005052a0",
+    "Assurance/Components/SCB/Design/Lean4/Cost/CostPasses.lean": "307aa78c0957652b5edef21d391b45971e8a2c9361fab46125d8326b12dd06fe",
+    "Assurance/Components/SCB/Design/Lean4/Cost/CostTranscript.lean": "4d9cacd1027df12a086804adfbfceff4eb96f42f3092b42ae7238aa4df4c5de3",
+    "Assurance/Components/SCB/Design/Lean4/Cost/Verify.lean": "67205d99b0cd7b4605e236cd04c7f78ba9aaf1b3999dda0742e1a7ad5f0a4e06",
+    "Assurance/Components/SCB/Design/Lean4/Cost/run.py": "9b861a5ece148d5ddd0b2702bc77ec732e8d761662dd410ccd0e453d29f9532d",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterBase.lean": "4b4145f35cbfc09cf4d11206aa191e39932a2f910a722ad7c7b3df6742b3be48",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterSchedule.lean": "29c31b8e55e6762984e0c5910f1005fd56264baa3ab66bb8fa61d6e8c890223a",
+    "Assurance/Components/SCB/Design/Lean4/Scatter/ScatterTable.lean": "4a59aa0dc45ddd59f33a3ca460454e11b3241809de8360b22455bd101b810949"
+  }
+}
