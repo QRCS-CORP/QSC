@@ -11,7 +11,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "Supporting lemmas only. No registered construction objective accepted.",
+  "analysis_scope": "RCS-01 checked exact for all four profiles. RCS-02 through RCS-06 remain open under the frozen register.",
   "module": "RCS.lean",
   "module_sha256": "77c304f7219e370a37d29e752ec9f58e0c3b06897604b06c9a441eef75461dda",
   "source_map": [
@@ -28,7 +28,83 @@
       "declaration": "QRCS.RCS.coreInverse",
       "class": "exact",
       "requires": [],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove byte/state conversion and a two-sided inverse for the keyed 256-bit block transform under each fixed round-key schedule, including the actual final round.",
+      "profiles": [
+        "RCS-256/14",
+        "RCS-256/22",
+        "RCS-512/21",
+        "RCS-512/30"
+      ],
+      "type": "(∀ i : Fin 32, offset (col i) (row i) = i) ∧\n    (∀ c : Fin 8, ∀ r : Fin 4, col (offset c r) = c ∧ row (offset c r) = r) ∧\n    (∀ b : Block, pack (unpack b) = b) ∧\n    (∀ s : State, unpack (pack s) = s) ∧\n    (∀ x : Byte, unsubByte (subByte x) = x ∧ subByte (unsubByte x) = x) ∧\n    (∀ x : Column, unmixColumn (mixColumn x) = x ∧ mixColumn (unmixColumn x) = x) ∧\n    (∀ s : State, unshift (shift s) = s ∧ shift (unshift s) = s) ∧\n    (∀ k : Block, ∀ s : State, addKey k (addKey k s) = s ∧\n      undoFull k (fullRound k s) = s ∧ fullRound k (undoFull k s) = s ∧\n      lastRound k s = addKey k (subRows s) ∧\n      undoLast k (lastRound k s) = s ∧ lastRound k (undoLast k s) = s) ∧\n    (∀ k : Block, ∃ s : State, lastRound k s ≠ fullRound k s) ∧\n    (∀ t : Nat, ∀ ks : Schedule t, ∀ b : Block, ∀ n : Nat, ∀ h : n ≤ t,\n      unpack (refLoop ks b n h) = forward n (restrictKeys ks n h) (unpack b)) ∧\n    (∀ p : Profile, (rounds p - 1) + 1 = rounds p ∧\n      (p, rounds p) ∈ [(.r256, 14), (.r256extended, 22), (.r512, 21), (.r512extended, 30)] ∧\n      (∃ ks : Schedule (rounds p), ks 0 ≠ endKey ks) ∧\n      ∀ ks : Schedule (rounds p), ∀ b : Block,\n        refBlock p ks b = encryptBlock p ks b ∧\n        reverseBlock p ks (encryptBlock p ks b) = b ∧\n        encryptBlock p ks (reverseBlock p ks b) = b ∧\n        reverseBlock p ks (refBlock p ks b) = b ∧\n        refBlock p ks (reverseBlock p ks b) = b)",
+      "type_context": "open QRCS.RCS.Model",
+      "assumptions": [],
+      "domain": "Every 32-byte block and every fixed schedule of R + 1 full 32-byte keys. RCS-256 uses 14 or 22 rounds, RCS-512 uses 21 or 30. The initial key whitens the input, rounds 1 through R - 1 mix columns and round R omits the matrix.",
+      "quantitative_bound": null,
+      "model": "Core/CoreInverse.lean",
+      "correspondence": {
+        "References/reference.py": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+        "Design/RECONCILIATION.md": "93e40114e682753f190a123fac0cd6390e8a61e754797012e34f1e2293d3b66c"
+      },
+      "source_map": [
+        "Source/QSC/rcs.h#QSC_RCS_BLOCK_SIZE",
+        "Source/QSC/rcs.c#RCS256_ROUND_COUNT",
+        "Source/QSC/rcs.c#RCS512_ROUND_COUNT",
+        "Source/QSC/rcs.c#rcs_ct_sbox",
+        "Source/QSC/rcs.c#rcs_bitslice_shift_rows",
+        "Source/QSC/rcs.c#rcs_bitslice_xtime",
+        "Source/QSC/rcs.c#rcs_bitslice_mix_columns",
+        "Source/QSC/rcs.c#rcs_transform_256_bitsliced"
+      ],
+      "model_sha256": {
+        "CoreInverse.lean": "4384f76eea8b70a33cb4e385bda13c49b1e1a3716c4fdbe4f7427080da03d013",
+        "RcsByte.lean": "009e3fce3cd227e0c84d2b0ebc95265a4e18b4c1a01ecd4a9e2f67d0a45b0e65",
+        "RcsColumns.lean": "953bc3fd980bcb51d4723eac65222a30ee37068292b71ef01d6c1d4ed91bd9e4",
+        "RcsLayout.lean": "bc710a35b17ee739e5b897df0ea0621c8e0b1f806b13f27e9f1cff9b60b6834a",
+        "RcsReference.lean": "dcbebbb8e910115d7fdb39d23c5d04466a5655e09c72f079c2a345c72509b1cf",
+        "RcsRound.lean": "250015c4d76bd02e48ca18985e00d23bb331b183202bed05d5e2d7c35be420d0",
+        "RcsSchedule.lean": "386f9148f3fb8e804a3a6fb50bf5f7685e6e3acff5720b99c7b2790e789130d5",
+        "RcsSub.lean": "70e147fcdead702c312db61112cd3b66e9bda2c2b32f5227b2b7d94063112bfa",
+        "Verify.lean": "ff2bde949fc93c2084939b921e3a19413854893871ef87a557ceefbcbf39e5d0"
+      },
+      "source_sha256": {
+        "Source/QSC/rcs.h": "cc5ed80cf3d3bc26e843913428e6afe06047ce700ed2dcc894c4b655af9bad0f",
+        "Source/QSC/rcs.c": "c25c45452c33d16cc07bc80c90d13f5ed9d38c46e61ce3bf45c09cf1f276b76d"
+      },
+      "source_blobs": {
+        "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+        "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5"
+      },
+      "reference_sha256": "2a22d20b279522660c27f33d9103d4db34b52f3ab2b27b643bddb0160442e47a",
+      "prerequisite_ids": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "ff1819fea707a5f09c924fe681a9d05b425cd49b",
+      "run_id": 52898953267,
+      "job_id": 163768751315,
+      "artifact_id": 18303341496,
+      "artifact_sha256": "3d72b3eca59ef87098dd78ee38402e467bb07486dee630497f8c7aef26d8cec8",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-30",
+        "role": "Codex, internal proof engineering and hosted evidence review",
+        "independence": "A second internal Codex reviewer who did not author the modules checked the registered type, definitions, source and reference mapping and nonvacuity for all four profiles. No external audit.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Checked the two byte/state conversions, substitution and inverse, eight-column shifts, mixing matrix and inverse, key XOR, whitening, full round prefixes, final round without mixing and both inverse compositions of the state and flat byte models.",
+        "source_notes": [
+          "The frozen QSC profile reconciliation determines the 14/21 default and 22/30 extended round counts. The historical round conventions in the papers are preserved separately."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "Correspondence from the mathematical models to the Python reference and the C implementation is reviewed manually. No native code equivalence, constant-time or pseudorandomness claim.",
+          "This result starts at a fixed tuple of 32-byte round keys. It does not cover derivation, record processing, authentication, counter allocation or a mode security game."
+        ]
+      },
+      "evidence": "Core/Results/evidence-review.json",
+      "witnesses": "Core/README.md#boundary-cases"
     },
     {
       "id": "RCS-02",
@@ -152,5 +228,15 @@
       ]
     }
   },
-  "hosted_construction_results": []
+  "hosted_construction_results": [
+    {
+      "objective": "RCS-01",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/52898953267",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/52898953267/job/163768751315",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/52898953267/artifacts/18303341496",
+      "retained": "Core/Results/QSA-LEAN-03_RCS-01_18303341496.zip",
+      "scope": "Core/README.md",
+      "plan_sha256": "6967c19d2bb38147a01815eb82f114121edc87baeea1d8df687fa8f8c4446a78"
+    }
+  ]
 }

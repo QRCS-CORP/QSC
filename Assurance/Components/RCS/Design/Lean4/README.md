@@ -2,7 +2,7 @@
 
 **QSA-LEAN-03 · QRCS-LEAN-1.0 · Frozen revision 1 · 30 December 2026**
 
-[RCS.lean](RCS.lean) gives 14 supporting lemmas for the authenticated 256-bit block construction. It separates round structure, key extraction, counter allocation and the caller's release rule. The six construction objectives remain open. The two security arguments below depend on distinct hypotheses for a single tag and for a history of checkpoints.
+**RCS-01 checked exact for all four profiles.** The [core inverse proof](Core/README.md) covers both conversion directions and both block inverse identities for every fixed round-key schedule. RCS-02 through RCS-06 remain open. The [original supporting lemmas](RCS.lean) remain available separately.
 
 ## Profiles and evidence
 
@@ -19,11 +19,11 @@ The [QSA-04 evidence](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c1
 
 ## RCS-01 · coreInverse
 
-Arrange byte index 4c + r at column c and row r. The lemmas `packUnpack` and `unpackPack` recover the original representation in both directions. The reference reads column (c + s) mod 8 for each row, with shifts 0, 1, 3 and 4. The reverse operation reads (c + 8 − s) mod 8. `undoShift` checks both compositions. `addKeyTwice` uses cancellation of bitwise XOR at each byte.
+[QRCS.RCS.coreInverse](Core/CoreInverse.lean) proves the 32-byte transform and its explicit inverse cancel in either order under every fixed schedule of R + 1 round keys. The proof uses the concrete Rijndael byte substitution and column matrix. Byte 4c + r occupies row r in column c. Row offsets are 0, 1, 3 and 4 across all eight columns.
 
-The scalar round loop at lines 1063–1096 whitens the input, performs rounds 1 through R−1 with column mixing and finishes without the column operation. The model assembles that order from reversible layers. `inverseComposition` proves the two inverse equations for any such substitution and column layers and any key schedule. Reversibility of those two layers is an explicit hypothesis encoded in the layer type.
+Whitening uses key 0. The first R − 1 rounds include MixColumns. The final round substitutes and shifts bytes and adds key R without column mixing. The [flat reference model](Core/RcsReference.lean) agrees with the column model at every interior prefix and at the output. Lean also establishes that the final and interior round functions differ for any fixed key.
 
-**Remaining.** Supply the concrete byte substitution and field column operations with checked two-sided inverses. Relate them to the [byte reference](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Assurance/Components/RCS/References/reference.py) and instantiate every profile. The abstract inverse theorem cannot establish the security of a keyed permutation.
+The [review and evidence](Core/README.md) record the mathematical scope, source correspondence and the hosted checks. The permutation proof makes no pseudorandomness or native implementation claim.
 
 ## RCS-02 · keyLayout
 
@@ -73,4 +73,4 @@ Under these assumptions, the privacy term is unchanged. The target first-fresh-a
 
 Lean 4.37.0 accepted 14 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-03 analysis source](RCS.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. All 6 RCS construction objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits RCS-01 as checked exact. Five objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
