@@ -9,7 +9,7 @@
   ],
   "register_revision": 1,
   "register_sha256": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
-  "analysis_scope": "Supporting lemmas only. No registered construction objective accepted.",
+  "analysis_scope": "CSX-01 checked exact for CSX-512/20 and CSX-512/40. CSX-02 through CSX-06 remain open under the frozen register.",
   "module": "CSX.lean",
   "module_sha256": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15",
   "source_map": [
@@ -26,7 +26,82 @@
       "declaration": "QRCS.CSX.coreInverse",
       "class": "exact",
       "requires": [],
-      "disposition": "unproved"
+      "disposition": "checked exact",
+      "statement": "Prove two-sided inversion for the 64-bit modular-add, XOR and rotate mixing rounds and their composition before feed-forward. Specify the post-feed-forward output separately.",
+      "profiles": [
+        "CSX-512/20",
+        "CSX-512/40"
+      ],
+      "type": "(∀ (x : Word) (r : Nat), 0 < r ∧ r < 64 →\n      shiftOr x r = x.rotateLeft r ∧ 0 < 64 - r ∧ 64 - r < 64) ∧\n    (∀ (op : Op) (s : State), safeOp op = true →\n      undoOp op (writeOp s op) = s ∧ writeOp (undoOp op s) op = s) ∧\n    (∀ (ops : List Op) (s : State), ops.all safeOp = true →\n      rewind ops (run ops s) = s ∧ run ops (rewind ops s) = s) ∧\n    (∀ (a b c d : Fin 16) (u v w z : Nat) (ba : b ≠ a) (ad : a ≠ d) (dc : d ≠ c) (cb : c ≠ b)\n      (s : State), u < 64 → v < 64 → w < 64 → z < 64 →\n      let q := quarter a b c d u v w z ba ad dc cb\n      run (quarterOps a b c d u v w z) s = q.forward s ∧\n      q.backward (q.forward s) = s ∧ q.forward (q.backward s) = s) ∧\n    (schedule = columns ++ diagonals ∧ columns.length = 32 ∧ diagonals.length = 32 ∧\n      schedule.length = 64 ∧ schedule.all safeOp = true) ∧\n    (∀ s : State, run schedule s = doubleRound.forward s ∧\n      rewind schedule s = doubleRound.backward s) ∧\n    (∀ s : State,\n      (rewind columns (run columns s) = s ∧ run columns (rewind columns s) = s) ∧\n      (rewind diagonals (run diagonals s) = s ∧ run diagonals (rewind diagonals s) = s) ∧\n      (rewind schedule (run schedule s) = s ∧ run schedule (rewind schedule s) = s)) ∧\n    (∀ (n extra : Nat) (s : State), loop (n + extra) (2*n) s = (0, (pairs n).forward s)) ∧\n    (∀ (n : Nat) (s : State), unmix n s = (pairs n).backward s) ∧\n    (∀ p : Profile, (p, rounds p, iterations p) ∈ [(.csx20,20,10), (.csx40,40,20)] ∧\n      rounds p = 2 * iterations p ∧ 0 < iterations p) ∧\n    (∀ (p : Profile) (s : State),\n      loop (iterations p) (rounds p) s = (0, (pairs (iterations p)).forward s) ∧\n      core p s = (pairs (iterations p)).forward s ∧\n      inverseCore p s = (pairs (iterations p)).backward s) ∧\n    (∀ (p : Profile) (s : State),\n      inverseCore p (core p s) = s ∧ core p (inverseCore p s) = s) ∧\n    (∀ s : State, inverseCore .csx20 (core .csx20 s) = s ∧\n      core .csx20 (inverseCore .csx20 s) = s) ∧\n    (∀ s : State, inverseCore .csx40 (core .csx40 s) = s ∧\n      core .csx40 (inverseCore .csx40 s) = s) ∧\n    (∀ (p : Profile) (s : State), outputWords p s = feedForward (iterations p) s) ∧\n    (∀ (p : Profile) (s : State) (i : Fin 16),\n      (outputWords p s i).toNat = ((core p s i).toNat + (s i).toNat) % 2^64) ∧\n    (∀ (p : Profile) (s : State) (i : Fin 16), outputWords p s i = core p s i ↔ s i = 0) ∧\n    (∀ p : Profile, ∃ s : State, outputWords p s ≠ core p s) ∧\n    (∀ w : Word, decodeLE (leWord w) = w.toNat) ∧\n    (∀ j : Fin 128, ∃ (i : Fin 16) (b : Fin 8), 8*i.val + b.val = j.val ∧\n      ∀ (k : Fin 16) (c : Fin 8), 8*k.val + c.val = j.val → k = i ∧ c = b) ∧\n    (∀ (p : Profile) (s : State), (outputBlock p s).length = 128 ∧\n      ∀ (i : Fin 16) (b : Fin 8),\n        (outputBlock p s)[8 * i.val + b.val]? =\n          some (leByte (core p s i + s i) b) ∧\n        ((outputBlock p s)[8 * i.val + b.val]?).map BitVec.toNat =\n          some ((((core p s i).toNat + (s i).toNat) % 2^64 / 256 ^ b.val) % 256)) ∧\n    ((0xffffffffffffffff : Word) + 1 = 0 ∧\n      shiftOr (0x8000000000000000 : Word) 1 = 1 ∧\n      shiftOr (1 : Word) 63 = 0x8000000000000000 ∧\n      leWord 0x0706050403020100 = [0,1,2,3,4,5,6,7])",
+      "type_context": "open QRCS.CSX.Model",
+      "assumptions": [],
+      "domain": "Every 16-word state of 64-bit lanes in CSX-512/20 and CSX-512/40. Two-sided inversion applies to the scalar mixing core before feed-forward. The post-feed-forward output adds the original lanes modulo 2^64 and emits 16 little-endian words totaling 128 bytes.",
+      "quantitative_bound": null,
+      "model": "Core/CoreInverse.lean",
+      "correspondence": {
+        "References/reference.py": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+        "Design/RECONCILIATION.md": "177704099d2b5402fe229b0b40425b5e772ac1db9779f414cde1c10ad281590c",
+        "Design/Proofs/model.py": "963d066957a4c018b515ef8fc6e4c1c24fc6613faa27fec3cf6a46073f8fe935",
+        "Design/Lean4/CSX.lean": "d987efe57e35ab40677f5547ec5baccf37bf4fa7bf34dee6462e6b314e34da15"
+      },
+      "source_map": [
+        "Source/QSC/csx.h#QSC_CSX_BLOCK_SIZE",
+        "Source/QSC/csx.c#CSX_ROUND_COUNT",
+        "Source/QSC/csx.c#csx_rotl64",
+        "Source/QSC/csx.c#csx_permute_p1024c",
+        "Source/QSC/intutils.c#qsc_intutils_le64to8"
+      ],
+      "model_sha256": {
+        "CoreInverse.lean": "e7e6cdd7af15fb40d2ce64d8b6bc73e60e7fae6260e98a4bd0f4c1318f3e6214",
+        "CsxBytes.lean": "4e6d7f3715a13dc5c20051a801f3980141ebbbdd52b1aa28cd778e25e1096df5",
+        "CsxMix.lean": "dddc8add9c3a4645598beca64d536e76c26d0c8760ccabba6f2693ea09b9a1db",
+        "CsxOutput.lean": "f809f689f221bde0b6a54b3b34e409923b27882b598e15e0a793356855ff0454",
+        "CsxProfile.lean": "64e6139198305423e4378c16e4306ce4fa397bfbfa1f3ac289c5a3e6603e6824",
+        "CsxScalar.lean": "b4d237a6c80364a9a8ca6e86e4ffdae688f8855ecef154c05bb7b09d1d8ed2b2",
+        "CsxSchedule.lean": "2c88cd3f8b8a532cbb82f5ac52cbed8874ea144819dba3d129667d6ea597a007",
+        "Verify.lean": "993a092d062649cc2fdb6ed80aef9298b511b1f3312d9cc4df3bfc1748146c38"
+      },
+      "source_sha256": {
+        "Source/QSC/csx.h": "4d964fa1914acaa5a3ddeb769dfe8ddf129d6abbf59453b14fc2886e118455a9",
+        "Source/QSC/csx.c": "1c648cbd1f79009706423a23e4b06a1e000f3b1a77b3d467782ef7af7c23d07b",
+        "Source/QSC/intutils.c": "8a539df59cafd3e0385e06ec6e2cb859455799dcb14c473b48fde2a4c376f9c6"
+      },
+      "source_blobs": {
+        "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+        "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+        "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57"
+      },
+      "reference_sha256": "1a1c0d7e0dcdd6c65c5820f0ff9316069c11770b8828500dece0bf4cbc6a0f8c",
+      "prerequisite_ids": [],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "measured_commit": "ef66b4b80c741509afe6256fb6ff4d4009d2beec",
+      "run_id": 53005697123,
+      "job_id": 164122712185,
+      "artifact_id": 18347151514,
+      "artifact_sha256": "425a5b0775d1e8d247dfc6e963efcacda7aecc57096c1e8ab3bd6421fda9a0e4",
+      "review": {
+        "date_utc": "2026-12-31",
+        "date_eastern": "2026-12-31",
+        "role": "Codex, internal proof engineering and hosted evidence review",
+        "independence": "A second internal Codex reviewer inspected the 22 clauses, scalar step order, profile counts, reference tuples, output layout and witnesses. No external audit.",
+        "basis": "QRCS-LEAN-1.0 revision 1. Both inverse orders for the scalar word writes, the two ordered rounds, the column and diagonal pair and both complete loops. The feed-forward result is separately specified by lane and byte.",
+        "source_notes": [
+          "The runner compared the C assignments, initial loads, rotation expression, loop decrement, output stores and LE64 helper with the registered model and reference tuples. The original preflight was excluded.",
+          "The historical specification describes 40 rounds. Both current profiles use the eight scalar groups under CSX_ROUND_COUNT. The body executes 10 or 20 times."
+        ],
+        "open_discrepancies": [],
+        "disposition": "checked exact",
+        "limitations": [
+          "The inverse applies before feed-forward. The post-addition byte specification implies no output permutation or pseudorandomness claim.",
+          "Structural source correspondence and mathematical proofs only. No compiled C or SIMD equivalence, timing, key layout, authentication or security-level result. The historical design and binary dispositions remain separate."
+        ]
+      },
+      "evidence": "Core/Results/evidence-review.json",
+      "witnesses": "Core/README.md#boundary-cases"
     },
     {
       "id": "CSX-02",
@@ -132,5 +207,15 @@
       ]
     }
   },
-  "hosted_construction_results": []
+  "hosted_construction_results": [
+    {
+      "objective": "CSX-01",
+      "run": "https://github.com/QRCS-CORP/QSC/actions/runs/53005697123",
+      "job": "https://github.com/QRCS-CORP/QSC/actions/runs/53005697123/job/164122712185",
+      "artifact": "https://github.com/QRCS-CORP/QSC/actions/runs/53005697123/artifacts/18347151514",
+      "retained": "Core/Results/QSA-LEAN-04_CSX-01_18347151514.zip",
+      "scope": "Core/README.md",
+      "plan_sha256": "50ec01c9b39ecb875765478f286d426a94390d05816ecdebf048b5f2445192dc"
+    }
+  ]
 }

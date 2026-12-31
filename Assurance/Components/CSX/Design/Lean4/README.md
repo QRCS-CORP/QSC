@@ -4,7 +4,7 @@
 
 The two authenticated profiles share a 16-word state, a 128-bit little-endian counter and 64-byte tags. Analyze each round count under a separate key domain. The 20-round default and the 40-round extended profile both use 24-round Keccak for authentication. The central distinction is between the invertible mixing core and the keyed output after feed-forward. Only the latter supplies the stream.
 
-[CSX.lean](CSX.lean) contains structural lemmas in `QRCS.CSX.Model`. This document gives the reasoning and open work for the six reserved exports under `QRCS.CSX`. It makes no claim of hosted execution or acceptance. A control pass in QSA-LEAN-00 cannot close a CSX objective.
+**CSX-01 checked exact for CSX-512/20 and CSX-512/40.** The [hosted proof and evidence](Core/README.md) cover the scalar mixing permutation and specify the byte output after feed-forward. CSX-02 through CSX-06 remain open. The [original supporting lemmas](CSX.lean) are retained separately.
 
 ## Evidence and profile boundary
 
@@ -16,11 +16,11 @@ The two authenticated profiles share a 16-word state, a 128-bit little-endian co
 
 ### CSX-01 · coreInverse
 
-In `csx_permute_p1024c` (lines 67–187), one elementary write changes lane d using a distinct lane a. Addition modulo 2^64 is undone by subtraction. The other write rotates the XOR of the destination and source to the left. To undo it, rotate right and XOR the unchanged source. The bit-position proof splits where the rotation wraps.
+[QRCS.CSX.coreInverse](Core/CoreInverse.lean) proves both inverse compositions for every 16-word input in the two current scalar profiles. Each double round performs 32 modular additions and 32 rotated XOR writes. The source loop executes 10 pairs for CSX-512/20 and 20 pairs for CSX-512/40.
 
-The model packages both inverse identities in `Mix`. It composes eight writes per quarter round and uses the eight ordered lane and rotation tuples from the scalar double round. `reversiblePairs` quantifies over every state and every number of double rounds. Instantiate it with 10 and 20. `feedForward` adds back each original word modulo 2^64. The output encoding concatenates 16 little-endian words. No inverse property transfers through that addition.
+The output step adds each original word back modulo 2^64. Lean specifies the resulting 128 bytes as sixteen little-endian stores and proves the value at each byte offset. The inverse theorem ends before feed-forward. Security of the keyed stream requires a separate premise.
 
-**Remaining.** Check the registered profile instantiations against the expected type, review the lane schedule and link the output encoding to the source. SIMD and compiled-code equivalence are outside this model.
+[The model review](Core/README.md) links the registered statement, source checks, profile instantiations, boundary witnesses and public evidence.
 
 ### CSX-02 · keyLayout
 
@@ -74,4 +74,4 @@ For a nonempty example, use two checkpoints on successive one-byte calls, distin
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-04 analysis source](CSX.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. All 6 CSX construction objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 as checked exact. Five objectives remain open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
