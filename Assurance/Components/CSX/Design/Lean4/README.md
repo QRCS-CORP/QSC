@@ -4,7 +4,7 @@
 
 The two authenticated profiles share a 16-word state, a 128-bit little-endian counter and 64-byte tags. Analyze each round count under a separate key domain. The 20-round default and the 40-round extended profile both use 24-round Keccak for authentication. The central distinction is between the invertible mixing core and the keyed output after feed-forward. Only the latter supplies the stream.
 
-**CSX-01 through CSX-04 checked exact and CSX-05 checked conditional for CSX-512/20 and CSX-512/40.** See [scalar core and feed-forward](Core/README.md), [effective names and key layout](Keys/README.md), [counter consumption and matching XOR](Counter/README.md), [authenticated records](Record/README.md) and [fresh-context bounds](Fresh/README.md). CSX-06 remains open. The [original supporting lemmas](CSX.lean) are retained separately.
+**All six frozen objectives are checked for CSX-512/20 and CSX-512/40.** The [scalar core](Core/README.md), [key layout](Keys/README.md), [counter and XOR](Counter/README.md) and [record semantics](Record/README.md) results are exact. The [fresh-context](Fresh/README.md) and [retained-state](Online/README.md) reductions are conditional.
 
 ## Evidence and profile boundary
 
@@ -64,14 +64,17 @@ The [review and retained evidence](Fresh/README.md) identify the three assumptio
 
 ### CSX-06 · onlineSecurity
 
-Use a fixed finite sequence of nonempty calls and checkpoints. The tag oracle indexes replies by the full authenticated history through each checkpoint, consistently reusing the answer on identical histories. A successful checkpoint advances the retained state. Require the online replacement hypothesis for this exact interface, including continuation. With caller quarantine, the same privacy reasoning yields D + Sᵣ. First fresh acceptance is bounded conditionally by D + O + v / 2^512. O is evaluated over all h genuine checkpoints, all v attempts and their prefixes. If the simulator reconstructs histories by replaying prefixes, charge their total length including repetitions.
+[QRCS.CSX.onlineSecurity](Online/OnlineSecurity.lean) is **checked conditional** for both profiles. A checkpoint exposes a 64-byte tag and advances the retained KMAC state. The online tag interface uses the full history through each checkpoint. A repeated history receives the same answer. The required online replacement bound O covers all genuine checkpoints, all verification attempts and their prefixes.
 
-For a nonempty example, use two checkpoints on successive one-byte calls, distinct consumed blocks and one fresh verification. In the ideal tag game the guessing term is 2^−512. This describes the ideal experiment only.
+| Retained-state experiment | Conditional upper bound |
+| --- | --- |
+| Privacy with all checks rejected | min(½, D + Sᵣ) |
+| Probability of first fresh acceptance | min(1, D + O + v / 2⁵¹²) |
 
-**Remaining for CSX-06.** Formalize the retained-state game, online tag premise, simulators, history costs and bounds. The one-shot tag premise in CSX-05 covers fresh contexts only.
+The [proof review and evidence](Online/README.md) specify the external schedule, sender and receiver policy, caller quarantine and simulator costs. The checked example covers two nonempty checkpoints and a fresh verification on the continued history. The one-shot tag bound F supplies no estimate for O.
 
 ## Supporting proof record
 
 Lean 4.37.0 accepted 9 supporting lemmas in local preflight with warnings treated as errors. The [axiom log](preflight.log) and [scope record](claims.json) identify every declaration and the module digest. The [QSA-LEAN-04 analysis source](CSX.lean) is self-contained with the Lean distribution.
 
-The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-04 as checked exact and CSX-05 as checked conditional. CSX-06 remains open under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
+The [shared hosted qualification](../../../../Common/Toolchain/Lean4/Results/README.md) checked seven toolchain controls. The [claim record](claims.json) credits CSX-01 through CSX-04 as checked exact and CSX-05 and CSX-06 as checked conditional under the [frozen register](../../../../Common/Toolchain/Lean4/objectives.json). No native implementation equivalence or independent certification is claimed.
