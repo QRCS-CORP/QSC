@@ -180,7 +180,7 @@ theorem trailerSplit :
     change pos + t.length < r at h
     refine ⟨?_, Nat.mod_eq_of_lt h⟩
     rw [← List.length_eq_zero_iff, List.length_drop]
-    omega
+    exact (show t.length - (r - pos) = 0 by omega)
   · intro h
     change r ≤ pos + t.length at h
     have remLt : t.length - (r - pos) < r := by omega
@@ -196,7 +196,7 @@ theorem trailerSplit :
     change pos + t.length = r at h
     constructor
     · rw [← List.length_eq_zero_iff, List.length_drop]
-      omega
+      exact (show t.length - (r - pos) = 0 by omega)
     · change (pos + t.length) % r = 0
       rw [h, Nat.mod_self]
 
