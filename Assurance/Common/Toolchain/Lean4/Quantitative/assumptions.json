@@ -1,0 +1,386 @@
+{
+  "campaign": "QSA-LEAN-05",
+  "revision": 1,
+  "baseline": "e51ba9966cd3029372781ae7462fd868225b0c87",
+  "source": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "scope": "Classical, single key or independent uniform seed, one profile at a time. All tests include simulation overhead. A shared family covers the complete experiment. No numerical primitive estimates, bit ratings, or new construction proofs.",
+  "interpretation": {
+    "ideal": "Assumed ideal experiment in the retained theorem. No concrete transfer without two comparison bounds.",
+    "open": "No numerical value assigned. Bounds must cover the actual test, its environment and its full cost.",
+    "mapping": "The references bind existing checked declarations as evidence. Mapping their probability spaces to Bank remains a separate application obligation."
+  },
+  "rows": {
+    "QMAC-05": {
+      "declaration": "QRCS.QMAC.forgeryBound",
+      "measured_commit": "69dc164202b3ce054f7708977c0a5f94cf6b2172",
+      "run_id": 52880722308,
+      "job_id": 163708492309,
+      "artifact_id": 18295245684,
+      "artifact_sha256": "40295d5fa69154b2d899ca6aaf907c99cf859649fa641dec1295e73e15c3de11",
+      "assumptions": [
+        "JointPRF bounds the absolute distinguishing advantage for the joint pair (H,F) under one uniform master key by ε.",
+        "The resource class includes the compiled oracle test, with all simulation overhead."
+      ],
+      "quantitative_bound": "Pr[first fresh acceptance] ≤ min(1, ε + v d / 2^256). For one verification, min(1, ε + d / 2^256). The ideal bound is min(1, v d / 2^256).",
+      "type_sha256": "b04da2647da08cd430b12c415835bb33c0ba7dadf4380232b74a96d419d001f3",
+      "profiles": {
+        "joint": "256-bit key, 32-byte nonce, 256-bit full tag"
+      },
+      "metrics": [
+        "forgery"
+      ],
+      "premises": {
+        "joint": "Bound the absolute distinguishing gap between cSHAKE256 deriving (H,F) together under one uniform master key and a uniform function from (nonce, customization) to pairs of 32-byte blocks. The allowed class must include the compiled test."
+      },
+      "operational": [
+        "Finite distinct input pairs, independent uniform classical tape and a new 32-byte nonce per issuance.",
+        "Messages below 2^64 bytes with floor(bytes/32)+2 ≤ d. Verify all 32 tag bytes, exclude replays and stop at first fresh acceptance."
+      ],
+      "exclusions": [
+        "Nonce reuse at issuance, truncated tags, multiple keys and quantum queries."
+      ],
+      "resources": "q issuances and v adaptive checks require at most q+v joint calls and (q+v)d framed block steps. Include strategy, encoding, tables and comparisons.",
+      "status": {
+        "joint": "open"
+      }
+    },
+    "SCB-05": {
+      "declaration": "QRCS.SCB.seededOutput",
+      "measured_commit": "a0ff0e9dfefaf5fa173b742e53b70ebbaba8c020",
+      "run_id": 52896582337,
+      "job_id": 163761089882,
+      "artifact_id": 18301029884,
+      "artifact_sha256": "40385ecd7b08d30db15b6c8ec73cbe9a555352c9ddb032f7d88ab3523f69dcd1",
+      "assumptions": [
+        "One uniform secret seed of the profile width, independent of the oracle tapes and observer coins.",
+        "One successful fresh generation with fixed public data, no update, state exposure or other release.",
+        "Independent ideal rows at distinct typed and encoded SCB v1.d cSHAKE, SHA3 and SHAKE addresses. Fill and output use the same SHAKE table, and repeated inputs return consistent prefixes.",
+        "Finite classical observer with a fixed call cap and total encoded-input plus requested-output byte budget. No other oracle or side channel."
+      ],
+      "quantitative_bound": {
+        "advantage": "Absolute difference of real and ideal acceptance probabilities over the finite games.",
+        "upper_bound": "min(1, (k*q + k*(k-1)/2) / 2^(8*w))",
+        "parameters": {
+          "k": "c+2 hidden proposals including the seed, initial key and c pass keys",
+          "w": "32 bytes for SCB-256, 64 bytes for SCB-512",
+          "c": "Public CPU passes, 1 through 1000",
+          "q": "Total classical calls across all three interfaces, including repeats",
+          "budget": "Finite cap on the sum of encoded input and requested output bytes"
+        },
+        "witness": {
+          "host_bits": 64,
+          "info_bytes": 0,
+          "m_MiB": 128,
+          "c": 1000,
+          "n": 64,
+          "q": 4294967296,
+          "budget": 281474976710656,
+          "numerator": 4303557732093,
+          "SCB-256": "< 2^-214",
+          "SCB-512": "< 2^-470"
+        }
+      },
+      "type_sha256": "ee889a37bc60db56539f1a4a9eccb08673aa2a664723f0bdd89ae94c5a9ef499",
+      "profiles": {
+        "s256": "SCB-256, 32-byte seed, rate 136",
+        "s512": "SCB-512, 64-byte seed, rate 72"
+      },
+      "metrics": [
+        "seedIdeal",
+        "seedConcrete (extension)"
+      ],
+      "premises": {
+        "ideal": "Independent uniform rows at distinct typed, encoded SCB v1.d cSHAKE, SHA3 and SHAKE addresses. Private assignments persist for public queries. Repeated inputs return consistent prefixes, with one SHAKE table for fill and output.",
+        "bridge": "Open additional premise for a concrete extension only. Bound the total change in distinguishing advantage across both games when jointly replacing the ideal interfaces with their concrete counterparts. SCB-05 itself uses only the ideal model."
+      },
+      "operational": [
+        "One uniform secret seed independent of observer coins and oracle tapes. One successful fresh generation versus an independent uniform output of equal length.",
+        "Fix the public profile, personalization, 1–1000 passes, 1–128 MiB and positive output length. Personalization bits and output bytes must fit the host."
+      ],
+      "exclusions": [
+        "Low-entropy or reused seeds, additional releases, updates, state exposure, other oracles, quantum access, side channels, memory hardness and entropy creation."
+      ],
+      "resources": "Cap classical calls q jointly across all three interfaces and separately cap total encoded input plus requested output bytes. Count repeats. SHA3 replies cannot exceed the digest width.",
+      "status": {
+        "ideal": "ideal",
+        "bridge": "open"
+      }
+    },
+    "RCS-05": {
+      "declaration": "QRCS.RCS.freshSecurity",
+      "measured_commit": "b56c820e4a8c84c2cba2cee721aadfc2641b357c",
+      "run_id": 52910716834,
+      "job_id": 163807244488,
+      "artifact_id": 18306384754,
+      "artifact_sha256": "1665dfcc8ec74a8cdd58d031e25556f1dd97835ec11f3b051b6fde0f27fe1214",
+      "assumptions": [
+        "D bounds joint replacement of the derived round-key material and MAC key under one uniform master key.",
+        "P bounds replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation.",
+        "F bounds replacement of fresh-context full-tag KMAC by a consistent uniform tag function.",
+        "The three bounds apply to the respective simulations including their resource overhead in the shared Keccak environment."
+      ],
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy is absolute excess correct-guess probability over one half.",
+        "U": "D + P + sigma*(sigma-1)/2^257",
+        "J": "D + F + v/2^t",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "authenticated_encryption": "min(1/2,U+J)",
+        "tag_bits": {
+          "RCS-256/14": 256,
+          "RCS-256/22": 256,
+          "RCS-512/21": 512,
+          "RCS-512/30": 512
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + L*byte",
+        "symbols": {
+          "D": "joint derivation gap",
+          "P": "block permutation gap",
+          "F": "fresh full-tag KMAC replacement gap",
+          "sigma": "maximum encryption blocks",
+          "h": "issuance budget",
+          "v": "verification budget",
+          "L": "total encoded input byte budget",
+          "T": "charged strategy work, including interface steps",
+          "t": "profile tag bits"
+        }
+      },
+      "type_sha256": "d93c6b7bcc9c52ab0cfc300371c09c2579505df15747094b60108e920e2bbcc7",
+      "profiles": {
+        "r14": "RCS-256/14",
+        "r22": "RCS-256/22",
+        "r21": "RCS-512/21",
+        "r30": "RCS-512/30"
+      },
+      "metrics": [
+        "privacy",
+        "auth fresh",
+        "ae"
+      ],
+      "premises": {
+        "derive": "Bound joint replacement of the round-key schedule and MAC key from one uniform master by independent uniform material of the specified widths.",
+        "permutation": "Bound replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation on the distinct encrypted counters.",
+        "fresh": "Bound replacement of one-shot full-tag KMAC by a consistent uniform function on complete admitted transcripts."
+      },
+      "operational": [
+        "One classical key, fixed profile and customization, independent uniform tape and one fair bit for equal-shape alternatives. Exclusive contexts, valid buffers, full tags, distinct encryption starts and disjoint consumed counter ranges.",
+        "Fixed public AAD and payload widths per nonce. One finalized payload per fresh context. Exclude issued transcripts and challenge decryption. Privacy rejects checks. Live verification releases only authenticated plaintext."
+      ],
+      "exclusions": [
+        "Retained contexts, cross-profile use, multiple users, quantum queries, side channels and compiled equivalence."
+      ],
+      "resources": "Cover all simulator tests at their charged costs in one public Keccak environment, including applicable companion keys. Charge setup, local work and interface steps, encrypted blocks, issues, all checks and total framed bytes including repeats. Prices remain symbolic.",
+      "status": {
+        "derive": "open",
+        "permutation": "open",
+        "fresh": "open"
+      }
+    },
+    "RCS-06": {
+      "declaration": "QRCS.RCS.onlineSecurity",
+      "measured_commit": "70766d64b4064a6727af5bac08dd04fdac2278df",
+      "run_id": 52912599659,
+      "job_id": 163813376727,
+      "artifact_id": 18308471224,
+      "artifact_sha256": "a7e57f083b6e5528ab7bfee13a3b2a49ca6e9db7dfd0c9cb4200ea7b879505d6",
+      "assumptions": [
+        "D bounds joint replacement of the derived round-key material and MAC key under one uniform master key.",
+        "P bounds replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation.",
+        "O bounds replacement of the keyed retained-state tag interface by one consistent random full tag per distinct admitted checkpoint history.",
+        "The three bounds apply to the respective simulations including their resource overhead and prefix processing in the shared Keccak environment."
+      ],
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy measures absolute excess correct-guess probability over one half.",
+        "U": "D + P + sigma*(sigma-1)/2^257",
+        "J": "D + O + v/2^t",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "tag_bits": {
+          "RCS-256/14": 256,
+          "RCS-256/22": 256,
+          "RCS-512/21": 512,
+          "RCS-512/30": 512
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + L*byte",
+        "symbols": {
+          "D": "joint derivation gap",
+          "P": "profile block permutation gap",
+          "O": "full-history online replacement gap",
+          "sigma": "encryption blocks, including discarded tails",
+          "h": "successful disclosed checkpoints",
+          "v": "eligible verification attempts",
+          "L": "sum of complete path bytes plus call counts, charged again at each issue and attempt",
+          "T": "local strategy work including interface steps",
+          "t": "full tag bits"
+        }
+      },
+      "type_sha256": "b1a86751a831581c9640906179e1c8ce2885eb6caeaf5259feac6f98cd4c3081",
+      "profiles": {
+        "r14": "RCS-256/14",
+        "r22": "RCS-256/22",
+        "r21": "RCS-512/21",
+        "r30": "RCS-512/30"
+      },
+      "metrics": [
+        "privacy",
+        "auth online"
+      ],
+      "premises": {
+        "derive": "Bound joint replacement of the round-key schedule and MAC key from one uniform master by independent uniform material of the specified widths.",
+        "permutation": "Bound replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation on the distinct encrypted counters.",
+        "online": "Bound replacement of the full checkpoint tags by a consistent uniform function on complete admitted histories. Cover shared prefixes, all checkpoints and attempts, and continued KMAC state after each successful squeeze."
+      },
+      "operational": [
+        "One classical key, fixed profile and customization, independent uniform tape and one fair bit for equal-shape alternatives. Exclusive contexts, valid buffers, full tags, distinct encryption starts and disjoint consumed counter ranges.",
+        "Fixed or independently authenticated schedules per starting nonce. One sender history per start. Enforce authorized prefixes, external replay filtering and caller quarantine. Failure closes the receiver and discards pending plaintext.",
+        "Privacy rejects checks. Integrity stops at the first fresh acceptance."
+      ],
+      "exclusions": [
+        "One-shot substitution for online authentication, live-decryption composition, rollback and post-forgery security, cross-profile use, multiple users, quantum queries, side channels and compiled equivalence."
+      ],
+      "resources": "Cover all simulator tests at their charged costs in one public Keccak environment, including applicable companion keys. Charge setup, local work and interface steps, encrypted blocks, checkpoints, attempts and complete prefix bytes plus each event on every visit. Prices remain symbolic.",
+      "status": {
+        "derive": "open",
+        "permutation": "open",
+        "online": "open"
+      }
+    },
+    "CSX-05": {
+      "declaration": "QRCS.CSX.freshSecurity",
+      "measured_commit": "104c8e939defe1d9c0b5dc891aa45f9d8e3bff1f",
+      "run_id": 53035825644,
+      "job_id": 164223101673,
+      "artifact_id": 18359686136,
+      "artifact_sha256": "f4d2041aa8bbccb10cb7cc21786098dc2ae907a9265e9f122e64f3172d835528",
+      "assumptions": [
+        "D bounds replacing the jointly derived 64-byte stream and MAC keys by independent uniform keys under one uniform master key.",
+        "S_r bounds replacing the selected keyed post-feed-forward stream by one uniform function from 128-bit counters to 128-byte blocks.",
+        "F bounds replacing the one-shot full-tag KMAC interface by one uniform function on the complete bounded transcripts with 512-bit replies.",
+        "Each bound covers the indicated simulator class at its charged cost in the same public Keccak environment for every fixed tape, bit and applicable companion key."
+      ],
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy is the absolute difference of correct guessing probability from one half.",
+        "U": "D + S_r",
+        "J": "D + F + v/2^512",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "authenticated_encryption": "min(1/2,U+J)",
+        "tag_bits": {
+          "CSX-512/20": 512,
+          "CSX-512/40": 512
+        },
+        "stream_term": {
+          "CSX-512/20": "S_20",
+          "CSX-512/40": "S_40"
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + B*byte",
+        "symbols": {
+          "D": "joint stream and MAC key replacement gap",
+          "S_r": "post-feed-forward stream gap for r rounds",
+          "F": "one-shot full-tag KMAC replacement gap",
+          "sigma": "maximum encryption blocks",
+          "h": "issuance budget",
+          "v": "all verification calls including repeats",
+          "B": "total framed input byte budget",
+          "T": "charged strategy work including interface steps"
+        }
+      },
+      "type_sha256": "4267ca6cc72fb8ac23a4a4b58de93ee805c07df0de04e9f07992f3aa7a2e5f9b",
+      "profiles": {
+        "c20": "CSX-512/20",
+        "c40": "CSX-512/40"
+      },
+      "metrics": [
+        "privacy",
+        "auth fresh",
+        "ae"
+      ],
+      "premises": {
+        "derive": "Bound joint replacement of the stream and MAC keys at cSHAKE offsets 0 and 72 under one uniform master by independent uniform 64-byte keys.",
+        "stream": "Bound replacement of the selected round profile's post-feed-forward keyed stream by a uniform function from 128-bit counters to 128-byte blocks.",
+        "fresh": "Bound replacement of one-shot full-tag KMAC by a consistent uniform function on complete admitted transcripts."
+      },
+      "operational": [
+        "One classical key, fixed round profile and effective name, independent uniform tape and one fair bit for equal-shape alternatives. Exclusive contexts, valid buffers, full tags, distinct encryption starts and disjoint consumed counter ranges.",
+        "Fixed public AAD and payload widths per nonce. One nonempty finalized payload per fresh context. Exclude issued transcripts and challenge decryption. Privacy rejects checks. Live verification releases only authenticated plaintext."
+      ],
+      "exclusions": [
+        "Retained contexts, cross-profile use, multiple users, quantum queries, side channels and compiled equivalence."
+      ],
+      "resources": "Cover all simulator tests at their charged costs in one public Keccak environment, including applicable companion keys. Charge setup, local work and interface steps, encrypted blocks, issues, all checks and total framed bytes including repeats. Prices remain symbolic.",
+      "status": {
+        "derive": "open",
+        "stream": "open",
+        "fresh": "open"
+      }
+    },
+    "CSX-06": {
+      "declaration": "QRCS.CSX.onlineSecurity",
+      "measured_commit": "5c13503925b8c0276ecc1c79c678651c3f767c9f",
+      "run_id": 53053453108,
+      "job_id": 164281087213,
+      "artifact_id": 18366018702,
+      "artifact_sha256": "b4d3a59ff848392e822dfde1301a8c7ecade0b65a8f2e21081da27154cacdc0e",
+      "assumptions": [
+        "D bounds replacing the jointly derived 64-byte stream and MAC keys by independent uniform keys under one uniform master key.",
+        "S_r bounds replacing the selected keyed post-feed-forward stream by one uniform function from 128-bit counters to 128-byte blocks.",
+        "O bounds replacement of the full 512-bit online checkpoint tag function on authorized complete histories by a consistent uniform function. Cover every genuine checkpoint, verification attempt and replayed prefix, with KMAC continuation after each successful squeeze.",
+        "Each bound covers the indicated simulator class at its charged cost in the same public Keccak environment for every fixed tape, bit and applicable companion key."
+      ],
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy is the absolute difference of correct hidden-bit guessing probability from one half.",
+        "U": "D + S_r",
+        "J": "D + O + v/2^512",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "tag_bits": {
+          "CSX-512/20": 512,
+          "CSX-512/40": 512
+        },
+        "stream_term": {
+          "CSX-512/20": "S_20",
+          "CSX-512/40": "S_40"
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + B*byte",
+        "symbols": {
+          "D": "joint stream and MAC key replacement gap",
+          "S_r": "post-feed-forward stream gap for r rounds",
+          "O": "full-history online tag replacement gap at the stated budgets",
+          "sigma": "maximum encrypted blocks",
+          "h": "genuine checkpoint replies",
+          "v": "verification attempts including the first fresh success if any",
+          "B": "complete framed prefix bytes plus a unit for each event in each prefix, including repetitions",
+          "T": "local work and interface steps"
+        }
+      },
+      "type_sha256": "c5d781fe05bcb2d193e075a6f90412ce27d0b05dd6238b2b35124b95822ecabb",
+      "profiles": {
+        "c20": "CSX-512/20",
+        "c40": "CSX-512/40"
+      },
+      "metrics": [
+        "privacy",
+        "auth online"
+      ],
+      "premises": {
+        "derive": "Bound joint replacement of the stream and MAC keys at cSHAKE offsets 0 and 72 under one uniform master by independent uniform 64-byte keys.",
+        "stream": "Bound replacement of the selected round profile's post-feed-forward keyed stream by a uniform function from 128-bit counters to 128-byte blocks.",
+        "online": "Bound replacement of the full checkpoint tags by a consistent uniform function on complete admitted histories. Cover shared prefixes, all checkpoints and attempts, and continued KMAC state after each successful squeeze."
+      },
+      "operational": [
+        "One classical key, fixed round profile and effective name, independent uniform tape and one fair bit for equal-shape alternatives. Exclusive contexts, valid buffers, full tags, distinct encryption starts and disjoint consumed counter ranges.",
+        "Fixed or independently authenticated schedules per starting nonce. Nonempty payload chunks. One sender history per start. Enforce authorized prefixes, external replay filtering and caller quarantine. Failure closes the receiver and discards pending plaintext.",
+        "Privacy rejects checks. Integrity stops at the first fresh acceptance."
+      ],
+      "exclusions": [
+        "One-shot substitution for online authentication, live-decryption composition, rollback and post-forgery security, cross-profile use, multiple users, quantum queries, side channels and compiled equivalence."
+      ],
+      "resources": "Cover all simulator tests at their charged costs in one public Keccak environment, including applicable companion keys. Charge setup, local work and interface steps, encrypted blocks, checkpoints, attempts and complete prefix bytes plus each event on every visit. Prices remain symbolic.",
+      "status": {
+        "derive": "open",
+        "stream": "open",
+        "online": "open"
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "campaign": "QSA-LEAN-05",
+  "revision": 1,
+  "standard": "QRCS-LEAN-1.0",
+  "qualification_run": 52838402273,
+  "baseline": "e51ba9966cd3029372781ae7462fd868225b0c87",
+  "source": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "targets": [
+    {
+      "id": "L05-01",
+      "declaration": "QRCS.Quantitative.primitiveSpec",
+      "module": "SharedPrimitives",
+      "type": "(∀ (E : Environment) (a : Address) (m n : ℕ) (h : m ≤ n) (i : Fin m),\n      takeRow E a m i = takeRow E a n (Fin.castLE h i)) ∧\n    (∀ (p : Cipher) (E : Environment) (k : Word (keyBytes p)) (name : Name p)\n      (i : Fin (material p)) (j : Fin (keyBytes p)),\n      i.val < offset p + j.val ∧\n      (splitKeys E p k name).1 i = E (.derive p k name) i.val ∧\n      (splitKeys E p k name).2 j = E (.derive p k name) (offset p + j.val)) ∧\n    (∀ (E : Environment) (k n : Word 32) (info : List UInt8) (i j : Fin 32),\n      i.val < 32 + j.val ∧ (qmacPair E k n info).1 i = E (.joint k n info) i.val ∧\n      (qmacPair E k n info).2 j = E (.joint k n info) (32 + j.val)) ∧\n    (∀ (p : Cipher) (M : Machine p) (s : M.State) (xs ys : List Frame),\n      resume p M s (xs ++ ys) = resume p M (resume p M s xs) ys) ∧\n    (∀ (p : Cipher) (M : Machine p) (s : M.State) (xs : List Frame) (x : Frame),\n      resume p M s (xs ++ [x]) = (M.finish (resume p M s xs) x).2) ∧\n    (∀ (p : Seed) (data : List UInt8) (E : Environment) (i : Fin (seedBytes p)),\n      digest E p data i = E (.sha3 p data) i.val)",
+      "class": "exact",
+      "statement": "Specify common primitive interfaces, coherent XOF prefixes, paired key slices and retained-state continuation."
+    },
+    {
+      "id": "L05-02",
+      "declaration": "QRCS.Quantitative.registered",
+      "module": "AssumptionRegister",
+      "type": "(∀ p : Cipher, material p ≤ offset p ∧\n      (keyBytes p = 32 ∨ keyBytes p = 64)) ∧\n    (∀ p : Cipher,\n      factors (.auth p .fresh) = [.derive p, .tag p .fresh] ∧\n      factors (.auth p .online) = [.derive p, .tag p .online] ∧\n      Factor.tag p .fresh ∉ factors (.auth p .online) ∧\n      Factor.tag p .online ∉ factors (.auth p .fresh) ∧\n      factors (.ae p) = factors (.privacy p) ++ factors (.auth p .fresh) ∧\n      factors (.ae p) = [.derive p, .core p, .derive p, .tag p .fresh]) ∧\n    (∀ p : Seed, factors (.seedIdeal p) = [] ∧\n      factors (.seedConcrete p) = [.seedGame p true, .seedGame p false]) ∧\n    factors .forgery = [.joint] ∧\n    (∀ (r : Prices) (a b : Budget), Within a b → work r a ≤ work r b) ∧\n    (∀ (q v d : ℕ), (qmacCost q v d).calls = q + v ∧\n      (qmacCost q v d).blocks = (q + v) * d) ∧\n    (∀ (r : Prices) (w : Budget) (n : ℕ),\n      work r {w with bytes := w.bytes + n} = work r w + n * r.byteCost)",
+      "class": "exact",
+      "statement": "Separate primitive premises by mode and profile. Account for repeated visits, calls and complete simulator budgets."
+    },
+    {
+      "id": "L05-03",
+      "declaration": "QRCS.Quantitative.quantitative",
+      "module": "QuantitativeBounds",
+      "type": "(∀ (B : Bank) (w : Budget) (e : Factor → ℚ) (fs : List Factor) (x y : ℚ),\n      Bounded B w e → Path B w fs x y → |x - y| ≤ charge e fs) ∧\n    (∀ (B : Bank) (u : Usage) (e : Factor → ℚ) (m : Metric) (x y z : ℚ),\n      Bounded B u.limit e → Path B u.limit (factors m) x y →\n      |y - z| ≤ remainder u m → |x - z| ≤ cap m →\n      |x - z| ≤ ceiling u e m) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Seed) (x y a b : ℚ),\n      |x - a| ≤ e (.seedGame p true) → |y - b| ≤ e (.seedGame p false) →\n      |a - b| ≤ seedLoss u p → |x - y| ≤ 1 →\n      |x - y| ≤ ceiling u e (.seedConcrete p)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher) (x y z : ℚ),\n      x ≤ ceiling u e (.privacy p) → y ≤ ceiling u e (.auth p .fresh) →\n      z ≤ x + y → z ≤ 1 / 2 → z ≤ ceiling u e (.ae p)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher),\n      total u e (.ae p) = total u e (.privacy p) + total u e (.auth p .fresh)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (m : Metric) (x : ℚ) (k : ℕ),\n      x ≤ ceiling u e m → total u e m * 2 ^ k ≤ 1 → x ≤ 1 / 2 ^ k) ∧\n    (∀ (u : Usage) (e : Factor → ℚ),\n      total u e .forgery = e .joint + (u.limit.checks : ℚ) * u.degree / 2 ^ 256) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher) (m : Mode),\n      total u e (.auth p m) =\n        e (.derive p) + e (.tag p m) + (u.limit.checks : ℚ) / 2 ^ (8 * keyBytes p)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher),\n      total u e (.privacy p) = e (.derive p) + e (.core p) + switching p u.limit.blocks)",
+      "class": "conditional",
+      "statement": "Bound covered comparison paths and transfer ideal losses. Preserve two SCB comparisons and both fresh AE derivation charges. Verify dyadic thresholds at fixed budgets."
+    },
+    {
+      "id": "L05-04",
+      "declaration": "QRCS.Quantitative.witnesses",
+      "module": "ScopeWitnesses",
+      "type": "(∀ (I : Instances) (v : (f : Factor) → Interface f),\n      ∃ B : Bank, B.instanceData = I ∧ Bounded B sampleBudget (fun _ => 1 / 8) ∧\n        Path B sampleBudget [.joint] 1 1) ∧\n    (∀ (p : Cipher),\n      factors (.auth p .online) ≠ factors (.auth p .fresh) ∧\n      (8 * keyBytes p = 256 ∨ 8 * keyBytes p = 512)) ∧\n    (∀ (p : Seed), (seedBytes p, rate p) = (32, 136) ∨\n      (seedBytes p, rate p) = (64, 72)) ∧\n    (∀ u : Usage, u.limit.checks = 0 →\n      total u (fun _ => 1 / 8) .forgery = 1 / 8) ∧\n    (∀ (u : Usage) (p : Seed), u.passes = 1 → u.limit.calls = 1 →\n      seedLoss u p = 6 / 2 ^ (8 * seedBytes p)) ∧\n    (∀ x : ℚ, x ≤ 1 / 8 + 1 / 16 + 1 / 16 → x ≤ 1 / 2 ^ (2 : ℕ))",
+      "class": "exact",
+      "statement": "Exhibit eligible tests and boundary arithmetic for the formal accounting model."
+    }
+  ],
+  "modules": [
+    "SharedPrimitives",
+    "AssumptionRegister",
+    "QuantitativeBounds",
+    "ScopeWitnesses",
+    "Verify"
+  ],
+  "imports": [
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "files": {
+    ".github/workflows/assurance-qsa-lean-05.yml": "5ed581808ef6c0327109590795ced49e57b26635e9d843a3314cfa2d78493f3e",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/AssumptionRegister.lean": "efaa8a9cfc0777c80d36c2c71d36857028cd250edd0efc31925cf538a74e52ee",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/QuantitativeBounds.lean": "4f831dfc2d32854fe24a8f37f17d1205d5d98de55b5ad12c07fbe608adfbc556",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/ScopeWitnesses.lean": "e002272d4dd94a6e9d039d1ed5c41afd4865d9ac8f120f77a565d9711f0ff6ed",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/SharedPrimitives.lean": "61ff19d1369d5bd216448da35056fd63d24020aac50db525dceec8f44245bae8",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/Verify.lean": "36278b728e2f3cb8d337eca4e552794092239fe3ef24edd0a31a029886c41c60",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/run.py": "e08578b90099821b7bdb6ad166f01a227d4abb0f5bb767243f2552890366dc0b"
+  },
+  "retained_inputs": {
+    "Assurance/Common/Toolchain/Lean4/qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+    "Assurance/Common/Toolchain/Lean4/Results/qualification-review.json": "02f604142e3f4cb23a80e094ad2aa3bd4a5e96c040c129996ad4ad10ac2271b6",
+    "Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md": "88dedbca6af32eebca6d0916ebee5530a098733046dbdca7133e4e770849fbc0",
+    "Assurance/Common/Toolchain/Lean4/objectives.json": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
+    "Assurance/Components/QMAC/Design/Lean4/claims.json": "fcbb946ceb4ee3cd922516c6912d7f64a52a0f4a91ab78f8f240b55f0eb24f5a",
+    "Assurance/Components/QMAC/Design/Lean4/Authentication/Results/evidence-review.json": "84a1811c0342a904b17548865f38aeabff0814f81fddb997fdb5ecb91c676228",
+    "Assurance/Components/QMAC/Design/Lean4/Authentication/AuthenticationModel.lean": "ff5baad5b79b1f3aed269248c5dbff39f04df1ddb5920379f2e71eb498925ee0",
+    "Assurance/Components/QMAC/Design/Lean4/Authentication/plan.json": "15dce034df963382c41f390db38a0217491a73e7cb76615d2cc15629e926382c",
+    "Assurance/Components/SCB/Design/Lean4/claims.json": "545b6803c9fc2c59968a33b47e565011cbe79a3cf551bc1ff096ee8426ce5230",
+    "Assurance/Components/SCB/Design/Lean4/Seeded/Results/evidence-review.json": "fafdef63a43758523919c9a65a83b690c72a8d41821a5cb845482845a16b565d",
+    "Assurance/Components/SCB/Design/Lean4/Seeded/SeededOutput.lean": "6da3619156ca9c2fb20afa327d27e7611de2391e66eba7ae65de0ab09ec08310",
+    "Assurance/Components/SCB/Design/Lean4/Seeded/plan.json": "164eb5bca0404d2473601d278ccfd95dcf2401ac0df81017e27aec19fbd09a8e",
+    "Assurance/Components/RCS/Design/Lean4/claims.json": "481724e4b859ac9722dac55f93fcdb1de61ff6d9410e7ac132733cc2308893c1",
+    "Assurance/Components/RCS/Design/Lean4/Fresh/Results/evidence-review.json": "122ba9af9837a0053f008ac08297e6d6f72673983ec379ffedd9669a6e27cbb7",
+    "Assurance/Components/RCS/Design/Lean4/Fresh/FreshSecurity.lean": "248ea31d14a14e662af4780966fabaf9ebe3e57831c0f152ccfbf4d15ae9f013",
+    "Assurance/Components/RCS/Design/Lean4/Fresh/plan.json": "84247e034049713447fe4abb9505e0a89d8a79527eebfbc7ea35a89d699d3d25",
+    "Assurance/Components/RCS/Design/Lean4/Online/Results/evidence-review.json": "58499bb9c9d7e4ea3b49a45eebc5c30d2d2c0db5cef7b349d635cdeaeb0fc44c",
+    "Assurance/Components/RCS/Design/Lean4/Online/OnlineSecurity.lean": "6e1234f17ec62da7139d8c61a0acf63a1f8d90b4235f7857265ded3f36021a6f",
+    "Assurance/Components/RCS/Design/Lean4/Online/plan.json": "84ff8e2095f89989766c6e0c10c472165fec5ddd737732c14f9668aaf5b6e55d",
+    "Assurance/Components/CSX/Design/Lean4/claims.json": "00edb98a7907f748e141b4d182eb27b4d41100c3302f139f1c55c47b59c8f1ab",
+    "Assurance/Components/CSX/Design/Lean4/Fresh/Results/evidence-review.json": "13795c084c183a064c2c39a1fec112d720c8054f9baa8e22cf6489c2cb1d0e81",
+    "Assurance/Components/CSX/Design/Lean4/Fresh/FreshSecurity.lean": "66f572d6f0bb2cc117e3e81f7e9007e8d24889ad665b1777aeac697ba25dbffe",
+    "Assurance/Components/CSX/Design/Lean4/Fresh/plan.json": "3b9f6d36ed66a6b149b8812241f3e832753b24419e69c388d0f2a1fdcde4ee5c",
+    "Assurance/Components/CSX/Design/Lean4/Online/Results/evidence-review.json": "f5490006adf38a48038c3cc4544774b3097a2dfb7eb0faeeed3d61103515b3a4",
+    "Assurance/Components/CSX/Design/Lean4/Online/OnlineSecurity.lean": "fbe8348a90c8b91f4303f778e052a834c891921589a5fdb357c1d11d8789e4ec",
+    "Assurance/Components/CSX/Design/Lean4/Online/plan.json": "96a92301d1d36fe28fee803fca2ea1d74f67fcc7aeaa5b0b9127f0fe81bc0b94"
+  }
+}
