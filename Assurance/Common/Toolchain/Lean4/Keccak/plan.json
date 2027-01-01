@@ -1,0 +1,153 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-10",
+  "revision": 1,
+  "source": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "baseline": "78258262169b5ec57df633104c37e08b91840139",
+  "qualification_run": 52838402273,
+  "profile": [
+    "SHA3-224",
+    "SHA3-256",
+    "SHA3-384",
+    "SHA3-512",
+    "SHAKE128",
+    "SHAKE256",
+    "QSC SHA3-128",
+    "QSC SHAKE512"
+  ],
+  "source_blobs": {
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "prerequisites": {
+    "SCB-01": 52881981250,
+    "QSA-LEAN-05": 53069440475
+  },
+  "assumptions": {
+    "inputs": "Finite byte messages, low delimited suffixes, positive byte rate at most 200 for arbitrary squeezing. All profile inputs and output lengths are byte aligned. No C pointer semantics.",
+    "permutation": "Keccak-f[1600] with 24 rounds. Lane x + 5y is little endian. Round order theta, rho, pi, chi, iota. The fixed adapter is used only at 24. No variable-round or invertibility theorem.",
+    "model": "FIPS 202 byte instances and the separately named QSC SHA3-128 and SHAKE512 extensions. The padded final block is permuted before reading the first output. Further blocks each use one additional permutation.",
+    "evidence": "Executable examples are supplementary checks. The kernel proofs depend on no example results. The shared quantitative register is pinned for continuity. All primitive security assumptions remain unchanged.",
+    "scope": "No compiled implementation equivalence, arbitrary bitstring input, SP 800-185 framing, side-channel, primitive-security or security-strength claim."
+  },
+  "targets": [
+    {
+      "id": "L10-01",
+      "module": "KeccakLayout",
+      "declaration": "QRCS.Keccak.layout",
+      "class": "exact",
+      "statement": "Prove both 200-byte state round trips and the little-endian lane bit address at every coordinate.",
+      "type": "(∀ a : State, load (store a) = a) ∧\n    (∀ s : QRCS.SCB.Lanes, store (load s) = s) ∧\n    (∀ (s : QRCS.SCB.Lanes) (x y : Fin 5) (z b : Fin 8),\n      (load s x y).getLsbD (8 * z.val + b.val) =\n        (BitVec.ofFin (w"
+    },
+    {
+      "id": "L10-02",
+      "module": "KeccakRound",
+      "declaration": "QRCS.Keccak.routing",
+      "class": "exact",
+      "statement": "Prove offset and round-table bounds, pi routing in both directions, fused lane rotation and round-constant placement.",
+      "type": "offsets.length = 25 ∧ constants.length = 24 ∧\n    (∀ x y : Fin 5, x.val + 5 * y.val < offsets.length ∧ shift x y < 64) ∧\n    (∀ i : Fin 24, i.val < constants.length) ∧\n    (∀ x y : Fin 5, dest (idx (x.val + 3 * y.val)) x = y) ∧\n    (∀ (a : State) (x y : Fin 5), rhoPi a y (dest x y) =\n      (a x y).rotateLeft (shift x y)) ∧\n    (∀ (a : State) (i : Fin 24), iota i.val a 0 0 = a 0 0 ^^^ constants.getD i.val 0 ∧\n      ∀ x y : Fin 5, ¬(x = 0 ∧ y = 0) → iota i.val a x y = a x y)"
+    },
+    {
+      "id": "L10-03",
+      "module": "KeccakPermutation",
+      "declaration": "QRCS.Keccak.permutation",
+      "class": "exact",
+      "statement": "Connect the executable round and every scheduled prefix to the five reference steps and both byte interfaces at 24 rounds.",
+      "type": "(∀ (i : Fin 24) (a : State), roundExec i.val a =\n      iota i.val (chi (piStep (rho (theta a))))) ∧\n    (∀ (a : State) (n : Nat), n ≤ 24 →\n      iterateRounds roundExec a n = iterateRounds roundSpec a n) ∧\n    (∀ s : Lanes, load (fixed 24 s) = iterateRounds roundSpec (load s) 24) ∧\n    (∀ (s : Fin 200 → BitVec 8) (i : Fin 200), (bitState s i).toFin =\n      store (iterateRounds roundSpec (load (fun j => (s j).toFin)) 24) i)"
+    },
+    {
+      "id": "L10-04",
+      "module": "KeccakSqueeze",
+      "declaration": "QRCS.Keccak.squeezing",
+      "class": "exact",
+      "statement": "Prove arbitrary output length, consistent prefixes, first-block order and transitions between blocks.",
+      "type": "∀ (f : Lanes → Lanes) (r : Nat) (s : Lanes), 0 < r → r ≤ 200 →\n      (∀ n : Nat, (squeeze f r s n).length = n) ∧\n      (∀ m n : Nat, m ≤ n → (squeeze f r s n).take m = squeeze f r s m) ∧\n      (∀ n : Nat, n ≤ r → squeeze f r s n = (List.ofFn s).take n) ∧\n      (∀ n : Nat, squeeze f r s (r + n) =\n        (List.ofFn s).take r ++ squeeze f r (f s) n)"
+    },
+    {
+      "id": "L10-05",
+      "module": "KeccakAbsorb",
+      "declaration": "QRCS.Keccak.absorption",
+      "class": "exact",
+      "statement": "Show that arbitrary partitions finalize to the padded transcript with empty pending bytes and the specified output.",
+      "type": "∀ (K : QRCS.SCB.Keccak) (r : Nat) (d : Octet) (x : Bytes) (parts : List Bytes)\n      (n : Nat), 0 < r → d.val < 128 → parts.flatten = x →\n      parts.foldl (feed K r) fresh = feed K r fresh x ∧\n      finalizeBytes K r d (parts.foldl (feed K r) fresh) = feed K r fresh (finish r d x) ∧\n      (finalizeBytes K r d (parts.foldl (feed K r) fresh)).pending = [] ∧\n      squeeze (K 24) r (finalizeBytes K r d (parts.foldl (feed K r) fresh)).lanes n =\n        sponge K r d x n ∧\n      (finish r d x).length = (x.length / r + 1) * r ∧\n      (finish r d x).length % r = 0 ∧\n      (n ≤ r → sponge K r d x n = firstBytes K r n (finish r d x))"
+    },
+    {
+      "id": "L10-06",
+      "module": "KeccakAbsorb",
+      "declaration": "QRCS.Keccak.delimiters",
+      "class": "exact",
+      "statement": "Distinguish the SHA3 and SHAKE padded inputs, including single-byte and block-aligned endings.",
+      "type": "∀ (r : Nat) (x : Bytes), 0 < r →\n      (0x06 : Octet).val < 128 ∧ (0x1f : Octet).val < 128 ∧\n      finish r 0x06 x ≠ finish r 0x1f x ∧\n      (x.length % r + 1 = r →\n        finish r 0x06 x = x ++ [0x86] ∧ finish r 0x1f x = x ++ [0x9f]) ∧\n      (x.length % r + 1 < r →\n        finish r 0x06 x = x ++ ([0x06] ++ List.replicate (r - x.length % r - 2) 0 ++ [0x80]) ∧\n        finish r 0x1f x = x ++ ([0x1f] ++ List.replicate (r - x.length % r - 2) 0 ++ [0x80])) ∧\n      (x.length % r = 0 →\n        (finish r 0x06 x).length = x.length + r ∧\n        (finish r 0x1f x).length = x.length + r)"
+    },
+    {
+      "id": "L10-07",
+      "module": "KeccakModes",
+      "declaration": "QRCS.Keccak.profiles",
+      "class": "exact",
+      "statement": "Bind all rate and digest sizes, verify legal rates and the SHA3 capacity relation.",
+      "type": "(hashRate .sha224, digestBytes .sha224) = (144, 28) ∧\n    (hashRate .sha256, digestBytes .sha256) = (136, 32) ∧\n    (hashRate .sha384, digestBytes .sha384) = (104, 48) ∧\n    (hashRate .sha512, digestBytes .sha512) = (72, 64) ∧\n    (hashRate .qsc128, digestBytes .qsc128) = (168, 16) ∧\n    xofRate .shake128 = 168 ∧ xofRate .shake256 = 136 ∧ xofRate .qsc512 = 72 ∧\n    (∀ p : HashMode, 0 < digestBytes p ∧ digestBytes p ≤ hashRate p ∧\n      hashRate p + 2 * digestBytes p = 200) ∧\n    (∀ p : XofMode, 0 < xofRate p ∧ xofRate p < 200)"
+    },
+    {
+      "id": "L10-08",
+      "module": "KeccakModes",
+      "declaration": "QRCS.Keccak.hashes",
+      "class": "exact",
+      "statement": "Prove SHA3 output length, agreement with the first-block interface and partitioned finalization for all five profiles.",
+      "type": "∀ (p : HashMode) (x : Bytes) (parts : List Bytes), parts.flatten = x →\n      (sha3 p x).length = digestBytes p ∧\n      sha3 p x = firstBytes fixed (hashRate p) (digestBytes p) (finish (hashRate p) 0x06 x) ∧\n      sha3 p x = (List.ofFn (finalizeBytes fixed (hashRate p) 0x06\n        (parts.foldl (feed fixed (hashRate p)) fresh)).lanes).take (digestBytes p)"
+    },
+    {
+      "id": "L10-09",
+      "module": "KeccakModes",
+      "declaration": "QRCS.Keccak.xofs",
+      "class": "exact",
+      "statement": "Prove length, prefix consistency and partitioned finalization for every byte request under all three SHAKE profiles.",
+      "type": "∀ (p : XofMode) (x : Bytes) (m n : Nat),\n      (shake p x n).length = n ∧\n      (m ≤ n → (shake p x n).take m = shake p x m) ∧\n      (n ≤ xofRate p → shake p x n =\n        firstBytes fixed (xofRate p) n (finish (xofRate p) 0x1f x)) ∧\n      (∀ parts : List Bytes, parts.flatten = x →\n        shake p x n = squeeze keccakF (xofRate p)\n          (finalizeBytes fixed (xofRate p) 0x1f\n            (parts.foldl (feed fixed (xofRate p)) fresh)).lanes n)"
+    }
+  ],
+  "dependencies": [
+    "Octet",
+    "SpongePad",
+    "SpongeCore"
+  ],
+  "modules": [
+    "Octet",
+    "SpongePad",
+    "SpongeCore",
+    "KeccakLayout",
+    "KeccakRound",
+    "KeccakPermutation",
+    "KeccakSqueeze",
+    "KeccakAbsorb",
+    "KeccakModes",
+    "Examples",
+    "Verify"
+  ],
+  "imports": [],
+  "files": {
+    ".github/workflows/assurance-qsa-lean-10.yml": "9fc22967589a0b21755c1eb8f1a2c29582e9a221e708608172af175725babe0b",
+    "Assurance/Common/Toolchain/Lean4/Keccak/run.py": "f291ce40bd51de0c13065c109d7eb4d76739e9e8e83d9e084c04fc1e67d6459b",
+    "Assurance/Common/Toolchain/Lean4/Keccak/witness.py": "d26e6d7abdb615595c0479fb207c3c40473a76f641f478e605d9abbef32a64ce",
+    "Assurance/Common/Toolchain/Lean4/Keccak/Examples.lean": "8cd8b5bf3e96abdda2cdf1e0744a00c488012473e20ef828f3786a4b5e37b0b6",
+    "Assurance/Common/Toolchain/Lean4/Keccak/KeccakAbsorb.lean": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b",
+    "Assurance/Common/Toolchain/Lean4/Keccak/KeccakLayout.lean": "9f50bdf34ecb8a16d8ee4465c113be3fd6cac6e16b8154c6343df923ba165d0e",
+    "Assurance/Common/Toolchain/Lean4/Keccak/KeccakModes.lean": "dc0e92f3e5ab556b3d000a6c84cabae92008ca7ca53bc6941502c67ebc1cadc7",
+    "Assurance/Common/Toolchain/Lean4/Keccak/KeccakPermutation.lean": "f65d29955ebde5524e7a4f71496dd0a71c558e2414df37121df8c65131a1fbd5",
+    "Assurance/Common/Toolchain/Lean4/Keccak/KeccakRound.lean": "efbc39dd220f595a77645c6a4075925a6288622a4d8af33b45e5b78707fa82e6",
+    "Assurance/Common/Toolchain/Lean4/Keccak/KeccakSqueeze.lean": "1ee40a5922376cd3c46c65a926d569c3c9f64ebe545df47fddc89272d18b194f",
+    "Assurance/Common/Toolchain/Lean4/Keccak/Verify.lean": "2d084f12be72a294efd4f8b0d1e9626e6966579d5734ea93f4c38b2dfbd72bcf",
+    "Assurance/Components/SCB/Design/Lean4/State/Octet.lean": "a7873f94da924e72afc79d4ed3dcfd0340267fbbf1cd208d7dbd9b7f5dc8a4e0",
+    "Assurance/Components/SCB/Design/Lean4/State/SpongePad.lean": "58133db5ade2cdacc593d2752eda95196306bf19ea79c1f5123b214e5767ffa2",
+    "Assurance/Components/SCB/Design/Lean4/State/SpongeCore.lean": "f4609430c7431d2891f772a6550094a16bcad4e5aa5a63eae2ce9ff67334ca5a"
+  },
+  "retained_inputs": {
+    "Assurance/Common/Toolchain/Lean4/qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+    "Assurance/Common/Toolchain/Lean4/Results/qualification-review.json": "02f604142e3f4cb23a80e094ad2aa3bd4a5e96c040c129996ad4ad10ac2271b6",
+    "Assurance/Common/Toolchain/Lean4/objectives.json": "3edbfd4ace076dfbf402995621bdaaec4452b2bf6cb6d34dfc2e6bc0ac8b28d2",
+    "Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md": "88dedbca6af32eebca6d0916ebee5530a098733046dbdca7133e4e770849fbc0",
+    "Assurance/Components/SCB/Design/Lean4/State/plan.json": "763b3a948919b4055a3f494d853c6f1bc9cd2c7658ee24c8386a7aa1768bfef7",
+    "Assurance/Components/SCB/Design/Lean4/State/Results/evidence-review.json": "2b87e4120d184127f598841c251878ea4a183a36e38c96e3a510717ec9c60825",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/plan.json": "1ec94f9f3ed8d7a9f08a82b5a453d6a1f323fc1811ac73236d5888a7d30987cb",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/Results/evidence-review.json": "8aa04bbb2c16ee549b0e00880e2f74b22fc7739871673ecc15d31806f38dfba4"
+  }
+}
