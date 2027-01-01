@@ -4,7 +4,9 @@
 
 [Lean 4 assurance](README.md) · [QSC assurance](../README.md) · [Shared functions](Primitives.md) · [Security assumptions](Quantitative.md) · [Integration](Integration.md)
 
-**14 checked statements including integration** · 10 exact and 4 conditional · Lean 4.37.0
+**14 statements through QSA-LEAN-12** · 10 exact and 4 conditional · Lean 4.37.0
+
+The [SCB security report](ScbSecurity.md) covers 12 further statements in QSA-LEAN-14. The proof directory counts them separately.
 
 ## From seed to output
 
@@ -60,11 +62,13 @@ For c passes, let k = c + 2 count the seed, initial key and c pass keys. Let q b
 | Setting | Upper bound on distinguishing advantage |
 |---|---|
 | Ideal functions with a consistent output for each encoded input | min(1, A / N) |
-| A fixed family of functions with both comparison estimates established | min(1, δₛ + δᵤ + A / N) |
+| A fixed family of functions with both comparison estimates established | min(1, Dₛ + Dᵤ + A / N) |
 
-The first comparison, δₛ, covers the change from ideal functions to the fixed family in generation and public replies. The second, δᵤ, covers public replies when the challenge is already uniform. Both estimates must cover the same family and the permitted classical strategies. Repeated SHAKE requests for one encoded key use prefixes of the same stream. Private generation uses 2c + 2 scheduled calls in addition to the public queries.
+The first comparison, Dₛ, covers the change from ideal functions to the fixed family in generation and public replies. The second, Dᵤ, covers public replies when the challenge is already uniform. Both estimates must cover the same family and the permitted classical strategies. Repeated SHAKE requests for one encoded key use prefixes of the same stream. Private generation uses 2c + 2 scheduled calls in addition to the public queries.
 
-**Numerical example.** At up to 2³² public queries across all admitted pass counts, the ideal contribution is below 2⁻²¹⁴ for SCB-256 and below 2⁻⁴⁷⁰ for SCB-512. For SCB-256, assuming each comparison contributes at most 2⁻¹³⁰ yields a total bound of 2⁻¹²⁸. The two estimates for concrete Keccak remain open.
+For observers that use canonical inputs on every branch and meet the work limits, the [shared-function proof](ScbSecurity.md) gives sufficient allowances **Dₛ = ηₛ + δₛ** and **Dᵤ = ηᵤ + δᵤ**. The first bounds the change in acceptance when one random permutation replaces fixed Keccak across all three functions. The second bounds how often a pairing with the ideal function experiment fails to keep the observer’s inputs and replies in agreement. The observer can query the functions even when the challenge is uniform.
+
+**Numerical example.** At up to 2³² public queries across all admitted pass counts, the ideal contribution is below 2⁻²¹⁴ for SCB-256 and below 2⁻⁴⁷⁰ for SCB-512. For SCB-256, assuming each of Dₛ and Dᵤ contributes at most 2⁻¹³⁰ yields a total bound of 2⁻¹²⁸. The four terms needed to justify these two allowances remain open.
 
 This result concerns a uniform seed and one successful output. Password entropy, repeated releases, exposed state, update histories and alternative algorithms’ memory requirements need separate analyses. The exact cost figures describe the specified SCB algorithm.
 

@@ -25,6 +25,8 @@ The [QSA-LEAN-13 proof](KeccakSecurity.md) derives a sufficient allowance Îµ = Î
 
 ## How the shared proof works
 
+In [QSA-LEAN-14](ScbSecurity.md), SCB uses one permutation for cSHAKE, SHA3 and SHAKE. For each challenge, seeded or uniform, the proof needs two estimates. The first bounds the change in acceptance when a random permutation replaces fixed Keccak. The second bounds how often a pairing with the ideal function experiment fails to preserve the same observations. The four terms enter the final bound alongside one copy of the ideal SCB term. The [SCB assumption register](https://github.com/QRCS-CORP/QSC/blob/a323af2cd37147e65c5edb9b07bd934aa48469dc/Assurance/Common/Toolchain/Lean4/ScbSecurity/assumptions.json) records the estimates still needed.
+
 A comparison replaces one operation with an ideal one and measures the change in the probability of the same event. A *gap* is an upper bound on that change. To use several comparisons together, each must cover the strategies and work used by the next step. An implementation equation alone supplies no numerical gap.
 
 | ID | Checked result | Why it matters |
