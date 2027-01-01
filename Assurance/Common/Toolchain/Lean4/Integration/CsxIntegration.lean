@@ -78,11 +78,15 @@ def concrete : Family where
 def startMac (p : Profile) (key : MacKey p) : Mac :=
   ⟨keyed concrete key, []⟩
 
+private theorem init_view (s : QRCS.SCB.Sponge) (h : s.pending = []) :
+    view ⟨fun i => BitVec.ofFin (s.lanes i), []⟩ = s := by
+  exact (congrArg (QRCS.SCB.Sponge.mk s.lanes) h).symm
+
 theorem setup_eq (p : Profile) (key : MacKey p) :
     view (startMac p key) = setup fixed (rate p) (wire (List.ofFn key)) [] := by
-  have hp := (keySetup fixed (rate p) (wire (List.ofFn key)) [] (profile_bounds p).1).2.2.2.2
-  change QRCS.SCB.Sponge.mk (setup fixed (rate p) (wire (List.ofFn key)) []).lanes [] = _
-  exact (congrArg (QRCS.SCB.Sponge.mk (setup fixed (rate p) (wire (List.ofFn key)) []).lanes) hp).symm
+  simp only [startMac, keyed, concrete, rate, show wire [] = [] from rfl]
+  exact init_view (setup fixed 72 (wire (List.ofFn key)) [])
+    (keySetup fixed 72 (wire (List.ofFn key)) [] (by decide)).2.2.2.2
 
 private theorem single (p : Profile) (m : Mac) (b : Byte) :
     view (feed p bitState m [b]) = QRCS.SCB.absorbByte fixed (rate p) (view m) b.toFin := by
@@ -127,14 +131,14 @@ def endState (p : Profile) (s : QRCS.SCB.Sponge) : QRCS.SCB.Sponge :=
   QRCS.SCB.finalizeBytes fixed (rate p) 0x04
     (QRCS.SCB.feed fixed (rate p) s (rightEncode (tagBytes p * 8)))
 
-theorem seal :
+theorem «seal» :
     ∀ (p : Profile) (m : Mac), m.buf.length < rate p →
       view (finish p bitState m).2 = endState p (view m) ∧
       wire (finish p bitState m).1 =
         squeeze keccakF (rate p) (endState p (view m)).lanes (tagBytes p) := by
   intro p m hm
   let a := feed p bitState m (rightBits p)
-  have ha : a.buf.length < rate p := feed_valid _ _ _ _ hm
+  have ha : a.buf.length < rate p := feed_valid p bitState m (rightBits p) hm
   have hv : (view a).pending.length < rate p := by
     change (wire a.buf).length < rate p
     rwa [wire_len]
@@ -157,8 +161,12 @@ private theorem oneShot (p : Profile) (key : MacKey p) (x : Bytes) :
   have hr : xofRate (modeAt (rate p)) = rate p := by cases p <;> rfl
   have hc := (macConcrete (modeAt (rate p)) (wire (List.ofFn key)) (wire x) []
     [wire x] (tagBytes p) (by rw [List.flatten_singleton])).1
-  rw [(seal p _ (feed_valid p bitState _ x hk)).2, progressBytes, setup_eq, hc, hr]
-  rfl
+  have he (r : Nat) (k y : QRCS.SCB.Bytes) (n : Nat) :
+      macEnd fixed r k [] [y] n = QRCS.SCB.finalizeBytes fixed r 0x04
+        (QRCS.SCB.feed fixed r (QRCS.SCB.feed fixed r (setup fixed r k []) y)
+          (rightEncode n)) := rfl
+  rw [(«seal» p _ (feed_valid p bitState (startMac p key) x hk)).2, progressBytes,
+    setup_eq, hc, hr, he, endState]
 
 /-- All finite table entries, and specifically each in-range authenticated
 record location, give the concrete KMAC bytes on the model's own framing. -/
@@ -205,7 +213,7 @@ theorem keySlices :
     rw [List.drop_zero] at h
     exact h
   · have h := stream_window .qsc512 k a [] 72 64 136 (by decide)
-    have hd : (x.drop 72).length ≤ 64 := by rw [List.length_drop, hx]; decide
+    have hd : (x.drop 72).length ≤ 64 := by rw [List.length_drop, hx]
     rw [List.take_of_length_le hd] at h
     exact h
 
@@ -247,7 +255,7 @@ private theorem replay_state (p : Profile) (z : Context) (xs : List Event)
       change view (if finalCall x then (finish p bitState m).2 else m) = _
       cases finalCall x
       · exact hfeed
-      · exact (seal p m hm).1.trans (congrArg (endState p) hfeed)
+      · exact («seal» p m hm).1.trans (congrArg (endState p) hfeed)
     obtain ⟨hc, hb, hs⟩ := ih (replayStep (historySuite p) z x) valid
     exact ⟨hc, hb, hs.trans (congrArg
       (fun u => replayBytes p (stepCursor z.cur x) u xs) bridge)⟩
