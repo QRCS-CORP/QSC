@@ -4,7 +4,9 @@
 
 [Lean 4 assurance](README.md) · [QSC assurance](../README.md) · [Shared functions](Primitives.md) · [Security assumptions](Quantitative.md) · [Integration](Integration.md)
 
-**17 checked statements including integration** · 12 exact and 5 conditional · Lean 4.37.0
+**17 statements through QSA-LEAN-12** · 12 exact and 5 conditional · Lean 4.37.0
+
+The [RCS security report](RcsSecurity.md) covers 18 further statements in QSA-LEAN-15. The proof directory counts them separately.
 
 ## How RCS selects its keys
 
@@ -65,6 +67,8 @@ Privacy measures how much the probability of identifying the encrypted alternati
 **Reading the terms.** D bounds the effect of replacing the jointly derived round and authentication keys with independent uniform values. P covers replacement of the keyed block transform by a random permutation. F covers tags on complete fresh records. O covers the continuing tag operation on full histories, including shared prefixes and earlier checkpoints. Each term bounds the change in an observer’s acceptance probability under the corresponding replacement. The fresh privacy and integrity arguments each require the joint key comparison, giving 2D in their combined bound.
 
 With σ consumed blocks, v verification attempts and t full tag bits, the exact contributions are **S = σ(σ − 1) / 2²⁵⁷** for changing sampling without replacement to independent sampling and **G = v / 2ᵗ** for guessing tags. Repeated attempts count toward v. For retained state, the privacy experiment rejects every check. Its separate forgery bound uses O. The one-record estimate F cannot supply O or establish privacy after a successful forgery.
+
+The [shared-function proof](RcsSecurity.md) gives sufficient allowances **D = ηD + δD**, **F = ηF + δF** and **O = ηO + δO**. Each η bounds the change from fixed Keccak to a single sampled permutation in the corresponding experiment. For derivation, δD compares the resulting output with one uniform string before key extraction. For authentication, δF and δO bound the probability that a reply disagrees with the corresponding ideal table along the observed path under a valid pairing. P remains a separate requirement for the keyed RCS block permutation. All seven numerical estimates remain open.
 
 **Numerical example.** At most 2³² encryption blocks and 2³² attempts give S below 2⁻¹⁹³ and G at most 2⁻²²⁴ for a 256-bit tag or 2⁻⁴⁸⁰ for a 512-bit tag. If each applicable primitive term is at most 2⁻¹³² for this workload, each displayed bound is at most 2⁻¹²⁸. These assumed primitive estimates remain open.
 

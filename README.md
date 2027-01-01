@@ -23,7 +23,7 @@ QSC combines inspectable implementations and detailed technical specifications w
 
 **[QSC Cryptographic Assurance and Verification Evidence](Assurance-Reports/README.md)**
 
-The [component reports](Assurance-Reports/README.md#component-reports) explain what QRCS verified on each implementation, which builds were evaluated and what the caller must do. The [Lean 4 reports](Assurance-Reports/Lean4/README.md) explain 108 mathematical statements about QMAC, SCB, RCS, CSX and their shared functions. Each report links to the records behind its conclusions.
+The [component reports](Assurance-Reports/README.md#component-reports) explain what QRCS verified on each implementation, which builds were evaluated and what the caller must do. The [Lean 4 reports](Assurance-Reports/Lean4/README.md) explain 126 mathematical statements about QMAC, SCB, RCS, CSX and their shared functions. Each report links to the records behind its conclusions.
 
 **34 indexed component subjects · 1,247 stable test identifiers · 291 recorded design and implementation claims**
 
@@ -89,7 +89,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 | **Hardware-Key Integration** | Optional PKCS#11/HSM, NCrypt/TPM, TPM2-TSS, Arm PSA/TF-M, ATECC608, SE050 and Apple/Android keystore providers; protected signing bridges for TLS/X.509 |
 | **External Entropy** | Opt-in ETR true-random callback interface with SHAKE-512 conditioning |
 | **Coding Discipline** | MISRA-adjacent QRCS secure C coding discipline, documented interfaces and explicit resource handling |
-| **Cryptographic Assurance** | [Implementation reports](Assurance-Reports/README.md) cover 34 subjects, 1,247 test identifiers and 291 registered claims. [Lean 4 proofs](Assurance-Reports/Lean4/README.md) cover 108 mathematical statements. |
+| **Cryptographic Assurance** | [Implementation reports](Assurance-Reports/README.md) cover 34 subjects, 1,247 test identifiers and 291 registered claims. [Lean 4 proofs](Assurance-Reports/Lean4/README.md) cover 126 mathematical statements. |
 | **Platforms** | Windows (MSVC), Linux (GCC), macOS (Clang) |
 | **Language Interop** | Public native C interface; commercially licensed C SDK, C ABI, C++, C#, Rust, Python, Go, Java, and OpenSSL integration wrappers (see [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)) |
 | **Self-Contained** | Software cryptographic core requires no external cryptographic runtime; optional selected hardware adapters may need vendor/platform middleware |
@@ -254,12 +254,12 @@ The [implementation](Assurance-Reports/Reviews/ImplementationReview.md), [covera
 
 ### Lean 4 Design Proofs
 
-[Proof reports](Assurance-Reports/Lean4/README.md) · [All 108 declarations and verification records](Assurance-Reports/Lean4/Evidence.md) · [Security assumptions](Assurance-Reports/Lean4/Quantitative.md)
+[Proof reports](Assurance-Reports/Lean4/README.md) · [All 126 declarations and verification records](Assurance-Reports/Lean4/Evidence.md) · [Security assumptions](Assurance-Reports/Lean4/Quantitative.md)
 
-QRCS verified **108 statements** in Lean 4 about the mathematical models of QMAC, SCB, RCS, CSX and their shared functions. The models follow [QSC revision 58fcb80](https://github.com/QRCS-CORP/QSC/tree/58fcb80c538a777565c114372eb74ced3dc500fe). Separate [implementation assessments](Assurance-Reports/README.md#component-reports) examine the C code and selected compiled paths.
+QRCS verified **126 statements** in Lean 4 about the mathematical models of QMAC, SCB, RCS, CSX and their shared functions. The models follow [QSC revision 58fcb80](https://github.com/QRCS-CORP/QSC/tree/58fcb80c538a777565c114372eb74ced3dc500fe). Separate [implementation assessments](Assurance-Reports/README.md#component-reports) examine the C code and selected compiled paths.
 
-- **86 exact results** hold for every input allowed by the model. For example, a QMAC message produces the same tag whether processed in one call or in chunks.
-- **22 conditional results** establish what follows from stated assumptions and limits on an adversary’s resources. Assigning security-bit ratings would also require evidence for the [underlying assumptions](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json).
+- **99 exact results** hold for every input allowed by the model. For example, a QMAC message produces the same tag whether processed in one call or in chunks.
+- **27 conditional results** establish what follows from stated assumptions and limits on an adversary’s resources. Assigning security-bit ratings would also require evidence for the [underlying assumptions](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json).
 
 | Construction and proofs | Verified behavior | Conditional security result |
 |---|---|---|
@@ -272,11 +272,13 @@ QRCS verified **108 statements** in Lean 4 about the mathematical models of QMAC
 
 **SCB seeded output.** The [SCB security proof](Assurance-Reports/Lean4/ScbSecurity.md) uses one Keccak permutation for cSHAKE, SHA3 and SHAKE. Even when the challenge is random, the observer can still request public replies. The proof accounts for the change in those replies on both sides of the comparison. Numerical estimates remain open.
 
+**RCS key derivation and authentication.** The [RCS security proof](Assurance-Reports/Lean4/RcsSecurity.md) accounts for cSHAKE and KMAC using the same Keccak permutation. Each authentication estimate must match the context policy. A context that continues after a tag needs an estimate for the entire checkpoint history.
+
 **RCS and CSX record handling.** With a new context for each record, the proofs cover authenticated encryption with decryption of permitted requests. When state carries across records, the proofs bound the probability of accepting a forgery. A separate privacy bound for retained state assumes that every verification request is rejected.
 
 Both models require callers to use disjoint counter ranges, prevent replays and withhold plaintext until the full tag verifies. If verification fails, the caller discards the pending plaintext.
 
-**Shared functions.** The [Keccak, SHA-3 and SHAKE proofs](Assurance-Reports/Lean4/Primitives.md#keccak-and-the-sponge) and [cSHAKE and KMAC proofs](Assurance-Reports/Lean4/Primitives.md#customization-and-authentication) define the common byte operations. The 108 statements include [17 integration results](Assurance-Reports/Lean4/Integration.md) that connect each construction to the functions it uses. These cover, for example, which cSHAKE bytes supply each key and how RCS and CSX preserve the KMAC state between records.
+**Shared functions.** The [Keccak, SHA-3 and SHAKE proofs](Assurance-Reports/Lean4/Primitives.md#keccak-and-the-sponge) and [cSHAKE and KMAC proofs](Assurance-Reports/Lean4/Primitives.md#customization-and-authentication) define the common byte operations. The 126 statements include [17 integration results](Assurance-Reports/Lean4/Integration.md) that connect each construction to the functions it uses. These cover, for example, which cSHAKE bytes supply each key and how RCS and CSX preserve the KMAC state between records.
 
 [Proof standard](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md) · [Quantitative framework](Assurance-Reports/Lean4/Quantitative.md) · [Integration evidence (JSON)](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/Results/evidence-review.json) · [Integration run](https://github.com/QRCS-CORP/QSC/actions/runs/53202077306)
 

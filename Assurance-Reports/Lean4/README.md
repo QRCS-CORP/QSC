@@ -2,7 +2,7 @@
 
 [QSC assurance](../README.md) · [Find a theorem](Evidence.md) · [Proof rules](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md)
 
-QRCS used Lean 4 to check **108 statements** about four cryptographic constructions and the functions they share. The proofs establish how the designs process data and what security guarantees follow under specified conditions. They also identify the decisions an application must make, from allocating a unique nonce to withholding plaintext until a tag verifies.
+QRCS used Lean 4 to check **126 statements** about four cryptographic constructions and the functions they share. The proofs establish how the designs process data and what security guarantees follow under specified conditions. They also identify the decisions an application must make, from allocating a unique nonce to withholding plaintext until a tag verifies.
 
 ## Choose a construction
 
@@ -15,7 +15,7 @@ QRCS used Lean 4 to check **108 statements** about four cryptographic constructi
 
 **Two kinds of proof.** An *exact* result establishes an equality, invariant or mathematical bound throughout the stated domain. A *conditional* result proves that a conclusion follows if its premises hold. For example, Lean checked which bytes supply the QMAC keys. A forgery estimate also needs a bound on how well those bytes approximate the ideal distribution. The [QMAC derivation report](KeccakSecurity.md) explains which two estimates can supply this bound. The [security framework](Quantitative.md) explains how these assumptions affect a numerical claim.
 
-## Where the 108 statements come from
+## Where the 126 statements come from
 
 | Published work | Exact | Conditional | Total |
 |---|---:|---:|---:|
@@ -27,7 +27,8 @@ QRCS used Lean 4 to check **108 statements** about four cryptographic constructi
 | [Connections to all four constructions](Integration.md), QSA-LEAN-12 | 17 | 0 | 17 |
 | [Keccak security model and QMAC key derivation](KeccakSecurity.md), QSA-LEAN-13 | 6 | 2 | 8 |
 | [SCB shared-function security](ScbSecurity.md), QSA-LEAN-14 | 10 | 2 | 12 |
-| **Distinct registered statements** | **86** | **22** | **108** |
+| [RCS shared-function security](RcsSecurity.md), QSA-LEAN-15 | 13 | 5 | 18 |
+| **Distinct registered statements** | **99** | **27** | **126** |
 
 Each declaration counts once, even when it covers several profiles. Helper lemmas, illustrative execution cases and toolchain controls have separate records. The [original objective list](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/objectives.json) fixes the initial 22 contracts. The [evidence directory](Evidence.md) gives their checked outcomes and the later results.
 
