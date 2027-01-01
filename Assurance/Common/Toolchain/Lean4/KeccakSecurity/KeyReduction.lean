@@ -155,8 +155,8 @@ private theorem fixedMatch (E : Environment) (u : Inputs I) (s : C → Reader I)
 
 private theorem tableMatch [Finite I] [Finite C] (s : C → Reader I) :
     tableGame (compileReader s) = tableGame s := by
-  letI : Finite Reply := Finite.of_injective replies.symm replies.symm.injective
-  letI : Nonempty Reply := ⟨replies (default, default)⟩
+  let : Finite Reply := Finite.of_injective replies.symm replies.symm.injective
+  let : Nonempty Reply := ⟨replies (default, default)⟩
   have h := sliceLaw (K := Block) (fun (c : C) (T : I → Reply) => observe T (s c) = true)
   unfold tableGame
   rw [← h]

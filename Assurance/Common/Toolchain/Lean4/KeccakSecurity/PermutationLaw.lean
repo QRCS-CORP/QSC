@@ -106,9 +106,9 @@ private def separateImage {A : Type} (x y : A) :
 /-- Every prescribed output has exactly the reciprocal state-space mass. -/
 private theorem uniformImage {A : Type} [Finite A] (x y : A) :
     prob (fun p : Equiv.Perm A => p x = y) = 1 / (Nat.card A : ℚ) := by
-  letI : Nonempty A := ⟨x⟩
-  letI : Nonempty (Equiv.Perm A) := ⟨Equiv.refl A⟩
-  letI : Finite (Equiv.Perm A) :=
+  let : Nonempty A := ⟨x⟩
+  let : Nonempty (Equiv.Perm A) := ⟨Equiv.refl A⟩
+  let : Finite (Equiv.Perm A) :=
     Finite.of_injective (fun p : Equiv.Perm A => fun a => p a) (by
       intro p q h
       exact Equiv.ext (fun a => congrFun h a))
