@@ -31,7 +31,7 @@ jobs:
           ref: 7afd4eb5305c91131136797f3b7b477c651b85cd
           path: vcvio
           persist-credentials: false
-      - name: Check registered propositions (revision 1)
+      - name: Check registered propositions (revision 2)
         working-directory: vcvio
         shell: bash
         run: |

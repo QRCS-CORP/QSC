@@ -151,6 +151,7 @@ theorem materialLaw :
       unfold response
       rw [← pref, List.getD_eq_getElem?_getD, List.getD_getElem?, dite_eq_left ht,
         List.getElem_take]
+      rfl
 
 private def writeKeys (p : Profile) (x : Output p) (k : Keys p) : Output p := by
   classical
@@ -198,8 +199,9 @@ theorem uniformLaw :
       prob (fun z : Output p × Keys p => test z.2) :=
     QRCS.QMAC.Quant.transport (exchange p) (fun z => test z.2)
   rw [product_right (fun z : Output p × Keys p => test (selectKeys p z.1)),
-    product_left (fun z : Output p × Keys p => test z.2), avg_const, avg_const] at h
-  exact h
+    product_left (fun z : Output p × Keys p => test z.2)] at h
+  exact (avg_const (Keys p) (prob (fun x : Output p => test (selectKeys p x)))).symm.trans
+    (h.trans (avg_const (Output p) (prob test)))
 
 end
 end QRCS.RcsSecurity
