@@ -1,0 +1,51 @@
+{
+  "campaign": "QSA-LEAN-13",
+  "revision": 3,
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "measured_commit": "1dcf814a58867075fc1e07bdf76685fecf142c2b",
+  "extends": {
+    "campaign": "QSA-LEAN-05",
+    "row": "QMAC-05",
+    "premise": "joint",
+    "path": "../Quantitative/assumptions.json",
+    "sha256": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05"
+  },
+  "scope": {
+    "scope": "Extension QSA-LEAN-13 to QRCS-LEAN-1.0. Single uniform 32-byte master, finite classical independent reader tape, one QMAC profile, distinct 32-byte issuance nonces under that key, full tags and representable bit lengths. Earlier objectives and evidence stay fixed.",
+    "shared": "The 24-round transition uses one permutation of the full 200-byte state per experiment. Each address uses the same permutation and the same 136-byte-rate sponge with suffix 0x04. The comparison reader sees 64-byte sponge replies, with no separate access to the sampled permutation, inverse or auxiliary correlated oracles.",
+    "eta": "Open. FixedEstimate must cover the change from the concrete Keccak-f definition to one uniform permutation in the hidden-master compiled reader, for the stated eligibility class and costs.",
+    "delta": "Open. SpongeEstimate compares that ideal permutation sponge with a stable random table for arbitrary distinct complete inputs at the stated query and padded-block caps. It is a general unkeyed ideal-model premise.",
+    "loss": "The selected master row in the random-table experiment has the exact law required by QMAC. The conditional joint comparison uses eta + delta only once per interaction.",
+    "resources": "At most q issues, v checks, d framed blocks per message, m padded blocks per derivation. Account for q+v row calls, (q+v)d message steps and (q+v)m padded blocks. Membership must cover all setup, table, byte handling and local simulation work at declared prices.",
+    "limits": "No numerical assumption is supplied. No claim of a security-bit rating, ideality of concrete Keccak, unrestricted public ideal-permutation access, implementation refinement or other construction coverage."
+  },
+  "evidence": "Results/evidence-review.json",
+  "conditional_conclusion": "L13-07 and L13-08",
+  "joint": {
+    "status": "conditional",
+    "bound": "eta + delta",
+    "operation": "one whole interaction",
+    "numerical_value": null
+  },
+  "open": [
+    {
+      "id": "eta",
+      "definition": "FixedEstimate",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "delta",
+      "definition": "SpongeEstimate",
+      "status": "open",
+      "numerical_value": null
+    }
+  ],
+  "exact": {
+    "row_selection_loss": 0,
+    "measure": "probability difference",
+    "result": "L13-04",
+    "domain": "independent uniform table"
+  },
+  "security_bit_rating": null
+}
