@@ -1,0 +1,459 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-11",
+  "revision": 2,
+  "profile": [
+    "cSHAKE128",
+    "cSHAKE256",
+    "KMAC128",
+    "KMAC256",
+    "KMACXOF128",
+    "KMACXOF256",
+    "QSC cSHAKE512",
+    "QSC KMAC512",
+    "QSC KMACXOF512"
+  ],
+  "assumptions": {
+    "reference": "NIST SP 800-185 sections 2.3, 3 and 4. Whole bytes and encoded fields below 2^64 bits. The QSC 512 variants are distinct extensions.",
+    "model": "QSA-LEAN-10 Keccak-f[1600], 24 rounds, 168/136/72-byte rates. cSHAKE empty fields select SHAKE. Otherwise use the 0x04 delimited suffix. KMAC and KMACXOF use the ASCII name KMAC.",
+    "domain": "Representable 32-bit or 64-bit size_t lengths for QSC. Name and customization lengths, KMAC key lengths and fixed tag lengths must fit after multiplication by eight. Valid buffers and initialized state for the corresponding C paths.",
+    "output": "Arbitrary finite message partitions for KMAC. Requested bytes select the cSHAKE and KMACXOF prefix. Fixed KMAC absorbs the requested bit count. Zero request yields no output. Compare outputs under the eager final permutation convention.",
+    "scope": "Functional byte specifications. Excludes direct-state qsc_cshake_update, SIMD refinement, terminal C state, malformed-input behavior, compiled equivalence, primitive security estimates and ratings. Prior assumptions remain unchanged."
+  },
+  "scope": "Functional byte semantics for six standard cSHAKE, KMAC and KMACXOF profiles and three QSC extensions over Keccak-f[1600]. Reused sources as imports only.",
+  "repository": "QRCS-CORP/QSC",
+  "branch": "assurance/qsa-lean-00",
+  "baseline": "99f5ea825926236f35f3be865198b963453d2cf5",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "workflow": ".github/workflows/assurance-qsa-lean-11.yml",
+  "measured_commit": "2e32fa16577051ba5670dca04c9421fd0e315a69",
+  "run_id": 53199627693,
+  "job_id": 164743526538,
+  "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53199627693",
+  "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53199627693/job/164743526538",
+  "attempt": 1,
+  "job_started": "2027-01-01T21:06:02Z",
+  "job_completed": "2027-01-01T21:07:07Z",
+  "date_eastern": "2027-01-01T16:07:07-05:00",
+  "conclusion": "success",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "plan_sha256": "e601f6d7cdffb0af75958e145e67dd520bc9fbb14c9516d5597120ad24867bc2",
+  "artifact": {
+    "id": 18425631314,
+    "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53199627693/artifacts/18425631314",
+    "path": "QSA-LEAN-11_18425631314.zip",
+    "size": 85070,
+    "sha256": "6ac2381d14047bc4c884d709c5df2d2e7f027c746724a116b1c241b6e185e865",
+    "members": 50,
+    "checked_member_sha256": 49
+  },
+  "qualification_run": 52838402273,
+  "reference_sponge_sha256": "d26e6d7abdb615595c0479fb207c3c40473a76f641f478e605d9abbef32a64ce",
+  "earlier_evidence": {
+    "QSA-LEAN-10": 53194990505,
+    "QSA-LEAN-10-reused": 53194625926,
+    "SCB-01": 52881981250
+  },
+  "source_blobs": {
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "shared_controls_executed": 0,
+  "prior_exports_executed": 0,
+  "witnesses": {
+    "file": "witnesses.json",
+    "sha256": "ccc16ce6a6664a7bd639bfc951fb0eb6d786aa21f76a4df23ea5b1d8b0a8b2dc",
+    "total": 16,
+    "nist": 6,
+    "hashlib": 2,
+    "sources": {
+      "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/KMACXOF_samples.pdf": {
+        "x128": 1,
+        "x256": 4
+      },
+      "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/KMAC_samples.pdf": {
+        "k128": 1,
+        "k256": 4
+      },
+      "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/cSHAKE_samples.pdf": {
+        "c128": 1,
+        "c256": 3
+      }
+    }
+  },
+  "targets": [
+    {
+      "id": "L11-01",
+      "module": "SpEncoding",
+      "declaration": "QRCS.SP800185.integerEncoding",
+      "class": "exact",
+      "statement": "Recover left and right integer encodings with positive minimal width for all values below 2^64.",
+      "type": "(∀ n : Nat, n < 2^64 →\n      ∃ (k : Octet) (ds : Bytes), leftEncode n = k :: ds ∧ rightEncode n = ds ++ [k] ∧\n        k.val = ds.length ∧ 1 ≤ k.val ∧ k.val ≤ 8 ∧ readBE ds = n ∧ n < 256^k.val ∧\n        (∀ w : Nat, 0 < w → n < 256^w → k.val ≤ w)) ∧\n    (∀ (n : Nat) (t : Bytes), n < 2^64 →\n      splitLeft (leftEncode n ++ t) = (n, t) ∧ splitRight (t ++ rightEncode n) = (t, n)) ∧\n    (∀ n m : Nat, n < 2^64 → m < 2^64 → rightEncode n = rightEncode m → n = m) ∧\n    leftEncode 0 = [1, 0] ∧ rightEncode 0 = [0, 1] ∧ rightEncode 256 = [1, 0, 2]",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "91824d287341a992bc84325745f6eb90a11bb6f10eb2f5e938e11ebe3bbbb2c7",
+      "disposition": "checked exact",
+      "model": "SpEncoding.lean",
+      "model_sha256": "0edd31589078ab89f612ec5b89d483607e0b01f1379fed05fd099ec28f56bde2"
+    },
+    {
+      "id": "L11-02",
+      "module": "SpEncoding",
+      "declaration": "QRCS.SP800185.stringFraming",
+      "class": "exact",
+      "statement": "Recover encoded byte strings and consecutive name and customization fields in front of any suffix.",
+      "type": "(∀ x t : Bytes, x.length * 8 < 2^64 →\n      splitString (encodeString x ++ t) = (x, t)) ∧\n    (∀ x y a b : Bytes, x.length * 8 < 2^64 → y.length * 8 < 2^64 →\n      encodeString x ++ a = encodeString y ++ b → x = y ∧ a = b) ∧\n    (∀ n s m u a b : Bytes, n.length * 8 < 2^64 → s.length * 8 < 2^64 →\n      m.length * 8 < 2^64 → u.length * 8 < 2^64 →\n      encodeString n ++ encodeString s ++ a = encodeString m ++ encodeString u ++ b →\n      n = m ∧ s = u ∧ a = b)",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "17aa386963c79dd9c01c13f363a40919289b2787429870470b0fd24daa26fd18",
+      "disposition": "checked exact",
+      "model": "SpEncoding.lean",
+      "model_sha256": "0edd31589078ab89f612ec5b89d483607e0b01f1379fed05fd099ec28f56bde2"
+    },
+    {
+      "id": "L11-03",
+      "module": "SpEncoding",
+      "declaration": "QRCS.SP800185.bytePadding",
+      "class": "exact",
+      "statement": "Prove minimal zero alignment, preservation of the rate and data, and independent final padding.",
+      "type": "∀ (r : Nat) (x : Bytes), 0 < r →\n      (bytepad r x).length % r = 0 ∧\n      (leftEncode r ++ x).length ≤ (bytepad r x).length ∧\n      (bytepad r x).length < (leftEncode r ++ x).length + r ∧\n      bytepad r x = (leftEncode r ++ x) ++\n        List.replicate ((bytepad r x).length - (leftEncode r ++ x).length) 0 ∧\n      (bytepad r x = leftEncode r ++ x ↔ (leftEncode r ++ x).length % r = 0) ∧\n      (∀ t : Bytes, (bytepad r x ++ t).take (leftEncode r ++ x).length = leftEncode r ++ x) ∧\n      (∀ (d : Octet) (t : Bytes), finish r d (bytepad r x ++ t) =\n        bytepad r x ++ finish r d t)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "70c9f31baf244b863d3135db0c4b3f7f86439667e24dfb74dc51d3bcb9a6e000",
+      "disposition": "checked exact",
+      "model": "SpEncoding.lean",
+      "model_sha256": "0edd31589078ab89f612ec5b89d483607e0b01f1379fed05fd099ec28f56bde2"
+    },
+    {
+      "id": "L11-04",
+      "module": "SpCshake",
+      "declaration": "QRCS.SP800185.initialization",
+      "class": "exact",
+      "statement": "Prove the exact two-branch cSHAKE absorption transcript and empty pending buffer for any state operation.",
+      "type": "∀ (K : QRCS.SCB.Keccak) (r : Nat) (x name custom : Bytes), 0 < r →\n      (plain name custom = true ↔ name = [] ∧ custom = []) ∧\n      absorbCustom K r name custom = feed K r fresh (header r name custom) ∧\n      (absorbCustom K r name custom).pending = [] ∧\n      beginXof K r x name custom = feed K r fresh (csInput r x name custom) ∧\n      (beginXof K r x name custom).pending = []",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "5b34716ad424d83c25a1c866bf96d8caef8dca200086f96abbc0df9f0c271c36",
+      "disposition": "checked exact",
+      "model": "SpCshake.lean",
+      "model_sha256": "a4ce9073e86029ed3030dbcaf98907b0472b492df4d582ded394f64470e0d772"
+    },
+    {
+      "id": "L11-05",
+      "module": "SpCshake",
+      "declaration": "QRCS.SP800185.specialization",
+      "class": "exact",
+      "statement": "Bind cSHAKE to the concrete SHAKE fallback, the named sponge and the SCB v1.d initialization transcript.",
+      "type": "∀ (p : XofMode) (x name custom : Bytes) (n : Nat),\n      cshake p x [] [] n = shake p x n ∧\n      (plain name custom = false →\n        cshake p x name custom n =\n          sponge fixed (xofRate p) 0x04 (header (xofRate p) name custom ++ x) n) ∧\n      cshake p x scbName custom n =\n        squeeze keccakF (xofRate p)\n          (feed fixed (xofRate p) fresh (initBytes (xofRate p) x custom)).lanes n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "deca1487b5a8fb994c229c1a4aabc746820a1b25066e32d88ae674a7a67f34bb",
+      "disposition": "checked exact",
+      "model": "SpCshake.lean",
+      "model_sha256": "a4ce9073e86029ed3030dbcaf98907b0472b492df4d582ded394f64470e0d772"
+    },
+    {
+      "id": "L11-06",
+      "module": "SpCshake",
+      "declaration": "QRCS.SP800185.csOutput",
+      "class": "exact",
+      "statement": "Prove output length, consistency of all output prefixes and first-block agreement.",
+      "type": "∀ (p : XofMode) (x name custom : Bytes) (m n : Nat),\n      (cshake p x name custom n).length = n ∧\n      (m ≤ n → (cshake p x name custom n).take m = cshake p x name custom m) ∧\n      (n ≤ xofRate p → cshake p x name custom n =\n        firstBytes fixed (xofRate p) n (csInput (xofRate p) x name custom))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "a8653c5fa6cffe47688e629d47746bab19fb6d231a25f221c14e50bdd65c2855",
+      "disposition": "checked exact",
+      "model": "SpCshake.lean",
+      "model_sha256": "a4ce9073e86029ed3030dbcaf98907b0472b492df4d582ded394f64470e0d772"
+    },
+    {
+      "id": "L11-07",
+      "module": "SpKmac",
+      "declaration": "QRCS.SP800185.keySetup",
+      "class": "exact",
+      "statement": "Bind the KMAC name and independent key preamble to the ordered updates and both block boundaries.",
+      "type": "∀ (K : QRCS.SCB.Keccak) (r : Nat) (key custom : Bytes), 0 < r →\n      header r kmacName custom = bytepad r (encodeString [75, 77, 65, 67] ++ encodeString custom) ∧\n      (header r kmacName custom).length % r = 0 ∧\n      (keyBlock r key).length % r = 0 ∧\n      setup K r key custom = feed K r fresh (header r kmacName custom ++ keyBlock r key) ∧\n      (setup K r key custom).pending = []",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "71f7ade645c59e623fc1a23a61516ae83ad4d7bc662bff2146e996d4fe1b4747",
+      "disposition": "checked exact",
+      "model": "SpKmac.lean",
+      "model_sha256": "e44804a2cb8819c5a7d8b40668e8f7b5dd05157f107c0c2b67a64674d01844cc"
+    },
+    {
+      "id": "L11-08",
+      "module": "SpKmac",
+      "declaration": "QRCS.SP800185.macStreaming",
+      "class": "exact",
+      "statement": "Show arbitrary message partitions and the final trailer produce the named cSHAKE state and padded bytes.",
+      "type": "∀ (K : QRCS.SCB.Keccak) (r : Nat) (key x custom : Bytes) (parts : List Bytes)\n      (bits : Nat), 0 < r → parts.flatten = x →\n      macEnd K r key custom parts bits =\n        beginXof K r (macBody r key x bits) kmacName custom ∧\n      macEnd K r key custom parts bits =\n        feed K r fresh (header r kmacName custom ++ finish r 0x04 (macBody r key x bits)) ∧\n      (macEnd K r key custom parts bits).pending = []",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "818b7ae5fbf4e3405a00816cddedcb14bb7dc2500e2cd71a3b3e43980bfca102",
+      "disposition": "checked exact",
+      "model": "SpKmac.lean",
+      "model_sha256": "e44804a2cb8819c5a7d8b40668e8f7b5dd05157f107c0c2b67a64674d01844cc"
+    },
+    {
+      "id": "L11-09",
+      "module": "SpKmac",
+      "declaration": "QRCS.SP800185.macConcrete",
+      "class": "exact",
+      "statement": "Connect both KMAC variants to 24-round Keccak squeezing after incremental finalization.",
+      "type": "∀ (p : XofMode) (key x custom : Bytes) (parts : List Bytes) (n : Nat), parts.flatten = x →\n      kmac p key x custom n =\n        squeeze keccakF (xofRate p) (macEnd fixed (xofRate p) key custom parts (n * 8)).lanes n ∧\n      kmacXof p key x custom n =\n        squeeze keccakF (xofRate p) (macEnd fixed (xofRate p) key custom parts 0).lanes n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "3174764e7c9905c2fbbb3b55f5c9da368bb241486ee1c159888b91f6a905a31b",
+      "disposition": "checked exact",
+      "model": "SpKmac.lean",
+      "model_sha256": "e44804a2cb8819c5a7d8b40668e8f7b5dd05157f107c0c2b67a64674d01844cc"
+    },
+    {
+      "id": "L11-10",
+      "module": "SpKmac",
+      "declaration": "QRCS.SP800185.macOutput",
+      "class": "exact",
+      "statement": "Prove both output lengths, KMACXOF prefix consistency and zero-length results.",
+      "type": "∀ (p : XofMode) (key x custom : Bytes) (m n : Nat),\n      (kmac p key x custom n).length = n ∧\n      (kmacXof p key x custom n).length = n ∧\n      (m ≤ n → (kmacXof p key x custom n).take m = kmacXof p key x custom m) ∧\n      kmac p key x custom 0 = [] ∧ kmacXof p key x custom 0 = []",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "3f33f849b4e5bf95757051c07717961741d64b22462b3f1f711d6bebbc33509f",
+      "disposition": "checked exact",
+      "model": "SpKmac.lean",
+      "model_sha256": "e44804a2cb8819c5a7d8b40668e8f7b5dd05157f107c0c2b67a64674d01844cc"
+    },
+    {
+      "id": "L11-11",
+      "module": "SpFields",
+      "declaration": "QRCS.SP800185.fieldBinding",
+      "class": "exact",
+      "statement": "Show equal padded headers determine both fields and equal key blocks determine the key within the size domain.",
+      "type": "∀ (r : Nat) (a b c d : Bytes), 0 < r →\n      a.length * 8 < 2^64 → b.length * 8 < 2^64 →\n      c.length * 8 < 2^64 → d.length * 8 < 2^64 →\n      (header r a b = header r c d → a = c ∧ b = d) ∧\n      (keyBlock r a = keyBlock r c → a = c)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "72efc5c6c1db2cf646b07d281c9aebce93045e85aeb56a3998f60798d039adfc",
+      "disposition": "checked exact",
+      "model": "SpFields.lean",
+      "model_sha256": "9efeeacbc218d6960b87dc84be107b816dc7ce4554ab730f0210941c86427007"
+    },
+    {
+      "id": "L11-12",
+      "module": "SpFields",
+      "declaration": "QRCS.SP800185.lengthBinding",
+      "class": "exact",
+      "statement": "Recover the fixed-output message and count and distinguish positive fixed requests from XOF input bodies.",
+      "type": "∀ (r : Nat) (key x y : Bytes) (n m : Nat), n * 8 < 2^64 → m * 8 < 2^64 →\n      splitRight (macBody r key x (n * 8)) = (keyBlock r key ++ x, n * 8) ∧\n      (macBody r key x (n * 8) = macBody r key y (m * 8) ↔ x = y ∧ n = m) ∧\n      (0 < n → macBody r key x (n * 8) ≠ macBody r key y 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "221ff35644b38dd8208188edd5a704965440f1b6599c5a7606a3b4f0b269fba0",
+      "disposition": "checked exact",
+      "model": "SpFields.lean",
+      "model_sha256": "9efeeacbc218d6960b87dc84be107b816dc7ce4554ab730f0210941c86427007"
+    },
+    {
+      "id": "L11-13",
+      "module": "SpFields",
+      "declaration": "QRCS.SP800185.hostBounds",
+      "class": "exact",
+      "statement": "Prove the 32-bit and 64-bit byte-count guards and the respective right-encoding buffer bounds.",
+      "type": "∀ (w : Host) (n : Nat),\n      (n ≤ limit w / 8 ↔ n * 8 ≤ limit w) ∧\n      (limit w / 8 + 1) * 8 > limit w ∧\n      (n ≤ limit w / 8 → n * 8 < 2^64 ∧\n        2 ≤ (rightEncode (n * 8)).length ∧\n        (rightEncode (n * 8)).length ≤ (match w with | .w32 => 5 | .w64 => 9))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "3693a7cd5a031332c54003b66c5e9f357da7a5096e5c1c2d437e35c010a8eccf",
+      "disposition": "checked exact",
+      "model": "SpFields.lean",
+      "model_sha256": "9efeeacbc218d6960b87dc84be107b816dc7ce4554ab730f0210941c86427007"
+    },
+    {
+      "id": "L11-14",
+      "module": "SpFields",
+      "declaration": "QRCS.SP800185.trailerSplit",
+      "class": "exact",
+      "statement": "Prove trailer placement, exact-fill and cross-block arithmetic for all legal buffer positions.",
+      "type": "∀ (p : XofMode) (pos bits : Nat), pos < xofRate p → bits < 2^64 →\n      let t := rightEncode bits\n      let r := xofRate p\n      t.length ≤ 9 ∧\n      t.take (r - pos) ++ t.drop (r - pos) = t ∧\n      (pos + t.length < r →\n        t.drop (r - pos) = [] ∧ (pos + t.length) % r = pos + t.length) ∧\n      (r ≤ pos + t.length →\n        (t.take (r - pos)).length = r - pos ∧\n        (t.drop (r - pos)).length < r ∧\n        (pos + t.length) % r = (t.drop (r - pos)).length) ∧\n      (pos + t.length = r → t.drop (r - pos) = [] ∧ (pos + t.length) % r = 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "b99ad8fde0bd5e80c371a9d4cf881b7700638902f8fbd8171761796131083948",
+      "disposition": "checked exact",
+      "model": "SpFields.lean",
+      "model_sha256": "9efeeacbc218d6960b87dc84be107b816dc7ce4554ab730f0210941c86427007"
+    }
+  ],
+  "diagnostics": [
+    {
+      "measured_commit": "72f90e95588c1ea5315d41996fe0593714f6500c",
+      "run_id": 53199443456,
+      "job_id": 164742937994,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53199443456",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53199443456/job/164742937994",
+      "attempt": 1,
+      "job_started": "2027-01-01T21:04:33Z",
+      "job_completed": "2027-01-01T21:05:22Z",
+      "date_eastern": "2027-01-01T16:05:22-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "4f6b651aea5d09210f5467bacb722ac7625c27c5e023692342b1774fda20af7a",
+      "artifact": {
+        "id": 18424228954,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53199443456/artifacts/18424228954",
+        "path": "QSA-LEAN-11_18424228954.zip",
+        "size": 78569,
+        "sha256": "12528ef4192021ba28c8c7227f634b8df54fe62dc942e830576f61ec4328808b",
+        "members": 46,
+        "checked_member_sha256": 45
+      },
+      "stopped_at": "SpFields",
+      "first_diagnostic": "SpFields.lean:183:4: error: omega could not prove the goal:",
+      "statement_checks_executed": 0
+    }
+  ],
+  "toolchain": {
+    "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lake": "Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)",
+    "lean_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "vcvio": "7afd4eb5305c91131136797f3b7b477c651b85cd",
+    "dependencies": {
+      "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "PolyFun": "e257e755c55ed4b9bdd9ee9fe8455960c79744af",
+      "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "QuantumFoundations": "30465c1778273a4f1786dbed05f07006a2ad2a1c",
+      "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "cslib": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+    },
+    "imports": []
+  },
+  "verification": {
+    "plan_inputs": 21,
+    "retained_input_pins": 9,
+    "type_checks": 14,
+    "compiler_warnings": 0,
+    "unapproved_axioms": [],
+    "log": "Verify.log",
+    "member_sha256": {
+      "KeccakAbsorb.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "KeccakLayout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "KeccakModes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "KeccakPermutation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "KeccakRound.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "KeccakSqueeze.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "LeftEncode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Octet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Profile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpCshake.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpEncoding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpExamples.log": "3a5e4b813341fb01a0ae8c1833b7713c855158cdf298a672bc4b52a0f4303be7",
+      "SpFields.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpKmac.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpongeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpongePad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Transcript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Verify.log": "3464130fbbc71139b0e3f9ee9656baf799a28e2017e9650e67c1b052c966e525",
+      "build.log": "171b24c447771201cfff10ee4d3c544555d192c3e38cc9f3de2b3ad3610bde8b",
+      "commands.json": "df5bd430e5ac864722ad3b4ddbc345854eb32146e5f11cc6634fdd0950ba4422",
+      "environment.json": "99150d650765c5261730757c3849e1a0c855ce887b10af551f85f49af13333c6",
+      "inputs/KeccakAbsorb.lean": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b",
+      "inputs/KeccakLayout.lean": "dff836baaf792a4ad3e139fdcc507de074757813f61b6faa8719b249c462a312",
+      "inputs/KeccakModes.lean": "1f1b6539cc9e417a52530ce29091c797744b2c5d3a1afc867fd8c3c3276f613b",
+      "inputs/KeccakPermutation.lean": "91cb4543695bf1598786d40d25cd812683a7ad78cd15e58164aefd69b80985fc",
+      "inputs/KeccakRound.lean": "fadfaf53b4265ebe0b2566bcccdcc50e21a971f1d5d238a79e12ad6f566e6a32",
+      "inputs/KeccakSqueeze.lean": "1ee40a5922376cd3c46c65a926d569c3c9f64ebe545df47fddc89272d18b194f",
+      "inputs/LeftEncode.lean": "8319c64e0a8958c3a98c999b7849faeb2ac433a17c6f44f1876b765846aa8f3c",
+      "inputs/Octet.lean": "a7873f94da924e72afc79d4ed3dcfd0340267fbbf1cd208d7dbd9b7f5dc8a4e0",
+      "inputs/Profile.lean": "f3ff88abf263396c68c18280f323be274aa6417af6ce43dd8b36becc66203028",
+      "inputs/SpCshake.lean": "a4ce9073e86029ed3030dbcaf98907b0472b492df4d582ded394f64470e0d772",
+      "inputs/SpEncoding.lean": "0edd31589078ab89f612ec5b89d483607e0b01f1379fed05fd099ec28f56bde2",
+      "inputs/SpExamples.lean": "839e66fee7d714adaaefa2f1a17257dd68bfc0a2a718f6b38a2ea6fa0b0d7c6c",
+      "inputs/SpFields.lean": "9efeeacbc218d6960b87dc84be107b816dc7ce4554ab730f0210941c86427007",
+      "inputs/SpKmac.lean": "e44804a2cb8819c5a7d8b40668e8f7b5dd05157f107c0c2b67a64674d01844cc",
+      "inputs/SpongeCore.lean": "f4609430c7431d2891f772a6550094a16bcad4e5aa5a63eae2ce9ff67334ca5a",
+      "inputs/SpongePad.lean": "58133db5ade2cdacc593d2752eda95196306bf19ea79c1f5123b214e5767ffa2",
+      "inputs/Transcript.lean": "f278b43bc228fb71b1c27e21eac204043dbacc27241d355b52427a074575dc39",
+      "inputs/Verify.lean": "792b734ccdd996536cf1cea7eca1562e8d2a65ccc8b9387df9f61724a7d37c6c",
+      "inputs/assurance-qsa-lean-11.yml": "d4851f886de9d6cec04ab487fa6be6df79f2c072c8207ae38a8eba10e1d20537",
+      "inputs/plan.json": "e601f6d7cdffb0af75958e145e67dd520bc9fbb14c9516d5597120ad24867bc2",
+      "inputs/run.py": "d368da3cb10d36de0ddcf0011cb99c0e042ac2cb62f133afc000357a407ba6d2",
+      "inputs/witness.py": "c39c25197838807f4552a86cd0d8aab0cb114281e6ed34264305fd00c5d5d783",
+      "lake-manifest.json": "b94c839461fa8e0aabbe787ccf691322d44d8a6990cc290d93c301e39e147d3a",
+      "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+      "results.json": "15d8f2cc5d9f04163639adf10ce3b6f194873d232496a1054677a04d1738a752",
+      "scope.json": "b36e10b0dc5f36cab3709561800d25b4fe34bbfe2dbf3726eb23a6fab090e444",
+      "witnesses.json": "ccc16ce6a6664a7bd639bfc951fb0eb6d786aa21f76a4df23ea5b1d8b0a8b2dc"
+    }
+  },
+  "review": {
+    "role": "Codex, internal proof engineering and evidence review",
+    "independence": "Internal implementation and review. Separate source read-through of the QSC mapping and Lean integration. No external certification.",
+    "date_eastern": "2027-01-01",
+    "disposition": "Accepted for the specified byte-level functions and exact statements.",
+    "limitations": [
+      "SP 800-185 whole-byte subset with QSC 32-bit and 64-bit length guards. The 512 variants are QSC extensions.",
+      "The direct-state cSHAKE update helper has separate semantics. No terminal C state, invalid-pointer, cleanup, SIMD, compiled-equivalence or timing claim.",
+      "No primitive security claim, rating or change to a prior assumption."
+    ]
+  }
+}
