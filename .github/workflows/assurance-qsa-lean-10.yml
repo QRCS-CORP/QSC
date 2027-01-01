@@ -1,46 +1,23 @@
-name: QSA-LEAN-10 Keccak-f, sponge, SHA3 and SHAKE
+name: QSA-LEAN-10 stop stalled revision 3
 on:
   push:
     branches: ['assurance/qsa-lean-00']
     paths: ['.github/workflows/assurance-qsa-lean-10.yml']
-permissions:
-  contents: read
+permissions: {}
 jobs:
-  keccak:
-    name: QSA-LEAN-10 shared byte specifications
-    if: github.repository == 'QRCS-CORP/QSC' && github.ref == 'refs/heads/assurance/qsa-lean-00'
+  stop:
+    if: github.repository == 'QRCS-CORP/QSC' && github.event.before == '4119257b1b90a0ea7bf18a0b1392abe6fba0ee8d'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 2
+    permissions:
+      actions: write
     steps:
-      - name: Check out the measured QSC inputs
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            Assurance/Common/Toolchain/Lean4
-            Assurance/Components/SCB/Design/Lean4/State
-            .github/workflows
-            Source/QSC
-          path: qsc
-      - name: Check out the qualified dependency workspace
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          repository: Verified-zkEVM/VCVio
-          ref: 7afd4eb5305c91131136797f3b7b477c651b85cd
-          path: vcvio
-          persist-credentials: false
-      - name: Check the new statements and byte examples (revision 3)
-        working-directory: vcvio
+      - name: Stop only the stalled QSA-LEAN-10 evaluation at the previous commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          unset LEAN_PATH LEAN_SRC_PATH LEAN_SYSROOT
-          python3 -Bu "$GITHUB_WORKSPACE/qsc/Assurance/Common/Toolchain/Lean4/Keccak/run.py"
-      - name: Retain QSA-LEAN-10 evidence
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: qsa-lean-10-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/qsa-lean-10
-          if-no-files-found: error
-          retention-days: 60
+          path='repos/QRCS-CORP/QSC/actions/runs/53193713616'
+          gh api "$path" | jq -e '.id == 53193713616 and .run_attempt == 1 and .status == "in_progress" and .head_branch == "assurance/qsa-lean-00" and .path == ".github/workflows/assurance-qsa-lean-10.yml" and .head_sha == "4119257b1b90a0ea7bf18a0b1392abe6fba0ee8d"'
+          gh api --method POST "$path/cancel"
