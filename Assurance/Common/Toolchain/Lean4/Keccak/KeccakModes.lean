@@ -90,11 +90,11 @@ def xofRate : XofMode → Nat
 
 /-- Byte-aligned SHA3 with the low-order delimited suffix 0x06. -/
 def sha3 (p : HashMode) (x : Bytes) : Bytes :=
-  sponge fixed (hashRate p) 0x06 x (digestBytes p)
+  withPermutation fun K => sponge K (hashRate p) 0x06 x (digestBytes p)
 
 /-- Byte-aligned SHAKE with the low-order delimited suffix 0x1f. -/
 def shake (p : XofMode) (x : Bytes) (n : Nat) : Bytes :=
-  sponge fixed (xofRate p) 0x1f x n
+  withPermutation fun K => sponge K (xofRate p) 0x1f x n
 
 /-- Register the rates, output sizes and capacities. -/
 theorem profiles :
@@ -129,7 +129,7 @@ theorem hashes :
   let s := (feed fixed (hashRate p) fresh (finish (hashRate p) 0x06 x)).lanes
   refine ⟨squeeze_length (fixed 24) (hashRate p) s (digestBytes p) hr hu,
     sponge_first fixed (hashRate p) 0x06 x (digestBytes p) hw, ?_⟩
-  rw [hp.2.1, sha3, sponge, squeeze_first _ _ _ _ hw]
+  rw [hp.2.1, sha3, observe_eq, sponge, squeeze_first _ _ _ _ hw]
 
 /-- SHAKE uses one transcript for all output lengths. Arbitrary request
 extension preserves the shorter prefix, including at zero and block boundaries. -/

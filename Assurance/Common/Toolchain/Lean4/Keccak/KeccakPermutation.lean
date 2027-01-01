@@ -62,38 +62,45 @@ set_option autoImplicit false
 namespace QRCS.Keccak
 open QRCS.SCB
 
-/-- Evaluate a five-entry row before returning its lookup function. -/
-@[noinline] private def table {α : Type} (f : Fin 5 → α) : Fin 5 → α :=
-  let a := f 0
-  let b := f 1
-  let c := f 2
-  let d := f 3
-  let e := f 4
-  fun i => match i.val with
-    | 0 => a
-    | 1 => b
-    | 2 => c
-    | 3 => d
-    | _ => e
+/-- Force each row into a data value before any lookups. -/
+private structure Row (α : Type) where
+  a : α
+  b : α
+  c : α
+  d : α
+  e : α
 
-private theorem table_eq {α : Type} (f : Fin 5 → α) : table f = f := by
-  funext i
+@[noinline] private def tabulate {α : Type} (f : Fin 5 → α) : Row α :=
+  ⟨f 0, f 1, f 2, f 3, f 4⟩
+
+private def lookup {α : Type} (r : Row α) (i : Fin 5) : α :=
+  match i.val with
+  | 0 => r.a
+  | 1 => r.b
+  | 2 => r.c
+  | 3 => r.d
+  | _ => r.e
+
+private theorem lookup_eq {α : Type} (f : Fin 5 → α) (i : Fin 5) :
+    lookup (tabulate f) i = f i := by
   have cases5 : ∀ j : Fin 5, j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by decide
   rcases cases5 i with rfl | rfl | rfl | rfl | rfl <;> rfl
 
-/-- Materialize all lanes between steps to avoid re-evaluating preceding rounds. -/
-private def cacheState (a : State) : State := table (fun x => table (a x))
+/-- Store the 25 lane values once per step. -/
+@[noinline] private def materialize (a : State) : Row (Row Lane) :=
+  tabulate fun x => tabulate (a x)
 
-private theorem cache_eq (a : State) : cacheState a = a := by
-  rw [cacheState, table_eq]
-  exact funext fun x => table_eq (a x)
+private def readRows (v : Row (Row Lane)) (x y : Fin 5) : Lane :=
+  lookup (lookup v x) y
+
+private theorem read_eq (a : State) : readRows (materialize a) = a := by
+  funext x y
+  simp only [readRows, materialize, lookup_eq]
 
 /-- Executable counterpart of the five mathematical steps. -/
-def roundExec (i : Nat) (a : State) : State :=
-  cacheState (iota i (chi (cacheState (rhoPi (cacheState (theta a))))))
+def roundExec (i : Nat) (a : State) : State := iota i (chi (rhoPi (theta a)))
 
 theorem round_eq (i : Nat) (a : State) : roundExec i a = roundSpec i a := by
-  simp only [roundExec, cache_eq, roundSpec]
   rfl
 
 /-- The next round number is the number of rounds already executed. -/
@@ -107,13 +114,39 @@ private theorem iter_eq (a : State) (n : Nat) :
   | zero => rfl
   | succ n ih => rw [iterateRounds, iterateRounds, round_eq, ih]
 
+/-- Each recursive step returns 25 concrete lanes. This prevents a fresh
+traversal of earlier rounds when the next round reads a lane repeatedly. -/
+private def packed (a : State) : Nat → Row (Row Lane)
+  | 0 => materialize a
+  | n + 1 => materialize (roundExec n (readRows (packed a n)))
+
+private theorem packed_eq (a : State) (n : Nat) :
+    readRows (packed a n) = iterateRounds roundExec a n := by
+  induction n with
+  | zero => rw [packed, read_eq, iterateRounds]
+  | succ n ih => rw [packed, read_eq, ih, iterateRounds]
+
+/-- Keep the result type abstract so the compiled function evaluates the
+entire transformation before returning its byte reader to the sponge. -/
+@[noinline, nospecialize] private def project {α : Type} (out : Row (Row Lane) → α)
+    (_rounds : Nat) (s : Lanes) : α :=
+  out (packed (load s) 24)
+
+private def asBytes (v : Row (Row Lane)) : Lanes := store (readRows v)
+
 /-- Keccak-f[1600] as a 200-byte transformation. -/
-def keccakF (s : Lanes) : Lanes :=
-  store (iterateRounds roundExec (cacheState (load s)) 24)
+def keccakF (s : Lanes) : Lanes := project asBytes 24 s
 
 /-- The SCB signature takes a round count. Only 24 is used by the sponge.
 The adapter selects the same fixed function for every argument. -/
-def fixed : QRCS.SCB.Keccak := fun _ => keccakF
+def fixed : QRCS.SCB.Keccak := project asBytes
+
+/-- Pass the materialized permutation as a first-class operation to an observer. -/
+@[noinline, nospecialize] def withPermutation {α : Type} (observe : QRCS.SCB.Keccak → α) : α :=
+  observe (project asBytes)
+
+theorem observe_eq {α : Type} (observe : QRCS.SCB.Keccak → α) :
+    withPermutation observe = observe fixed := rfl
 
 /-- A second interface for the BitVec byte states of the record constructions. -/
 def bitState (s : Fin 200 → BitVec 8) : Fin 200 → BitVec 8 :=
@@ -121,7 +154,7 @@ def bitState (s : Fin 200 → BitVec 8) : Fin 200 → BitVec 8 :=
 
 private theorem on_bytes (s : Lanes) :
     load (keccakF s) = iterateRounds roundSpec (load s) 24 := by
-  rw [keccakF, load_store, cache_eq, iter_eq]
+  rw [keccakF, project, asBytes, load_store, packed_eq, iter_eq]
 
 /-- Every scheduled prefix realizes the reference steps. Both byte interfaces
 use 24 rounds, with no transposition or extra permutation at the boundary. -/

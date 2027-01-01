@@ -256,7 +256,12 @@ def prove(plan, lock):
     for module in plan["modules"]:
         cmd = ["lean", "-DwarningAsError=true", "-o", module + ".olean", module + ".lean"]
         print(shlex.join(cmd))
-        proc = subprocess.run(cmd, cwd=BUILD, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            proc = subprocess.run(cmd, cwd=BUILD, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                  text=True, timeout=120 if module == "Examples" else 300)
+        except subprocess.TimeoutExpired as exc:
+            proc = subprocess.CompletedProcess(cmd, 124, (exc.stdout or b"").decode() +
+                                               "\nTimeout in " + module + "\n")
         log = proc.stdout
         print(log, end="")
         (OUT / (module + ".log")).write_text(log)

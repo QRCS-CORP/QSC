@@ -74,7 +74,7 @@ private def boundary (label : String) (r : Nat) (op : Bytes → Bytes) : IO Unit
     emit (label ++ "_" ++ toString size) (op input)
 
 private def examples : IO Unit := do
-  emit "zero" (List.ofFn (keccakF (fun _ => 0)))
+  emit "zero" (withPermutation fun K => List.ofFn (K 24 (fun _ => 0)))
   boundary "sha3_224" 144 (sha3 .sha224)
   boundary "sha3_256" 136 (sha3 .sha256)
   boundary "sha3_384" 104 (sha3 .sha384)
