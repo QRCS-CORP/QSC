@@ -108,7 +108,7 @@ theorem witnesses :
         exact ⟨le_rfl, le_rfl, le_rfl, le_rfl, le_rfl, le_rfl⟩
       have h : Path (sample I v) sampleBudget [.joint] (point True) (point True) :=
         Path.step (B := sample I v) (w := sampleBudget) (f := .joint) () covered trivial (Path.done _)
-      have one : point True = 1 := if_pos trivial
+      have one : point True = 1 := by simp [point]
       rw [one] at h
       exact h
   · intro p
