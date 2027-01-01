@@ -1,0 +1,533 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-10",
+  "revision": 5,
+  "profile": [
+    "SHA3-224",
+    "SHA3-256",
+    "SHA3-384",
+    "SHA3-512",
+    "SHAKE128",
+    "SHAKE256",
+    "QSC SHA3-128",
+    "QSC SHAKE512"
+  ],
+  "assumptions": {
+    "inputs": "Finite byte messages, low delimited suffixes, positive byte rate at most 200 for arbitrary squeezing. All profile inputs and output lengths are byte aligned. No C pointer semantics.",
+    "permutation": "Keccak-f[1600] with 24 rounds. Lane x + 5y is little endian. Round order theta, rho, pi, chi, iota. The fixed adapter is used only at 24. No variable-round or invertibility theorem.",
+    "model": "FIPS 202 byte instances and the separately named QSC SHA3-128 and SHAKE512 extensions. The padded final block is permuted before reading the first output. Further blocks each use one additional permutation.",
+    "evidence": "Executable examples are supplementary checks. The kernel proofs depend on no example results. The shared quantitative register is pinned for continuity. All primitive security assumptions remain unchanged.",
+    "scope": "No compiled implementation equivalence, arbitrary bitstring input, SP 800-185 framing, side-channel, primitive-security or security-strength claim."
+  },
+  "scope": "Byte-oriented Keccak-f[1600], sponge, SHA3 and SHAKE. Previously accepted exports and controls excluded. Three SCB source dependencies compiled for import.",
+  "repository": "QRCS-CORP/QSC",
+  "branch": "assurance/qsa-lean-00",
+  "baseline": "78258262169b5ec57df633104c37e08b91840139",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "workflow": ".github/workflows/assurance-qsa-lean-10.yml",
+  "measured_commit": "781e6ddfaf4c4cb552f86aa2e9c63f0ed97adcf3",
+  "run_id": 53194990505,
+  "job_id": 164728837566,
+  "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53194990505",
+  "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53194990505/job/164728837566",
+  "attempt": 1,
+  "job_started": "2027-01-01T20:27:07Z",
+  "job_completed": "2027-01-01T20:28:02Z",
+  "date_eastern": "2027-01-01T15:28:02-05:00",
+  "conclusion": "success",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "plan_sha256": "6c107bb007ed44b6908c5e0201b7774482597a89b98e7b05f88adaa80d0758cc",
+  "artifact": {
+    "id": 18423278237,
+    "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53194990505/artifacts/18423278237",
+    "path": "QSA-LEAN-10_18423278237.zip",
+    "size": 63374,
+    "sha256": "6f3290b5fca0e1e9a31b8a38550743989e574e3f98d9b5c146956315dd1539d9",
+    "members": 34,
+    "checked_member_sha256": 33,
+    "digest_origin": "verified against hosted manifest"
+  },
+  "qualification_run": 52838402273,
+  "register_sha256": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
+  "earlier_evidence": {
+    "QSA-LEAN-05": 53069440475,
+    "SCB-01": 52881981250
+  },
+  "source_blobs": {
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "shared_controls_executed": 0,
+  "prior_exports_executed": 0,
+  "correction": {
+    "id": "L10-01",
+    "reason": "The registered rendering stopped at a named width argument. Restore the full original proposition from the unchanged layout model. All other types are identical.",
+    "old_type_sha256": "c7573821b3d814e2878e248e0f8bdb1d474c12ef8920d786a314cda1e983194d",
+    "new_type_sha256": "7cf2e616faa5e6c305c0829a41624aca816e2d948eed509af098469842e55f44",
+    "downstream_effect": "None. Reuse eight unaffected type checks, all dependency reports and the 17 examples."
+  },
+  "reuse": {
+    "artifact_id": 18423512187,
+    "axiom_reports_reused": 9,
+    "head": "7efea1c68766ecff52225e40d2525a7186af527f",
+    "new_type_checks": [
+      "L10-01"
+    ],
+    "prior_diagnostic": "Verify.lean:67:46: error: unexpected token '#print'; expected ')'",
+    "prior_member_count": 34,
+    "prior_type_checks": [
+      "L10-02",
+      "L10-03",
+      "L10-04",
+      "L10-05",
+      "L10-06",
+      "L10-07",
+      "L10-08",
+      "L10-09"
+    ],
+    "run": 53194625926,
+    "sha256": "e6e280ae9125aa8322a51244a4b423f94fe4b8e87aadf5519bb9d1e052924a31",
+    "witnesses_reused": 17
+  },
+  "witness_file": "retained-witnesses.json",
+  "witness_sha256": "83ac4ca6b755e0cde1536c28ff70b7729ecd6b16e8c4dbd38a191337e6eee2e2",
+  "witness_count": 17,
+  "hashlib_count": 12,
+  "targets": [
+    {
+      "id": "L10-01",
+      "module": "KeccakLayout",
+      "declaration": "QRCS.Keccak.layout",
+      "class": "exact",
+      "statement": "Prove both 200-byte state round trips and the little-endian lane bit address at every coordinate.",
+      "type": "(∀ a : State, load (store a) = a) ∧\n    (∀ s : QRCS.SCB.Lanes, store (load s) = s) ∧\n    (∀ (s : QRCS.SCB.Lanes) (x y : Fin 5) (z b : Fin 8),\n      (load s x y).getLsbD (8 * z.val + b.val) =\n        (BitVec.ofFin (w := 8) (s (laneOffset x y z))).getLsbD b.val)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194990505,
+      "type_sha256": "7cf2e616faa5e6c305c0829a41624aca816e2d948eed509af098469842e55f44",
+      "disposition": "checked exact",
+      "model": "KeccakLayout.lean",
+      "model_sha256": "dff836baaf792a4ad3e139fdcc507de074757813f61b6faa8719b249c462a312"
+    },
+    {
+      "id": "L10-02",
+      "module": "KeccakRound",
+      "declaration": "QRCS.Keccak.routing",
+      "class": "exact",
+      "statement": "Prove offset and round-table bounds, pi routing in both directions, fused lane rotation and round-constant placement.",
+      "type": "offsets.length = 25 ∧ constants.length = 24 ∧\n    (∀ x y : Fin 5, x.val + 5 * y.val < offsets.length ∧ shift x y < 64) ∧\n    (∀ i : Fin 24, i.val < constants.length) ∧\n    (∀ x y : Fin 5, dest (idx (x.val + 3 * y.val)) x = y) ∧\n    (∀ (a : State) (x y : Fin 5), rhoPi a y (dest x y) =\n      (a x y).rotateLeft (shift x y)) ∧\n    (∀ (a : State) (i : Fin 24), iota i.val a 0 0 = a 0 0 ^^^ constants.getD i.val 0 ∧\n      ∀ x y : Fin 5, ¬(x = 0 ∧ y = 0) → iota i.val a x y = a x y)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "5ed357b5cc9a787cc20a22b88bdbf982e6dccd2d7eb573cb17cc53285808c619",
+      "disposition": "checked exact",
+      "model": "KeccakRound.lean",
+      "model_sha256": "fadfaf53b4265ebe0b2566bcccdcc50e21a971f1d5d238a79e12ad6f566e6a32"
+    },
+    {
+      "id": "L10-03",
+      "module": "KeccakPermutation",
+      "declaration": "QRCS.Keccak.permutation",
+      "class": "exact",
+      "statement": "Connect the executable round and every scheduled prefix to the five reference steps and both byte interfaces at 24 rounds.",
+      "type": "(∀ (i : Fin 24) (a : State), roundExec i.val a =\n      iota i.val (chi (piStep (rho (theta a))))) ∧\n    (∀ (a : State) (n : Nat), n ≤ 24 →\n      iterateRounds roundExec a n = iterateRounds roundSpec a n) ∧\n    (∀ s : Lanes, load (fixed 24 s) = iterateRounds roundSpec (load s) 24) ∧\n    (∀ (s : Fin 200 → BitVec 8) (i : Fin 200), (bitState s i).toFin =\n      store (iterateRounds roundSpec (load (fun j => (s j).toFin)) 24) i)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "03029ff8745d45f8bec81a9a7b48e5c1462279c84208efbe97064f6c52b47322",
+      "disposition": "checked exact",
+      "model": "KeccakPermutation.lean",
+      "model_sha256": "91cb4543695bf1598786d40d25cd812683a7ad78cd15e58164aefd69b80985fc"
+    },
+    {
+      "id": "L10-04",
+      "module": "KeccakSqueeze",
+      "declaration": "QRCS.Keccak.squeezing",
+      "class": "exact",
+      "statement": "Prove arbitrary output length, consistent prefixes, first-block order and transitions between blocks.",
+      "type": "∀ (f : Lanes → Lanes) (r : Nat) (s : Lanes), 0 < r → r ≤ 200 →\n      (∀ n : Nat, (squeeze f r s n).length = n) ∧\n      (∀ m n : Nat, m ≤ n → (squeeze f r s n).take m = squeeze f r s m) ∧\n      (∀ n : Nat, n ≤ r → squeeze f r s n = (List.ofFn s).take n) ∧\n      (∀ n : Nat, squeeze f r s (r + n) =\n        (List.ofFn s).take r ++ squeeze f r (f s) n)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "c421146d5672de857232e0950b79d7ab2e5bbd1dee4ed5959ab85af39cc2bb28",
+      "disposition": "checked exact",
+      "model": "KeccakSqueeze.lean",
+      "model_sha256": "1ee40a5922376cd3c46c65a926d569c3c9f64ebe545df47fddc89272d18b194f"
+    },
+    {
+      "id": "L10-05",
+      "module": "KeccakAbsorb",
+      "declaration": "QRCS.Keccak.absorption",
+      "class": "exact",
+      "statement": "Show that arbitrary partitions finalize to the padded transcript with empty pending bytes and the specified output.",
+      "type": "∀ (K : QRCS.SCB.Keccak) (r : Nat) (d : Octet) (x : Bytes) (parts : List Bytes)\n      (n : Nat), 0 < r → d.val < 128 → parts.flatten = x →\n      parts.foldl (feed K r) fresh = feed K r fresh x ∧\n      finalizeBytes K r d (parts.foldl (feed K r) fresh) = feed K r fresh (finish r d x) ∧\n      (finalizeBytes K r d (parts.foldl (feed K r) fresh)).pending = [] ∧\n      squeeze (K 24) r (finalizeBytes K r d (parts.foldl (feed K r) fresh)).lanes n =\n        sponge K r d x n ∧\n      (finish r d x).length = (x.length / r + 1) * r ∧\n      (finish r d x).length % r = 0 ∧\n      (n ≤ r → sponge K r d x n = firstBytes K r n (finish r d x))",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "b9db37946a251311d061f576199abbff00abc538ebb9dcfb57fa160f93303f80",
+      "disposition": "checked exact",
+      "model": "KeccakAbsorb.lean",
+      "model_sha256": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b"
+    },
+    {
+      "id": "L10-06",
+      "module": "KeccakAbsorb",
+      "declaration": "QRCS.Keccak.delimiters",
+      "class": "exact",
+      "statement": "Distinguish the SHA3 and SHAKE padded inputs, including single-byte and block-aligned endings.",
+      "type": "∀ (r : Nat) (x : Bytes), 0 < r →\n      (0x06 : Octet).val < 128 ∧ (0x1f : Octet).val < 128 ∧\n      finish r 0x06 x ≠ finish r 0x1f x ∧\n      (x.length % r + 1 = r →\n        finish r 0x06 x = x ++ [0x86] ∧ finish r 0x1f x = x ++ [0x9f]) ∧\n      (x.length % r + 1 < r →\n        finish r 0x06 x = x ++ ([0x06] ++ List.replicate (r - x.length % r - 2) 0 ++ [0x80]) ∧\n        finish r 0x1f x = x ++ ([0x1f] ++ List.replicate (r - x.length % r - 2) 0 ++ [0x80])) ∧\n      (x.length % r = 0 →\n        (finish r 0x06 x).length = x.length + r ∧\n        (finish r 0x1f x).length = x.length + r)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "74be0eb0b774eebfe2ce081053787ad8464dc4591754140fa294c613b96cdf6e",
+      "disposition": "checked exact",
+      "model": "KeccakAbsorb.lean",
+      "model_sha256": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b"
+    },
+    {
+      "id": "L10-07",
+      "module": "KeccakModes",
+      "declaration": "QRCS.Keccak.profiles",
+      "class": "exact",
+      "statement": "Bind all rate and digest sizes, verify legal rates and the SHA3 capacity relation.",
+      "type": "(hashRate .sha224, digestBytes .sha224) = (144, 28) ∧\n    (hashRate .sha256, digestBytes .sha256) = (136, 32) ∧\n    (hashRate .sha384, digestBytes .sha384) = (104, 48) ∧\n    (hashRate .sha512, digestBytes .sha512) = (72, 64) ∧\n    (hashRate .qsc128, digestBytes .qsc128) = (168, 16) ∧\n    xofRate .shake128 = 168 ∧ xofRate .shake256 = 136 ∧ xofRate .qsc512 = 72 ∧\n    (∀ p : HashMode, 0 < digestBytes p ∧ digestBytes p ≤ hashRate p ∧\n      hashRate p + 2 * digestBytes p = 200) ∧\n    (∀ p : XofMode, 0 < xofRate p ∧ xofRate p < 200)",
+      "axiom_run": 53194625926,
+      "axioms": [],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "01352af873080049cf09491e44b3b071594e7616016582fff5f4c6a828e8e6d2",
+      "disposition": "checked exact",
+      "model": "KeccakModes.lean",
+      "model_sha256": "1f1b6539cc9e417a52530ce29091c797744b2c5d3a1afc867fd8c3c3276f613b"
+    },
+    {
+      "id": "L10-08",
+      "module": "KeccakModes",
+      "declaration": "QRCS.Keccak.hashes",
+      "class": "exact",
+      "statement": "Prove SHA3 output length, agreement with the first-block interface and partitioned finalization for all five profiles.",
+      "type": "∀ (p : HashMode) (x : Bytes) (parts : List Bytes), parts.flatten = x →\n      (sha3 p x).length = digestBytes p ∧\n      sha3 p x = firstBytes fixed (hashRate p) (digestBytes p) (finish (hashRate p) 0x06 x) ∧\n      sha3 p x = (List.ofFn (finalizeBytes fixed (hashRate p) 0x06\n        (parts.foldl (feed fixed (hashRate p)) fresh)).lanes).take (digestBytes p)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "03b18f069072996c62fa49e15f89fea53808612237868f656d9b681a62d112ba",
+      "disposition": "checked exact",
+      "model": "KeccakModes.lean",
+      "model_sha256": "1f1b6539cc9e417a52530ce29091c797744b2c5d3a1afc867fd8c3c3276f613b"
+    },
+    {
+      "id": "L10-09",
+      "module": "KeccakModes",
+      "declaration": "QRCS.Keccak.xofs",
+      "class": "exact",
+      "statement": "Prove length, prefix consistency and partitioned finalization for every byte request under all three SHAKE profiles.",
+      "type": "∀ (p : XofMode) (x : Bytes) (m n : Nat),\n      (shake p x n).length = n ∧\n      (m ≤ n → (shake p x n).take m = shake p x m) ∧\n      (n ≤ xofRate p → shake p x n =\n        firstBytes fixed (xofRate p) n (finish (xofRate p) 0x1f x)) ∧\n      (∀ parts : List Bytes, parts.flatten = x →\n        shake p x n = squeeze keccakF (xofRate p)\n          (finalizeBytes fixed (xofRate p) 0x1f\n            (parts.foldl (feed fixed (xofRate p)) fresh)).lanes n)",
+      "axiom_run": 53194625926,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_run": 53194625926,
+      "type_sha256": "ab61e61c817a9826c69a435735ec224ab91ab9acf9aa974c298f02892b0e4c40",
+      "disposition": "checked exact",
+      "model": "KeccakModes.lean",
+      "model_sha256": "1f1b6539cc9e417a52530ce29091c797744b2c5d3a1afc867fd8c3c3276f613b"
+    }
+  ],
+  "diagnostics": [
+    {
+      "measured_commit": "f3e7607864228c98951a4be0e5233d0df604ae93",
+      "run_id": 53193332913,
+      "job_id": 164723518894,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193332913",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193332913/job/164723518894",
+      "attempt": 1,
+      "job_started": "2027-01-01T20:13:27Z",
+      "job_completed": "2027-01-01T20:14:25Z",
+      "date_eastern": "2027-01-01T15:14:25-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "e4c8df55ae103a0488ff772f261504e316b5b174829923a332fd683dbea12cc8",
+      "artifact": {
+        "id": 18422976620,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193332913/artifacts/18422976620",
+        "path": "QSA-LEAN-10_18422976620.zip",
+        "size": 51534,
+        "sha256": "bf1791aa9dd1a5ec405324eba9ec8405f3b060dfff59348672c93ecef0ecf8c8",
+        "members": 27,
+        "checked_member_sha256": 26,
+        "digest_origin": "verified against hosted manifest"
+      },
+      "stopped_at": "KeccakLayout",
+      "first_diagnostic": "KeccakLayout.lean:118:52: error: `dif_pos` has been deprecated: Use `dite_eq_left` instead",
+      "statement_checks_executed": 0
+    },
+    {
+      "measured_commit": "4e643f44b6813c34e0b9258c9027ba5c2fa13860",
+      "run_id": 53193520150,
+      "job_id": 164724126653,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193520150",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193520150/job/164724126653",
+      "attempt": 1,
+      "job_started": "2027-01-01T20:15:01Z",
+      "job_completed": "2027-01-01T20:16:02Z",
+      "date_eastern": "2027-01-01T15:16:02-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "65c09e29531bc9ad53680644b54ce03a40dfa0a75531a56260eebab95f84b180",
+      "artifact": {
+        "id": 18423395846,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193520150/artifacts/18423395846",
+        "path": "QSA-LEAN-10_18423395846.zip",
+        "size": 52086,
+        "sha256": "90f368488633e03b71d7f9bc093c71dbf1063328bb7f250c9e0b53ea5741af3c",
+        "members": 29,
+        "checked_member_sha256": 28,
+        "digest_origin": "verified against hosted manifest"
+      },
+      "stopped_at": "KeccakPermutation",
+      "first_diagnostic": "KeccakPermutation.lean:95:74: error: unsolved goals",
+      "statement_checks_executed": 0
+    },
+    {
+      "measured_commit": "4119257b1b90a0ea7bf18a0b1392abe6fba0ee8d",
+      "run_id": 53193713616,
+      "job_id": 164724729888,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193713616",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193713616/job/164724729888",
+      "attempt": 1,
+      "job_started": "2027-01-01T20:16:32Z",
+      "job_completed": "2027-01-01T20:23:36Z",
+      "date_eastern": "2027-01-01T15:23:36-05:00",
+      "conclusion": "cancelled",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "648fd9e5d1640887b2560cb4fbda1ae13eb36252f2e365239109c5134dfdab86",
+      "artifact": {
+        "id": 18424065375,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53193713616/artifacts/18424065375",
+        "path": "QSA-LEAN-10_18424065375.zip",
+        "size": 51054,
+        "sha256": "9c3af30f7bb56879a51b58049e571e325c29accb10dab8063633c622e3f866b1",
+        "members": 31,
+        "checked_member_sha256": 0,
+        "digest_origin": "calculated at download, no hosted member manifest"
+      },
+      "stopped_at": "Examples",
+      "statement_checks_executed": 0,
+      "observation": "No completed example log. Cancelled during example evaluation before Verify. Digest of ZIP checked against GitHub. Member hashes computed at download only.",
+      "cancellation_run": 53194534736,
+      "post_download_sha256": {
+        "KeccakAbsorb.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "KeccakLayout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "KeccakModes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "KeccakPermutation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "KeccakRound.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "KeccakSqueeze.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "Octet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "SpongeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "SpongePad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "commands.json": "95eae34320d68f04899c958d12b2702fb0a2463c10e25f2a52358f738b503865",
+        "build.log": "171b24c447771201cfff10ee4d3c544555d192c3e38cc9f3de2b3ad3610bde8b",
+        "environment.json": "2a3d3d5457caf06c1f4c70215c31cf55f573842a7be64806b3de69b3685528d8",
+        "inputs/Examples.lean": "8cd8b5bf3e96abdda2cdf1e0744a00c488012473e20ef828f3786a4b5e37b0b6",
+        "inputs/KeccakAbsorb.lean": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b",
+        "inputs/KeccakLayout.lean": "dff836baaf792a4ad3e139fdcc507de074757813f61b6faa8719b249c462a312",
+        "inputs/KeccakModes.lean": "dc0e92f3e5ab556b3d000a6c84cabae92008ca7ca53bc6941502c67ebc1cadc7",
+        "inputs/KeccakPermutation.lean": "cb12cdc237a51ed98700c593449342326b9f878667df8d09d6138ed78115b48c",
+        "inputs/KeccakRound.lean": "fadfaf53b4265ebe0b2566bcccdcc50e21a971f1d5d238a79e12ad6f566e6a32",
+        "inputs/KeccakSqueeze.lean": "1ee40a5922376cd3c46c65a926d569c3c9f64ebe545df47fddc89272d18b194f",
+        "inputs/Octet.lean": "a7873f94da924e72afc79d4ed3dcfd0340267fbbf1cd208d7dbd9b7f5dc8a4e0",
+        "inputs/SpongeCore.lean": "f4609430c7431d2891f772a6550094a16bcad4e5aa5a63eae2ce9ff67334ca5a",
+        "inputs/SpongePad.lean": "58133db5ade2cdacc593d2752eda95196306bf19ea79c1f5123b214e5767ffa2",
+        "inputs/Verify.lean": "2d084f12be72a294efd4f8b0d1e9626e6966579d5734ea93f4c38b2dfbd72bcf",
+        "inputs/assurance-qsa-lean-10.yml": "bd43f3950ab19dbbd865774f5ea9b38d738ed08a2412e0901760397812fb8242",
+        "inputs/plan.json": "648fd9e5d1640887b2560cb4fbda1ae13eb36252f2e365239109c5134dfdab86",
+        "inputs/run.py": "f291ce40bd51de0c13065c109d7eb4d76739e9e8e83d9e084c04fc1e67d6459b",
+        "inputs/witness.py": "d26e6d7abdb615595c0479fb207c3c40473a76f641f478e605d9abbef32a64ce",
+        "lake-manifest.json": "b94c839461fa8e0aabbe787ccf691322d44d8a6990cc290d93c301e39e147d3a",
+        "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+        "qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+        "scope.json": "572b1be2c8b1da0dd36cb7689c5390b00f5463c433e74afc0f663f654d9be473"
+      },
+      "command_extract": [
+        "2027-01-01T20:17:17.5094274Z lean -DwarningAsError=true -o Octet.olean Octet.lean",
+        "2027-01-01T20:17:17.6870353Z lean -DwarningAsError=true -o SpongePad.olean SpongePad.lean",
+        "2027-01-01T20:17:17.9417791Z lean -DwarningAsError=true -o SpongeCore.olean SpongeCore.lean",
+        "2027-01-01T20:17:18.1637756Z lean -DwarningAsError=true -o KeccakLayout.olean KeccakLayout.lean",
+        "2027-01-01T20:17:18.5462214Z lean -DwarningAsError=true -o KeccakRound.olean KeccakRound.lean",
+        "2027-01-01T20:17:18.8109723Z lean -DwarningAsError=true -o KeccakPermutation.olean KeccakPermutation.lean",
+        "2027-01-01T20:17:19.0079287Z lean -DwarningAsError=true -o KeccakSqueeze.olean KeccakSqueeze.lean",
+        "2027-01-01T20:17:19.2609071Z lean -DwarningAsError=true -o KeccakAbsorb.olean KeccakAbsorb.lean",
+        "2027-01-01T20:17:19.4925559Z lean -DwarningAsError=true -o KeccakModes.olean KeccakModes.lean",
+        "2027-01-01T20:17:19.7082663Z lean -DwarningAsError=true -o Examples.olean Examples.lean",
+        "2027-01-01T20:23:32.5747325Z ##[error]The operation was canceled."
+      ]
+    },
+    {
+      "measured_commit": "7efea1c68766ecff52225e40d2525a7186af527f",
+      "run_id": 53194625926,
+      "job_id": 164727668653,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53194625926",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53194625926/job/164727668653",
+      "attempt": 1,
+      "job_started": "2027-01-01T20:24:05Z",
+      "job_completed": "2027-01-01T20:25:03Z",
+      "date_eastern": "2027-01-01T15:25:03-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "9f7e16e6e9b74bdee8347936dc15f5612918016192e0f0b2c9cd5f3b81cba07b",
+      "artifact": {
+        "id": 18423512187,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53194625926/artifacts/18423512187",
+        "path": "QSA-LEAN-10_18423512187.zip",
+        "size": 59361,
+        "sha256": "e6e280ae9125aa8322a51244a4b423f94fe4b8e87aadf5519bb9d1e052924a31",
+        "members": 35,
+        "checked_member_sha256": 34,
+        "digest_origin": "verified against hosted manifest"
+      },
+      "stopped_at": "Verify",
+      "first_diagnostic": "Verify.lean:67:46: error: unexpected token '#print'; expected ')'",
+      "accepted_type_checks": [
+        "L10-02",
+        "L10-03",
+        "L10-04",
+        "L10-05",
+        "L10-06",
+        "L10-07",
+        "L10-08",
+        "L10-09"
+      ],
+      "reused_axiom_reports": 9,
+      "reused_examples": 17,
+      "disposition": "Partial evidence. Only L10-01 type binding failed. Reconciled under the corrected freeze."
+    }
+  ],
+  "toolchain": {
+    "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lake": "Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)",
+    "lean_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "vcvio": "7afd4eb5305c91131136797f3b7b477c651b85cd",
+    "dependencies": {
+      "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "PolyFun": "e257e755c55ed4b9bdd9ee9fe8455960c79744af",
+      "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "QuantumFoundations": "30465c1778273a4f1786dbed05f07006a2ad2a1c",
+      "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "cslib": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+    },
+    "imports": []
+  },
+  "verification": {
+    "plan_inputs": 15,
+    "retained_input_pins": 9,
+    "type_checks": 9,
+    "new_type_checks": 1,
+    "reused_type_checks": 8,
+    "compiler_warnings": 0,
+    "unapproved_axioms": [],
+    "logs": [
+      "LayoutCheck.log",
+      "retained-Verify.log"
+    ],
+    "member_sha256": {
+      "KeccakLayout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "LayoutCheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Octet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpongeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SpongePad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "build.log": "171b24c447771201cfff10ee4d3c544555d192c3e38cc9f3de2b3ad3610bde8b",
+      "commands.json": "1117a08e395f51c91a6744ff26be74754f9a6a6d687e9162ff1a22623cf3efb1",
+      "environment.json": "8ad671f0a9a4f4e12c0e8c8d57d971aaa86d20cfd3d3a8e0a491136cd63ce76e",
+      "inputs/Examples.lean": "ed2a923b47fe8a7334ae5a751a44502a9f99dff2918942739520fbf504f3597e",
+      "inputs/KeccakAbsorb.lean": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b",
+      "inputs/KeccakLayout.lean": "dff836baaf792a4ad3e139fdcc507de074757813f61b6faa8719b249c462a312",
+      "inputs/KeccakModes.lean": "1f1b6539cc9e417a52530ce29091c797744b2c5d3a1afc867fd8c3c3276f613b",
+      "inputs/KeccakPermutation.lean": "91cb4543695bf1598786d40d25cd812683a7ad78cd15e58164aefd69b80985fc",
+      "inputs/KeccakRound.lean": "fadfaf53b4265ebe0b2566bcccdcc50e21a971f1d5d238a79e12ad6f566e6a32",
+      "inputs/KeccakSqueeze.lean": "1ee40a5922376cd3c46c65a926d569c3c9f64ebe545df47fddc89272d18b194f",
+      "inputs/LayoutCheck.lean": "c2504871b16e0dcc801f5400f1b21162a3b59c93b0b94e22e5103c8f2bbc3c13",
+      "inputs/Octet.lean": "a7873f94da924e72afc79d4ed3dcfd0340267fbbf1cd208d7dbd9b7f5dc8a4e0",
+      "inputs/SpongeCore.lean": "f4609430c7431d2891f772a6550094a16bcad4e5aa5a63eae2ce9ff67334ca5a",
+      "inputs/SpongePad.lean": "58133db5ade2cdacc593d2752eda95196306bf19ea79c1f5123b214e5767ffa2",
+      "inputs/Verify.lean": "8e247a69b326011b9ab8efb8bcbbe4c655d88a4694fc123b2aa956f7f1573ddc",
+      "inputs/assurance-qsa-lean-10.yml": "198336ac65f5a5b9c3fa233888aa72f642b905797842c2b017e7dfb2076cc0fa",
+      "inputs/plan.json": "6c107bb007ed44b6908c5e0201b7774482597a89b98e7b05f88adaa80d0758cc",
+      "inputs/run.py": "5cd939fc474b92d4bb9b1cb0e244a712b9b0bab62592cabf31bb9a21f2b7f0e7",
+      "inputs/witness.py": "d26e6d7abdb615595c0479fb207c3c40473a76f641f478e605d9abbef32a64ce",
+      "lake-manifest.json": "b94c839461fa8e0aabbe787ccf691322d44d8a6990cc290d93c301e39e147d3a",
+      "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+      "results.json": "4cc2c7581add8c23ee2adb06c583d8b944cdf37c6fc573372c0be0a0d88db413",
+      "retained-Examples.log": "5a3d6c4f8fff6fe1231eef5200e63c78ed6aa6ac706ec3652cef877f5dd50d00",
+      "retained-Verify.log": "4d91f72f1a8365c1a2215208500578431974de2afe48b833dcbedce73443d931",
+      "retained-witnesses.json": "83ac4ca6b755e0cde1536c28ff70b7729ecd6b16e8c4dbd38a191337e6eee2e2",
+      "reuse.json": "6e52c19e628ea405a71925835abbcc152c29f7b814dbc795e5eededfbc2a422a",
+      "scope.json": "76a0763df9addf205676d84dc134632ea28e5666aa67e57d33aad5dd7c31e4dd"
+    }
+  },
+  "review": {
+    "role": "Codex, internal proof engineering and evidence review",
+    "independence": "Internal implementation and review. A separate internal read-through checked source correspondence and SCB integration. No external certification.",
+    "date_eastern": "2027-01-01",
+    "disposition": "Accepted for the specified byte-level functions and exact statements.",
+    "limitations": [
+      "Reference correspondence through 24 rounds. No standalone bijectivity or inverse theorem for the whole permutation.",
+      "The two QSC extensions are separate from the six FIPS 202 modes. Byte inputs and byte outputs only.",
+      "No checked C or compiled refinement, side-channel guarantee, cSHAKE or KMAC framing, concrete security claim or change to any security premise."
+    ]
+  }
+}
