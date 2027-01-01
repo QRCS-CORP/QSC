@@ -27,7 +27,7 @@ QSC's public assurance programme evaluates cryptographic correctness, implementa
 
 **34 indexed component subjects · 1,247 stable test identifiers · 291 recorded design and implementation claims**
 
-[Complete assurance catalogue](Assurance/README.md#qualified-technology-catalogue) · [Machine-readable test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Qualification methods](Assurance/README.md#verification-disciplines-and-test-discovery) · [Technical security assessments](Assurance/README.md#technical-security-assessments)
+[Lean 4 design proofs](#lean-4-design-proofs) · [Complete assurance catalogue](Assurance/README.md#qualified-technology-catalogue) · [Machine-readable test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Qualification methods](Assurance/README.md#verification-disciplines-and-test-discovery) · [Technical security assessments](Assurance/README.md#technical-security-assessments)
 
 | Release information | Details |
 |---|---|
@@ -44,6 +44,7 @@ QSC's public assurance programme evaluates cryptographic correctness, implementa
 - [Documentation](#documentation)
 - [Release 1.4.0.0](#release-1400)
 - [Engineering Verification](#engineering-verification)
+  - [Lean 4 Design Proofs](#lean-4-design-proofs)
 - [Projects](#projects)
 - [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)
 - [Library Contents](#library-contents)
@@ -79,7 +80,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 |---|---|
 | **Post-Quantum Algorithms** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), six SHAKE SLH-DSA profiles (FIPS 205), Falcon, Classic McEliece, HQC and FrodoKEM-SHAKE (640, 976 and 1344); experimental Kyber-1280 is identified separately |
 | **Classical Algorithms** | AES, SHA-2/3, HMAC, ChaCha20-Poly1305, ECDH (P-256/P-384/P-521, X25519/X448), ECDSA (P-256/P-384/P-521), EdDSA (Ed25519/Ed448) |
-| **Proprietary Constructions** | RCS, CSX, QMAC, SCB - each with formal security analysis |
+| **Proprietary Constructions** | RCS, CSX, QMAC and SCB with [Lean 4 design proofs](#lean-4-design-proofs) |
 | **X.509 / PKI Infrastructure** | Certificate lifecycle: DER/PEM parsing and generation, chain verification, CRL and OCSP revocation, PKCS#10 CSR, PKCS#12 bundles, trust store management; ECDSA, ML-DSA and SLH-DSA certificate profiles; RFC 5280, RFC 6125, and X.690-oriented validation |
 | **TLS 1.3** | Integrated TLS 1.3 stack based on RFC 8446: 1-RTT, mTLS, PSK resumption, HelloRetryRequest, KeyUpdate, NewSessionTicket, ALPN, SNI/multi-certificate selection, peer-info inspection, verification-result reporting, socket timeout policy, framed-message helpers, and concurrent shutdown cleanup; no external TLS dependencies |
 | **Hybrid Post-Quantum Key Exchange** | ECDH + ML-KEM combined in a single TLS handshake flight; implemented IETF-aligned hybrid groups are X25519MLKEM768, SecP256r1MLKEM768, and SecP384r1MLKEM1024 |
@@ -254,6 +255,28 @@ These results are inspectable through the human-readable component reports and t
 - [Discipline applicability (JSON)](Assurance/applicability.json) and [dependency map (JSON)](Assurance/dependency-map.json): selection of applicable analysis methods and conditions for evidence inheritance.
 - [Source and implementation review](Assurance/Common/Reports/ImplementationReview/README.md), [coverage reconciliation](Assurance/Common/Reports/CoverageReconciliation/README.md), [analytical review](Assurance/Common/Reports/AnalyticalReview/README.md) and [design and protocol review](Assurance/Common/Reports/DesignProtocolReview/README.md): library-wide evidence assessments.
 - [Release qualification assessment](Assurance/Common/Reports/ReleaseQualification/README.md) and [SHA-256 evidence manifest](Assurance/SHA256SUMS): consolidated acceptance dispositions and publication integrity.
+
+### Lean 4 Design Proofs
+
+QRCS verified **88 statements** in Lean 4 about the mathematical models of QMAC, SCB, RCS, CSX and their shared functions. The models follow [QSC revision 58fcb80](https://github.com/QRCS-CORP/QSC/tree/58fcb80c538a777565c114372eb74ced3dc500fe). Separate [implementation assessments](Assurance/README.md#technical-security-assessments) examine the C code and selected compiled paths.
+
+- **70 exact results** hold for every input allowed by the model. For example, a QMAC message produces the same tag whether processed in one call or in chunks.
+- **18 conditional results** establish what follows from stated assumptions and limits on an adversary’s resources. Assigning security-bit ratings would also require evidence for the [underlying assumptions](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json).
+
+| Construction and proofs | Verified behavior | Conditional security result |
+|---|---|---|
+| [QMAC](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/QMAC/Design/Lean4/README.md) | Field multiplication, message framing and streaming produce the specified polynomial tag. | The [forgery bound](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/QMAC/Design/Lean4/Quantitative/README.md) assumes a unique nonce per issued tag, full-tag verification and a limit on how well an observer can distinguish the derived pair from two independent random values. |
+| [SCB-256 and SCB-512](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/SCB/Design/Lean4/README.md) | Each workspace line has a unique destination. The proofs account for memory use, hashing work and output length. | With a uniformly random secret seed and ideal functions, the [output bound](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/SCB/Design/Lean4/Quantitative/README.md) limits how well an observer can distinguish one generated output from random bytes. |
+| [RCS-256 and RCS-512](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/RCS/Design/Lean4/README.md) | The inverse transform recovers the input in all four profiles. Round keys and authentication keys occupy separate byte ranges. | The [privacy and forgery bounds](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/RCS/Design/Lean4/Quantitative/README.md) depend on key derivation, the keyed block permutation and tag generation. |
+| [CSX-512/20 and CSX-512/40](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/CSX/Design/Lean4/README.md) | Both profiles normalize the derivation name, extract separate keys and recover plaintext when both peers use matching chunk sizes. | The [privacy and forgery bounds](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Components/CSX/Design/Lean4/Quantitative/README.md) depend on key derivation, the keystream for the selected round count and tag generation. |
+
+**RCS and CSX record handling.** With a new context for each record, the proofs cover authenticated encryption with decryption of permitted requests. When state carries across records, the proofs bound the probability of accepting a forgery. A separate privacy bound for retained state assumes that every verification request is rejected.
+
+Both models require callers to use disjoint counter ranges, prevent replays and withhold plaintext until the full tag verifies. If verification fails, the caller discards the pending plaintext.
+
+**Shared functions.** The [Keccak, SHA-3 and SHAKE proofs](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Keccak/README.md) and [cSHAKE and KMAC proofs](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/SP800185/README.md) define the common byte operations. The 88 statements include [17 integration results](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/README.md) that connect each construction to the functions it uses. These cover, for example, which cSHAKE bytes supply each key and how RCS and CSX preserve the KMAC state between records.
+
+[Proof standard](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md) · [Quantitative framework](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/README.md) · [Integration evidence (JSON)](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/Results/evidence-review.json) · [Integration run](https://github.com/QRCS-CORP/QSC/actions/runs/53202077306)
 
 ### NIST ACVTS Demo Algorithm Qualification
 
@@ -626,7 +649,7 @@ The public C interfaces are guarded by `QSC_HARDWARE_ENABLED` and the relevant b
 
 ### Proprietary Component Specifications
 
-The original QRCS constructions are documented through published technical specifications and formal security-analysis papers. These materials describe their design, parameter choices, security assumptions and analytical results.
+The original QRCS constructions are documented through published technical specifications and formal security-analysis papers. These materials describe their design, parameter choices, security assumptions and analytical results. The [Lean 4 design proofs](#lean-4-design-proofs) link each construction to its machine-checked results and security assumptions.
 
 | Component | Description | Specification | Formal Analysis |
 |---|---|---|---|
