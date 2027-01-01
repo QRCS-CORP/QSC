@@ -1,0 +1,74 @@
+{
+  "campaign": "QSA-LEAN-14",
+  "revision": 1,
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "measured_commit": "6051423805ed0333e8740d8b6f18c74ee156ea16",
+  "extends": {
+    "campaign": "QSA-LEAN-05",
+    "row": "SCB-05",
+    "premise": "bridge",
+    "path": "../Quantitative/assumptions.json",
+    "sha256": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05"
+  },
+  "scope": {
+    "scope": "Extension QSA-LEAN-14 to QRCS-LEAN-1.0. One admitted SCB-256 or SCB-512 configuration, one uniform secret seed of profile width, one output of public length and an independent nonempty finite strategy list sampled by index. The comparison challenge is independent and uniform at the output length.",
+    "interface": "One shared permutation per sampled interaction, the same rate and permutation for named cSHAKE, SHA3 and SHAKE, including all public replies. The observer sees the challenge and can adaptively query canonical framed addresses. No direct access to the sampled permutation or its inverse, other correlated interfaces, other profiles or repeated releases.",
+    "resources": "Every branch must use canonical framing. The observer must qualify under the declared prices and chargeFor on both sides. The query and public byte budgets cover delivered calls including repeats. Charge all setup and local work in the computational eligibility policy.",
+    "eta": "Open for each challenge source. FixedEstimate compares the concrete 24-round Keccak model with one uniformly sampled state permutation in the complete SCB interaction.",
+    "delta": "Open for each challenge source. PairEstimate requires a finite joint law preserving all predicates of both marginal experiments and an upper bound on the probability that strategy, challenge, reply count or a delivered prefix fails to match.",
+    "loss": "The prior SCB ideal loss is charged once, after both comparisons. The cap and threshold apply to the distinguishing advantage for this single seeded output.",
+    "limits": "No numerical estimates, security-bit rating, password or memory-hardness claim, implementation refinement or assessment of other constructions."
+  },
+  "evidence": "Results/evidence-review.json",
+  "conditional_conclusion": [
+    "L14-11",
+    "L14-12"
+  ],
+  "bridge": {
+    "status": "conditional",
+    "measure": "absolute difference in acceptance probability",
+    "seeded": "eta_seeded + delta_seeded",
+    "uniform": "eta_uniform + delta_uniform",
+    "numerical_value": null
+  },
+  "advantage": {
+    "bound": "min(1, eta_seeded + delta_seeded + eta_uniform + delta_uniform + loss / population)",
+    "loss": "k*q + k*(k-1)/2, where k is the pass count plus two and q the public call limit",
+    "population": "Number of possible seeds in the selected profile"
+  },
+  "open": [
+    {
+      "id": "eta_seeded",
+      "challenge": "seeded",
+      "definition": "FixedEstimate",
+      "measure": "Absolute acceptance gap between fixed Keccak and a shared ideal permutation.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "delta_seeded",
+      "challenge": "seeded",
+      "definition": "PairEstimate",
+      "measure": "Failure to synchronize under a pairing with both complete marginal laws.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "eta_uniform",
+      "challenge": "uniform",
+      "definition": "FixedEstimate",
+      "measure": "Absolute acceptance gap between fixed Keccak and a shared ideal permutation.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "delta_uniform",
+      "challenge": "uniform",
+      "definition": "PairEstimate",
+      "measure": "Failure to synchronize under a pairing with both complete marginal laws.",
+      "status": "open",
+      "numerical_value": null
+    }
+  ],
+  "security_bit_rating": null
+}
