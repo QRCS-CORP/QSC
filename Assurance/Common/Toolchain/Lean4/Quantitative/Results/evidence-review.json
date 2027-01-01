@@ -1,0 +1,312 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-05",
+  "revision": 2,
+  "change": {
+    "target": "L05-04",
+    "reason": "Alpha-rename universally quantified v to _v in both witness signatures per Lean unusedVariables diagnostic. No change to the proposition, proof, dependent targets or warning policy.",
+    "old_type_sha256": "0228ad621c1483e95a04b1c6759c3fb9e6ae95e31d52fc14e6fc30b5392f6991",
+    "new_type_sha256": "708bb4ed36e347cf9c4fa8d4900cb278b9579c5bc7354505cf5354cc2865c5c6",
+    "previous_commit": "f62bb8d0d59f48c9d18a2c2357093629a7c0f405"
+  },
+  "scope": "Shared specification and loss accounting for four constructions. No existing theorem or qualification control was rechecked as a target.",
+  "repository": "QRCS-CORP/QSC",
+  "branch": "assurance/qsa-lean-00",
+  "baseline": "e51ba9966cd3029372781ae7462fd868225b0c87",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "workflow": ".github/workflows/assurance-qsa-lean-05.yml",
+  "measured_commit": "b0822b61ae7bff87d90e45695cc9bd8c5c955854",
+  "run_id": 53069440475,
+  "job_id": 164333264784,
+  "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069440475",
+  "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069440475/job/164333264784",
+  "attempt": 1,
+  "job_started": "2027-01-01T01:30:05Z",
+  "job_completed": "2027-01-01T01:31:08Z",
+  "date_eastern": "2026-12-31T20:31:08-05:00",
+  "conclusion": "success",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "plan_sha256": "1ec94f9f3ed8d7a9f08a82b5a453d6a1f323fc1811ac73236d5888a7d30987cb",
+  "artifact": {
+    "id": 18373800064,
+    "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069440475/artifacts/18373800064",
+    "path": "QSA-LEAN-05_18373800064.zip",
+    "size": 42562,
+    "sha256": "c20dc12694d08e15f36387a6e5924c7a1e1d17409d63840881722bf80b6ea43f",
+    "members": 23,
+    "checked_member_sha256": 22
+  },
+  "qualification_run": 52838402273,
+  "register_sha256": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
+  "earlier_evidence": {
+    "CSX-05": {
+      "artifact_sha256": "f4d2041aa8bbccb10cb7cc21786098dc2ae907a9265e9f122e64f3172d835528",
+      "run_id": 53035825644,
+      "status": {
+        "derive": "open",
+        "fresh": "open",
+        "stream": "open"
+      },
+      "type_sha256": "4267ca6cc72fb8ac23a4a4b58de93ee805c07df0de04e9f07992f3aa7a2e5f9b"
+    },
+    "CSX-06": {
+      "artifact_sha256": "b4d3a59ff848392e822dfde1301a8c7ecade0b65a8f2e21081da27154cacdc0e",
+      "run_id": 53053453108,
+      "status": {
+        "derive": "open",
+        "online": "open",
+        "stream": "open"
+      },
+      "type_sha256": "c5d781fe05bcb2d193e075a6f90412ce27d0b05dd6238b2b35124b95822ecabb"
+    },
+    "QMAC-05": {
+      "artifact_sha256": "40295d5fa69154b2d899ca6aaf907c99cf859649fa641dec1295e73e15c3de11",
+      "run_id": 52880722308,
+      "status": {
+        "joint": "open"
+      },
+      "type_sha256": "b04da2647da08cd430b12c415835bb33c0ba7dadf4380232b74a96d419d001f3"
+    },
+    "RCS-05": {
+      "artifact_sha256": "1665dfcc8ec74a8cdd58d031e25556f1dd97835ec11f3b051b6fde0f27fe1214",
+      "run_id": 52910716834,
+      "status": {
+        "derive": "open",
+        "fresh": "open",
+        "permutation": "open"
+      },
+      "type_sha256": "d93c6b7bcc9c52ab0cfc300371c09c2579505df15747094b60108e920e2bbcc7"
+    },
+    "RCS-06": {
+      "artifact_sha256": "a7e57f083b6e5528ab7bfee13a3b2a49ca6e9db7dfd0c9cb4200ea7b879505d6",
+      "run_id": 52912599659,
+      "status": {
+        "derive": "open",
+        "online": "open",
+        "permutation": "open"
+      },
+      "type_sha256": "b1a86751a831581c9640906179e1c8ce2885eb6caeaf5259feac6f98cd4c3081"
+    },
+    "SCB-05": {
+      "artifact_sha256": "40385ecd7b08d30db15b6c8ec73cbe9a555352c9ddb032f7d88ab3523f69dcd1",
+      "run_id": 52896582337,
+      "status": {
+        "bridge": "open",
+        "ideal": "ideal"
+      },
+      "type_sha256": "ee889a37bc60db56539f1a4a9eccb08673aa2a664723f0bdd89ae94c5a9ef499"
+    }
+  },
+  "source_blobs": {
+    "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+    "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+    "Source/QSC/intutils.c": "895963ef2f691fdec5f566944fe12396e5c2dc57",
+    "Source/QSC/intutils.h": "2625ccb78b16f9b578e0b46e8fbaba92cf109591",
+    "Source/QSC/memutils.h": "52bc4232f1b62c9065c33fc8f9ebaa085917ed09",
+    "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549",
+    "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+    "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+    "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "shared_controls_executed": 0,
+  "prior_exports_executed": 0,
+  "targets": [
+    {
+      "id": "L05-01",
+      "declaration": "QRCS.Quantitative.primitiveSpec",
+      "module": "SharedPrimitives",
+      "type": "(∀ (E : Environment) (a : Address) (m n : ℕ) (h : m ≤ n) (i : Fin m),\n      takeRow E a m i = takeRow E a n (Fin.castLE h i)) ∧\n    (∀ (p : Cipher) (E : Environment) (k : Word (keyBytes p)) (name : Name p)\n      (i : Fin (material p)) (j : Fin (keyBytes p)),\n      i.val < offset p + j.val ∧\n      (splitKeys E p k name).1 i = E (.derive p k name) i.val ∧\n      (splitKeys E p k name).2 j = E (.derive p k name) (offset p + j.val)) ∧\n    (∀ (E : Environment) (k n : Word 32) (info : List UInt8) (i j : Fin 32),\n      i.val < 32 + j.val ∧ (qmacPair E k n info).1 i = E (.joint k n info) i.val ∧\n      (qmacPair E k n info).2 j = E (.joint k n info) (32 + j.val)) ∧\n    (∀ (p : Cipher) (M : Machine p) (s : M.State) (xs ys : List Frame),\n      resume p M s (xs ++ ys) = resume p M (resume p M s xs) ys) ∧\n    (∀ (p : Cipher) (M : Machine p) (s : M.State) (xs : List Frame) (x : Frame),\n      resume p M s (xs ++ [x]) = (M.finish (resume p M s xs) x).2) ∧\n    (∀ (p : Seed) (data : List UInt8) (E : Environment) (i : Fin (seedBytes p)),\n      digest E p data i = E (.sha3 p data) i.val)",
+      "class": "exact",
+      "statement": "Specify common primitive interfaces, coherent XOF prefixes, paired key slices and retained-state continuation.",
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "cac36e7c574a882c1084a25da3435f7368467b8ef9adcd7b86af40b206158e51",
+      "disposition": "checked exact",
+      "model": "SharedPrimitives.lean",
+      "model_sha256": "61ff19d1369d5bd216448da35056fd63d24020aac50db525dceec8f44245bae8"
+    },
+    {
+      "id": "L05-02",
+      "declaration": "QRCS.Quantitative.registered",
+      "module": "AssumptionRegister",
+      "type": "(∀ p : Cipher, material p ≤ offset p ∧\n      (keyBytes p = 32 ∨ keyBytes p = 64)) ∧\n    (∀ p : Cipher,\n      factors (.auth p .fresh) = [.derive p, .tag p .fresh] ∧\n      factors (.auth p .online) = [.derive p, .tag p .online] ∧\n      Factor.tag p .fresh ∉ factors (.auth p .online) ∧\n      Factor.tag p .online ∉ factors (.auth p .fresh) ∧\n      factors (.ae p) = factors (.privacy p) ++ factors (.auth p .fresh) ∧\n      factors (.ae p) = [.derive p, .core p, .derive p, .tag p .fresh]) ∧\n    (∀ p : Seed, factors (.seedIdeal p) = [] ∧\n      factors (.seedConcrete p) = [.seedGame p true, .seedGame p false]) ∧\n    factors .forgery = [.joint] ∧\n    (∀ (r : Prices) (a b : Budget), Within a b → work r a ≤ work r b) ∧\n    (∀ (q v d : ℕ), (qmacCost q v d).calls = q + v ∧\n      (qmacCost q v d).blocks = (q + v) * d) ∧\n    (∀ (r : Prices) (w : Budget) (n : ℕ),\n      work r {w with bytes := w.bytes + n} = work r w + n * r.byteCost)",
+      "class": "exact",
+      "statement": "Separate primitive premises by mode and profile. Account for repeated visits, calls and complete simulator budgets.",
+      "axioms": [
+        "Classical.choice",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "88b6192fc6e3e3595ad723aef771c52e4b988064fd41c8edb9ae1da31b1364ac",
+      "disposition": "checked exact",
+      "model": "AssumptionRegister.lean",
+      "model_sha256": "efaa8a9cfc0777c80d36c2c71d36857028cd250edd0efc31925cf538a74e52ee"
+    },
+    {
+      "id": "L05-03",
+      "declaration": "QRCS.Quantitative.quantitative",
+      "module": "QuantitativeBounds",
+      "type": "(∀ (B : Bank) (w : Budget) (e : Factor → ℚ) (fs : List Factor) (x y : ℚ),\n      Bounded B w e → Path B w fs x y → |x - y| ≤ charge e fs) ∧\n    (∀ (B : Bank) (u : Usage) (e : Factor → ℚ) (m : Metric) (x y z : ℚ),\n      Bounded B u.limit e → Path B u.limit (factors m) x y →\n      |y - z| ≤ remainder u m → |x - z| ≤ cap m →\n      |x - z| ≤ ceiling u e m) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Seed) (x y a b : ℚ),\n      |x - a| ≤ e (.seedGame p true) → |y - b| ≤ e (.seedGame p false) →\n      |a - b| ≤ seedLoss u p → |x - y| ≤ 1 →\n      |x - y| ≤ ceiling u e (.seedConcrete p)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher) (x y z : ℚ),\n      x ≤ ceiling u e (.privacy p) → y ≤ ceiling u e (.auth p .fresh) →\n      z ≤ x + y → z ≤ 1 / 2 → z ≤ ceiling u e (.ae p)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher),\n      total u e (.ae p) = total u e (.privacy p) + total u e (.auth p .fresh)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (m : Metric) (x : ℚ) (k : ℕ),\n      x ≤ ceiling u e m → total u e m * 2 ^ k ≤ 1 → x ≤ 1 / 2 ^ k) ∧\n    (∀ (u : Usage) (e : Factor → ℚ),\n      total u e .forgery = e .joint + (u.limit.checks : ℚ) * u.degree / 2 ^ 256) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher) (m : Mode),\n      total u e (.auth p m) =\n        e (.derive p) + e (.tag p m) + (u.limit.checks : ℚ) / 2 ^ (8 * keyBytes p)) ∧\n    (∀ (u : Usage) (e : Factor → ℚ) (p : Cipher),\n      total u e (.privacy p) = e (.derive p) + e (.core p) + switching p u.limit.blocks)",
+      "class": "conditional",
+      "statement": "Bound covered comparison paths and transfer ideal losses. Preserve two SCB comparisons and both fresh AE derivation charges. Verify dyadic thresholds at fixed budgets.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "2e3eb3aa9fd4d53cacaef4164fa34d8fb0dabbfd5894bffe917072127b6f6c59",
+      "disposition": "checked conditional",
+      "model": "QuantitativeBounds.lean",
+      "model_sha256": "4f831dfc2d32854fe24a8f37f17d1205d5d98de55b5ad12c07fbe608adfbc556"
+    },
+    {
+      "id": "L05-04",
+      "declaration": "QRCS.Quantitative.witnesses",
+      "module": "ScopeWitnesses",
+      "type": "(∀ (I : Instances) (_v : (f : Factor) → Interface f),\n      ∃ B : Bank, B.instanceData = I ∧ Bounded B sampleBudget (fun _ => 1 / 8) ∧\n        Path B sampleBudget [.joint] 1 1) ∧\n    (∀ (p : Cipher),\n      factors (.auth p .online) ≠ factors (.auth p .fresh) ∧\n      (8 * keyBytes p = 256 ∨ 8 * keyBytes p = 512)) ∧\n    (∀ (p : Seed), (seedBytes p, rate p) = (32, 136) ∨\n      (seedBytes p, rate p) = (64, 72)) ∧\n    (∀ u : Usage, u.limit.checks = 0 →\n      total u (fun _ => 1 / 8) .forgery = 1 / 8) ∧\n    (∀ (u : Usage) (p : Seed), u.passes = 1 → u.limit.calls = 1 →\n      seedLoss u p = 6 / 2 ^ (8 * seedBytes p)) ∧\n    (∀ x : ℚ, x ≤ 1 / 8 + 1 / 16 + 1 / 16 → x ≤ 1 / 2 ^ (2 : ℕ))",
+      "class": "exact",
+      "statement": "Exhibit eligible tests and boundary arithmetic for the formal accounting model.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "708bb4ed36e347cf9c4fa8d4900cb278b9579c5bc7354505cf5354cc2865c5c6",
+      "disposition": "checked exact",
+      "model": "ScopeWitnesses.lean",
+      "model_sha256": "167cf5f27b2d68175fc232a389b7b510bbeb67f0ef6fdac40dbad314fd7dad44"
+    }
+  ],
+  "diagnostics": [
+    {
+      "measured_commit": "a5f52a015af95834da6fd06b5834db55b5ff284c",
+      "run_id": 53069024117,
+      "job_id": 164331898499,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069024117",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069024117/job/164331898499",
+      "attempt": 1,
+      "job_started": "2027-01-01T01:26:15Z",
+      "job_completed": "2027-01-01T01:27:30Z",
+      "date_eastern": "2026-12-31T20:27:30-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "eb880f90ac08972474d861fa49fb239ad04b2e788abb7b95ade42dfa4c5ed916",
+      "artifact": {
+        "id": 18372023310,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069024117/artifacts/18372023310",
+        "path": "QSA-LEAN-05_18372023310.zip",
+        "size": 41397,
+        "sha256": "c79bf7503d7b304127ad2ea31e0940ad329e9883e7a2c9fa54942e9e15ad4b32",
+        "members": 21,
+        "checked_member_sha256": 20
+      },
+      "disposition": "Diagnostic only. The witness compilation stopped on deprecated if_pos with warnings treated as errors. Verify was never reached. The correction uses simp [point] and leaves every registered type intact."
+    },
+    {
+      "measured_commit": "f62bb8d0d59f48c9d18a2c2357093629a7c0f405",
+      "run_id": 53069251876,
+      "job_id": 164332638562,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069251876",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069251876/job/164332638562",
+      "attempt": 1,
+      "job_started": "2027-01-01T01:28:17Z",
+      "job_completed": "2027-01-01T01:29:18Z",
+      "date_eastern": "2026-12-31T20:29:18-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "4beeeba3bcc9419e00205eefcabcdf82aae2e64d4a3657129668eee64cc7602f",
+      "artifact": {
+        "id": 18371689476,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53069251876/artifacts/18371689476",
+        "path": "QSA-LEAN-05_18371689476.zip",
+        "size": 41498,
+        "sha256": "5006ca1e4f61b1ef5b63c853dcb88f438454e2f0a08501a7623e6d4fb951652f",
+        "members": 21,
+        "checked_member_sha256": 20
+      },
+      "disposition": "Diagnostic only. The witness declaration used a variable name absent from its conclusion. The correction renames v to _v in both declarations. This preserves the proposition up to alpha-equivalence. No audit ran and no linter was disabled."
+    }
+  ],
+  "toolchain": {
+    "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lake": "Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)",
+    "lean_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "vcvio": "7afd4eb5305c91131136797f3b7b477c651b85cd",
+    "dependencies": {
+      "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "PolyFun": "e257e755c55ed4b9bdd9ee9fe8455960c79744af",
+      "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "QuantumFoundations": "30465c1778273a4f1786dbed05f07006a2ad2a1c",
+      "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "cslib": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+    },
+    "imports": [
+      "Mathlib.Algebra.Order.Field.Rat",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum"
+    ]
+  },
+  "verification": {
+    "plan_inputs": 8,
+    "retained_input_pins": 26,
+    "type_checks": 4,
+    "compiler_warnings": 0,
+    "unapproved_axioms": [],
+    "log": "Verify.log",
+    "member_sha256": {
+      "AssumptionRegister.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "QuantitativeBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ScopeWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "SharedPrimitives.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "Verify.log": "0e1392fe182a9dba380023116e170ee7280217d9cdaee2ada9aa9f66607cec9f",
+      "build.log": "071c42969fe16013d4a6233bcdb8c86ab9d03b5f80913fd2be43b81c05773d48",
+      "commands.json": "6401c7a150d194cc7fbc9cdc1dbf7b046ae7e0fa85f52dc794c937460229d2c9",
+      "environment.json": "329b68a6e3826b027a9691a267faf31e123a941e34f9a9c75e0cd7d4a124fe9c",
+      "inputs/AssumptionRegister.lean": "efaa8a9cfc0777c80d36c2c71d36857028cd250edd0efc31925cf538a74e52ee",
+      "inputs/QuantitativeBounds.lean": "4f831dfc2d32854fe24a8f37f17d1205d5d98de55b5ad12c07fbe608adfbc556",
+      "inputs/ScopeWitnesses.lean": "167cf5f27b2d68175fc232a389b7b510bbeb67f0ef6fdac40dbad314fd7dad44",
+      "inputs/SharedPrimitives.lean": "61ff19d1369d5bd216448da35056fd63d24020aac50db525dceec8f44245bae8",
+      "inputs/Verify.lean": "7e6ecfded49b86b6b11b5053e74d0aaaef99ad0d84a9b06dff32c68f6b7502a4",
+      "inputs/assumptions.json": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
+      "inputs/assurance-qsa-lean-05.yml": "54579c96daa83e935d287f74dc1ce683572171dec60d26a51bdabc905ef14aff",
+      "inputs/plan.json": "1ec94f9f3ed8d7a9f08a82b5a453d6a1f323fc1811ac73236d5888a7d30987cb",
+      "inputs/run.py": "e08578b90099821b7bdb6ad166f01a227d4abb0f5bb767243f2552890366dc0b",
+      "lake-manifest.json": "b94c839461fa8e0aabbe787ccf691322d44d8a6990cc290d93c301e39e147d3a",
+      "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+      "results.json": "effd815fb835cdb4d2430986b960c0dcd73f3354cc2366cf98d943cb06577f16",
+      "scope.json": "1b44d57be33a4c3c872a93e2853010d132b2aca3b006b16291de5a25259382ba"
+    }
+  },
+  "review": {
+    "role": "Codex, internal proof engineering and evidence review",
+    "independence": "Separate internal review of the first three modules against the retained assumptions and formulas. Integration, example correction and hosted evidence were reviewed by the implementing agent. No external certification.",
+    "disposition": "Accepted for shared framework scope only.",
+    "limitations": [
+      "The shared signatures and rational calculus do not instantiate any deployed primitive or assign a numerical gap.",
+      "The six existing conditional results are linked by evidence identity and reviewed formula correspondence. Their probability models are not imported or proved equivalent to Bank.",
+      "Use requires model-specific admissibility, simulation coverage, primitive bounds and shared-environment correspondence. No real-world strength rating, quantum or multi-user guarantee, source refinement or memory-hardness claim."
+    ]
+  }
+}
