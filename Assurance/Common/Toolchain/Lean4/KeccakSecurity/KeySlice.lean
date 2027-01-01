@@ -97,7 +97,7 @@ private theorem restore {K I R : Type} (k : K) (F : K × I → R) (G : I → R) 
   by_cases h : j = k
   · subst j
     simp [replaceRow]
-  · simp only [replaceRow, if_neg h]
+  · simp only [replaceRow, ite_eq_right h]
 
 /-- Keep exactly one common tape and one master across the complete table. -/
 private def exchangeRows (C K I R : Type) :
