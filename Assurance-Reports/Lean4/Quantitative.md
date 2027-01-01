@@ -21,6 +21,8 @@ Suppose the longest QMAC message is 64 bytes and at most eight full tags are che
 
 For the keyed construction, the proof adds an allowance for how well an observer could distinguish the derived pair of values from independent uniform values. Call that allowance ε. The full bound is the smaller of one and **ε + 2⁻²⁵¹**. A reviewer needs evidence for ε under the same resources and key-use conditions. The exponent 251 describes one term in this example. It is not a rating for QMAC.
 
+The [QSA-LEAN-13 proof](KeccakSecurity.md) derives a sufficient allowance ε = η + δ for QMAC. It separates the comparison with an ideal permutation from the comparison with a random table. Each estimate must cover the relevant experiment.
+
 ## How the shared proof works
 
 A comparison replaces one operation with an ideal one and measures the change in the probability of the same event. A *gap* is an upper bound on that change. To use several comparisons together, each must cover the strategies and work used by the next step. An implementation equation alone supplies no numerical gap.

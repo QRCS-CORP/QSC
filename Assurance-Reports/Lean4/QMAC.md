@@ -4,7 +4,9 @@
 
 [Lean 4 assurance](README.md) · [QSC assurance](../README.md) · [Shared functions](Primitives.md) · [Security assumptions](Quantitative.md) · [Integration](Integration.md)
 
-**13 checked statements including integration** · 10 exact and 3 conditional · Lean 4.37.0
+**13 statements through QSA-LEAN-12** · 10 exact and 3 conditional · Lean 4.37.0
+
+The [eight shared Keccak and QMAC results](KeccakSecurity.md) in QSA-LEAN-13 extend this analysis. The proof directory counts them separately.
 
 ## How a message becomes a tag
 
@@ -40,6 +42,8 @@ The analysis uses one uniformly random secret key. The caller must issue at most
 **Probability of at least one forgery ≤ min(1, ε + v × d / 2²⁵⁶).**
 
 The exact part of the argument starts with the formal polynomial defined by each frame. Its linear coefficient contains the length block, so the message remains identifiable even with leading zero blocks. Distinct messages give distinct formal polynomials. At a uniformly random H, the probability that their evaluations have a specified difference is at most min(1, d / 2²⁵⁶). The adaptive proof accounts for repeated queries against the same hidden values.
+
+The [joint derivation proof](KeccakSecurity.md) permits ε = η + δ. The first term covers the change to an ideal permutation and the second covers the change to a random reply table. Both estimates remain open.
 
 The extra ε covers the joint derivation over the whole interaction. Its estimate must cover the simulation, including up to q + v derivations, (q + v)d block steps and the local and byte-processing work. With no verification attempts, the success probability is zero.
 
