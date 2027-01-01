@@ -84,7 +84,7 @@ private def sample (I : Instances) (v : (f : Factor) → Interface f) : Bank whe
   allowed := fun _ _ _ => True
 
 theorem witnesses :
-    (∀ (I : Instances) (v : (f : Factor) → Interface f),
+    (∀ (I : Instances) (_v : (f : Factor) → Interface f),
       ∃ B : Bank, B.instanceData = I ∧ Bounded B sampleBudget (fun _ => 1 / 8) ∧
         Path B sampleBudget [.joint] 1 1) ∧
     (∀ (p : Cipher),

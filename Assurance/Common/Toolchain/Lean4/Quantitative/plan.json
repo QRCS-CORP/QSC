@@ -1,6 +1,6 @@
 {
   "campaign": "QSA-LEAN-05",
-  "revision": 1,
+  "revision": 2,
   "standard": "QRCS-LEAN-1.0",
   "qualification_run": 52838402273,
   "baseline": "e51ba9966cd3029372781ae7462fd868225b0c87",
@@ -34,7 +34,7 @@
       "id": "L05-04",
       "declaration": "QRCS.Quantitative.witnesses",
       "module": "ScopeWitnesses",
-      "type": "(∀ (I : Instances) (v : (f : Factor) → Interface f),\n      ∃ B : Bank, B.instanceData = I ∧ Bounded B sampleBudget (fun _ => 1 / 8) ∧\n        Path B sampleBudget [.joint] 1 1) ∧\n    (∀ (p : Cipher),\n      factors (.auth p .online) ≠ factors (.auth p .fresh) ∧\n      (8 * keyBytes p = 256 ∨ 8 * keyBytes p = 512)) ∧\n    (∀ (p : Seed), (seedBytes p, rate p) = (32, 136) ∨\n      (seedBytes p, rate p) = (64, 72)) ∧\n    (∀ u : Usage, u.limit.checks = 0 →\n      total u (fun _ => 1 / 8) .forgery = 1 / 8) ∧\n    (∀ (u : Usage) (p : Seed), u.passes = 1 → u.limit.calls = 1 →\n      seedLoss u p = 6 / 2 ^ (8 * seedBytes p)) ∧\n    (∀ x : ℚ, x ≤ 1 / 8 + 1 / 16 + 1 / 16 → x ≤ 1 / 2 ^ (2 : ℕ))",
+      "type": "(∀ (I : Instances) (_v : (f : Factor) → Interface f),\n      ∃ B : Bank, B.instanceData = I ∧ Bounded B sampleBudget (fun _ => 1 / 8) ∧\n        Path B sampleBudget [.joint] 1 1) ∧\n    (∀ (p : Cipher),\n      factors (.auth p .online) ≠ factors (.auth p .fresh) ∧\n      (8 * keyBytes p = 256 ∨ 8 * keyBytes p = 512)) ∧\n    (∀ (p : Seed), (seedBytes p, rate p) = (32, 136) ∨\n      (seedBytes p, rate p) = (64, 72)) ∧\n    (∀ u : Usage, u.limit.checks = 0 →\n      total u (fun _ => 1 / 8) .forgery = 1 / 8) ∧\n    (∀ (u : Usage) (p : Seed), u.passes = 1 → u.limit.calls = 1 →\n      seedLoss u p = 6 / 2 ^ (8 * seedBytes p)) ∧\n    (∀ x : ℚ, x ≤ 1 / 8 + 1 / 16 + 1 / 16 → x ≤ 1 / 2 ^ (2 : ℕ))",
       "class": "exact",
       "statement": "Exhibit eligible tests and boundary arithmetic for the formal accounting model."
     }
@@ -52,12 +52,12 @@
     "Mathlib.Tactic.NormNum"
   ],
   "files": {
-    ".github/workflows/assurance-qsa-lean-05.yml": "f78715bd00106fd24ec019b3ff977f5f33b882419881e87c6e5ce7266d6ea81a",
+    ".github/workflows/assurance-qsa-lean-05.yml": "54579c96daa83e935d287f74dc1ce683572171dec60d26a51bdabc905ef14aff",
     "Assurance/Common/Toolchain/Lean4/Quantitative/AssumptionRegister.lean": "efaa8a9cfc0777c80d36c2c71d36857028cd250edd0efc31925cf538a74e52ee",
     "Assurance/Common/Toolchain/Lean4/Quantitative/QuantitativeBounds.lean": "4f831dfc2d32854fe24a8f37f17d1205d5d98de55b5ad12c07fbe608adfbc556",
-    "Assurance/Common/Toolchain/Lean4/Quantitative/ScopeWitnesses.lean": "45e690f5707da167e44b8dc00e6f5cbef0393ecabba814107c8b83759c531c9c",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/ScopeWitnesses.lean": "167cf5f27b2d68175fc232a389b7b510bbeb67f0ef6fdac40dbad314fd7dad44",
     "Assurance/Common/Toolchain/Lean4/Quantitative/SharedPrimitives.lean": "61ff19d1369d5bd216448da35056fd63d24020aac50db525dceec8f44245bae8",
-    "Assurance/Common/Toolchain/Lean4/Quantitative/Verify.lean": "36278b728e2f3cb8d337eca4e552794092239fe3ef24edd0a31a029886c41c60",
+    "Assurance/Common/Toolchain/Lean4/Quantitative/Verify.lean": "7e6ecfded49b86b6b11b5053e74d0aaaef99ad0d84a9b06dff32c68f6b7502a4",
     "Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
     "Assurance/Common/Toolchain/Lean4/Quantitative/run.py": "e08578b90099821b7bdb6ad166f01a227d4abb0f5bb767243f2552890366dc0b"
   },
@@ -88,5 +88,12 @@
     "Assurance/Components/CSX/Design/Lean4/Online/Results/evidence-review.json": "f5490006adf38a48038c3cc4544774b3097a2dfb7eb0faeeed3d61103515b3a4",
     "Assurance/Components/CSX/Design/Lean4/Online/OnlineSecurity.lean": "fbe8348a90c8b91f4303f778e052a834c891921589a5fdb357c1d11d8789e4ec",
     "Assurance/Components/CSX/Design/Lean4/Online/plan.json": "96a92301d1d36fe28fee803fca2ea1d74f67fcc7aeaa5b0b9127f0fe81bc0b94"
+  },
+  "change": {
+    "target": "L05-04",
+    "reason": "Alpha-rename universally quantified v to _v in both witness signatures per Lean unusedVariables diagnostic. No change to the proposition, proof, dependent targets or warning policy.",
+    "old_type_sha256": "0228ad621c1483e95a04b1c6759c3fb9e6ae95e31d52fc14e6fc30b5392f6991",
+    "new_type_sha256": "708bb4ed36e347cf9c4fa8d4900cb278b9579c5bc7354505cf5354cc2865c5c6",
+    "previous_commit": "f62bb8d0d59f48c9d18a2c2357093629a7c0f405"
   }
 }

@@ -124,7 +124,7 @@ example : (∀ (B : Bank) (w : Budget) (e : Factor → ℚ) (fs : List Factor) (
 
 #print axioms QRCS.Quantitative.quantitative
 
-example : (∀ (I : Instances) (v : (f : Factor) → Interface f),
+example : (∀ (I : Instances) (_v : (f : Factor) → Interface f),
       ∃ B : Bank, B.instanceData = I ∧ Bounded B sampleBudget (fun _ => 1 / 8) ∧
         Path B sampleBudget [.joint] 1 1) ∧
     (∀ (p : Cipher),
