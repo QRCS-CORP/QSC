@@ -114,8 +114,15 @@ private theorem absolute_count (x y : ℕ) :
 private theorem normalize (d : Config) (coins : List Strategy) :
     |sampled d coins - independent d coins| =
       (gap (tapes d coins) (hidden d) (real d) (ideal d) : ℚ) / mass d coins := by
+  have quotient (x : ℚ) : |x / (mass d coins : ℚ)| = |x| / (mass d coins : ℚ) := by
+    have hp : (0 : ℚ) ≤ mass d coins := Nat.cast_nonneg _
+    rcases le_total 0 x with hx | hx
+    · rw [abs_of_nonneg (div_nonneg hx hp), abs_of_nonneg hx]
+    · have h := div_nonneg (neg_nonneg.mpr hx) hp
+      rw [neg_div] at h
+      rw [abs_of_nonpos (neg_nonneg.mp h), abs_of_nonpos hx, neg_div]
   unfold sampled independent gap
-  rw [← sub_div, abs_div, abs_of_nonneg (Nat.cast_nonneg (mass d coins)), absolute_count]
+  rw [← sub_div, quotient, absolute_count]
 
 /-- The number of observer calls is distinct from the internal pass schedule. -/
 def usage (d : Config) : Usage := ⟨⟨0, d.q, 0, 0, 0, d.budget⟩, 0, d.cpu⟩

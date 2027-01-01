@@ -1,7 +1,7 @@
 {
   "standard": "QRCS-LEAN-1.0",
   "campaign": "QSA-LEAN-07",
-  "revision": 1,
+  "revision": 2,
   "source": "58fcb80c538a777565c114372eb74ced3dc500fe",
   "baseline": "0ca08084c98d5079a237bd3d7b7891754c437536",
   "qualification_run": 52838402273,
@@ -150,11 +150,11 @@
     "Mathlib.Tactic.NormNum"
   ],
   "files": {
-    ".github/workflows/assurance-qsa-lean-07.yml": "8872a73f102a6a873d303eb43212569eccab46cfcdad246f8d204b6934719e27",
+    ".github/workflows/assurance-qsa-lean-07.yml": "3d93aa33372a384d07697307fdc2318fe77a494d2a6163759dc5877183dbe502",
     "Assurance/Components/SCB/Design/Lean4/Quantitative/run.py": "5a9f990aa0fec67c115ade6de4a3ff03fdbf2cf25857863925d31e11b6279f56",
     "Assurance/Components/SCB/Design/Lean4/Quantitative/ScbExamples.lean": "d780bccb7f980a822b91e4a5151ea4348b4ad35dd32fe466bf571948957132a8",
     "Assurance/Components/SCB/Design/Lean4/Quantitative/ScbLimits.lean": "cfcf8884596a1a7c871c1a7b77e4ea61f6ee46004fb92015bf5478c7451ecc0d",
-    "Assurance/Components/SCB/Design/Lean4/Quantitative/ScbProbability.lean": "513793e1b706829f118bdf677a51dfe27a5431dc15e20843a04c3e6a1d3088ea",
+    "Assurance/Components/SCB/Design/Lean4/Quantitative/ScbProbability.lean": "28e0b06e5e8fb6c48b42ecbc82fe61d4021b0a4d7d07b195800edc2c8fc5e0f7",
     "Assurance/Components/SCB/Design/Lean4/Quantitative/ScbRows.lean": "fc01d5595376e3a64cb154b1dae29b7c1853e0b3056af6795c8fe74bd9af9e2a",
     "Assurance/Components/SCB/Design/Lean4/Quantitative/ScbTransfer.lean": "283d120eebe00b8318a0eb60be1921830fe00340989db1bb7186869082201b34",
     "Assurance/Components/SCB/Design/Lean4/Quantitative/Verify.lean": "12f42db3e1672f2c6eb2ae4a822ab56ae57bc5840c6e6fbf878ea5d63fb436c8",
