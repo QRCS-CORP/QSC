@@ -1,0 +1,823 @@
+{
+  "standard": "QRCS-LEAN-1.0",
+  "campaign": "QSA-LEAN-12",
+  "revision": 3,
+  "profile": {
+    "QMAC": [
+      "QMAC-256"
+    ],
+    "SCB": [
+      "SCB-256",
+      "SCB-512"
+    ],
+    "RCS": [
+      "r256",
+      "r256extended",
+      "r512",
+      "r512extended"
+    ],
+    "CSX": [
+      "csx20",
+      "csx40"
+    ]
+  },
+  "assumptions": {
+    "bytes": "QSA-LEAN-10 and QSA-LEAN-11 byte models with the fixed Keccak-f[1600] permutation. The 72-byte-rate cSHAKE and KMAC modes are QSC extensions.",
+    "fields": "Use representable encoded bit lengths and valid on-profile byte inputs for the corresponding QSC calls. Quantitative table rows outside each adapter stay external.",
+    "QMAC": "One cSHAKE256 stream. The master is the data, the nonce is the name and info is the customization. QMAC uses its field recurrence for tags.",
+    "SCB": "Use the SCB v1.d name, SHAKE when both fields are empty, SHA3 for pass digests and SHAKE for release. Internal addresses are already padded. No KMAC call is added.",
+    "RCS": "The authenticated profile determines the fixed name, schedule length, rate and next whole-block MAC offset. Use the supplied customization.",
+    "CSX": "Both profiles request the normalized 14-byte name and empty customization. Read two 64-byte keys at offsets 0 and 72.",
+    "records": "RCS and CSX use the same permutation in derivation, setup and record processing. Fresh tags use KMAC with empty customization. Retained histories carry state through scheduled checkpoints and do not restart KMAC per record.",
+    "scope": "Functional agreement of the registered Lean definitions. No assertion of C refinement, primitive security, probability estimates, unconditional security or bit ratings. All earlier security premises remain separate."
+  },
+  "scope": "Exact functional composition of the four Lean construction models with the common permutation, sponge and byte-oriented functions.",
+  "repository": "QRCS-CORP/QSC",
+  "branch": "assurance/qsa-lean-00",
+  "baseline": "6ce9ae8c600cf91969eb2994b1a68e39b68bfa4d",
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "workflow": ".github/workflows/assurance-qsa-lean-12.yml",
+  "measured_commit": "e7107254d29dc8145452fc100936d1eac51e96f2",
+  "run_id": 53202077306,
+  "job_id": 164751303673,
+  "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53202077306",
+  "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53202077306/job/164751303673",
+  "attempt": 1,
+  "job_started": "2027-01-01T21:26:11Z",
+  "job_completed": "2027-01-01T21:28:22Z",
+  "date_eastern": "2027-01-01T16:28:22-05:00",
+  "conclusion": "success",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "plan_sha256": "7bc63d38356f30c8c19b02d4ce1230e796c33141c2af79e8726b9ae821e97cc9",
+  "artifact": {
+    "id": 18426138992,
+    "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53202077306/artifacts/18426138992",
+    "path": "QSA-LEAN-12_18426138992.zip",
+    "size": 105128,
+    "sha256": "cc340b0c1541a09e103a7d065daa3530242b0e705ab2da63d55fd8368da25435",
+    "members": 192,
+    "checked_member_sha256": 191
+  },
+  "qualification_run": 52838402273,
+  "earlier_evidence": {
+    "QSA-LEAN-06": 53073813003,
+    "QSA-LEAN-07": 53083676353,
+    "QSA-LEAN-08": 53187818511,
+    "QSA-LEAN-09": 53189242328,
+    "QSA-LEAN-10": 53194990505,
+    "QSA-LEAN-11": 53199627693
+  },
+  "source_blobs": {
+    "Source/QSC/csx.c": "a8870d938ddb6aecee004f94838fc0787d648f57",
+    "Source/QSC/csx.h": "62f167e5fd58f17af2dc7ad13350704a135ecdd4",
+    "Source/QSC/qmac.c": "45f2e374027059a52f0d55a4aa77eaaf7d211549",
+    "Source/QSC/qmac.h": "62eaf421d77bbb93d220175dfba821330de94e3e",
+    "Source/QSC/rcs.c": "20690c657296ab7351ead506fa04777c6b7d3dd5",
+    "Source/QSC/rcs.h": "facd835e374c2624b432194932edc60a918c0936",
+    "Source/QSC/scb.c": "1907b7f2f6082e49c47f4a4b6f20bd764718311a",
+    "Source/QSC/scb.h": "5b9bf109c0c1baf57e840446765fea3b0a137715",
+    "Source/QSC/sha3.c": "a42c0a178acd2e51a99ccbce910b4d9a2ea492d7",
+    "Source/QSC/sha3.h": "679e3c307e38e5b7d50224b327b6eb01a63bd65d"
+  },
+  "shared_controls_executed": 0,
+  "prior_exports_executed": 0,
+  "targets": [
+    {
+      "id": "L12-01",
+      "component": "QMAC",
+      "module": "QmacIntegration",
+      "declaration": "QRCS.Integration.Qmac.jointRow",
+      "class": "exact",
+      "statement": "Map the nonce, customization and key to each byte of the named cSHAKE256 row.",
+      "type": "∀ (E : Environment) (k n : Block) (s : Bytes) (len : Nat),\n      plain n.val s = false ∧\n      header 136 n.val s = bytepad 136 (([2, 1, 0] ++ n.val) ++ encodeString s) ∧\n      (s.length * 8 < 2^64 → splitString (encodeString s) = (s, [])) ∧\n      (cshake .shake256 k.val n.val s len).length = len ∧\n      cshake .shake256 k.val n.val s len =\n        QRCS.Keccak.sponge QRCS.Keccak.fixed 136 0x04 (header 136 n.val s ++ k.val) len ∧\n      (∀ i : Nat, i < len →\n        (rows E (.joint (writeWord k) (writeWord n) (writeInfo s)) i).toFin =\n          (cshake .shake256 k.val n.val s len).getD i 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "f8bd378efb73ccc431b9fa10444eaad06eb3148e6971542ee59073ef174461ed",
+      "disposition": "checked exact",
+      "model": "QmacIntegration.lean",
+      "model_sha256": "c79c9b1256796c42d1fa039309206990a36728bcf6ded29da9c3ff88769c8d9e",
+      "profiles": [
+        "QMAC-256"
+      ],
+      "verifier_log": "logs/QMAC/VerifyQmac.log"
+    },
+    {
+      "id": "L12-02",
+      "component": "QMAC",
+      "module": "QmacIntegration",
+      "declaration": "QRCS.Integration.Qmac.extraction",
+      "class": "exact",
+      "statement": "Recover H and F from successive 32-byte halves of a single response.",
+      "type": "∀ (E : Environment) (k n : Block) (s : Bytes),\n      derivePair (rows E) k n s = (hashKey k n s, maskKey k n s) ∧\n      (derivePair (rows E) k n s).1.val = (cshake .shake256 k.val n.val s 64).take 32 ∧\n      (derivePair (rows E) k n s).2.val = (cshake .shake256 k.val n.val s 64).drop 32 ∧\n      (derivePair (rows E) k n s).1.val ++ (derivePair (rows E) k n s).2.val =\n        cshake .shake256 k.val n.val s 64",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "6614e72e9c45c2b362fb2f1fc8cfcce122f417e1c221c84c407571c22b236137",
+      "disposition": "checked exact",
+      "model": "QmacIntegration.lean",
+      "model_sha256": "c79c9b1256796c42d1fa039309206990a36728bcf6ded29da9c3ff88769c8d9e",
+      "profiles": [
+        "QMAC-256"
+      ],
+      "verifier_log": "logs/QMAC/VerifyQmac.log"
+    },
+    {
+      "id": "L12-03",
+      "component": "QMAC",
+      "module": "QmacIntegration",
+      "declaration": "QRCS.Integration.Qmac.keyedTags",
+      "class": "exact",
+      "statement": "Bind the keyed table, arbitrary message partitions and polynomial tag to the same two halves.",
+      "type": "∀ {I : Type} (E : Environment) (u : Inputs I) (k : Block) (i : I) (cs : List Bytes),\n      encodeTable (keyed (derivePair (rows E)) u k) = rowTable (rows E) u (writeWord k) ∧\n      keyed (derivePair (rows E)) u k i =\n        (hashKey k (u i).1 (u i).2, maskKey k (u i).1 (u i).2) ∧\n      tag (keyed (derivePair (rows E)) u k i) cs.flatten =\n        streamTag (hashKey k (u i).1 (u i).2) (maskKey k (u i).1 (u i).2) cs ∧\n      encode (tag (keyed (derivePair (rows E)) u k i) cs.flatten) =\n        (messagePoly cs.flatten).eval (encode (hashKey k (u i).1 (u i).2)) +\n          encode (maskKey k (u i).1 (u i).2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "92081dfdcb5c21a81eb2e708d335579d5b3d96e13824a6b26f0b688d49d2f6a2",
+      "disposition": "checked exact",
+      "model": "QmacIntegration.lean",
+      "model_sha256": "c79c9b1256796c42d1fa039309206990a36728bcf6ded29da9c3ff88769c8d9e",
+      "profiles": [
+        "QMAC-256"
+      ],
+      "verifier_log": "logs/QMAC/VerifyQmac.log"
+    },
+    {
+      "id": "L12-04",
+      "component": "SCB",
+      "module": "ScbIntegration",
+      "declaration": "QRCS.Integration.Scb.encodedRows",
+      "class": "exact",
+      "statement": "Interpret complete encoded addresses directly through the shared Keccak sponge.",
+      "type": "∀ (other : QRCS.Quantitative.Environment) (d : Config),\n      (∀ (a : Address) (n : Nat), n ≤ Quant.span d a →\n        (Quant.row (environment other) d a).take n =\n          squeeze keccakF (rate d.p) (feed fixed (rate d.p) fresh a.input).lanes n) ∧\n      (∀ (q : Query) (b : Nat) (proposal : Bytes), b ≤ d.budget → legal d b q = true →\n        (answer (Quant.fixed (environment other) d) q.addr proposal).take q.want =\n          encoded (rate d.p) q.addr.input q.want)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "51864deb25cbeb93d7cc6dcff361ad8148f1cc70f895b8613437f0e7b0fd7fa5",
+      "disposition": "checked exact",
+      "model": "ScbIntegration.lean",
+      "model_sha256": "66a9a438f5b3b792e3cd171772683b48656adf8f608dbde25b5bfd825f742e0c",
+      "profiles": [
+        "SCB-256",
+        "SCB-512"
+      ],
+      "verifier_log": "logs/SCB/VerifyScb.log"
+    },
+    {
+      "id": "L12-05",
+      "component": "SCB",
+      "module": "ScbIntegration",
+      "declaration": "QRCS.Integration.Scb.operations",
+      "class": "exact",
+      "statement": "Identify seed derivation, workspace streams, SHA3 digests and final expansion.",
+      "type": "∀ (other : QRCS.Quantitative.Environment) (d : Config) (seed key buf tape : Bytes),\n      (Quant.row (environment other) d (startAddr d seed)).take (width d.p) =\n        cshake (xof d.p) seed scbName d.info (width d.p) ∧\n      (Quant.row (environment other) d (streamAddr d key)).take (fillSize d) =\n        shake (xof d.p) key (fillSize d) ∧\n      (Quant.row (environment other) d (streamAddr d key)).take d.n =\n        shake (xof d.p) key d.n ∧\n      (Quant.row (environment other) d (digestAddr d key buf tape)).take (width d.p) =\n        sha3 (hashMode d.p) (hashPrefix d.mem key buf (blocks d tape) (lineCount d.mem))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "f9b49a62ac930dfe30d99a07fd917432424a2e62c9cf60f453319f0e2b740b89",
+      "disposition": "checked exact",
+      "model": "ScbIntegration.lean",
+      "model_sha256": "66a9a438f5b3b792e3cd171772683b48656adf8f608dbde25b5bfd825f742e0c",
+      "profiles": [
+        "SCB-256",
+        "SCB-512"
+      ],
+      "verifier_log": "logs/SCB/VerifyScb.log"
+    },
+    {
+      "id": "L12-06",
+      "component": "SCB",
+      "module": "ScbIntegration",
+      "declaration": "QRCS.Integration.Scb.blockStream",
+      "class": "exact",
+      "statement": "Match the line, full-block and variable output reads to the shared stream.",
+      "type": "∀ (other : QRCS.Quantitative.Environment) (d : Config) (key : Bytes),\n      (∀ i : Nat, i < lineCount d.mem →\n        blocks d (Quant.row (environment other) d (streamAddr d key)) i =\n          fillBlock fixed d.p key i) ∧\n      (∀ n : Nat, expand fixed d.p key n = shake (xof d.p) key n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "b6780cd8056f49daac3a6b7dc825b7bc9ae752ddedb157a59a644518a3ebfe28",
+      "disposition": "checked exact",
+      "model": "ScbIntegration.lean",
+      "model_sha256": "66a9a438f5b3b792e3cd171772683b48656adf8f608dbde25b5bfd825f742e0c",
+      "profiles": [
+        "SCB-256",
+        "SCB-512"
+      ],
+      "verifier_log": "logs/SCB/VerifyScb.log"
+    },
+    {
+      "id": "L12-07",
+      "component": "SCB",
+      "module": "ScbIntegration",
+      "declaration": "QRCS.Integration.Scb.generation",
+      "class": "exact",
+      "statement": "Match the quantitative release to the recursive workspace and digest model and prove the length.",
+      "type": "∀ (other : QRCS.Quantitative.Environment) (d : Config) (seed : Bytes),\n      (Quant.release (environment other) d seed).output =\n        passes d (cshake (xof d.p) seed scbName d.info (width d.p))\n          (zeroWorkspace d.mem) d.cpu ∧\n      (Quant.release (environment other) d seed).output.length = d.n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "25c4fd9dbbbd9de9bdd177d78959df538d1c59d7fae9a6f2c7074c7c0323700d",
+      "disposition": "checked exact",
+      "model": "ScbIntegration.lean",
+      "model_sha256": "66a9a438f5b3b792e3cd171772683b48656adf8f608dbde25b5bfd825f742e0c",
+      "profiles": [
+        "SCB-256",
+        "SCB-512"
+      ],
+      "verifier_log": "logs/SCB/VerifyScb.log"
+    },
+    {
+      "id": "L12-08",
+      "component": "RCS",
+      "module": "RcsIntegration",
+      "declaration": "QRCS.Integration.Rcs.keySlices",
+      "class": "exact",
+      "statement": "Bind the model and quantitative key projections to the corresponding finite cSHAKE response.",
+      "type": "∀ (p : Profile) (E : QRCS.Quantitative.Environment) (d : Domain) (m : Master p),\n      let s := seed p concrete d m\n      let x := cshake (modeAt (rate p)) (wire (List.ofFn m)) (wire (derivationName p))\n        (wire d.info) (macOffset p + macBytes p)\n      let pair := QRCS.RCS.Quant.pieces (QRCS.RCS.Quant.rows concrete E) d p m\n      wire (referenceBytes p s) = x ∧\n      wire (derive p s).roundData = x.take (expanded p) ∧\n      wire (List.ofFn (joint p concrete d m).2) = x.drop (macOffset p) ∧\n      (∀ (i : Fin (rounds p + 1)) (j : Fin 32),\n        pair.1 ⟨32 * i.val + j.val, (round_read p s i j).1⟩ =\n          QRCS.RCS.Quant.encode ((joint p concrete d m).1 i j)) ∧\n      (∀ j, pair.2 j = QRCS.RCS.Quant.encode ((joint p concrete d m).2 j))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "1a0cff67a170e60bdd8bfdd3ca2cc883c3bb23299557ed3b2caf10ae25dd642f",
+      "disposition": "checked exact",
+      "model": "RcsIntegration.lean",
+      "model_sha256": "68c3a6bc5318ff3dad41997dea717ad78b74c86459882d955f9b27abc1a64ac9",
+      "profiles": [
+        "r256",
+        "r256extended",
+        "r512",
+        "r512extended"
+      ],
+      "verifier_log": "logs/RCS/VerifyRcs.log"
+    },
+    {
+      "id": "L12-09",
+      "component": "RCS",
+      "module": "RcsIntegration",
+      "declaration": "QRCS.Integration.Rcs.progressBytes",
+      "class": "exact",
+      "statement": "Match byte updates to the shared sponge for every starting state and input.",
+      "type": "∀ (p : Profile) (m : Mac) (x : List Byte),\n      view (feed p bitState m x) = QRCS.SCB.feed fixed (rate p) (view m) (wire x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "92bd0a25cb9b55e4fc0b39018f36fc49f27fb6ece9d07bac7e01e28f01ec75fd",
+      "disposition": "checked exact",
+      "model": "RcsIntegration.lean",
+      "model_sha256": "68c3a6bc5318ff3dad41997dea717ad78b74c86459882d955f9b27abc1a64ac9",
+      "profiles": [
+        "r256",
+        "r256extended",
+        "r512",
+        "r512extended"
+      ],
+      "verifier_log": "logs/RCS/VerifyRcs.log"
+    },
+    {
+      "id": "L12-10",
+      "component": "RCS",
+      "module": "RcsIntegration",
+      "declaration": "QRCS.Integration.Rcs.seal",
+      "class": "exact",
+      "statement": "Prove trailer, delimiter, final state and output equivalence for every valid buffer position.",
+      "type": "∀ (p : Profile) (m : Mac), m.buf.length < rate p →\n      view (finish p bitState m).2 = endState p (view m) ∧\n      wire (finish p bitState m).1 =\n        squeeze keccakF (rate p) (endState p (view m)).lanes (tagBytes p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "a8c5b511c2e19b7921ac8d9e804d59539ab5110b518300bf1252becf6abbc14d",
+      "disposition": "checked exact",
+      "model": "RcsIntegration.lean",
+      "model_sha256": "68c3a6bc5318ff3dad41997dea717ad78b74c86459882d955f9b27abc1a64ac9",
+      "profiles": [
+        "r256",
+        "r256extended",
+        "r512",
+        "r512extended"
+      ],
+      "verifier_log": "logs/RCS/VerifyRcs.log"
+    },
+    {
+      "id": "L12-11",
+      "component": "RCS",
+      "module": "RcsIntegration",
+      "declaration": "QRCS.Integration.Rcs.freshTags",
+      "class": "exact",
+      "statement": "Identify the entire fresh tag oracle and all in-range framed records with fixed-output KMAC.",
+      "type": "∀ (p : Profile) (key : MacKey p) (L : Nat),\n      (∀ i : Addr L, wire (List.ofFn (tagOracle p concrete key i)) =\n        kmac (modeAt (rate p)) (wire (List.ofFn key)) (wire (raw i)) [] (tagBytes p)) ∧\n      (∀ (h : Header) (ct : Bytes), volume h ct.length ≤ L →\n        wire (List.ofFn (tagOracle p concrete key (location L h ct))) =\n          kmac (modeAt (rate p)) (wire (List.ofFn key)) (wire (encoded h ct)) [] (tagBytes p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "9caef78eed6dc6fac87ff0c45945458ef7c098346dbedbeb4418371b2fec9bb5",
+      "disposition": "checked exact",
+      "model": "RcsIntegration.lean",
+      "model_sha256": "68c3a6bc5318ff3dad41997dea717ad78b74c86459882d955f9b27abc1a64ac9",
+      "profiles": [
+        "r256",
+        "r256extended",
+        "r512",
+        "r512extended"
+      ],
+      "verifier_log": "logs/RCS/VerifyRcs.log"
+    },
+    {
+      "id": "L12-12",
+      "component": "RCS",
+      "module": "RcsIntegration",
+      "declaration": "QRCS.Integration.Rcs.history",
+      "class": "exact",
+      "statement": "Prove cursor, buffer invariant, sponge state and tag agreement throughout retained histories.",
+      "type": "∀ (p : Profile) (key : MacKey p) (h : QRCS.RCS.Online.History),\n      (QRCS.RCS.Online.chainState p concrete key h).cur = QRCS.RCS.Online.cursor h ∧\n      (QRCS.RCS.Online.chainState p concrete key h).mac.buf.length < rate p ∧\n      view (QRCS.RCS.Online.chainState p concrete key h).mac = historyBytes p key h ∧\n      (∀ (L : Nat) (i : QRCS.RCS.Online.Node L), i.val = h →\n        wire (List.ofFn (QRCS.RCS.Online.chainTag p concrete key i)) =\n          squeeze keccakF (rate p) (historyBytes p key h).lanes (tagBytes p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "7526fbbd1ef1d633729e7704af79087993e43dbda3a520b52303e65a58aded88",
+      "disposition": "checked exact",
+      "model": "RcsIntegration.lean",
+      "model_sha256": "68c3a6bc5318ff3dad41997dea717ad78b74c86459882d955f9b27abc1a64ac9",
+      "profiles": [
+        "r256",
+        "r256extended",
+        "r512",
+        "r512extended"
+      ],
+      "verifier_log": "logs/RCS/VerifyRcs.log"
+    },
+    {
+      "id": "L12-13",
+      "component": "CSX",
+      "module": "CsxIntegration",
+      "declaration": "QRCS.Integration.Csx.keySlices",
+      "class": "exact",
+      "statement": "Bind the model and quantitative key projections to the corresponding finite cSHAKE response.",
+      "type": "∀ (p : Profile) (E : QRCS.Quantitative.Environment) (d : Domain) (m : Master p),\n      let x := cshake .qsc512 (wire (List.ofFn m)) (wire (KeyModel.effectiveName d.info)) [] 136\n      (KeyModel.effectiveName d.info).length = 14 ∧\n      wire (List.ofFn (joint p concrete d m).1) = x.take 64 ∧\n      wire (List.ofFn (joint p concrete d m).2) = x.drop 72 ∧\n      QRCS.CSX.Quant.pieces (QRCS.CSX.Quant.rows concrete E) d p m =\n        (QRCS.CSX.Quant.toOctets (joint p concrete d m).1,\n          QRCS.CSX.Quant.toOctets (joint p concrete d m).2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "ed8871bc8d2009c0d5cd0727cc272ddb42475a63c4eda99621bd67451c921069",
+      "disposition": "checked exact",
+      "model": "CsxIntegration.lean",
+      "model_sha256": "317284558f77a17100cbd4a1008cefda627905757339bf739d036d01a7c4c352",
+      "profiles": [
+        "csx20",
+        "csx40"
+      ],
+      "verifier_log": "logs/CSX/VerifyCsx.log"
+    },
+    {
+      "id": "L12-14",
+      "component": "CSX",
+      "module": "CsxIntegration",
+      "declaration": "QRCS.Integration.Csx.progressBytes",
+      "class": "exact",
+      "statement": "Match byte updates to the shared sponge for every starting state and input.",
+      "type": "∀ (p : Profile) (m : Mac) (x : List Byte),\n      view (feed p bitState m x) = QRCS.SCB.feed fixed (rate p) (view m) (wire x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "92bd0a25cb9b55e4fc0b39018f36fc49f27fb6ece9d07bac7e01e28f01ec75fd",
+      "disposition": "checked exact",
+      "model": "CsxIntegration.lean",
+      "model_sha256": "317284558f77a17100cbd4a1008cefda627905757339bf739d036d01a7c4c352",
+      "profiles": [
+        "csx20",
+        "csx40"
+      ],
+      "verifier_log": "logs/CSX/VerifyCsx.log"
+    },
+    {
+      "id": "L12-15",
+      "component": "CSX",
+      "module": "CsxIntegration",
+      "declaration": "QRCS.Integration.Csx.seal",
+      "class": "exact",
+      "statement": "Prove trailer, delimiter, final state and output equivalence for every valid buffer position.",
+      "type": "∀ (p : Profile) (m : Mac), m.buf.length < rate p →\n      view (finish p bitState m).2 = endState p (view m) ∧\n      wire (finish p bitState m).1 =\n        squeeze keccakF (rate p) (endState p (view m)).lanes (tagBytes p)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "a8c5b511c2e19b7921ac8d9e804d59539ab5110b518300bf1252becf6abbc14d",
+      "disposition": "checked exact",
+      "model": "CsxIntegration.lean",
+      "model_sha256": "317284558f77a17100cbd4a1008cefda627905757339bf739d036d01a7c4c352",
+      "profiles": [
+        "csx20",
+        "csx40"
+      ],
+      "verifier_log": "logs/CSX/VerifyCsx.log"
+    },
+    {
+      "id": "L12-16",
+      "component": "CSX",
+      "module": "CsxIntegration",
+      "declaration": "QRCS.Integration.Csx.freshTags",
+      "class": "exact",
+      "statement": "Identify the entire fresh tag oracle and all in-range framed records with fixed-output KMAC.",
+      "type": "∀ (p : Profile) (key : MacKey p) (L : Nat),\n      (∀ i : Addr L, wire (List.ofFn (tagOracle p concrete key i)) =\n        kmac (modeAt (rate p)) (wire (List.ofFn key)) (wire (raw i)) [] (tagBytes p)) ∧\n      (∀ (h : Header) (ct : Bytes), volume h ct.length ≤ L →\n        wire (List.ofFn (tagOracle p concrete key (location L h ct))) =\n          kmac (modeAt (rate p)) (wire (List.ofFn key)) (wire (encoded h ct)) [] (tagBytes p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "9caef78eed6dc6fac87ff0c45945458ef7c098346dbedbeb4418371b2fec9bb5",
+      "disposition": "checked exact",
+      "model": "CsxIntegration.lean",
+      "model_sha256": "317284558f77a17100cbd4a1008cefda627905757339bf739d036d01a7c4c352",
+      "profiles": [
+        "csx20",
+        "csx40"
+      ],
+      "verifier_log": "logs/CSX/VerifyCsx.log"
+    },
+    {
+      "id": "L12-17",
+      "component": "CSX",
+      "module": "CsxIntegration",
+      "declaration": "QRCS.Integration.Csx.history",
+      "class": "exact",
+      "statement": "Prove cursor, buffer invariant, sponge state and tag agreement throughout retained histories.",
+      "type": "∀ (p : Profile) (key : MacKey p) (h : QRCS.CSX.Online.History),\n      (QRCS.CSX.Online.chainState p concrete key h).cur = QRCS.CSX.Online.cursor h ∧\n      (QRCS.CSX.Online.chainState p concrete key h).mac.buf.length < rate p ∧\n      view (QRCS.CSX.Online.chainState p concrete key h).mac = historyBytes p key h ∧\n      (∀ (L : Nat) (i : QRCS.CSX.Online.Node L), i.val = h →\n        wire (List.ofFn (QRCS.CSX.Online.chainTag p concrete key i)) =\n          squeeze keccakF (rate p) (historyBytes p key h).lanes (tagBytes p))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "type_checked": true,
+      "type_sha256": "9ba02215093499711e873e5dde46a8d77fd62def97ef66dd58cd10d2ffa4feea",
+      "disposition": "checked exact",
+      "model": "CsxIntegration.lean",
+      "model_sha256": "317284558f77a17100cbd4a1008cefda627905757339bf739d036d01a7c4c352",
+      "profiles": [
+        "csx20",
+        "csx40"
+      ],
+      "verifier_log": "logs/CSX/VerifyCsx.log"
+    }
+  ],
+  "diagnostics": [
+    {
+      "measured_commit": "16652d2c31f59c042c390860a7ad82f5b518be6a",
+      "run_id": 53201378241,
+      "job_id": 164749076330,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53201378241",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53201378241/job/164749076330",
+      "attempt": 1,
+      "job_started": "2027-01-01T21:20:25Z",
+      "job_completed": "2027-01-01T21:21:55Z",
+      "date_eastern": "2027-01-01T16:21:55-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "cf726e7968013ea498434c9a4f847281892c265080b66a4e5f173e0149b60fdb",
+      "artifact": {
+        "id": 18425956967,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53201378241/artifacts/18425956967",
+        "path": "QSA-LEAN-12_18425956967.zip",
+        "size": 70936,
+        "sha256": "9b1b899e5c5b871048bea02b32ee5d2352d7487554a3ec37483c91494c4fab24",
+        "members": 41,
+        "checked_member_sha256": 40
+      },
+      "diagnostic_modules": [
+        "IntegrationBytes"
+      ],
+      "diagnostics": [
+        "IntegrationBytes.lean:67:71: error: Type mismatch"
+      ],
+      "statement_checks_executed": 0
+    },
+    {
+      "measured_commit": "ed66942ba99fbba1325283784c7acf65c1f60762",
+      "run_id": 53201622840,
+      "job_id": 164749841631,
+      "run_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53201622840",
+      "job_url": "https://github.com/QRCS-CORP/QSC/actions/runs/53201622840/job/164749841631",
+      "attempt": 1,
+      "job_started": "2027-01-01T21:22:21Z",
+      "job_completed": "2027-01-01T21:24:54Z",
+      "date_eastern": "2027-01-01T16:24:54-05:00",
+      "conclusion": "failure",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "plan_sha256": "324923445e5261d54ed2cc984973b88ea2b9cea32b87cb68192f0d567b37e399",
+      "artifact": {
+        "id": 18426291460,
+        "url": "https://github.com/QRCS-CORP/QSC/actions/runs/53201622840/artifacts/18426291460",
+        "path": "QSA-LEAN-12_18426291460.zip",
+        "size": 102531,
+        "sha256": "ca201e0df0784e3252041d824a1eeba7e911f2a0769f9aec3a3f7f012a93c182",
+        "members": 188,
+        "checked_member_sha256": 187
+      },
+      "diagnostic_modules": [
+        "RcsIntegration",
+        "CsxIntegration"
+      ],
+      "diagnostics": [
+        "RcsIntegration.lean:130:7: error: unexpected token 'seal'; expected identifier",
+        "CsxIntegration.lean:84:2: error: maximum recursion depth has been reached"
+      ],
+      "statement_checks_executed": 0
+    }
+  ],
+  "toolchain": {
+    "lean": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "lake": "Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)",
+    "lean_sha256": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+    "vcvio": "7afd4eb5305c91131136797f3b7b477c651b85cd",
+    "dependencies": {
+      "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "PolyFun": "e257e755c55ed4b9bdd9ee9fe8455960c79744af",
+      "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "QuantumFoundations": "30465c1778273a4f1786dbed05f07006a2ad2a1c",
+      "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "cslib": "563b555c8d96cd552e9943adf7bf560801c12603",
+      "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+    },
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.CharP.Two",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.Field.Rat",
+      "Mathlib.Algebra.Polynomial.Coeff",
+      "Mathlib.Algebra.Polynomial.Degree.Defs",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.FieldTheory.Finite.Extension",
+      "Mathlib.RingTheory.AdjoinRoot",
+      "Mathlib.SetTheory.Cardinal.Finite",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Ring"
+    ]
+  },
+  "verification": {
+    "plan_inputs": 172,
+    "retained_input_pins": 22,
+    "type_checks": 17,
+    "compiler_warnings": 0,
+    "unapproved_axioms": [],
+    "commands": 170,
+    "member_sha256": {
+      "build.log": "5c94e2a0398017b108b7965e7579696185320e86201274fc9effbdc9ad078d44",
+      "commands.json": "4f2e53364e4e325ffc57eac81e990c9fb5421d3805e90323b092680a739774f1",
+      "environment.json": "ee9db0a8965bfd6309f7a9ccae4c8d52907edf062cd84c103b8ed48c2490c4ad",
+      "inputs/CsxIntegration.lean": "317284558f77a17100cbd4a1008cefda627905757339bf739d036d01a7c4c352",
+      "inputs/IntegrationBytes.lean": "a264c8ed0f654b415a99aa4f537f9a3415e255162c210774d14e764d94b39ab6",
+      "inputs/MacFinalBlock.lean": "7413b1f8443e48e232ea51dc95bbeb234b087d442e2b0bc5ada97539c3838e95",
+      "inputs/QmacIntegration.lean": "c79c9b1256796c42d1fa039309206990a36728bcf6ded29da9c3ff88769c8d9e",
+      "inputs/RcsIntegration.lean": "68c3a6bc5318ff3dad41997dea717ad78b74c86459882d955f9b27abc1a64ac9",
+      "inputs/ScbIntegration.lean": "66a9a438f5b3b792e3cd171772683b48656adf8f608dbde25b5bfd825f742e0c",
+      "inputs/VerifyCsx.lean": "07ba602dd55543a1f168dedef181dc9abe8cb91fc519d73dbe529dec76ca88d2",
+      "inputs/VerifyQmac.lean": "d2602a9ed62ffd8139555c0b45e8ed96c41eac3cac3a86d6c8852a21e8a69246",
+      "inputs/VerifyRcs.lean": "f48f939f30af6b262ad908747a5dd5225ff970f7aea7ccfd2bff8cf07655623b",
+      "inputs/VerifyScb.lean": "da043301b2b3ab5c24b64fbfd7a47bfd8bef3a8dc6e072ba48ce44288d7b9f66",
+      "inputs/assurance-qsa-lean-12.yml": "b47a30a740a0c4abb4b9c65370e2845804746b195bb679660912d94fca33b11b",
+      "inputs/plan.json": "7bc63d38356f30c8c19b02d4ce1230e796c33141c2af79e8726b9ae821e97cc9",
+      "inputs/run.py": "0a69e98858f0b312966d131173c076c9820bd04cf81faf1ff3c870926139b3dd",
+      "lake-manifest.json": "b94c839461fa8e0aabbe787ccf691322d44d8a6990cc290d93c301e39e147d3a",
+      "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+      "logs/CSX/CsxIntegration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/CsxProjection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshAuth.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshBlind.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshCost.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshGame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshHybrid.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshIdeal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshInputs.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshMass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshPad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshPremises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshProduct.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/FreshView.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineChain.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineCost.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineCounts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineGame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineHybrid.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlinePolicy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlinePremises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/OnlineScript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecDecode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecFinish.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecFrame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecHistory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecMac.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecState.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecStep.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecStream.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/RecTag.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/CSX/VerifyCsx.log": "66af4bec2b089dc7ed37bb8c04d35d5627ca9228ce540b2e3385008e9066d706",
+      "logs/Common/AssumptionRegister.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/IntegrationBytes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/KeccakAbsorb.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/KeccakLayout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/KeccakModes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/KeccakPermutation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/KeccakRound.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/KeccakSqueeze.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/LeftEncode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/MacFinalBlock.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/Octet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/Profile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/QuantitativeBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/SharedPrimitives.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/SpCshake.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/SpEncoding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/SpKmac.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/SpongeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/SpongePad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/Common/Transcript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Address.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Arith.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthBranch.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthCount.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthExchange.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthGame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthIdeal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthMass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthOracle.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthPoint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthReduction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/AuthenticationModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Bits.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/BlockPoly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Convolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Criterion.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Difference.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/DifferencePoly.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/FieldProof.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/FrameBytes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Framing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Octets.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/QmacIntegration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/QmacRows.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/Reduction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/StreamFinal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/StreamHorner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/StreamSplit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/StreamState.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/UniformRoots.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/QMAC/VerifyQmac.log": "8f9ee8e28675143ba4ea755d5615ab144c017465521b6293ecfa6ca17375cf91",
+      "logs/RCS/CtrBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrBytes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrCalls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrGuard.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrHistory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrLimbs.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrLimits.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrPad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/CtrRcs.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshAuth.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshBlind.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshCost.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshGame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshHybrid.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshIdeal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshInputs.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshMass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshPad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshPremises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshProduct.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshSwitch.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/FreshView.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/KeyExtract.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/KeyProfile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/KeySchedule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/KeySqueeze.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/KeyStore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineAudit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineChain.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineCost.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineGame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineHybrid.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlinePremises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/OnlineScript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsByte.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsColumns.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsIntegration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsLayout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsProjection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsRound.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsSchedule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RcsSub.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecDecode.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecFinish.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecFrame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecHistory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecMac.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecState.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecStep.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/RecTag.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/RCS/VerifyRcs.log": "a28f0908521bda2ca3d2b0fa06bdfbae3fd41f8a6c34f684a9c4291181140d6d",
+      "logs/SCB/CostBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/CostTranscript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/GenFill.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/GenMemory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/GenOutput.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/ScatterBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/ScatterBytes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/ScatterSchedule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/ScatterTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/ScbIntegration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/ScbRows.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedAddress.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedBound.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedCount.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedLength.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedMass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedOracle.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedRun.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedSpace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedTapes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedView.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeedWords.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/SeededOutput.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/StateOps.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logs/SCB/VerifyScb.log": "3fa1b5322dfa1a4b28588b32ee381fd7fb8e115aaf93ca95d74826e235667b4b",
+      "qualification.json": "7742bd6bdb28e76c450d7254f813a5c48600d2966721b3e1e0d5c0b343146305",
+      "results.json": "4bc34269680062a1d0d1adfee84a84fbd0e2a3933e6da3f21e7360716515a78e",
+      "scope.json": "6ceade652920eafa56250157aa80c33b21040f65e8b47025afc94044f80258b0"
+    }
+  },
+  "review": {
+    "role": "Codex, internal proof engineering and evidence review",
+    "independence": "Internal model integration and review. No external certification.",
+    "date_eastern": "2027-01-01",
+    "disposition": "Accepted for the four Lean model integrations and the 17 registered functional statements.",
+    "limitations": [
+      "Whole bytes and representable fields. The 72-byte-rate cSHAKE and KMAC modes are QSC extensions.",
+      "No C refinement, timing, compiled equivalence or malformed-input guarantee.",
+      "No primitive security assumption discharged or security-bit rating established."
+    ]
+  }
+}
