@@ -1,0 +1,248 @@
+{
+  "campaign": "QSA-LEAN-15",
+  "revision": 2,
+  "source_commit": "58fcb80c538a777565c114372eb74ced3dc500fe",
+  "measured_commit": "0e9609be03515411becf331cf9b3835946bdb0c5",
+  "extends": {
+    "campaign": "QSA-LEAN-05",
+    "rows": [
+      "RCS-05",
+      "RCS-06"
+    ],
+    "path": "../Quantitative/assumptions.json",
+    "sha256": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05"
+  },
+  "scope": {
+    "scope": "QSA-LEAN-15 extends QRCS-LEAN-1.0 for RCS-256/14, RCS-256/22, RCS-512/21 and RCS-512/30. Fix one profile, one uniform secret master, one public customization and the admitted schedules in each classical experiment. No cross-profile or multiple-master security claim.",
+    "shared": "The fixed instance is the QSA-LEAN-12 RCS family. The alternative primitive uses the QSA-LEAN-13 draw of one uniform permutation of the 200-byte state throughout a test. The other local simulations in each reduction stay fixed. No independent-permutation premise for cSHAKE and KMAC, no separate access to the sampled permutation or inverse.",
+    "derivation": "Open etaD and deltaD. DerivationEstimate applies the same admissible joint-key predicate to the fixed derivation, the sampled derivation and a full uniform response. Selecting the schedule and KMAC key from a uniform response has exactly zero loss.",
+    "tags": "Open etaF and deltaF for fresh records, etaO and deltaO for whole histories. TagEstimate requires a fixed-to-sampled acceptance estimate and a pairing of one independent key and draw with the ideal tag table. Both marginals are exact. Bound the probability of a mismatch in any disclosure or submitted-tag match along the rejection path.",
+    "core": "Open P. CoreEstimate retains the prior keyed RCS block-permutation comparison on the actual distinct-counter scripts. Keccak integration does not establish its numerical value.",
+    "charges": "Use the same eligibility classes, time limits, issue and verification counts, block limits, byte and history charges as RCS-05, RCS-06 and QSA-LEAN-08. Charge all local simulation work. Fresh AE pays for derivation once for privacy and once for integrity. No numerical estimate has been supplied.",
+    "policy": "Preserve disjoint counter ranges, unique starting nonces, authenticated call boundaries, full tags, replay and challenge exclusions, authorized checkpoint prefixes and plaintext quarantine. Retained privacy is restricted to always-reject verification. First fresh acceptance is a separate property.",
+    "limits": "No security-bit rating, unrestricted retained decryption privacy, quantum-query result, C refinement, compiled equivalence, leakage or side-channel guarantee."
+  },
+  "evidence": "Results/evidence-review.json",
+  "conditional_conclusion": [
+    "L15-14",
+    "L15-15",
+    "L15-16",
+    "L15-17",
+    "L15-18"
+  ],
+  "original_requirements": {
+    "RCS-05": {
+      "run_id": 52910716834,
+      "type_sha256": "d93c6b7bcc9c52ab0cfc300371c09c2579505df15747094b60108e920e2bbcc7",
+      "profiles": {
+        "r14": "RCS-256/14",
+        "r22": "RCS-256/22",
+        "r21": "RCS-512/21",
+        "r30": "RCS-512/30"
+      },
+      "metrics": [
+        "privacy",
+        "auth fresh",
+        "ae"
+      ],
+      "premises": {
+        "derive": "Bound joint replacement of the round-key schedule and MAC key from one uniform master by independent uniform material of the specified widths.",
+        "permutation": "Bound replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation on the distinct encrypted counters.",
+        "fresh": "Bound replacement of one-shot full-tag KMAC by a consistent uniform function on complete admitted transcripts."
+      },
+      "operational": [
+        "One classical key, fixed profile and customization, independent uniform tape and one fair bit for equal-shape alternatives. Exclusive contexts, valid buffers, full tags, distinct encryption starts and disjoint consumed counter ranges.",
+        "Fixed public AAD and payload widths per nonce. One finalized payload per fresh context. Exclude issued transcripts and challenge decryption. Privacy rejects checks. Live verification releases only authenticated plaintext."
+      ],
+      "resources": "Cover all simulator tests at their charged costs in one public Keccak environment, including applicable companion keys. Charge setup, local work and interface steps, encrypted blocks, issues, all checks and total framed bytes including repeats. Prices remain symbolic.",
+      "exclusions": [
+        "Retained contexts, cross-profile use, multiple users, quantum queries, side channels and compiled equivalence."
+      ],
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy is absolute excess correct-guess probability over one half.",
+        "U": "D + P + sigma*(sigma-1)/2^257",
+        "J": "D + F + v/2^t",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "authenticated_encryption": "min(1/2,U+J)",
+        "tag_bits": {
+          "RCS-256/14": 256,
+          "RCS-256/22": 256,
+          "RCS-512/21": 512,
+          "RCS-512/30": 512
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + L*byte",
+        "symbols": {
+          "D": "joint derivation gap",
+          "P": "block permutation gap",
+          "F": "fresh full-tag KMAC replacement gap",
+          "sigma": "maximum encryption blocks",
+          "h": "issuance budget",
+          "v": "verification budget",
+          "L": "total encoded input byte budget",
+          "T": "charged strategy work, including interface steps",
+          "t": "profile tag bits"
+        }
+      }
+    },
+    "RCS-06": {
+      "run_id": 52912599659,
+      "type_sha256": "b1a86751a831581c9640906179e1c8ce2885eb6caeaf5259feac6f98cd4c3081",
+      "profiles": {
+        "r14": "RCS-256/14",
+        "r22": "RCS-256/22",
+        "r21": "RCS-512/21",
+        "r30": "RCS-512/30"
+      },
+      "metrics": [
+        "privacy",
+        "auth online"
+      ],
+      "premises": {
+        "derive": "Bound joint replacement of the round-key schedule and MAC key from one uniform master by independent uniform material of the specified widths.",
+        "permutation": "Bound replacement of the profile-specific keyed 256-bit block permutation by a uniform permutation on the distinct encrypted counters.",
+        "online": "Bound replacement of the full checkpoint tags by a consistent uniform function on complete admitted histories. Cover shared prefixes, all checkpoints and attempts, and continued KMAC state after each successful squeeze."
+      },
+      "operational": [
+        "One classical key, fixed profile and customization, independent uniform tape and one fair bit for equal-shape alternatives. Exclusive contexts, valid buffers, full tags, distinct encryption starts and disjoint consumed counter ranges.",
+        "Fixed or independently authenticated schedules per starting nonce. One sender history per start. Enforce authorized prefixes, external replay filtering and caller quarantine. Failure closes the receiver and discards pending plaintext.",
+        "Privacy rejects checks. Integrity stops at the first fresh acceptance."
+      ],
+      "resources": "Cover all simulator tests at their charged costs in one public Keccak environment, including applicable companion keys. Charge setup, local work and interface steps, encrypted blocks, checkpoints, attempts and complete prefix bytes plus each event on every visit. Prices remain symbolic.",
+      "exclusions": [
+        "One-shot substitution for online authentication, live-decryption composition, rollback and post-forgery security, cross-profile use, multiple users, quantum queries, side channels and compiled equivalence."
+      ],
+      "quantitative_bound": {
+        "unit": "Exact rational probability. Privacy measures absolute excess correct-guess probability over one half.",
+        "U": "D + P + sigma*(sigma-1)/2^257",
+        "J": "D + O + v/2^t",
+        "privacy": "min(1/2,U)",
+        "first_fresh_acceptance": "min(1,J)",
+        "tag_bits": {
+          "RCS-256/14": 256,
+          "RCS-256/22": 256,
+          "RCS-512/21": 512,
+          "RCS-512/30": 512
+        },
+        "cost": "setup + T + sigma*block + (h+v)*record + L*byte",
+        "symbols": {
+          "D": "joint derivation gap",
+          "P": "profile block permutation gap",
+          "O": "full-history online replacement gap",
+          "sigma": "encryption blocks, including discarded tails",
+          "h": "successful disclosed checkpoints",
+          "v": "eligible verification attempts",
+          "L": "sum of complete path bytes plus call counts, charged again at each issue and attempt",
+          "T": "local strategy work including interface steps",
+          "t": "full tag bits"
+        }
+      }
+    }
+  },
+  "original_terms": [
+    {
+      "id": "D",
+      "premise": "derive",
+      "contexts": [
+        "RCS-05",
+        "RCS-06"
+      ],
+      "bound": "etaD + deltaD"
+    },
+    {
+      "id": "P",
+      "premise": "permutation",
+      "contexts": [
+        "RCS-05",
+        "RCS-06"
+      ],
+      "bound": "P"
+    },
+    {
+      "id": "F",
+      "premise": "fresh",
+      "contexts": [
+        "RCS-05"
+      ],
+      "bound": "etaF + deltaF"
+    },
+    {
+      "id": "O",
+      "premise": "online",
+      "contexts": [
+        "RCS-06"
+      ],
+      "bound": "etaO + deltaO"
+    }
+  ],
+  "open": [
+    {
+      "id": "etaD",
+      "original": "D",
+      "definition": "DerivationEstimate",
+      "measure": "Acceptance change in the joint-key test when a single sampled permutation replaces fixed Keccak in derivation.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "deltaD",
+      "original": "D",
+      "definition": "DerivationEstimate",
+      "measure": "Acceptance change from the sampled derivation to one uniform string before both key slices are extracted.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "etaF",
+      "original": "F",
+      "definition": "TagEstimate",
+      "measure": "Acceptance change from fixed Keccak to one sampled permutation for the fresh-record tag test.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "deltaF",
+      "original": "F",
+      "definition": "TagEstimate",
+      "measure": "Probability of a mismatch along the adaptive path in a pairing preserving the sampled fresh tag and ideal table distributions.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "etaO",
+      "original": "O",
+      "definition": "TagEstimate",
+      "measure": "Acceptance change from fixed Keccak to one sampled permutation for the retained-history tag test.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "deltaO",
+      "original": "O",
+      "definition": "TagEstimate",
+      "measure": "Probability of a mismatch along the adaptive path in a pairing preserving the sampled history tag and ideal table distributions.",
+      "status": "open",
+      "numerical_value": null
+    },
+    {
+      "id": "P",
+      "original": "P",
+      "definition": "CoreEstimate",
+      "measure": "Acceptance change from the keyed RCS block operation to a uniform permutation of 256-bit blocks.",
+      "status": "open",
+      "numerical_value": null
+    }
+  ],
+  "comparison_scope": {
+    "definition": "Allowances",
+    "unit": "absolute probability",
+    "status": "conditional",
+    "master_keys": 1,
+    "profiles_per_experiment": 1,
+    "customization": "fixed",
+    "transition": "One sampled Keccak permutation across the blocks and calls in a primitive test. Other local simulations stay fixed. No independence between cSHAKE and KMAC is assumed.",
+    "fresh_authenticated_encryption": "Joint derivation contributes twice, once each for privacy and integrity.",
+    "retained_privacy": "Verification requests are rejected. The separate integrity bound covers first fresh acceptance."
+  },
+  "security_bit_rating": null
+}
