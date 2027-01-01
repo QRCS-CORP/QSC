@@ -93,7 +93,8 @@ def roundExec (i : Nat) (a : State) : State :=
   cacheState (iota i (chi (cacheState (rhoPi (cacheState (theta a))))))
 
 theorem round_eq (i : Nat) (a : State) : roundExec i a = roundSpec i a := by
-  simp only [roundExec, cache_eq, roundSpec, rhoPi, piStep, rho]
+  simp only [roundExec, cache_eq, roundSpec]
+  rfl
 
 /-- The next round number is the number of rounds already executed. -/
 def iterateRounds (step : Nat → State → State) (a : State) : Nat → State
