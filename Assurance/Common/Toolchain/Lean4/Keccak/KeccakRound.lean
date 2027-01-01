@@ -134,6 +134,6 @@ theorem routing :
   · intro a x y
     simp only [rhoPi, inv]
   · intro a i
-    exact ⟨by simp [iota], fun x y h => if_neg h⟩
+    exact ⟨by simp [iota], fun x y h => ite_eq_right h⟩
 
 end QRCS.Keccak

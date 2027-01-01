@@ -115,7 +115,7 @@ private theorem pack_bit {n : Nat} (f : Fin n → Bool) (i : Fin n) :
     rw [List.length_ofFn]
     exact i.isLt
   rw [packBits, BitVec.getLsbD_cast, BitVec.getLsbD_ofBoolListLE,
-    List.getD_eq_getElem?_getD, List.getD_getElem?, dif_pos hi, List.getElem_ofFn]
+    List.getD_eq_getElem?_getD, List.getD_getElem?, dite_eq_left hi, List.getElem_ofFn]
 
 /-- Join byte and bit coordinates into the lane bit index. -/
 private def bitIndex (z b : Fin 8) : Fin 64 := ⟨8 * z.val + b.val, by omega⟩
