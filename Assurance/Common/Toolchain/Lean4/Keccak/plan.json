@@ -1,7 +1,7 @@
 {
   "standard": "QRCS-LEAN-1.0",
   "campaign": "QSA-LEAN-10",
-  "revision": 4,
+  "revision": 5,
   "source": "58fcb80c538a777565c114372eb74ced3dc500fe",
   "baseline": "78258262169b5ec57df633104c37e08b91840139",
   "qualification_run": 52838402273,
@@ -37,7 +37,7 @@
       "declaration": "QRCS.Keccak.layout",
       "class": "exact",
       "statement": "Prove both 200-byte state round trips and the little-endian lane bit address at every coordinate.",
-      "type": "(∀ a : State, load (store a) = a) ∧\n    (∀ s : QRCS.SCB.Lanes, store (load s) = s) ∧\n    (∀ (s : QRCS.SCB.Lanes) (x y : Fin 5) (z b : Fin 8),\n      (load s x y).getLsbD (8 * z.val + b.val) =\n        (BitVec.ofFin (w"
+      "type": "(∀ a : State, load (store a) = a) ∧\n    (∀ s : QRCS.SCB.Lanes, store (load s) = s) ∧\n    (∀ (s : QRCS.SCB.Lanes) (x y : Fin 5) (z b : Fin 8),\n      (load s x y).getLsbD (8 * z.val + b.val) =\n        (BitVec.ofFin (w := 8) (s (laneOffset x y z))).getLsbD b.val)"
     },
     {
       "id": "L10-02",
@@ -120,12 +120,13 @@
     "KeccakAbsorb",
     "KeccakModes",
     "Examples",
-    "Verify"
+    "Verify",
+    "LayoutCheck"
   ],
   "imports": [],
   "files": {
-    ".github/workflows/assurance-qsa-lean-10.yml": "30b2b85b68be98c089de62c8cf1e0566f01671481d2ef03ecbaca4d639a53b20",
-    "Assurance/Common/Toolchain/Lean4/Keccak/run.py": "7cf844244ce6a547bda569c180425cbc37a57de2c8ea54a9d51eaf1c87f5da4a",
+    ".github/workflows/assurance-qsa-lean-10.yml": "198336ac65f5a5b9c3fa233888aa72f642b905797842c2b017e7dfb2076cc0fa",
+    "Assurance/Common/Toolchain/Lean4/Keccak/run.py": "5cd939fc474b92d4bb9b1cb0e244a712b9b0bab62592cabf31bb9a21f2b7f0e7",
     "Assurance/Common/Toolchain/Lean4/Keccak/witness.py": "d26e6d7abdb615595c0479fb207c3c40473a76f641f478e605d9abbef32a64ce",
     "Assurance/Common/Toolchain/Lean4/Keccak/Examples.lean": "ed2a923b47fe8a7334ae5a751a44502a9f99dff2918942739520fbf504f3597e",
     "Assurance/Common/Toolchain/Lean4/Keccak/KeccakAbsorb.lean": "7d997c06eeb81a4b892cae8b455f58773f29594bd8297ebe389f969d8587323b",
@@ -134,7 +135,8 @@
     "Assurance/Common/Toolchain/Lean4/Keccak/KeccakPermutation.lean": "91cb4543695bf1598786d40d25cd812683a7ad78cd15e58164aefd69b80985fc",
     "Assurance/Common/Toolchain/Lean4/Keccak/KeccakRound.lean": "fadfaf53b4265ebe0b2566bcccdcc50e21a971f1d5d238a79e12ad6f566e6a32",
     "Assurance/Common/Toolchain/Lean4/Keccak/KeccakSqueeze.lean": "1ee40a5922376cd3c46c65a926d569c3c9f64ebe545df47fddc89272d18b194f",
-    "Assurance/Common/Toolchain/Lean4/Keccak/Verify.lean": "2d084f12be72a294efd4f8b0d1e9626e6966579d5734ea93f4c38b2dfbd72bcf",
+    "Assurance/Common/Toolchain/Lean4/Keccak/LayoutCheck.lean": "c2504871b16e0dcc801f5400f1b21162a3b59c93b0b94e22e5103c8f2bbc3c13",
+    "Assurance/Common/Toolchain/Lean4/Keccak/Verify.lean": "8e247a69b326011b9ab8efb8bcbbe4c655d88a4694fc123b2aa956f7f1573ddc",
     "Assurance/Components/SCB/Design/Lean4/State/Octet.lean": "a7873f94da924e72afc79d4ed3dcfd0340267fbbf1cd208d7dbd9b7f5dc8a4e0",
     "Assurance/Components/SCB/Design/Lean4/State/SpongePad.lean": "58133db5ade2cdacc593d2752eda95196306bf19ea79c1f5123b214e5767ffa2",
     "Assurance/Components/SCB/Design/Lean4/State/SpongeCore.lean": "f4609430c7431d2891f772a6550094a16bcad4e5aa5a63eae2ce9ff67334ca5a"
@@ -149,5 +151,25 @@
     "Assurance/Common/Toolchain/Lean4/Quantitative/plan.json": "1ec94f9f3ed8d7a9f08a82b5a453d6a1f323fc1811ac73236d5888a7d30987cb",
     "Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json": "be214ffffbe63631bca674ca88252ab72cbb4357a9eb5d1f2777c9b7fb864c05",
     "Assurance/Common/Toolchain/Lean4/Quantitative/Results/evidence-review.json": "8aa04bbb2c16ee549b0e00880e2f74b22fc7739871673ecc15d31806f38dfba4"
+  },
+  "schedule": [
+    "Octet",
+    "SpongePad",
+    "SpongeCore",
+    "KeccakLayout",
+    "LayoutCheck"
+  ],
+  "reused": {
+    "run": 53194625926,
+    "head": "7efea1c68766ecff52225e40d2525a7186af527f",
+    "artifact_id": 18423512187,
+    "sha256": "e6e280ae9125aa8322a51244a4b423f94fe4b8e87aadf5519bb9d1e052924a31"
+  },
+  "correction": {
+    "id": "L10-01",
+    "reason": "The registered rendering stopped at a named width argument. Restore the full original proposition from the unchanged layout model. All other types are identical.",
+    "old_type_sha256": "c7573821b3d814e2878e248e0f8bdb1d474c12ef8920d786a314cda1e983194d",
+    "new_type_sha256": "7cf2e616faa5e6c305c0829a41624aca816e2d948eed509af098469842e55f44",
+    "downstream_effect": "None. Reuse eight unaffected type checks, all dependency reports and the 17 examples."
   }
 }

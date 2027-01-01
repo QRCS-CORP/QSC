@@ -64,7 +64,7 @@ example :
     (∀ s : QRCS.SCB.Lanes, store (load s) = s) ∧
     (∀ (s : QRCS.SCB.Lanes) (x y : Fin 5) (z b : Fin 8),
       (load s x y).getLsbD (8 * z.val + b.val) =
-        (BitVec.ofFin (w := QRCS.Keccak.layout
+        (BitVec.ofFin (w := 8) (s (laneOffset x y z))).getLsbD b.val) := QRCS.Keccak.layout
 #print axioms QRCS.Keccak.layout
 
 example :

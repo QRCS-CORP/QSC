@@ -29,7 +29,7 @@ jobs:
           ref: 7afd4eb5305c91131136797f3b7b477c651b85cd
           path: vcvio
           persist-credentials: false
-      - name: Check the new statements and byte examples (revision 4)
+      - name: Check only the repaired layout type and reconcile retained outputs (revision 5)
         working-directory: vcvio
         shell: bash
         run: |

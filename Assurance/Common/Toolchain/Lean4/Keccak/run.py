@@ -169,7 +169,7 @@ def inputs():
     scope["plan_sha256"] = sha(HERE / "plan.json")
     scope["register_sha256"] = sha(SHARED / "assumptions.json")
     record("scope.json", scope)
-    modules = plan["dependencies"] + NEW
+    modules = plan["dependencies"] + NEW + ["LayoutCheck"]
     require(plan["modules"] == modules and len(plan["targets"]) == len(NAMES), "Wrong exports")
     require({p.stem for p in archive.glob("*.lean")} == set(modules), "Unexpected proof source")
     require(WORKFLOW in plan["files"] and sha(HERE / "run.py") == sha(archive / "run.py"),
@@ -250,10 +250,69 @@ def prepare(plan, lock):
            "lean_path": os.environ["LEAN_PATH"], "lean_sha256": release["sha256"]})
 
 
+def recover(plan):
+    """Check the original partial job. Never evaluate a completed example or export again."""
+    from zipfile import ZipFile
+    previous = plan["reused"]
+    src = HERE / "Results" / "QSA-LEAN-10_18423512187.zip"
+    require(sha(src) == previous["sha256"] ==
+            "e6e280ae9125aa8322a51244a4b423f94fe4b8e87aadf5519bb9d1e052924a31", "Archive drift")
+    with ZipFile(src) as z:
+        require(z.testzip() is None, "Damaged original ZIP")
+        hashes = {p: h for h, p in (line.split("  ", 1)
+                  for line in z.read("SHA256SUMS").decode().splitlines())}
+        require(set(hashes) | {"SHA256SUMS"} == set(z.namelist()) and
+                all(hashlib.sha256(z.read(p)).hexdigest() == h for p, h in hashes.items()),
+                "Previous member mismatch")
+        env = json.loads(z.read("environment.json"))
+        old = json.loads(z.read("inputs/plan.json"))
+        require(int(env["runner"]["GITHUB_RUN_ID"]) == previous["run"] == 53194625926 and
+                env["runner"]["GITHUB_SHA"] == previous["head"] and
+                z.read("qualification.json") == (OUT / "qualification.json").read_bytes(),
+                "Previous environment mismatch")
+        for k in ("profile", "dependencies", "source_blobs", "assumptions", "retained_inputs"):
+            require(old[k] == plan[k], "Prior configuration mismatch " + k)
+        for p, h in old["files"].items():
+            if p.endswith(("Verify.lean", "/run.py", ".yml")):
+                continue
+            require(plan["files"][p] == h == hashes["inputs/" + Path(p).name], "Model drift " + p)
+        cmd = json.loads(z.read("commands.json"))
+        require([x["module"] for x in cmd] == old["modules"] and
+                all(x["exit"] == 0 for x in cmd[:-1]) and cmd[-1]["module"] == "Verify" and
+                cmd[-1]["exit"] == 1, "Wrong earlier execution")
+        first = old["targets"][0]
+        corrected = plan["targets"][0]
+        require(old["targets"][1:] == plan["targets"][1:] and
+                {**first, "type": corrected["type"]} == corrected and
+                corrected["type"].startswith(first["type"] + " := 8)") and
+                z.read("inputs/Verify.lean").decode().replace(first["type"], corrected["type"], 1)
+                == (BUILD / "Verify.lean").read_text(), "Unexpected change to registered types")
+        require((BUILD / "LayoutCheck.lean").read_text().split("example :", 1)[1].strip() ==
+                corrected["type"] + " := QRCS.Keccak.layout\n\nend QRCS.Keccak", "Layout check mismatch")
+        original = z.read("Verify.log").decode()
+        diagnostic, reports = original.split("\n", 1)
+        require(diagnostic == "Verify.lean:67:46: error: unexpected token '#print'; expected ')'" and
+                len(reports.strip().splitlines()) == len(NAMES), "Unreviewed diagnostics")
+        evidence = json.loads(z.read("witnesses.json"))
+        require(evidence["count"] == 17 and evidence["hashlib_count"] == 12 and
+                z.read("Examples.log").decode().splitlines() ==
+                [v["label"] + ":" + v["output_hex"] for v in evidence["vectors"]], "Example drift")
+        for name in ("witnesses.json", "Examples.log", "Verify.log"):
+            (OUT / ("retained-" + name)).write_bytes(z.read(name))
+        record("reuse.json", {**previous, "prior_diagnostic": diagnostic,
+               "prior_type_checks": [x["id"] for x in old["targets"][1:]],
+               "new_type_checks": ["L10-01"], "witnesses_reused": 17,
+               "axiom_reports_reused": len(NAMES), "prior_member_count": len(hashes)})
+        return reports
+
+
 def prove(plan, lock):
     """Elaborate each listed input once, then audit the exact exports and their dependencies."""
     entries = []
-    for module in plan["modules"]:
+    recovered = recover(plan)
+    scheduled = plan["dependencies"] + ["KeccakLayout", "LayoutCheck"]
+    require(plan["schedule"] == scheduled, "Only the incomplete type check is scheduled")
+    for module in scheduled:
         cmd = ["lean", "-DwarningAsError=true", "-o", module + ".olean", module + ".lean"]
         print(shlex.join(cmd))
         try:
@@ -270,15 +329,9 @@ def prove(plan, lock):
         record("commands.json", entries)
         require(proc.returncode == 0 and (BUILD / (module + ".olean")).is_file(), "Failed " + module)
         require(not re.search(r"\b(?:warning|error):", log), "Diagnostics from " + module)
-        if module == "Examples":
-            import witness
-            checks = witness.check(log.splitlines())
-            require(checks["count"] == 17 and checks["hashlib_count"] == 12, "Incomplete examples")
-            record("witnesses.json", checks)
-        elif module != "Verify":
-            require(not log.strip(), "Unexpected output from " + module)
+        require(not log.strip(), "Unexpected output from " + module)
     reports = []
-    remaining = " ".join(log.split())
+    remaining = " ".join(recovered.split())
     for target in plan["targets"]:
         decl = target["declaration"]
         pattern = "'" + re.escape(decl) + r"' (?:depends on axioms: \[([^\]]+)\]|does not depend on any axioms)"
@@ -290,12 +343,13 @@ def prove(plan, lock):
         remaining = remaining[match.end():].strip()
         reports.append({"id": target["id"], "declaration": decl, "type_checked": True,
                         "type_sha256": hashlib.sha256(target["type"].encode()).hexdigest(),
-                        "axioms": sorted(axioms)})
+                        "type_run": int(os.environ["GITHUB_RUN_ID"]) if target["id"] == "L10-01" else 53194625926,
+                        "axiom_run": 53194625926, "axioms": sorted(axioms)})
     require(not remaining, "Unregistered audit output " + remaining)
     result = {"campaign": plan["campaign"], "head": os.environ["GITHUB_SHA"],
-              "witnesses_sha256": sha(OUT / "witnesses.json"),
+              "witnesses_sha256": sha(OUT / "retained-witnesses.json"),
               "exports": reports, "shared_controls_executed": 0, "prior_exports_executed": 0,
-              "modules": plan["modules"], "plan_sha256": sha(HERE / "plan.json")}
+              "modules": scheduled, "examples_executed": 0, "plan_sha256": sha(HERE / "plan.json")}
     record("results.json", result)
     print(json.dumps(result, indent=2))
 
