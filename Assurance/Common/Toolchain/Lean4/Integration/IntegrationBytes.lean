@@ -64,7 +64,7 @@ def wire (x : List (BitVec 8)) : Bytes := x.map BitVec.toFin
 /-- Translate a complete state, in the very same byte order. -/
 def stateBytes (s : Fin 200 → BitVec 8) : Lanes := fun i => (s i).toFin
 
-theorem wire_len (x : List (BitVec 8)) : (wire x).length = x.length := List.length_map
+theorem wire_len (x : List (BitVec 8)) : (wire x).length = x.length := by rw [wire, List.length_map]
 
 theorem wire_cat (x y : List (BitVec 8)) : wire (x ++ y) = wire x ++ wire y :=
   List.map_append
