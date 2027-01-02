@@ -29,6 +29,8 @@ In [QSA-LEAN-14](ScbSecurity.md), SCB uses one permutation for cSHAKE, SHA3 and 
 
 In [QSA-LEAN-15](RcsSecurity.md), the RCS proof accounts for cSHAKE key derivation and KMAC authentication in one Keccak environment. Each comparison uses one permutation for all blocks and calls of the operation under study. Other simulated operations stay fixed. The fresh authenticated-encryption bound counts joint derivation twice, once for privacy and once for integrity. A retained context requires a tag estimate for complete histories, including prior checkpoints. The [RCS assumption register](https://github.com/QRCS-CORP/QSC/blob/7fd19048968815942a47b6ec81e2302c40c5cdc4/Assurance/Common/Toolchain/Lean4/RcsSecurity/assumptions.json) records the remaining premises for each context policy.
 
+In [QSA-LEAN-16](CsxSecurity.md), CSX uses the same Keccak transition for cSHAKE and KMAC. Each experiment fixes one master key, one 14-byte effective name and one round count. The keystream estimate must cover the selected round count. The authentication estimate must cover either complete fresh records or full checkpoint histories, as applicable. The [CSX assumption register](https://github.com/QRCS-CORP/QSC/blob/5acdf8b172bc7d9377343717dc8be69d466cc8c8/Assurance/Common/Toolchain/Lean4/CsxSecurity/assumptions.json) lists the comparisons for each policy.
+
 A comparison replaces one operation with an ideal one and measures the change in the probability of the same event. A *gap* is an upper bound on that change. To use several comparisons together, each must cover the strategies and work used by the next step. An implementation equation alone supplies no numerical gap.
 
 | ID | Checked result | Why it matters |

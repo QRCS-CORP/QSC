@@ -4,7 +4,9 @@
 
 [Lean 4 assurance](README.md) · [QSC assurance](../README.md) · [Shared functions](Primitives.md) · [Security assumptions](Quantitative.md) · [Integration](Integration.md)
 
-**17 checked statements including integration** · 12 exact and 5 conditional · Lean 4.37.0
+**17 statements through QSA-LEAN-12** · 12 exact and 5 conditional · Lean 4.37.0
+
+The [CSX security report](CsxSecurity.md) covers 18 further statements in QSA-LEAN-16. The proof directory counts them separately.
 
 ## What changes with the profile
 
@@ -67,6 +69,8 @@ A **fresh context** handles one nonempty finalized payload. A **retained context
 Each primitive term bounds a change in the observer’s acceptance probability at the declared workload. D covers replacing the jointly derived cipher and KMAC keys with independent uniform keys. Sᵣ covers replacing the selected 20-round or 40-round keystream with a consistent random function of the counter. The joint derivation appears once in the fresh privacy proof and once in the integrity proof, so the combined result includes 2D.
 
 F covers full tags for individual fresh records. O covers the stateful tag function on complete histories, including repeated prefixes and previous finalizations. O requires its own estimate. For retained state, the proof treats privacy with all checks rejected and the chance of a forgery separately. It leaves continuation after a successful forgery outside the claim.
+
+The [shared-function proof](CsxSecurity.md) gives sufficient allowances **D = ηD + δD**, **F = ηF + δF** and **O = ηO + δO**. Each η bounds the change from fixed Keccak to a single sampled permutation in the corresponding experiment. For derivation, δD compares the resulting output with one uniform string before key extraction. For authentication, δF and δO bound the probability of a disagreement along the adaptive path under a pairing that preserves both distributions. The comparison uses the full tag for a disclosure and only the match decision for a submitted candidate. Sᵣ remains specific to the selected keystream, S₂₀ or S₄₀. All seven numerical estimates for each profile remain open.
 
 **Numerical example.** With v verification attempts, the full-tag guessing term is G = v / 2⁵¹². At 2³² attempts it equals 2⁻⁴⁸⁰. If each applicable primitive term is at most 2⁻¹³¹ for the selected workload, the bounds in the table are at most 2⁻¹²⁸. The numerical estimates for D, Sᵣ, F and O remain assumptions. The small guessing term alone cannot determine the security of the complete construction.
 
