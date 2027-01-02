@@ -4,6 +4,10 @@
 
 **SHA-256, SHA-384 and SHA-512 matched independent reference digests at 28 message lengths.** Processing the message in chunks produced the same digest as processing it in one call.
 
+SHA-2 computes a fixed-length digest. The tests examined lengths at which padding or an extra input block changes the work needed to finish the message.
+
+[Qualification decision](../../Assurance/qualification-status.json#L353) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The tested interfaces compute fixed digests of 32, 48 and 64 bytes respectively. The checks covered single-call hashing, incremental updates, finalization, disposal of the hash state and selected internal compression operations.

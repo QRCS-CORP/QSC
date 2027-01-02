@@ -1,5 +1,11 @@
 # HMAC keyed message authentication | QSA-02
 
+HMAC uses a secret key and a hash function to produce a message authentication tag. Key length matters because the interface processes long keys differently.
+
+The three SHA-2 variants produced the expected tags across eight key lengths and 28 message lengths. The 39 shared SHA-2 jobs include these checks. The tag comparisons describe the listed key and message lengths.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/HMAC.md) · [Qualification decision](../../qualification-status.json#L384)
+
 **Status: implementation qualification complete; functional, instrumented and selected analytical evidence consolidated.**
 
 [Shared SHA-2 family qualification](../SHA2/README.md) · [Assurance catalogue](../../README.md) · [SHA2](../SHA2/README.md) · [HKDF](../HKDF/README.md) · [PBMAC1](../PBMAC1/README.md) · [Primary evidence](../SHA2/Results/README.md) · [Analytical review](../SHA2/Analysis/README.md)

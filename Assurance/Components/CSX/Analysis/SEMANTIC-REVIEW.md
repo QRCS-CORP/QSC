@@ -1,5 +1,9 @@
 # CSX retained-release semantic assessment
 
+The reviewed instructions belong to the release binaries identified below. Results from different builds have their own entries in the implementation report.
+
+[Implementation results](../../../../Assurance-Reports/Components/CSX.md) · [Model evidence](../../../../Assurance-Reports/Lean4/CSX.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/CSX/Analysis/SEMANTIC-REVIEW.md)
+
 Source baseline: [023889ab3573c1be6fb4bb340aa5bbe59f4fa407](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). Original qualification revision: [790011eb05074eb730762c8672cc06242c7370d7](https://github.com/QRCS-CORP/QSC/commit/790011eb05074eb730762c8672cc06242c7370d7). This review uses retained public-fixture binaries without executing them or repeating qualification.
 
 Five archives were independently downloaded and their internal manifests checked: the design archive 16650063565 and release qualification archives 16651080831, 16650613411, 16650512249 and 16650597795. The four release archives retain the binary and exact build/result records. The MSVC archive includes its original release link map, PDB and disassembly; the map was inspected for the three named functions below, not treated as a completed semantic proof.

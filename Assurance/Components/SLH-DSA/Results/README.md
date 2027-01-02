@@ -1,5 +1,9 @@
 # SLH-DSA test index
 
+The 29 jobs passed with 2,394 native cases. Of the 103 public examples, 81 required agreement and 22 required rejection. A correct rejection is a passing observation. Apply the results to the six recorded SHAKE parameter sets.
+
+[Read the SLH-DSA assessment](../../../../Assurance-Reports/Components/SLH-DSA.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L935)
+
 | Test identifier | Observations |
 |---|---:|
 | [QSA-SLHDSA-128F-ACVP-KEYGEN-001](Tests/QSA-SLHDSA-128F-ACVP-KEYGEN-001.json) | 20 |

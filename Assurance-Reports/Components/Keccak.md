@@ -4,6 +4,10 @@
 
 **All 2,419 group executions passed across 18 hosted compiler and platform profiles.** The tests checked how the four constructions share a permutation while producing different kinds of output. For example, SHAKE must continue its output stream correctly after a partial read. Fixed-length KMAC must incorporate the requested tag length into its input.
 
+QSC uses one permutation for several different operations. SHA-3 produces a fixed-length digest, SHAKE supplies an output stream, cSHAKE adds customization and KMAC uses a secret key to authenticate a message.
+
+[Qualification decision](../Reviews/StatusReconciliation.md#hashing-derivation-and-randomness) · Accepted for the recorded construction and platform scope.
+
 ## 1. Qualification scope
 
 The four constructions share a 24-round permutation over 25 lanes of 64 bits each. The profiles include compact and unrolled implementations, supported parallel calls, Linux on x86-64 and ARM64 and Windows on x86-64. The individual reports distinguish the standardized profiles from the QSC extensions.

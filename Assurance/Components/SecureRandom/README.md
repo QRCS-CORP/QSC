@@ -1,5 +1,11 @@
 # SecureRandom | QSA-06B
 
+The random-byte interface keeps a cache so that applications can make short requests. Crossing the cache boundary must deliver the next bytes in order.
+
+The recorded sequence matched a single read when the requests crossed the 1,024-byte cache boundary. The stream comparison passed in 20 executions. The result concerns cache continuity and the measured synchronization scenarios. Seed acquisition has its own provider record.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/SecureRandom.md) · [Qualification decision](../../qualification-status.json#L557)
+
 Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
 
 Registered implementation qualification is complete. The shared results and applicability registers identify the evaluated contracts, configurations and upstream conditions.

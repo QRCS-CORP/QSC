@@ -1,5 +1,9 @@
 # TLS 1.3 technical assessment
 
+TLS 1.3 lets a client and server agree on a protected connection. The review checked both the decisions made during the handshake and what each peer received after sending application data. Publication acceptance covers the tested roles and negotiated configurations. Other peers, trust policies and deployments retain their own requirements.
+
+[Read the TLS13 assessment](../../../../Assurance-Reports/Components/TLS13.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L1073)
+
 ## Source and execution scope
 
 All 355 entries in the production source directory matched the qualified baseline and the current master snapshot [`05ca9fa8ac6eec1c81525eddfb14c794e1694f7c`](https://github.com/QRCS-CORP/QSC/commit/05ca9fa8ac6eec1c81525eddfb14c794e1694f7c). The five successful execution revisions are recorded separately from that production identity. The native suite produced identical case sets across ten profiles; independent positive interoperability covered both roles using OpenSSL 3.5.5 on Linux. No new test execution is represented by the publication integration.

@@ -4,6 +4,10 @@
 
 **All three salted FrodoKEM-SHAKE variants reproduced the expected digests of the public key, secret key, ciphertext and shared secret.** The generic API also reproduced the first reference case for each variant on every tested profile.
 
+FrodoKEM establishes a shared secret through key encapsulation. The native checks compared digests of the key pair, ciphertext and shared secret with the corresponding reference record.
+
+[Qualification decision](../../Assurance/qualification-status.json#L871) · Native functional checks complete, extended acceptance pending.
+
 ## 1. Qualification scope
 
 FrodoKEM-640-SHAKE, FrodoKEM-976-SHAKE and FrodoKEM-1344-SHAKE were exercised through parameter-specific and compile-time selected interfaces for key generation, encapsulation and decapsulation. AES variants fall outside the campaign.
@@ -24,7 +28,7 @@ The harness initialized a deterministic random generator with byte values 0 thro
 | Reference coverage | Each release profile exercised 100 reference records per variant and each sanitizer profile exercised ten. The corpus contained 300 distinct records. |
 | Interface agreement | All 18 jobs succeeded. Each variant accounted for 1,080 parameter-specific and 18 generic record executions, for 3,294 executions in total. |
 | Output sizes | For the 640, 976 and 1344 variants respectively, ciphertexts occupied 9,752, 15,792 and 21,696 bytes and shared secrets occupied 16, 24 and 32 bytes. |
-| Memory checks | All 48 sanitizer groups completed without a reported sanitizer failure across 264 record executions. Linux and macOS used address and undefined behavior checks, while Windows used address checks. |
+| Memory checks | All 48 sanitizer groups completed without a reported sanitizer failure across 264 record executions. Linux and macOS used address and undefined behaviour checks, while Windows used address checks. |
 
 ## 4. Final technical security assessment
 

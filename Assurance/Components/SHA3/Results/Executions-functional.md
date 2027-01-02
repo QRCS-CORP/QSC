@@ -1,6 +1,10 @@
-# functional execution records
+# SHA-3 functional checks
 
 [Execution index](README.md) · [Component report](../README.md)
+
+The tests compared the selected operations with their reference outputs. All 24 observations in this table passed. The separate hosted campaign reports its own profile totals.
+
+[Current SHA3 assessment](../../../../Assurance-Reports/Components/SHA3.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

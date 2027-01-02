@@ -1,5 +1,7 @@
 # QSC HSM Stage 6 — Software-token interoperability and physical-device acceptance
 
+The stage used a software token to check the provider interface. The [component assessment](../../../Assurance-Reports/Components/HardwareProviders.md) separately records the measured provider targets. Neither exercise establishes custody on a physical device. The G6 hardware decision below remains open.
+
 ## Status
 
 - **Executed:** NSS PKCS#11 software token P-256 key generation, sensitive/nonextractable attributes, export refusal, real ECDSA signing, token-backed CSR, session persistence, TLS signature policy, and an independent OpenSSL 3.5.5 TLS 1.3 server handshake.

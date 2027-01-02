@@ -1,5 +1,11 @@
 # Poly1305 message authentication assurance
 
+Poly1305 produces an authentication tag for a message under a one-time key. The standalone interface can be checked separately from a cipher that uses it for records.
+
+The functional and state checks recorded 78 passing standalone group executions within the shared ChaCha campaign. The 78 executions are included in the combined campaign. The application remains responsible for the required key usage.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Poly1305.md) · [Qualification decision](../../qualification-status.json#L606)
+
 QSA-16 evaluates Poly1305 as a standalone authenticator and as part of the shared ChaCha20-Poly1305 AEAD campaign. The RFC 8439 one-time key and nonce requirements govern the standard design.
 
 [Shared qualification report](../ChaCha/README.md) | [Individual test records](../ChaCha/Results/README.md) | [Primary evidence](../ChaCha/Results/artifacts.json) | [Technical assessment](../ChaCha/Analysis/README.md) | [QSC assurance overview](../../README.md).

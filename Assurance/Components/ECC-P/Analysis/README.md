@@ -1,5 +1,9 @@
 # QSA-10A / QSA-10B extended implementation assessment
 
+The prime-field interfaces expose key agreement and digital signatures. The review compared the generic and curve-specific calls with independently calculated results. These counts form part of the shared elliptic-curve campaign. Each conclusion applies to its curve and interface.
+
+[Read the ECC-P assessment](../../../../Assurance-Reports/Components/ECC-P.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L962)
+
 [Prime-field component](../README.md) · [Edwards and Montgomery component](../../ECC-Edwards/README.md) · [Result register](../Results/results.json) · [Primary evidence](../Results/artifacts.json)
 
 ## Scoped implementation evidence

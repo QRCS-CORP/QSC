@@ -1,5 +1,9 @@
 # SHA-3 and Keccak-f[1600] — technical assessment
 
+SHA-3 turns a message into a fixed-length digest. An application should get the same bytes whether it supplies the message at once or in several updates. The 492 executions are part of the Keccak family total. The report distinguishes standard digest lengths from QRCS extensions.
+
+[Read the SHA3 assessment](../../../../Assurance-Reports/Components/SHA3.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L86)
+
 [Component report](../README.md) · [Coverage](../Results/coverage.json) · [Execution index](../Results/README.md) · [Supplemental qualification](../Results/supplemental-qualification.json)
 
 **Disposition:** Accepted within the tested construction, interface and core configuration scope.

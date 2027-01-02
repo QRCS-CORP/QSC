@@ -1,5 +1,11 @@
 # Encoding, ASN.1 and object identifiers
 
+Encoding routines translate between stored or transmitted bytes and application values. The checks compared both the exact output bytes and the values a reader recovered.
+
+All 70 original and 63 regression group executions passed. The two sets retain their own revisions. Successful decoding alone gives no authority to the contents. Certificate validation and application policy have their own evidence.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Encoding.md) · [Qualification decision](../../qualification-status.json#L1019)
+
 **QSA-11A | Native qualification and bounded contract evidence consolidated**
 
 [Master catalogue](../../README.md) · [X.509 certificate infrastructure](../X509/README.md) · [Results](Results/results.json) · [Test index](Results/README.md) · [Claims](Results/claims.json) · [Applicability](Results/applicability.json) · [Shared coverage](../X509/Results/coverage.json) · [Shared primary archive register](../X509/Results/artifacts.json)

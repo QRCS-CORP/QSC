@@ -4,6 +4,10 @@
 
 **The ChaCha20 stream and authenticated record interfaces passed all recorded functional and state checks.** The campaign assessed the 256-bit RFC 8439 profile and the separate 128-bit compatibility profile.
 
+The stream interface encrypts bytes, while the authenticated interface also checks records. The campaign evaluated both roles and tracked the state used between calls.
+
+[Qualification decision](../../Assurance/qualification-status.json#L580) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 ChaCha20 provides stream encryption. ChaCha20-Poly1305 adds message authentication for records. The standard designation applies to the 256-bit construction only. The shared campaign also measured Poly1305 separately.
@@ -31,7 +35,7 @@ Independent computations and known-answer examples checked the stream and authen
 
 ## 4. Final technical security assessment
 
-The comparisons and state checks support the tested stream and authenticated record behavior under the recorded profiles. Applications must use a unique nonce for each message under a given key, observe the counter limit and use each Poly1305 key only once.
+The comparisons and state checks support the tested stream and authenticated record behaviour under the recorded profiles. Applications must use a unique nonce for each message under a given key, observe the counter limit and use each Poly1305 key only once.
 
 Broader acceptance requires review of the dynamic results, additional standards examples, analysis of the compiled implementation across call paths and confirmation of the matching dependencies.
 

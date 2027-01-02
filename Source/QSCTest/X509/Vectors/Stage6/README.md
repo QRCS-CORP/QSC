@@ -1,5 +1,7 @@
 # Stage 6: SLH-DSA X.509 interoperability vectors
 
+These certificate fixtures give the reader an independent source for the encoded inputs. The [X.509 qualification report](../../../../../Assurance-Reports/Components/X509.md) identifies the actual certificate decisions and tested policy. A fixture in this directory carries no execution verdict by itself.
+
 These are independent OpenSSL 3.5.9-generated test vectors for the six pure SHAKE SLH-DSA parameter sets. They are not production credentials. **All included private keys are public test data and must never be used for deployment.**
 
 Each profile directory contains:

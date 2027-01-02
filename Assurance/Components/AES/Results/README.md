@@ -1,5 +1,9 @@
 # AES qualification — execution and primary evidence
 
+The 26 jobs compared encrypted and recovered bytes, checked mode-specific state and exercised authentication decisions. All 764 recorded groups passed across 11 profiles. QRCS accepted the automated checks on the measured builds. The result applies to the mode, implementation and instruction set named in each record.
+
+[Read the AES assessment](../../../../Assurance-Reports/Components/AES.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L44)
+
 [Component report](../README.md) · [Technical assessment](../Analysis/README.md) · [Current structured qualification](current-qualification.json) · [Historical structured results](results.json) · [Artifacts](artifacts.json) · [Claims](claims.json) · [Coverage](coverage.json) · [Applicability](applicability.json)
 
 The execution tables identify the original runner, configuration, result and retained log for each registered execution. The functional tables contain repeated profile executions of each named group.

@@ -1,5 +1,11 @@
 # Advanced Encryption Standard and associated modes | QSA-03
 
+AES encrypts fixed-size blocks. The selected mode determines how a caller processes a longer message and, in authenticated modes, checks whether it changed.
+
+The 26 jobs compared encrypted and recovered bytes, checked mode-specific state and exercised authentication decisions. All 764 recorded groups passed across 11 profiles. QRCS accepted the automated checks on the measured builds. The result applies to the mode, implementation and instruction set named in each record.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/AES.md) · [Qualification decision](../../qualification-status.json#L44)
+
 [Assurance catalogue](../../README.md) · [Execution evidence](Results/README.md) · [Technical assessment](Analysis/README.md) · [Claims](Results/claims.json)
 
 ## Qualification summary

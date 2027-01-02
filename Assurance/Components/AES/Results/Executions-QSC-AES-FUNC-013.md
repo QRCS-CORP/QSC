@@ -2,6 +2,10 @@
 
 [Execution index](README.md) · [Component report](../README.md)
 
+The recorded check covered HBA-256 CEX known-answer and authentication. All 48 listed executions passed. Each row identifies a measured configuration for this one test.
+
+[Current AES assessment](../../../../Assurance-Reports/Components/AES.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
+
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|
 | [QSC-AES-FUNC-013](Tests/QSC-AES-FUNC-013.json) | core/scalar/release / 48461717546 | pass | [Runner](https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Common/Runners/gcc_functional.py) · [Workflow](https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/.github/workflows/assurance-aes.yml) | [Settings](https://github.com/QRCS-CORP/QSC/blob/546e9f2d2658971080135ae85891d9578f223acf/Assurance/Components/AES/profile.json) · [Raw result](Primary/16361454165/qsa-aes-functional/results.json) | [release-run.log](Primary/16361454165/qsa-aes-functional/release-run.log) |

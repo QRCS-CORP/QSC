@@ -1,5 +1,9 @@
 # QSA-13A test and primary evidence index
 
+All 36 initial and supplemental targets passed. The measurements cover the selected memory, arithmetic and processor support contracts. Use the contract for the particular operation and processor path. A check of one implementation cannot qualify every accelerated path.
+
+[Read the Utilities assessment](../../../../Assurance-Reports/Components/Utilities.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L681)
+
 [Component report](../README.md) | [Machine-readable results](results.json) | [Archive register](artifacts.json)
 
 | Test ID | Current outcomes | All indexed observations |

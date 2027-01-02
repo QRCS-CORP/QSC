@@ -1,6 +1,10 @@
-# coverage execution records
+# KMAC source coverage
 
 [Execution index](README.md) · [Component report](../README.md)
+
+The coverage jobs counted the source locations reached on the configured builds. Each row identifies a completed measurement. Use the profile totals in the component report to interpret the exercised paths and remaining gaps.
+
+[Current KMAC assessment](../../../../Assurance-Reports/Components/KMAC.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

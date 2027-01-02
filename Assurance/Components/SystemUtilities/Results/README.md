@@ -1,5 +1,9 @@
 # QSA-13B test and primary evidence index
 
+The seven initial and six supplemental targets passed. The records distinguish the collection operations from the supporting system services. The measurements cover the selected operations and operating systems. Resource limits still depend on the caller and host.
+
+[Read the SystemUtilities assessment](../../../../Assurance-Reports/Components/SystemUtilities.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L708)
+
 [Component report](../README.md) | [Machine-readable results](results.json) | [Archive register](artifacts.json)
 
 | Test ID | Current outcomes | All indexed observations |

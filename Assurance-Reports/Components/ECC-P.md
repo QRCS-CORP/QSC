@@ -4,6 +4,10 @@
 
 **QSC recorded 324 independent reference comparisons for P-256, P-384 and P-521.** The generic and curve-specific interfaces completed 1,674 native group executions across the shared profile matrix.
 
+The prime-field interfaces expose key agreement and digital signatures. The review compared the generic and curve-specific calls with independently calculated results.
+
+[Qualification decision](../../Assurance/qualification-status.json#L962) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The assessment covers ECDH key generation and shared secret agreement, ECDSA signing and verification, and the selected input validation and rejection cases for all three curves.
@@ -31,7 +35,7 @@ Fixed synthetic fixtures were compared with Python cryptography and its OpenSSL 
 
 ## 4. Final technical security assessment
 
-The native and independent results support the tested key agreement and signature behavior across the three prime-field selectors. The bounded results apply to the selected models and helpers, and the timing observations apply to the measured operations.
+The native and independent results support the tested key agreement and signature behaviour across the three prime-field selectors. The bounded results apply to the selected models and helpers, and the timing observations apply to the measured operations.
 
 The extended results are shared with the Edwards and Montgomery campaign and count once. Whole-call source and binary verification, executable coverage, dedicated static and fuzz analysis, design evaluation and acceptance of matched dependencies remain open.
 

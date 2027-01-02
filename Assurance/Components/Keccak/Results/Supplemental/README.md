@@ -1,5 +1,7 @@
 # Keccak family — supplemental qualification and retention
 
+The hosted qualification compared four constructions on ten core and eight supplemental profiles. All 1,357 core and 1,062 supplemental group executions passed. Use the [family assessment](../../../../../Assurance-Reports/Components/Keccak.md) for the combined result and [platform measurements](PlatformQualification.md) for the eight additional profiles.
+
 [Family overview](../../README.md) · [Consolidated acceptance register](Records/KECCAK-FINAL-06-consolidated-register.json) · [Analytical report](Records/KECCAK-FINAL-06-report.md) · [Archive index](archive-index.json) · [SHA-256 manifest](SHA256SUMS)
 
 **Hosted qualification:** 18/18 profiles; 2,419/2,419 named group executions. The ten core profiles account for 1,357 group executions; the eight [additional platform profiles](PlatformQualification.md) account for 1,062. The historical scalar evidence is retained independently.
@@ -50,3 +52,16 @@ The core archive inventory encompasses 29 ZIPs and 1,972 manifest-member checks 
 - [Final analytical acceptance](Records/KECCAK-FINAL-06-report.md) · [Consolidated machine-readable register](Records/KECCAK-FINAL-06-consolidated-register.json)
 
 Stage-specific reports are preserved as generated. Their earlier retention and publication status describes the stage at which they were created; the current directory, archive index and publication record describe the subsequent retention and publication state.
+
+## Reading the six stage reports
+
+The records below describe decisions at different points in the same campaign. An open item in an early report describes what the team knew on that date. The [current family decision](../../../../../Assurance-Reports/Components/Keccak.md#4-final-technical-security-assessment) incorporates the later results.
+
+| Report | Purpose and outcome |
+|---|---|
+| [01 · Recovery](Records/KECCAK-FINAL-01-report.md) | Accounted for all 207 registered historical delivery paths. |
+| [02 · Source](Records/KECCAK-FINAL-02-report.md) | Compared the source within the stated scope. Native platform measurements remained separate. |
+| [03 · Scalar review](Records/KECCAK-FINAL-03-report.md) | Reconciled the earlier scalar observations and identified the supplemental work. |
+| [04 · Preparation](Records/KECCAK-FINAL-04-report.md) | Recorded three passing local profiles. Hosted results were still pending at that stage. |
+| [05 · Initial execution](Records/KECCAK-FINAL-05-attempt-01-report.md) | Preserved the original results and the MSVC harness correction. The [platform report](PlatformQualification.md) identifies the later observations. |
+| [06 · Assessment](Records/KECCAK-FINAL-06-report.md) | Recorded acceptance within the stated qualification scope. Evidence retention is a separate decision. |

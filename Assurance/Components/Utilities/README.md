@@ -1,5 +1,11 @@
 # Memory, integer and configuration foundations assurance and verification evidence
 
+These routines move and compare bytes, perform integer operations and select processor features. Cryptographic callers depend on them to respect the supplied buffer boundaries.
+
+All 36 initial and supplemental targets passed. The measurements cover the selected memory, arithmetic and processor support contracts. Use the contract for the particular operation and processor path. A check of one implementation cannot qualify every accelerated path.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Utilities.md) · [Qualification decision](../../qualification-status.json#L681)
+
 **Campaign:** QSA-13A | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)

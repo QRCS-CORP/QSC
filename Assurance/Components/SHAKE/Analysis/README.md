@@ -1,5 +1,9 @@
 # SHAKE extendable-output functions — technical assessment
 
+SHAKE produces as many output bytes as the caller requests. A second read must continue at the next byte, even when the first read stopped inside a block. Count these executions once within the Keccak family. A result applies to the selected function and output length.
+
+[Read the SHAKE assessment](../../../../Assurance-Reports/Components/SHAKE.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L137)
+
 [Component report](../README.md) · [Coverage](../Results/coverage.json) · [Execution index](../Results/README.md) · [Supplemental qualification](../Results/supplemental-qualification.json)
 
 **Disposition:** Accepted within the tested construction, interface and core configuration scope.

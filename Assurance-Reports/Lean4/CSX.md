@@ -119,3 +119,7 @@ Each ID opens the Lean declaration file. **Exact** results cover every case in t
 | [L12-15](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/CsxIntegration.lean) | Exact | The length trailer, delimiter, padding and finalization yield the same 64-byte tag and retained state as the shared sponge. |
 | [L12-16](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/CsxIntegration.lean) | Exact | Every admitted fresh record uses KMAC on the model’s authenticated bytes. |
 | [L12-17](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/CsxIntegration.lean) | Exact | Replaying the authenticated history reproduces the cursor, valid buffer position, entire retained state and checkpoint tag. |
+
+## Corresponding implementation record
+
+All 42 jobs passed. The comparison covered 220 named group executions across 22 implementation profiles using the two evaluated round counts. The [CSX implementation report](../Components/CSX.md) identifies the tested builds and procedures. The [proof directory](Evidence.md) lists the checked statements separately. A match on a recorded input cannot by itself establish correspondence between the whole implementation and the mathematical model.

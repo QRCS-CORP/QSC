@@ -5,6 +5,10 @@ Includes the offline ACVP vector adapters, local test simulator, CAVP integratio
 strict evidence reporting and an authenticated NIST ACVTS Demo client.
 The offline simulator is not NIST; a Demo result is not a production CAVP certificate.
 
+## Recorded Demo results
+
+QRCS submitted responses for 86 vector sets covering 25 algorithm targets. The NIST ACVTS Demo service reported success for all 25 targets. The [original qualification report](../../docs/pdf/qsc_acvts_qualification_report.pdf) identifies the sessions and source revisions. These are demonstration results. The [library assessment](../../Assurance-Reports/README.md) reports implementation checks independently.
+
 ## Repository organization
 
 ```

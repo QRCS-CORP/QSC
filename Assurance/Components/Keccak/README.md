@@ -1,5 +1,11 @@
 # Keccak family qualification and assurance evidence
 
+QSC uses one permutation for several different operations. SHA-3 produces a fixed-length digest, SHAKE supplies an output stream, cSHAKE adds customization and KMAC uses a secret key to authenticate a message.
+
+All 2,419 hosted group executions passed across 18 profiles. The four construction totals are parts of this one family result. Read the 10 core and eight supplemental profiles together. The earlier scalar measurements retain their own scope.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Keccak.md) · [Qualification decision](../../../Assurance-Reports/Reviews/StatusReconciliation.md#hashing-derivation-and-randomness)
+
 QRCS Corporation | Engineering Assurance
 
 [Assurance overview](../../README.md) · [Core evidence](Results/Supplemental/README.md) · [Platform qualification](Results/Supplemental/PlatformQualification.md) · [Scalar analytical archive](Results/Primary/QSA-01E/archive-index.json)
@@ -117,3 +123,16 @@ The engineering assessment accepts the evaluated functional and platform scope. 
 - [Core acceptance register](Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) and [supplemental SHA-256 manifest](Results/Supplemental/SHA256SUMS).
 
 The original primary archives and execution records preserve their exact member layout and digests. The global [integrity manifest](../../SHA256SUMS) identifies repository-present evidence.
+
+## Locating the original construction records
+
+The [original scalar summary](Results/Primary/QSA-01E/summary/README.md) uses four paths from the export layout. Its bytes are preserved. In the current catalogue, use the corresponding execution indexes below. The last column counts groups in the later hosted campaign.
+
+| Original subject | Current execution index | Hosted groups passed |
+|---|---|---:|
+| SHA-3 | [Permutation and digest checks](../SHA3/Results/README.md) | 492 |
+| SHAKE | [Output and continuation checks](../SHAKE/Results/README.md) | 738 |
+| cSHAKE | [Customization checks](../CSHAKE/Results/README.md) | 369 |
+| KMAC | [Authentication checks](../KMAC/Results/README.md) | 820 |
+
+These four subtotals account for the 2,419 hosted group executions. The scalar summary uses its own original counting units.

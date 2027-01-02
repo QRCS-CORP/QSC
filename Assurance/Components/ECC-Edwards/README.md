@@ -1,5 +1,11 @@
 # Edwards and Montgomery elliptic curve assurance and verification evidence
 
+X25519 and X448 let two parties agree on key material. Ed25519 and Ed448 let a recipient verify a signed message. The test record separates the two operations.
+
+The evaluated interfaces completed 864 native group executions and 144 independent reference comparisons. These counts form the Edwards and Montgomery portion of the elliptic-curve campaign. The shared jobs count once.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/ECC-Edwards.md) · [Qualification decision](../../qualification-status.json#L990)
+
 **Campaign QSA-10B | Native implementation qualification complete; selected analytical properties verified**
 
 [Master catalogue](../../README.md) · [Prime-field elliptic curves](../ECC-P/README.md) · [Shared test index](../ECC-P/Results/README.md) · [Primary evidence](../ECC-P/Results/artifacts.json) · [Technical assessment](../ECC-P/Analysis/README.md)

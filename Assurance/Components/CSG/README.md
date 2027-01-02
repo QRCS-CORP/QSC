@@ -1,5 +1,11 @@
 # Cryptographic Sponge Generator (CSG) | QSA-06B
 
+The Cryptographic Sponge Generator expands seed material into a byte stream. Repeating a controlled sequence lets the reviewer check both the returned bytes and how a request advances the state.
+
+All 1,440 output comparisons matched the independent SHAKE256 model in the shared generator campaign. These comparisons establish deterministic agreement. The quality of the original seed is a separate provider question.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/CSG.md) · [Qualification decision](../../qualification-status.json#L511)
+
 Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
 
 Registered implementation qualification is complete. The shared results and applicability registers identify the evaluated contracts, configurations and upstream conditions.

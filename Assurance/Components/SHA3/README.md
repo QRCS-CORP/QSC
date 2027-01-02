@@ -1,5 +1,11 @@
 # SHA-3 and Keccak-f[1600] — qualification and assurance evidence
 
+SHA-3 turns a message into a fixed-length digest. An application should get the same bytes whether it supplies the message at once or in several updates.
+
+The tests compared digests and the underlying permutation with independent outputs. All 492 hosted group executions passed. The 492 executions are part of the Keccak family total. The report distinguishes standard digest lengths from QRCS extensions.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/SHA3.md) · [Qualification decision](../../qualification-status.json#L86)
+
 [Assurance overview](../../README.md) · [Results and direct evidence](Results/README.md) · [Structured results](Results/results.json) · [Supplemental qualification](Results/supplemental-qualification.json) · [Claims](Results/claims.json) · [Coverage](Results/coverage.json) · [Artifacts](Results/artifacts.json) · [Applicability](Results/applicability.json)
 
 [Consolidated acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Original archive index](../Keccak/Results/Supplemental/archive-index.json) · [Shared supplemental evidence](../Keccak/Results/Supplemental/README.md) · [Analysis](Analysis/README.md)

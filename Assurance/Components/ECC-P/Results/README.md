@@ -1,5 +1,9 @@
 # QSA-10A / QSA-10B shared execution index
 
+The P-256, P-384 and P-521 work completed 1,674 native group executions and 324 independent reference comparisons. These counts form part of the shared elliptic-curve campaign. Each conclusion applies to its curve and interface.
+
+[Read the ECC-P assessment](../../../../Assurance-Reports/Components/ECC-P.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L962)
+
 [Prime-field report](../README.md) · [Edwards and Montgomery report](../../ECC-Edwards/README.md) · [Results](results.json) · [Original archive register](artifacts.json)
 
 All native/reference observations below are scoped passes. Each identifier resolves to its original profile records and archive identities. Extended analysis is registered at campaign level; successful execution is not proof completion.

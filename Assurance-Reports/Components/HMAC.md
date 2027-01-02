@@ -4,6 +4,10 @@
 
 **All three HMAC variants produced the expected authentication tags across eight key lengths and 28 message lengths.** The campaign also checked that finalization and explicit disposal cleared the tested state.
 
+HMAC uses a secret key and a hash function to produce a message authentication tag. Key length matters because the interface processes long keys differently.
+
+[Qualification decision](../../Assurance/qualification-status.json#L384) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 HMAC-SHA-256, HMAC-SHA-384 and HMAC-SHA-512 authenticate messages with a shared secret. The campaign covered incremental message processing, tag generation, finalization and disposal of the keyed state.
@@ -30,7 +34,7 @@ RFC 4231 case 1 supplied a published expected tag for each variant. Independent 
 
 ## 4. Final technical security assessment
 
-The comparisons support correct tag generation for the evaluated key and message lengths, and the disposal checks support erasure of the modeled contexts. Authentication in a deployment also depends on secret key quality and the application’s tag policy.
+The comparisons support correct tag generation for the evaluated key and message lengths, and the disposal checks support erasure of the modelled contexts. Authentication in a deployment also depends on secret key quality and the application’s tag policy.
 
 The compiled verification result applies only to the selected SHA-256 target. Broader acceptance requires review of accelerated implementations and their callers, remaining lifecycle and platform cases, and matching SHA-2 and memory utility evidence.
 

@@ -1,5 +1,9 @@
 # RCS extended analytical review | QSA-04
 
+Use the measured profile and record schedule. The separate model results retain their assumptions and establish no general correspondence to compiled code. The [implementation results](../../../../Assurance-Reports/Components/RCS.md#3-recorded-results) identify the tested builds. The analysis below retains its original assumptions and limits.
+
+[Read the RCS assessment](../../../../Assurance-Reports/Components/RCS.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L290)
+
 [Component assurance report](../README.md) · [QSC Assurance catalogue](../../../README.md) · [Author-review status](../AUTHOR-REVIEW-STATUS.json) · [Supplement integrity manifest](../REVIEW-SHA256SUMS)
 
 **December 12, 2026.** Original RCS design and research: John G. Underhill. This supplement extends the mathematical, construction-security and compiled-implementation assessment of the qualified RCS profiles at [source baseline 6b9f223](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914). It retains the original author-review disposition and is integrated as research-review evidence, not a declaration of final formal-design acceptance.

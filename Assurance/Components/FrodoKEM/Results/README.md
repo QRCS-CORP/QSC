@@ -1,5 +1,9 @@
 # FrodoKEM test index
 
+The three salted SHAKE variants completed 18 native jobs and 3,294 reference record executions. Native functional qualification is complete. Extended technical acceptance remains open.
+
+[Read the FrodoKEM assessment](../../../../Assurance-Reports/Components/FrodoKEM.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L871)
+
 | Test identifier | Scope | Observations |
 |---|---|---:|
 | [QSA-FRODO-1344-KAT-001](Tests/QSA-FRODO-1344-KAT-001.json) | Qualified API, FrodoKEM-1344 | 18 |

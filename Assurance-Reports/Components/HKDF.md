@@ -4,6 +4,10 @@
 
 **HKDF produced the expected extracted keys and expanded output for all three SHA-2 variants.** The comparisons included empty salt and context inputs and output requests from zero to the maximum permitted length.
 
+HKDF derives key material in two stages. Checking the intermediate key separately from the final bytes helps identify where a disagreement begins.
+
+[Qualification decision](../../Assurance/qualification-status.json#L416) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 HKDF-SHA-256, HKDF-SHA-384 and HKDF-SHA-512 use HMAC to extract a key from input key material and expand it into the requested number of bytes. The expansion counter limits each request to 255 digest blocks.

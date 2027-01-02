@@ -4,6 +4,10 @@
 
 **Splitting a request across the 1,024-byte cache boundary produced the same bytes as reading the test stream in one call.** Eight concurrent workers also completed the synchronized generation checks.
 
+The random-byte interface keeps a cache so that applications can make short requests. Crossing the cache boundary must deliver the next bytes in order.
+
+[Qualification decision](../../Assurance/qualification-status.json#L557) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 SecureRandom provides process-wide access to a cache filled by CSG. The service serializes lifecycle changes and supplies random bytes and integers in requested intervals. The caller’s initialization determines the seed source and CSG profile.

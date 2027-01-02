@@ -1,5 +1,9 @@
 # QSA-02 primary evidence and test index
 
+The three digest variants matched independent values at 28 message lengths. The wider family completed 39 shared jobs. The 39 jobs also contain HMAC, HKDF and PBMAC1 work. Each component report identifies the part relevant to its own interface.
+
+[Read the SHA2 assessment](../../../../Assurance-Reports/Components/SHA2.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L353)
+
 [Family report](../README.md) · [Analysis](../Analysis/README.md) · [Results](results.json) · [Claims](claims.json) · [Applicability](applicability.json) · [Artifact register](artifacts.json) · [Coverage](coverage.json) · [Timing](timing.json) · [Formal](formal.json) · [Performance](performance.json)
 
 Source: [8d2ed568276a8009cf4bea8181640ee149c71a46](https://github.com/QRCS-CORP/QSC/commit/8d2ed568276a8009cf4bea8181640ee149c71a46); qualification: [2c9b2675cf4bda95942c7d296d8a065b7629ae8c](https://github.com/QRCS-CORP/QSC/commit/2c9b2675cf4bda95942c7d296d8a065b7629ae8c); [Actions run](https://github.com/QRCS-CORP/QSC/actions/runs/49221157140).

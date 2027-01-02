@@ -1,5 +1,9 @@
 # CSX source and formal analysis reconciliation
 
+The source comparison below is a dated review. The later model results and measured implementations are recorded separately.
+
+[Implementation results](../../../../Assurance-Reports/Components/CSX.md) · [Model evidence](../../../../Assurance-Reports/Lean4/CSX.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/CSX/Design/RECONCILIATION.md)
+
 **Review disposition: scoped positive design assessment; new analytical conclusions for author review.** Original CSX design and research: John G. Underhill. Source baseline [023889ab3573c1be6fb4bb340aa5bbe59f4fa407](https://github.com/QRCS-CORP/QSC/commit/023889ab3573c1be6fb4bb340aa5bbe59f4fa407). The exact formal paper and specification are retained in design artifact [16650063565](https://github.com/QRCS-CORP/QSC/actions/runs/49054036048/artifacts/16650063565); its internal manifest was independently verified.
 
 ## Construction reconciliation

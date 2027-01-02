@@ -4,6 +4,10 @@
 
 **The seven supplemental targets passed after QSC corrected the event disposal guard.** The eight initial targets also confirmed completion of parallel tasks and thread pool work.
 
+Applications use events to wake waiting threads. The disposal checks asked what happens when a caller releases an event and how the implementation protects that transition.
+
+[Qualification decision](../../Assurance/qualification-status.json#L735) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The assessment covers asynchronous work, joined tasks, mutexes, thread pools and the lifecycle of event objects. The event correction has its own source revision and regression record.
@@ -11,7 +15,7 @@ The assessment covers asynchronous work, joined tasks, mutexes, thread pools and
 | QSA-14A | Evaluated configuration |
 |---|---|
 | Revisions | Production [4889ff08](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736) · Corrected event source [95da7e6a](https://github.com/QRCS-CORP/QSC/commit/95da7e6a5e56605517c387ffa4cd82b941939cd4) · Workflow files [eeb97b0a](https://github.com/QRCS-CORP/QSC/commit/eeb97b0a0eca205c946b9e553ff3b14d1cfd12f8) |
-| Platforms and builds | Baseline execution used Ubuntu 24.04 with GCC and Clang, Windows Server 2022 with MSVC and macOS 15 with Apple Clang. Linux supplied thread, address and undefined behavior instrumentation. |
+| Platforms and builds | Baseline execution used Ubuntu 24.04 with GCC and Clang, Windows Server 2022 with MSVC and macOS 15 with Apple Clang. Linux supplied thread, address and undefined behaviour instrumentation. |
 
 ## 2. How the review evaluated the implementation
 
@@ -28,7 +32,7 @@ The review reproduced the original assertion in a debug build and exercised the 
 
 ## 4. Final technical security assessment
 
-The results support the repaired event disposal behavior and completion of the tested worker tasks. The source distinction makes it possible to trace the corrected behavior without losing the original assertion record.
+The results support the repaired event disposal behaviour and completion of the tested worker tasks. The source distinction makes it possible to trace the corrected behaviour without losing the original assertion record.
 
 Acceptance of the event fix applies to the corrected source. Cancellation, allocation failure, ownership under stress and bounded analysis of concurrent state transitions remain open across the asynchronous, event and thread pool interfaces.
 

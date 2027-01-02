@@ -4,6 +4,10 @@
 
 **All 720 output comparisons matched the independent HMAC-DRBG reference.** The implementation also passed the tested input limits, oversized request rejection, automatic initialization and disposal checks.
 
+The HMAC-based generator maintains state between requests. The tests used controlled inputs so that an independent implementation could calculate the expected output at each step.
+
+[Qualification decision](../../Assurance/qualification-status.json#L534) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 HCG uses HMAC-SHA512 with the SP 800-90A Revision 1 mechanism. The 256-bit profile requires at least 32 entropy bytes and a separate nonce of at least 16 bytes, or at least 48 combined bytes without a separate nonce. The local input and request limits are each 65,536 bytes.

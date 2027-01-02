@@ -1,5 +1,9 @@
 # CSX extended analytical review | QSA-05A
 
+The 20-round and 40-round profiles have separate operating requirements. The design report and executable results answer different questions. The [implementation results](../../../../Assurance-Reports/Components/CSX.md#3-recorded-results) identify the tested builds. The analysis below retains its original assumptions and limits.
+
+[Read the CSX assessment](../../../../Assurance-Reports/Components/CSX.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L321)
+
 [CSX component report](../README.md) · [Primary evidence](../Results/README.md)
 
 ## Quantitative and mathematical evidence

@@ -1,5 +1,11 @@
 # SLH-DSA (SPHINCS+) digital signatures assurance and verification evidence
 
+SLH-DSA signs a message and checks the signature with a public key. A correct verifier must also reject inputs that the reference marks invalid.
+
+The 29 jobs passed with 2,394 native cases. Of the 103 public examples, 81 required agreement and 22 required rejection. A correct rejection is a passing observation. Apply the results to the six recorded SHAKE parameter sets.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/SLH-DSA.md) · [Qualification decision](../../qualification-status.json#L935)
+
 **Campaign QSA-08B | Scoped implementation qualification complete**
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)

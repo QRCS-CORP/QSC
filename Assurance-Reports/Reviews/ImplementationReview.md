@@ -4,6 +4,10 @@
 
 **QRCS verified the exact contents of all 181 production C files in the inventory.** The review also traced 158 files to the source used in an applicable qualification. Engineers can use the register to determine which source a result covers before evaluating a different build.
 
+The review used file identities to connect measured code to the production inventory. A file match allows the reader to trace the source behind a result. A different build can still select different instructions or dependencies.
+
+Use the recorded revision, compiler and profile together. The review of 181 production C files and the earlier build review of 176 source files describe different snapshots.
+
 ## Two different identity checks
 
 The first check establishes what the reviewer inspected. The second connects those files to prior execution evidence.
@@ -19,7 +23,7 @@ For each file, QRCS reconstructed the Git content identifier from the retrieved 
 
 ## What the implementation review examined
 
-QRCS compared **six contracts** across **two implementation and header pairs**. The allocation and release operations used matching allocation families and explicit return or release behavior. The selected 32-bit conversions used unsigned byte-position arithmetic, with the reverse operation reading bytes in the corresponding order. These conclusions apply to the inspected contracts.
+QRCS compared **six contracts** across **two implementation and header pairs**. The allocation and release operations used matching allocation families and explicit return or release behaviour. The selected 32-bit conversions used unsigned byte-position arithmetic, with the reverse operation reading bytes in the corresponding order. These conclusions apply to the inspected contracts.
 
 The structural review classified leading notices, documentation, indentation and conditional compilation under the QRCS coding standard. It counted 1,373 Doxygen-style comment markers and 3,442 conditional-compilation directives. The markers identify where documentation and build choices need attention. Determining whether each API contract is complete or each configuration is correct requires direct inspection.
 

@@ -61,3 +61,7 @@ In a retained context the model initializes the keyed state once. At a checkpoin
 The [public QSC run](https://github.com/QRCS-CORP/QSC/actions/runs/53202077306) checked the 17 declared types with Lean 4.37.0. The review verified the archive digest, 191 member digests and the approved logical dependencies. The original [source and results record](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/README.md) retains the build history.
 
 [Statement register](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/plan.json) · [Reviewed results](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/Results/evidence-review.json) · [Original archive](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/Results/QSA-LEAN-12_18426138992.zip) · [Checksums](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/Results/SHA256SUMS)
+
+## Reading the result alongside the native evidence
+
+All 17 entries here describe relationships between mathematical models. The component reports identify the native builds separately. See the [declaration and run index](Evidence.md#construction-integration) and the [implementation catalogue](../README.md#component-reports). The counts above cover the mathematical review only.

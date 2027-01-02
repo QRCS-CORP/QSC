@@ -1,5 +1,9 @@
 # QSA-07A test and primary evidence index
 
+The 32 jobs passed across 18,560 native cases. The record distinguishes the three standard parameter sets from the QRCS extension. Use the result for the named parameter set and measured source. A protocol that authenticates the peers has separate requirements.
+
+[Read the ML-KEM assessment](../../../../Assurance-Reports/Components/ML-KEM.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L816)
+
 [Component report](../README.md) · [Results](results.json) · [Archive register](artifacts.json)
 
 | Test ID | Discipline | Recorded observations |

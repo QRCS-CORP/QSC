@@ -51,3 +51,7 @@ A comparison replaces one operation with an ideal one and measures the change in
 The [registered hypotheses](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json) give the precise terms. The [integration proofs](Integration.md) establish which shared functions the four models call. Their byte-level equalities leave the numerical estimates visible for separate assessment.
 
 [Verification record](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/Results/evidence-review.json) · [Registered statements](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/plan.json) · [Public run](https://github.com/QRCS-CORP/QSC/actions/runs/53069440475)
+
+## Reading the result alongside the native evidence
+
+The original construction objectives and the later quantitative statements have separate identifiers. The table distinguishes conclusions that follow from the definitions from those that still require assumptions. See the [declaration and run index](Evidence.md#quantitative-results) and the [implementation catalogue](../README.md#component-reports). The counts above cover the mathematical review only.

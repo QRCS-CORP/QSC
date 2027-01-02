@@ -4,6 +4,10 @@
 
 **The six standard SHAKE parameter sets produced the expected results on 103 public examples.** These included 22 cases where the required response was to reject a prehash that did not meet the security-strength policy.
 
+SLH-DSA signs a message and checks the signature with a public key. A correct verifier must also reject inputs that the reference marks invalid.
+
+[Qualification decision](../../Assurance/qualification-status.json#L935) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The SHAKE-128s, 128f, 192s, 192f, 256s and 256f profiles cover direct message signing and supported prehash interfaces. The campaign evaluated the QRCS SHAKE-512s extension and four compatibility interfaces separately. The public examples exclude SHA2 profiles and internal interfaces.

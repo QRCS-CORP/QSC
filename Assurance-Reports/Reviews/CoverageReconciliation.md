@@ -4,6 +4,10 @@
 
 **QRCS traced all 23 distinct coverage records referenced by the reviewed catalogue.** Those records served 32 of the 33 subjects in that snapshot. Five groups of subjects shared evidence. Counting each record once lets reviewers trace a measurement to the build that produced it.
 
+A single coverage report can serve several components built into one executable. This review followed the file references back to their original measurements to establish which components shared a denominator.
+
+The coverage review used 33 subjects. The later 34-subject register includes HQC native results without changing the earlier coverage denominator.
+
 ## What the figures measure
 
 | Unit | Result | Meaning |

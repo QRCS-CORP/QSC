@@ -1,5 +1,9 @@
 # Library-wide implementation review
 
+The review used file identities to connect measured code to the production inventory. A file match allows the reader to trace the source behind a result. A different build can still select different instructions or dependencies.
+
+Use the recorded revision, compiler and profile together. The review of 181 production C files and the earlier build review of 176 source files describe different snapshots. See the [reader assessment](../../../../Assurance-Reports/Reviews/ImplementationReview.md) and [current qualification decisions](../../../../Assurance-Reports/Reviews/StatusReconciliation.md).
+
 QRCS Corporation | Engineering Assurance
 
 ## Phase 1: Production source identity and review baseline

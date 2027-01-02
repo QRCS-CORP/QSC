@@ -4,6 +4,10 @@
 
 **KMAC128 and KMAC256 reproduced the NIST known answers.** The implementation also matched the reference outputs for the tested combinations of keys, customization strings, message fragments and requested output lengths.
 
+KMAC lets two parties with the same key check a message using an authentication tag. The agreed output mode and length are part of that calculation.
+
+[Qualification decision](../../Assurance/qualification-status.json#L239) · Accepted for the recorded construction and platform scope.
+
 ## 1. Qualification scope
 
 SP 800-185 profiles include KMAC128, KMAC256, KMACXOF128 and KMACXOF256. QSC adds KMAC512 and KMACXOF512. Equal-length four-lane and eight-lane processing applies to fixed-output KMAC.
@@ -32,7 +36,7 @@ The campaign compared fixed-length tags and extendable output against separate r
 
 The tested interfaces preserved tag computation across the covered update schedules and produced the expected extendable output. These results establish implementation agreement within the tested profiles and leave the security of protocols using those tags to separate analysis.
 
-No parallel KMACXOF interface was evaluated. The scalar timing and formal results cannot establish behavior for every accelerated build. Dedicated fuzzing, branch analysis and wider binary verification remain separate obligations.
+No parallel KMACXOF interface was evaluated. The scalar timing and formal results cannot establish behaviour for every accelerated build. Dedicated fuzzing, branch analysis and wider binary verification remain separate obligations.
 
 ## 5. Evidence and reproducibility
 

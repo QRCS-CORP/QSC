@@ -6,6 +6,14 @@ QSC maintains a public, source-pinned assurance programme integrating cryptograp
 
 The engineering evidence extends from independent reference vectors and cross-platform functional execution to instrumented memory and arithmetic testing, statistical leakage screening, bounded C-model verification, relational binary verification and inspection of native release instructions. Each discipline evaluates a specific property of the implementation; the component reports identify the relevant model, tested revision, backend, criteria and measured or verified outcome. Design review addresses the mathematical construction and protocol composition in parallel with implementation qualification.
 
+## Reading the catalogue
+
+The [reader guides](../Assurance-Reports/README.md) explain each component in application terms. This catalogue locates the measurements. For example, [TLS 1.3](../Assurance-Reports/Components/TLS13.md) used 184 native cases on ten profiles, then paired QSC with OpenSSL in both endpoint roles. The 1,840 native executions and seven interoperability exchanges all passed. The [certificate review](../Assurance-Reports/Components/X509.md) records the trust checks separately.
+
+All 34 subjects completed their registered campaigns. The [decision table](../Assurance-Reports/Reviews/StatusReconciliation.md#what-the-qualification-decisions-mean) distinguishes acceptance for a particular scope, completion of native checks and acceptance for publication. [Broader technical release acceptance](../Assurance-Reports/Reviews/ReleaseQualification.md) remains pending.
+
+The [Lean 4 catalogue](../Assurance-Reports/Lean4/README.md) reports 144 checked statements about mathematical models. These results have their own evidence, separate from the 1,247 implementation test identifiers. An exact result carries the conditions of its model. A conditional result also depends on the stated assumptions.
+
 ## Assurance at a glance
 
 | Published evidence | Recorded scope |
@@ -364,6 +372,8 @@ sha256sum -c SHA256SUMS
 ```
 
 The [legacy delivery manifest](legacy-primary-delivery.SHA256SUMS) retains the original archive identity register; the [extended RCS review manifest](Components/RCS/REVIEW-SHA256SUMS) and component result registers preserve earlier evidence identities. Historical execution provenance is maintained alongside the accepted campaign results. The lifecycle review reconciled 207 restored Keccak paths against the historical manifest and identified all 25 original AES ZIPs as available through their recorded Actions runs with matching metadata digests and sizes. The [archive retention register](Common/Reports/StatusReconciliation/aes-archive-retention.json) identifies retained repository logs and the original ZIP preservation procedure. Current AES solver verification evidence and analyzer results are recorded in the [current qualification register](Components/AES/Results/current-qualification.json).
+
+The [publication checksums](../Assurance-Reports/SHA256SUMS) cover the editorial guides separately. The [1 January 2027 publication baseline](https://github.com/QRCS-CORP/QSC/tree/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance) preserves the earlier catalogue bytes. The original campaign registers and the dated audit inventories describe their own revisions.
 
 ## Consolidated release qualification and publication
 

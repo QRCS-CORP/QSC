@@ -1,5 +1,11 @@
 # Networking and socket services assurance and verification evidence
 
+A socket can belong to the caller even when a library operation uses it. The tests examined address handling and which party must close a borrowed socket after a failed listen.
+
+All 22 targets passed. The recorded IPv4 and IPv6 checks include confirmation that the caller retained the ability to close its borrowed socket. The result covers the tested socket operations. A complete authenticated connection has its own TLS evidence.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Networking.md) · [Qualification decision](../../qualification-status.json#L762)
+
 **Campaign:** QSA-14B | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)

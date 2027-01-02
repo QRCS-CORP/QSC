@@ -1,5 +1,11 @@
 # Prime-field elliptic curve assurance and verification evidence
 
+The prime-field interfaces expose key agreement and digital signatures. The review compared the generic and curve-specific calls with independently calculated results.
+
+The P-256, P-384 and P-521 work completed 1,674 native group executions and 324 independent reference comparisons. These counts form part of the shared elliptic-curve campaign. Each conclusion applies to its curve and interface.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/ECC-P.md) · [Qualification decision](../../qualification-status.json#L962)
+
 **Campaign QSA-10A | Native implementation qualification complete; selected analytical properties verified**
 
 [Master catalogue](../../README.md) · [Edwards and Montgomery curves](../ECC-Edwards/README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)

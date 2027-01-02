@@ -1,5 +1,9 @@
 # X509 qualification test index
 
+All 90 original and 80 regression group executions passed. The selected cases exercised certificate processing and the configured trust policy. The result depends on the trust inputs and policy used in the checks. A deployment supplies its own trust anchors.
+
+[Read the X509 assessment](../../../../Assurance-Reports/Components/X509.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L1046)
+
 [Component report](../README.md) · [Master catalogue](../../../README.md) · [Shared primary archive register](artifacts.json) · [Results](results.json)
 
 | Stable test identifier | Method and settings | Recorded outcome |

@@ -1,5 +1,11 @@
 # QSC entropy collection and platform sources | QSA-06A
 
+The entropy interfaces request random bytes from the host or a registered provider. Callers need an explicit indication when a source cannot supply the requested data.
+
+The shared campaign recorded 372 passing named executions, 12 unavailable observations and two that did not apply. The latter categories receive no pass credit. The observations show how the tested providers handled requests. They do not measure the entropy available on a different device.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Entropy.md) · [Qualification decision](../../qualification-status.json#L480)
+
 Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
 
 Registered implementation qualification is complete. The shared results and applicability registers identify the evaluated contracts, configurations and upstream conditions.

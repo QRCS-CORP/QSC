@@ -1,5 +1,9 @@
 # QSA-14A technical assessment
 
+Applications use events to wake waiting threads. The disposal checks asked what happens when a caller releases an event and how the implementation protects that transition. The event result belongs to the corrected source revision. The earlier task results retain their original source identity.
+
+[Read the Threading assessment](../../../../Assurance-Reports/Components/Threading.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L735)
+
 The tested foundation contracts have positive implementation evidence at the identified source and configuration. Acceptance is limited to the measured and verified properties.
 
 ## Findings

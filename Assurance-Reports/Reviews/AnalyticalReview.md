@@ -4,6 +4,10 @@
 
 **QRCS traced all 233 selected analytical test identifiers to their original records.** The review separates 110 verified property results from timing measurements, measurement controls and compiled-code records. An engineer can use that distinction to determine exactly what a test established for a particular implementation.
 
+An analytical record can show that a tool ran, that a property held within a bound or that the analysis stopped without a decision. This review separates those outcomes before drawing a conclusion about an implementation.
+
+Use the result of the individual property check. A successful build or an uploaded analysis file alone cannot supply a missing verdict.
+
 ## How to read the 509 recorded observations
 
 A test can record several observations. For example, one report can include both a control and the measurement made with that control. The rows below classify each recorded observation once.

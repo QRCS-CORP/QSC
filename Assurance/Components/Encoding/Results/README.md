@@ -1,5 +1,9 @@
 # Encoding qualification test index
 
+All 70 original and 63 regression group executions passed. The two sets retain their own revisions. Successful decoding alone gives no authority to the contents. Certificate validation and application policy have their own evidence.
+
+[Read the Encoding assessment](../../../../Assurance-Reports/Components/Encoding.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L1019)
+
 [Component report](../README.md) · [Master catalogue](../../../README.md) · [Shared primary archive register](../../X509/Results/artifacts.json) · [Results](results.json)
 
 | Stable test identifier | Method and settings | Recorded outcome |

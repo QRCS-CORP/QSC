@@ -4,6 +4,10 @@
 
 **All 42 qualification jobs passed for the 20-round and 40-round configurations.** The two configurations share the same key derivation rule, so a caller changing the round count must also keep the key domains separate.
 
+CSX encrypts data in successive calls and authenticates the selected record history. A receiver needs the same round profile, record boundaries and verification points as the sender.
+
+[Qualification decision](../../Assurance/qualification-status.json#L321) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 CSX uses a 512-bit key, a 128-bit counter and 128-byte stream blocks. The 20-round and 40-round profiles derive distinct cipher and MAC slices within each request and authenticate with a 64-byte KMAC tag.

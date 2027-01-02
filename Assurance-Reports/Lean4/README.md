@@ -4,6 +4,12 @@
 
 QRCS used Lean 4 to check **144 statements** about four cryptographic constructions and the functions they share. The proofs establish how the designs process data and what security guarantees follow under specified conditions. They also identify the decisions an application must make, from allocating a unique nonce to withholding plaintext until a tag verifies.
 
+## Reading the verification record
+
+A statement receives one entry in the [proof directory](Evidence.md), even if its evidence spans two runs. The directory identifies 144 distinct statements and links them to 34 review records. For [QSA-LEAN-10](Evidence.md#keccak-sha-3-and-shake), the original job ended in failure after a generated type was cut short. The review retained the eight completed checks. A separate job checked the corrected type of the remaining statement, L10-01.
+
+For implementation behaviour, use the [component measurements](../README.md#component-reports). The mathematical and native records use different inputs and report different kinds of results.
+
 ## Choose a construction
 
 | Design | Question answered | What matters to the caller |

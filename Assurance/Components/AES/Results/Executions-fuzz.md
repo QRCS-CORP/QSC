@@ -1,6 +1,10 @@
-# fuzz execution records
+# AES generated input checks
 
 [Execution index](README.md) · [Component report](../README.md)
+
+Both bounded campaigns completed the configured input budget. The results describe the inputs exercised during each recorded interval.
+
+[Current AES assessment](../../../../Assurance-Reports/Components/AES.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

@@ -1,5 +1,11 @@
 # General utilities and data structures assurance and verification evidence
 
+Collections and sorting routines manage the order and lifetime of data used by an application. The checks followed items as the caller inserted, located, removed and released them.
+
+The seven initial and six supplemental targets passed. The records distinguish the collection operations from the supporting system services. The measurements cover the selected operations and operating systems. Resource limits still depend on the caller and host.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/SystemUtilities.md) · [Qualification decision](../../qualification-status.json#L708)
+
 **Campaign:** QSA-13B | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)

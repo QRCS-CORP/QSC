@@ -1,5 +1,9 @@
 # QSA-14A test and primary evidence index
 
+The eight initial targets covered task and thread-pool completion. All seven supplemental targets passed after correction of the event disposal guard. The event result belongs to the corrected source revision. The earlier task results retain their original source identity.
+
+[Read the Threading assessment](../../../../Assurance-Reports/Components/Threading.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L735)
+
 [Component report](../README.md) | [Machine-readable results](results.json) | [Archive register](artifacts.json)
 
 | Test ID | Current outcomes | All indexed observations |

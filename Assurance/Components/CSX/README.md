@@ -1,5 +1,11 @@
 # CSX cryptographic assurance | QSA-05A
 
+CSX encrypts data in successive calls and authenticates the selected record history. A receiver needs the same round profile, record boundaries and verification points as the sender.
+
+All 42 jobs passed. The comparison covered 220 named group executions across 22 implementation profiles using the two evaluated round counts. The 20-round and 40-round profiles have separate operating requirements. The design report and executable results answer different questions.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/CSX.md) · [Qualification decision](../../qualification-status.json#L321)
+
 **Status: implementation qualification complete across all 22 compiler/backend/round profiles; analytical and design results consolidated.**
 
 CSX-512 is QRCS's original ChaCha-derived authenticated stream cipher with a 1024-bit ARX state, 512-bit input key, 128-bit counter, 20 or 40 cipher rounds, cSHAKE-512-derived cipher/MAC material and full 24-round KMAC-512 authentication with a 512-bit tag. Original design and research: John G. Underhill.

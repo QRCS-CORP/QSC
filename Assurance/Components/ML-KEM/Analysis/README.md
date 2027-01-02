@@ -1,5 +1,9 @@
 # ML-KEM (Kyber) key encapsulation technical assessment
 
+Key encapsulation lets one party send a ciphertext from which the intended recipient recovers a shared secret. The checks compared the results of the two roles for the selected parameter sets. Use the result for the named parameter set and measured source. A protocol that authenticates the peers has separate requirements.
+
+[Read the ML-KEM assessment](../../../../Assurance-Reports/Components/ML-KEM.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L816)
+
 The source-pinned execution evidence supports scoped implementation qualification.
 
 ## Recorded findings

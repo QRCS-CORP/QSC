@@ -1,5 +1,11 @@
 # Transport Layer Security 1.3 | QSA-12
 
+TLS 1.3 lets a client and server agree on a protected connection. The review checked both the decisions made during the handshake and what each peer received after sending application data.
+
+All 184 native cases passed on each of ten profiles. Seven additional exchanges with OpenSSL passed, bringing the total to 1,847 case executions. Publication acceptance covers the tested roles and negotiated configurations. Other peers, trust policies and deployments retain their own requirements.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/TLS13.md) · [Qualification decision](../../qualification-status.json#L1073)
+
 [Assurance catalogue](../../README.md) · [Execution evidence](Results/README.md) · [Technical assessment](Analysis/README.md) · [Claims](Results/claims.json)
 
 ## Qualification summary

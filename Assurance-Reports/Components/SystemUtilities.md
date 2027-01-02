@@ -4,6 +4,10 @@
 
 **The array, list, queue and sorting checks passed across the initial matrix.** Supplemental checks confirmed collection operations and the handling of local files, folders and time values.
 
+Collections and sorting routines manage the order and lifetime of data used by an application. The checks followed items as the caller inserted, located, removed and released them.
+
+[Qualification decision](../../Assurance/qualification-status.json#L708) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The interfaces cover arrays, collections, lists, queues, sorting, strings, local storage, console and system services, timestamps and timers.

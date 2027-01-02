@@ -1,5 +1,9 @@
 # RCS stateful construction-security review
 
+This dated review addresses the conditions for using state across records. The later mathematical statements have separate evidence and retain their assumptions.
+
+[Implementation results](../../../../Assurance-Reports/Components/RCS.md) · [Model evidence](../../../../Assurance-Reports/Lean4/RCS.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/RCS/Design/CHAINED-STATE-REVIEW.md)
+
 **Disposition: conditional argument for an explicitly framed interface; author review required.** Original research: John G. Underhill. Source baseline `6b9f223b84b0614557d4051892786a0fcdbaa914`. The original formal paper, Section 6.1 Theorem 6.1, Section 6.2 Lemma 6.2/Theorem 6.3 and Section 6.3 Theorem 6.4, is the basis of this supplement. It is a fresh-context single-call argument. Its archived identity is artifact `16636148242`, `rcs_formal.pdf`, SHA-256 `cc436680b0cb4b20a6eab9298593823ec39bd8feb032796a20a7fb51d8ee776c`. This review does not amend the formal paper or its authorship.
 
 ## Source reconciliation

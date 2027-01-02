@@ -1,5 +1,9 @@
 # KMAC and KMACXOF message authentication — execution and primary evidence index
 
+Known answers and independent comparisons covered the tested tag and extended-output interfaces. All 820 hosted group executions passed. The 820 groups belong to the Keccak total. The report identifies the standard variants and the separate QRCS extensions.
+
+[Read the KMAC assessment](../../../../Assurance-Reports/Components/KMAC.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L239)
+
 [Component report](../README.md) · [Structured results](results.json) · [Supplemental qualification](supplemental-qualification.json) · [Analysis](../Analysis/README.md)
 
 **Hosted qualification:** 820/820 named group executions across eighteen profiles. Core: 460/460; [additional platform qualification](../../Keccak/Results/Supplemental/PlatformQualification.md): 360/360.

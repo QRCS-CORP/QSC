@@ -1,5 +1,9 @@
 # CSX retained primary evidence
 
+All 42 jobs passed. The comparison covered 220 named group executions across 22 implementation profiles using the two evaluated round counts. The 20-round and 40-round profiles have separate operating requirements. The design report and executable results answer different questions.
+
+[Read the CSX assessment](../../../../Assurance-Reports/Components/CSX.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L321)
+
 All 42 original archives and the successful targeted performance retry are retained. The original unavailable-CPU record is superseded, not deleted. Scoped technical results and remaining analytical obligations are distinct.
 
 | Artifact | Recorded status | Raw result | Original archive |

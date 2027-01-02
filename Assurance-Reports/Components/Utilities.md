@@ -4,6 +4,10 @@
 
 **QSC passed all 36 targets for the selected memory, arithmetic and processor support routines.** Reviewers also confirmed that optimized code retained explicit stores to clear memory.
 
+These routines move and compare bytes, perform integer operations and select processor features. Cryptographic callers depend on them to respect the supplied buffer boundaries.
+
+[Qualification decision](../../Assurance/qualification-status.json#L681) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The review covered buffer allocation, copying and erasure, integer encoding and selection, 128-bit arithmetic, data transposition and processor feature detection.

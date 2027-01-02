@@ -1,5 +1,9 @@
 # QSA-16 preflight and preparation record
 
+This record establishes preparation status. The later combined campaign passed 29 intended jobs.
+
+[Implementation results](../../../../Assurance-Reports/Components/ChaCha.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/ChaCha/Configurations/preflight.md)
+
 **Status:** Partial preparation; not launched or accepted. Internal engineering work product, not a public assurance result.
 
 **Observed source:** [`8d2ed568276a8009cf4bea8181640ee149c71a46`](https://github.com/QRCS-CORP/QSC/commit/8d2ed568276a8009cf4bea8181640ee149c71a46), current `master` as retrieved on 13 December 2026. The roadmap inventory baseline is `6b9f223b84b0614557d4051892786a0fcdbaa914`. Obtain central baseline approval and reconcile the delta before execution. The proposed branch `assurance/qsa-16-chacha-poly1305` did not exist when checked; no branch was created.

@@ -1,5 +1,11 @@
 # HQC native qualification evidence reconciliation
 
+HQC establishes a shared secret between the holder of a public key and the recipient of a ciphertext. Each test group recorded a separate observation for each build.
+
+All 18 jobs passed. Eight groups across 54 builds produced 432 passing observations. The native functional campaign is complete. Extended acceptance remains open. Its eight records are pinned to the original evidence revision.
+
+[Methods, results and conclusion](../../../../Assurance-Reports/Reviews/HQCNativeQualification.md) · [Qualification decision](../../../qualification-status.json#L899)
+
 QRCS Corporation | Engineering Assurance
 
 ## Qualification basis

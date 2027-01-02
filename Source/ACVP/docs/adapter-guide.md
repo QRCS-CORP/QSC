@@ -2,6 +2,8 @@
 
 # QSC offline ACVP qualification runner
 
+This guide describes how the adapter processes requests and returns responses. The [ACVTS Demo record](../../../docs/pdf/qsc_acvts_qualification_report.pdf) identifies the 25 successful targets and 86 submitted vector sets. Offline checks exercise the adapter locally. Only the Demo record documents the server decisions.
+
 This directory contains an **offline** CAVP runner and a separate, narrowly scoped
 **authenticated NIST Demo sample client**. The offline runner never submits
 vectors to NIST or produces an ACVTS verdict. Only `demo_client.py`, when

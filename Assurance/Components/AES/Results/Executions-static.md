@@ -1,6 +1,10 @@
-# static execution records
+# AES static analysis
 
 [Execution index](README.md) · [Component report](../README.md)
+
+The original analyzer runs recorded warnings for review. The current AES assessment distinguishes those observations from the subsequent diagnostic disposition.
+
+[Current AES assessment](../../../../Assurance-Reports/Components/AES.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

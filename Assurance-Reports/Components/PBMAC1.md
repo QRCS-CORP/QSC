@@ -4,6 +4,10 @@
 
 **All three PBMAC1 variants agreed with independent calculations for key derivation and tag generation.** The tested verification interfaces rejected incorrect tags and incorrect tag lengths.
 
+PBMAC1 derives a key from a password and uses that key to authenticate a message. The derivation settings must agree before a recipient can verify the tag.
+
+[Qualification decision](../../Assurance/qualification-status.json#L448) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The API derives a key of up to 64 bytes with PBKDF2-HMAC and then authenticates the message with HMAC. The campaign covered SHA-256, SHA-384 and SHA-512, streaming updates, verification, iteration limits and allowed key lengths.
@@ -24,7 +28,7 @@ Separate PBKDF2 and HMAC references checked the derived key and message tag inde
 | Check | Outcome |
 |---|---|
 | Derivation and authentication | Each of the three variants matched independent results for 18 parameter sets. The corresponding functional records contain 42 observations per variant across configurations. |
-| Rejection behavior | The campaign exercised iteration and key length limits and invalid operation states. [QSA-PBMAC1-CBMC-001](../../Assurance/Components/SHA2/Results/Tests/QSA-PBMAC1-CBMC-001.json) verified the selected bounded rejection rules. |
+| Rejection behaviour | The campaign exercised iteration and key length limits and invalid operation states. [QSA-PBMAC1-CBMC-001](../../Assurance/Components/SHA2/Results/Tests/QSA-PBMAC1-CBMC-001.json) verified the selected bounded rejection rules. |
 | Input variation | [QSA-SHA2-FUZZ-001](../../Assurance/Components/SHA2/Results/Tests/QSA-SHA2-FUZZ-001.json) completed 100,000 bounded fuzzing calls. Four scalar timing runs covered the SHA-256 and SHA-512 variants. |
 | Source coverage | Each of eight GCC profiles exercised all 14 PBMAC1 functions, 189 of 190 executable lines and 70 of 92 branch outcomes. |
 

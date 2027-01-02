@@ -34,3 +34,14 @@ A **profile** identifies a configuration. A **job** runs one or more activities.
 A [claim](../Assurance/claims.json) describes the conclusion under review. The [method register](../Assurance/applicability.json) records which checks apply. The [dependency map](../Assurance/dependency-map.json) identifies the other components whose properties must hold. Before relying on a result for a different build, compare its source, options, dependencies and calling contract with the reviewed configuration.
 
 The [original manifest](../Assurance/SHA256SUMS) identifies the preserved evidence files. The [proof directory](Lean4/Evidence.md) separately identifies the registered Lean models and their reviewed runs. The [release review](Reviews/ReleaseQualification.md) explains how these engineering findings relate to a release decision.
+
+## Using the dated reports
+
+| Record | What QRCS did | What the reader may count |
+|---|---|---|
+| [Native platform review](../docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) | Compiled and exercised the selected offline configurations and checked the two consolidated evidence gates. | All 15 configurations and both gates passed. The configurations describe that source archive. |
+| [ACVTS Demo](../docs/pdf/qsc_acvts_qualification_report.pdf) | Submitted responses for the selected algorithm vector sets to the NIST demonstration service and recorded the server decisions. | All 25 targets passed across 86 vector sets. The demonstration results confer no production algorithm certificate or module validation. |
+| [Registered component work](Reviews/StatusReconciliation.md) | Traced test identifiers to builds, input classes and outcomes. | 1,239 records reside in the current catalogue and eight [HQC records](Reviews/HQCNativeQualification.md) are pinned to their original revision. Together they account for 1,247 identifiers. |
+| [Mathematical verification](Lean4/Evidence.md) | Matched each declaration to its checked statement, class and review. | The 144 statements count separately from native cases and profile executions. |
+
+A recorded rejection can be the intended result. An unavailable device, a skipped check or a cancelled job provides no successful observation by itself. Where a workflow ended early, the report identifies any individual result retained before it stopped and the separate evidence used to resolve the remainder.

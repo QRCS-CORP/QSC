@@ -1,5 +1,11 @@
 # Hardware providers and PKCS#11 assurance and verification evidence
 
+The provider interface lets an application request a signature from a token. The test used a software token and a separate verifier to check that the signature could be used outside the provider.
+
+OpenSC verified the ECDSA signatures produced through SoftHSM. All seven initial and 14 supplemental targets passed. The evidence covers a software token. Claims about physical key custody or a particular hardware device require separate evidence.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/HardwareProviders.md) · [Qualification decision](../../qualification-status.json#L789)
+
 **Campaign:** QSA-14C | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)

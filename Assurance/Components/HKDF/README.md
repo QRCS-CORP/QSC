@@ -1,5 +1,11 @@
 # HKDF extract-and-expand key derivation | QSA-02
 
+HKDF derives key material in two stages. Checking the intermediate key separately from the final bytes helps identify where a disagreement begins.
+
+The three SHA-2 variants matched independent calculations for extraction and expansion, including the cases with empty salt and empty context information. These comparisons share the SHA-2 campaign. An application still selects the inputs, purpose and length of each derived key.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/HKDF.md) · [Qualification decision](../../qualification-status.json#L416)
+
 **Status: implementation qualification complete; functional, instrumented and selected analytical evidence consolidated.**
 
 [Shared SHA-2 family qualification](../SHA2/README.md) · [Assurance catalogue](../../README.md) · [SHA2](../SHA2/README.md) · [HMAC](../HMAC/README.md) · [PBMAC1](../PBMAC1/README.md) · [Primary evidence](../SHA2/Results/README.md) · [Analytical review](../SHA2/Analysis/README.md)

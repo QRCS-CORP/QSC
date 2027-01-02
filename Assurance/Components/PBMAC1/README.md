@@ -1,5 +1,11 @@
 # PBMAC1 password-based message authentication | QSA-02
 
+PBMAC1 derives a key from a password and uses that key to authenticate a message. The derivation settings must agree before a recipient can verify the tag.
+
+All three tested variants matched the independent derivation and tag calculations in the shared SHA-2 campaign. The result covers the recorded parameter combinations. It does not prescribe a password policy or deployment cost.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/PBMAC1.md) · [Qualification decision](../../qualification-status.json#L448)
+
 **Status: implementation qualification complete; functional, instrumented and selected analytical evidence consolidated.**
 
 [Shared SHA-2 family qualification](../SHA2/README.md) · [Assurance catalogue](../../README.md) · [SHA2](../SHA2/README.md) · [HMAC](../HMAC/README.md) · [HKDF](../HKDF/README.md) · [Primary evidence](../SHA2/Results/README.md) · [Analytical review](../SHA2/Analysis/README.md)

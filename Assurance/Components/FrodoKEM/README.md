@@ -1,5 +1,11 @@
 # FrodoKEM key encapsulation assurance and verification evidence
 
+FrodoKEM establishes a shared secret through key encapsulation. The native checks compared digests of the key pair, ciphertext and shared secret with the corresponding reference record.
+
+The three salted SHAKE variants completed 18 native jobs and 3,294 reference record executions. Native functional qualification is complete. Extended technical acceptance remains open.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/FrodoKEM.md) · [Qualification decision](../../qualification-status.json#L871)
+
 **Campaign QSA-07B | Scoped native functional conformance complete**
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)

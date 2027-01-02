@@ -91,3 +91,7 @@ The first build stopped on three proof-local declarations that Lean's style chec
 The internal evidence review matched the run, job, commit, toolchain, archive digest, member checksums and registered theorem types. The accepted declarations depend only on the permitted logical foundations. The checks preserve the original QMAC and Keccak evidence.
 
 [Review and member digests](https://github.com/QRCS-CORP/QSC/blob/7980e2eb5df5394ffd83b80d5ac5c583d4c890d5/Assurance/Common/Toolchain/Lean4/KeccakSecurity/Results/evidence-review.json) · [Archive checksums](https://github.com/QRCS-CORP/QSC/blob/7980e2eb5df5394ffd83b80d5ac5c583d4c890d5/Assurance/Common/Toolchain/Lean4/KeccakSecurity/Results/SHA256SUMS) · [Qualified toolchain](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Results/qualification-review.json) · [Prior integration](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/README.md)
+
+## Reading the result alongside the native evidence
+
+This group contains six exact statements and two conditional statements. The QMAC implementation measurements use a separate native campaign. See the [declaration and run index](Evidence.md#keccak-security-and-qmac-derivation) and the [implementation catalogue](../README.md#component-reports). The counts above cover the mathematical review only.

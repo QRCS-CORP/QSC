@@ -1,5 +1,9 @@
 # QMAC design evidence, QSA-05C
 
+QMAC authenticates a message that may arrive in several pieces. An application should obtain the same tag for identical inputs even when its read boundaries change. The [Lean 4 report](../../../../Assurance-Reports/Lean4/QMAC.md) identifies the separate mathematical statements and their assumptions.
+
+[Read the QMAC assessment](../../../../Assurance-Reports/Components/QMAC.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L655)
+
 ## Construction and interpretation
 
 The source uses 32-byte field blocks and tags in little-endian polynomial order, with modulus `x^256 + x^10 + x^5 + x^2 + 1`. The cSHAKE256 output provides a hash subkey H and finalization mask F. The recurrence is `(Y XOR B) H`, starting at zero. A final 0x80-padded block and a separate encoded byte-length block complete the framing. The final tag is Y XOR F. An empty message is supported by initialize/finalize, not by the legacy one-shot API. The recommended key and nonce are 32 bytes; other accepted lengths are compatibility fixtures, not separate security profiles.

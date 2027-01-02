@@ -1,5 +1,7 @@
 # Historical repository integration records
 
+The [current catalogue](README.md) lists 34 subjects. The procedures below describe earlier delivery packages. To inspect the published evidence, use the [source and outcome guide](../Assurance-Reports/Reviews/StatusReconciliation.md) and the [existing checksum list](SHA256SUMS). No archive overlay is needed to read the current results.
+
 These instructions and counts describe the original integration stages. The [current qualification status](qualification-status.json) and [evidence lifecycle report](Common/Reports/StatusReconciliation/README.md) identify the present catalogue and archive disposition.
 
 Extract the catalogue, AES primary evidence and Keccak primary evidence ZIPs over the existing QSC repository root. They contain disjoint paths under `Assurance/`. Preserve the existing runner, component and extension paths and workflow files; no destructive migration is included. Add the following link to the existing repository README alongside documentation links:

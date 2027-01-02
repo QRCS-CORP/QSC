@@ -1,5 +1,11 @@
 # HMAC Cryptographic Generator (HCG) | QSA-06B
 
+The HMAC-based generator maintains state between requests. The tests used controlled inputs so that an independent implementation could calculate the expected output at each step.
+
+All 720 output comparisons matched the independent reference. The selected request limits and state transitions behaved as recorded. This result belongs to the shared generator campaign. A controlled sequence cannot assess the entropy supplied by a deployment.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/HCG.md) · [Qualification decision](../../qualification-status.json#L534)
+
 Source baseline: [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). Core execution: [run 49419778805](https://github.com/QRCS-CORP/QSC/actions/runs/49419778805), [tested workflow revision](https://github.com/QRCS-CORP/QSC/commit/d923cd0b3b4d5afebcb88b12ff06184f298f2c94). Timing and formal execution: [run 49420158696](https://github.com/QRCS-CORP/QSC/actions/runs/49420158696), [revision](https://github.com/QRCS-CORP/QSC/commit/64b01c72f11f9d311754eed93f84a853b6fcf51b). Selected formal retry: [run 49420478014](https://github.com/QRCS-CORP/QSC/actions/runs/49420478014).
 
 Registered implementation qualification is complete. The shared results and applicability registers identify the evaluated contracts, configurations and upstream conditions.

@@ -1,6 +1,10 @@
-# binary execution records
+# KMAC compiled code records
 
 [Execution index](README.md) · [Component report](../README.md)
+
+These rows identify the machine code collected for inspection. The extraction status describes the file at collection time. Use the component assessment for the later review and the limits of any verified property.
+
+[Current KMAC assessment](../../../../Assurance-Reports/Components/KMAC.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

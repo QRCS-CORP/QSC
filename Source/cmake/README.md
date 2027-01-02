@@ -384,6 +384,8 @@ If `QSC_INSTALL_SDK=OFF`, the CMake package installation and target export rules
 
 ## 11. Tests and qualification
 
+The [recorded Linux checks](QUALIFICATION.md) compiled the selected profiles and exercised the installed PQC3 consumer. The [native platform review](../../docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) separately recorded 15 passing offline configurations. Match the selected build to the [component results](../../Assurance-Reports/README.md#component-reports) before using either record for a deployment.
+
 Enable the independent CMake smoke suite at configure time:
 
 ```powershell

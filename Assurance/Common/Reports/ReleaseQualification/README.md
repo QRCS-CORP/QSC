@@ -1,5 +1,9 @@
 # QSC consolidated release qualification and publication
 
+The release review asked whether a reader could trace the published conclusions to the implementation, build and measured outcome. It also identified the technical decisions that still belong to a product release.
+
+All 34 subjects completed the work registered for their campaigns. The catalogue preserves the component decisions, including native-only results, separate analytical obligations and limits on transferring evidence to other builds. See the [reader assessment](../../../../Assurance-Reports/Reviews/ReleaseQualification.md) and [current qualification decisions](../../../../Assurance-Reports/Reviews/StatusReconciliation.md).
+
 QRCS Corporation | Engineering Assurance
 
 ## Qualification basis

@@ -1,5 +1,9 @@
 # AES — technical security assessment and review disposition
 
+AES encrypts fixed-size blocks. The selected mode determines how a caller processes a longer message and, in authenticated modes, checks whether it changed. QRCS accepted the automated checks on the measured builds. The result applies to the mode, implementation and instruction set named in each record.
+
+[Read the AES assessment](../../../../Assurance-Reports/Components/AES.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L44)
+
 [Component report](../README.md) · [Execution evidence](../Results/README.md) · [Claims](../Results/claims.json)
 
 ## Current analytical assessment

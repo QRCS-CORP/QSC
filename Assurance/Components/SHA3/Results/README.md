@@ -1,5 +1,9 @@
 # SHA-3 and Keccak-f[1600] — execution and primary evidence index
 
+The tests compared digests and the underlying permutation with independent outputs. All 492 hosted group executions passed. The 492 executions are part of the Keccak family total. The report distinguishes standard digest lengths from QRCS extensions.
+
+[Read the SHA3 assessment](../../../../Assurance-Reports/Components/SHA3.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L86)
+
 [Component report](../README.md) · [Structured results](results.json) · [Supplemental qualification](supplemental-qualification.json) · [Analysis](../Analysis/README.md)
 
 **Hosted qualification:** 492/492 named group executions across eighteen profiles. Core: 276/276; [additional platform qualification](../../Keccak/Results/Supplemental/PlatformQualification.md): 216/216.

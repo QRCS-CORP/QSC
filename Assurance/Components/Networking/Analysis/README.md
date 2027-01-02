@@ -1,5 +1,9 @@
 # QSA-14B technical assessment
 
+A socket can belong to the caller even when a library operation uses it. The tests examined address handling and which party must close a borrowed socket after a failed listen. The result covers the tested socket operations. A complete authenticated connection has its own TLS evidence.
+
+[Read the Networking assessment](../../../../Assurance-Reports/Components/Networking.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L762)
+
 The tested foundation contracts have positive implementation evidence at the identified source and configuration. Acceptance is limited to the measured and verified properties.
 
 ## Findings

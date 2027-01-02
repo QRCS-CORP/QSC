@@ -1,5 +1,9 @@
 # RCS qualification review
 
+This earlier review preserves the questions raised before consolidation. The implementation report identifies which observations support the later decision.
+
+[Implementation results](../../../../Assurance-Reports/Components/RCS.md) · [Model evidence](../../../../Assurance-Reports/Lean4/RCS.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/RCS/Analysis/QUALIFICATION-REVIEW.md)
+
 **Historical review, superseded by the consolidated QSA-04 publication.** The original review below is retained for provenance. The current [component assessment](../README.md#final-technical-security-assessment), [result index](../Results/results.json), [coverage records](../Results/coverage.json) and [primary evidence index](../Results/README.md) govern the current interpretation: maximum target absolute t-statistic 4.297904; 984/984 combined scalar lines per round profile; 60 original and supplemental archives; integrated on master in commit [`9ef2d5f`](https://github.com/QRCS-CORP/QSC/commit/9ef2d5f0029041df20efcc69761b214bd298a822). The remaining formal design and transitive machine-code obligations are recorded in the current component report.
 
 Source baseline: [6b9f223b84b0614557d4051892786a0fcdbaa914](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914).

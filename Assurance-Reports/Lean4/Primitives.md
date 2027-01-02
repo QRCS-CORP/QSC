@@ -76,3 +76,7 @@ The retained Keccak record includes 17 executable examples, with 12 comparisons 
 - [Keccak review and verification record](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Keccak/Results/evidence-review.json) · [Examples and profile correspondence](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Keccak/README.md)
 - [cSHAKE and KMAC verification record](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/SP800185/Results/evidence-review.json) · [Examples and field correspondence](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/SP800185/README.md)
 - [C implementation](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Source/QSC/sha3.c) · [Public interface](https://github.com/QRCS-CORP/QSC/blob/58fcb80c538a777565c114372eb74ced3dc500fe/Source/QSC/sha3.h) · [Construction-specific uses](Integration.md)
+
+## Reading the result alongside the native evidence
+
+The directory records nine exact statements for the first group and fourteen for the second. Eight statements from the first group retain links to the original job. The corrected L10-01 entry links to the recovery run. See the [declaration and run index](Evidence.md#shared-functions) and the [implementation catalogue](../README.md#component-reports). The counts above cover the mathematical review only.

@@ -4,6 +4,10 @@
 
 **The tested SHAKE calls kept the output stream aligned when input arrived in pieces or output continued across a block boundary.** Equal-length parallel calls also matched the individual reference streams.
 
+SHAKE produces as many output bytes as the caller requests. A second read must continue at the next byte, even when the first read stopped inside a block.
+
+[Qualification decision](../../Assurance/qualification-status.json#L137) · Accepted for the recorded construction and platform scope.
+
 ## 1. Qualification scope
 
 The review covered FIPS 202 SHAKE128 and SHAKE256 plus the QSC SHAKE512 extension. It included single calls, incremental input and output, full-block continuation, and supported four-lane and eight-lane calls.

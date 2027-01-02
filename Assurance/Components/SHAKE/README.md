@@ -1,5 +1,11 @@
 # SHAKE extendable-output functions — qualification and assurance evidence
 
+SHAKE produces as many output bytes as the caller requests. A second read must continue at the next byte, even when the first read stopped inside a block.
+
+All 738 hosted group executions passed. The comparisons covered both split input and successive reads of the output stream. Count these executions once within the Keccak family. A result applies to the selected function and output length.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/SHAKE.md) · [Qualification decision](../../qualification-status.json#L137)
+
 [Assurance overview](../../README.md) · [Results and direct evidence](Results/README.md) · [Structured results](Results/results.json) · [Supplemental qualification](Results/supplemental-qualification.json) · [Claims](Results/claims.json) · [Coverage](Results/coverage.json) · [Artifacts](Results/artifacts.json) · [Applicability](Results/applicability.json)
 
 [Consolidated acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Original archive index](../Keccak/Results/Supplemental/archive-index.json) · [Shared supplemental evidence](../Keccak/Results/Supplemental/README.md) · [Analysis](Analysis/README.md)

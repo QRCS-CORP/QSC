@@ -4,6 +4,10 @@
 
 **QSC passed all 18 native HQC qualification jobs.** The 54 builds produced 432 passing observations across eight named groups. The campaign exercised agreement on shared secrets, repeatable outputs for known inputs and the specified response to altered inputs.
 
+HQC establishes a shared secret between the holder of a public key and the recipient of a ciphertext. Each test group recorded a separate observation for each build.
+
+[Qualification decision](../../Assurance/qualification-status.json#L899) · Native functional checks complete, extended acceptance pending.
+
 ## 1. Qualification scope
 
 QSA-17B evaluated the QSC implementation of Hamming Quasi-Cyclic key encapsulation at [source revision edaab8b](https://github.com/QRCS-CORP/QSC/commit/edaab8bed402a08d1c2716492545553abf59afb0). The [original results](https://github.com/QRCS-CORP/QSC/blob/cc9098c405bce8a699d3e0ad8a911882e0971c5f/Assurance/Components/HQC/Results/results.json) identify the assurance revision, build profiles and archive for each job. The review at [230eabe](https://github.com/QRCS-CORP/QSC/commit/230eabedeb5db7bfb3641cdb2b9659eeffeb23f2) matched the contents of all six registered HQC implementation files to the measured source. The original dependency and build choices remain part of the result.
@@ -36,7 +40,7 @@ The campaign also counts **5,400 generic round trips**. A round trip is one comp
 
 ## 4. Final technical security assessment
 
-The measured builds support the recorded functional and sanitizer qualification of the QSC HQC interfaces. The negative checks establish the observed behavior for the tested changes to keys and ciphertexts. The seeded regression uses QSC's own reference values.
+The measured builds support the recorded functional and sanitizer qualification of the QSC HQC interfaces. The negative checks establish the observed behaviour for the tested changes to keys and ciphertexts. The seeded regression uses QSC's own reference values.
 
 The [qualification decision](../../Assurance/qualification-status.json) reserves broader acceptance for independent upstream conformance, wider API coverage, static analysis, coverage measurement, fuzzing, timing, formal properties and dependency review. A deployment relying on one of these properties needs the corresponding evidence.
 

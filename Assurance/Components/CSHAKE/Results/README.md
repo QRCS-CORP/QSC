@@ -1,5 +1,9 @@
 # cSHAKE customizable extendable-output functions — execution and primary evidence index
 
+The tests varied the message and customization inputs, then compared output bytes with the reference. All 369 hosted group executions passed. These cases form the cSHAKE portion of the shared Keccak campaign. Match the recorded inputs and profile when using the comparisons.
+
+[Read the CSHAKE assessment](../../../../Assurance-Reports/Components/CSHAKE.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L188)
+
 [Component report](../README.md) · [Structured results](results.json) · [Supplemental qualification](supplemental-qualification.json) · [Analysis](../Analysis/README.md)
 
 **Hosted qualification:** 369/369 named group executions across eighteen profiles. Core: 207/207; [additional platform qualification](../../Keccak/Results/Supplemental/PlatformQualification.md): 162/162.

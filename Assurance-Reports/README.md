@@ -4,6 +4,19 @@
 
 [Library guide](../README.md) · [Component reports](#component-reports) · [Lean 4 proofs](Lean4/README.md) · [How to read the evidence](Methods.md) · [Machine-readable records](#evidence-registers)
 
+## How to read a qualification decision
+
+The [34 registered subjects](Reviews/StatusReconciliation.md) have completed their recorded campaigns. For an integration decision, start with the operation, find the measured build and check the limits in the final assessment. The [technical release decision](Reviews/ReleaseQualification.md) remains pending for the library as a whole.
+
+| Reader’s question | Where the evidence answers it |
+|---|---|
+| Did an implementation return the expected bytes or reject the wrong input? | Each [component report](#component-reports) identifies its procedure, measured result and technical conclusion. The [test catalogue](../Assurance/index.json) resolves 1,247 test identifiers. |
+| Did two independent implementations communicate? | The [TLS 1.3 report](Components/TLS13.md) separates seven OpenSSL exchanges from 1,840 native executions. The [X.509 report](Components/X509.md) identifies the certificate policy used in the checks. |
+| What holds for every input allowed by a mathematical model? | The [Lean 4 directory](Lean4/Evidence.md) distinguishes 112 exact statements and 32 statements that depend on assumptions. |
+| Which results apply to a release candidate? | The [source review](Reviews/ImplementationReview.md) and [qualification register](../Assurance/qualification-status.json) identify the source and configuration that produced each observation. |
+
+The [methods guide](Methods.md) also explains how to read the original [native platform](../docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) and [ACVTS Demo](../docs/pdf/qsc_acvts_qualification_report.pdf) reports. Those campaigns have their own populations and dates.
+
 ## What can an application rely on?
 
 A useful distinction for a developer is what happens when a message arrives in pieces. **QMAC allows arbitrary message partitions.** A sender and receiver can split the same message differently and still derive the same tag from identical inputs. **RCS and CSX require agreement on the record schedule.** With RCS, sending 32 bytes in one call consumes one counter. Sending one byte and then 31 consumes two. The parties also need to agree on authentication checkpoints.
@@ -74,3 +87,7 @@ Each report starts with the principal result and identifies the configuration, m
 The 22 December 2026 [qualification register](../Assurance/qualification-status.json) identifies 34 subjects. The [test index](../Assurance/index.json) contains 1,247 stable identifiers. The [claim register](../Assurance/claims.json) tracks 291 claims, the [applicability register](../Assurance/applicability.json) records 308 method decisions and the [dependency map](../Assurance/dependency-map.json) identifies 92 relationships. These counts describe different parts of the same evidence base.
 
 The interpretive reports here accompany the [original evidence catalogue](../Assurance/README.md). The original reports, archived observations and [checksum manifest](../Assurance/SHA256SUMS) retain their recorded identities. The Lean 4 reports link to the [proofs through QSA-LEAN-12](https://github.com/QRCS-CORP/QSC/tree/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4), the [QSA-LEAN-13 record](https://github.com/QRCS-CORP/QSC/blob/7980e2eb5df5394ffd83b80d5ac5c583d4c890d5/Assurance/Common/Toolchain/Lean4/KeccakSecurity/Results/evidence-review.json), the [QSA-LEAN-14 record](https://github.com/QRCS-CORP/QSC/blob/a323af2cd37147e65c5edb9b07bd934aa48469dc/Assurance/Common/Toolchain/Lean4/ScbSecurity/Results/evidence-review.json), the [QSA-LEAN-15 record](https://github.com/QRCS-CORP/QSC/blob/7fd19048968815942a47b6ec81e2302c40c5cdc4/Assurance/Common/Toolchain/Lean4/RcsSecurity/Results/evidence-review.json) and the [QSA-LEAN-16 record](https://github.com/QRCS-CORP/QSC/blob/5acdf8b172bc7d9377343717dc8be69d466cc8c8/Assurance/Common/Toolchain/Lean4/CsxSecurity/Results/evidence-review.json). Earlier reviews retain their own dates, scope and decisions.
+
+## Checking this edition
+
+From the repository root of a checkout that preserves Git line endings, `sha256sum -c Assurance-Reports/SHA256SUMS` checks the reader guides, project README and the digest of the technical catalogue’s checksum file. The [technical catalogue](../Assurance/README.md#integrity-and-publication-status) explains how to verify the evidence it lists. These checks read existing files and start no qualification jobs.

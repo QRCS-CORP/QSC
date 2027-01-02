@@ -117,3 +117,7 @@ Each ID opens the Lean declaration file. **Exact** results cover every case in t
 | [L12-10](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/RcsIntegration.lean) | Exact | The encoded output length, delimiter and padding yield the same tag and complete retained state as the shared sponge. |
 | [L12-11](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/RcsIntegration.lean) | Exact | The fresh tag function agrees with KMAC on the model’s authenticated bytes for every admitted frame. |
 | [L12-12](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/RcsIntegration.lean) | Exact | Replaying the full event history reproduces the cursor, buffer bound, retained sponge and tag at each checkpoint. |
+
+## Corresponding implementation record
+
+The tested implementations agreed with the reference across 26 profiles. The native record covers 260 named group executions. The [RCS implementation report](../Components/RCS.md) identifies the tested builds and procedures. The [proof directory](Evidence.md) lists the checked statements separately. A match on a recorded input cannot by itself establish correspondence between the whole implementation and the mathematical model.

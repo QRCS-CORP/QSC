@@ -1,5 +1,9 @@
 # QSA-14C test and primary evidence index
 
+OpenSC verified the ECDSA signatures produced through SoftHSM. All seven initial and 14 supplemental targets passed. The evidence covers a software token. Claims about physical key custody or a particular hardware device require separate evidence.
+
+[Read the HardwareProviders assessment](../../../../Assurance-Reports/Components/HardwareProviders.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L789)
+
 [Component report](../README.md) | [Machine-readable results](results.json) | [Archive register](artifacts.json)
 
 | Test ID | Current outcomes | All indexed observations |

@@ -1,5 +1,9 @@
 # QSA-13A technical assessment
 
+These routines move and compare bytes, perform integer operations and select processor features. Cryptographic callers depend on them to respect the supplied buffer boundaries. Use the contract for the particular operation and processor path. A check of one implementation cannot qualify every accelerated path.
+
+[Read the Utilities assessment](../../../../Assurance-Reports/Components/Utilities.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L681)
+
 The tested foundation contracts have positive implementation evidence at the identified source and configuration. Acceptance is limited to the measured and verified properties.
 
 ## Findings

@@ -1,5 +1,9 @@
 # TLS 1.3 results
 
+All 184 native cases passed on each of ten profiles. Seven additional exchanges with OpenSSL passed, bringing the total to 1,847 case executions. Publication acceptance covers the tested roles and negotiated configurations. Other peers, trust policies and deployments retain their own requirements.
+
+[Read the TLS13 assessment](../../../../Assurance-Reports/Components/TLS13.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L1073)
+
 The 186 stable records represent 184 native regression cases and two independent interoperability role definitions. The aggregate suite label is excluded from case counts. Individual native records retain the original suite identifier.
 
 ## Execution register

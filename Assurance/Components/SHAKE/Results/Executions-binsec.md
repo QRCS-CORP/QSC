@@ -1,6 +1,10 @@
-# binsec execution records
+# SHAKE BINSEC checks
 
 [Execution index](README.md) · [Component report](../README.md)
+
+The checks examined selected compiled routines under the recorded analysis model. The table records 7 verified observations and 4 control observations. Controls check how the analysis behaves and count separately from production results.
+
+[Current SHAKE assessment](../../../../Assurance-Reports/Components/SHAKE.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

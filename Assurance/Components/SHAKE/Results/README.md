@@ -1,5 +1,9 @@
 # SHAKE extendable-output functions — execution and primary evidence index
 
+All 738 hosted group executions passed. The comparisons covered both split input and successive reads of the output stream. Count these executions once within the Keccak family. A result applies to the selected function and output length.
+
+[Read the SHAKE assessment](../../../../Assurance-Reports/Components/SHAKE.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L137)
+
 [Component report](../README.md) · [Structured results](results.json) · [Supplemental qualification](supplemental-qualification.json) · [Analysis](../Analysis/README.md)
 
 **Hosted qualification:** 738/738 named group executions across eighteen profiles. Core: 414/414; [additional platform qualification](../../Keccak/Results/Supplemental/PlatformQualification.md): 324/324.

@@ -2,6 +2,10 @@
 
 [Execution index](README.md) · [Component report](../README.md)
 
+The recorded check covered HBA cumulative associated-data boundary. All 46 listed executions passed. Each row identifies a measured configuration for this one test.
+
+[Current AES assessment](../../../../Assurance-Reports/Components/AES.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
+
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|
 | [QSC-AES-EXT-001](Tests/QSC-AES-EXT-001.json) | gcc/arm/kmac/release / 48677226796 | pass | [Runner](https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/Assurance/Extensions/AES/qualify.py) · [Workflow](https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml) | [Settings](https://github.com/QRCS-CORP/QSC/blob/8fd43e166cb4a6ff32d53c8c39f008cb73429c40/.github/workflows/assurance-aes-extended.yml) · [Raw result](Primary/16470930716/results.json) | [release-run.log](Primary/16470930716/kmac/release-run.log) |

@@ -1,5 +1,9 @@
 # Analytical evidence reconciliation
 
+An analytical record can show that a tool ran, that a property held within a bound or that the analysis stopped without a decision. This review separates those outcomes before drawing a conclusion about an implementation.
+
+Use the result of the individual property check. A successful build or an uploaded analysis file alone cannot supply a missing verdict. See the [reader assessment](../../../../Assurance-Reports/Reviews/AnalyticalReview.md) and [current qualification decisions](../../../../Assurance-Reports/Reviews/StatusReconciliation.md).
+
 QRCS Corporation | Engineering Assurance
 
 ## Evidence review basis

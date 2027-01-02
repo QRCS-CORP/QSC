@@ -1,5 +1,9 @@
 # QSC assurance status and evidence lifecycle reconciliation
 
+A developer selecting a build needs both the result and the decision it supports. The table below groups the 34 subjects by decision. The subsequent tables explain which operations were measured and which questions remain.
+
+All registered campaigns are complete within their recorded scope. Dedicated campaigns for Classic McEliece and Falcon remain deferred outside the 34-subject register. See the [reader assessment](../../../../Assurance-Reports/Reviews/StatusReconciliation.md) and [current qualification decisions](../../../../Assurance-Reports/Reviews/StatusReconciliation.md).
+
 QRCS Corporation | Engineering Assurance
 
 ## Current qualification catalogue

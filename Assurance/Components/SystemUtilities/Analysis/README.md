@@ -1,5 +1,9 @@
 # QSA-13B technical assessment
 
+Collections and sorting routines manage the order and lifetime of data used by an application. The checks followed items as the caller inserted, located, removed and released them. The measurements cover the selected operations and operating systems. Resource limits still depend on the caller and host.
+
+[Read the SystemUtilities assessment](../../../../Assurance-Reports/Components/SystemUtilities.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L708)
+
 The tested foundation contracts have positive implementation evidence at the identified source and configuration. Acceptance is limited to the measured and verified properties.
 
 ## Findings

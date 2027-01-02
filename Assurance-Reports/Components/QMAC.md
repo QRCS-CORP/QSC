@@ -4,6 +4,10 @@
 
 **All 28 jobs passed.** The reference comparisons check the arithmetic and tag bytes. The Lean model explains why an application may process the same message in different chunk sizes without changing the resulting tag.
 
+QMAC authenticates a message that may arrive in several pieces. An application should obtain the same tag for identical inputs even when its read boundaries change.
+
+[Qualification decision](../../Assurance/qualification-status.json#L655) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The profile uses a 32-byte master key, a 32-byte nonce and a full 32-byte tag. cSHAKE256 derives a field multiplier and a mask from one output stream. QMAC authenticates the padded message and its length. For an empty message, initialize and finalize the stream directly. The legacy one-shot interface requires input.
@@ -32,7 +36,7 @@ The campaign compares field multiplication and full tags with reference calculat
 
 The field and framing results support consistent full-width tags across admitted update sequences. An application must issue only one tag per nonce under a master key, even if it changes the customization field, and check the complete tag.
 
-The forgery bound depends on the joint behavior of the two derived values and the number of verification attempts. The formal design result does not extend the selected binary checks to all implementations. Wider semantic review, paper reconciliation and acceptance of the underlying functions remain separate.
+The forgery bound depends on the joint behaviour of the two derived values and the number of verification attempts. The formal design result does not extend the selected binary checks to all implementations. Wider semantic review, paper reconciliation and acceptance of the underlying functions remain separate.
 
 ## 5. Evidence and reproducibility
 

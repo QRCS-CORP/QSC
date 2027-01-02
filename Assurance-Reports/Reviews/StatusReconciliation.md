@@ -6,6 +6,10 @@
 
 The figures refer to the [22 December 2026 review at 4b053af](https://github.com/QRCS-CORP/QSC/tree/4b053af24fd9ca130bfd23b4caa721748767158b/Assurance). The [Lean 4 reports](../Lean4/README.md) describe the subsequent design proofs. Their statement counts are separate from the implementation test index.
 
+A developer selecting a build needs both the result and the decision it supports. The table below groups the 34 subjects by decision. The subsequent tables explain which operations were measured and which questions remain.
+
+All registered campaigns are complete within their recorded scope. Dedicated campaigns for Classic McEliece and Falcon remain deferred outside the 34-subject register.
+
 ## What the qualification decisions mean
 
 | Decision recorded in the register | Subjects | Practical meaning |
@@ -25,7 +29,7 @@ A job is one execution environment. A named group can run in several jobs, and a
 | [AES](../Components/AES.md) · QSA-03 | 26 of 26 jobs and 764 of 764 groups passed. All 58 timing targets fell below threshold. | Eight source targets and eight binary targets were verified. Wider conclusions depend on the exact compiled paths and dependencies. |
 | [RCS](../Components/RCS.md) · QSA-04 | 26 profiles, 260 named groups and 200,000 fuzz executions | The record includes 38,838 successful bounded property checks, four binary targets and nine solver obligations. Match the round profile, record schedule and counter ranges. |
 | [CSX](../Components/CSX.md) · QSA-05A | 42 of 42 jobs, 22 profiles, 220 groups and 200,000 fuzz executions | The record includes 19,344 successful bounded property checks and two binary targets. The 20-round and 40-round keystreams have separate assumptions. |
-| [SCB](../Components/SCB.md) · QSA-05B | 30 of 30 jobs and 104 passing groups | Twenty timing measurements across targets and profiles, three formal executions and a separate resource cost model support the documented generator behavior. |
+| [SCB](../Components/SCB.md) · QSA-05B | 30 of 30 jobs and 104 passing groups | Twenty timing measurements across targets and profiles, three formal executions and a separate resource cost model support the documented generator behaviour. |
 | [QMAC](../Components/QMAC.md) · QSA-05C | 28 of 28 jobs and 78 passing groups | Six timing and four formal executions complement the field arithmetic evidence. Check the nonce and verification contract for authentication. |
 | [ChaCha](../Components/ChaCha.md) and [Poly1305](../Components/Poly1305.md) · QSA-16 | 29 of 29 shared jobs and 312 named groups, including 78 standalone Poly1305 executions | The shared campaign includes 21 timing and six formal executions. Poly1305 requires a one-time authentication key. |
 
@@ -59,7 +63,7 @@ The dedicated Classic McEliece and Falcon campaigns remain deferred.
 | [TLS 1.3](../Components/TLS13.md) · QSA-12 | 1,840 functional cases and seven independent interoperability cases passed. | Check the negotiated configuration and upstream components before transferring an interoperability result. |
 | [Utilities](../Components/Utilities.md) and [system utilities](../Components/SystemUtilities.md) · QSA-13A/B | 36 of 36 and 13 of 13 targets respectively | Memory, integer, resource and collection contracts depend on the selected platform, data widths and implementation. |
 | [Threading](../Components/Threading.md) and [networking](../Components/Networking.md) · QSA-14A/B | 15 of 15 and 22 of 22 targets respectively | The reports identify the tested event, ownership, socket and readiness paths. Review cancellation and asynchronous lifetimes for the intended platform. |
-| [Hardware providers](../Components/HardwareProviders.md) · QSA-14C | 21 of 21 targets | Synthetic providers and selected software-token configurations exercise interface and lifecycle behavior. Physical device and key custody requirements depend on the deployed provider. |
+| [Hardware providers](../Components/HardwareProviders.md) · QSA-14C | 21 of 21 targets | Synthetic providers and selected software-token configurations exercise interface and lifecycle behaviour. Physical device and key custody requirements depend on the deployed provider. |
 
 ## Source continuity
 
@@ -76,3 +80,7 @@ The [retention record](../../Assurance/Common/Reports/StatusReconciliation/aes-a
 The review recorded 10 March 2027 as the earliest reported expiry for the hosted archives. Durable preservation of the original ZIP files requires verified asset digests and links. The recorded retention status was pending. This decision concerns access to the historical files. The [automated AES qualification](../../Assurance/Components/AES/Results/current-qualification.json) separately records the measured results.
 
 [Original review](../../Assurance/Common/Reports/StatusReconciliation/README.md) · [Archive inventory](../../Assurance/Components/AES/Results/artifacts.json) · [Review checksums](../../Assurance/Common/Reports/StatusReconciliation/SHA256SUMS) · [Repository manifest](../../Assurance/SHA256SUMS)
+
+## Locating historical evidence
+
+The [AES timing table](../../Assurance/Components/AES/Results/Executions-timing.md) links each extracted log to the corresponding archive record. The record identifies the original ZIP by artifact number and digest. The [family guide](../../Assurance/Components/Keccak/README.md#locating-the-original-construction-records) locates the four construction indexes named in the preserved Keccak summary. Historical paths inside that evidence retain their original text.

@@ -1,5 +1,11 @@
 # X.509 and certificate infrastructure
 
+An X.509 certificate associates an identity with a public key. Reading its fields, checking a signature and deciding whether to trust it are separate operations.
+
+All 90 original and 80 regression group executions passed. The selected cases exercised certificate processing and the configured trust policy. The result depends on the trust inputs and policy used in the checks. A deployment supplies its own trust anchors.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/X509.md) · [Qualification decision](../../qualification-status.json#L1046)
+
 **QSA-11B | Native qualification and bounded contract evidence consolidated**
 
 [Master catalogue](../../README.md) · [Encoding and ASN.1](../Encoding/README.md) · [Results](Results/results.json) · [Test index](Results/README.md) · [Claims](Results/claims.json) · [Applicability](Results/applicability.json) · [Coverage](Results/coverage.json) · [Primary archive register](Results/artifacts.json) · [Technical assessment](Analysis/README.md)

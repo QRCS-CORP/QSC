@@ -1,5 +1,9 @@
 # Production Code Coverage Reconciliation
 
+A single coverage report can serve several components built into one executable. This review followed the file references back to their original measurements to establish which components shared a denominator.
+
+The coverage review used 33 subjects. The later 34-subject register includes HQC native results without changing the earlier coverage denominator. See the [reader assessment](../../../../Assurance-Reports/Reviews/CoverageReconciliation.md) and [current qualification decisions](../../../../Assurance-Reports/Reviews/StatusReconciliation.md).
+
 QRCS Corporation | Engineering Assurance
 
 ## Coverage evidence accounting

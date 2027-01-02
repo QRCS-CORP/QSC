@@ -4,6 +4,10 @@
 
 **The tested RCS implementations agreed with the independent record reference across 26 compiler, backend and round profiles.** For applications that stream records, agreement depends on both peers using the same call boundaries and authentication checkpoints.
 
+RCS protects a stream of records. The sending and receiving applications must agree on where each call ends and when to check the authentication tag.
+
+[Qualification decision](../../Assurance/qualification-status.json#L290) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 RCS-256 uses 14 or 22 rounds and RCS-512 uses 21 or 30. Each uses 32-byte blocks, a 256-bit counter, separate derived material for the block transform and KMAC, and a full authentication tag.

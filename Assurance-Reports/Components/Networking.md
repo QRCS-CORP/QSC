@@ -4,6 +4,10 @@
 
 **QSC passed the IPv4 and IPv6 representation checks and demonstrated that the caller can close a borrowed socket after a failed listen operation.** Windows also completed the idle I/O completion port wake and destruction checks.
 
+A socket can belong to the caller even when a library operation uses it. The tests examined address handling and which party must close a borrowed socket after a failed listen.
+
+[Qualification decision](../../Assurance/qualification-status.json#L762) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The tested interfaces convert network addresses, support local transport, wake readiness waits and manage caller-owned sockets. The Windows completion port cases cover the idle state.

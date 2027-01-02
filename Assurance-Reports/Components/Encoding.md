@@ -4,6 +4,10 @@
 
 **QSC reproduced the expected encoded bytes and decoded values for the selected fixtures.** A separate bounded check verified the production Base64 sizing contract for public lengths from 0 through 64 bytes.
 
+Encoding routines translate between stored or transmitted bytes and application values. The checks compared both the exact output bytes and the values a reader recovered.
+
+[Qualification decision](../../Assurance/qualification-status.json#L1019) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The review covers Base64, hexadecimal, PEM, selected BER and DER forms of ASN.1 data and 73 object identifier entries. These formats carry certificate, key and protocol data.

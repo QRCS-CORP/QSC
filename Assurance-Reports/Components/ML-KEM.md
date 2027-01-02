@@ -4,6 +4,10 @@
 
 **The three standard ML-KEM parameter sets and the QSC Kyber-1280 extension passed the recorded functional checks.** An independent implementation also reproduced the 16 extension cases on three execution paths.
 
+Key encapsulation lets one party send a ciphertext from which the intended recipient recovers a shared secret. The checks compared the results of the two roles for the selected parameter sets.
+
+[Qualification decision](../../Assurance/qualification-status.json#L816) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The campaign exercised key generation, encapsulation and decapsulation through parameter-specific and build-selected interfaces. ML-KEM-512, ML-KEM-768 and ML-KEM-1024 are the standard profiles. Kyber-1280 is a separate QSC extension.
@@ -31,7 +35,7 @@ The team checked an independent, configurable reference implementation against 1
 
 ## 4. Final technical security assessment
 
-The results support the tested key encapsulation interfaces and give a separate basis for confidence in the extension. The selected conversion checks and timing observations apply to the modeled operations and measured builds.
+The results support the tested key encapsulation interfaces and give a separate basis for confidence in the extension. The selected conversion checks and timing observations apply to the modelled operations and measured builds.
 
 Broader acceptance requires review of the release binaries across function calls and runtime dispatch, additional API and key lifetime checks, wider leakage analysis and confirmation that upstream dependencies match the evaluated configurations.
 

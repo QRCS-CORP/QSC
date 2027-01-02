@@ -1,5 +1,9 @@
 # cSHAKE customizable extendable-output functions — technical assessment
 
+cSHAKE lets an application attach a function name and customization string to a SHAKE-based operation. Both inputs help determine which output the caller receives. These cases form the cSHAKE portion of the shared Keccak campaign. Match the recorded inputs and profile when using the comparisons.
+
+[Read the CSHAKE assessment](../../../../Assurance-Reports/Components/CSHAKE.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L188)
+
 [Component report](../README.md) · [Coverage](../Results/coverage.json) · [Execution index](../Results/README.md) · [Supplemental qualification](../Results/supplemental-qualification.json)
 
 **Disposition:** Accepted within the tested construction, interface and core configuration scope.

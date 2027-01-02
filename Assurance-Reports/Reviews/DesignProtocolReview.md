@@ -4,13 +4,17 @@
 
 **All 289 claim identifiers and statements in the reviewed catalogue matched their component records.** QRCS located each of the 1,140 distinct supporting test identifiers. A reviewer can follow a published property to the evidence for that property and identify which conditions must hold before another component can rely on it.
 
+The review compared the wording and identity of each claim with its supporting design record. Agreement establishes what the author assessed and where the evidence resides.
+
+The original 289 claims and 88 dependency relationships belong to the reviewed snapshot. The current catalogue records 291 claims and 92 relationships. The later Lean statements have their own identifiers.
+
 ## What each group of claims covers
 
 | Scope | Claims | Property categories | Distinct supporting test IDs | How to interpret the evidence |
 |---|---:|---:|---:|---|
 | [RCS](../Components/RCS.md), [CSX](../Components/CSX.md), [SCB](../Components/SCB.md) and [QMAC](../Components/QMAC.md) | 19 | 10 | 114 | The design records compare the RCS and CSX papers with the implemented profiles, describe the SCB resource model and state the assumptions behind QMAC authentication. |
 | [X.509](../Components/X509.md) and [encoding](../Components/Encoding.md) | 7 | 4 | 32 | Reference results, abstract models, bounded C checks and selected instruction reviews address distinct parsing, validation and handling properties. |
-| [TLS 1.3](../Components/TLS13.md) | 5 | 5 | 186 | The protocol records cover functional behavior, interoperability, instrumentation, code coverage and source identity. |
+| [TLS 1.3](../Components/TLS13.md) | 5 | 5 | 186 | The protocol records cover functional behaviour, interoperability, instrumentation, code coverage and source identity. |
 
 These groups illustrate how to interpret the register. A supporting test can inform several claims. For instance, a certificate parser can correctly read a field while the question of whether a chain satisfies a particular trust policy remains a separate validation decision. Use the property and scope recorded for the claim when interpreting its test references.
 

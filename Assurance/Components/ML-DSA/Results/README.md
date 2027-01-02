@@ -1,5 +1,9 @@
 # QSA-08A test and primary evidence index
 
+The 29 jobs passed with 17,040 native cases. The public examples provided a separate reference for the applicable operations. The record identifies which message and parameter profiles were exercised. It makes no decision about an application’s trust in the signing key.
+
+[Read the ML-DSA assessment](../../../../Assurance-Reports/Components/ML-DSA.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L843)
+
 **ML-DSA | Publication revision 1.1 (QSA-PUB-02) | Scoped evidence integrated; final acceptance held**
 
 [Component report](../README.md) · [Results register](results.json) · [Claims](claims.json) · [Applicability](applicability.json) · [Dependencies](dependency-map.json) · [Archive register](artifacts.json) · [Manifest](../SHA256SUMS)

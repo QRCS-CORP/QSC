@@ -1,5 +1,11 @@
 # ChaCha cryptographic assurance and verification evidence
 
+The stream interface encrypts bytes, while the authenticated interface also checks records. The campaign evaluated both roles and tracked the state used between calls.
+
+The combined ChaCha and Poly1305 campaign passed all 29 intended jobs. Its 312 group executions include 104 checks of the stream interface. The shared total includes the standalone Poly1305 checks. Identify the interface before applying a result to a record format.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/ChaCha.md) · [Qualification decision](../../qualification-status.json#L580)
+
 **Campaign:** QSA-16 | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Machine-readable results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md) | [Design basis](Design/README.md)

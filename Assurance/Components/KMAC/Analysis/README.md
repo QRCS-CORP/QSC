@@ -1,5 +1,9 @@
 # KMAC and KMACXOF message authentication — technical assessment
 
+KMAC lets two parties with the same key check a message using an authentication tag. The agreed output mode and length are part of that calculation. The 820 groups belong to the Keccak total. The report identifies the standard variants and the separate QRCS extensions.
+
+[Read the KMAC assessment](../../../../Assurance-Reports/Components/KMAC.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L239)
+
 [Component report](../README.md) · [Coverage](../Results/coverage.json) · [Execution index](../Results/README.md) · [Supplemental qualification](../Results/supplemental-qualification.json)
 
 **Disposition:** Accepted within the tested construction, interface and core configuration scope.

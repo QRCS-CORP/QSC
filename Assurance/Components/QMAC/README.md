@@ -1,5 +1,11 @@
 # QMAC cryptographic assurance and verification evidence
 
+QMAC authenticates a message that may arrive in several pieces. An application should obtain the same tag for identical inputs even when its read boundaries change.
+
+All 28 jobs and 78 named groups passed. The comparison checked the computed tag bytes and the arithmetic used to produce them. The implementation observations cover the measured builds. The Lean report separately identifies the input and nonce conditions for its conclusions.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/QMAC.md) · [Qualification decision](../../qualification-status.json#L655)
+
 **Campaign:** QSA-05C | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Machine-readable results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md) | [Design basis](Design/README.md)

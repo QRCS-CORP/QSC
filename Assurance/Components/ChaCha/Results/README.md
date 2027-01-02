@@ -1,5 +1,9 @@
 # QSA-16 test and archive index
 
+The combined ChaCha and Poly1305 campaign passed all 29 intended jobs. Its 312 group executions include 104 checks of the stream interface. The shared total includes the standalone Poly1305 checks. Identify the interface before applying a result to a record format.
+
+[Read the ChaCha assessment](../../../../Assurance-Reports/Components/ChaCha.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L580)
+
 [Component report](../README.md) | [Results](results.json) | [Archive register](artifacts.json) | [Coverage and static evidence](coverage.json)
 
 | Test ID | Indexed executions | Recorded outcomes (all attempts) |

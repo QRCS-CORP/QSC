@@ -1,5 +1,9 @@
 # Design and protocol security evidence reconciliation
 
+The review compared the wording and identity of each claim with its supporting design record. Agreement establishes what the author assessed and where the evidence resides.
+
+The original 289 claims and 88 dependency relationships belong to the reviewed snapshot. The current catalogue records 291 claims and 92 relationships. The later Lean statements have their own identifiers. See the [reader assessment](../../../../Assurance-Reports/Reviews/DesignProtocolReview.md) and [current qualification decisions](../../../../Assurance-Reports/Reviews/StatusReconciliation.md).
+
 QRCS Corporation | Engineering Assurance
 
 ## Review basis

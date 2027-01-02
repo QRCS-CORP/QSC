@@ -4,6 +4,10 @@
 
 **QRCS completed the publication review and made the component evidence available for inspection. Broader technical release acceptance remains pending.** The recorded results support the specific properties, revisions and configurations identified by each component. A release decision also requires the outstanding cross-component assessments below.
 
+The release review asked whether a reader could trace the published conclusions to the implementation, build and measured outcome. It also identified the technical decisions that still belong to a product release.
+
+All 34 subjects completed the work registered for their campaigns. The catalogue preserves the component decisions, including native-only results, separate analytical obligations and limits on transferring evidence to other builds.
+
 ## What the release review established
 
 The consolidated review used [publication baseline a47772e](https://github.com/QRCS-CORP/QSC/commit/a47772e855654aa5dcb58a5469e1992d2209eed4). The work packages each answer a different question.

@@ -6,6 +6,12 @@ Each of the 144 entries identifies one checked declaration. The statement ID dis
 
 **Reading an entry.** For example, QMAC-03 covers message partitions. Its construction register identifies the exact theorem and model digest. The [QMAC report](QMAC.md) explains the consequences for a streaming caller. A separate result, QMAC-05, adds security premises to bound forgeries. The distinction between an exact statement and a conditional statement is part of the checked contract.
 
+## Result accounting
+
+The 144 entries below comprise 112 exact and 32 conditional statements. The 35 linked runs include a partial first run and a recovery for [QSA-LEAN-10](#keccak-sha-3-and-shake). Its original workflow conclusion remains failed. Each of its nine entries points to the run that supplied its individual result. The [section totals](README.md#where-the-144-statements-come-from) count each statement once.
+
+Use the [qualification register](../../Assurance/qualification-status.json) for the separate decisions on C implementations.
+
 ## Construction objectives
 
 ### QMAC

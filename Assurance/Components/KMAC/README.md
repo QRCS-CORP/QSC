@@ -1,5 +1,11 @@
 # KMAC and KMACXOF message authentication — qualification and assurance evidence
 
+KMAC lets two parties with the same key check a message using an authentication tag. The agreed output mode and length are part of that calculation.
+
+Known answers and independent comparisons covered the tested tag and extended-output interfaces. All 820 hosted group executions passed. The 820 groups belong to the Keccak total. The report identifies the standard variants and the separate QRCS extensions.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/KMAC.md) · [Qualification decision](../../qualification-status.json#L239)
+
 [Assurance overview](../../README.md) · [Results and direct evidence](Results/README.md) · [Structured results](Results/results.json) · [Supplemental qualification](Results/supplemental-qualification.json) · [Claims](Results/claims.json) · [Coverage](Results/coverage.json) · [Artifacts](Results/artifacts.json) · [Applicability](Results/applicability.json)
 
 [Consolidated acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Original archive index](../Keccak/Results/Supplemental/archive-index.json) · [Shared supplemental evidence](../Keccak/Results/Supplemental/README.md) · [Analysis](Analysis/README.md)

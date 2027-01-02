@@ -1,5 +1,7 @@
 # Keccak Supplemental Qualification
 
+The following instructions describe the original qualification procedure. The [completed family assessment](../../../Assurance-Reports/Components/Keccak.md) records 2,419 passing group executions across 18 profiles. The [retained results](../../Components/Keccak/Results/Supplemental/README.md) distinguish the core and supplemental configurations.
+
 This extension supplements the retained QSA-01E evidence for SHA3, SHAKE, cSHAKE and KMAC. It does not replace the original qualification, test sources or production source. The original qualification baseline is `14d2dc39f796b82a447325c2654658ba543cba12`. The exact current `Source` Git tree, configuration correction and relevant file digests are specified in [profile.json](profile.json). Historical artifact results retain their recorded source identity.
 
 ## Execution

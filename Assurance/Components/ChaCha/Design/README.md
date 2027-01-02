@@ -1,5 +1,9 @@
 # QSA-16 design basis and preliminary scope
 
+The stream interface encrypts bytes, while the authenticated interface also checks records. The campaign evaluated both roles and tracked the state used between calls.
+
+[Read the ChaCha assessment](../../../../Assurance-Reports/Components/ChaCha.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L580)
+
 **Status: analytical preparation, not a final design assessment.**
 
 The standardized construction is ChaCha20-Poly1305 as specified by [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439.html). The 256-bit stream profile uses a 96-bit nonce, 32-bit block counter and 20-round ARX core. ChaCha stream encryption applies the generated keystream to the message; the standard AEAD derives a one-time Poly1305 key at counter zero and processes payload beginning at counter one. The authenticator uses arithmetic modulo 2^130 - 5, a clamped multiplier and addition of the second half of the one-time key modulo 2^128. The authentication input is padded AAD, padded ciphertext and two little-endian 64-bit lengths. Each nonce must be unique for a given encryption key, and standalone Poly1305 keys are one-time keys. The final design assessment must maintain these assumptions and separate the confidentiality and authenticity claims.

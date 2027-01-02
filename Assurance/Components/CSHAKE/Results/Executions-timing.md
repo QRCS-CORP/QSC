@@ -1,6 +1,10 @@
-# timing execution records
+# cSHAKE timing measurements
 
 [Execution index](README.md) · [Component report](../README.md)
+
+The screen compared two input classes for each selected operation. None of the 6 production observations crossed the detection threshold. Every row marked `timing_difference_detected` belongs to a control. The observations apply to the sampled builds and inputs.
+
+[Current CSHAKE assessment](../../../../Assurance-Reports/Components/CSHAKE.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

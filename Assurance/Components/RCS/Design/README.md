@@ -1,5 +1,9 @@
 # RCS design assurance obligations
 
+RCS protects a stream of records. The sending and receiving applications must agree on where each call ends and when to check the authentication tag. The [Lean 4 report](../../../../Assurance-Reports/Lean4/RCS.md) identifies the separate mathematical statements and their assumptions.
+
+[Read the RCS assessment](../../../../Assurance-Reports/Components/RCS.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L290)
+
 Source baseline: `6b9f223b84b0614557d4051892786a0fcdbaa914`.
 
 This register separates completed computations from proposed security arguments. The round algebra and arithmetic model scripts address P01, P03, portions of P06 and P12. Tool acceptance establishes the stated properties only. The C-model and binary runs address selected implementation contracts and do not establish mathematical construction security.

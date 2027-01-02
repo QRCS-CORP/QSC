@@ -1,5 +1,9 @@
 # RCS design reconciliation — author review
 
+This document records the original correspondence review. The later declaration index identifies the model statements checked separately.
+
+[Implementation results](../../../../Assurance-Reports/Components/RCS.md) · [Model evidence](../../../../Assurance-Reports/Lean4/RCS.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/RCS/Design/RECONCILIATION.md)
+
 Source: [6b9f223b84b0614557d4051892786a0fcdbaa914](https://github.com/QRCS-CORP/QSC/commit/6b9f223b84b0614557d4051892786a0fcdbaa914). Original design and research author: John G. Underhill. The exact historical specification, formal paper and November 2025 implementation analysis were retrieved in run 49020494824, artifact 16636148242. Their Git blob identities are respectively 31fa46b0df974d41da1c0dada3a172614135fac5, 8f1e6a8318fc586716fe9814178a78a1f5c55ca1 and b44e6b629f22dc7aaeebe8f6b0069c3d0e9e4084. The original documents are preserved unchanged.
 
 ## Current implementation reconciliation

@@ -4,6 +4,10 @@
 
 **The tested cSHAKE calls produced the expected output for the supplied message, function name and customization string.** The continuation checks also matched the reference across block boundaries.
 
+cSHAKE lets an application attach a function name and customization string to a SHAKE-based operation. Both inputs help determine which output the caller receives.
+
+[Qualification decision](../../Assurance/qualification-status.json#L188) · Accepted for the recorded construction and platform scope.
+
 ## 1. Qualification scope
 
 The review covered the byte-oriented cSHAKE128 and cSHAKE256 interfaces in SP 800-185 and the QSC cSHAKE512 extension. It included the documented operation that updates the state directly.
@@ -32,7 +36,7 @@ Reference cases varied the name, customization, message and output length to che
 
 Reference agreement supports the tested treatment of function names and customization strings as distinct inputs. The direct update result applies to the documented QSC state operation, and the 512 profile follows its own extension specification.
 
-The review covers byte inputs and makes no claim for a parallel cSHAKE interface. Timing on accelerated paths, dedicated fuzzing, analysis of unexecuted branches and broader verification of program behavior remain open.
+The review covers byte inputs and makes no claim for a parallel cSHAKE interface. Timing on accelerated paths, dedicated fuzzing, analysis of unexecuted branches and broader verification of program behaviour remain open.
 
 ## 5. Evidence and reproducibility
 

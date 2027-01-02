@@ -1,5 +1,11 @@
 # SHA-2 secure hash family | QSA-02
 
+SHA-2 computes a fixed-length digest. The tests examined lengths at which padding or an extra input block changes the work needed to finish the message.
+
+The three digest variants matched independent values at 28 message lengths. The wider family completed 39 shared jobs. The 39 jobs also contain HMAC, HKDF and PBMAC1 work. Each component report identifies the part relevant to its own interface.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/SHA2.md) · [Qualification decision](../../qualification-status.json#L353)
+
 **Status: implementation qualification complete; functional, instrumented and selected analytical evidence consolidated.**
 
 [Assurance catalogue](../../README.md) · [HMAC](../HMAC/README.md) · [HKDF](../HKDF/README.md) · [PBMAC1](../PBMAC1/README.md) · [Primary evidence](Results/README.md) · [Analytical review](Analysis/README.md)

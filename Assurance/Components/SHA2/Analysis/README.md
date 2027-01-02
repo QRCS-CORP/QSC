@@ -1,5 +1,9 @@
 # SHA-2 family analytical review | QSA-02
 
+SHA-2 computes a fixed-length digest. The tests examined lengths at which padding or an extra input block changes the work needed to finish the message. The 39 jobs also contain HMAC, HKDF and PBMAC1 work. Each component report identifies the part relevant to its own interface.
+
+[Read the SHA2 assessment](../../../../Assurance-Reports/Components/SHA2.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L353)
+
 [Component report](../README.md) · [Results](../Results/README.md) · [Binary inventory](release-inventory.json) · [Source identity](source-identity.json)
 
 ## Release identity and semantic review

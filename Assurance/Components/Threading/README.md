@@ -1,5 +1,11 @@
 # Asynchronous execution and threading assurance and verification evidence
 
+Applications use events to wake waiting threads. The disposal checks asked what happens when a caller releases an event and how the implementation protects that transition.
+
+The eight initial targets covered task and thread-pool completion. All seven supplemental targets passed after correction of the event disposal guard. The event result belongs to the corrected source revision. The earlier task results retain their original source identity.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/Threading.md) · [Qualification decision](../../qualification-status.json#L735)
+
 **Campaign:** QSA-14A | **Disposition:** registered implementation qualification evidence consolidated.
 
 [QSC assurance overview](../../README.md) | [Results](Results/results.json) | [Test index](Results/README.md) | [Primary archives](Results/artifacts.json) | [Technical assessment](Analysis/README.md)

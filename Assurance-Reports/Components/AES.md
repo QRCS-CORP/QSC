@@ -4,6 +4,10 @@
 
 **All 764 release and sanitizer group executions passed across 11 compiler and implementation profiles.** The extended checks covered both authentication options for HBA-256.
 
+AES encrypts fixed-size blocks. The selected mode determines how a caller processes a longer message and, in authenticated modes, checks whether it changed.
+
+[Qualification decision](../../Assurance/qualification-status.json#L44) · Automated checks accepted for the measured builds.
+
 ## 1. Qualification scope
 
 The review covered AES-128 and AES-256 in ECB, direct and PKCS#7-padded CBC, CTR with big-endian and little-endian counters, and GCM including truncated tags. HBA-256 used either KMAC or HKDF with HMAC-SHA256.
@@ -30,9 +34,9 @@ Independent references checked ciphertext, counter progression and authenticatio
 
 ## 4. Final technical security assessment
 
-The evidence supports the tested mode behavior and authentication checks across the listed implementations. Timing and binary checks address particular operations and public inputs, so their conclusions apply only under the recorded conditions.
+The evidence supports the tested mode behaviour and authentication checks across the listed implementations. Timing and binary checks address particular operations and public inputs, so their conclusions apply only under the recorded conditions.
 
-The current counts exclude earlier campaigns. Wider review of compiled behavior and confirmation that dependent code matches the qualified configurations remain open.
+The current counts exclude earlier campaigns. Wider review of compiled behaviour and confirmation that dependent code matches the qualified configurations remain open.
 
 ## 5. Evidence and reproducibility
 

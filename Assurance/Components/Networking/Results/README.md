@@ -1,5 +1,9 @@
 # QSA-14B test and primary evidence index
 
+All 22 targets passed. The recorded IPv4 and IPv6 checks include confirmation that the caller retained the ability to close its borrowed socket. The result covers the tested socket operations. A complete authenticated connection has its own TLS evidence.
+
+[Read the Networking assessment](../../../../Assurance-Reports/Components/Networking.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L762)
+
 [Component report](../README.md) | [Machine-readable results](results.json) | [Archive register](artifacts.json)
 
 | Test ID | Current outcomes | All indexed observations |

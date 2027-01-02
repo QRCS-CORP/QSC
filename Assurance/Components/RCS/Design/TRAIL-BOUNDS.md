@@ -1,5 +1,9 @@
 # RCS profile-specific trail bounds
 
+This is the retained author-review supplement. The mathematical material below has its original scope and contributes no additional native execution.
+
+[Implementation results](../../../../Assurance-Reports/Components/RCS.md) · [Model evidence](../../../../Assurance-Reports/Lean4/RCS.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/RCS/Design/TRAIL-BOUNDS.md)
+
 **Disposition: material mathematical supplement for author review.** Original RCS design, specification and formal analysis: John G. Underhill. Source baseline `6b9f223b84b0614557d4051892786a0fcdbaa914`; independent reference `References/reference.py` at the consolidated assurance revision `1c1ec1242e9d82b0bfb399e859e388c0bfa2e985`. This review does not revise the existing paper or grant final design acceptance.
 
 ## Source and evidence

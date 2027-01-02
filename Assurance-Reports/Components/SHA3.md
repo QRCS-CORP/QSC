@@ -4,6 +4,10 @@
 
 **Both implementations of the 24-round Keccak permutation matched the independent reference.** The tested SHA-3 interfaces produced the expected digests when callers supplied a message in one operation or in parts.
 
+SHA-3 turns a message into a fixed-length digest. An application should get the same bytes whether it supplies the message at once or in several updates.
+
+[Qualification decision](../../Assurance/qualification-status.json#L86) · Accepted for the recorded construction and platform scope.
+
 ## 1. Qualification scope
 
 The byte-oriented interface covers FIPS 202 SHA3-256 and SHA3-512, the QSC SHA3-128 extension, and compact and unrolled versions of Keccak-f[1600]. The evaluated interface omits SHA3-224 and SHA3-384.
@@ -32,7 +36,7 @@ The review compared permutation states before checking final digests. This separ
 
 These results support digest agreement for the tested standard profiles and separate reference agreement for SHA3-128. The review linked the earlier scalar and hosted source revisions by confirming that all 10 relevant implementation, dependency and configuration files matched.
 
-Acceptance covers byte inputs and the 24-round permutation. Timing on accelerated implementations, dedicated fuzzing, review of unexecuted branches and broader verification of compiled behavior remain outside the demonstrated scope.
+Acceptance covers byte inputs and the 24-round permutation. Timing on accelerated implementations, dedicated fuzzing, review of unexecuted branches and broader verification of compiled behaviour remain outside the demonstrated scope.
 
 ## 5. Evidence and reproducibility
 

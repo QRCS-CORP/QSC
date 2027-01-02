@@ -1,5 +1,9 @@
 # QSA-14C technical assessment
 
+The provider interface lets an application request a signature from a token. The test used a software token and a separate verifier to check that the signature could be used outside the provider. The evidence covers a software token. Claims about physical key custody or a particular hardware device require separate evidence.
+
+[Read the HardwareProviders assessment](../../../../Assurance-Reports/Components/HardwareProviders.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L789)
+
 The tested foundation contracts have positive implementation evidence at the identified source and configuration. Acceptance is limited to the measured and verified properties.
 
 ## Findings

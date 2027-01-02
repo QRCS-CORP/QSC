@@ -1,5 +1,9 @@
 # QSA-05C test and archive index
 
+All 28 jobs and 78 named groups passed. The comparison checked the computed tag bytes and the arithmetic used to produce them. The implementation observations cover the measured builds. The Lean report separately identifies the input and nonce conditions for its conclusions.
+
+[Read the QMAC assessment](../../../../Assurance-Reports/Components/QMAC.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L655)
+
 [Component report](../README.md) | [Results](results.json) | [Archive register](artifacts.json) | [Coverage and static evidence](coverage.json)
 
 | Test ID | Indexed executions | Recorded outcomes (all attempts) |

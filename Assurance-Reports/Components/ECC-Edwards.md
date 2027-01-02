@@ -4,6 +4,10 @@
 
 **The evaluated X25519, X448, Ed25519 and Ed448 interfaces completed 864 native group executions and 144 independent reference comparisons.** These results cover two selector families across 18 profiles.
 
+X25519 and X448 let two parties agree on key material. Ed25519 and Ed448 let a recipient verify a signed message. The test record separates the two operations.
+
+[Qualification decision](../../Assurance/qualification-status.json#L990) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The generic and curve-specific interfaces provide Montgomery key agreement with X25519 and X448 and Edwards signatures with Ed25519 and Ed448. The suite exercised key generation, agreement, signing, verification, lifecycle and rejection cases.

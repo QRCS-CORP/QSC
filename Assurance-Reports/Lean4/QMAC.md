@@ -90,3 +90,7 @@ Each ID opens the Lean declaration file. **Exact** results cover every case in t
 | [L12-01](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/QmacIntegration.lean) | Exact | Every requested byte agrees with the named cSHAKE256 function at the same position. |
 | [L12-02](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/QmacIntegration.lean) | Exact | H and F are consecutive halves of one 64-byte response. |
 | [L12-03](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/QmacIntegration.lean) | Exact | The derived pair gives the same tag in the keyed model, the streaming computation and the polynomial evaluation. |
+
+## Corresponding implementation record
+
+All 28 jobs and 78 named groups passed. The comparison checked the computed tag bytes and the arithmetic used to produce them. The [QMAC implementation report](../Components/QMAC.md) identifies the tested builds and procedures. The [proof directory](Evidence.md) lists the checked statements separately. A match on a recorded input cannot by itself establish correspondence between the whole implementation and the mathematical model.

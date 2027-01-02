@@ -4,6 +4,10 @@
 
 **All 1,440 output comparisons matched an independent SHAKE256 model.** The generator also passed the tested seed rejection, request limit, automatic reseeding and disposal checks.
 
+The Cryptographic Sponge Generator expands seed material into a byte stream. Repeating a controlled sequence lets the reviewer check both the returned bytes and how a request advances the state.
+
+[Qualification decision](../../Assurance/qualification-status.json#L511) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 CSG implements the candidate XDRBG-256 profile with 64 bytes of evolving state. Strict initialization takes 48 to 64 seed bytes. The 32-byte legacy path is a separate compatibility option. One operation allows up to 344 output bytes and 84 bytes of additional input.
@@ -32,7 +36,7 @@ A Python reference encoded each operation separately and generated deterministic
 
 The evidence supports implementation agreement with the candidate profile for the tested operations. The strength of automatically reseeded output still depends on the entropy supplied by ACP and the underlying SHAKE256 implementation.
 
-Keep each instance under one caller’s control and exclude concurrent use of the same state. Reference agreement leaves the candidate construction’s security, broader API and binary behavior and acceptance of deployed dependencies as separate questions.
+Keep each instance under one caller’s control and exclude concurrent use of the same state. Reference agreement leaves the candidate construction’s security, broader API and binary behaviour and acceptance of deployed dependencies as separate questions.
 
 ## 5. Evidence and reproducibility
 

@@ -1,5 +1,11 @@
 # Rijndael Cipher Stream (RCS) | QSA-04 cryptographic assurance
 
+RCS protects a stream of records. The sending and receiving applications must agree on where each call ends and when to check the authentication tag.
+
+The tested implementations agreed with the reference across 26 profiles. The native record covers 260 named group executions. Use the measured profile and record schedule. The separate model results retain their assumptions and establish no general correspondence to compiled code.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/RCS.md) · [Qualification decision](../../qualification-status.json#L290)
+
 **Status: implementation qualification complete across 26 evaluated profiles; design and compiled-code evidence consolidated.**
 
 [QSC Assurance catalogue](../../README.md) · [Machine-readable catalogue](../../index.json) · [RCS test and archive index](Results/README.md) · [Extended analytical review](Extended-Analysis/README.md).

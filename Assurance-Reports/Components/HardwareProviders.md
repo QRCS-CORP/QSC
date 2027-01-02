@@ -4,6 +4,10 @@
 
 **OpenSC independently validated ECDSA signatures produced through the SoftHSM software token.** The same qualification exercised separate token sessions and selected TLS signing interfaces.
 
+The provider interface lets an application request a signature from a token. The test used a software token and a separate verifier to check that the signature could be used outside the provider.
+
+[Qualification decision](../../Assurance/qualification-status.json#L789) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 The assessment covers the provider abstraction, simulated provider operations, PKCS #11 fixtures, SoftHSM and selected TLS signer adapters. Hardware custody depends on the actual device and its driver.
@@ -28,7 +32,7 @@ A separate signature verifier checked the software token output. This gives an i
 
 ## 4. Final technical security assessment
 
-The results establish the tested provider behavior and signature compatibility with a separate verifier. The mock session workload ran sequentially, so its thread diagnostics apply to that sequence.
+The results establish the tested provider behaviour and signature compatibility with a separate verifier. The mock session workload ran sequentially, so its thread diagnostics apply to that sequence.
 
 Physical TPM, NCrypt, ATECC, SE050 and native PSA backends still require their corresponding equipment or SDK. Key custody, concurrent hardware sessions and the remaining backend ownership contracts require device-specific evidence.
 

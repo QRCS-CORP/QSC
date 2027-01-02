@@ -4,6 +4,10 @@
 
 **The provider checks confirmed that supported requests respected the tested buffer limits and that the external callback interface rejected malformed responses.** Native processor randomness was available and passed acquisition checks in four core profiles.
 
+The entropy interfaces request random bytes from the host or a registered provider. Callers need an explicit indication when a source cannot supply the requested data.
+
+[Qualification decision](../../Assurance/qualification-status.json#L480) · Results integrated, broader technical acceptance pending.
+
 ## 1. Qualification scope
 
 CSP reads the operating system random source. ACP requires that source and conditions it with Keccak, using system data and optional processor input as supplements. CJP collects timing jitter, RDP uses the RDRAND instruction when available, and ETR accepts a caller-supplied source. CJP and ETR use SHAKE512 conditioning.

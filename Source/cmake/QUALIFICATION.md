@@ -1,5 +1,9 @@
 # QSC repository-root CMake integration: review and validation
 
+The Linux review checked that an application could build, install and link the selected QSC profiles. The full static and shared builds passed their smoke checks. A separate consumer found the installed PQC3 package and executed SHA3-256. CMake rejected both invalid configurations as intended.
+
+This report describes the November source archive. The [native platform report](../../docs/pdf/qsc_technical_qualification_report_2026-11-06.pdf) and the [later component decisions](../../Assurance-Reports/Reviews/StatusReconciliation.md) identify their own environments and revisions.
+
 **Baseline:** `QSC 2026-11-06.zip` (176 C source files, 164 headers, 345 archived files).  
 **New file locations:** `CMakeLists.txt`, `CMakePresets.json`, and `cmake/` at the repository root.  
 **Existing QSC source/project modifications:** **0**. All 345 source-archive entries were verified byte-for-byte unchanged after the build tests.

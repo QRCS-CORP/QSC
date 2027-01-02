@@ -1,5 +1,11 @@
 # cSHAKE customizable extendable-output functions — qualification and assurance evidence
 
+cSHAKE lets an application attach a function name and customization string to a SHAKE-based operation. Both inputs help determine which output the caller receives.
+
+The tests varied the message and customization inputs, then compared output bytes with the reference. All 369 hosted group executions passed. These cases form the cSHAKE portion of the shared Keccak campaign. Match the recorded inputs and profile when using the comparisons.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/CSHAKE.md) · [Qualification decision](../../qualification-status.json#L188)
+
 [Assurance overview](../../README.md) · [Results and direct evidence](Results/README.md) · [Structured results](Results/results.json) · [Supplemental qualification](Results/supplemental-qualification.json) · [Claims](Results/claims.json) · [Coverage](Results/coverage.json) · [Artifacts](Results/artifacts.json) · [Applicability](Results/applicability.json)
 
 [Consolidated acceptance register](../Keccak/Results/Supplemental/Records/KECCAK-FINAL-06-consolidated-register.json) · [Original archive index](../Keccak/Results/Supplemental/archive-index.json) · [Shared supplemental evidence](../Keccak/Results/Supplemental/README.md) · [Analysis](Analysis/README.md)

@@ -1,5 +1,7 @@
 # Keccak family platform and compiler qualification
 
+This report covers the eight additional compiler and platform profiles. The 1,062 passing executions below form part of the [18-profile family result](../../README.md#qualification-summary). The measurements address implementation agreement on those builds. The [separate mathematical record](../../../../../Assurance-Reports/Lean4/Primitives.md) describes the model properties.
+
 QRCS Corporation | Engineering Assurance
 
 [Family report](../../README.md) · [Core artifact index](archive-index.json) · [Platform result register](platform-qualification.json)

@@ -1,5 +1,9 @@
 # QSA-16 coordinated qualification preparation
 
+This planning record describes the coordinated checks. The later report counts the shared executions once.
+
+[Implementation results](../../../../Assurance-Reports/Components/ChaCha.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/ChaCha/Configurations/extended-preparation.md)
+
 **Disposition: prepared for hosted preflight; not executed or accepted.** This record supersedes the native-only execution plan. The historical preparation records are retained for provenance.
 
 Source baseline: `8d2ed568276a8009cf4bea8181640ee149c71a46`. The ten inspected component and dependency blobs match the roadmap baseline. The central baseline decision and dependency acceptance remain subject to the roadmap's integration gate. The workflow uses an isolated `assurance/qsa-16-chacha-poly1305` branch and does not modify the production tree, other campaigns, or root assurance catalogue.

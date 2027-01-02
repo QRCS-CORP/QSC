@@ -1,5 +1,11 @@
 # ML-KEM (Kyber) key encapsulation assurance and verification evidence
 
+Key encapsulation lets one party send a ciphertext from which the intended recipient recovers a shared secret. The checks compared the results of the two roles for the selected parameter sets.
+
+The 32 jobs passed across 18,560 native cases. The record distinguishes the three standard parameter sets from the QRCS extension. Use the result for the named parameter set and measured source. A protocol that authenticates the peers has separate requirements.
+
+[Methods, results and conclusion](../../../Assurance-Reports/Components/ML-KEM.md) · [Qualification decision](../../qualification-status.json#L816)
+
 **Campaign QSA-07A | Scoped implementation qualification complete**
 
 [Master catalogue](../../README.md) · [Test index](Results/README.md) · [Primary evidence](Results/artifacts.json) · [Technical assessment](Analysis/README.md)

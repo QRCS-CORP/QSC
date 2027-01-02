@@ -1,5 +1,9 @@
 # QSA-05B test and archive index
 
+All 30 jobs and 104 named groups passed for the two measured profiles, SCB-256 and SCB-512. Workspace observations refer to the recorded parameters. Choosing a cost for a particular device requires its own resource budget.
+
+[Read the SCB assessment](../../../../Assurance-Reports/Components/SCB.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L629)
+
 [Component report](../README.md) | [Results](results.json) | [Archive register](artifacts.json) | [Coverage and static evidence](coverage.json)
 
 | Test ID | Indexed executions | Recorded outcomes (all attempts) |

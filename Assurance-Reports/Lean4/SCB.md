@@ -112,3 +112,7 @@ Each ID opens the Lean declaration file. **Exact** results cover every case in t
 | [L12-05](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/ScbIntegration.lean) | Exact | Named cSHAKE, SHAKE and SHA3 implement initialization, fill, output expansion and pass digests at the profile rate. |
 | [L12-06](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/ScbIntegration.lean) | Exact | Workspace lines and arbitrary output lengths agree with the corresponding SHAKE reads. |
 | [L12-07](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/ScbIntegration.lean) | Exact | The repeated workspace and key transitions produce the same bytes and length as the quantitative release model. |
+
+## Corresponding implementation record
+
+All 30 jobs and 104 named groups passed for the two measured profiles, SCB-256 and SCB-512. The [SCB implementation report](../Components/SCB.md) identifies the tested builds and procedures. The [proof directory](Evidence.md) lists the checked statements separately. A match on a recorded input cannot by itself establish correspondence between the whole implementation and the mathematical model.

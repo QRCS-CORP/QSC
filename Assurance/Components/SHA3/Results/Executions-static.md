@@ -1,6 +1,10 @@
-# static execution records
+# SHA-3 static analysis
 
 [Execution index](README.md) · [Component report](../README.md)
+
+Both recorded static analysis observations completed without diagnostics. The finding applies to the files and compiler settings identified in the two rows.
+
+[Current SHA3 assessment](../../../../Assurance-Reports/Components/SHA3.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|

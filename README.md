@@ -44,7 +44,12 @@ The [component reports](Assurance-Reports/README.md#component-reports) explain w
 - [Documentation](#documentation)
 - [Release 1.4.0.0](#release-1400)
 - [Engineering Verification](#engineering-verification)
+  - [Test methods and results](#component-assurance-programme)
+  - [Representative qualification results](#representative-qualification-results)
   - [Formal Cryptographic Verification with Lean 4](#formal-cryptographic-verification-with-lean-4)
+  - [NIST ACVTS Demo results](#nist-acvts-demo-algorithm-qualification)
+  - [Native platform results](#native-platform-and-release-qualification)
+  - [Qualification scope](#qualification-scope)
 - [Projects](#projects)
 - [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)
 - [Library Contents](#library-contents)
@@ -211,13 +216,21 @@ The elliptic-curve layer provides key agreement and signatures across NIST prime
 
 ## Engineering Verification
 
-QSC maintains a documented engineering assurance programme that evaluates the implementation from cryptographic output and API behavior to the safety and security properties of selected compiled machine-code paths. It combines independent reference comparisons, native platform execution, instrumented robustness testing, leakage screening, formal properties and technical assessment of cryptographic designs. The [complete assurance publication](Assurance-Reports/README.md) links each result to the tested source revision, implementation configuration, acceptance criteria and retained evidence.
+QSC applications rely on several operations working together. A TLS client, for example, must read a certificate, decide whether to trust its issuer, agree on keys with a peer and exchange protected data. QRCS checked individual functions against known outputs and then exercised complete connections with an independent implementation.
+
+**All 34 registered subjects completed their recorded campaigns.** The [qualification review](Assurance-Reports/Reviews/StatusReconciliation.md) identifies which results QRCS accepted and where broader technical approval remains open. The [release assessment](Assurance-Reports/Reviews/ReleaseQualification.md) keeps that approval separate from publication of the evidence.
 
 ### Component Assurance Programme
 
-The [QSC assurance guide](Assurance-Reports/README.md#component-reports) covers all 34 subjects, including HQC native qualification. The [original evidence catalogue](Assurance/README.md) and its registers record **1,247 stable test identifiers**, **291 design and implementation claims**, **92 dependency relationships**, and identity verification of **181 production translation units**. The programme reconciles 23 coverage records and 233 analytical test records, preserving the exact scope of each measurement and the properties established by formal and compiled-code analysis.
+The [component reports](Assurance-Reports/README.md#component-reports) describe the operation, procedure, observations and conclusion for each subject. The [evidence catalogue](Assurance/README.md) links 1,247 stable test identifiers, 291 claims, 308 decisions about applicable methods and 92 dependency relationships. A test can run on several builds. A single job can contribute to several reports.
 
-[Current qualification status](Assurance/qualification-status.json) records the executed campaign, verified analytical evidence and technical disposition for each of the 34 subjects. [Qualification and evidence lifecycle reconciliation](Assurance-Reports/Reviews/StatusReconciliation.md) provides source continuity and evidence provenance.
+| Example | Procedure | Recorded result |
+|---|---|---|
+| [TLS 1.3](Assurance-Reports/Components/TLS13.md) | QRCS ran 184 cases per profile, then used OpenSSL as the peer with QSC taking both client and server roles. | All 1,840 native executions and seven exchanges with OpenSSL passed. The result covers the negotiated configurations. |
+| [Signatures](Assurance-Reports/Components/SLH-DSA.md) | The verifier processed valid examples and others that required rejection. | All 103 public examples behaved as expected across 20 profiles. The 22 required rejections per profile count as passes. |
+| [Random inputs](Assurance-Reports/Components/Entropy.md) | The fixtures checked buffer boundaries and the response when a provider could not supply data. | The shared campaign recorded 372 passes, 12 unavailable cases and two inapplicable cases. The last two categories are excluded from the pass count. |
+
+The [methods guide](Assurance-Reports/Methods.md) explains the different counting units and the [qualification register](Assurance/qualification-status.json) identifies each measured revision. The following methods apply where the individual component report records their use.
 
 | Verification discipline | Engineering purpose |
 |---|---|
@@ -245,12 +258,12 @@ The [qualification report](Assurance-Reports/Reviews/StatusReconciliation.md) id
 | [Post-quantum cryptography](Assurance-Reports/README.md#public-keys-and-signatures) | All scheduled jobs passed for ML-KEM (32), ML-DSA (29), FrodoKEM (18), SLH-DSA (29) and HQC (18). The FrodoKEM campaign included 3,294 executions using reference records. |
 | [Elliptic curves](Assurance-Reports/README.md#public-keys-and-signatures) | The 18 shared native jobs covered 2,538 functional group executions and 468 independent reference comparisons. All 220 timing screens stayed below threshold and the solver verified 18 bounded obligations. |
 | [Encoding and X.509](Assurance-Reports/README.md#transport-encoding-and-system-services) | The original campaign covered 160 groups across nine profiles. The records also identify 384 codec fixture executions, 25 lifecycle groups and 10,118 successful bounded checks. |
-| [TLS 1.3](Assurance-Reports/Components/TLS13.md) | All 1,840 native case executions across ten profiles and seven interoperability exchanges with OpenSSL passed. Coverage reached 7,373 of 9,624 executable lines. |
+| [TLS 1.3](Assurance-Reports/Components/TLS13.md) | Coverage reached 7,373 of 9,624 executable lines. The [connection results](#component-assurance-programme) separate native cases from exchanges with OpenSSL. |
 | [Entropy and system services](Assurance-Reports/Reviews/StatusReconciliation.md) | The generator work recorded 2,160 independent reference comparisons and 20,480 deterministic cases. All 107 target configurations passed for utilities, threading, networking and hardware providers. |
 
 The [implementation](Assurance-Reports/Reviews/ImplementationReview.md), [coverage](Assurance-Reports/Reviews/CoverageReconciliation.md), [analytical](Assurance-Reports/Reviews/AnalyticalReview.md) and [design reviews](Assurance-Reports/Reviews/DesignProtocolReview.md) explain which conclusions apply to each configuration. The [release assessment](Assurance-Reports/Reviews/ReleaseQualification.md) distinguishes the published evidence from the pending broader release decision.
 
-[Original test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Method applicability](Assurance/applicability.json) · [Dependencies](Assurance/dependency-map.json) · [SHA-256 manifest](Assurance/SHA256SUMS)
+[Publication checksums](Assurance-Reports/SHA256SUMS) · [Original test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Method applicability](Assurance/applicability.json) · [Dependencies](Assurance/dependency-map.json) · [SHA-256 manifest](Assurance/SHA256SUMS)
 
 <a name="lean-4-design-proofs"></a>
 

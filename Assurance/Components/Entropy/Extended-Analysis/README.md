@@ -1,5 +1,9 @@
 # QSA-06 extended analytical review
 
+The observations show how the tested providers handled requests. They do not measure the entropy available on a different device. The [implementation results](../../../../Assurance-Reports/Components/Entropy.md#3-recorded-results) identify the tested builds. The analysis below retains its original assumptions and limits.
+
+[Read the Entropy assessment](../../../../Assurance-Reports/Components/Entropy.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L480)
+
 **Source:** [4889ff080750cbbe490b18253040201a38863736](https://github.com/QRCS-CORP/QSC/commit/4889ff080750cbbe490b18253040201a38863736). **Status:** Selected extended verification complete; final transitive acceptance held.
 
 [Core result register](../Results/results.json) · [Binary review register](binary-review.json) · [Dependency source identity](dependency-source-identity.json) · [Supplemental results](../Results/supplemental-results.json)

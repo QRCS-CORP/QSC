@@ -1,5 +1,9 @@
 # RCS test and primary evidence index
 
+The tested implementations agreed with the reference across 26 profiles. The native record covers 260 named group executions. Use the measured profile and record schedule. The separate model results retain their assumptions and establish no general correspondence to compiled code.
+
+[Read the RCS assessment](../../../../Assurance-Reports/Components/RCS.md#4-final-technical-security-assessment) · [Decision record](../../../qualification-status.json#L290)
+
 [Component report](../README.md) · [QSC Assurance catalogue](../../../README.md) · [Results](results.json) · [Claims](claims.json) · [Coverage](coverage.json)
 
 ## Stable test identifiers

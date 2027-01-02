@@ -1,5 +1,9 @@
 # RCS retained-release transitive machine-code review
 
+The review below concerns selected compiled paths and their dependencies. The result for a particular executable belongs to its recorded build.
+
+[Implementation results](../../../../Assurance-Reports/Components/RCS.md) · [Model evidence](../../../../Assurance-Reports/Lean4/RCS.md) · [Original document](https://github.com/QRCS-CORP/QSC/blob/6d9730a3d47d14160602e0859dba90ae35f0c2db/Assurance/Components/RCS/Analysis/TRANSITIVE-MACHINE-CODE-REVIEW.md)
+
 **Disposition: expanded binary provenance, direct-call inventory and leaf semantic assessment; full transitive noninterference remains open.** Source baseline `6b9f223b84b0614557d4051892786a0fcdbaa914`. Original qualification source and commands, controls and binary identities remain unchanged. The new records are for author review; this is a review of existing compiled evidence, not a rerun of the qualification workloads.
 
 ## Executed reconciliation

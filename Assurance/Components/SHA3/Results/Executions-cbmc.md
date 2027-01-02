@@ -1,6 +1,10 @@
-# cbmc execution records
+# SHA-3 Bounded C checks
 
 [Execution index](README.md) · [Component report](../README.md)
+
+The checks examined bounded C assertions. The table records 4 verified observations and 2 control observations. Controls check how the analysis behaves and count separately from production results.
+
+[Current SHA3 assessment](../../../../Assurance-Reports/Components/SHA3.md#4-final-technical-security-assessment) · [Reading the methods](../../../../Assurance-Reports/Methods.md)
 
 | Test | Profile and run ID | Measured outcome | Runner | Configuration and result | Primary evidence |
 |---|---|---|---|---|---|
