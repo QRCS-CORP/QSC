@@ -27,7 +27,7 @@ The [component reports](Assurance-Reports/README.md#component-reports) explain w
 
 **34 indexed component subjects · 1,247 stable test identifiers · 291 recorded design and implementation claims**
 
-[Lean 4 design proofs](#lean-4-design-proofs) · [Component reports](Assurance-Reports/README.md#component-reports) · [Machine-readable test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Qualification methods](Assurance-Reports/Methods.md) · [Technical security assessments](Assurance-Reports/Reviews/TechnicalSecurity.md)
+[Lean 4 design proofs](#formal-cryptographic-verification-with-lean-4) · [Component reports](Assurance-Reports/README.md#component-reports) · [Machine-readable test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Qualification methods](Assurance-Reports/Methods.md) · [Technical security assessments](Assurance-Reports/Reviews/TechnicalSecurity.md)
 
 | Release information | Details |
 |---|---|
@@ -44,7 +44,7 @@ The [component reports](Assurance-Reports/README.md#component-reports) explain w
 - [Documentation](#documentation)
 - [Release 1.4.0.0](#release-1400)
 - [Engineering Verification](#engineering-verification)
-  - [Lean 4 Design Proofs](#lean-4-design-proofs)
+  - [Formal Cryptographic Verification with Lean 4](#formal-cryptographic-verification-with-lean-4)
 - [Projects](#projects)
 - [Commercial SDK and Language Wrappers](#commercial-sdk-and-language-wrappers)
 - [Library Contents](#library-contents)
@@ -80,7 +80,7 @@ Public research and evaluation access is governed by [QRCS-PREL](License.txt). P
 |---|---|
 | **Post-Quantum Algorithms** | ML-KEM (FIPS 203), ML-DSA (FIPS 204), six SHAKE SLH-DSA profiles (FIPS 205), Falcon, Classic McEliece, HQC and FrodoKEM-SHAKE (640, 976 and 1344); experimental Kyber-1280 is identified separately |
 | **Classical Algorithms** | AES, SHA-2/3, HMAC, ChaCha20-Poly1305, ECDH (P-256/P-384/P-521, X25519/X448), ECDSA (P-256/P-384/P-521), EdDSA (Ed25519/Ed448) |
-| **Proprietary Constructions** | RCS, CSX, QMAC and SCB with [Lean 4 design proofs](#lean-4-design-proofs) |
+| **Proprietary Constructions** | RCS, CSX, QMAC and SCB with [Lean 4 design proofs](#formal-cryptographic-verification-with-lean-4) |
 | **X.509 / PKI Infrastructure** | Certificate lifecycle: DER/PEM parsing and generation, chain verification, CRL and OCSP revocation, PKCS#10 CSR, PKCS#12 bundles, trust store management; ECDSA, ML-DSA and SLH-DSA certificate profiles; RFC 5280, RFC 6125, and X.690-oriented validation |
 | **TLS 1.3** | Integrated TLS 1.3 stack based on RFC 8446: 1-RTT, mTLS, PSK resumption, HelloRetryRequest, KeyUpdate, NewSessionTicket, ALPN, SNI/multi-certificate selection, peer-info inspection, verification-result reporting, socket timeout policy, framed-message helpers, and concurrent shutdown cleanup; no external TLS dependencies |
 | **Hybrid Post-Quantum Key Exchange** | ECDH + ML-KEM combined in a single TLS handshake flight; implemented IETF-aligned hybrid groups are X25519MLKEM768, SecP256r1MLKEM768, and SecP384r1MLKEM1024 |
@@ -252,37 +252,175 @@ The [implementation](Assurance-Reports/Reviews/ImplementationReview.md), [covera
 
 [Original test index](Assurance/index.json) · [Claim register](Assurance/claims.json) · [Method applicability](Assurance/applicability.json) · [Dependencies](Assurance/dependency-map.json) · [SHA-256 manifest](Assurance/SHA256SUMS)
 
-### Lean 4 Design Proofs
+<a name="lean-4-design-proofs"></a>
 
-[Proof reports](Assurance-Reports/Lean4/README.md) · [All 144 declarations and verification records](Assurance-Reports/Lean4/Evidence.md) · [Security assumptions](Assurance-Reports/Lean4/Quantitative.md)
+### Formal Cryptographic Verification with Lean 4
 
-QRCS verified **144 statements** in Lean 4 about the mathematical models of QMAC, SCB, RCS, CSX and their shared functions. The models follow [QSC revision 58fcb80](https://github.com/QRCS-CORP/QSC/tree/58fcb80c538a777565c114372eb74ced3dc500fe). Separate [implementation assessments](Assurance-Reports/README.md#component-reports) examine the C code and selected compiled paths.
+QRCS conducted a formal cryptographic verification programme covering four original cryptographic constructions developed for the QSC library. The programme examines their mathematical correctness, operational behaviour and security guarantees.
 
-- **112 exact results** hold for every input allowed by the model. For example, a QMAC message produces the same tag whether processed in one call or in chunks.
-- **32 conditional results** establish what follows from stated assumptions and limits on an adversary’s resources. Assigning security-bit ratings would also require evidence for the [underlying assumptions](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Quantitative/assumptions.json).
+The verification covers **QMAC, SCB, RCS and CSX**, together with the shared cryptographic functions upon which they depend.
 
-| Construction and proofs | Verified behavior | Conditional security result |
-|---|---|---|
-| [QMAC](Assurance-Reports/Lean4/QMAC.md) | Field multiplication, message framing and streaming produce the specified polynomial tag. | The [forgery bound](Assurance-Reports/Lean4/QMAC.md#what-the-probability-bound-measures) assumes a unique nonce per issued tag, full-tag verification and a limit on how well an observer can distinguish the derived pair from two independent random values. |
-| [SCB-256 and SCB-512](Assurance-Reports/Lean4/SCB.md) | Each workspace line has a unique destination. The proofs account for memory use, hashing work and output length. | With a uniformly random secret seed and ideal functions, the [output bound](Assurance-Reports/Lean4/SCB.md#when-the-output-bound-applies) limits how well an observer can distinguish one generated output from random bytes. |
-| [RCS-256 and RCS-512](Assurance-Reports/Lean4/RCS.md) | The inverse transform recovers the input in all four profiles. Round keys and authentication keys occupy separate byte ranges. | The [privacy and forgery bounds](Assurance-Reports/Lean4/RCS.md#security-bounds-for-the-two-context-policies) depend on key derivation, the keyed block permutation and tag generation. |
-| [CSX-512/20 and CSX-512/40](Assurance-Reports/Lean4/CSX.md) | Both profiles normalize the derivation name, extract separate keys and recover plaintext when both peers use matching chunk sizes. | The [privacy and forgery bounds](Assurance-Reports/Lean4/CSX.md#security-bounds-for-one-profile) depend on key derivation, the keystream for the selected round count and tag generation. |
+**All 144 registered mathematical statements have been successfully verified using Lean 4.**
 
-**QMAC key derivation.** The [shared Keccak security proof](Assurance-Reports/Lean4/KeccakSecurity.md) shows why selecting one secret row of an ideal random table adds no probability loss. The full guarantee still needs numerical estimates for two sponge comparisons.
+#### What is Lean 4?
 
-**SCB seeded output.** The [SCB security proof](Assurance-Reports/Lean4/ScbSecurity.md) uses one Keccak permutation for cSHAKE, SHA3 and SHAKE. Even when the challenge is random, the observer can still request public replies. The proof accounts for the change in those replies on both sides of the comparison. Numerical estimates remain open.
+Lean 4 is an interactive theorem prover that allows mathematical definitions, algorithms and proofs to be expressed in a machine-readable language. Its proof checker verifies that each conclusion follows logically from its definitions and stated assumptions.
 
-**RCS key derivation and authentication.** The [RCS security proof](Assurance-Reports/Lean4/RcsSecurity.md) accounts for cSHAKE and KMAC using the same Keccak permutation. Each authentication estimate must match the context policy. A context that continues after a tag needs an estimate for the entire checkpoint history.
+Conventional software testing examines selected inputs and operating conditions. Formal verification can establish a property for every input permitted by its mathematical model.
 
-**CSX key derivation and authentication.** The [CSX security proof](Assurance-Reports/Lean4/CsxSecurity.md) accounts for the shared Keccak permutation in key derivation and record authentication. Changing the round count alone leaves both derived keys unchanged. Use separate keys for the two profiles. Each round count requires its own keystream estimate.
+For example, the QMAC streaming proof establishes that every valid partition of a message produces the same authentication tag as processing the complete message in a single operation.
 
-**RCS and CSX record handling.** With a new context for each record, the proofs cover authenticated encryption with decryption of permitted requests. When state carries across records, the proofs bound the probability of accepting a forgery. A separate privacy bound for retained state assumes that every verification request is rejected.
+#### Verification methodology
 
-Both models require callers to use disjoint counter ranges, prevent replays and withhold plaintext until the full tag verifies. If verification fails, the caller discards the pending plaintext.
+QRCS established a common cryptographic assurance standard and qualified the Lean 4 verification environment before beginning the construction-specific proofs.
 
-**Shared functions.** The [Keccak, SHA-3 and SHAKE proofs](Assurance-Reports/Lean4/Primitives.md#keccak-and-the-sponge) and [cSHAKE and KMAC proofs](Assurance-Reports/Lean4/Primitives.md#customization-and-authentication) define the common byte operations. The 144 statements include [17 integration results](Assurance-Reports/Lean4/Integration.md) that connect each construction to the functions it uses. These cover, for example, which cSHAKE bytes supply each key and how RCS and CSX preserve the KMAC state between records.
+The verification process included the following activities.
 
-[Proof standard](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md) · [Quantitative framework](Assurance-Reports/Lean4/Quantitative.md) · [Integration evidence (JSON)](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/Integration/Results/evidence-review.json) · [Integration run](https://github.com/QRCS-CORP/QSC/actions/runs/53202077306)
+- Mathematical specification of each cryptographic construction.
+- Formalization of key derivation, data processing and internal state transitions.
+- Verification of correctness, boundary conditions and rejection behaviour.
+- Formalization of confidentiality, authentication and distinguishing probability bounds.
+- Integration of the shared Keccak, SHA-3, SHAKE, cSHAKE and KMAC specifications.
+- Independent checking of registered theorem statements and their logical dependencies.
+- Retention of proof sources, execution records, cryptographic checksums and verification results.
+
+All seven toolchain qualification controls produced their expected results, including four deliberate negative cases designed to confirm that invalid or incomplete proof submissions would be rejected.
+
+#### Verification results
+
+| Verification area | Exact proofs | Conditional proofs | Total | Result |
+|---|---:|---:|---:|---|
+| [QMAC and shared Keccak security model](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/QMAC.md) | 16 | 5 | 21 | **PASS** |
+| [SCB](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/SCB.md) | 20 | 6 | 26 | **PASS** |
+| [RCS](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/RCS.md) | 25 | 10 | 35 | **PASS** |
+| [CSX](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/CSX.md) | 25 | 10 | 35 | **PASS** |
+| Shared primitive specifications and quantitative framework | 26 | 1 | 27 | **PASS** |
+| **Total** | **112** | **32** | **144** | **PASS** |
+
+Each registered statement is counted once. The seven toolchain qualification controls are recorded separately.
+
+#### QMAC — Message Authentication
+
+QMAC is a polynomial-based message authentication construction designed to detect unauthorized modification of data.
+
+**Verified properties**
+
+- Finite-field representation and multiplication.
+- Unambiguous message framing, padding and length encoding.
+- Equivalent authentication results for arbitrary message partitions.
+- Polynomial evaluation and differential probability bounds.
+- Key derivation and conditional authentication guarantees.
+
+**Conclusion**
+
+The mathematical model establishes the correctness of the authentication calculation and its streaming behaviour. The security proofs establish a forgery probability bound under the specified key derivation assumptions, nonce requirements and verification limits.
+
+[QMAC verification report](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/QMAC.md) · [Key derivation security analysis](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/KeccakSecurity.md)
+
+#### SCB — Seeded Output Generation
+
+SCB is a configurable memory-intensive construction that derives output from a seed using repeated workspace processing and cryptographic hashing.
+
+**Verified properties**
+
+- Internal state representation and encoding.
+- Unique workspace destinations and bounded memory writes.
+- Peak memory allocation and cumulative hashing costs.
+- Deterministic generation, workspace persistence and output length.
+- Allocation failure handling and conditional seeded-output security.
+
+**Conclusion**
+
+The mathematical model establishes the specified workspace behaviour, resource accounting and deterministic output generation. The security proofs bound an observer's ability to distinguish generated output from random data under the stated seed and cryptographic function assumptions.
+
+[SCB verification report](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/SCB.md) · [Shared-function security analysis](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/ScbSecurity.md)
+
+#### RCS — Authenticated Encryption
+
+RCS is a Rijndael-based authenticated-encryption construction that provides data confidentiality and message authentication.
+
+The formal verification covers all four authenticated RCS profiles.
+
+**Verified properties**
+
+- Reversibility of the underlying block transformation.
+- Round-key extraction and authentication-key separation.
+- Counter consumption, exhaustion rejection and length validation.
+- Plaintext recovery under matching processing schedules.
+- Authenticated record framing, finalization and rejection.
+- Conditional confidentiality and authentication guarantees for fresh and retained contexts.
+
+**Conclusion**
+
+The mathematical model establishes correct encryption and recovery under the specified operating conditions. The security proofs establish conditional confidentiality and forgery bounds, including the additional requirements associated with retaining authentication state across records.
+
+[RCS verification report](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/RCS.md) · [Shared-function security analysis](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/RcsSecurity.md)
+
+#### CSX — Authenticated Stream Encryption
+
+CSX is a stream-based authenticated-encryption construction supporting 20-round and 40-round profiles with 512-bit keys.
+
+**Verified properties**
+
+- Reversibility of the internal round transformation.
+- Key layout, derivation-name normalization and key extraction.
+- Counter management, exhaustion rejection and length validation.
+- Plaintext recovery under matching processing schedules.
+- Authentication, finalization, rejection and plaintext quarantine.
+- Conditional confidentiality and authentication guarantees for both profiles.
+
+**Conclusion**
+
+The mathematical model establishes the specified encryption, recovery and authentication behaviour. The proofs also establish that changing the round count alone preserves the derived keys when the derivation inputs are identical. Applications supporting both profiles should maintain separate key domains.
+
+[CSX verification report](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/CSX.md) · [Shared-function security analysis](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/CsxSecurity.md)
+
+#### Interpreting the results
+
+The verification programme establishes two categories of mathematical results.
+
+| Classification | Meaning |
+|---|---|
+| **112 exact proofs** | Establish mathematical properties for every input and operating condition permitted by the corresponding model. |
+| **32 conditional proofs** | Establish security guarantees that follow from explicitly stated cryptographic assumptions, operating requirements and adversary resource limits. |
+
+The conditional proofs identify the assumptions required to establish quantitative security guarantees. These assumptions are documented in the assurance package and remain subject to supporting mathematical and cryptographic evidence.
+
+Concrete security-bit ratings have not yet been established through this programme.
+
+For RCS and CSX, the retained-state privacy results apply to verification paths that reject submitted records. Separate proofs bound the probability of accepting a forgery. Applications must enforce counter uniqueness, replay protection and plaintext quarantine until authentication succeeds.
+
+#### Verification environment
+
+| Parameter | Configuration |
+|---|---|
+| Theorem prover | Lean 4.37.0 |
+| Mathematical libraries | Mathlib and VCVio |
+| Execution platform | GitHub Actions |
+| Runner | Ubuntu 24.04 x86-64 |
+| Qualification controls | 7 of 7 successful |
+| Registered mathematical statements | 144 of 144 verified |
+| Proof campaigns | QSA-LEAN-00 through QSA-LEAN-16 |
+| Design baseline | [QSC 58fcb80](https://github.com/QRCS-CORP/QSC/tree/58fcb80c538a777565c114372eb74ced3dc500fe) |
+| Evidence availability | Public |
+
+#### Scope of assurance
+
+The Lean 4 programme establishes properties of the formal mathematical models. Separate implementation assurance activities examine the C source code, compiled implementations, platform behaviour and interoperability.
+
+Complete mathematical equivalence between the formal models and all compiled implementations remains a separate verification objective.
+
+#### Proofs and supporting evidence
+
+QRCS publishes both human-readable assurance reports and machine-readable verification evidence to support independent examination and reproducibility.
+
+- [Lean 4 Cryptographic Assurance Standard](https://github.com/QRCS-CORP/QSC/blob/2e12c17993746015c3a81b3f456b794a92a05c7d/Assurance/Common/Toolchain/Lean4/QRCS_Lean_4_Cryptographic_Assurance_Standard_v1.0.md)
+- [Complete human-readable proof reports](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/README.md)
+- [All 144 theorem declarations and verification records](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/Evidence.md)
+- [Shared cryptographic primitive specifications](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/Primitives.md)
+- [Construction integration proofs](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/Integration.md)
+- [Quantitative security framework and assumptions](https://github.com/QRCS-CORP/QSC/blob/master/Assurance-Reports/Lean4/Quantitative.md)
+- [Lean 4 source files and retained execution evidence](https://github.com/QRCS-CORP/QSC/tree/5acdf8b172bc7d9377343717dc8be69d466cc8c8/Assurance/Common/Toolchain/Lean4)
 
 ### NIST ACVTS Demo Algorithm Qualification
 
@@ -655,7 +793,7 @@ The public C interfaces are guarded by `QSC_HARDWARE_ENABLED` and the relevant b
 
 ### Proprietary Component Specifications
 
-The original QRCS constructions are documented through published technical specifications and formal security-analysis papers. These materials describe their design, parameter choices, security assumptions and analytical results. The [Lean 4 design proofs](#lean-4-design-proofs) link each construction to its machine-checked results and security assumptions.
+The original QRCS constructions are documented through published technical specifications and formal security-analysis papers. These materials describe their design, parameter choices, security assumptions and analytical results. The [Lean 4 design proofs](#formal-cryptographic-verification-with-lean-4) link each construction to its machine-checked results and security assumptions.
 
 | Component | Description | Specification | Formal Analysis |
 |---|---|---|---|
